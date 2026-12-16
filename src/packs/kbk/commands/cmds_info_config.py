@@ -361,11 +361,6 @@ def do_prompt(ctx: api.CommandCtx) -> None:
     ch.send("Your prompt is now set to %s.\n" % terminal.as_typed(ch.prompt))
 
 
-def percent(cur: int, most: int) -> int:
-    """KBK merc.h PERCENT."""
-    return 0 if most == 0 else game_utils.c_div(cur * 100, most)
-
-
 def counter(ch: Living, sn: str) -> str:
     """%Z and %z: the level of a paladin's swordplay counter."""
     if not ch.guild or ch.guild.name != "paladin":
@@ -377,14 +372,15 @@ def counter(ch: Living, sn: str) -> str:
 @api.hook(api.hooks.prompt_code)
 def prompt_code(ch: Living, code: str) -> str:
     """KBK comm.c bust_a_prompt 1166-1352: its codes; any other is " "."""
+    state = api.pack_module("kbk/lib/state.py")
     if code in ("e", "c", "h", "H", "m", "M", "v", "V", "g", "r", "R", "%"):
         return comm.prompt_code(ch, code)
     clock = handler_game.time_info.hour
     room = ch.in_room
     codes = {
-        "l": lambda: "%d" % percent(ch.hit, ch.max_hit),
-        "j": lambda: "%d" % percent(ch.mana, ch.max_mana),
-        "k": lambda: "%d" % percent(ch.move, ch.max_move),
+        "l": lambda: "%d" % state.percent(ch.hit, ch.max_hit),
+        "j": lambda: "%d" % state.percent(ch.mana, ch.max_mana),
+        "k": lambda: "%d" % state.percent(ch.move, ch.max_move),
         "Q": lambda: "%d" % getattr(cast("Pc", ch).packs.get("kbk"), "quest_credits", 0),
         "Z": lambda: counter(ch, "paladin combo counter PC"),
         "z": lambda: counter(ch, "paladin combo counter NPC"),
@@ -448,7 +444,7 @@ def do_extitle(ctx: api.CommandCtx) -> None:
         ch.send("Extitle cleared.\n")
         return
     title = game_utils.smash_tilde(argument[:45])
-    kbk(victim).extitle = title if title[:1] in (".", ",", "!", "?") else " " + title
+    api.pack_module("kbk/lib/state.py").set_extitle(victim, title)
     ch.send("Ok.\n")
 
 
@@ -519,6 +515,7 @@ def do_wimpy(ctx: api.CommandCtx) -> None:
 def do_password(ctx: api.CommandCtx) -> None:
     """KBK act_info.c do_password 4003-4089. The password is kept hashed,
     as the engine keeps every one."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -529,7 +526,7 @@ def do_password(ctx: api.CommandCtx) -> None:
         ch.send("Syntax: password <old> <new>.\n")
         return
     if not passwords.verify(old, player.pwd):
-        state_checks.WAIT_STATE(ch, 40)
+        state.wait_state(ch, 40)
         ch.send("Wrong password.  Wait 10 seconds.\n")
         return
     if len(new) < 5:
@@ -549,8 +546,9 @@ def do_password(ctx: api.CommandCtx) -> None:
 @api.command("report", pos=merc.POS_RESTING, override=True)
 def do_report(ctx: api.CommandCtx) -> None:
     """KBK act_info.c do_report 3780-3809: shares, not numbers."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    shares = (percent(ch.hit, ch.max_hit), percent(ch.mana, ch.max_mana), percent(ch.move, ch.max_move), ch.exp)
+    shares = (state.percent(ch.hit, ch.max_hit), state.percent(ch.mana, ch.max_mana), state.percent(ch.move, ch.max_move), ch.exp)
     ch.send("You say 'I have %d%% hp %d%% mana %d%% mv %d xp.'\n" % shares)
     handler_game.act("$n says 'I have %d%% hp %d%% mana %d%% mv %d xp.'" % shares, ch, None, None, merc.TO_ROOM)
 

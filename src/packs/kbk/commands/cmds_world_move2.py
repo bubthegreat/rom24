@@ -14,7 +14,6 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
-    const,
     fight,
     game_utils,
     handler_ch,
@@ -23,7 +22,6 @@ from rom24 import (
     instance,
     merc,
     object_creator,
-    state_checks,
 )
 from rom24.flags import AffectFlag, ExitFlag, ImmFlag, PlrFlag, RoomFlag
 
@@ -41,9 +39,7 @@ ROOM_NO_GATE = RoomFlag(1 << 20)
 
 MOB_VNUM_FALCON, MOB_VNUM_WOLF, MOB_VNUM_BEAR, MOB_VNUM_LION = 2906, 2907, 2908, 2909  # KBK merc.h 842-845
 ROOM_VNUM_HOMETOWNS = 3008  # KBK merc.h 1788
-MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
 WILDERNESS = (merc.SECT_FIELD, merc.SECT_FOREST, merc.SECT_HILLS, merc.SECT_MOUNTAIN, merc.SECT_DESERT)
-SNEAKING_RACES = ("elf", "svirfnebli", "dark-elf")  # KBK race_table 3, 4 and 5 (un_sneak)
 
 
 # --- KBK's small helpers --------------------------------------------------------------
@@ -53,111 +49,10 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: a command is typed by one who is somewhere
 
 
-def _skill_level(ch: Living, name: str) -> int:
-    """KBK's skill_table[sn].skill_level[ch->class]. A mob's class is 0 in
-    KBK, the warrior."""
-    guild = ch.guild or next(iter(const.guild_table.values()))
-    return guild.level_of(const.skill_table[name])
-
-
-def _affect(ch: Living, sn: str, duration: int, bitvector: int = 0) -> None:
-    af = handler_game.AFFECT_DATA()
-    af.where = merc.TO_AFFECTS
-    af.type = sn
-    af.level = ch.level
-    af.duration = duration
-    af.location = merc.APPLY_NONE
-    af.modifier = 0
-    af.bitvector = AffectFlag(bitvector)
-    ch.affect_add(af)
-
-
 def _do(ch: Living, command: str, argument: str) -> None:
     """ch.do_<name>(argument): whichever pack's command has that function now
     (living.py declares only some of them for the type checker)."""
     cast("Callable[[str], None]", getattr(ch, command))(argument)
-
-
-def _improve(ch: Living, sn: str, success: bool, mult: int) -> None:
-    if ch.is_pc:
-        cast("Pc", ch).check_improve(sn, success, mult)  # Pc: is_pc above
-
-
-def is_in_wilderness(ch: Living) -> bool:
-    """KBK act_move.c 3463 isInWilderness."""
-    return _room(ch).sector_type in WILDERNESS
-
-
-def _revealed(ch: Living) -> bool:
-    """KBK's faerie fog, faerie fire or incandescense. KBK's const.c never
-    sets gsn_incandescense, so that test there is of skill 0 and never true;
-    here it is of a skill nothing gives yet."""
-    return any(ch.is_affected(sn) for sn in ("faerie fog", "faerie fire", "incandescense"))
-
-
-def un_camouflage(ch: Living) -> None:
-    """KBK act_move.c 2289."""
-    if ch.affected_by & AFF_CAMOUFLAGE:
-        ch.affected_by &= ~AFF_CAMOUFLAGE
-        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out from your cover.\n")
-
-
-def un_hide(ch: Living) -> None:
-    """KBK act_move.c 2314."""
-    if ch.affected_by & AffectFlag.HIDE:
-        ch.affected_by &= ~AffectFlag.HIDE
-        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out of the shadows.\n")
-
-
-def un_sneak(ch: Living) -> None:
-    """KBK act_move.c 2337."""
-    if ch.race.name in SNEAKING_RACES:
-        return
-    if ch.affected_by & AffectFlag.SNEAK:
-        ch.affect_strip("sneak")
-        ch.affected_by &= ~AffectFlag.SNEAK
-        ch.send("You trample around loudly again.\n")
-
-
-def un_earthfade(ch: Living) -> None:
-    """KBK act_move.c 2351."""
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
-
-
-def find_door(ch: Living, arg: str) -> int:
-    """KBK act_move.c 759: as stock's, but it says nothing when it finds no door."""
-    names = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "west": 3, "u": 4, "up": 4, "d": 5, "down": 5}
-    room = _room(ch)
-    door = names.get(arg.lower())
-    if door is None:
-        for door in range(6):
-            pexit = room.exit[door]
-            if pexit and pexit.exit_info & ExitFlag.ISDOOR and pexit.keyword and game_utils.is_name(arg, pexit.keyword):
-                return door
-        return -1
-    pexit = room.exit[door]
-    if pexit is None:
-        return -2
-    if not pexit.exit_info & ExitFlag.ISDOOR:
-        return -3
-    return door
-
-
-def cabal_down(ch: Living, cabal: str = "ancient") -> bool:
-    """KBK act_obj.c cabal_down 3276: cabal_down_new with its word
-    (lib/cabals_helpers.py)."""
-    return cast("bool", api.pack_module("kbk/lib/state.py").cabal_down(ch, cabal, True))
-
-
-def can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c can_pk 1089-1108 (commands/cmds_info_look.py has it)."""
-    return cast("bool", api.pack_module("kbk/commands/cmds_info_look.py").can_pk(ch, victim))
 
 
 # --- the commands -----------------------------------------------------------------------
@@ -166,12 +61,14 @@ def can_pk(ch: Living, victim: Living) -> bool:
 @api.command("awareness", pos=merc.POS_RESTING)
 def do_awareness(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2789."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.is_affected("awareness"):
         ch.send("You are already alert to the forests.\n")
         return
     chance = ch.get_skill("awareness")
-    if chance == 0 or ch.level < _skill_level(ch, "awareness"):
+    if chance == 0 or ch.level < state.skill_level(ch, "awareness"):
         ch.send("You don't know which part of the forests to be alert to.\n")
         return
     if ch.mana < 10:
@@ -179,21 +76,25 @@ def do_awareness(ctx: api.CommandCtx) -> None:
         return
     if game_utils.number_percent() > chance:
         ch.send("You try to watch your surroundings but become distracted.\n")
-        _improve(ch, "awareness", False, 1)
+        state.improve(ch, "awareness", False, 1)
         ch.mana -= 5
         return
     ch.send("You start watching your surroundings more carefully.\n")
-    _improve(ch, "awareness", True, 1)
+    state.improve(ch, "awareness", True, 1)
     ch.mana -= 10
-    _affect(ch, "awareness", ch.level)
+    ch.affect_add(handler.init_affect(
+        "awareness", ch.level, ch.level, aftype=state.AFT_SKILL, msg="grants the ability to detect camouflaged",
+    ))
 
 
 @api.command("blending", pos=merc.POS_STANDING)
 def do_forest_blending(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 3333."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     chance = ch.get_skill("forest blending")
-    if chance < 5 or ch.level < _skill_level(ch, "forest blending"):
+    if chance < 5 or ch.level < state.skill_level(ch, "forest blending"):
         ch.send("You don't know how to blend in with the forests.\n")
         return
     if _room(ch).sector_type != merc.SECT_FOREST:
@@ -204,12 +105,14 @@ def do_forest_blending(ctx: api.CommandCtx) -> None:
         return
     ch.send("You attempt to blend in with the forests.\n")
     if game_utils.number_percent() < chance:
-        _improve(ch, "forest blending", True, 1)
-        _affect(ch, "forest blending", 5)
+        state.improve(ch, "forest blending", True, 1)
+        ch.affect_add(handler.init_affect(
+            "forest blending", ch.level, 5, aftype=state.AFT_SKILL, msg="camouflaged in your surroundings",
+        ))
     else:
-        _improve(ch, "forest blending", False, 1)
+        state.improve(ch, "forest blending", False, 1)
         ch.affect_strip("forest blending")
-    state_checks.WAIT_STATE(ch, 6)
+    state.wait_state(ch, 6)
 
 
 ANIMALS = {"falcon": MOB_VNUM_FALCON, "wolf": MOB_VNUM_WOLF, "bear": MOB_VNUM_BEAR, "lion": MOB_VNUM_LION}
@@ -218,10 +121,13 @@ ANIMALS = {"falcon": MOB_VNUM_FALCON, "wolf": MOB_VNUM_WOLF, "bear": MOB_VNUM_BE
 @api.command("animalcall", pos=merc.POS_STANDING)
 def do_animal_call(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 3168."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word().lower()
     chance = ch.get_skill("animal call")
-    if chance == 0 or ch.level < _skill_level(ch, "animal call"):
+    if chance == 0 or ch.level < state.skill_level(ch, "animal call"):
         ch.send("You don't know how to call upon animals for aid.\n")
         return
     if not arg:
@@ -243,7 +149,7 @@ def do_animal_call(ctx: api.CommandCtx) -> None:
     ):
         ch.send("You already have an animal you should care for.\n")
         return
-    if not is_in_wilderness(ch):
+    if not world.in_wilderness(ch):
         ch.send("You are not within the right environment to call an animal.\n")
         return
     template = instance.npc_templates.get(kind)
@@ -252,7 +158,7 @@ def do_animal_call(ctx: api.CommandCtx) -> None:
         ch.send("You call out to the wild but nothing responds.\n")
         ch.mana -= 25
         if template is not None:  # KBK 3239: a bad vnum improves nothing
-            _improve(ch, "animal call", False, 1)
+            state.improve(ch, "animal call", False, 1)
         return
     animal = object_creator.create_mobile(template)
     if kind == MOB_VNUM_FALCON:
@@ -280,25 +186,30 @@ def do_animal_call(ctx: api.CommandCtx) -> None:
     animal.affected_by |= AffectFlag.CHARM
     animal.leader = animal.master = ch.instance_id
     api.pack_module("kbk/lib/cabals_helpers.py").set_cabal(animal, api.pack_module("kbk/lib/cabals_helpers.py").of(ch))  # KBK 3318
-    _affect(ch, "animal call", 12)
+    ch.affect_add(handler.init_affect(
+        "animal call", ch.level, 12, aftype=state.AFT_SKILL, msg="unable to call upon the wilds",
+    ))
 
 
 @api.command("door", pos=merc.POS_FIGHTING)
 def do_door_bash(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2836."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
     if not arg:
         ch.send("Bash door which door?\n")
         return
     chance = ch.get_skill("door bash")
-    if chance == 0 or ch.level < _skill_level(ch, "door bash"):
+    if chance == 0 or ch.level < state.skill_level(ch, "door bash"):
         ch.send("You'd hurt yourself doing that.\n")
         return
     if ch.move < 5:
         ch.send("You are too exhausted.\n")
         return
-    door = find_door(ch, arg)
+    door = world.find_door(ch, arg)
     if door < 0:
         return
     pexit = _room(ch).exit[door]
@@ -318,13 +229,13 @@ def do_door_bash(ctx: api.CommandCtx) -> None:
         handler_game.act("$n flies into the $T door and rebounds with a great lack of dignity!", ch, None, direction, merc.TO_ROOM)
         handler_game.act("You fly into the door $T but simply bounce off it like a lump of rock!", ch, None, direction, merc.TO_CHAR)
         fight.damage(ch, ch, game_utils.dice(3, 5), "door bash", merc.DAM_BASH, True)
-        _improve(ch, "door bash", False, 1)
-        state_checks.WAIT_STATE(ch, 12)
+        state.improve(ch, "door bash", False, 1)
+        state.wait_state(ch, 12)
         return
     handler_game.act("$n slams into the $T door and throws it open with a mighty crash!", ch, None, direction, merc.TO_ROOM)
     handler_game.act("You slam into the $T door and it cracks open with a deafening sound!", ch, None, direction, merc.TO_CHAR)
-    _improve(ch, "door bash", True, 1)
-    state_checks.WAIT_STATE(ch, 12)
+    state.improve(ch, "door bash", True, 1)
+    state.wait_state(ch, 12)
     pexit.exit_info &= ~(ExitFlag.LOCKED | ExitFlag.CLOSED)
     to_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
     pexit_rev = to_room.exit[merc.rev_dir[door]] if to_room else None
@@ -333,7 +244,7 @@ def do_door_bash(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < ch.stat(merc.STAT_DEX):
         return
     # KBK: the affect tells its move_char to show the crash; then it goes.
-    _affect(ch, "door bash", -1)
+    ch.affect_add(handler.init_affect("door bash", ch.level, -1, aftype=state.AFT_SKILL))
     handler_ch.move_char(ch, door, False)
     ch.affect_strip("door bash")
 
@@ -344,6 +255,8 @@ CREEP = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "wes
 @api.command("creep", pos=merc.POS_STANDING)
 def do_creep(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2191."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     chance = ch.get_skill("creep")
     if chance == 0:
@@ -359,22 +272,21 @@ def do_creep(ctx: api.CommandCtx) -> None:
     if direction is None:
         ch.send("You can't creep there.\n")
         direction = 0  # KBK 2231 goes on, to the north
-    af = handler_game.AFFECT_DATA()
-    af.where, af.type, af.level, af.duration = merc.TO_AFFECTS, "creep", ch.level, 1
-    af.location, af.modifier, af.bitvector = merc.APPLY_NONE, 0, AffectFlag(0)
-    ch.affect_join(af)
+    ch.affect_join(handler.init_affect("creep", ch.level, 1, aftype=state.AFT_SKILL))
     handler_ch.move_char(ch, direction, False)
     ch.affect_strip("creep")
-    _improve(ch, "creep", True, 2)
-    state_checks.WAIT_STATE(ch, 100 - chance)
+    state.improve(ch, "creep", True, 2)
+    state.wait_state(ch, 100 - chance)
 
 
 @api.command("acute", pos=merc.POS_STANDING)
 def do_acute_vision(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2060. Its check_improve on success comes after the
     return, so it never improves there."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
-    if ch.get_skill("acute vision") == 0 or ch.level < _skill_level(ch, "acute vision"):
+    if ch.get_skill("acute vision") == 0 or ch.level < state.skill_level(ch, "acute vision"):
         ch.send("You don't know which bushes to look at.\n")
         return
     if ch.is_affected("acute vision"):
@@ -385,10 +297,12 @@ def do_acute_vision(ctx: api.CommandCtx) -> None:
         return
     if game_utils.number_percent() > ch.get_skill("acute vision"):
         ch.send("Your vision sharpens but then dulls.\n")
-        _improve(ch, "acute vision", False, 1)
+        state.improve(ch, "acute vision", False, 1)
         ch.mana -= 12
         return
-    _affect(ch, "acute vision", ch.level)
+    ch.affect_add(handler.init_affect(
+        "acute vision", ch.level, ch.level, aftype=state.AFT_SKILL, msg="grants the ability to detect camouflaged",
+    ))
     ch.mana -= 25
     ch.send("Your vision sharpens.\n")
 
@@ -396,12 +310,15 @@ def do_acute_vision(ctx: api.CommandCtx) -> None:
 @api.command("shadowgate", pos=merc.POS_STANDING)
 def do_shadowgate(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2662."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     arg1 = ctx.word()
     if ch.get_skill("shadowgate") == 0:
         ch.send("Huh?\n")
         return
-    if cabal_down(ch):
+    if cabals.cabal_down(ch, "ancient", True):
         return
     if ch.is_affected("insectswarm"):
         ch.send("You attempt to transport yourself to safety but loose your concentration as you are bitten by yet another insect.\n")
@@ -412,33 +329,34 @@ def do_shadowgate(ctx: api.CommandCtx) -> None:
     learned = cast("Pc", ch).learned.get("shadowgate", 0) if ch.is_pc else 0  # KBK reads pcdata->learned
     if game_utils.number_percent() > learned - 10:
         ch.send("You fail to pass through the shadowplanes.\n")
-        _improve(ch, "shadowgate", False, 1)
+        state.improve(ch, "shadowgate", False, 1)
         ch.mana -= 35
         return
     level = ch.level
     victim = ch.get_char_world(arg1)
     if not _may_gate_to(ch, victim, level):
         ch.send("You failed.\n")
-        state_checks.WAIT_STATE(ch, 12)
+        state.wait_state(ch, 12)
         return
     there = cast("Room", cast("Living", victim).in_room)  # _may_gate_to: a victim in a room
     ch.mana -= 70
-    un_camouflage(ch)
-    un_earthfade(ch)
-    un_hide(ch)
-    un_sneak(ch)
+    world.un_camouflage(ch)
+    world.un_earthfade(ch)
+    world.un_hide(ch)
+    world.un_sneak(ch)
     handler_game.act("$n becomes enshrouded in darkness and disappears!", ch, None, None, merc.TO_ROOM)
     _room(ch).get(ch)
     there.put(ch)
     ch.send("You step into the shadowplane and vanish.\n")
     handler_game.act("A vortex of shadows blasts into the room and $n step forth!", ch, None, None, merc.TO_ROOM)
     ch.do_look("auto")
-    state_checks.WAIT_STATE(ch, 12)
+    state.wait_state(ch, 12)
 
 
 def _may_gate_to(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK act_move.c 2699, in its order: a saving throw is rolled only when
     the tests before it pass."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if victim is None or victim is ch or victim.in_room is None or not ch.can_see_room(victim.in_room):
         return False
     room = victim.in_room
@@ -451,7 +369,7 @@ def _may_gate_to(ch: Living, victim: Living | None, level: int) -> bool:
         return False
     if victim.is_npc():
         return not (victim.imm_flags & ImmFlag.SUMMON or handler_magic.saves_spell(level, victim, merc.DAM_OTHER))
-    if not can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON:
+    if not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON:
         return False
     return not (handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.level > merc.LEVEL_HERO)
 
@@ -459,29 +377,34 @@ def _may_gate_to(ch: Living, victim: Living | None, level: int) -> bool:
 @api.command("camouflage", pos=merc.POS_STANDING)
 def do_camouflage(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2149."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if _revealed(ch) or ch.affected_by & AffectFlag.FAERIE_FIRE:
+    if world.revealed(ch) or ch.affected_by & AffectFlag.FAERIE_FIRE:
         ch.send("You can't camouflage while revealed.\n")
         return
-    if not is_in_wilderness(ch):
+    if not world.in_wilderness(ch):
         ch.send("There is no cover here.\n")
         handler_game.act("$n tries to cover $mself on the single leaf on the ground.", ch, None, None, merc.TO_ROOM)
         return
     ch.send("You attempt to blend in with your surroundings.\n")
     if game_utils.number_percent() < ch.get_skill("camouflage"):
         ch.affected_by |= AFF_CAMOUFLAGE
-        _improve(ch, "camouflage", True, 2)
+        state.improve(ch, "camouflage", True, 2)
     else:
-        _improve(ch, "camouflage", False, 2)
+        state.improve(ch, "camouflage", False, 2)
         ch.affected_by &= ~AFF_CAMOUFLAGE
-        state_checks.WAIT_STATE(ch, 8)
+        state.wait_state(ch, 8)
 
 
 @api.command("camp", pos=merc.POS_RESTING)
 def do_camp(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2108."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
-    if ch.get_skill("camp") == 0 or ch.level < _skill_level(ch, "camp"):
+    if ch.get_skill("camp") == 0 or ch.level < state.skill_level(ch, "camp"):
         ch.send("You don't know how to effectively camp.\n")
         return
     if ch.is_affected("bloodthirst"):
@@ -490,10 +413,10 @@ def do_camp(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_SLEEPING:
         ch.send("You are already asleep.")  # KBK sends no new line
         return
-    if not is_in_wilderness(ch):
+    if not world.in_wilderness(ch):
         ch.send("This land is not wild enough for you to camp out in.\n")
         return
-    _affect(ch, "camp", -1)
+    ch.affect_add(handler.init_affect("camp", ch.level, -1, aftype=state.AFT_SKILL, msg="increased regeneration"))
     handler_game.act("$n settles down and sets up camp.", ch, None, None, merc.TO_ROOM)
     ch.send("You settle down and set up camp.\n")
     _do(ch, "do_sleep", "")

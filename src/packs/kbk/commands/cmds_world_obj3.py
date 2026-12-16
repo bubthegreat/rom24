@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
-    const,
     fight,
     game_utils,
     handler_game,
@@ -23,7 +22,6 @@ if TYPE_CHECKING:
 
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
-    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -36,65 +34,12 @@ BODY_PARTS = (12, 13, 14, 15, 16, 17)  # severed head, torn heart, sliced arm, s
 # --- helpers -----------------------------------------------------------------------------
 
 
-def _learned(ch: Living, name: str) -> int:
-    """KBK's `ch->pcdata->learned[gsn]`. A mob has no pcdata, and KBK's C
-    would crash there: a mob gets its get_skill."""
-    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else ch.get_skill(name)
-
-
-def _below_level(ch: Living, name: str) -> bool:
-    """KBK's `ch->level < skill_table[gsn].skill_level[ch->class]`. A mob's
-    class is 0 in KBK's C: the warrior."""
-    guild = ch.guild if ch.is_pc and ch.guild is not None else const.guild_table["warrior"]
-    return ch.level < guild.level_of(const.skill_table[name])
-
-
-def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
-    if ch.is_pc:
-        cast("Pc", ch).check_improve(name, success, mult)
-
-
-def _is_good(ch: Living) -> bool:
-    return ch.alignment >= 1  # KBK merc.h 3262
-
-
-def _is_evil(ch: Living) -> bool:
-    return ch.alignment <= -1  # KBK merc.h 3263
-
-
-def _is_cabal_item(obj: Items) -> bool:
-    """KBK act_info.c 4433 isCabalItem: a cabal's own item. The cabals are not
-    here yet, so no object is one."""
-    return False
-
-
 def _after_three_words(text: str) -> str:
     """KBK's three one_argument calls over a short description ("the corpse of
     the cityguard" gives "the cityguard")."""
     for _ in range(3):
         text, _word = game_utils.read_word(text)
     return text
-
-
-def _affect(ch: Living, name: str, duration: int) -> None:
-    """KBK's skill timer: an affect of the skill's type that does nothing
-    else. KBK's aftype is not kept here."""
-    af = handler_game.AFFECT_DATA()
-    af.where = merc.TO_AFFECTS
-    af.type = name
-    af.level = ch.level
-    af.duration = duration
-    af.location = merc.APPLY_NONE
-    af.modifier = 0
-    af.bitvector = 0
-    ch.affect_add(af)
-
-
-def _myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
 
 
 def _hands_over(ch: Living, victim: Living, obj: Items) -> None:
@@ -143,6 +88,7 @@ def do_dual(ctx: api.CommandCtx) -> None:
 def do_request(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 3007 do_request: a good character asks a good mob for a
     thing it has."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     target_name, i_name = game_utils.read_word(ctx.arg)
     _rest, m_name = game_utils.read_word(target_name)
@@ -164,8 +110,8 @@ def do_request(ctx: api.CommandCtx) -> None:
     mob = cast("Npc", victim)
     for refused, line in (
         (mob.vnum == MOB_VNUM_KNIGHT, "Do not dare to request my belongings!"),
-        (not _is_good(victim), "You dare to ask for my belongings!"),
-        (not _is_good(ch), "You are unworthy to ask for anything!"),
+        (not state.is_good(victim), "You dare to ask for my belongings!"),
+        (not state.is_good(ch), "You are unworthy to ask for anything!"),
     ):
         if refused:
             victim.do_say(line)
@@ -194,10 +140,10 @@ def do_request(ctx: api.CommandCtx) -> None:
     if too_much:
         victim.do_say("You can't carry that %s, I'm afraid." % ("much weight" if too_much == "weight" else "many items"))
         return
-    if _is_cabal_item(obj):
+    if api.pack_module("kbk/lib/cabals_helpers.py").is_cabal_item(obj):
         handler_game.act("A bolt from the heavens comes down and smites $n!", ch, obj, None, merc.TO_ROOM)
         handler_game.act("A bolt from the heavens comes down and smites you!", ch, obj, None, merc.TO_CHAR)
-        fight.raw_kill(ch)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
         return
     handler_game.act("$n requests $p from $N.", ch, obj, victim, merc.TO_ROOM)
     _hands_over(ch, victim, obj)
@@ -207,7 +153,7 @@ def do_request(ctx: api.CommandCtx) -> None:
     prog_triggers.fire_give(mob, ch, obj, ch.in_room)
     ch.send("You stop and contemplate the goodness you have seen in the world.\n")
     ch.move -= obj.level
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 6)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 6)
     handler_game.wiznet(
         "%s has requested %s (%d) from %s in room %d."
         % (ch.name, instance.item_templates[obj.vnum].short_descr, obj.vnum, victim.short_descr, cast("Room", ch.in_room).vnum),
@@ -216,18 +162,20 @@ def do_request(ctx: api.CommandCtx) -> None:
 
 
 def _attacked(ch: Living, victim: Living) -> None:
-    _myell(ch, "Help! I'm being attacked by %s!" % victim.short_descr)
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    extra.myell(ch, "Help! I'm being attacked by %s!" % victim.short_descr)
     fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
 
 @api.command("demand", pos=merc.POS_STANDING)
 def do_demand(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 3455 do_demand: a bully takes a thing from a mob."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     target_name, i_name = game_utils.read_word(ctx.arg)
     _rest, m_name = game_utils.read_word(target_name)
-    chance = _learned(ch, "demand")
-    if chance == 0 or _below_level(ch, "demand"):
+    chance = state.learned(ch, "demand")
+    if chance == 0 or ch.level < state.skill_level(ch, "demand"):
         ch.send("You are hardly intimidating enough to demand off others.\n")
         return
     if ch.is_npc():
@@ -241,9 +189,9 @@ def do_demand(ctx: api.CommandCtx) -> None:
         return
     vlevel = victim.level
     chance = game_utils.c_div(chance, 2) + 3 * ch.level - 2 * vlevel
-    if _is_good(victim):
+    if state.is_good(victim):
         chance -= 4 * vlevel
-    elif _is_evil(victim):
+    elif state.is_evil(victim):
         chance -= 2 * vlevel
     else:
         chance -= 3 * vlevel
@@ -253,7 +201,7 @@ def do_demand(ctx: api.CommandCtx) -> None:
         ch.send("They do not have that object.\n")
         return
     if vlevel > ch.level or game_utils.number_percent() > chance:
-        _improve(ch, "demand", False, 2)
+        state.improve(ch, "demand", False, 2)
         victim.do_say("I don't think i'd give my belongings to one as weak as you!")
         _attacked(ch, victim)
         return
@@ -293,8 +241,8 @@ def do_demand(ctx: api.CommandCtx) -> None:
     handler_game.act("$N caves in to the bully tactics of $n.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$N shivers in fright and caves in to your bully tactics.", ch, None, victim, merc.TO_CHAR)
     _hands_over(ch, victim, obj)
-    _improve(ch, "demand", True, 2)
-    state_checks.WAIT_STATE(ch, 24)
+    state.improve(ch, "demand", True, 2)
+    state.wait_state(ch, 24)
     victim.get(obj)
     ch.put(obj)
     ch.mana -= 30
@@ -307,8 +255,9 @@ def do_demand(ctx: api.CommandCtx) -> None:
 @api.command("embalm", pos=merc.POS_STANDING, show=0)
 def do_embalm(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 3203 do_embalm: a corpse lasts longer."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if ch.get_skill("embalm") == 0 or _below_level(ch, "embalm"):
+    if ch.get_skill("embalm") == 0 or ch.level < state.skill_level(ch, "embalm"):
         ch.send("You don't know how to embalm corpses.\n")
         return
     _rest, arg = game_utils.read_word(ctx.arg)
@@ -325,17 +274,17 @@ def do_embalm(ctx: api.CommandCtx) -> None:
     if corpse.value[4] == 1:
         ch.send("That corpse has already been embalmed.\n")
         return
-    if game_utils.number_percent() > _learned(ch, "embalm"):
+    if game_utils.number_percent() > state.learned(ch, "embalm"):
         handler_game.act("You spill your embalming fluids all over $p, ruining it.", ch, corpse, None, merc.TO_CHAR)
         handler_game.act("$n spills embalming fuilds over $p and ruins it.", ch, corpse, None, merc.TO_ROOM)
-        _improve(ch, "embalm", False, 4)
+        state.improve(ch, "embalm", False, 4)
         corpse.extract()
         return
     handler_game.act("$n embalms $p!", ch, corpse, None, merc.TO_ROOM)
     handler_game.act("You succeed in embalming $p.", ch, corpse, None, merc.TO_CHAR)
     corpse.timer += game_utils.c_div(ch.level, 2)
     corpse.value[4] = 1
-    _improve(ch, "embalm", False, 4)  # KBK's C counts even a success as a failure
+    state.improve(ch, "embalm", False, 4)  # KBK's C counts even a success as a failure
 
 
 def _nth_corpse(ch: Living, argument: str, where: Sequence[int], carried: bool) -> Items | None:
@@ -369,8 +318,9 @@ def _make(vnum: int, level: int) -> Items:
 @api.command("butcher", pos=merc.POS_STANDING, show=0)
 def do_butcher(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 977 do_butcher: a corpse in the room becomes a steak."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if ch.get_skill("butcher") == 0 or _below_level(ch, "butcher"):
+    if ch.get_skill("butcher") == 0 or ch.level < state.skill_level(ch, "butcher"):
         ch.send("But you don't know how to butcher.\n")
         return
     corpse = _nth_corpse(ch, ctx.arg, cast("Room", ch.in_room).items, False)
@@ -380,7 +330,7 @@ def do_butcher(ctx: api.CommandCtx) -> None:
     if corpse.item_type not in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
         ch.send("You can only butcher a corpse.\n")
         return
-    if game_utils.number_percent() > _learned(ch, "butcher"):
+    if game_utils.number_percent() > state.learned(ch, "butcher"):
         handler_game.act("You fail and destroy $p.", ch, corpse, None, merc.TO_CHAR)
         handler_game.act("$n tries to butcher a corpse but fails and destroys it.", ch, None, None, merc.TO_ROOM)
         corpse.extract()
@@ -400,8 +350,10 @@ def do_butcher(ctx: api.CommandCtx) -> None:
 @api.command("skin", pos=merc.POS_STANDING, show=0)
 def do_skin(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 869 do_skin: a carried corpse becomes a ranger's sack."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
-    if ch.get_skill("skin") == 0 or _below_level(ch, "skin"):
+    if ch.get_skill("skin") == 0 or ch.level < state.skill_level(ch, "skin"):
         ch.send("But you don't know how to skin a corpse.\n")
         return
     if state_checks.is_affected(ch, "skin"):
@@ -417,7 +369,7 @@ def do_skin(ctx: api.CommandCtx) -> None:
     if corpse.item_type not in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
         ch.send("You can only skin a corpse you are carrying.\n")
         return
-    if game_utils.number_percent() > _learned(ch, "skin"):
+    if game_utils.number_percent() > state.learned(ch, "skin"):
         handler_game.act("You fail and destroy $p.", ch, corpse, None, merc.TO_CHAR)
         handler_game.act("$n tries to skin a corpse but fails and destroys it.", ch, None, None, merc.TO_ROOM)
         corpse.extract()
@@ -434,16 +386,18 @@ def do_skin(ctx: api.CommandCtx) -> None:
     ch.put(sack)
     corpse.extract()
     ch.mana -= 25
-    _affect(ch, "skin", 24)
+    ch.affect_add(handler.init_affect("skin", ch.level, 24, aftype=state.AFT_SKILL))
 
 
 @api.command("trophy", pos=merc.POS_RESTING)
 def do_trophy(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 3360 do_trophy: a body part becomes a poncho."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     chance = ch.get_skill("trophy")
-    if chance == 0 or _below_level(ch, "trophy"):
+    if chance == 0 or ch.level < state.skill_level(ch, "trophy"):
         ch.send("Huh?\n")
         return
     if state_checks.is_affected(ch, "trophy"):
@@ -462,7 +416,7 @@ def do_trophy(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > chance:
         handler_game.act("$n tries to make a trophy from $p but destroys it.", ch, obj, None, merc.TO_ROOM)
         ch.send("You fail and destroy it.\n")
-        _improve(ch, "trophy", False, 1)
+        state.improve(ch, "trophy", False, 1)
         ch.mana -= 15
         obj.extract()
         return
@@ -477,8 +431,8 @@ def do_trophy(ctx: api.CommandCtx) -> None:
     poncho.timer = 58
     ch.put(poncho)
     obj.extract()
-    _affect(ch, "trophy", 60)
-    _improve(ch, "trophy", True, 1)
+    ch.affect_add(handler.init_affect("trophy", ch.level, 60, aftype=state.AFT_POWER))
+    state.improve(ch, "trophy", True, 1)
 
 
 # --- ranger staff --------------------------------------------------------------------------
@@ -493,6 +447,8 @@ _STAFF = (
 @api.command("ranger staff", pos=merc.POS_STANDING)
 def do_ranger_staff(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 4084 do_ranger_staff: a ranger fashions a staff."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.get_skill("ranger staff") == 0:
         ch.send("Huh?\n")
@@ -506,15 +462,9 @@ def do_ranger_staff(ctx: api.CommandCtx) -> None:
     number, dice = next(((n, d) for below, n, d in _STAFF if ch_level < below), (6, 9))
     bonus = game_utils.c_div(ch.level, 4)
     for location in (merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
-        af = handler_game.AFFECT_DATA()
-        af.where = merc.TO_OBJECT
-        af.type = "ranger staff"
-        af.level = ch.level
-        af.duration = -1
-        af.location = location
-        af.modifier = bonus
-        af.bitvector = 0
-        staff.affect_add(af)
+        staff.affect_add(handler.init_affect(
+            "ranger staff", ch.level, -1, location, bonus, where=merc.TO_OBJECT, aftype=state.AFT_SKILL,
+        ))
     staff.level = ch.level
     staff.value[1] = number
     staff.value[2] = dice

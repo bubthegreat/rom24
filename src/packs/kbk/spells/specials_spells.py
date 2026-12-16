@@ -32,15 +32,16 @@ def spell_flame_scorch(ctx: api.SpellCtx) -> None:
     """KBK special.c 2742-2775: blue-green fire on all in the room but the
     caster, of the caster's level (not the spell's). Each saves twice: half,
     then 50 less."""
+    state = api.pack_module("kbk/lib/state.py")
     h = api.pack_module("kbk/lib/specials_helpers.py")
     kfight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     handler_game.act("$n strafes the room in a crossfire of searing blue-green fire!", ch, None, None, merc.TO_ROOM)
     dam = game_utils.dice(ch.level, 12)
-    for vch in h.people(ch.in_room):
+    for vch in state.people(ch.in_room):
         if not h.present(vch) or fight.is_safe(vch, ch) or vch is ch:
             continue
-        if h.vnum(vch) == MOB_VNUM_BONES:
+        if state.mob_vnum(vch) == MOB_VNUM_BONES:
             handler_game.act("$n explodes into bits of shattered bone!", vch, None, None, merc.TO_ROOM)
             vch.extract(True)
             continue
@@ -68,13 +69,14 @@ def spell_unholy_fire(ctx: api.SpellCtx) -> None:
     caster, its group, those of its own cabal (and so, while no one is in a
     cabal, everyone) and an immortal it does not fight. KBK rolls each one's
     save and halves a number it never uses: all take the whole."""
+    state = api.pack_module("kbk/lib/state.py")
     h = api.pack_module("kbk/lib/specials_helpers.py")
     kfight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     handler_game.act("Black flames erupt from the ground to engulf the room!", ch, None, None, merc.TO_ROOM)
     ch.send("Black flames erupt from the ground to engulf the room!\n")
     dam = game_utils.dice(level, 6)
-    for vch in h.people(ch.in_room):
+    for vch in state.people(ch.in_room):
         if not h.present(vch):
             continue
         if vch is ch or vch.is_same_group(ch) or h.same_cabal(vch, ch) or (vch.is_immortal() and ch.fighting is not vch):
@@ -100,7 +102,7 @@ def spell_acid_spit(ctx: api.SpellCtx) -> None:
     """KBK special.c 1491-1523: a spray of acid; one who does not save takes
     4d5 and, if not blind yet, is blinded for an hour (-2 hitroll, a
     malady)."""
-    h = api.pack_module("kbk/lib/specials_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kfight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -112,9 +114,11 @@ def spell_acid_spit(ctx: api.SpellCtx) -> None:
         return
     kfight.damage(ch, victim, game_utils.dice(4, 5), ctx.sn, merc.DAM_ACID, True)
     if not victim.is_affected(AffectFlag.BLIND):
-        h.affect(
-            victim, ctx.sn, level=0, duration=1, location=merc.APPLY_HITROLL, modifier=-2,
-            bitvector=AffectFlag.BLIND, aftype=state.AFT_MALADY,
+        victim.affect_add(
+            handler.init_affect(
+                ctx.sn, 0, 1, location=merc.APPLY_HITROLL, modifier=-2, bitvector=AffectFlag.BLIND,
+                aftype=state.AFT_MALADY,
+            )
         )
         victim.send("You are blinded by the searing acid!\n")
         handler_game.act("$n appears blinded by the acid.", victim, None, None, merc.TO_ROOM)

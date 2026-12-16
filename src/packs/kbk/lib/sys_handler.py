@@ -1,6 +1,7 @@
 """KBK's internal rules of handler.c, magic.c and skills.c that differ
 from stock's: saving throws and dispels, a skill's value and its learning,
-the weapon specializations, a joined affect's duration and who sleeps.
+the weapon specializations, who may kill whom (can_pk), a joined affect's
+duration and who sleeps.
 Shared code of the pack (README, "Shared code"): get it with
 ``api.pack_module("kbk/lib/sys_handler.py")`` inside the function that uses
 it. It registers nothing and keeps no state. hooks/sys_handler.py makes the
@@ -19,10 +20,12 @@ if TYPE_CHECKING:
     import types
 
     from rom24.handler_game import AFFECT_DATA
+    from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.living import Living
 
 logger = logging.getLogger(__name__)
+
 
 def _state() -> types.ModuleType:
     return registry.module_of("kbk/lib/state.py")
@@ -303,7 +306,69 @@ def check_improve(ch: Living, sn: str, success: bool, multiplier: int) -> None:
                 ch.send("You learn from your mistakes, and your %s skill improves!\n" % skill.name)
 
 
-# --- affects (handler.c affect_join, affect_to_char) ------------------------------------
+# --- who may kill whom (handler.c can_pk) ------------------------------------------------
+
+MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
+
+
+def can_pk(ch: Living, victim: Living | None) -> bool:
+    """KBK handler.c can_pk 1089-1108, where the pack's permanent ghost counts
+    as a ghost too. No one (KBK would read NULL) is no one to kill."""
+    if victim is None:
+        return False
+    if ch is victim:
+        return True
+    state = _state()
+    if ch.is_npc() or victim.is_npc() or state.is_ghost(ch) or state.is_ghost(victim):
+        return False
+    if ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK:
+        return False
+    return not state.is_newbie(victim) and not state.is_newbie(ch)
+
+
+def attack_lookup(word: str) -> int:
+    """KBK handler.c attack_lookup 217-228: the first attack whose name
+    ``word`` starts; 0 for none."""
+    for number, attack in const.attack_table.items():
+        if attack.name and attack.name.lower().startswith(word.lower()):
+            return number
+    return 0
+
+
+# --- affects (handler.c init_affect, affect_join, affect_to_char) -------------------------
+
+
+def init_affect(
+    sn: str | int,
+    level: int = 0,
+    duration: int = 0,
+    location: int = merc.APPLY_NONE,
+    modifier: int = 0,
+    bitvector: int = 0,
+    where: int = merc.TO_AFFECTS,
+    aftype: int = 0,
+    msg: str = "",
+    owner: str = "",
+    name: str = "",
+    strippable: bool = True,
+) -> AFFECT_DATA:
+    """KBK handler.c init_affect 1198-1217 and the fields KBK's code then sets:
+    an affect of ``sn`` with KBK's own aftype (state.AFT_SPELL, 0, unless
+    given), affect_list_msg (``msg``, what `affects` says it does), owner_name
+    (``owner``), name (what `affects` calls it) and strippable. Give it with
+    ``ch.affect_add(af)``, KBK's affect_to_char."""
+    af = handler_game.AFFECT_DATA(
+        where=where, type=sn, level=level, duration=duration, location=location, modifier=modifier, bitvector=bitvector
+    )
+    held = _state().affect(af)
+    held.aftype, held.affect_list_msg, held.owner_name = aftype, msg, owner
+    held.name, held.strippable = name, strippable
+    return af
+
+
+def is_affected_obj(obj: Items, sn: str) -> bool:
+    """KBK handler.c is_affected_obj 1730-1741."""
+    return any(paf.type == sn for paf in obj.affected)
 
 
 def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA) -> int:

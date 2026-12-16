@@ -66,58 +66,8 @@ def _fight() -> types.ModuleType:
     return api.pack_module("kbk/lib/fight.py")
 
 
-def _helpers() -> types.ModuleType:
-    return api.pack_module("kbk/lib/skills_fight_helpers.py")
-
-
-def ghost_refused(ch: Living) -> bool:
-    """A permanent ghost has no part in cabals: it is told so."""
-    if _cabals().is_ghost(ch):
-        ch.send(_cabals().GHOST_REFUSAL + "\n")
-        return True
-    return False
-
-
-def _wait(ch: Living, pulses: int) -> None:
-    """KBK WAIT_STATE (tracerah.c 618)."""
-    _helpers().wait_state(ch, pulses)
-
-
-def _affect(
-    ch: Living,
-    sn: str,
-    level: int,
-    duration: int,
-    *,
-    location: int = merc.APPLY_NONE,
-    modifier: int = 0,
-    msg: str = "",
-    owner: str = "",
-) -> None:
-    """KBK init_affect, an AFT_POWER affect of ``sn`` given to ``ch``."""
-    af = api.pack_module("kbk/lib/spells_magicB_helpers.py").affect(
-        sn, level, duration, location=location, modifier=modifier, aftype=_state().AFT_POWER, msg=msg, owner=owner
-    )
-    ch.affect_add(af)
-
-
 def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: one who types a command is somewhere
-
-
-def _move(ch: Living, to: Room) -> None:
-    """KBK char_from_room, char_to_room."""
-    _room(ch).get(ch)
-    to.put(ch)
-
-
-def _room_at(vnum: int) -> Room | None:
-    ids = instance.instances_by_room.get(vnum)
-    return instance.rooms[ids[0]] if ids else None
-
-
-def _people(room: Room) -> list[Living]:
-    return cast("list[Living]", _cabals().in_room(room))
 
 
 # --- the Enforcers ---------------------------------------------------------------------
@@ -135,7 +85,7 @@ def do_wanted(ctx: api.CommandCtx) -> None:
     if _cabals().of(ch) != "enforcer" and not ch.is_immortal():
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if status == "yes":
         wanted = True
@@ -174,14 +124,15 @@ def do_wanted(ctx: api.CommandCtx) -> None:
 @api.command("shackles", pos=merc.POS_FIGHTING)
 def do_shackles(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_shackles 156-235: barbed shackles on a criminal."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     if state.skill(ch, "shackles") == 0 and not (ch.is_npc() and state.mob_vnum(ch) == MOB_VNUM_STALKER):
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "enforcer", True):
+    if _cabals().cabal_down(ch, "enforcer", True):
         return
     arg = ctx.word()
     if not arg:
@@ -191,7 +142,7 @@ def do_shackles(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("They aren't here.\n")
         return
-    if _cabals().is_ghost(victim):
+    if state.is_permanent_ghost(victim):
         ch.send("But they're a ghost!\n")
         return
     if victim.is_affected("bloody shackles"):
@@ -211,7 +162,11 @@ def do_shackles(ctx: api.CommandCtx) -> None:
         (merc.APPLY_HITROLL, -5),
         (state.APPLY_ATTACK_MOD, -2),
     ):
-        _affect(victim, "bloody shackles", ch.level, 6, location=location, modifier=modifier)
+        victim.affect_add(
+            handler.init_affect(
+                "bloody shackles", ch.level, 6, location=location, modifier=modifier, aftype=_state().AFT_POWER,
+            )
+        )
     handler_game.act("You clasp barbed shackles onto $N wrists.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n clasps barbed shackles onto $N wrists.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(
@@ -247,15 +202,15 @@ def do_hacksaw(ctx: api.CommandCtx) -> None:
         handler_game.act("$n releases $N's legs by sawing off the shackles.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n releases your legs by sawing off the shackles.", ch, None, victim, merc.TO_VICT)
         victim.affect_strip("shackles")
-        _wait(ch, PULSE * 2)
-        _wait(victim, PULSE)
+        state.wait_state(ch, PULSE * 2)
+        state.wait_state(victim, PULSE)
         state.improve(ch, "hacksaw", True, 1)
         return
     handler_game.act("You attempt to saw off $N's shackles, and fail.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n attempts to saw off $N's shackles, and fails.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n attempts to saw off your shackles, and fails.", ch, None, victim, merc.TO_VICT)
-    _wait(ch, PULSE * 2)
-    _wait(victim, PULSE * 2)
+    state.wait_state(ch, PULSE * 2)
+    state.wait_state(victim, PULSE * 2)
     state.improve(ch, "hacksaw", False, 4)
 
 
@@ -266,14 +221,16 @@ def do_hacksaw(ctx: api.CommandCtx) -> None:
 def do_disperse(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_disperse 237-322: each player in the room goes to a
     random room. KBK's check_improve after each failure's return never runs."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     if state.skill(ch, "disperse") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "outlaw", True):
+    if _cabals().cabal_down(ch, "outlaw", True):
         return
     if ch.is_affected("disperse"):
         ch.send("This power was used too recently.\n")
@@ -290,23 +247,24 @@ def do_disperse(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > chance:
         ch.send("You failed.\n")
         return
-    progs = api.pack_module("kbk/lib/progs_helpers.py")
-    for vch in _people(room):
+    for vch in state.people(room):
         if vch.is_npc():
             continue
         while True:
-            to = progs.random_room(vch)
+            to = world.random_room(vch)
             if not to.room_flags & RoomFlag.NO_RECALL:
                 break
         vch.send("The world spins around you and you find yourself somewhere else!\n")
         handler_game.act("$n disappears!", vch, None, None, merc.TO_ROOM)
-        _move(vch, to)
+        state.move(vch, to)
         handler_game.act("$n appears!", vch, None, None, merc.TO_ROOM)
         vch.do_look("auto")
     ch.mana -= ch.level * 2
     state.improve(ch, "disperse", True, 1)
-    _affect(ch, "disperse", ch.level, 15, msg="prevents usage of disperse")
-    _wait(ch, PULSE * 2)
+    ch.affect_add(
+        handler.init_affect("disperse", ch.level, 15, aftype=_state().AFT_POWER, msg="prevents usage of disperse")
+    )
+    state.wait_state(ch, PULSE * 2)
 
 
 # --- the Sylvan ------------------------------------------------------------------------
@@ -320,7 +278,7 @@ def do_chameleon(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "chameleon") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("faerie fog") or ch.is_affected("faerie fire"):
         ch.send("You stand out too much to blend with your surroundings.\n")
@@ -334,21 +292,23 @@ def do_chameleon(ctx: api.CommandCtx) -> None:
     ch.send("You change color to blend with your surroundings.\n")
     ch.affected_by |= AffectFlag(CAMOUFLAGE)
     state.improve(ch, "chameleon", True, 1)
-    _wait(ch, 12)
+    state.wait_state(ch, 12)
 
 
 @api.command("insectswarm", pos=merc.POS_STANDING, show=1)
 def do_insectswarm(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_insectswarm 2329-2416: a swarm of insects on a foe,
     in the wilds. KBK sums a chance it never reads; the roll is the skill's."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     arg = ctx.word()
     chance = state.skill(ch, "insectswarm")
-    if chance == 0 or (not ch.is_npc() and ch.level < _helpers().skill_level(ch, "insectswarm")):
+    if chance == 0 or (not ch.is_npc() and ch.level < state.skill_level(ch, "insectswarm")):
         ch.send("You don't know how to do that.\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if not arg:
         ch.send("Call insects on who?\n")
@@ -368,22 +328,24 @@ def do_insectswarm(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if not api.pack_module("kbk/commands/cmds_world_move2.py").is_in_wilderness(ch):
+    if not api.pack_module("kbk/lib/sys_world.py").in_wilderness(ch):
         ch.send("You must be in more of a wilderness area to call insects.\n")
         return
     if game_utils.number_percent() < state.skill(ch, "insectswarm") - 15:
-        _helpers().myell(victim, "Help! %s is calling down insects on me!" % state_checks.PERS(ch, victim))
-        _wait(ch, PULSE)
+        extra.myell(victim, "Help! %s is calling down insects on me!" % state_checks.PERS(ch, victim))
+        state.wait_state(ch, PULSE)
         ch.mana -= 50
-        _affect(
-            victim, "insectswarm", ch.level, ch.level // 6,
-            location=merc.APPLY_DEX, modifier=-3, owner=state.original_name(ch),
+        victim.affect_add(
+            handler.init_affect(
+                "insectswarm", ch.level, ch.level // 6, location=merc.APPLY_DEX, modifier=-3, aftype=_state().AFT_POWER,
+                owner=state.original_name(ch),
+            )
         )
         victim.send("You frantically wave your arms as a cloud of insects descends upon you.\n")
         handler_game.act("$n waves $s arms as a cloud of insects descends upon $m.", victim, None, None, merc.TO_ROOM)
         state.improve(ch, "insectswarm", True, 1)
         return
-    _wait(ch, PULSE)
+    state.wait_state(ch, PULSE)
     ch.mana -= 25
     ch.send("You fail to call down insects.\n")
     state.improve(ch, "insectswarm", False, 1)
@@ -395,12 +357,13 @@ def do_insectswarm(ctx: api.CommandCtx) -> None:
 @api.command("dragonsword", pos=merc.POS_STANDING)
 def do_dragonsword(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_dragonsword 324-382: a golden weapon, one of seven names."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     if state.skill(ch, "dragonsword") == 0:
         ch.send("You don't know how to forge golden weapons.\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("dragonsword"):
         ch.send("You're not up to forging another dragonsword yet.\n")
@@ -408,7 +371,9 @@ def do_dragonsword(ctx: api.CommandCtx) -> None:
     sword = object_creator.create_item(instance.item_templates[OBJ_VNUM_DRAGONSWORD], 0)
     ch.put(sword)
     sword.short_descr = DRAGONSWORDS[game_utils.number_range(0, 6)]
-    _affect(ch, "dragonsword", 51, 40, msg="prevents usage of dragonsword")
+    ch.affect_add(
+        handler.init_affect("dragonsword", 51, 40, aftype=_state().AFT_POWER, msg="prevents usage of dragonsword")
+    )
     handler_game.act("$n forges a golden weapon!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You forge a golden weapon!", ch, None, None, merc.TO_CHAR)
     state.improve(ch, "dragonsword", True, 3)
@@ -417,19 +382,22 @@ def do_dragonsword(ctx: api.CommandCtx) -> None:
 @api.command("dragonplate", pos=merc.POS_STANDING)
 def do_dragonplate(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_dragonplate 384-416."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     if state.skill(ch, "dragonplate") == 0:
         ch.send("You don't know how to forge a dragonplate.\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("dragonplate"):
         ch.send("You're not up to forging another dragonplate yet.\n")
         return
     plate = object_creator.create_item(instance.item_templates[OBJ_VNUM_DRAGONPLATE], 0)
     ch.put(plate)
-    _affect(ch, "dragonplate", 51, 40, msg="prevents usage of dragonplate")
+    ch.affect_add(
+        handler.init_affect("dragonplate", 51, 40, aftype=_state().AFT_POWER, msg="prevents usage of dragonplate")
+    )
     handler_game.act("$n forges a golden dragonplate!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You forge a golden dragonplate!", ch, None, None, merc.TO_CHAR)
     state.improve(ch, "dragonplate", True, 4)
@@ -440,12 +408,13 @@ def do_dragonarmor(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_dragonarmor 2066-2275: a piece of dragonscale armor
     of one's level, which lasts 24 hours. As in KBK, it is worn but cannot be
     picked up again once dropped (its wear flags are only the place)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     if state.skill(ch, "dragonarmor") == 0:
         ch.send("You don't know how to forge dragonarmor.\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("dragonarmor"):
         ch.send("You're not up to forging more dragonarmor yet.\n")
@@ -480,23 +449,27 @@ def do_dragonarmor(ctx: api.CommandCtx) -> None:
     ch.put(obj)
     handler_game.act("You forge $p from gleaming dragonscales!", ch, obj, None, merc.TO_CHAR)
     handler_game.act("$n forges $p from gleaming dragonscales!", ch, obj, None, merc.TO_ROOM)
-    _affect(ch, "dragonarmor", 51, 40, msg="prevents usage of dragonarmor")
+    ch.affect_add(
+        handler.init_affect("dragonarmor", 51, 40, aftype=_state().AFT_POWER, msg="prevents usage of dragonarmor")
+    )
     state.improve(ch, "dragonarmor", True, 4)
-    _wait(ch, PULSE)
+    state.wait_state(ch, PULSE)
 
 
 @api.command("honorable", pos=merc.POS_STANDING)
 def do_honorable_combat(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_honorable_combat 418-535: the Light takes both to
     the dueling room (4510), with up to three of the victim's zombies."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     if state.skill(ch, "honorable combat") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "knight", True):
+    if _cabals().cabal_down(ch, "knight", True):
         return
     if ch.is_affected("honorable combat"):
         ch.send("You don't feel up to challenging someone to honorable combat yet.\n")
@@ -515,8 +488,8 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
     if victim.is_affected("honorable combat"):
         ch.send("They cannot yet be called away again to honorable combat.\n")
         return
-    arena = cast("Room", _room_at(ROOM_FORCE_DUEL))  # Room: knightcastle's dueling room is in the pack
-    if any(not vch.is_npc() and not vch.is_immortal() for vch in _people(arena)):
+    arena = cast("Room", state.room(ROOM_FORCE_DUEL))  # Room: knightcastle's dueling room is in the pack
+    if any(not vch.is_npc() and not vch.is_immortal() for vch in state.people(arena)):
         ch.send("The arena is in use!\n")
         return
     if game_utils.number_percent() > state.skill(ch, "honorable combat") * 0.75:
@@ -524,7 +497,7 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
         handler_game.act("You failed to call $N away to honorable combat.\n", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n tries to call upon the Light to take you away to fight to the death, but fails!\n", ch, None, victim, merc.TO_VICT)
         ch.mana -= 200
-        _wait(ch, PULSE * 3)
+        state.wait_state(ch, PULSE * 3)
         _fight().multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         return
     pronoun = "her" if ch.sex == merc.SEX_FEMALE else "him"
@@ -532,7 +505,7 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
         cry = "Help! %s is calling me away to duel %s!" % (state_checks.PERS(ch, victim), pronoun)
     else:
         cry = "Help! %s is forcing me to duel %s!" % (state_checks.PERS(ch, victim), pronoun)
-    _helpers().myell(victim, cry)
+    extra.myell(victim, cry)
     handler_game.act("$n calls upon the Light to take $N away to duel to the death!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n calls upon the Light to take you away to duel to the death!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You call upon the Light to take $N away to duel to the death!", ch, None, victim, merc.TO_CHAR)
@@ -542,16 +515,20 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
         state.char(ch).old_room = here.vnum
     state.char(victim).old_room = here.vnum
     zombies = 0
-    for zombie in _people(_room(victim)):
+    for zombie in state.people(_room(victim)):
         if zombie.is_npc() and zombie.affected_by & AffectFlag.CHARM and state.mob_vnum(zombie) == MOB_VNUM_ZOMBIE and zombies < 3:
-            _move(zombie, arena)
+            state.move(zombie, arena)
             zombies += 1
-    _move(ch, arena)
-    _move(victim, arena)
+    state.move(ch, arena)
+    state.move(victim, arena)
     ch.mana -= 200
     victim.hit = victim.max_hit
     victim.do_look("auto")
     ch.do_look("auto")
     _fight().multi_hit(victim, ch, merc.TYPE_UNDEFINED)
-    _wait(ch, PULSE)
-    _affect(ch, "honorable combat", ch.level, 24, msg="prevents usage of honorable combat")
+    state.wait_state(ch, PULSE)
+    ch.affect_add(
+        handler.init_affect(
+            "honorable combat", ch.level, 24, aftype=_state().AFT_POWER, msg="prevents usage of honorable combat",
+        )
+    )

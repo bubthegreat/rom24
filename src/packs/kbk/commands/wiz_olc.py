@@ -25,9 +25,8 @@ from rom24.flags import RoomFlag
 
 if TYPE_CHECKING:
     from rom24.living import Living
-    from rom24.world_classes import Area, Reset
+    from rom24.world_classes import Reset
 
-CABAL_LEADER = 5  # KBK merc.h 768
 MAX_VNUM = 99999  # KBK merc.h 202
 WEAR_NONE = -1  # KBK merc.h 1931
 # KBK tables.c wear_loc_strings 672-694, by KBK's WEAR_* number.
@@ -120,24 +119,20 @@ def do_progset(ctx: api.CommandCtx) -> None:
 # --- alist ---------------------------------------------------------------------------------------
 
 
-def _areas() -> list[Area]:
-    """KBK's area_first list: the live areas, in the order they were loaded."""
-    return list(instance.areas.values())
-
-
 @api.command("alist", pos=merc.POS_DEAD, level=53)
 def do_alist(ctx: api.CommandCtx) -> None:
     """KBK olc.c do_alist 1467-1494: each area, its vnums, file, security
     and builders (KBK's area section). KBK's interp.c lists alist at L3
     and at 53; its interpret tests the level as it looks for a row, so one
     of 53 finds the second: 53."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     ch = ctx.ch
     if ctx.arg.lower() == "free":
         _alist_free(ctx)
         return
     result = "[%3s] [%-27s] (%-5s-%5s) [%-10s] %3s [%-10s]\n" % (
         "Num", "Area Name", "lvnum", "uvnum", "Filename", "Sec", "Builders")
-    for area in _areas():
+    for area in wiz.areas():
         held = area.packs["kbk"]
         result += "[%3d] %-29.29s (%-5d-%5d) %-12.12s [%d] [%-10.10s]\n" % (
             area.index, area.name, area.min_vnum, area.max_vnum, area.file_name, held.security, held.builders)
@@ -147,7 +142,8 @@ def do_alist(ctx: api.CommandCtx) -> None:
 def _alist_free(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c show_alist_free 8125-8166: the vnums no area has, from
     the lowest. KBK sorts by min_vnum, highest first (compare_area)."""
-    areas = sorted(_areas(), key=lambda area: area.min_vnum, reverse=True)
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
+    areas = sorted(wiz.areas(), key=lambda area: area.min_vnum, reverse=True)
     out = "[%-5s-%5s] %-5s\n------------- -----\n" % ("lvnum", "uvnum", "Total")
     for i in range(len(areas) - 1, 0, -1):
         if areas[i].max_vnum + 1 != areas[i - 1].min_vnum:
@@ -173,8 +169,9 @@ def room_resets(vnum: int) -> list[Reset]:
     the room of the last M, P to that of the last O (or of the last G or
     E's mob). A door's reset goes to no room. The engine keeps them by
     area; this gives a room's, in KBK's order."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     found: list[Reset] = []
-    for area in _areas():
+    for area in wiz.areas():
         last_room = last_obj = 0
         for reset in area.reset_list:
             if reset.command == "M":
@@ -328,7 +325,7 @@ def do_cabalstat(ctx: api.CommandCtx) -> None:
                 return
             cabal = own
         else:
-            cabal = api.pack_module("kbk/lib/extra_helpers.py").cabal_lookup(arg)
+            cabal = api.pack_module("kbk/lib/cabals_helpers.py").lookup(arg)
             if not cabal:
                 ch.send("No such cabal.\n")
                 return
@@ -336,7 +333,7 @@ def do_cabalstat(ctx: api.CommandCtx) -> None:
         if not own:
             ch.send("You aren't in a cabal.\n")
             return
-        if state.char(ch).induct != CABAL_LEADER:
+        if not api.pack_module("kbk/lib/cabals_helpers.py").is_leader(ch):
             ch.send("You aren't the leader of your cabal.\n")
             return
         cabal = own

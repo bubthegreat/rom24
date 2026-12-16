@@ -3,7 +3,7 @@ guardians of the cabals and their items, a healing object, a paladin.
 
 A character's cabal is kept (sections.py ``cabal``), so the guardians know
 their own; they speak on the cabal channel ``cb``. Where the cabal items are
-is saved at each move, and the boot puts them back (lib/progs2_helpers.py
+is saved at each move, and the boot puts them back (lib/cabals_helpers.py
 save_cabal_items, load_cabal_items)."""
 
 from __future__ import annotations
@@ -48,17 +48,11 @@ def _kbk() -> ModuleType:
 
 
 def _cabals() -> ModuleType:
-    """The cabals' tables and helpers (lib/progs2_helpers.py), as loaded now."""
-    return api.pack_module("kbk/lib/progs2_helpers.py")
+    return api.pack_module("kbk/lib/cabals_helpers.py")
 
 
 def _state() -> ModuleType:
     return api.pack_module("kbk/lib/state.py")
-
-
-def _carried(ch: Living) -> list[Items]:
-    """What one carries, as its list is now (KBK walks next_content)."""
-    return [instance.items[number] for number in ch.inventory[:] if number in instance.items]
 
 
 def _leader(ch: Living) -> Living:
@@ -80,8 +74,8 @@ def greet_prog_outer_guardian(ctx: Ctx) -> None:
     if ch.is_npc() or ch.invis_level > merc.LEVEL_HERO - 1:
         return
     cabals = _cabals()
-    if cabals.cabal(mob) == cabals.cabal(ch) and cabals.cabal(ch) in cabals.CABALS:
-        _kbk().command(mob, "say", cabals.ENTRY_GREETINGS[cabals.CABALS.index(cabals.cabal(ch))])
+    if cabals.of(mob) == cabals.of(ch):
+        _kbk().command(mob, "say", cabals.MESSAGES[cabals.number(cabals.of(ch))][2])
 
 
 def attack_prog_outer_guardian(ctx: Ctx) -> None:
@@ -92,7 +86,7 @@ def attack_prog_outer_guardian(ctx: Ctx) -> None:
     if attacker.is_npc():
         return
     buf = "Intruder! Intruder! %s is raiding the cabal!" % _state().original_name(attacker)
-    if _kbk().is_ghost(attacker):
+    if _state().is_ghost(attacker):
         _kbk().command(mob, "say", "Ghosts aren't allowed in here!")
         attacker.hit = int(attacker.max_hit * 0.75)
         _state().char(attacker).ghost_timer = 0
@@ -105,7 +99,7 @@ def greet_prog_inner_guardian(ctx: Ctx) -> None:
     if ch.is_npc() or ch.is_immortal():
         return
     cabals = _cabals()
-    if cabals.cabal(ch) == cabals.cabal(mob):
+    if cabals.of(ch) == cabals.of(mob):
         return
     _kbk().command(mob, "cb", "Intruder! Intruder! %s is raiding the cabal!" % _state().original_name(ch))
     fight.multi_hit(mob, ch, merc.TYPE_UNDEFINED)
@@ -119,17 +113,17 @@ def death_prog_outer_guardian(ctx: Ctx) -> bool:
     earns 3 quest credits."""
     mob, killer = cast("Npc", ctx.mob), cast("Living", ctx.actor)
     cabals = _cabals()
-    inner = cabals.cabal_guardian(cabals.cabal(mob))
+    inner = cabals.guardian(cabals.of(mob))
     _kbk().command(mob, "cb", "Alas, my life has come to an end.")
     if inner is None:
         return False
-    for obj in _carried(inner):
+    for obj in _state().carrying(inner):
         if not cabals.is_cabal_item(obj):
             continue
         killer = _leader(killer)
-        home = cabals.object_cabal(obj)
-        if home == cabals.cabal(killer) and cabals.cabal(mob) != cabals.cabal(killer):
-            guardian = cabals.cabal_guardian(home)
+        home = cabals.of(obj)
+        if home == cabals.of(killer) and cabals.of(mob) != cabals.of(killer):
+            guardian = cabals.guardian(home)
             if guardian is not None:
                 buf = "As %s falls, %s returns to %s!" % (mob.short_descr, obj.short_descr, guardian.short_descr)
                 for wch in reversed(list(instance.characters.values())):
@@ -149,13 +143,13 @@ def death_prog_inner_guardian(ctx: Ctx) -> bool:
     mob, killer = cast("Npc", ctx.mob), cast("Living", ctx.actor)
     cabals = _cabals()
     _kbk().command(mob, "cb", "Alas, my life has come to an end.")
-    for obj in _carried(mob):
+    for obj in _state().carrying(mob):
         found = False
         if not cabals.is_cabal_item(obj):
             continue
-        home = cabals.object_cabal(obj)
-        if home != cabals.cabal(mob):
-            guardian = cabals.cabal_guardian(home)
+        home = cabals.of(obj)
+        if home != cabals.of(mob):
+            guardian = cabals.guardian(home)
             if guardian is not None:
                 buf = "As %s falls, %s returns to %s!" % (mob.short_descr, obj.short_descr, guardian.short_descr)
                 _hand_over(obj, mob, guardian)
@@ -163,7 +157,7 @@ def death_prog_inner_guardian(ctx: Ctx) -> bool:
                 act(buf, mob, None, None, merc.TO_ALL)
                 cabals.cabal_shudder(home)
         cabals.save_cabal_items()
-        if home == cabals.cabal(mob) or not found:
+        if home == cabals.of(mob) or not found:
             killer = _leader(killer)
             act("As $N falls, $p appears in $n's hands!", killer, obj, mob, merc.TO_ROOM)
             act("As $N falls, $p appears in your hands!", killer, obj, mob, merc.TO_CHAR)
@@ -179,11 +173,11 @@ def move_prog_outer_guardian(ctx: Ctx) -> bool:
     if ch.is_immortal():
         return False
     cabals = _cabals()
-    if merc.dir_name.index(ctx.arg) != BLOCKED.get(cabals.cabal(mob), merc.DIR_WEST):
+    if merc.dir_name.index(ctx.arg) != BLOCKED.get(cabals.of(mob), merc.DIR_WEST):
         return False
     if ch.is_npc():
         return True
-    if cabals.cabal(mob) != cabals.cabal(ch):
+    if cabals.of(mob) != cabals.of(ch):
         act("$n moves to block $N.", mob, None, ch, merc.TO_NOTVICT)
         act("$n moves to block you.", mob, None, ch, merc.TO_VICT)
         return True
@@ -202,10 +196,10 @@ def give_prog_cabal_item(ctx: Ctx) -> bool:
     if to is None or not _state().cabal_guard(to):
         return False
     cabals = _cabals()
-    if cabals.cabal(frm) != cabals.cabal(to) and not frm.is_immortal():
+    if cabals.of(frm) != cabals.of(to) and not frm.is_immortal():
         _kbk().command(to, "say", "I want nothing from the likes of you.")
         return True
-    cabals.cabal_shudder(cabals.object_cabal(obj))
+    cabals.cabal_shudder(cabals.of(obj))
     _kbk().command(to, "cb", "%s has given me %s." % (_state().original_name(frm), obj.short_descr))
     _hand_over(obj, frm, to)
     cabals.save_cabal_items()
@@ -215,7 +209,7 @@ def give_prog_cabal_item(ctx: Ctx) -> bool:
 def fight_prog_cure_critical(ctx: Ctx) -> None:
     """KBK iprog.c 710-720."""
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
-    if _cabals().cabal(ch) == "rager":
+    if _cabals().of(ch) == "rager":
         return
     if game_utils.number_percent() < 8 and _kbk().is_worn(obj):
         act("$n's $p glows bright blue!", ch, obj, None, merc.TO_ROOM)

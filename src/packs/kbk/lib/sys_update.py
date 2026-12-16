@@ -1,8 +1,5 @@
 """KBK's update.c: what happens at each tick, pulse and level, where it is
-not stock's. hooks/sys_update.py answers the engine's decisions with these.
-
-KBK's short ghost (char_data ghost, the hours after a death) is
-Player.ghost_timer (lib/sys_fight.py ghost_timer); ``_ghost`` reads it."""
+not stock's. hooks/sys_update.py answers the engine's decisions with these."""
 
 from __future__ import annotations
 
@@ -49,7 +46,6 @@ MOB_VNUM_STALKER = 2925  # KBK merc.h 861
 MOB_VNUM_APRAT = 2949  # KBK merc.h 857
 SECT_UNDERWATER = 12  # KBK merc.h 1866
 IMM_FIRE = 1 << 7  # KBK merc.h 1052, (H): KBK tests it among the off_flags
-EMPIRE_BLOOD = 2  # KBK merc.h 761
 DARKSHOUT_BAAL = 8  # KBK merc.h 1982
 # KBK tables.c 136-146 hometown_table: each hometown's pit (obj->value[4] of a corpse is the index).
 HOMETOWN_PIT = (0, 3010, 9603, 700, 20425, 1200)
@@ -88,22 +84,12 @@ def _fight() -> types.ModuleType:
 
 def _ghost(ch: Living) -> bool:
     """KBK ch->ghost > 0: a short ghost, the hours after a death (a mob is none)."""
-    return cast("int", api.pack_module("kbk/lib/sys_fight.py").ghost_timer(ch)) > 0
+    return cast("int", _state().ghost_timer(ch)) > 0
 
 
 def gone(ch: Living) -> bool:
     """Out of the game (a mob that died is extracted), or in no room."""
     return ch.instance_id not in instance.characters or ch.in_room is None
-
-
-def urange(low: int, value: int, high: int) -> int:
-    """C's URANGE."""
-    return low if value < low else high if value > high else value
-
-
-def _learned(ch: Living, name: str) -> int:
-    """KBK ch->pcdata->learned[sn]: a player's own percent; a mob has none."""
-    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else 0
 
 
 def _furniture(ch: Living) -> bool:
@@ -123,7 +109,7 @@ def _dark_dream(ch: Living, multiplier: int, gain: int) -> int:
 
 def _camp(ch: Living, gain: int) -> int:
     """KBK update.c 203-207 (and 340, 418): a camp doubles it, by the skill learned."""
-    if ch.is_affected("camp") and game_utils.number_percent() < _learned(ch, "camp"):
+    if ch.is_affected("camp") and game_utils.number_percent() < _state().learned(ch, "camp"):
         gain *= 2
     return gain
 
@@ -301,11 +287,6 @@ def update_race_aff(ch: Living) -> None:
         ch.affected_by |= _state().flag(api.AffectFlag, "waterbreathing")
 
 
-def _msg_off(name: str) -> str:
-    spell = const.skill_table.get(name)
-    return spell.msg_off if spell is not None else ""
-
-
 def healing_sleep_wakeup(ch: Living) -> None:
     """KBK update.c healing_sleep_wakeup 2252-2358: one who wakes from a
     healing sleep is rid of its maladies and whole. KBK sends each
@@ -315,14 +296,14 @@ def healing_sleep_wakeup(ch: Living) -> None:
         return
     for name in HEALING_SLEEP_CURES:
         if ch.is_affected(name):
-            ch.send(_msg_off(name))
+            ch.send(_state().msg_off(name))
             ch.affect_strip(name)
     if ch.is_affected("hellfire"):
-        ch.send(_msg_off("hellfire"))
+        ch.send(_state().msg_off("hellfire"))
     ch.affect_strip("hellfire")
     for name in ("confuse", "crossslice"):
         if ch.is_affected(name):
-            ch.send(_msg_off(name))
+            ch.send(_state().msg_off(name))
             ch.affect_strip(name)
     ch.hit, ch.mana, ch.move = ch.max_hit, ch.max_mana, ch.max_move
     ch.position = merc.POS_STANDING
@@ -409,17 +390,11 @@ def resurrect(ch: Living, paf: AFFECT_DATA) -> None:
 # --- the harm an affect does each tick ------------------------------------------------------
 
 
-def _owner(paf: AFFECT_DATA | None) -> Living | None:
-    if paf is None:
-        return None
-    return cast("Living | None", _state().by_name(_state().affect(paf).owner_name))  # state.by_name's answer
-
-
 def _hurt(ch: Living, paf: AFFECT_DATA | None, dam: int, dt: int | str, dam_type: int, noun: str, plural: bool, possessive: bool) -> None:
     """KBK's way of each tick's harm: by the affect's owner when it is in the
     game (a kill counts for it), else by the bearer itself."""
     fight_lib = _fight()
-    owner = _owner(paf)
+    owner = _state().owner(paf)
     by, affect = (owner, paf) if owner is not None else (ch, None)
     fight_lib.damage_newer(
         by, ch, dam, dt, dam_type, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD, fight_lib.HIT_NOMULT,
@@ -580,17 +555,17 @@ def tick_harms(ch: Living) -> str:
         _bloodthirst_ends(ch)
     rot = state_checks.affect_find(ch.affected, "rot")
     if rot is not None:
-        if not handler_magic.saves_spell(urange(52, rot.level + 2, 56), ch, merc.DAM_DISEASE):
+        if not handler_magic.saves_spell(state.urange(52, rot.level + 2, 56), ch, merc.DAM_DISEASE):
             rot.modifier -= 1
             ch.mod_stat[merc.STAT_CON] -= 1
-        dam = urange(1, -rot.modifier * 10, 110)
+        dam = state.urange(1, -rot.modifier * 10, 110)
         _hurt(ch, rot, dam, "rot", merc.DAM_DISEASE, "decomposition", plural, mine)
         if gone(ch):
             return "next"
         if ch.stat(merc.STAT_CON) <= 3:
             _act("$n's decomposing body gives out on $m.", ch, merc.TO_ROOM)
             ch.send("Your decomposing body gives out on you.\n")
-            fight_lib.raw_kill(_owner(rot) or ch, ch)
+            fight_lib.raw_kill(state.owner(rot) or ch, ch)
             return "next"
     swarm = state_checks.affect_find(ch.affected, "insectswarm")
     if swarm is not None:
@@ -674,7 +649,7 @@ def drowning(ch: Living) -> bool:
             _act(line[0], ch, merc.TO_ROOM)
             ch.send(line[1] + "\n")
         if level == 10:
-            _fight().raw_kill(ch, ch)  # KBK raw_kill_new(ch, ch, no death cry, a look): the pack's has the cry
+            _fight().raw_kill(ch, ch, cry=False)
             ch.affect_strip("drowning")
     if gone(ch):
         return False
@@ -739,7 +714,7 @@ def _affects_pass(ch: Living) -> None:
             and ch.in_room is master.in_room
         ):
             name = ch.short_descr if ch.is_npc() else ch.name
-            api.pack_module("kbk/lib/skills_fight_helpers.py").myell(master, "Help! I'm being attacked by %s!" % name)
+            api.pack_module("kbk/lib/extra_helpers.py").myell(master, "Help! I'm being attacked by %s!" % name)
             fight.multi_hit(ch, master, merc.TYPE_UNDEFINED)
 
 
@@ -795,6 +770,7 @@ def _player_hour(ch: Living) -> None:
 def character_tick(ch: Living) -> str:
     """KBK update.c char_update 811-1376, for one character. "stop": the
     tick ends here for all (KBK's return); "next": on to the next one."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     held = _state().char(ch)
     if held.pause > 0:
         held.pause -= 1
@@ -819,7 +795,7 @@ def character_tick(ch: Living) -> str:
         return harm
     if ch.is_pc and held.newbie:
         hours = game_utils.c_div(cast("Pc", ch).played + int(merc.current_time - cast("Pc", ch).logon), 3600)
-        if hours > 2 or held.cabal or held.empire >= EMPIRE_BLOOD:
+        if hours > 2 or held.cabal or held.empire >= cabals.EMPIRE_BLOOD:
             held.newbie = False
             ch.send("You are no longer a newbie.\n")
             held.ghost_timer = 0
@@ -863,21 +839,10 @@ def char_update() -> None:
 # --- obj_update ------------------------------------------------------------------------------
 
 
-def _carried_by(obj: Items) -> Living | None:
-    """C's obj->carried_by: the one who holds it itself, not in a bag."""
-    env = obj.environment
-    return cast("Living", env) if env is not None and env.is_living else None
-
-
 def _lies_in(obj: Items) -> Room | None:
     """C's obj->in_room: the room it lies in itself."""
     env = obj.environment
     return cast("Room", env) if env is not None and env.is_room else None
-
-
-def _in_obj(obj: Items) -> Items | None:
-    env = obj.environment
-    return cast("Items", env) if env is not None and env.is_item else None
 
 
 def _first(room: Room) -> Living | None:
@@ -896,7 +861,7 @@ def _object_affects(obj: Items) -> None:
         elif paf.duration == 0:
             spell = const.skill_table.get(cast("str", paf.type))
             if update._tells_wear_off(affected, i) and spell is not None and spell.msg_obj:
-                holder = _carried_by(obj)
+                holder = _state().holder(obj)
                 if holder is not None:
                     handler_game.act(spell.msg_obj, holder, obj, None, merc.TO_CHAR)
                 room = _lies_in(obj)
@@ -911,22 +876,21 @@ def _explodes(obj: Items, holder: Living) -> None:
     state = _state()
     holder.send("%s suddenly ignites and explodes into a million fragments!\n" % obj.short_descr)
     handler_game.act("$n's $p suddenly ignites and explodes into a million fragments!", holder, obj, None, merc.TO_ROOM)
-    if holder.is_pc and state.char(holder).newbie or _ghost(holder):
+    if state.is_newbie(holder) or _ghost(holder):
         holder.send("The gods protect you from harm.\n")
         return
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if game_utils.number_percent() <= 20:
-        af = handler_game.AFFECT_DATA(type="critical strike", duration=5, level=5)
-        held = state.affect(af)
-        held.name, held.affect_list_msg, held.aftype = "fragmentation wounds", "induces uncontrollable bleeding", state.AFT_SKILL
-        holder.affect_add(af)
+        holder.affect_add(handler.init_affect(
+            "critical strike", 5, 5, aftype=state.AFT_SKILL, name="fragmentation wounds",
+            msg="induces uncontrollable bleeding",
+        ))
         holder.send("Fragments of the explosive pierce deep into your flesh!\n")
     if game_utils.number_percent() <= 20:
-        af = handler_game.AFFECT_DATA(type="deafen", duration=2, level=50)
-        held = state.affect(af)
-        held.name = "explosive deafening"
-        held.affect_list_msg = "prevents casting and induces a deafened state"
-        held.aftype = state.AFT_SKILL
-        holder.affect_add(af)
+        holder.affect_add(handler.init_affect(
+            "deafen", 50, 2, aftype=state.AFT_SKILL, name="explosive deafening",
+            msg="prevents casting and induces a deafened state",
+        ))
         holder.send("Everything goes silent as the loud explosion consumes your hearing.\n")
     dam = (obj.level * game_utils.c_div(obj.level, 2) + 3) * 19
     owner = state.by_name(obj.owner or "")
@@ -950,14 +914,14 @@ _DECAY = {
 def _cabal_item(obj: Items, message: str) -> bool:
     """KBK update.c obj_update 1536-1556: a cabal's item does not decay; it
     goes back to its guardian. True: done with it."""
-    cabals = api.pack_module("kbk/lib/progs2_helpers.py")
-    if not cabals.is_cabal_item(obj):
+    kbk_cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if not kbk_cabals.is_cabal_item(obj):
         return False
-    holder = _carried_by(obj)
+    holder = _state().holder(obj)
     if holder is not None and holder.is_npc():
         obj.timer = 0
         return True
-    guardian = cabals.cabal_guardian(cabals.object_cabal(obj))
+    guardian = kbk_cabals.guardian(kbk_cabals.of(obj))
     if guardian is None:
         obj.timer = 15
         return True
@@ -1018,7 +982,7 @@ def _pc_corpse(obj: Items) -> bool:
 def object_tick(obj: Items) -> None:
     """KBK update.c obj_update 1407-1657, for one object."""
     _object_affects(obj)
-    holder = _carried_by(obj)
+    holder = _state().holder(obj)
     if obj.vnum == 77 and holder is not None and holder.fighting is None:
         obj.timer = 0
     if obj.timer <= 0:
@@ -1035,7 +999,7 @@ def object_tick(obj: Items) -> None:
     message = _DECAY.get(obj.item_type, "$p crumbles into dust.")
     if _cabal_item(obj, message):
         return
-    holder = _carried_by(obj)
+    holder = _state().holder(obj)
     room = _lies_in(obj)
     if holder is not None:
         if holder.is_npc() and cast("Npc", holder).pShop:
@@ -1171,13 +1135,6 @@ def mobile_update() -> None:
 # --- aggr_update -----------------------------------------------------------------------------
 
 
-def check_darkshout(ch: Living) -> int:
-    """KBK tracerah.c check_darkshout 1683-1698: the devil of one's darkshout
-    (the affect's modifier), or -1."""
-    paf = state_checks.affect_find(ch.affected, "darkshout")
-    return paf.modifier if paf is not None else -1
-
-
 def _murders(wch: Living, spare: Callable[[Living, Living], bool], line: str) -> None:
     """KBK update.c aggr_update 1774-1830: ``wch`` murders those in its room
     whom ``spare`` does not spare, while it does not fight."""
@@ -1213,7 +1170,7 @@ def aggr_update() -> None:
     """KBK update.c aggr_update 1758-1903: stock's, and before it, one in a
     bloodthirst, or one whom Baal's darkshout holds, murders those near it.
     An aggressive mob's charge may be stopped (check_chargeset)."""
-    chargeset = api.pack_module("kbk/lib/extra_helpers.py").check_chargeset
+    chargeset = api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset
     for wch in reversed(list(instance.characters.values())):
         with boundary.guard("kbk aggr_update", entity=wch, trips=False):
             _aggression(wch, chargeset)
@@ -1227,7 +1184,7 @@ def _aggression(wch: Living, chargeset: Callable[[Living, Living], bool]) -> Non
         _murders(wch, _bloodthirst_spares, "MORE BLOOD! MORE BLOOD! MOOORE BLOOOOOOD!!!\n")
     if wch.instance_id not in instance.characters or wch.in_room is None:
         return
-    if wch.is_awake() and check_darkshout(wch) == DARKSHOUT_BAAL and wch.fighting is None:
+    if wch.is_awake() and _fight().affect_modifier(wch, "darkshout", -1) == DARKSHOUT_BAAL and wch.fighting is None:
         _murders(wch, _baal_spares, "The unholy will of Baal reaches out and attacks %s!\n")
     if wch.instance_id not in instance.characters or wch.in_room is None:
         return
@@ -1308,7 +1265,7 @@ def track_update() -> None:
     The stalker goes to its prey's area by half a chance."""
     specials = api.pack_module("kbk/lib/specials_helpers.py")
     progs = api.pack_module("kbk/lib/progs_helpers.py")
-    yell = api.pack_module("kbk/lib/skills_fight_helpers.py").myell
+    yell = api.pack_module("kbk/lib/extra_helpers.py").myell
     for tch in reversed(list(instance.characters.values())):
         with boundary.guard("kbk track_update", entity=tch, trips=False):
             _tracks(tch, specials, progs, yell)

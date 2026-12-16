@@ -114,10 +114,10 @@ def text(ch):
 
 
 def spells(monkeypatch):
-    """What the progs cast by a spell's code (progs_helpers.spell): (name, level, victim)."""
+    """What the progs cast by a spell's code (lib/magic.py cast_spell): (name, level, victim)."""
     cast = []
-    helpers = api.pack_module("kbk/lib/progs_helpers.py")
-    monkeypatch.setattr(helpers, "spell", lambda name, level, ch, victim, target=0: cast.append((name, level, victim)))
+    magic = api.pack_module("kbk/lib/magic.py")
+    monkeypatch.setattr(magic, "cast_spell", lambda name, level, ch, victim, target=0: cast.append((name, level, victim)))
     return cast
 
 
@@ -784,26 +784,26 @@ def test_the_cabal_items_are_saved_and_come_back(booted_world, monkeypatch, tmp_
     KBK leaves nowhere; here it is not made."""
     from rom24 import object_creator, settings
 
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     monkeypatch.setattr(settings, "SYSTEM_DIR", str(tmp_path))
-    helpers = api.pack_module("kbk/lib/progs2_helpers.py")
     temple = instance.rooms[instance.instances_by_room[3001][0]]
     guardian = spawn_mob(3800, temple)  # the Ancients' inner guardian
     guarded = object_creator.create_item(instance.item_templates[3801], 0)
     guardian.put(guarded)
     loose = object_creator.create_item(instance.item_templates[4502], 0)
     temple.put(loose)
-    helpers.save_cabal_items()
+    cabals.save_cabal_items()
     text = (tmp_path / "citems.txt").read_text()
     assert text.endswith("-1") and "1 3800\n" in text and "2 0\n" in text
     guarded.extract()
     loose.extract()
     (tmp_path / "citems.txt").write_text("1 3800\n2 0\n-1")
     before = {vnum: sum(1 for item in instance.items.values() if item.vnum == vnum) for vnum in (3801, 4502)}
-    helpers.load_cabal_items()
+    cabals.load_cabal_items()
     holders = [ch for ch in instance.characters.values() if ch.is_npc() and ch.vnum == 3800]
     oldest = holders[0]
     assert any(instance.items[i].vnum == 3801 for i in oldest.inventory)
-    knights = [ch for ch in instance.characters.values() if ch.is_npc() and helpers.cabal(ch) == "knight"
+    knights = [ch for ch in instance.characters.values() if ch.is_npc() and cabals.of(ch) == "knight"
                and api.pack_module("kbk/lib/state.py").cabal_guard(ch)]
     after = sum(1 for item in instance.items.values() if item.vnum == 4502)
     assert after == before[4502] + (1 if knights else 0)
@@ -821,7 +821,7 @@ def test_the_cabal_items_are_saved_and_come_back(booted_world, monkeypatch, tmp_
 def test_the_boot_brings_the_cabal_items_back(booted_world, monkeypatch):
     """KBK db.c boot_db 1079: load_cabal_items after the first area update."""
     told = []
-    helpers = api.pack_module("kbk/lib/progs2_helpers.py")
+    helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     monkeypatch.setattr(helpers, "load_cabal_items", lambda: told.append("loaded"))
     api.pack_module("kbk/hooks/cabals.py").cabal_items_back(4000, 1, 0.1)
     assert told == ["loaded"]

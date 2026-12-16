@@ -140,7 +140,7 @@ def test_an_immortal_reads_and_sets_credits(players):
 def test_teleport_sends_one_to_a_random_room(players, monkeypatch):
     imm, mortal = players("Porter", level=60), players("Ported")
     target = _room(ALTAR)
-    monkeypatch.setattr(api.pack_module("kbk/lib/progs_helpers.py"), "random_room", lambda ch: target)
+    monkeypatch.setattr(api.pack_module("kbk/lib/sys_world.py"), "random_room", lambda ch: target)
     assert run(imm, "teleport") == "Teleport who?\n"
     mortal.captured.clear()
     run(imm, "teleport ported")
@@ -185,7 +185,7 @@ def test_holy_word_of_a_good_caster(players, mob):
     caster.alignment = friend.alignment = 500
     caster.hit, caster.mana, caster.move = 1000, 1000, 1000
     friend.captured.clear()
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").cast_spell("holy word", 40, caster, None, merc.TARGET_NONE)
+    api.pack_module("kbk/lib/magic.py").cast_spell("holy word", 40, caster, None, merc.TARGET_NONE)
     assert "You utter a word of divine power.\n" in caster.captured
     assert "You feel more powerful.\n" in friend.captured
     for name in ("frenzy", "bless", "sanctuary"):
@@ -197,7 +197,7 @@ def test_holy_word_of_a_good_caster(players, mob):
 def test_holy_word_of_an_evil_caster_is_unholy(players):
     caster = players("Unholyone")
     caster.alignment = -500
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").cast_spell("holy word", 40, caster, None, merc.TARGET_NONE)
+    api.pack_module("kbk/lib/magic.py").cast_spell("holy word", 40, caster, None, merc.TARGET_NONE)
     assert "You utter a word of unholy power.\n" in caster.captured
 
 

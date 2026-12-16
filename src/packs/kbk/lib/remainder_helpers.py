@@ -25,9 +25,32 @@ logger = logging.getLogger(__name__)
 # KBK handler.c get_weapon_sn: the classes with a skill of their own.
 WEAPON_SKILLS = ("sword", "dagger", "spear", "mace", "axe", "flail", "whip", "polearm", "staff")
 
+# KBK handler.c 3358-3421 restrict_bit_name, in its order: the section's
+# names (convert_areas.py _RESTRICT) and what KBK prints. KBK prints no
+# sylvan, and "assassin_only" without its space.
+RESTRICT_WORDS = (
+    ("human", " human_only"), ("dwarf", " dwarf_only"), ("elf", " elf_only"), ("drow", " drow_only"),
+    ("giant", " giant_only"), ("centaur", " centaur_only"), ("troll", " troll_only"),
+    ("draconian", " draconian_only"), ("gnome", " gnome_only"), ("warrior", " warrior_only"),
+    ("thief", " thief_only"), ("zealot", " zealot_only"), ("paladin", " paladin_only"),
+    ("anti_paladin", " AP_only"), ("bard", " bard_only"), ("ranger", " ranger_only"),
+    ("channeler", " channeler_only"), ("assassin", "assassin_only"), ("necromancer", " necromancer_only"),
+    ("elementalist", " elementalist_only"), ("healer", " healer_only"), ("rager", " rager_only"),
+    ("ancient", " ancient_only"), ("mage", " mage_only"), ("arcana", " arcana_only"),
+    ("knight", " knight_only"), ("outlaw", " outlaw_only"), ("bounty", " bounty_only"),
+    ("newbie", " newbie_only"),
+)
+
 
 def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
+
+
+def restrict_bit_name(names: list[str]) -> str:
+    """KBK handler.c restrict_bit_name 3358-3421, of an object's ``restrict``
+    list (sections.py keeps the flags by name)."""
+    text = "".join(words for name, words in RESTRICT_WORDS if name in names)
+    return text[1:] if text else "none"
 
 
 def two_handed(ch: Living, weapon: Items) -> bool:

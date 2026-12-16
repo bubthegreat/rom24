@@ -14,8 +14,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 ROOM_VNUM_VENUEPORT = 9302  # KBK merc.h 1766
-DAM_WIND = 22  # KBK merc.h 983: a damage type the engine lacks
-DIRECTIONS = ("north", "east", "south", "west", "up", "down")  # KBK merc.h DIR_*
 HURRICANE_TRIES = 1000  # see spell_hurricane
 
 
@@ -27,11 +25,6 @@ def _victim(ctx: api.SpellCtx) -> Living:
 def _room(ch: Living) -> Room:
     """A caster stands somewhere."""
     return cast("Room", ch.in_room)
-
-
-def _class_name(ch: Living) -> str:
-    """KBK class_table[ch->class].name: a mob's class is 0, the warrior."""
-    return ch.guild.name if ch.is_pc and ch.guild is not None else "warrior"
 
 
 # --- the holy shields --------------------------------------------------------------------
@@ -64,7 +57,7 @@ def _holy_shield(ctx: api.SpellCtx) -> None:
     brothers to 2269: the god works through one's shield for 6 hours (what
     each does is KBK's fight code, lib/fight.py). One at a time, and only
     with a shield worn."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn = ctx.ch, ctx.sn
     power, told = _HOLY[sn]
@@ -74,7 +67,7 @@ def _holy_shield(ctx: api.SpellCtx) -> None:
     if ch.get_eq("off_hand") is None:
         ch.send("You must be wearing a shield to call upon the power of your god.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         sn, ctx.level, 6, aftype=state.AFT_COMMUNE, msg="channels the power of %s through your shield" % power
     )
     ch.affect_add(af)
@@ -171,10 +164,10 @@ def spell_water_breathing(ctx: api.SpellCtx) -> None:
     whether the caster (not the target) breathes water already, and the
     caster's drowning ends. A druid and an elementalist cast it only on
     themselves."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
-    guild = _class_name(ch)
+    guild = state.class_name(ch)
     if ch.is_affected("water breathing"):
         ch.send("You can already breathe underwater.\n")
         return
@@ -185,7 +178,7 @@ def spell_water_breathing(ctx: api.SpellCtx) -> None:
         ch.send("You cannot cast this spell on another.\n")
         return
     aftype = state.AFT_COMMUNE if guild in ("druid", "healer") else state.AFT_SPELL
-    af = magic.affect("water breathing", ctx.level, 9, aftype=aftype, msg="allows you to breath underwater")
+    af = handler.init_affect("water breathing", ctx.level, 9, aftype=aftype, msg="allows you to breath underwater")
     victim.affect_add(af)
     if ch.is_affected("drowning"):
         ch.affect_strip("drowning")
@@ -270,7 +263,7 @@ def spell_mana_disruption(ctx: api.SpellCtx) -> None:
 def spell_mana_shield(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_mana_shield 2340-2360: one's mana takes the
     blows (lib/fight.py), until it runs out."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if ch is not victim:
@@ -279,7 +272,7 @@ def spell_mana_shield(ctx: api.SpellCtx) -> None:
     if ch.is_affected("mental exhaustion"):
         ch.send("Your mind is not yet ready to conjure another mana shield.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         "mana shield", ch.level, game_utils.c_div(ch.level, 5), aftype=state.AFT_SPELL,
         msg="substitutes mana damage for hp damage",
     )
@@ -305,7 +298,7 @@ def spell_doublecast(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_doublecast 2362-2389: `cast doublecast <spell>
     <target> <spell> <target>`: two casts (KBK's cast, each with its own
     price)."""
-    helpers = api.pack_module("kbk/lib/specials_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     rest, spell1 = game_utils.read_word(handler_magic.target_name)
     rest, target1 = game_utils.read_word(rest)
@@ -325,8 +318,8 @@ def spell_doublecast(ctx: api.SpellCtx) -> None:
     if not target2:
         ch.send("Cast the second spell on whom?\n")
         return
-    helpers.do(ch, "cast", "'%s' %s" % (spell1, target1))
-    helpers.do(ch, "cast", "'%s' %s" % (spell2, target2))
+    state.do(ch, "cast", "'%s' %s" % (spell1, target1))
+    state.do(ch, "cast", "'%s' %s" % (spell2, target2))
 
 
 # --- the group ------------------------------------------------------------------------------
@@ -348,16 +341,16 @@ def spell_doublecast(ctx: api.SpellCtx) -> None:
 def spell_group_sanctuary(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_group_sanctuary 2391-2405: sanctuary on each of
     one's group here (players for a player, mobs for a mob) who has none."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     room = ch.in_room
-    for gch in magic.people(room):
+    for gch in state.people(room):
         if not magic.still_here(gch, room):
             continue
         if (
             ch.is_npc() == gch.is_npc()
-            and more.is_same_group(ch, gch)
+            and ch.is_same_group(gch)
             and not gch.is_affected(AffectFlag.SANCTUARY)
             and not gch.is_affected("sanctuary")
         ):
@@ -381,12 +374,12 @@ def spell_group_recall(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_group_recall 2407-2421: word of recall on each
     of one's group here, then on oneself. KBK walks the room's list while
     recall moves people out of it; this takes them all as they stood."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     room = ch.in_room
-    for gch in magic.people(room):
-        if magic.still_here(gch, room) and more.is_same_group(ch, gch) and gch is not ch:
+    for gch in state.people(room):
+        if magic.still_here(gch, room) and ch.is_same_group(gch) and gch is not ch:
             magic.cast_spell("word of recall", ctx.level, ch, gch, merc.TARGET_CHAR)
     magic.cast_spell("word of recall", ctx.level, ch, ch, merc.TARGET_CHAR)
 
@@ -394,19 +387,20 @@ def spell_group_recall(ctx: api.SpellCtx) -> None:
 def _gate_fails(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK moremagic.c spell_group_gate 2441: where a group gate cannot go,
     in KBK's order (the save draws only when all before it pass)."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     here = _room(ch)
     if victim is None or victim is ch or victim.in_room is None:
         return True
     there = victim.in_room
-    cabal = helpers.room_cabal(there)
+    cabal = cabals.of(there)
     return bool(
         here.room_flags & RoomFlag.NO_RECALL
         or not ch.can_see_room(there)
         or (cabal and cabal != "arcana")
-        or more.guild_room(here)
-        or more.guild_room(there)
+        or state.guild_room(here)
+        or state.guild_room(there)
         or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
         or there.room_flags & RoomFlag.SAFE
         or there.room_flags & RoomFlag.PRIVATE
@@ -414,7 +408,7 @@ def _gate_fails(ch: Living, victim: Living | None, level: int) -> bool:
         or there.room_flags & RoomFlag.NO_RECALL
         or victim.level >= level + 9
         or handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
-        or (not victim.is_npc() and not helpers.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
+        or (not victim.is_npc() and not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
     )
 
 
@@ -436,9 +430,9 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
     here (not fighting) step through to one anywhere. Each of the group
     arrives there, waits in the venueport (room 9302) and joins the
     caster when it has come."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    world = api.pack_module("kbk/lib/sys_world.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     if state_checks.affect_find(ch.affected, "insectswarm") is not None:
         ch.send(
@@ -456,12 +450,12 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
     if there is here:
         ch.send("You are already there.\n")
         return
-    venueport = more.room_of(ROOM_VNUM_VENUEPORT)
+    venueport = state.room(ROOM_VNUM_VENUEPORT)
     numb = 1
-    for group in magic.people(here):
+    for group in state.people(here):
         if not magic.still_here(group, here):
             continue
-        if not more.is_same_group(group, ch) or group.fighting is not None or group is ch:
+        if not group.is_same_group(ch) or group.fighting is not None or group is ch:
             continue
         numb += 1
         group.affect_strip("ambush")
@@ -485,18 +479,18 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
     here.get(ch)
     there.put(ch)
     handler_game.act("$n arrives through a gate in the fabric of reality.", ch, None, None, merc.TO_ROOM)
-    helpers.un_earthfade(ch)
+    world.un_earthfade(ch)
     if last_to_venue is ch:
         ch.do_look("auto")
         return
     waiting = last_to_venue.in_room
-    for arrival in magic.people(waiting):
+    for arrival in state.people(waiting):
         if arrival is ch or not magic.still_here(arrival, waiting):
             continue
-        if more.is_same_group(arrival, ch):
+        if arrival.is_same_group(ch):
             cast("Room", waiting).get(arrival)
             there.put(arrival)
-    for arrival in magic.people(there):
+    for arrival in state.people(there):
         arrival.do_look("auto")
         numb -= 1
         if numb == 0:
@@ -535,13 +529,13 @@ def spell_coalesce_resistance(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_coalesce_resistance 2516-2556: resistance to
     the elements, the mind, the dark, magic and weapons. As in KBK, the
     room line goes to the one blessed too."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if victim.is_affected("coalesce resistance"):
         ch.send("They are already resistant.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         "coalesce resistance", 0, game_utils.c_div(ch.level, 13), where=merc.TO_RESIST, aftype=state.AFT_COMMUNE
     )
     for bits in COALESCED:
@@ -571,7 +565,7 @@ def spell_coalesce_resistance(ctx: api.SpellCtx) -> None:
 def spell_bulwark_of_blades(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_bulwark_of_blades 2558-2580: blades cut those
     who strike one up close (lib/fight.py bulwark)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if ch is not victim:
@@ -580,7 +574,7 @@ def spell_bulwark_of_blades(ctx: api.SpellCtx) -> None:
     if ch.is_affected("bulwark of blades"):
         ch.send("You are already surrounding by a blade barrier.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         "bulwark of blades", 0, game_utils.c_div(ch.level, 8), aftype=state.AFT_COMMUNE,
         msg="causes considerable harm to close-range attackers",
     )
@@ -607,9 +601,9 @@ def spell_resurrect(ctx: api.SpellCtx) -> None:
     corpse, while its owner is still a short ghost (char_data ghost, 2
     ticks or more left). It lasts an hour; its end (lib/sys_update.py
     resurrect) raises the ghost. A timer of 60 hours follows the cast."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if ch.is_affected("resurrect timer"):
         ch.send("You are not yet able to resurrect the dead.\n")
         return
@@ -641,9 +635,9 @@ def spell_resurrect(ctx: api.SpellCtx) -> None:
         handler_game.act("You begin a ritual to bring $N back from the dead.", ch, None, search, merc.TO_CHAR)
         handler_game.act("$n begins a ritual to bring $N back from the dead.", ch, None, search, merc.TO_ROOM)
         name = state.original_name(search)
-        ch.affect_add(magic.affect("resurrect", ch.level, 1, aftype=state.AFT_COMMUNE, msg="resurrecting %s" % name, owner=name))
+        ch.affect_add(handler.init_affect("resurrect", ch.level, 1, aftype=state.AFT_COMMUNE, msg="resurrecting %s" % name, owner=name))
         ch.affect_add(
-            magic.affect("resurrect timer", ch.level, 60, aftype=state.AFT_COMMUNE, msg="prevents usage of resurrect", owner=name)
+            handler.init_affect("resurrect timer", ch.level, 60, aftype=state.AFT_COMMUNE, msg="prevents usage of resurrect", owner=name)
         )
         return
     ch.send("They don't seem to exist.\n")
@@ -666,7 +660,7 @@ def spell_divine_transferrance(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_divine_transferrance 2644-2692: a bond by which
     the caster takes half of what the other is dealt. The share itself is
     KBK fight.c damage_newer 1716-1731 (lib/fight.py transferred)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if ch is victim:
@@ -681,7 +675,7 @@ def spell_divine_transferrance(ctx: api.SpellCtx) -> None:
     if ch.is_affected("divine transferree"):
         ch.send("You are already using your faith to protect one individual.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         "divine transferrer",
         0,
         game_utils.c_div(ch.level, 10),
@@ -737,13 +731,13 @@ def spell_bastion_of_elements(ctx: api.SpellCtx) -> None:
     taken, and each elemental shield one lacks, for 8 hours. KBK's last
     "already surrounded by a shield of lightning" line names no one who
     acts (act with no ch), so nobody sees it."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if victim.is_affected("bastion of elements"):
         ch.send("They are already protected by a bastion of elements.\n")
         return
-    af = magic.affect("bastion of elements", 0, 8, state.APPLY_DAM_MOD, -18)
+    af = handler.init_affect("bastion of elements", 0, 8, state.APPLY_DAM_MOD, -18)
     kbk = state.affect(af)
     kbk.name = "bastion of elements"
     victim.affect_add(af)
@@ -784,7 +778,7 @@ def spell_maelstrom(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_maelstrom 2810-2835: for 10 hours the elements
     hurt the victim more, whatever it resists (KBK handler.c check_immune,
     hooks/spells_more_immune.py)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if victim.is_affected("maelstrom"):
@@ -803,7 +797,7 @@ def spell_maelstrom(ctx: api.SpellCtx) -> None:
     handler_game.act(
         "$n unleashes an elemental maelstrom upon you, leaving you defenseless to the elements!", ch, None, victim, merc.TO_VICT
     )
-    af = magic.affect(
+    af = handler.init_affect(
         "maelstrom", 0, 10, aftype=state.AFT_MALADY,
         msg="afflicted with a vulnerability to all elemental damage, bypassing immunities and resistances",
     )
@@ -827,9 +821,8 @@ def spell_shatter_armor(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_shatter_armor 2837-2875: nine tenths of the
     victim's armor gone for 5 hours (unless saved), and a quarter of it as
     damage."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    fighting = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch, victim = ctx.ch, _victim(ctx)
     saved = False
     if victim.is_affected("shatter armor"):
@@ -840,9 +833,9 @@ def spell_shatter_armor(ctx: api.SpellCtx) -> None:
         handler_game.act("$N partially resists your shatter armor spell!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$N partially resists $n's shatter armor spell!", ch, None, victim, merc.TO_NOTVICT)
         saved = True
-    modifier = abs(game_utils.c_div(-9 * fighting.get_ac(victim, merc.AC_EXOTIC), 10))
+    modifier = abs(game_utils.c_div(-9 * state_checks.GET_AC(victim, merc.AC_EXOTIC), 10))
     if not saved:
-        victim.affect_add(magic.affect("shatter armor", 0, 5, merc.APPLY_AC, modifier))
+        victim.affect_add(handler.init_affect("shatter armor", 0, 5, merc.APPLY_AC, modifier))
     handler_game.act("You clench your hand into a fist and will $N's armor to shatter around $M!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n clenches $s hand into a fist and wills your armor to shatter around you!", ch, None, victim, merc.TO_VICT)
     handler_game.act(
@@ -879,8 +872,8 @@ def spell_vorpal_bolt(ctx: api.SpellCtx) -> None:
     hitroll and a third of one's strength, the legs the hitroll and a
     third of one's dexterity, the head a third of one's mana; the chest
     burns (each tick, KBK update.c 1208-1218, lib/sys_update.py)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     kind = game_utils.number_range(0, 3)
@@ -907,7 +900,7 @@ def spell_vorpal_bolt(ctx: api.SpellCtx) -> None:
     handler_game.act(buf, ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(buf, ch, None, victim, merc.TO_CHAR)
     handler_game.act("You yell out in agony as the bolt penetrates through your %s!" % VORPAL[kind], ch, None, victim, merc.TO_VICT)
-    af = magic.affect(sn, 0, 5)
+    af = handler.init_affect(sn, 0, 5)
     if sn == "vorpal bolt arm":
         af.location, af.modifier = merc.APPLY_HITROLL, -state.hitroll(victim)
         victim.affect_add(af)
@@ -945,18 +938,18 @@ def spell_ward_of_magnetism(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_ward_of_magnetism 3120-3159: metal weapons are
     repelled (lib/fight.py check_shield_magnetism). Not with more than 5
     metal things, or more than 20 pounds of them, carried or worn."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     if ch.is_affected(ctx.sn):
         ch.send("You are already surrounded by a field of electromagnetic energy.\n")
         return
-    metal = [obj for obj in more.carrying(ch) if more.is_metal(obj)]
+    metal = [obj for obj in state.carrying(ch) if magic.is_metal(obj)]
     if len(metal) > 5 or sum(obj.weight for obj in metal) > 20:
         ch.send("It would be dangerous to cast this spell while handling so many metal objects.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, ctx.level, game_utils.c_div(ctx.level, 5), location=0, aftype=state.AFT_SPELL,
         msg="provides a ward of magnetism",
     )

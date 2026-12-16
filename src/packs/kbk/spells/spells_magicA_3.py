@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import (
     api,
-    const,
     game_utils,
     handler_ch,
     handler_game,
@@ -14,7 +13,6 @@ from rom24 import (
     instance,
     merc,
     object_creator,
-    state_checks,
 )
 from rom24.flags import AffectFlag, ExtraFlag, ImmFlag, PlrFlag, RoomFlag, WeaponFlag
 
@@ -39,28 +37,6 @@ ROOM_VNUM_VENUEPORT = 9302
 LIBRARY_GUARDIAN = 4406  # an object that bites back (magic.c 6672)
 
 
-def _guild_room(room: Room) -> bool:
-    """KBK room->guild != 0: a class's guild room. The area converter keeps
-    no room's guild, so a room counts when a class lists it among its
-    guild_rooms (KBK's class_table rooms)."""
-    return any(room.vnum in guild.guild_rooms for guild in const.guild_table.values())
-
-
-def _un_earthfade(ch: Living) -> None:
-    """KBK act_move.c un_earthfade 2351-2364."""
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
-
-
-def _move(ch: Living, room: Room) -> None:
-    """KBK char_from_room, then char_to_room."""
-    cast("Room", ch.in_room).get(ch)
-    room.put(ch)
-
-
 @api.spell(
     "curse weapon",
     skill_level={},
@@ -78,8 +54,8 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8386-8644. KBK works out a chance to fail from the
     weapon's bonuses, then throws it away for number_range(5, 95); only
     whether it has this spell's hitroll and damroll is kept."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_WEAPON:
         ch.send("That isn't a weapon.\n")
@@ -87,7 +63,7 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
     if obj.equipped_to is not None:
         ch.send("You must be carrying the weapon to curse it.\n")
         return
-    if magic.is_affected_obj(obj, "unholy bless"):
+    if handler.is_affected_obj(obj, "unholy bless"):
         ch.send("The unholy aura surrounding that prevents you.\n")
         return
     affected = list(obj.affected)
@@ -129,7 +105,7 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
                     bitvector=paf.bitvector,
                 ),
             )
-    af = magic.affect(sn, level, -1, modifier=-1, where=merc.TO_OBJECT)
+    af = handler.init_affect(sn, level, -1, modifier=-1, where=merc.TO_OBJECT)
     mod2 = game_utils.number_range(0, 6)
     if mod2 < 5:
         af.location = (merc.APPLY_STR, merc.APPLY_DEX, merc.APPLY_CON, merc.APPLY_INT, merc.APPLY_WIS)[mod2]
@@ -166,7 +142,7 @@ def spell_curse_weapon(ctx: api.SpellCtx) -> None:
                     paf.modifier += added
                     paf.level = max(paf.level, level)
         else:
-            obj.affected.insert(0, magic.affect(sn, level, -1, location, added, where=where))
+            obj.affected.insert(0, handler.init_affect(sn, level, -1, location, added, where=where))
 
 
 @api.spell(
@@ -186,9 +162,9 @@ def spell_bless_weapon(ctx: api.SpellCtx) -> None:
     """KBK magic.c 7350-7525. The sword becomes a holy avenger (2906) that
     its caster owns (KBK's weapon flags avenger, shadowbane and lightbringer:
     flags/spells_magicA_flags.py)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_WEAPON or obj.value[0] != "sword":
         ch.send("You can only bless a sword for divine empowerment.\n")
@@ -197,7 +173,7 @@ def spell_bless_weapon(ctx: api.SpellCtx) -> None:
         ch.send("It is already empowered by holy blessing.\n")
         return
     two_hands = bool(obj.weapon_flags & WeaponFlag.TWO_HANDED)
-    fail = 275 - magic.learned(ch, sn) - 3 * ch.level
+    fail = 275 - state.learned(ch, sn) - 3 * ch.level
     if obj.extra_flags & ExtraFlag.EVIL:
         fail += 200
     if obj.extra_flags & ExtraFlag.BLESS:
@@ -231,7 +207,7 @@ def spell_bless_weapon(ctx: api.SpellCtx) -> None:
     avenger.value[1] = number
     avenger.value[2] = size
     avenger.weight = obj.weight
-    af = magic.affect(sn, level, -1, merc.APPLY_HITROLL, dam_bonus, where=merc.TO_OBJECT, aftype=state.AFT_SPELL)
+    af = handler.init_affect(sn, level, -1, merc.APPLY_HITROLL, dam_bonus, where=merc.TO_OBJECT, aftype=state.AFT_SPELL)
     avenger.affect_add(af)
     af.location, af.modifier = merc.APPLY_DAMROLL, hit_bonus
     avenger.affect_add(af)
@@ -271,9 +247,10 @@ def spell_brew(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6656-7016. A spell slot of the made item holds the spell's
     name, "" where KBK holds -1 (none); a wand's or staff's charges stay
     numbers."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if ch.is_affected(sn):
@@ -289,7 +266,7 @@ def spell_brew(ctx: api.SpellCtx) -> None:
         mob.max_hit = mob.hit = 400
         mob.damroll, mob.hitroll, mob.level = 14, 10, 20
         cast("Room", ch.in_room).put(mob)
-        magic.myell(ch, "Help! I'm being attacked by the library guardian!")
+        extra.myell(ch, "Help! I'm being attacked by the library guardian!")
         fight.multi_hit(mob, ch, merc.TYPE_UNDEFINED)
         return
     result = game_utils.number_percent()
@@ -438,7 +415,7 @@ def spell_brew(ctx: api.SpellCtx) -> None:
     else:
         ch.send("Your alchemy process causes a small explosion!\n")
         handler_game.act("BANG!  A small explosion errupts in $N's face.", ch, None, ch, merc.TO_ROOM)
-    ch.affect_add(magic.affect(sn, level, 8, aftype=state.AFT_POWER))
+    ch.affect_add(handler.init_affect(sn, level, 8, aftype=state.AFT_POWER))
     obj.extract()
 
 
@@ -461,16 +438,17 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     it leaves and the room it comes to see it go and arrive. A room's guild is
     not kept by the area converter: a class's guild room (guild_rooms) counts
     as one. KBK's cabals are not here, so no cabal is down."""
-    ch, level = ctx.ch, ctx.level
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    world = api.pack_module("kbk/lib/sys_world.py")
+    ch, level = ctx.ch, ctx.level
     if ch.is_affected("insect swarm"):
         ch.send(
             "You attempt to transport yourself to safety but loose your concentration as you are bitten by yet "
             "another insect.\n"
         )
         return
-    if state.cabal_down(ch, "arcana", True):
+    if cabals.cabal_down(ch, "arcana", True):
         return
     here = cast("Room", ch.in_room)
     victim = ch.get_char_world(handler_magic.target_name)
@@ -484,7 +462,7 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     venue = cast("Room", ctx.room_at(ROOM_VNUM_VENUEPORT))  # Room: KBK's skills area has it
     last_to_venue = ch
     numb = 1
-    for group in magic.people(here):
+    for group in state.people(here):
         if not group.is_same_group(ch) or group.fighting is not None or group is ch:
             continue
         numb += 1
@@ -492,9 +470,9 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
         group.send("You feel space and time rupture around you as everything shifts.\n")
         group.send("With a blinding flash of light you find yourself somewhere else!\n")
         group.send("\n")
-        _move(group, there)
+        state.move(group, there)
         handler_game.act("$n arrives suddenly!", group, None, None, merc.TO_ROOM)
-        _move(group, venue)
+        state.move(group, venue)
         last_to_venue = group
         if group.is_affected("earthfade"):
             group.affect_strip("earthfade")
@@ -502,16 +480,16 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     ch.send("You feel space and time rupture around you as everything shifts.\n")
     ch.send("With a blinding flash of light you find yourself somewhere else!\n")
     ch.send("\n")
-    _move(ch, there)
+    state.move(ch, there)
     handler_game.act("$n arrives suddenly!", ch, None, None, merc.TO_ROOM)
-    _un_earthfade(ch)
+    world.un_earthfade(ch)
     if last_to_venue is ch:
         ch.do_look("auto")
         return
-    for arrival in magic.people(last_to_venue.in_room):
+    for arrival in state.people(last_to_venue.in_room):
         if arrival is not ch and arrival.is_same_group(ch):
-            _move(arrival, there)
-    for arrival in magic.people(ch.in_room):
+            state.move(arrival, there)
+    for arrival in state.people(ch.in_room):
         arrival.do_look("auto")
         numb -= 1
         if numb == 0:
@@ -521,13 +499,14 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
 def _may_venue(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK magic.c 1946: the tests of venueport, in KBK's order (a saving
     throw is rolled only when the tests before it pass)."""
+    state = api.pack_module("kbk/lib/state.py")
     here = cast("Room", ch.in_room)
     if victim is None or victim is ch or victim.in_room is None:
         return False
     room = victim.in_room
     if here.room_flags & RoomFlag.NO_RECALL or not ch.can_see_room(room):
         return False
-    if room.packs["kbk"].cabal not in ("", "arcana") or _guild_room(here) or _guild_room(room):
+    if room.packs["kbk"].cabal not in ("", "arcana") or state.guild_room(here) or state.guild_room(room):
         return False
     if victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON:
         return False
@@ -537,7 +516,7 @@ def _may_venue(ch: Living, victim: Living | None, level: int) -> bool:
         return False
     if victim.is_npc() or not victim.act & PlrFlag.NOSUMMON:
         return True
-    return cast("bool", api.pack_module("kbk/lib/spells_magicB_helpers.py").can_pk(ch, victim))
+    return cast("bool", api.pack_module("kbk/lib/sys_handler.py").can_pk(ch, victim))
 
 
 @api.spell(
@@ -555,7 +534,7 @@ def _may_venue(ch: Living, victim: Living | None, level: int) -> bool:
 )
 def spell_summon_fire_elemental(ctx: api.SpellCtx) -> None:
     """KBK magic.c 5709-5781."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_affected(ctx.sn):
         ch.send("You can't call upon a fire elemental yet.\n")
@@ -578,7 +557,7 @@ def spell_summon_fire_elemental(ctx: api.SpellCtx) -> None:
         "restricts the summoning of a fire elemental",
         "$n arrives in a column of searing flames.",
         "$n says, 'How dare you call me!?!",
-        magic.learned(ch, ctx.sn),
+        state.learned(ch, ctx.sn),
     )
 
 
@@ -640,7 +619,7 @@ def spell_summon_earth_elemental(ctx: api.SpellCtx) -> None:
 def spell_summon_air_elemental(ctx: api.SpellCtx) -> None:
     """KBK magic.c 5924-5992. KBK counts the elementals one leads here (the
     others: those one is master of)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected(ctx.sn):
         ch.send("You can't call upon an air elemental yet.\n")
@@ -656,7 +635,7 @@ def spell_summon_air_elemental(ctx: api.SpellCtx) -> None:
         "restricts the summoning of an air elemental",
         "$n forms before you in a violent vortex of wind.",
         "$n says, 'You dare to call upon me!?!",
-        magic.learned(ch, ctx.sn),
+        state.learned(ch, ctx.sn),
     )
 
 
@@ -675,7 +654,7 @@ def spell_summon_air_elemental(ctx: api.SpellCtx) -> None:
 )
 def spell_summon_water_elemental(ctx: api.SpellCtx) -> None:
     """KBK magic.c 5783-5851."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected(ctx.sn):
         ch.send("You can't call upon a water elemental yet.\n")
@@ -694,7 +673,7 @@ def spell_summon_water_elemental(ctx: api.SpellCtx) -> None:
         "restricts the summoning of a water elemental",
         "Water surges around you as $n arrives.",
         "You dare to call upon me!?!",
-        magic.learned(ch, ctx.sn),
+        state.learned(ch, ctx.sn),
     )
 
 
@@ -717,14 +696,14 @@ def _too_many(ch: Living, young: bool, only_one: bool, by_leader: bool) -> bool:
 def _elemental_comes(ctx: api.SpellCtx, elemental: Npc, msg: str, arrive: str, rebel: str, obeys: int) -> None:
     """KBK magic.c 5751-5780 and the like: the elemental's level, health and
     alignment, the caster's wait to call the next, and whether it obeys."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     elemental.level = 51
     elemental.hit = elemental.max_hit
     elemental.alignment = ch.alignment
-    ch.affect_add(magic.affect(ctx.sn, ctx.level, 15, aftype=state.AFT_SPELL, msg=msg))
+    ch.affect_add(handler.init_affect(ctx.sn, ctx.level, 15, aftype=state.AFT_SPELL, msg=msg))
     cast("Room", ch.in_room).put(elemental)
     handler_game.act(arrive, elemental, None, None, merc.TO_ROOM)
     if game_utils.number_percent() > obeys:

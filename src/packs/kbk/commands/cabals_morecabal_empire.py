@@ -26,20 +26,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# KBK merc.h 758-765: the ranks of the Empire.
-EMPIRE_ANATH, EMPIRE_NONE, EMPIRE_PBLOOD, EMPIRE_BLOOD = -1, 0, 1, 2
-EMPIRE_CITIZEN, EMPIRE_SLEADER, EMPIRE_EMPEROR, EMPIRE_IMM = 3, 4, 5, 6
-# KBK tables.c 894-906 empire_table: each rank's name and who entry, from anathema (-1).
-EMPIRE_TABLE = (
-    ("anathema", "[ANATHEMA] "),
-    ("nonempire", ""),
-    ("prebloodoath", ""),
-    ("bloodoath", "[BLOODOATH] "),
-    ("citizen", "[CITIZEN] "),
-    ("leader", "[LEADER] "),
-    ("emperor", "[EMPEROR] "),
-    ("immortal", ""),
-)
 IMPERIAL_OFFENSE, IMPERIAL_NONE, IMPERIAL_DEFENSE = 1, 0, -1  # KBK merc.h 1956-1958
 MOB_VNUM_CENTURION, MOB_VNUM_EMPIRE = 8102, 8103  # KBK merc.h 884, 873
 MOB_VNUM_STALKER = 2925  # KBK merc.h 861
@@ -60,18 +46,6 @@ def _cabals() -> types.ModuleType:
     return api.pack_module("kbk/lib/cabals_helpers.py")
 
 
-def _helpers() -> types.ModuleType:
-    return api.pack_module("kbk/lib/skills_fight_helpers.py")
-
-
-def ghost_refused(ch: Living) -> bool:
-    """A permanent ghost has no part in cabals: it is told so."""
-    if _cabals().is_ghost(ch):
-        ch.send(_cabals().GHOST_REFUSAL + "\n")
-        return True
-    return False
-
-
 def empire_of(ch: Living) -> int:
     """KBK ch->pcdata->empire; a mob has none (KBK's C would read no pcdata)."""
     return 0 if ch.is_npc() else cast("int", _state().char(ch).empire)
@@ -80,23 +54,10 @@ def empire_of(ch: Living) -> int:
 def empire_lookup(name: str) -> int:
     """KBK lookup.c empire_lookup 149-160: the rank whose name ``name``
     starts (first letters alike); -2 for none."""
-    for number, (rank, _who) in enumerate(EMPIRE_TABLE):
+    for number, (rank, _who) in enumerate(_cabals().EMPIRE_TABLE):
         if name and name[0].lower() == rank[0] and rank.startswith(name.lower()):
             return number - 1
     return -2
-
-
-def _wait(ch: Living, pulses: int) -> None:
-    """KBK WAIT_STATE (tracerah.c 618)."""
-    _helpers().wait_state(ch, pulses)
-
-
-def _affect(ch: Living, sn: str, duration: int, *, location: int = merc.APPLY_NONE, modifier: int = 0, msg: str = "") -> None:
-    """KBK init_affect, an AFT_POWER affect of ``sn`` at ``ch``'s level."""
-    af = api.pack_module("kbk/lib/spells_magicB_helpers.py").affect(
-        sn, ch.level, duration, location=location, modifier=modifier, aftype=_state().AFT_POWER, msg=msg
-    )
-    ch.affect_add(af)
 
 
 def easy_induct(ch: Living, cabal: str) -> None:
@@ -124,11 +85,11 @@ def check_bloodoath(victim: Living, argument: str) -> None:
     if argument.lower() != BLOODOATH.lower() or victim.is_npc():
         return
     held = _state().char(victim)
-    if held.empire != EMPIRE_PBLOOD or victim.affected_by & AffectFlag.CHARM:
+    if held.empire != _cabals().EMPIRE_PBLOOD or victim.affected_by & AffectFlag.CHARM:
         return
     handler_game.wiznet("$N has bloodoathed.", victim, None, 0, 0, victim.trust)
     handler_game.act("The bloodoath is finalized.", victim, None, None, merc.TO_ALL)
-    held.empire = EMPIRE_BLOOD
+    held.empire = _cabals().EMPIRE_BLOOD
     _cabals().easy_uninduct(victim)
     if not _state().is_evil(victim):
         victim.act |= _state().flag(PlrFlag, "betrayer")
@@ -152,15 +113,16 @@ def _restored(old: int, now: int) -> int:
 def do_empire(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_empire 746-914: a leader or the Emperor sets one's
     rank in the Empire."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     ch = ctx.ch
     if ch.is_npc():
         return
     arg1, arg2 = ctx.word(), ctx.word()
     mine = empire_of(ch)
-    if ch.level < 56 and mine not in (EMPIRE_SLEADER, EMPIRE_EMPEROR):
+    if ch.level < 56 and mine not in (_cabals().EMPIRE_SLEADER, _cabals().EMPIRE_EMPEROR):
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if not arg1 or not arg2:
         ch.send("Syntax: empire <char> <state>\n")
@@ -177,56 +139,56 @@ def do_empire(ctx: api.CommandCtx) -> None:
         ch.send("No such Empire state.\n")
         return
     theirs = empire_of(victim)
-    if empire == EMPIRE_ANATH and (mine < EMPIRE_SLEADER or theirs <= EMPIRE_PBLOOD or theirs >= mine):
+    if empire == _cabals().EMPIRE_ANATH and (mine < _cabals().EMPIRE_SLEADER or theirs <= _cabals().EMPIRE_PBLOOD or theirs >= mine):
         ch.send("You can't make them anathema.\n")
         return
-    if empire == EMPIRE_IMM and ch.level != merc.MAX_LEVEL:
+    if empire == _cabals().EMPIRE_IMM and ch.level != merc.MAX_LEVEL:
         ch.send("You can't do that!\n")
         return
-    if empire == EMPIRE_EMPEROR and mine < EMPIRE_IMM:
+    if empire == _cabals().EMPIRE_EMPEROR and mine < _cabals().EMPIRE_IMM:
         ch.send("You can't make them the Emperor.\n")
         return
-    if empire == EMPIRE_SLEADER and mine < EMPIRE_IMM:
+    if empire == _cabals().EMPIRE_SLEADER and mine < _cabals().EMPIRE_IMM:
         ch.send("You can't make them a leader.\n")
         return
-    if empire == EMPIRE_CITIZEN and (mine < EMPIRE_SLEADER or theirs != EMPIRE_BLOOD):
+    if empire == _cabals().EMPIRE_CITIZEN and (mine < _cabals().EMPIRE_SLEADER or theirs != _cabals().EMPIRE_BLOOD):
         ch.send("You can't make them a citizen.\n")
         return
-    if empire == EMPIRE_PBLOOD and (
-        mine < EMPIRE_CITIZEN or theirs > EMPIRE_PBLOOD or (theirs == EMPIRE_ANATH and mine < EMPIRE_IMM)
+    if empire == _cabals().EMPIRE_PBLOOD and (
+        mine < _cabals().EMPIRE_CITIZEN or theirs > _cabals().EMPIRE_PBLOOD or (theirs == _cabals().EMPIRE_ANATH and mine < _cabals().EMPIRE_IMM)
     ):
         ch.send("You can't attempt to bloodoath them.\n")
         return
-    if empire == EMPIRE_BLOOD:
+    if empire == _cabals().EMPIRE_BLOOD:
         ch.send("No such Empire state.\n")
         return
-    if empire == EMPIRE_NONE and not ch.is_immortal():
+    if empire == _cabals().EMPIRE_NONE and not ch.is_immortal():
         ch.send("Anathema them!\n")
         return
-    if _cabals().is_ghost(victim):
+    if _state().is_permanent_ghost(victim):
         ch.send(_cabals().GHOST_REFUSAL + "\n")
         return
     held = _state().char(victim)
-    if empire == EMPIRE_ANATH:
+    if empire == _cabals().EMPIRE_ANATH:
         victim.send("You have betrayed your Empire and are now anathema!\n")
         victim.send("You are now anathema to the Empire!\n")
         _cabals().easy_uninduct(victim)
         victim.alignment = _restored(held.oalign, victim.alignment)
         held.ethos = _restored(held.oethos, held.ethos)
-        _cabals().set_extitle(victim, ", Anathema to the Empire")
-        _cabals().add_history(None, victim, "AUTO: Anathamaed by %s.\n" % ch.name)
-    if empire == EMPIRE_CITIZEN:
+        _state().set_extitle(victim, ", Anathema to the Empire")
+        wiz.add_history(None, victim, "AUTO: Anathamaed by %s.\n" % ch.name)
+    if empire == _cabals().EMPIRE_CITIZEN:
         victim.send("You have become a citizen of the Empire.\n")
         easy_induct(victim, "empire")
-        _cabals().add_history(None, victim, "AUTO: Inducted into %s by %s.\n" % (_cabals().of(victim).capitalize(), ch.name))
-        _cabals().set_extitle(victim, ", Citizen of the Empire")
-    if empire == EMPIRE_PBLOOD:
+        wiz.add_history(None, victim, "AUTO: Inducted into %s by %s.\n" % (_cabals().of(victim).capitalize(), ch.name))
+        _state().set_extitle(victim, ", Citizen of the Empire")
+    if empire == _cabals().EMPIRE_PBLOOD:
         victim.send("Speak the words, and you shall be bloodoathed.\n")
-    if empire == EMPIRE_SLEADER:
+    if empire == _cabals().EMPIRE_SLEADER:
         victim.send("You have become a Leader of the Empire.\n")
-    if empire == EMPIRE_EMPEROR:
+    if empire == _cabals().EMPIRE_EMPEROR:
         victim.send("You have become the Emperor of the Empire.\n")
-        _cabals().set_extitle(victim, ", Emperor of Thera")
+        _state().set_extitle(victim, ", Emperor of Thera")
     held.empire = empire
     ch.send("Ok.\n")
 
@@ -265,13 +227,14 @@ def do_anathema(ctx: api.CommandCtx) -> None:
 def do_nightfist(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_nightfist 973-1031: unholy might. KBK sums a
     leader's bonus (mod) it never uses."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     chance = state.skill(ch, "nightfist")
     if chance == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ch.is_affected("nightfist"):
         ch.send("You are already filled with unholy might.\n")
@@ -283,25 +246,25 @@ def do_nightfist(ctx: api.CommandCtx) -> None:
         ch.send("Your pulse races, then calms.\n")
         state.improve(ch, "nightfist", False, 2)
         ch.mana -= 40
-        _wait(ch, PULSE)
+        state.wait_state(ch, PULSE)
         return
     handler_game.act("$n's eyes fill with unholy anger.", ch, None, None, merc.TO_ROOM)
     ch.send("Your pulse races as you are filled with unholy might!\n")
     state.improve(ch, "nightfist", True, 2)
     for location, modifier in ((merc.APPLY_HITROLL, 10), (merc.APPLY_DAMROLL, 10), (merc.APPLY_SAVES, -5)):
-        _affect(ch, "nightfist", ch.level // 3, location=location, modifier=modifier)
+        ch.affect_add(
+            handler.init_affect(
+                "nightfist", ch.level, ch.level // 3, location=location, modifier=modifier, aftype=_state().AFT_POWER,
+            )
+        )
     ch.mana -= 80
-    _wait(ch, PULSE)
-
-
-def is_centurion(ch: Living) -> bool:
-    """KBK morecabal.c is_centurion 1033-1039."""
-    return bool(ch.is_npc() and _state().mob_vnum(ch) == MOB_VNUM_CENTURION)
+    state.wait_state(ch, PULSE)
 
 
 def room_centurions(ch: Living) -> int:
     """KBK morecabal.c room_centurions 1041-1057."""
-    return sum(1 for gch in _cabals().in_room(ch.in_room) if is_centurion(gch))
+    rules = api.pack_module("kbk/lib/sys_fight.py")
+    return sum(1 for gch in _state().people(ch.in_room) if rules.is_centurion(gch))
 
 
 @api.command("pay", pos=merc.POS_FIGHTING)
@@ -311,12 +274,12 @@ def do_pay(ctx: api.CommandCtx) -> None:
     written over before it is sent: only the price is told."""
     ch = ctx.ch
     arg1 = ctx.word()
-    if ch.is_npc() or room_centurions(ch) == 0 or empire_of(ch) >= EMPIRE_BLOOD:
+    if ch.is_npc() or room_centurions(ch) == 0 or empire_of(ch) >= _cabals().EMPIRE_BLOOD:
         ch.send("You don't need to pay to pass through here.\n")
         return
     last = cast("str", _state().char(ch).last_fight_name)
     imperial = ch.get_char_world(last) if last else None
-    if imperial is not None and empire_of(imperial) >= EMPIRE_BLOOD:
+    if imperial is not None and empire_of(imperial) >= _cabals().EMPIRE_BLOOD:
         ch.send("An Imperial Centurion refuses your pament.\n")
         return
     pay = ch.level * 20
@@ -329,7 +292,7 @@ def do_pay(ctx: api.CommandCtx) -> None:
     if ch.gold < paid:
         ch.send("You can't afford that.\n")
         return
-    if empire_of(ch) == EMPIRE_ANATH:
+    if empire_of(ch) == _cabals().EMPIRE_ANATH:
         ch.send("An Imperial Centurion snorts disdainfully at you.\n")
         return
     if paid < pay:
@@ -344,7 +307,7 @@ def do_pay(ctx: api.CommandCtx) -> None:
 
 def _my_centurions(ch: Living) -> list[Living]:
     return [
-        fch for fch in _cabals().characters()
+        fch for fch in _state().characters()
         if fch.is_npc() and fch.leader == ch.instance_id and _state().mob_vnum(fch) == MOB_VNUM_CENTURION
     ]
 
@@ -354,13 +317,14 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_centurion_call 1132-1257: two centurions (three for
     a leader, four for the Emperor) block a road; `centurions release`
     sends them home."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     chance = state.skill(ch, "centurions")
     if chance == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
     if ctx.arg.lower() == "release":
         found = False
@@ -386,7 +350,7 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
     room = cast("Room", ch.in_room)  # Room: one who calls stands somewhere
     here = _cabals().of(room)
     if (
-        api.pack_module("kbk/commands/cmds_world_move2.py").is_in_wilderness(ch)
+        api.pack_module("kbk/lib/sys_world.py").in_wilderness(ch)
         or room.sector_type == merc.SECT_INSIDE
         or room.room_flags & RoomFlag.LAW
         or (here and here != "empire")
@@ -402,10 +366,10 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
         ch.send("Centurions do not respond to your call.\n")
         state.improve(ch, "centurions", False, 1)
         ch.mana -= 50
-        _wait(ch, PULSE * 2)
+        state.wait_state(ch, PULSE * 2)
         return
     ch.mana -= 100
-    most = 2 + (empire_of(ch) >= EMPIRE_SLEADER) + (empire_of(ch) >= EMPIRE_EMPEROR)
+    most = 2 + (empire_of(ch) >= _cabals().EMPIRE_SLEADER) + (empire_of(ch) >= _cabals().EMPIRE_EMPEROR)
     for _count in range(most):
         centurion = object_creator.create_mobile(instance.npc_templates[MOB_VNUM_CENTURION])
         centurion.level = ch.level + 3
@@ -420,7 +384,7 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
         handler_game.act("$N arrives at $n's demand!", ch, None, centurion, merc.TO_ROOM)
         handler_game.act("$N arrives at your demand!", centurion, None, ch, merc.TO_CHAR)
         centurion.hit = centurion.max_hit
-    _affect(ch, "centurions", ch.level // 2)
+    ch.affect_add(handler.init_affect("centurions", ch.level, ch.level // 2, aftype=_state().AFT_POWER))
     state.improve(ch, "centurions", True, 1)
 
 
@@ -433,9 +397,9 @@ def do_devour(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "devour") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "empire", True):
+    if _cabals().cabal_down(ch, "empire", True):
         return
     number, arg1 = game_utils.number_argument(ctx.arg)
     corpse = None
@@ -466,7 +430,7 @@ def do_devour(ctx: api.CommandCtx) -> None:
         handler_game.act("Your stomach churns and you destroy the corpse.", ch, corpse, None, merc.TO_CHAR)
         handler_game.act("$n tries to devour a corpse but destroys it.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "devour", False, 2)
-        _wait(ch, PULSE // 2)
+        state.wait_state(ch, PULSE // 2)
         return
     handler_game.act("$n thrashes in a flurry of blood as $e devours $p.", ch, corpse, None, merc.TO_ROOM)
     handler_game.act("You thrash in a flurry of blood as you devour $p.", ch, corpse, None, merc.TO_CHAR)
@@ -474,7 +438,7 @@ def do_devour(ctx: api.CommandCtx) -> None:
     ch.hit = min(ch.hit + gain, ch.max_hit)
     ch.mana = min(ch.mana + gain, ch.max_mana)
     ch.move = min(ch.move + gain, ch.max_move)
-    _wait(ch, PULSE // 2)
+    state.wait_state(ch, PULSE // 2)
     state.improve(ch, "devour", True, 1)
 
 
@@ -482,6 +446,7 @@ def do_devour(ctx: api.CommandCtx) -> None:
 def do_shove(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_shove 1347-1427: one's foes turn on another,
     shoved in front. The Empire's mob and its centurions shove at 100%."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     state = _state()
     arg = ctx.word()
@@ -492,9 +457,9 @@ def do_shove(ctx: api.CommandCtx) -> None:
         else:
             ch.send("Huh?\n")
             return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "empire", True):
+    if _cabals().cabal_down(ch, "empire", True):
         return
     if ch.fighting is None:
         ch.send("You aren't fighting anymore.\n")
@@ -514,16 +479,16 @@ def do_shove(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    _helpers().myell(victim, "Help! %s is shoving me into battle!" % state_checks.PERS(ch, victim))
+    extra.myell(victim, "Help! %s is shoving me into battle!" % state_checks.PERS(ch, victim))
     if game_utils.number_percent() > skill:
         ch.send("You failed.\n")
         state.improve(ch, "shove", False, 1)
         fight.set_fighting(ch, victim)
         fight.set_fighting(victim, ch)
-        _wait(ch, PULSE * 2)
+        state.wait_state(ch, PULSE * 2)
         return
     fight.stop_fighting(ch, False)
-    for fch in _cabals().characters():
+    for fch in state.characters():
         if state.cabal_guard(fch) or (ch.is_npc() and state.mob_vnum(ch) == MOB_VNUM_STALKER):
             continue
         if fch.fighting is ch and fch is not victim:
@@ -533,13 +498,7 @@ def do_shove(ctx: api.CommandCtx) -> None:
     handler_game.act("$n shoves you in front of $m to take $s blows!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n shoves $N in front of $m to take $s blows!", ch, None, victim, merc.TO_NOTVICT)
     state.improve(ch, "shove", True, 1)
-    _wait(ch, PULSE)
-
-
-def check_imperial_training(ch: Living) -> int:
-    """KBK morecabal.c check_imperial_training 1429-1444: the focus of the
-    first affect of imperial training (IMPERIAL_NONE without one)."""
-    return next((paf.modifier for paf in ch.affected if paf.type == "imperial training"), IMPERIAL_NONE)
+    state.wait_state(ch, PULSE)
 
 
 SYNTAX = "Syntax: imperial none\n        imperial offense\n        imperial defense\n"
@@ -550,19 +509,21 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
     """KBK morecabal.c do_imperial_training 1446-1543: a focus on offense or
     on defense. What the focus does in a fight is read by fight.c, which
     asks check_imperial_training."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = _state()
     if state.skill(ch, "imperial training") == 0:
         ch.send("Huh?\n")
         return
-    if ghost_refused(ch):
+    if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "empire", True):
+    if _cabals().cabal_down(ch, "empire", True):
         return
     argument = ctx.arg
     if not argument:
         ch.send(SYNTAX)
-        focus = check_imperial_training(ch)
+        focus = kbk_fight.imperial_training(ch)
         if focus == IMPERIAL_OFFENSE:
             ch.send("Your training is currently focused on offense.\n")
         elif focus == IMPERIAL_DEFENSE:
@@ -570,7 +531,7 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
         else:
             ch.send("Your training is currently focused on nothing.\n")
         return
-    _wait(ch, PULSE)
+    state.wait_state(ch, PULSE)
     word = argument.lower()
     if "none".startswith(word):
         if ch.is_affected("imperial training"):
@@ -591,4 +552,8 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
         return
     ch.send("You now focus your training on %s.\n" % told)
     ch.affect_strip("imperial training")
-    _affect(ch, "imperial training", ch.level // 2, modifier=kind, msg=msg)
+    ch.affect_add(
+        handler.init_affect(
+            "imperial training", ch.level, ch.level // 2, modifier=kind, aftype=_state().AFT_POWER, msg=msg,
+        )
+    )

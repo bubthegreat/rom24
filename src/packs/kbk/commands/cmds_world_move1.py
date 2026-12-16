@@ -25,13 +25,7 @@ if TYPE_CHECKING:
 
 SECT_ROAD = 11  # KBK merc.h 1865
 OBJ_VNUM_EMPERORTHRONE = 8102  # KBK merc.h 1451
-EMPIRE_EMPEROR = 5  # KBK merc.h 764
 GRAELIK_CHAIR = 27  # KBK act_move.c 1782: only Graelik may sit on it
-# KBK tables.c 136-146 hometown_table: each hometown's recall room.
-HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)
-HOMETOWN_MIDGAARD = 1
-# KBK const.c race_table 3, 4 and 5: they sneak by nature (un_sneak, act_move.c 2339).
-NATURAL_SNEAKS = ("elf", "svirfnebli", "dark-elf")
 CAMOUFLAGE = api.flag(api.AffectFlag, "camouflage", 1 << 30)  # flags/flags.py, KBK merc.h
 DIR_LETTERS = "neswud"  # dir_name[door][0], KBK act_move.c 36
 
@@ -45,25 +39,6 @@ def _kbk_field(ch: Living, name: str, default: int | str | bool) -> int | str | 
     if ch.is_npc():
         return default
     return cast("int | str | bool", getattr(cast("Pc", ch).packs["kbk"], name, default))  # Pc: is_npc() above
-
-
-def _is_newbie(ch: Living) -> bool:
-    """KBK act_info.c isNewbie 4442. KBK sets the flag at creation (comm.c 2541)
-    and clears it later (extra.c 350)."""
-    return not ch.is_npc() and bool(_kbk_field(ch, "newbie", True))
-
-
-def _room_affected(room: Room | None, name: str) -> bool:
-    """KBK's IS_ROOM_AFFECTED of the room's bit of ice slick or a wall of
-    thorns (KBK merc.h 1224-1226, 3292)."""
-    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
-    bits = {"ice slick": raffects.AFF_ROOM_ICE_SLICK, "wall of thorns": raffects.AFF_ROOM_WALL_THORNS}
-    return bool(raffects.room_affected(room, bits[name]))
-
-
-def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
-    if ch.is_pc:
-        cast("Pc", ch).check_improve(name, success, mult)  # Pc: is_pc above
 
 
 def _on(ch: Living) -> Items | None:
@@ -98,7 +73,8 @@ def _break_camp(ch: Living) -> None:
 
 def _rejected_by_throne(ch: Living, obj: Items) -> bool:
     """The emperor's throne (KBK act_move.c 1604-1612): it burns any other."""
-    if ch.is_npc() or obj.vnum != OBJ_VNUM_EMPERORTHRONE or _kbk_field(ch, "empire", 0) == EMPIRE_EMPEROR:
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if ch.is_npc() or obj.vnum != OBJ_VNUM_EMPERORTHRONE or _kbk_field(ch, "empire", 0) == cabals.EMPIRE_EMPEROR:
         return False
     handler_game.act("$n is rejected by $p!", ch, obj, None, merc.TO_ROOM)
     fight.damage(ch, ch, ch.level * 200, merc.TYPE_HIT, merc.DAM_OTHER, True)
@@ -110,7 +86,9 @@ def _rejected_by_throne(ch: Living, obj: Items) -> bool:
 
 def _check_ice_slick(ch: Living) -> bool:
     """KBK act_move.c check_ice_slick 581."""
-    if not _room_affected(ch.in_room, "ice slick"):
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    if not raffects.room_affected(ch.in_room, raffects.AFF_ROOM_ICE_SLICK):
         return False
     chance = game_utils.number_range(80, 100)
     chance = int(chance - ch.stat(merc.STAT_DEX) * 3.25)
@@ -127,23 +105,25 @@ def _check_ice_slick(ch: Living) -> bool:
     handler_game.act("$n slips on the ice and falls to the ground!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You slip on the ice and fall to the ground!", ch, None, None, merc.TO_CHAR)
     fight.damage(ch, ch, game_utils.number_range(20, 40), "ice slick", merc.DAM_BASH, True)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     return True
 
 
 def check_wall_thorns(ch: Living) -> bool:
     """KBK act_move.c check_wall_thorns 609. KBK also lets the cabal Sylvan and
     its own short ghosts through (ch->ghost); neither is here."""
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     if ch.is_immortal() or api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "sylvan":
         return False
-    if not _room_affected(ch.in_room, "wall of thorns"):
+    if not raffects.room_affected(ch.in_room, raffects.AFF_ROOM_WALL_THORNS):
         return False
     if game_utils.number_percent() < 40:
         return False
     handler_game.act("A wall of thorns entraps $n, shredding $s unprotected skin!", ch, None, None, merc.TO_ROOM)
     handler_game.act("A wall of thorns entraps you, shredding any unprotected skin!", ch, None, None, merc.TO_CHAR)
     fight.damage(ch, ch, game_utils.number_range(20, 40), "wall of thorns", merc.DAM_BASH, True)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     return True
 
 
@@ -205,27 +185,6 @@ for _name, _func in (
 # --- doors ----------------------------------------------------------------------------
 
 
-def _find_door(ch: Living, arg: str) -> int:
-    """KBK act_move.c find_door 759: the door, or -1 (no such keyword), -2 (no
-    exit that way) or -3 (no door that way). It says nothing itself."""
-    room = cast("Room", ch.in_room)
-    word = arg.lower()
-    names = ("n", "north"), ("e", "east"), ("s", "south"), ("w", "west"), ("u", "up"), ("d", "down")
-    door = next((number for number, pair in enumerate(names) if word in pair), None)
-    if door is None:
-        for number in range(6):
-            pexit = room.exit[number]
-            if pexit and pexit.exit_info & ExitFlag.ISDOOR and pexit.keyword and game_utils.is_name(arg, pexit.keyword):
-                return number
-        return -1
-    pexit = room.exit[door]
-    if pexit is None:
-        return -2
-    if not pexit.exit_info & ExitFlag.ISDOOR:
-        return -3
-    return door
-
-
 def _no_door(ch: Living, door: int, arg: str) -> None:
     """KBK act_move.c 902-916 and 1027-1041."""
     if door == -1:
@@ -261,12 +220,13 @@ def _swing_door(ch: Living, door: int, closed: bool) -> None:
 
 def do_open(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_open 799: a door comes before an object."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     arg = game_utils.read_word(ctx.arg)[1]
     if not arg:
         ch.send("Open what?\n")
         return
-    door = _find_door(ch, arg)
+    door = world.find_door(ch, arg)
     if door >= 0:
         pexit = cast("Room", ch.in_room).exit[door]
         assert pexit is not None
@@ -309,12 +269,13 @@ def do_open(ctx: api.CommandCtx) -> None:
 
 def do_close(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_close 924: a door comes before an object."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     arg = game_utils.read_word(ctx.arg)[1]
     if not arg:
         ch.send("Close what?\n")
         return
-    door = _find_door(ch, arg)
+    door = world.find_door(ch, arg)
     if door >= 0:
         pexit = cast("Room", ch.in_room).exit[door]
         assert pexit is not None
@@ -488,7 +449,7 @@ def _graelik_chair(ch: Living, obj: Items, you: str, them: str, burnt: str) -> N
     else:
         handler_game.act("The mere touch of $p burns you to a crisp.", ch, obj, None, merc.TO_CHAR)
         handler_game.act(burnt, ch, obj, None, merc.TO_ROOM)
-        fight.raw_kill(ch)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
 
 
 def do_sit(ctx: api.CommandCtx) -> None:
@@ -650,44 +611,34 @@ api.register("sleep", do_sleep, pos=merc.POS_SLEEPING, show=1, override=True)
 # --- hiding ------------------------------------------------------------------------------
 
 
-def _revealed(ch: Living) -> bool:
-    """Faerie fog, faerie fire or incandescense. KBK's gsn_incandescense is never
-    set (db.c 444), so it is KBK's skill 0; no affect here has that name."""
-    return bool(ch.is_affected("faerie fog") or ch.is_affected("faerie fire") or ch.is_affected("incandescense"))
-
-
 def do_sneak(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_sneak 2020."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if _revealed(ch):
+    if world.revealed(ch):
         ch.send("You can't hide while glowing.\n")
         return
     ch.send("You attempt to move silently.\n")
     if ch.is_affected(AffectFlag.SNEAK):
         return
     if game_utils.number_percent() < ch.get_skill("sneak"):
-        _improve(ch, "sneak", True, 3)
-        af = handler_game.AFFECT_DATA()
-        af.where = merc.TO_AFFECTS
-        af.type = "sneak"
-        af.level = ch.level
-        af.duration = ch.level
-        af.location = merc.APPLY_NONE
-        af.modifier = 0
-        af.bitvector = AffectFlag.SNEAK
-        state = api.pack_module("kbk/lib/state.py")
-        state.affect(af).aftype = state.AFT_SKILL
-        state.affect(af).affect_list_msg = "grants quiet movement"
-        ch.affect_add(af)
+        state.improve(ch, "sneak", True, 3)
+        ch.affect_add(handler.init_affect(
+            "sneak", ch.level, ch.level, bitvector=AffectFlag.SNEAK, aftype=state.AFT_SKILL, msg="grants quiet movement",
+        ))
         ch.send("You begin sneaking.\n")
     else:
-        _improve(ch, "sneak", False, 3)
+        state.improve(ch, "sneak", False, 3)
 
 
 def do_hide(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_hide 2260."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if _revealed(ch):
+    if world.revealed(ch):
         ch.send("You can't hide while revealed.\n")
         return
     if cast("Room", ch.in_room).sector_type not in (merc.SECT_CITY, merc.SECT_INSIDE, SECT_ROAD):
@@ -696,40 +647,12 @@ def do_hide(ctx: api.CommandCtx) -> None:
     ch.send("You attempt to hide.\n")
     if game_utils.number_percent() < ch.get_skill("hide"):
         ch.affected_by |= AffectFlag.HIDE
-    _improve(ch, "hide", True, 5)
+    state.improve(ch, "hide", True, 5)
 
 
 def do_visible(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_visible 2378, and its un_* 2289-2376."""
-    ch = ctx.ch
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
-    if ch.is_affected(CAMOUFLAGE):
-        ch.affected_by &= ~CAMOUFLAGE
-        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out from your cover.\n")
-    if ch.is_affected(AffectFlag.HIDE):
-        ch.affected_by &= ~AffectFlag.HIDE
-        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out of the shadows.\n")
-    if ch.is_affected(AffectFlag.INVISIBLE):
-        ch.affect_strip("invisibility")
-        ch.affect_strip("mass invis")
-        ch.affected_by &= ~AffectFlag.INVISIBLE
-        handler_game.act("$n fades into existence.\n", ch, None, None, merc.TO_ROOM)  # KBK's act has a \n\r too
-        ch.send("You fade into existence.\n")
-    if ch.race.name not in NATURAL_SNEAKS and ch.is_affected(AffectFlag.SNEAK):
-        ch.affect_strip("sneak")
-        ch.affected_by &= ~AffectFlag.SNEAK
-        ch.send("You trample around loudly again.\n")
-    if ch.is_affected("duo dimension"):
-        ch.affect_strip("duo dimension")
-        handler_game.act("$n pops back into existence.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step back into three dimensions.\n")
-        state_checks.WAIT_STATE(ch, 2)
+    api.pack_module("kbk/lib/sys_world.py").visible(ctx.ch)
 
 
 api.register("sneak", do_sneak, pos=merc.POS_STANDING, show=1, override=True)
@@ -742,8 +665,9 @@ api.register("visible", do_visible, pos=merc.POS_SLEEPING, show=1, override=True
 
 def _rager_recall(ch: Living) -> None:
     """KBK act_move.c do_recall 2408-2453: a Rager's prayer to its Immortal."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    if state.cabal_down(ch, "rager", True):
+    if cabals.cabal_down(ch, "rager", True):
         return
     if ch.is_affected("recall"):
         ch.send("You have already been granted recall by your Immortal recently.\n")
@@ -756,15 +680,13 @@ def _rager_recall(ch: Living) -> None:
         ch.send("The gods have forsaken you.\n")
         return
     handler_game.act("$n calls to $s Immortal leader and vanishes!", ch, None, None, merc.TO_ROOM)
-    hometown = cast("int", _kbk_field(ch, "hometown", HOMETOWN_MIDGAARD))
-    rooms = instance.instances_by_room.get(HOMETOWN_RECALL[hometown] if 0 <= hometown < len(HOMETOWN_RECALL) else 0)
-    if not rooms:
+    recall = state.recall_room(ch)
+    if recall is None:
         ch.send("Your temple has been destroyed...pray to the Gods for help!\n")
         return
-    cast("Room", ch.in_room).get(ch)
-    instance.rooms[rooms[0]].put(ch)
+    state.move(ch, recall)
     ch.do_look("auto")
-    af = api.pack_module("kbk/lib/spells_magicA_helpers.py").affect(
+    af = api.pack_module("kbk/lib/sys_handler.py").init_affect(
         "recall", ch.level, 24, aftype=state.AFT_POWER, msg="unable to call upon your immortal to recall"
     )
     ch.affect_add(af)
@@ -775,20 +697,19 @@ def do_recall(ctx: api.CommandCtx) -> None:
     temple. A Rager past level 10 prays to its Immortal instead (2408-2453),
     once a day and never from a fight. Fleeing a fight this way costs no
     experience."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc() and not ch.act & ActFlag.PET:
         ch.send("Only players can recall.\n")
         return
-    if not _is_newbie(ch) and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) != "rager":
+    if not state.is_newbie(ch) and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) != "rager":
         ch.send("Those who are not a NEWBIE cannot recall.\n")
         return
     if ch.level > 10 and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager":
         _rager_recall(ch)
         return
     handler_game.act("$n prays for transportation!", ch, None, None, merc.TO_ROOM)
-    hometown = cast("int", _kbk_field(ch, "hometown", HOMETOWN_MIDGAARD))
-    rooms = instance.instances_by_room.get(HOMETOWN_RECALL[hometown] if 0 <= hometown < len(HOMETOWN_RECALL) else 0)
-    location = instance.rooms[rooms[0]] if rooms else None
+    location = cast("Room | None", state.recall_room(ch))
     if location is None:
         ch.send("Your temple has been destroyed...pray to the Gods for help!\n")
         return
@@ -801,11 +722,11 @@ def do_recall(ctx: api.CommandCtx) -> None:
     if ch.fighting is not None:
         skill = ch.get_skill("recall")
         if game_utils.number_percent() < game_utils.c_div(80 * skill, 100):
-            _improve(ch, "recall", False, 6)
-            state_checks.WAIT_STATE(ch, 4)
+            state.improve(ch, "recall", False, 6)
+            state.wait_state(ch, 4)
             ch.send("You failed!\n")
             return
-        _improve(ch, "recall", True, 4)
+        state.improve(ch, "recall", True, 4)
         ch.send("You recall from combat! Pussy!\n")
         fight.stop_fighting(ch, True)
     ch.move = game_utils.c_div(ch.move, 2)
@@ -849,6 +770,7 @@ def _area_begin(area: Area) -> Room | None:
 def do_path(ctx: api.CommandCtx) -> None:
     """KBK act_enter.c do_path 197: the shortest way to an area (an immortal:
     or to a character), through every exit, open or not."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -885,7 +807,7 @@ def do_path(ctx: api.CommandCtx) -> None:
                 continue
             distance[_id(there)] = distance[_id(here)] + 1
             if (area is not None and there.area == destination.area) or there is destination:
-                name = area.name if area is not None else _get_name(cast("Living", victim))
+                name = area.name if area is not None else state.get_name(cast("Living", victim))
                 ch.send("Shortest path to %s is %d steps: %s.\n" % (name, distance[_id(there)], _steps(here, door, came_from)))
                 return
             came_from[_id(there)] = here
@@ -895,11 +817,6 @@ def do_path(ctx: api.CommandCtx) -> None:
 
 def _id(room: Room) -> int:
     return cast("int", room.instance_id)  # a room of the world has its id
-
-
-def _get_name(ch: Living) -> str:
-    """KBK merc.h GetName 3288."""
-    return ch.short_descr if ch.is_npc() else ch.name
 
 
 def _steps(last: Room, door: int, came_from: dict[int, Room]) -> str:

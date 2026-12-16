@@ -251,6 +251,65 @@ def test_a_short_ghost_after_a_death(two, mobs, said):
     corpse_in_room(guard.in_room).extract()
 
 
+def test_quest_credits_are_saved_at_once(two, mobs, monkeypatch):
+    """KBK update.c gain_quest_credits 79-90 ends in save_char_obj, for a
+    mob's credits (fight.c 4445) and for a player's death (4265)."""
+    a, b = two
+    saved = []
+    monkeypatch.setattr(a, "save", lambda logout=False, force=False: saved.append(kbk(a).quest_credits))
+    guard = mobs()
+    kbk(guard).quest_credits = 7
+    kill(a, guard)
+    assert saved and saved[-1] == kbk(a).quest_credits > 0
+    had = kbk(a).quest_credits
+    saved.clear()
+    kill(a, b)
+    assert saved[-1] == kbk(a).quest_credits == had + 5
+    for _ in range(2):
+        corpse_in_room(a.in_room).extract()
+
+
+def _cast(sn, ch, victim, kind=merc.TARGET_CHAR):
+    from rom24 import const
+
+    const.skill_table[sn].spell_fun(sn, 60, ch, victim, kind)
+
+
+def _takes_a_cabal_item(ch, _victim):
+    item = spawn_item(4502, ch.in_room)
+    run(ch, "sacrifice code")
+    item.extract()
+
+
+def _sits_on_graeliks_throne(ch, _victim):
+    throne = spawn_item(27, ch.in_room)
+    run(ch, "sit throne")
+    throne.extract()
+
+
+@pytest.mark.parametrize(
+    "deed, dead",
+    [
+        (_takes_a_cabal_item, 0),  # KBK act_obj.c 2134-2140
+        (_sits_on_graeliks_throne, 0),  # KBK act_move.c 1801
+        (lambda a, b: _cast("power word fear", a, b), 1),  # KBK magic.c 9339
+        (lambda a, b: _cast("deathspell", a, None, merc.TARGET_NONE), 1),  # KBK magic.c 8326
+    ],
+    ids=["cabal item", "throne", "fear", "deathspell"],
+)
+def test_a_death_without_a_blow_is_kbks_too(two, said, monkeypatch, deed, dead):
+    """Each of them is KBK's raw_kill (fight.c 4362): the dead wakes at its
+    recall, fed, as a short ghost."""
+    from rom24 import handler_magic
+
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a: False)
+    one, here = two[dead], two[0].in_room
+    two[1].level = 12
+    deed(*two)
+    assert kbk(one).ghost_timer == 8 and one.in_room.vnum == 3054 and one.condition[merc.COND_HUNGER] == 48
+    corpse_in_room(here).extract()
+
+
 def test_the_arena(two, mobs, said, monkeypatch):
     a, b = two
     wiz = api.pack_module("kbk/commands/wiz_world.py")
@@ -290,11 +349,11 @@ def test_a_kill_by_a_mob_counts_for_the_dead(two, mobs):
 
 
 def test_an_unholy_weapon_steals_a_soul(two, said):
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     a, b = two
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     sword = spawn_item(SWORD, a)
     for location, modifier in ((merc.APPLY_HITROLL, 1), (merc.APPLY_DAMROLL, 1), (merc.APPLY_HIT, 50), (merc.APPLY_MANA, 50)):
-        sword.affect_add(helpers.affect("unholy bless", 50, -1, location=location, modifier=modifier, where=merc.TO_OBJECT))
+        sword.affect_add(handler.init_affect("unholy bless", 50, -1, location=location, modifier=modifier, where=merc.TO_OBJECT))
     a.equip(sword, True, False, False, "main_hand")
     hit = a.max_hit
     kill(a, b)

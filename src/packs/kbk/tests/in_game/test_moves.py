@@ -159,7 +159,7 @@ def test_a_snare_holds_one_and_goes_when_followers_came(pc, said, unsafe):
     assert "You hear a loud cracking noise as Mvsnared stumbles into your snares.\n" in said(ranger)
     # the follower came while the snare was still there; of its maker's cabal (none), it held not
     assert friend.in_room is ahead and "You follow Mvsnared." in said(friend) and not friend.is_affected("snare")
-    assert not raffects().is_affected_room(ahead, "snare")
+    assert not raffects().room_affected(ahead, "snare")
 
 
 def test_a_snare_spares_one_of_its_makers_cabal(pc, unsafe):
@@ -170,7 +170,7 @@ def test_a_snare_spares_one_of_its_makers_cabal(pc, unsafe):
     move_to(ranger, ahead)
     lay(ahead, "snare", owner="Mvranger2")
     run(ch, DIRS[door])
-    assert not ch.is_affected("snare") and raffects().is_affected_room(ahead, "snare")
+    assert not ch.is_affected("snare") and raffects().room_affected(ahead, "snare")
 
 
 def test_a_drag_snare_pulls_one_to_its_maker(pc, said):
@@ -191,7 +191,7 @@ def test_a_drag_snare_pulls_one_to_its_maker(pc, said):
     assert said(ranger).endswith(
         "You feel someone step into your snare and give it a sharp pull!\nMvdragged is dragged into the room on the end of your rope!\n"
     )
-    assert not ranger.is_affected("drag snare") and raffects().is_affected_room(ahead, "drag snare")
+    assert not ranger.is_affected("drag snare") and raffects().room_affected(ahead, "drag snare")
 
 
 def test_one_who_flies_is_not_dragged(pc):
@@ -218,7 +218,7 @@ def test_a_tripwire_trips_one_who_walks_in(pc, said):
     assert "As you walk into the room, you stumble and fall over a concealed tripwire!\n" in out
     assert "Mvtripped wanders into your tripwire!\n" in said(maker)
     assert ch.wait == 2 * merc.PULSE_VIOLENCE and not maker.is_affected("tripwire")
-    assert not raffects().is_affected_room(ahead, "tripwire")
+    assert not raffects().room_affected(ahead, "tripwire")
 
 
 def test_an_alarm_tells_its_caster_once(pc, said):
@@ -284,7 +284,7 @@ def test_a_mob_follows_the_tracks_and_attacks(hunter, said, monkeypatch):
     the way its foe went, and once it sees its foe it yells and attacks."""
     ch, mob, _start, _door, other = hunter()
     yells = []
-    monkeypatch.setattr(api.pack_module("kbk/lib/skills_fight_helpers.py"), "myell", lambda who, text: yells.append(text))
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda who, text: yells.append(text))
     said(ch)
     api.pack_module("kbk/lib/sys_update.py").track_update()
     assert mob.in_room is other and yells == ["Trackprey, now you die!"] and mob.fighting is ch

@@ -26,7 +26,7 @@ def fight_prog_etched_pendant(ctx: Ctx) -> None:
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
     if not _kbk().is_worn(obj):
         return
-    if api.pack_module("kbk/lib/progs2_helpers.py").cabal(ch) == "rager":
+    if api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager":
         return
     if game_utils.number_percent() > 94:
         handler_game.act("$p writhes upon your chest.", ch, obj, None, merc.TO_CHAR)

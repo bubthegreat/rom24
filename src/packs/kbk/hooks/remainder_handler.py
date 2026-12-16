@@ -22,8 +22,6 @@ if TYPE_CHECKING:
 
 MOB_VNUM_ENFORCER_G = 4521  # KBK merc.h 872
 WEAR_BRAND = "brand"  # KBK's tattoo slot (flags/progs2_wear_slots.py)
-# KBK handler.c get_weapon_sn 555-596: the classes with a skill of their own.
-WEAPON_SKILLS = ("sword", "dagger", "spear", "mace", "axe", "flail", "whip", "polearm", "staff")
 
 
 def _state() -> types.ModuleType:
@@ -163,7 +161,7 @@ def weapon_skill(weapon: Items) -> str:
     staff by the staff skill (stock: its staff is the spear). Anything else
     is exotic."""
     kind = weapon.value[0]
-    return kind if kind in WEAPON_SKILLS else ""
+    return str(kind) if kind in api.pack_module("kbk/lib/remainder_helpers.py").WEAPON_SKILLS else ""
 
 
 @api.hook(api.hooks.object_count)

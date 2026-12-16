@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, handler_magic, merc, state_checks
+from rom24 import api, game_utils, handler_game, handler_magic, merc
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -28,13 +28,13 @@ MOB_VNUM_DECOY = 2916  # KBK merc.h 851
 def spell_absorb(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1045-1070. The shield's work is lib/fight.py check_absorb
     (magic.c 862-900), which do_cast asks."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     if victim.is_affected("absorb"):
         victim.send("You are already absorbing spells.\n")
         return
-    af = magic.affect(
+    af = handler.init_affect(
         "absorb", ctx.level, 3 + ctx.level // 5, aftype=state.AFT_SPELL, msg="grants a chance to absorb spells"
     )
     victim.affect_add(af)
@@ -119,20 +119,20 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2024-2074: a storm over the room (a room affect,
     AFF_ROOM_ELECTRIC_STORM, which nothing in KBK reads). A failed roll
     costs a wait, and KBK goes on and calls the storm all the same."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     if ch.is_affected(sn):
         ch.send("Your unable to call upon the storm again so soon.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("The storm already obeys your will here.\n")
         return
-    if game_utils.number_percent() > magic.learned(ch, sn):
+    if game_utils.number_percent() > state.learned(ch, sn):
         ch.send("You call to the storm but it does not heed your summons.\n")
-        state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
-    ch.affect_add(magic.affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="unable to summon an electrical storm"))
+        state.wait_state(ch, merc.PULSE_TICK // 2)
+    ch.affect_add(handler.init_affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="unable to summon an electrical storm"))
     raffects.affect_to_room(
         ch.in_room,
         raffects.new_affect(sn, ch.level, level // 10, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_ELECTRIC_STORM),
@@ -141,7 +141,7 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
     handler_game.act(
         "$n raises their arms to the sky and a massive storm cloud begins to form overhead.", ch, None, None, merc.TO_ROOM
     )
-    state_checks.WAIT_STATE(ch, merc.PULSE_TICK)
+    state.wait_state(ch, merc.PULSE_TICK)
 
 
 @api.spell(
@@ -161,8 +161,8 @@ def spell_globe_of_darkness(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8646-8698: darkness over the room (a room affect), which
     `look` reads (commands/cmds_info_look.py). KBK works out a chance from
     the room's flags and never uses it: no roll."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     if ch.is_affected(sn):
@@ -173,4 +173,4 @@ def spell_globe_of_darkness(ctx: api.SpellCtx) -> None:
     )
     ch.send("You utter a word of drow power and darkness enshrouds the room!\n")
     raffects.affect_to_room(ch.in_room, raffects.new_affect(sn, level, 6, aftype=state.AFT_SPELL))
-    ch.affect_add(magic.affect(sn, level, 24, aftype=state.AFT_SPELL, msg="unable to call another globe of darkness"))
+    ch.affect_add(handler.init_affect(sn, level, 24, aftype=state.AFT_SPELL, msg="unable to call another globe of darkness"))

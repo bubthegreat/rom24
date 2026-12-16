@@ -201,7 +201,7 @@ def mobs_led(mage):
 def casts(monkeypatch):
     """The other spells that a spell of this part casts (curse, blindness...):
     their names and levels, instead of their work."""
-    module = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    module = api.pack_module("kbk/lib/magic.py")
     seen = []
     monkeypatch.setattr(module, "cast_spell", lambda name, level, ch, victim, target=0: seen.append((name, level)))
     return seen
@@ -1193,7 +1193,7 @@ def _carried(ch, kind):
 
 def test_demonfire(mage, guard, said, no_saves, monkeypatch):
     cursed = []
-    module = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    module = api.pack_module("kbk/lib/magic.py")
     monkeypatch.setattr(
         module, "cast_spell", lambda name, level, ch, victim, target=0: cursed.append((name, level, victim))
     )
@@ -1248,10 +1248,10 @@ def test_dispel_good_turns_on_a_good_caster(mage, guard, said, no_saves, monkeyp
 
 
 def test_dispel_magic(mage, guard, said, monkeypatch):
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    guard.affect_add(magic.affect("armor", 30, 10, merc.APPLY_AC, -20, aftype=state.AFT_SPELL))
-    guard.affect_add(magic.affect("bless", 30, 10, aftype=state.AFT_COMMUNE))
+    guard.affect_add(handler.init_affect("armor", 30, 10, merc.APPLY_AC, -20, aftype=state.AFT_SPELL))
+    guard.affect_add(handler.init_affect("bless", 30, 10, aftype=state.AFT_COMMUNE))
     pin_range(monkeypatch, lambda low, high: high)  # no save
     cast_at("dispel magic", mage, guard)
     assert "armor spell unravels.\n" in said(mage)
@@ -1286,7 +1286,7 @@ def test_enchant_armor(mage, said, monkeypatch):
 def test_enchant_armor_gone_wrong(mage, said, monkeypatch):
     armor = _carried(mage, merc.ITEM_ARMOR)
     armor.extra_flags |= ExtraFlag.NO_DROP | ExtraFlag.BLESS
-    armor.affected.append(api.pack_module("kbk/lib/spells_magicA_helpers.py").affect("x", 1, -1, merc.APPLY_STR, 1))
+    armor.affected.append(api.pack_module("kbk/lib/sys_handler.py").init_affect("x", 1, -1, merc.APPLY_STR, 1))
     pin_range(monkeypatch, lambda low, high: 6)  # fail 25 + 20 - 1 - 15: 29; 6 is from 29/5 to below 29/3
     cast_at("enchant armor", mage, armor, level=1, kind=merc.TARGET_ITEM)
     assert "glows brightly, then fades...oops.\n" in said(mage)
@@ -1294,6 +1294,7 @@ def test_enchant_armor_gone_wrong(mage, said, monkeypatch):
 
 
 def test_enchant_weapon(mage, said, monkeypatch):
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     weapon = _carried(mage, merc.ITEM_WEAPON)
     pin_range(monkeypatch, lambda low, high: 90)
     cast_at("enchant weapon", mage, weapon, kind=merc.TARGET_ITEM)
@@ -1302,8 +1303,7 @@ def test_enchant_weapon(mage, said, monkeypatch):
         (merc.APPLY_HITROLL, 1),
         (merc.APPLY_DAMROLL, 1),
     ]
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    weapon.affect_add(magic.affect("unholy bless", 50, 10))
+    weapon.affect_add(handler.init_affect("unholy bless", 50, 10))
     cast_at("enchant weapon", mage, weapon, kind=merc.TARGET_ITEM)
     assert said(mage) == "The unholy aura surrounding that prevents you.\n"
 

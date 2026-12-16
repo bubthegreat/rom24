@@ -15,14 +15,26 @@ import os
 import time
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, merc, settings
+from rom24 import api, instance, merc, settings
 
 if TYPE_CHECKING:
-    from rom24.handler_pc import Pc
+    from rom24.handler_item import Items
     from rom24.living import Living
+    from rom24.world_classes import Area
 
 GOD_LOG = "glog.txt"  # KBK merc.h 3467 GOD_LOG_FILE, in the system folder
 LOG_LOAD, LOG_SET, LOG_STRING = 1, 2, 3  # log_naughty's logtype
+
+
+def areas() -> list[Area]:
+    """KBK area_first's list: the areas in the order they load."""
+    return sorted(instance.areas.values(), key=lambda area: area.index)
+
+
+def item_type(obj: Items) -> str:
+    """An object's type as KBK names it: the pack's own (skeleton,
+    instrument), kept in its kbk section, where the engine has none."""
+    return cast("str", obj.packs["kbk"].item_type) or str(obj.item_type)
 
 
 def ctime(moment: int | float | None = None) -> str:
@@ -34,8 +46,7 @@ def ctime(moment: int | float | None = None) -> str:
 def hours_played(ch: Living) -> int:
     """KBK ``(ch->played + current_time - ch->logon) / 3600``: the hours a
     player has played, this session too."""
-    pc = cast("Pc", ch)  # Pc: only a player has played and logon
-    return int((pc.played + merc.current_time - pc.logon) // 3600)
+    return cast("int", api.pack_module("kbk/lib/state.py").played(ch)) // 3600
 
 
 def add_history(ch: Living | None, victim: Living, text: str) -> None:

@@ -16,10 +16,9 @@ from __future__ import annotations
 
 import json
 import os
-import time
 from typing import TYPE_CHECKING, NamedTuple, cast
 
-from rom24 import api, const, instance, merc, settings
+from rom24 import api, const, instance, settings
 
 if TYPE_CHECKING:
     import types
@@ -32,6 +31,20 @@ if TYPE_CHECKING:
 
 CABAL_LEADER = 5  # KBK merc.h 768: pc_data induct of a cabal's leader
 LEVEL_HERO = 51  # KBK merc.h 199: MAX_LEVEL 60 - 9
+# KBK merc.h 758-765: the ranks of the Empire.
+EMPIRE_ANATH, EMPIRE_NONE, EMPIRE_PBLOOD, EMPIRE_BLOOD = -1, 0, 1, 2
+EMPIRE_CITIZEN, EMPIRE_SLEADER, EMPIRE_EMPEROR, EMPIRE_IMM = 3, 4, 5, 6
+# KBK tables.c 894-906 empire_table: each rank's name and who entry, from anathema (-1).
+EMPIRE_TABLE = (
+    ("anathema", "[ANATHEMA] "),
+    ("nonempire", ""),
+    ("prebloodoath", ""),
+    ("bloodoath", "[BLOODOATH] "),
+    ("citizen", "[CITIZEN] "),
+    ("leader", "[LEADER] "),
+    ("emperor", "[EMPEROR] "),
+    ("immortal", ""),
+)
 GHOST_REFUSAL = "The dead have no part in cabals."  # hooks/ghosts.py's line
 
 
@@ -168,6 +181,11 @@ def set_cabal(ch: Living, cabal: str) -> None:
     _state().char(ch).cabal = cabal
 
 
+def empire_who(empire: int) -> str:
+    """KBK empire_table[empire + 1].who_name."""
+    return EMPIRE_TABLE[empire + 1][1] if EMPIRE_ANATH <= empire <= EMPIRE_IMM else ""
+
+
 def is_leader(ch: Living) -> bool:
     """KBK ``ch->pcdata->induct == CABAL_LEADER``."""
     return not ch.is_npc() and cast("int", _state().char(ch).induct) == CABAL_LEADER
@@ -178,9 +196,12 @@ def is_heroimm(ch: Living) -> bool:
     return bool(ch.act & _state().flag(api.PlrFlag, "heroimm"))
 
 
-def is_ghost(ch: Living) -> bool:
-    """This pack's permanent ghost (hooks/ghosts.py): it has no part in cabals."""
-    return not ch.is_npc() and bool(_state().char(ch).ghost)
+def ghost_refused(ch: Living) -> bool:
+    """A permanent ghost has no part in cabals: it is told so."""
+    if not _state().is_permanent_ghost(ch):
+        return False
+    ch.send(GHOST_REFUSAL + "\n")
+    return True
 
 
 def is_cabal_item(obj: Items) -> bool:
@@ -195,18 +216,12 @@ def item(cabal: str) -> Items | None:
     return next((obj for obj in instance.items.values() if obj.vnum == vnum), None)
 
 
-def holder(obj: Items) -> Living | None:
-    """``obj->carried_by``: the character that holds it, not a container."""
-    env = obj.environment
-    return cast("Living", env) if env is not None and env.is_living else None
-
-
 def cabal_down(ch: Living, cabal: str, show: bool) -> bool:
     """KBK act_obj.c cabal_down_new 3281-3309: ``ch``'s cabal has lost its
     power when its item is carried by a mob that is not of ``cabal``. An
     immortal or a heroimm may go on (and is told so)."""
     obj = item(of(ch))
-    carrier = holder(obj) if obj is not None else None
+    carrier = _state().holder(obj) if obj is not None else None
     if carrier is None or not carrier.is_npc():
         return False
     if of(carrier) == cabal:
@@ -218,6 +233,14 @@ def cabal_down(ch: Living, cabal: str, show: bool) -> bool:
     if show:
         ch.send("You cannot find the Cabal power within you.\n")
     return True
+
+
+def cabal_shudder(name: str) -> None:
+    """KBK act_obj.c 3252 cabal_shudder: each one of the cabal feels it (KBK
+    colours it red for a loss, green for a return; the colour is left out)."""
+    for ch in reversed(list(instance.characters.values())):
+        if of(ch) == name:
+            ch.send("You feel a shudder in your Cabal power!\n")
 
 
 def _saved_cabals() -> dict[str, str]:
@@ -247,7 +270,7 @@ def members(cabal: str) -> int:
     they are now and the others as saved."""
     found = _saved_cabals()
     for ch in instance.players.values():
-        found[ch.name.lower()] = of(ch)
+        found[ch.true_name.lower()] = of(ch)  # its own name: a cloak or a disguise shows another
     return sum(1 for theirs in found.values() if cabal and theirs == cabal)
 
 
@@ -296,43 +319,11 @@ def easy_uninduct(ch: Living) -> None:
     set_cabal(ch, "")
 
 
-def characters() -> list[Living]:
-    """KBK char_list, newest first (as get_char_world reads it)."""
-    return list(reversed(list(instance.characters.values())))
-
-
-def in_room(room: Room | None) -> list[Living]:
-    """Those in a room, as KBK walks room->people."""
-    if room is None:
-        return []
-    return [instance.characters[number] for number in room.people if number in instance.characters]
-
-
-def add_history(ch: Living | None, victim: Living, text: str) -> None:
-    """KBK act_wiz.c add_history 6376-6402: a line of a player's history,
-    by ``ch`` (None: "AUTO"), with the time and the hours played."""
-    if victim.is_npc():
-        return
-    player = cast("Pc", victim)
-    hours = int((player.played + merc.current_time - player.logon) // 3600)
-    stamp = "Added by %s (%s at %d hours)\n" % (ch.name if ch is not None else "AUTO", time.ctime(merc.current_time), hours)
-    held = _state().char(victim)
-    held.history = held.history + stamp + text + "\n"
-
-
-def set_extitle(ch: Living, title: str) -> None:
-    """KBK act_info.c set_extitle 3603-3625: a space before it, unless it
-    starts with a mark of punctuation."""
-    if ch.is_npc():
-        return
-    _state().char(ch).extitle = title if title[:1] in (".", ",", "!", "?") else " " + title
-
-
 def guardian(cabal: str) -> Living | None:
     """KBK tracerah.c get_cabal_guardian 40-47: the first inner guardian mob
     of ``cabal`` in char_list."""
     state = _state()
-    return next((ch for ch in characters() if ch.is_npc() and of(ch) == cabal and state.cabal_guard(ch)), None)
+    return next((ch for ch in state.characters() if ch.is_npc() and of(ch) == cabal and state.cabal_guard(ch)), None)
 
 
 def guardian_says(cabal: str, text: str) -> None:
@@ -355,11 +346,6 @@ def announce(ch: Living, logout: bool) -> None:
         mob.do_cb(message % _state().original_name(ch) if "%s" in message else message)  # ty: ignore[missing-attribute] as in guardian_says
 
 
-def _carrying(ch: Living) -> list[Items]:
-    """KBK ch->carrying, newest first (obj_to_char puts it at the head)."""
-    return [instance.items[number] for number in reversed(ch.inventory) if number in instance.items]
-
-
 def report_cabal_items(ch: Living, argument: str) -> None:
     """KBK extra.c report_cabal_items 3947-4040: a member who asks "which
     items" or "where is" near its cabal's guardian is told what it holds,
@@ -370,14 +356,14 @@ def report_cabal_items(ch: Living, argument: str) -> None:
         found = afound = False
         speaker: Living | None = None
         text = ""
-        for gch in in_room(ch.in_room):
+        for gch in _state().people(ch.in_room):
             if not _state().cabal_guard(gch):
                 continue
             if of(ch) != of(gch) and not ch.is_immortal():
                 continue
             text = "I hold "
             total = 0
-            carrying = _carrying(gch)
+            carrying = _state().carrying(gch)
             for at, obj in enumerate(carrying):
                 if obj.vnum and is_cabal_item(obj):
                     total += 1
@@ -388,7 +374,7 @@ def report_cabal_items(ch: Living, argument: str) -> None:
                         text += "%s." % obj.short_descr
                     else:
                         text += "and %s." % obj.short_descr
-            speaker = gch
+            speaker = cast("Living", gch)
             if not found:
                 text += "nothing."
             afound = True
@@ -399,19 +385,75 @@ def report_cabal_items(ch: Living, argument: str) -> None:
         if not of(ch) and not ch.is_immortal():
             return
         speaker = None
-        for gch in in_room(ch.in_room):
+        for gch in _state().people(ch.in_room):
             if _state().cabal_guard(gch) and (of(ch) == of(gch) or ch.is_immortal()):
                 speaker = gch
         if speaker is None:
             return
-        for obj in instance.items.values():
-            carrier = holder(obj)
+        for obj in reversed(list(instance.items.values())):  # KBK object_list: the newest first
+            carrier = _state().holder(obj)
             if obj.vnum and of(obj) and of(obj) == of(speaker) and carrier is not None:
                 who = cast("Npc", carrier).short_descr if carrier.is_npc() else carrier.name
                 text = "%s is carried by %s." % (obj.short_descr, who)
                 speaker.do_say(text[:1].upper() + text[1:])
                 return
 
+
+# --- where the cabal items are, over a reboot --------------------------------------------------
+
+CABAL_ITEMS_FILE = "citems.txt"  # KBK merc.h 3466, in the system folder
+
+
+def _cabal_items_path() -> str:
+    return os.path.join(settings.SYSTEM_DIR, CABAL_ITEMS_FILE)
+
+
+def save_cabal_items() -> None:
+    """KBK act_obj.c save_cabal_items 4065-4081: for each cabal, each copy
+    of its item in the game (object_list: the newest first), a line of the
+    cabal's number and the vnum of the cabal guardian mob that carries it
+    (0: anywhere else); then -1."""
+    from rom24 import atomic_file
+
+    state = _state()
+    lines = []
+    for number in range(1, len(CABALS)):
+        for obj in reversed(list(instance.items.values())):
+            if obj.vnum != CABALS[number].item_vnum:
+                continue
+            holder = obj.environment
+            mob = cast("Npc", holder) if holder is not None and holder.is_living else None  # Npc: tested below
+            guard = mob is not None and mob.is_npc() and state.cabal_guard(mob)
+            lines.append("%i %li\n" % (number, mob.vnum if mob is not None and guard else 0))
+    atomic_file.write_text(_cabal_items_path(), "".join(lines) + "-1")
+
+
+def load_cabal_items() -> None:
+    """KBK db.c load_cabal_items 2094-2120, at the boot: each line makes the
+    cabal's item again. KBK hands it to each mob of the line's vnum in turn
+    (0: each guardian of that cabal), so the last one in char_list (the
+    oldest) keeps it. One that no mob takes KBK leaves nowhere: here it is
+    not kept. A file without its -1 ends where it ends."""
+    from rom24 import object_creator
+
+    path = _cabal_items_path()
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as fp:
+        numbers = [int(word) for word in fp.read().split() if word.lstrip("-").isdigit()]
+    state = _state()
+    walk = list(reversed(list(instance.characters.values())))  # KBK's char_list: the newest first
+    for inum, vnum in zip(numbers[0::2], numbers[1::2], strict=False):
+        if inum == -1:
+            break
+        if not 0 < inum < len(CABALS) or CABALS[inum].item_vnum not in instance.item_templates:
+            continue
+        if vnum:
+            takers = [mob for mob in walk if mob.is_npc() and cast("Npc", mob).vnum == vnum]
+        else:
+            takers = [mob for mob in walk if mob.is_npc() and of(mob) == NAMES[inum] and state.cabal_guard(mob)]
+        if takers:
+            takers[-1].put(object_creator.create_item(instance.item_templates[CABALS[inum].item_vnum], 0))
 
 
 _ALIGN_WORDS = ("none", "good", "neutral", "good/neutral", "evil", "good/evil", "neutral/evil", "any")

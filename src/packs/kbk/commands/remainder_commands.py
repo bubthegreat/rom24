@@ -11,7 +11,6 @@ from rom24 import api, comm, db, flags, game_utils, handler_game, instance, inte
 if TYPE_CHECKING:
     import types
 
-    from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
 
@@ -156,7 +155,7 @@ def do_teleport(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("They aren't here.\n")
         return
-    room = cast("Room", api.pack_module("kbk/lib/progs_helpers.py").random_room(victim))
+    room = cast("Room", api.pack_module("kbk/lib/sys_world.py").random_room(victim))
     if victim is not ch:
         victim.send("Whoosh, The world spins around you and you are somewhere else!\n")
     handler_game.act("$n vanishes!", victim, None, None, merc.TO_ROOM)
@@ -191,18 +190,12 @@ def do_freset(ctx: api.CommandCtx) -> None:
 # --- info ------------------------------------------------------------------------------------
 
 
-def _item_type(template: Items) -> str:
-    """An object's type as KBK names it: the pack's own (skeleton,
-    instrument) where the engine has none."""
-    own = cast("str", template.packs["kbk"].item_type)  # sections.py Object
-    return own or str(template.item_type)
-
-
 @api.command("info", pos=merc.POS_DEAD, level=55, override=True)
 def do_info(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_info 7949-8060 and print_obj_types 8062-8082: lists
     of the area's rooms, room flags, objects and mobs. Stock's info is
     groups."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
     ch = ctx.ch
     rest, arg = game_utils.read_word(ctx.arg)
     _rest, arg2 = game_utils.read_word(rest)
@@ -244,7 +237,7 @@ def do_info(ctx: api.CommandCtx) -> None:
             return
         for vnum in range(low, high + 1):
             obj = instance.item_templates.get(vnum)
-            if obj is not None and _item_type(obj) == arg2:
+            if obj is not None and wiz.item_type(obj) == arg2:
                 found = True
                 limit = obj.packs["kbk"].limit
                 buffer.add("[%5d] [%2d] [%2d] %-10s %s\n" % (vnum, obj.level, limit, obj.material, obj.short_descr))

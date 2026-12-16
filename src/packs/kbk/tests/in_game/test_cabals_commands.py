@@ -43,7 +43,7 @@ def high(monkeypatch):
 
 @pytest.fixture
 def no_save(monkeypatch):
-    monkeypatch.setattr(api.pack_module("kbk/lib/skills_fight_helpers.py"), "myell", lambda ch, text: ch.send("YELL %s\n" % text))
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: ch.send("YELL %s\n" % text))
 
 
 @pytest.fixture
@@ -127,7 +127,7 @@ def test_disperse_sends_the_players_away(players, monkeypatch):
     ch, other = players("Cmdisp", level=30), players("Cmdispo", level=30)
     ch.learned["disperse"] = 100
     target = next(room for room in instance.rooms.values() if room is not ch.in_room and not room.room_flags & api.RoomFlag.NO_RECALL)
-    monkeypatch.setattr(api.pack_module("kbk/lib/progs_helpers.py"), "random_room", lambda vch: target)
+    monkeypatch.setattr(api.pack_module("kbk/lib/sys_world.py"), "random_room", lambda vch: target)
     low(monkeypatch)
     out = run(ch, "disperse")
     assert "The world spins around you" in out

@@ -19,12 +19,14 @@ if TYPE_CHECKING:
 
 
 def _leave(ch: Living) -> None:
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    if ch.is_npc() or not cabals.is_ghost(ch) or not cabals.of(ch):
+    if ch.is_npc() or not state.is_permanent_ghost(ch) or not cabals.of(ch):
         return
     cabal = cabals.of(ch)
     cabals.easy_uninduct(ch)
-    cabals.add_history(None, ch, "AUTO: Left %s as a ghost.\n" % cabal.capitalize())
+    wiz.add_history(None, ch, "AUTO: Left %s as a ghost.\n" % cabal.capitalize())
     ch.send("You are now homeless! %s\n" % cabals.GHOST_REFUSAL)
 
 
@@ -59,5 +61,5 @@ def ghosts_leave(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
 @api.hook(api.hooks.boot_finished)
 def cabal_items_back(port: int, areas: int, seconds: float) -> None:
     """KBK db.c boot_db 1079: after the first reset of the areas, the cabal
-    items are where they were (lib/progs2_helpers.py load_cabal_items)."""
-    api.pack_module("kbk/lib/progs2_helpers.py").load_cabal_items()
+    items are where they were (lib/cabals_helpers.py load_cabal_items)."""
+    api.pack_module("kbk/lib/cabals_helpers.py").load_cabal_items()

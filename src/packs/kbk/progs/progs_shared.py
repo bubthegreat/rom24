@@ -22,11 +22,6 @@ if TYPE_CHECKING:
 GOLDEN_WEAPONS = (9, 4503, 4512)
 
 
-def is_cabal_leader(ch: Living) -> bool:
-    """KBK's ch->pcdata->induct == CABAL_LEADER (lib/cabals_helpers.py)."""
-    return cast("bool", api.pack_module("kbk/lib/cabals_helpers.py").is_leader(ch))
-
-
 def fight_prog_golden_weapon(ctx: Ctx) -> None:
     """KBK iprog.c 543-568."""
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
@@ -36,7 +31,9 @@ def fight_prog_golden_weapon(ctx: Ctx) -> None:
         ch.hit = min(ch.hit + 75, ch.max_hit)
         return
     victim = ch.fighting
-    if not ch.is_npc() and is_cabal_leader(ch) and _kbk().wields(ch, obj) and game_utils.number_percent() < 4:
+    wielded = obj in (ch.get_eq("main_hand"), api.pack_module("kbk/lib/state.py").second_weapon(ch))
+    leader = api.pack_module("kbk/lib/cabals_helpers.py").is_leader(ch)
+    if leader and wielded and game_utils.number_percent() < 4:
         handler_game.act("$n's eyes blaze with the divine power granted to $m!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n's eyes blaze with the divine power granted to $m!", ch, None, victim, merc.TO_VICT)
         handler_game.act(

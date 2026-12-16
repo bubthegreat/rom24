@@ -19,7 +19,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 PLR_HEROIMM = 1 << 12  # KBK merc.h 2043: PLR_HEROIMM (M)
-EMPIRE_SLEADER = 4  # KBK merc.h 763
 KEEP_SECONDS = 2592000  # KBK sqlite.c 745: 30 days
 
 
@@ -61,12 +60,13 @@ def count_spool(ch: Living, kind: str) -> int:
 def may_write_to_all(ch: Living) -> bool:
     """KBK note.c 542-546: an immortal, a heroimm, a cabal's leader or an
     empire's high one (pcdata->empire >= EMPIRE_SLEADER)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     held = api.pack_module("kbk/lib/state.py").char(ch)
     return bool(
         state_checks.IS_IMMORTAL(ch)
         or bool(ch.act & PLR_HEROIMM)
         or api.pack_module("kbk/lib/cabals_helpers.py").is_leader(ch)
-        or cast("int", held.empire) >= EMPIRE_SLEADER
+        or cast("int", held.empire) >= cabals.EMPIRE_SLEADER
     )
 
 

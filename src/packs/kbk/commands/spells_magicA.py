@@ -30,8 +30,6 @@ logger = logging.getLogger(__name__)
 OBJ_VNUM_WIZARDRY_1, OBJ_VNUM_WIZARDRY_2 = 23236, 23238  # KBK merc.h 1431-1432
 OBJ_VNUM_RUNE_DAGGER = 27500  # magic.c 836
 OBJ_VNUM_BEHOLDER_EYE = 14003  # magic.c 136
-# KBK magic.c do_cast 544-567: intelligence cuts the mana, as numerator and denominator.
-INT_CUT = {25: (43, 50), 24: (22, 25), 23: (45, 50), 22: (23, 25), 21: (47, 50), 20: (24, 25), 19: (49, 50)}
 
 
 def _say_spell(ch: Living, sn: skill_type) -> None:
@@ -83,15 +81,13 @@ def _counterspell(ch: Living, victim: Living) -> bool:
 def _mana(ch: Living, sn: skill_type) -> int:
     """KBK magic.c do_cast 536-582: the price by level, less by intelligence
     and by a ring of wizardry on each hand."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    level = magic.skill_level(ch, sn.name)
+    state = api.pack_module("kbk/lib/state.py")
+    level = state.skill_level(ch, sn.name)
     if ch.level + 2 == level:
         mana = 50
     else:
         mana = max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - level))
-    cut = INT_CUT.get(ch.stat(merc.STAT_INT))
-    if cut:
-        mana = game_utils.c_div(cut[0] * mana, cut[1])
+    mana = cast("int", api.pack_module("kbk/lib/magic.py").int_cut(ch, mana))
     for hand in ("right_finger", "left_finger"):
         ring = ch.get_eq(hand)
         if ring is not None and ring.vnum == OBJ_VNUM_WIZARDRY_1:
@@ -101,85 +97,11 @@ def _mana(ch: Living, sn: skill_type) -> int:
     return mana
 
 
-def _target(ch: Living, sn: skill_type, arg2: str) -> tuple[Living | None, Living | Items | None, int] | None:
-    """KBK magic.c do_cast 583-711: the victim, what the spell is cast at and
-    its kind; None when ``ch`` has been told why there is none."""
-    name = handler_magic.target_name
-    victim: Living | None = None
-    if sn.target == merc.TAR_IGNORE:
-        return None, None, merc.TARGET_NONE
-    if sn.target == merc.TAR_CHAR_OFFENSIVE:
-        victim = ch.fighting if not arg2 else ch.get_char_room(name)
-        if victim is None:
-            ch.send("Cast the spell on whom?\n" if not arg2 else "They aren't here.\n")
-            return None
-        if not ch.is_npc():
-            fight.check_killer(ch, victim)
-        if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
-            ch.send("You can't do that on your own master.\n")
-            return None
-        return victim, victim, merc.TARGET_CHAR
-    if sn.target == merc.TAR_CHAR_DEFENSIVE:
-        victim = ch if not arg2 else ch.get_char_room(name)
-        if victim is None:
-            ch.send("They aren't here.\n")
-            return None
-        return victim, victim, merc.TARGET_CHAR
-    if sn.target == merc.TAR_CHAR_SELF:
-        if arg2 and not game_utils.is_name(name, ch.name):
-            ch.send("You cannot cast this spell on another.\n")
-            return None
-        return None, ch, merc.TARGET_CHAR
-    if sn.target == merc.TAR_OBJ_INV:
-        if not arg2:
-            ch.send("What should the spell be cast upon?\n")
-            return None
-        obj = ch.get_item_carry(name, ch)
-        if obj is None:
-            ch.send("You are not carrying that.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    if sn.target == merc.TAR_OBJ_CHAR_OFF:
-        if not arg2:
-            victim = ch.fighting
-            if victim is None:
-                ch.send("Cast the spell on whom or what?\n")
-                return None
-        else:
-            victim = ch.get_char_room(name)
-        if victim is not None:
-            if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
-                ch.send("You can't do that on your own follower.\n")
-                return None
-            if not ch.is_npc():
-                fight.check_killer(ch, victim)
-            return victim, victim, merc.TARGET_CHAR
-        obj = ch.get_item_here(name)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    if sn.target == merc.TAR_OBJ_CHAR_DEF:
-        if not arg2:
-            return None, ch, merc.TARGET_CHAR
-        victim = ch.get_char_room(name)
-        if victim is not None:
-            return victim, victim, merc.TARGET_CHAR
-        obj = ch.get_item_carry(name, ch)
-        if obj is None:
-            ch.send("You don't see that here.\n")
-            return None
-        return None, obj, merc.TARGET_ITEM
-    logger.error("BUG: Do_cast: bad target for sn %s.", sn.name)
-    return None
-
-
 def _kept_from_casting(ch: Living) -> bool:
     """KBK magic.c do_cast 452-500: what stops a cast before its words."""
     state = api.pack_module("kbk/lib/state.py")
     fight_ = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    if magic.class_kind(ch) != "caster" and not ch.is_immortal():
+    if state.class_kind(ch) != "caster" and not ch.is_immortal():
         ch.send("You must ask your deity for prayers instead of pulling it from the world.\n")
         return True
     if state.char(ch).cabal == "rager" and not ch.is_immortal():
@@ -188,7 +110,7 @@ def _kept_from_casting(ch: Living) -> bool:
     for curse in ("deafen", "garble"):
         if ch.is_affected(curse) and game_utils.number_percent() < 40:
             ch.send("You can't get the right intonations.\n")
-            state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+            state.wait_state(ch, merc.PULSE_VIOLENCE)
             return True
     if ch.is_affected("tigerclaw"):
         if game_utils.number_percent() > 65:
@@ -229,7 +151,7 @@ def _casts(
     """KBK magic.c do_cast 761-844: the spell, once its words are said."""
     state = api.pack_module("kbk/lib/state.py")
     fight_ = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     clear = state.skill(ch, "mental clarity") > 75
     ch.mana -= game_utils.c_div(mana, 2) if clear else mana
     room = ch.in_room
@@ -286,9 +208,9 @@ def do_cast(ctx: api.CommandCtx) -> None:
     one's own and a twentieth of one's hitroll (stock: a non-caster casts at
     3/4). Before the mana is taken, the engine's refusals ("cast") are asked,
     as stock's cast does here."""
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if _kept_from_casting(ch):
         return
     rest, arg1 = game_utils.read_word(ctx.arg)
@@ -301,7 +223,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
     if (
         sn is None
         or not sn.spell_fun
-        or (ch.level < magic.skill_level(ch, sn.name) and not ch.is_immortal())
+        or (ch.level < state.skill_level(ch, sn.name) and not ch.is_immortal())
         or ch.is_npc()
         or cast("Pc", ch).learned.get(sn.name, 0) == 0  # Pc: is_npc() above
     ):
@@ -313,10 +235,10 @@ def do_cast(ctx: api.CommandCtx) -> None:
     if ch.is_affected("shadowstrike") and game_utils.number_percent() < 35:
         ch.send("The shadowy arms restrict your movements.\n")
         handler_game.act("$n tries to cast a spell but is held back by shadowy arms.", ch, None, None, merc.TO_ROOM)
-        state_checks.WAIT_STATE(ch, 12)
+        state.wait_state(ch, 12)
         return
     mana = _mana(ch, sn)
-    found = _target(ch, sn, arg2)
+    found = magic.spell_target(ch, sn, arg2, magic.CAST_WORDS)
     if found is None:
         return
     victim, vo, target = found
@@ -327,7 +249,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
         return
     if sn.name != "ventriloquate":
         _say_spell(ch, sn)
-    state_checks.WAIT_STATE(ch, sn.beats)
+    state.wait_state(ch, sn.beats)
     if game_utils.number_percent() > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")
         state.improve(ch, sn.name, False, 1)
@@ -349,20 +271,20 @@ def do_cast(ctx: api.CommandCtx) -> None:
 
 def do_detect_hidden(ctx: api.CommandCtx) -> None:
     """KBK magic.c do_detect_hidden 2575-2613: the skill detect hidden."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if ch.is_affected(AffectFlag.DETECT_HIDDEN):
         ch.send("You are already as alert as you can be. \n")
         return
-    if state.skill(ch, "detect hidden") == 0 or ch.level < magic.skill_level(ch, "detect hidden"):
+    if state.skill(ch, "detect hidden") == 0 or ch.level < state.skill_level(ch, "detect hidden"):
         ch.send("Huh?\n")
         return
     if game_utils.number_percent() > state.skill(ch, "detect hidden"):
         ch.send("You peer into the shadows but your vision stays the same.\n")
         state.improve(ch, "detect hidden", False, 2)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         "detect hidden",
         ch.level,
         ch.level,
@@ -388,10 +310,11 @@ CURES = (
 def do_laying_hands(ctx: api.CommandCtx) -> None:
     """KBK magic.c do_laying_hands 324-430: a paladin's healing touch, once
     a day."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    if state.skill(ch, "laying hands") == 0 or ch.level < magic.skill_level(ch, "laying hands"):
+    magic = api.pack_module("kbk/lib/magic.py")
+    if state.skill(ch, "laying hands") == 0 or ch.level < state.skill_level(ch, "laying hands"):
         ch.send("You do not have the ability to divinely heal.\n")
         return
     _rest, arg = game_utils.read_word(ctx.arg)
@@ -416,8 +339,8 @@ def do_laying_hands(ctx: api.CommandCtx) -> None:
         return
     skill = const.skill_table["laying hands"]
     ch.mana -= skill.min_mana
-    state_checks.WAIT_STATE(ch, skill.beats)
-    af = magic.affect(
+    state.wait_state(ch, skill.beats)
+    af = handler.init_affect(
         "laying hands", ch.level, 24, location=0, aftype=state.AFT_SKILL, msg="prevents usage of laying hands"
     )
     ch.affect_add(af)

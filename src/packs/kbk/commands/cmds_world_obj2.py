@@ -48,28 +48,11 @@ APPLY_ENHANCED_MOD = 30  # KBK's own affect location; the engine logs it as unkn
 WEAR_BRAND = "brand"  # KBK's tattoo slot; the engine has none yet
 
 
-def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
-    if ch.is_pc:
-        cast("Pc", ch).check_improve(name, success, mult)  # Pc: is_pc above (see Living.is_npc)
-
-
-def _kbk(af: handler_game.AFFECT_DATA, aftype: str, msg: str = "") -> handler_game.AFFECT_DATA:
-    """KBK's af.aftype (AFT_SPELL, ...) and af.affect_list_msg of an affect."""
-    state = api.pack_module("kbk/lib/state.py")
-    state.affect(af).aftype = getattr(state, aftype)
-    state.affect(af).affect_list_msg = msg
-    return af
-
-
-def _cabal_of(ch: Living) -> str:
-    """KBK's ch->cabal (lib/cabals_helpers.py)."""
-    return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").of(ch))
-
-
 def _rager_refuses(ch: Living, what: str) -> bool:
     """KBK act_obj.c do_brandish, do_zap, do_quaff, do_recite: a Rager uses
     no magic items."""
-    if _cabal_of(ch) == "rager" and not ch.is_immortal():
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if cabals.of(ch) == "rager" and not ch.is_immortal():
         ch.send("You are a Rager, you don't use such things as %s!\n" % what)
         return True
     return False
@@ -87,6 +70,7 @@ def _spell(sn: object) -> str:
 def do_buy(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_buy 2751-2886. No pet shops; gold only; the keeper keeps no
     money; no upper limit on the number."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if not argument:
         ch.send("Buy what?\n")
@@ -142,7 +126,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
     if not obj.extra_flags & ExtraFlag.SELL_EXTRACT and roll < ch.get_skill("haggle"):
         cost -= game_utils.c_div(game_utils.c_div(obj.cost, 2) * roll, 100)
         handler_game.act("You haggle with $N.", ch, None, keeper, merc.TO_CHAR)
-        _improve(ch, "haggle", True, 4)
+        state.improve(ch, "haggle", True, 4)
     if number > 1:
         handler_game.act("$n buys $p[[%d]]." % number, ch, obj, None, merc.TO_ROOM)
         handler_game.act("You buy $p[[%d]] for %d gold." % (number, cost * number), ch, obj, None, merc.TO_CHAR)
@@ -216,6 +200,7 @@ def do_sell(ctx: api.CommandCtx) -> None:
 @api.command("brandish", pos=merc.POS_RESTING, override=True)
 def do_brandish(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_brandish 2355-2461."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     staff = ch.get_eq("held")
     if staff is None:
@@ -239,14 +224,14 @@ def do_brandish(ctx: api.CommandCtx) -> None:
     if sn not in const.skill_table or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL:
         logger.error("BUG: Do_brandish: bad sn %s.", sn)
         return
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     if cast("int", staff.value[2]) > 0:  # a staff: value[2] is its charges
         handler_game.act("$n brandishes $p.", ch, staff, None, merc.TO_ROOM)
         handler_game.act("You brandish $p.", ch, staff, None, merc.TO_CHAR)
         if ch.level < staff.level or game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("staves") * 4, 5):
             handler_game.act("You fail to invoke $p.", ch, staff, None, merc.TO_CHAR)
             handler_game.act("...and nothing happens.", ch, None, None, merc.TO_ROOM)
-            _improve(ch, "staves", False, 2)
+            state.improve(ch, "staves", False, 2)
         else:
             target = const.skill_table[sn].target
             for vch_id in list(cast("Room", ch.in_room).people):  # Room: one who does this is in a room, as in KBK's C
@@ -266,7 +251,7 @@ def do_brandish(ctx: api.CommandCtx) -> None:
                     logger.error("BUG: Do_brandish: bad target for sn %s.", sn)
                     return
                 handler_magic.obj_cast_spell(sn, cast("int", staff.value[0]), ch, vch, None)  # value[0]: the staff's level
-                _improve(ch, "staves", True, 2)
+                state.improve(ch, "staves", True, 2)
     staff.value[2] = cast("int", staff.value[2]) - 1
     if staff.value[2] <= 0:
         handler_game.act("$n's $p blazes bright and is gone.", ch, staff, None, merc.TO_ROOM)
@@ -277,6 +262,7 @@ def do_brandish(ctx: api.CommandCtx) -> None:
 def _brandish_sceptre_dead(ch: Living) -> None:
     """KBK act_obj.c brandish_sceptre_dead 4017-4062: the undead mobs here
     stand still, and may be stunned."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     stun = "power word stun" if "power word stun" in const.skill_table else ""
     for victim_id in list(cast("Room", ch.in_room).people):  # Room: one who does this is in a room, as in KBK's C
         victim = instance.characters.get(victim_id)
@@ -294,9 +280,7 @@ def _brandish_sceptre_dead(ch: Living) -> None:
         if not stun:
             continue
         if not victim.is_affected(stun) and not handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER):
-            victim.affect_add(_kbk(handler_game.AFFECT_DATA(
-                where=merc.TO_AFFECTS, type=stun, location=merc.APPLY_DEX, modifier=-5, duration=6, bitvector=0, level=ch.level,
-            ), "AFT_SPELL"))
+            victim.affect_add(handler.init_affect(stun, ch.level, 6, location=merc.APPLY_DEX, modifier=-5))
 
 
 def _horn_count(ch: Living) -> int:
@@ -349,7 +333,8 @@ def _brandish_horn_valere(ch: Living, horn: Items) -> None:
 
 def _brandish_phylactery(ch: Living, staff: Items) -> None:
     """KBK act_obj.c obj_brandish_phylactery 4194-4201."""
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state = api.pack_module("kbk/lib/state.py")
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     handler_game.act("$n invokes $p.", ch, staff, None, merc.TO_ROOM)
     handler_game.act("You invoke $p.", ch, staff, None, merc.TO_CHAR)
     handler_magic.obj_cast_spell(_spell(staff.value[3]), cast("int", staff.value[0]), ch, None, None)
@@ -368,6 +353,7 @@ _MAGES = ("anti-paladin", "channeler", "necromancer", "elementalist")
 def is_restricted(ch: Living, obj: Items) -> bool:
     """KBK act_obj.c is_restricted 3317-3364. The names are those of the
     object's ``restrict`` list (sections.py); newbie only is off in KBK."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     if ch.is_npc() and not ch.affected_by & AffectFlag.CHARM:
         return False
     if obj.owner not in ("", "none") and obj.owner.lower() != ch.true_name.lower():
@@ -375,7 +361,7 @@ def is_restricted(ch: Living, obj: Items) -> bool:
     held = cast("list[str]", obj.packs["kbk"].restrict)
     race = ch.race.name
     guild = cast("const.Guild", ch.guild).name if ch.guild else ""
-    status = any(word in held and _cabal_of(ch) != word for word in _CABALS)
+    status = any(word in held and cabals.of(ch) != word for word in _CABALS)
     status |= any(word in held and race not in races for word, races in _RACES_OF.items())
     status |= any(word in held and guild != word for word in _CLASSES)
     status |= "anti_paladin" in held and guild != "anti-paladin"
@@ -386,6 +372,7 @@ def is_restricted(ch: Living, obj: Items) -> bool:
 @api.command("zap", pos=merc.POS_RESTING, override=True)
 def do_zap(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_zap 2463-2563."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if _rager_refuses(ch, "wands"):
@@ -413,7 +400,7 @@ def do_zap(ctx: api.CommandCtx) -> None:
         if victim is None and obj is None:
             ch.send("You can't find it.\n")
             return
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     if cast("int", wand.value[2]) > 0:  # a wand: value[2] is its charges
         if victim is not None:
             handler_game.act("$n zaps $N with $p.", ch, wand, victim, merc.TO_NOTVICT)
@@ -425,10 +412,10 @@ def do_zap(ctx: api.CommandCtx) -> None:
         if ch.level < wand.level or game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("wands") * 4, 5):
             handler_game.act("Your efforts with $p produce only smoke and sparks.", ch, wand, None, merc.TO_CHAR)
             handler_game.act("$n's efforts with $p produce only smoke and sparks.", ch, wand, None, merc.TO_ROOM)
-            _improve(ch, "wands", False, 2)
+            state.improve(ch, "wands", False, 2)
         else:
             handler_magic.obj_cast_spell(_spell(wand.value[3]), cast("int", wand.value[0]), ch, victim, obj)
-            _improve(ch, "wands", True, 2)
+            state.improve(ch, "wands", True, 2)
     wand.value[2] = cast("int", wand.value[2]) - 1
     if wand.value[2] <= 0:
         handler_game.act("$n's $p explodes into fragments.", ch, wand, None, merc.TO_ROOM)
@@ -440,6 +427,8 @@ def do_zap(ctx: api.CommandCtx) -> None:
 def do_quaff(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_quaff 2167-2267. No level test; not while fighting; the lich
     quest's elixirs and the Timekeeper's diver's draught."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if _rager_refuses(ch, "potions"):
@@ -459,20 +448,21 @@ def do_quaff(ctx: api.CommandCtx) -> None:
         return
     handler_game.act("$n quaffs $p.", ch, obj, None, merc.TO_ROOM)
     handler_game.act("You quaff $p.", ch, obj, None, merc.TO_CHAR)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     if obj.vnum in (OBJ_VNUM_CORRECT_LICH_ELIXIR, OBJ_VNUM_INCORRECT_LICH_ELIXIR):
         # The lich quest reads the level: 59 is the right elixir, 60 the wrong.
         level = 59 if obj.vnum == OBJ_VNUM_CORRECT_LICH_ELIXIR else 60
-        ch.affect_add(_kbk(handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="lich elixir affect", duration=-1, location=APPLY_ENHANCED_MOD, modifier=8, level=level,
-        ), "AFT_INVIS"))
+        ch.affect_add(handler.init_affect(
+            "lich elixir affect", level, -1, location=APPLY_ENHANCED_MOD, modifier=8, aftype=state.AFT_INVIS,
+        ))
         obj.extract()
         return
     if obj.vnum == OBJ_VNUM_DIVERS_DRAUGHT:
         # The diver's draught. AffectFlag.SWIM is KBK's AFF_WATERBREATHING (flags.py).
-        ch.affect_add(_kbk(handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="water breathing", bitvector=AffectFlag.SWIM, duration=3, level=cast("int", obj.value[0]),
-        ), "AFT_SKILL", "lets you breathe water, for a while"))
+        ch.affect_add(handler.init_affect(
+            "water breathing", cast("int", obj.value[0]), 3, bitvector=AffectFlag.SWIM, aftype=state.AFT_SKILL,
+            msg="lets you breathe water, for a while",
+        ))
         if ch.is_affected("drowning"):
             ch.affect_strip("drowning")
         ch.send("Your chest tightens, then eases. The next breath tastes of pondwater.\n")
@@ -487,6 +477,7 @@ def do_quaff(ctx: api.CommandCtx) -> None:
 def do_recite(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_recite 2269-2353. Not while fighting; the libram of
     infinite conjuration."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     rest, arg1 = game_utils.read_word(ctx.arg)
     _rest, arg2 = game_utils.read_word(rest)
@@ -518,7 +509,7 @@ def do_recite(ctx: api.CommandCtx) -> None:
     handler_game.act("You recite $p.", ch, scroll, None, merc.TO_CHAR)
     if game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("scrolls") * 4, 5):
         ch.send("You mispronounce a syllable.\n")
-        _improve(ch, "scrolls", False, 2)
+        state.improve(ch, "scrolls", False, 2)
         if scroll.vnum == OBJ_VNUM_LIBRAM_CONJURATION:
             _recite_libram(ch, victim, scroll, obj, False)
             return
@@ -528,7 +519,7 @@ def do_recite(ctx: api.CommandCtx) -> None:
     else:
         for slot in (1, 2, 3):
             handler_magic.obj_cast_spell(_spell(scroll.value[slot]), cast("int", scroll.value[0]), ch, victim, obj)
-        _improve(ch, "scrolls", True, 2)
+        state.improve(ch, "scrolls", True, 2)
     scroll.extract()
 
 
@@ -547,10 +538,11 @@ _LIBRAM = (
 def _recite_libram(ch: Living, victim: Living | None, scroll: Items, obj: Items | None, read: bool) -> None:
     """KBK act_obj.c recite_libram_conjuration 3790-4016: it casts if read
     right, then (19 times in 20) writes itself new spells."""
+    state = api.pack_module("kbk/lib/state.py")
     if read:
         for slot in (1, 2, 3):
             handler_magic.obj_cast_spell(_spell(scroll.value[slot]), cast("int", scroll.value[0]), ch, victim, obj)
-        _improve(ch, "scrolls", True, 5)
+        state.improve(ch, "scrolls", True, 5)
     if game_utils.number_percent() < 5:
         handler_game.act("$n's libram of infinite conjuration glows brightly and vanishes!", ch, None, None, merc.TO_ROOM)
         handler_game.act("Your libram of infinite conjuration glows brightly then vanishes!", ch, None, None, merc.TO_CHAR)
@@ -576,6 +568,7 @@ def _recite_libram(ch: Living, victim: Living | None, scroll: Items, obj: Items 
 @api.command("drink", pos=merc.POS_RESTING, override=True)
 def do_drink(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_drink 1378-1505. Not while fighting; no fullness."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     obj = None
@@ -624,10 +617,9 @@ def do_drink(ctx: api.CommandCtx) -> None:
     if obj.value[3] != 0:  # the drink was poisoned
         handler_game.act("$n chokes and gags.", ch, None, None, merc.TO_ROOM)
         ch.send("You choke and gag.\n")
-        ch.affect_join(_kbk(handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="poison", level=game_utils.number_fuzzy(amount), duration=3 * amount,
-            location=merc.APPLY_NONE, modifier=0, bitvector=AffectFlag.POISON,
-        ), "AFT_SPELL"))
+        ch.affect_join(handler.init_affect(
+            "poison", game_utils.number_fuzzy(amount), 3 * amount, bitvector=AffectFlag.POISON,
+        ))
     if cast("int", obj.value[0]) > 0:
         obj.value[1] = cast("int", obj.value[1]) - amount
 
@@ -636,6 +628,7 @@ def do_drink(ctx: api.CommandCtx) -> None:
 def do_eat(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_eat 1507-1590. Food feeds by three times its value[1]; a
     pill casts four spells; not while fighting; no fullness."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if not arg:
@@ -665,10 +658,10 @@ def do_eat(ctx: api.CommandCtx) -> None:
         if obj.value[3] != 0:  # the food was poisoned
             handler_game.act("$n chokes and gags.", ch, None, None, merc.TO_ROOM)
             ch.send("You choke and gag.\n")
-            ch.affect_join(_kbk(handler_game.AFFECT_DATA(
-                where=merc.TO_AFFECTS, type="poison", level=game_utils.number_fuzzy(cast("int", obj.value[0])),
-                duration=2 * cast("int", obj.value[0]), location=merc.APPLY_NONE, modifier=0, bitvector=AffectFlag.POISON,
-            ), "AFT_SPELL"))
+            ch.affect_join(handler.init_affect(
+                "poison", game_utils.number_fuzzy(cast("int", obj.value[0])), 2 * cast("int", obj.value[0]),
+                bitvector=AffectFlag.POISON,
+            ))
     elif obj.item_type == merc.ITEM_PILL:
         for slot in (1, 2, 3, 4):
             handler_magic.obj_cast_spell(_spell(obj.value[slot]), cast("int", obj.value[0]), ch, ch, None)
@@ -679,6 +672,8 @@ def do_eat(ctx: api.CommandCtx) -> None:
 def do_envenom(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_envenom 1061-1183. A weapon of any kind may take the poison; the
     venom lasts by level and adds hit and damage."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, argument = ctx.ch, ctx.arg
     if not argument:
         ch.send("Envenom what item?\n")
@@ -701,13 +696,13 @@ def do_envenom(ctx: api.CommandCtx) -> None:
             handler_game.act("You treat $p with deadly poison.", ch, item, None, merc.TO_CHAR)
             if not item.value[3]:
                 item.value[3] = 1
-                _improve(ch, "envenom", True, 4)
-            state_checks.WAIT_STATE(ch, beats)
+                state.improve(ch, "envenom", True, 4)
+            state.wait_state(ch, beats)
             return
         handler_game.act("You fail to poison $p.", ch, item, None, merc.TO_CHAR)
         if not item.value[3]:
-            _improve(ch, "envenom", False, 4)
-        state_checks.WAIT_STATE(ch, beats)
+            state.improve(ch, "envenom", False, 4)
+        state.wait_state(ch, beats)
         return
     if item.item_type == merc.ITEM_WEAPON:
         kind = cast("int", item.value[3])  # a weapon: value[3] is its attack
@@ -726,16 +721,17 @@ def do_envenom(ctx: api.CommandCtx) -> None:
                 (merc.TO_WEAPON, merc.APPLY_DAMROLL, game_utils.c_div(ch.level, 9), 0),
                 (merc.TO_WEAPON, merc.APPLY_HITROLL, game_utils.c_div(ch.level, 9), 0),
             ):
-                item.affect_add(_kbk(handler_game.AFFECT_DATA(
-                    where=where, type="poison", level=level, duration=duration, location=location, modifier=modifier, bitvector=bit,
-                ), "AFT_SKILL"))
+                item.affect_add(handler.init_affect(
+                    "poison", level, duration, location=location, modifier=modifier, bitvector=bit, where=where,
+                    aftype=state.AFT_SKILL,
+                ))
             handler_game.act("$n coats $p with deadly venom.", ch, item, None, merc.TO_ROOM)
             handler_game.act("You coat $p with venom.", ch, item, None, merc.TO_CHAR)
-            _improve(ch, "envenom", True, 3)
+            state.improve(ch, "envenom", True, 3)
         else:
             handler_game.act("You fail to envenom $p.", ch, item, None, merc.TO_CHAR)
-            _improve(ch, "envenom", False, 3)
-        state_checks.WAIT_STATE(ch, beats)
+            state.improve(ch, "envenom", False, 3)
+        state.wait_state(ch, beats)
         return
     handler_game.act("You can't poison $p.", ch, item, None, merc.TO_CHAR)
 
@@ -775,23 +771,11 @@ def do_wear(ctx: api.CommandCtx) -> None:
 api.register("hold", do_wear, pos=merc.POS_RESTING, override=True)
 
 
-def _remove_obj(ch: Living, item: Items) -> bool:
-    """KBK act_obj.c remove_obj 1595-1628: an immortal is told, and takes it
-    off all the same."""
-    if item.extra_flags & ExtraFlag.NO_REMOVE:
-        handler_game.act("You can't remove $p.", ch, item, None, merc.TO_CHAR)
-        if not ch.is_immortal():
-            return False
-    ch.raw_unequip(item)
-    handler_game.act("$n stops using $p.", ch, item, None, merc.TO_ROOM)
-    handler_game.act("You stop using $p.", ch, item, None, merc.TO_CHAR)
-    return True
-
-
 @api.command("remove", pos=merc.POS_RESTING, override=True)
 def do_remove(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c do_remove 2029-2072: ``remove all``; nobody lets go of
     an unholy-blessed weapon under unholy affinity; a tattoo stays."""
+    wearing = api.pack_module("kbk/lib/remainder_helpers.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if not arg:
@@ -801,7 +785,7 @@ def do_remove(ctx: api.CommandCtx) -> None:
         for item_id in list(ch.items):
             item = instance.items.get(item_id)
             if item is not None and item.equipped_to and ch.can_see_item(item) and item.equipped_to != WEAR_BRAND:
-                _remove_obj(ch, item)
+                wearing.remove_obj(ch, item.equipped_to, True)
         return
     item = ch.get_item_wear(arg)
     if item is None:
@@ -813,4 +797,4 @@ def do_remove(ctx: api.CommandCtx) -> None:
     if item.equipped_to == WEAR_BRAND and not ch.is_immortal():
         ch.send("You can't remove a tattoo!\n")
         return
-    _remove_obj(ch, item)
+    wearing.remove_obj(ch, item.equipped_to, True)

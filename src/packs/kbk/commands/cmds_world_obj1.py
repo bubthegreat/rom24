@@ -40,7 +40,6 @@ from rom24.flags import AffectFlag, ContainerFlag, ExtraFlag, PlrFlag, WearFlag,
 if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
-    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -64,12 +63,6 @@ def _sneaking(ch: Living) -> bool:
     return bool(ch.is_affected(AffectFlag.SNEAK))
 
 
-def _is_cabal_item(item: Items) -> bool:
-    """KBK act_info.c 4433 isCabalItem: the item of a cabal in cabal_table
-    (lib/cabals_helpers.py)."""
-    return cast("bool", api.pack_module("kbk/lib/cabals_helpers.py").is_cabal_item(item))
-
-
 def _held(item: Items) -> object:
     return item.packs["kbk"]
 
@@ -82,18 +75,6 @@ def _limtotal(item: Items) -> int:
 
 def _is_leader_weapon(item: Items) -> bool:
     return item.item_type == merc.ITEM_WEAPON and bool(cast("int", item.value[4]) & LEADER)
-
-
-def _people(room: Room | None) -> list[Living]:
-    return [instance.characters[number] for number in room.people] if room else []
-
-
-def _imm_in_room(fmt: str, ch: Living) -> None:
-    """KBK comm.c 3092, act(..., TO_IMMINROOM): to each immortal in the room
-    but ch who sees ch."""
-    for to in _people(ch.in_room):
-        if to is not ch and state_checks.IS_IMMORTAL(to) and to.can_see(ch):
-            handler_game.act(fmt, ch, None, to, merc.TO_VICT)
 
 
 def _can_loot(ch: Living, item: Items) -> bool:
@@ -126,32 +107,13 @@ def _is_owner(ch: Living, corpse: Items) -> bool:
     return ch.name.lower() == (corpse.owner or "").lower()
 
 
-def _skill_level(ch: Living, name: str) -> int:
-    """KBK's skill_table[sn].skill_level[ch->class]. A mob's class is 0 in KBK;
-    here a mob has none, so it is never too low."""
-    if ch.is_npc() or ch.guild is None:
-        return 0
-    return ch.guild.level_of(const.skill_table[name])
-
-
-def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
-    if ch.is_pc:
-        cast("Pc", ch).check_improve(name, success, mult)  # Pc: is_pc above
-
-
-def _myell(ch: Living, text: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, text)
-
-
 # --- get and take ------------------------------------------------------------------------
 
 
 def get_obj(ch: Living, item: Items, container: Items | None) -> None:
     """KBK act_obj.c 116-224 get_obj. KBK's cant_carry (3312) is always FALSE,
     so the burn that do_get asks of it never comes."""
+    state = api.pack_module("kbk/lib/state.py")
     if not item.wear_flags & WearFlag.TAKE:
         ch.send("You can't take that.\n")
         return
@@ -177,7 +139,7 @@ def get_obj(ch: Living, item: Items, container: Items | None) -> None:
     if hooks.refused(ch, "take", item):  # as stock's get_item (handler_item.py)
         return
     if item.in_room:
-        for gch in _people(item.in_room):
+        for gch in state.people(item.in_room):
             if gch.on == item.instance_id:
                 handler_game.act("$N appears to be using $p.", ch, item, gch, merc.TO_CHAR)
                 return
@@ -214,7 +176,7 @@ def get_obj(ch: Living, item: Items, container: Items | None) -> None:
         ch.gold += gold
         if ch.act & PlrFlag.AUTOSPLIT:
             members = sum(
-                1 for gch in _people(ch.in_room) if not gch.is_affected(AffectFlag.CHARM) and gch.is_same_group(ch)
+                1 for gch in state.people(ch.in_room) if not gch.is_affected(AffectFlag.CHARM) and gch.is_same_group(ch)
             )
             if members > 1 and (silver > 1 or gold):
                 ch.do_split("%d %d" % (silver, gold))
@@ -328,6 +290,8 @@ def _dropped(ch: Living, item: Items) -> None:
 @api.command("drop", pos=merc.POS_RESTING, override=True)
 def do_drop(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 572-720. Coins are only gold."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if not arg:
@@ -362,7 +326,7 @@ def do_drop(ctx: api.CommandCtx) -> None:
         if not _sneaking(ch):
             handler_game.act("$n drops some gold.", ch, None, None, merc.TO_ROOM)
         else:
-            _imm_in_room("IMM: $n drops some gold.", ch)
+            world.imm_in_room("IMM: $n drops some gold.", ch)
         ch.send("OK.\n")
         return
     if not _is_all_form(arg):
@@ -373,7 +337,7 @@ def do_drop(ctx: api.CommandCtx) -> None:
         if not ch.can_drop_item(item):
             ch.send("You can't let go of it.\n")
             return
-        if _is_cabal_item(item):
+        if cabals.is_cabal_item(item):
             ch.send("You cannot drop a cabal item.\n")
             return
         _dropped(ch, item)
@@ -388,7 +352,7 @@ def do_drop(ctx: api.CommandCtx) -> None:
             and ch.can_drop_item(item)
         ):
             found = True
-            if _is_cabal_item(item):
+            if cabals.is_cabal_item(item):
                 ch.send("You cannot drop a cabal item.\n")
                 return
             _dropped(ch, item)
@@ -428,6 +392,7 @@ def _fits(item: Items, container: Items) -> bool:
 @api.command("put", pos=merc.POS_RESTING, override=True)
 def do_put(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 426-570."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg1, arg2 = ctx.word(), ctx.word()
     if arg2 in ("in", "on"):
@@ -460,7 +425,7 @@ def do_put(ctx: api.CommandCtx) -> None:
         if not ch.can_drop_item(item):
             ch.send("You can't let go of it.\n")
             return
-        if _limtotal(item) > 0 or _is_cabal_item(item):
+        if _limtotal(item) > 0 or cabals.is_cabal_item(item):
             ch.send("That item is too powerful to be contained.\n\t")  # sic, KBK 482 and 488
             return
         if state_checks.WEIGHT_MULT(item) != 100:
@@ -483,7 +448,7 @@ def do_put(ctx: api.CommandCtx) -> None:
             and ch.can_drop_item(item)
             and _fits(item, container)
             and item.get_weight() < largest
-            and not _is_cabal_item(item)
+            and not cabals.is_cabal_item(item)
         ):
             _put_in(ch, item, container, item)
 
@@ -572,6 +537,8 @@ def do_give(ctx: api.CommandCtx) -> None:
 @api.command("sacrifice", pos=merc.POS_RESTING, override=True)
 def do_sacrifice(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 2074-2164. The gods give nothing back."""
+    state = api.pack_module("kbk/lib/state.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     # KBK 2083-2090: a hovering spirit (death_status HAS_DIED) is not here.
@@ -592,16 +559,16 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
     if not item.wear_flags & WearFlag.TAKE or item.wear_flags & WearFlag.NO_SAC:
         handler_game.act("$p is not an acceptable sacrifice.", ch, item, None, merc.TO_CHAR)
         return
-    for gch in _people(item.in_room):
+    for gch in state.people(item.in_room):
         if gch.on == item.instance_id:
             handler_game.act("$N appears to be using $p.", ch, item, gch, merc.TO_CHAR)
             return
     if hooks.refused(ch, "sacrifice", item):
         return
-    if _is_cabal_item(item):
+    if cabals.is_cabal_item(item):
         handler_game.act("A bolt from the heavens comes down and smites $n!", ch, item, None, merc.TO_ROOM)
         handler_game.act("A bolt from the heavens comes down and smites you!", ch, item, None, merc.TO_CHAR)
-        fight.raw_kill(ch)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
         return
     if item.item_type == merc.ITEM_CORPSE_NPC:
         room = cast("Room", item.in_room)
@@ -661,7 +628,8 @@ def do_value(ctx: api.CommandCtx) -> None:
 
 def _check_eagle_eyes(ch: Living, victim: Living) -> None:
     """KBK extra.c 3867-3897."""
-    for gch in _people(ch.in_room):
+    state = api.pack_module("kbk/lib/state.py")
+    for gch in state.people(ch.in_room):
         if gch is ch or gch is victim or not gch.can_see(ch):
             continue
         chance = gch.get_skill("eagle eyes")
@@ -671,7 +639,7 @@ def _check_eagle_eyes(ch: Living, victim: Living) -> None:
             gch.send(
                 "You notice %s slipping into %s's inventory.\n" % (state_checks.PERS(ch, gch), state_checks.PERS(victim, gch))
             )
-            _improve(gch, "eagle eyes", True, 1)
+            state.improve(gch, "eagle eyes", True, 1)
 
 
 def _strip_sneak(ch: Living) -> None:
@@ -681,7 +649,8 @@ def _strip_sneak(ch: Living) -> None:
 
 def _intercepted(ch: Living, victim: Living, item: Items) -> bool:
     """KBK act_obj.c 4382-4425: one who intercepts may snatch it."""
-    for one in _people(ch.in_room):
+    state = api.pack_module("kbk/lib/state.py")
+    for one in state.people(ch.in_room):
         if not (
             not one.is_npc()
             and one.get_skill("intercept") > 1
@@ -707,13 +676,13 @@ def _intercepted(ch: Living, victim: Living, item: Items) -> bool:
             handler_game.act("As $N attempts to steal $p, you deftly snatches it from $S hands!\n", one, item, ch, merc.TO_CHAR)
             victim.get(item)
             one.put(item)
-            _improve(one, "intercept", True, 5)
+            state.improve(one, "intercept", True, 5)
             # KBK 4414: skill_lookup("shadow manuevers") finds no skill (-1),
             # and get_skill(-1) is the level-based 5/2 of the level.
             if one.get_skill(-1) < game_utils.number_percent():
                 _strip_sneak(ch)
                 # KBK's check_improve of sn -1 improves nothing.
-            state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+            state.wait_state(ch, merc.PULSE_VIOLENCE)
             return True
     return False
 
@@ -721,8 +690,10 @@ def _intercepted(ch: Living, victim: Living, item: Items) -> bool:
 @api.command("steal", pos=merc.POS_STANDING, override=True)
 def do_steal(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 4229-4430."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if ch.get_skill("steal") == 0 or ch.level < _skill_level(ch, "steal"):
+    if ch.get_skill("steal") == 0 or ch.level < state.skill_level(ch, "steal"):
         ch.send("Huh?\n")
         return
     arg1, arg2 = ctx.word(), ctx.word()
@@ -747,7 +718,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
         ch.send("You cannot steal from them.\n")
         return
     _check_eagle_eyes(ch, victim)
-    state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats)
+    state.wait_state(ch, const.skill_table["steal"].beats)
     chance = ch.get_skill("steal")
     percent = game_utils.number_percent() + 25 + (victim.level - ch.level) * 2
     if state_checks.IS_AWAKE(victim):
@@ -757,7 +728,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
     if percent > chance:
         ch.send("Oops.\n")
         _strip_sneak(ch)
-        _improve(ch, "steal", False, 3)
+        state.improve(ch, "steal", False, 3)
         handler_game.act("$n tried to steal from you.\n", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n tried to steal from $N.\n", ch, None, victim, merc.TO_NOTVICT)
         name = state_checks.PERS(ch, victim)
@@ -768,7 +739,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
             "Keep your hands out of there, %s!" % name,
         )[game_utils.number_range(0, 3)]
         if state_checks.IS_AWAKE(victim):
-            _myell(victim, buf)
+            extra.myell(victim, buf)
         if not ch.is_npc():
             if victim.is_npc() and state_checks.IS_AWAKE(victim):
                 fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
@@ -783,7 +754,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
         ch.gold += gold
         victim.gold -= gold
         ch.send("Bingo!  You got %d gold coins.\n" % gold)
-        _improve(ch, "steal", True, 3)
+        state.improve(ch, "steal", True, 3)
         return
     item = victim.get_item_carry(arg1, ch)
     if item is None:
@@ -804,5 +775,5 @@ def do_steal(ctx: api.CommandCtx) -> None:
         return
     victim.get(item)
     ch.put(item)
-    _improve(ch, "steal", True, 3)
+    state.improve(ch, "steal", True, 3)
     ch.send("Got it!\n")

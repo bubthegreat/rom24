@@ -7,7 +7,7 @@ the function that uses it. It registers nothing and keeps no state.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
 from rom24 import api, instance
 
@@ -29,11 +29,6 @@ def _state() -> Any:  # noqa: ANN401 the module lib/state.py
 # --- the necromancer's undead -----------------------------------------------------------------
 
 
-def mob_vnum(ch: Living) -> int:
-    """A mob's index vnum; a player's 0."""
-    return cast("int", getattr(ch, "vnum", 0)) if ch.is_npc() else 0
-
-
 def is_master(mob: Living, ch: Living) -> bool:
     """KBK mob->master == ch."""
     return mob.master is not None and mob.master == ch.instance_id
@@ -47,7 +42,7 @@ def undead_control(ch: Living) -> tuple[int, int]:
     for mob in list(instance.characters.values()):
         if not mob.is_npc() or not is_master(mob, ch):
             continue
-        vnum = mob_vnum(mob)
+        vnum = _state().mob_vnum(mob)
         if vnum == MOB_VNUM_ZOMBIE:
             control += 6
         elif vnum == MOB_VNUM_SKELETON:

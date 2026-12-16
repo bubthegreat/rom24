@@ -54,7 +54,7 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | --- | --- |
 | `areas/` | All 97 of KBK's areas: the 87 of its area.lst, and the ten `.are` files it leaves out (air, astral, catacomb, drow, marsh, moria, newcity, nirvana, pyramid, sewer), with its helps and socials. `social2.are` is not converted: it is a copy of `social.are`. Newcity is one room with no name and no exits, so only an immortal's `goto` reaches it. Made by the converter: do not edit by hand while KBK's `.are` file is the source. |
 | `tools/area_fixes.json` | What the pack takes beyond KBK's files: the ten areas it adds, the exits that join them to the world, and the exits it mends, each with the evidence. Where KBK's side of a joint is free it is stock's: air up from Temple Square (3005, flying), astral up from air (1036), the sewers under the Dump (3030) and the guilds' wells, the trail around Midgaard (3052, 3053), the pyramid east of the nomads' tent (5057), the catacombs under the dwarves (6524, 6527). The pack chose three: marsh south of Sywilm's muddy path (26128), Nirvana up from the Astral Plane (7747), and Moria's hills, which lead on to the dwarven kingdom, up from the plains (3500). The converter applies it. |
-| `lib/` | The pack's shared code (below): `state.py` (KBK's state of a character and an affect, KBK's lookups) and `fight.py` (KBK's damage and blows). |
+| `lib/` | The pack's shared code: each rule of KBK's C that more than one file needs, once. "Where a rule is" below names the files. |
 | `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`): every field of KBK's `char_data` and `pc_data` that stock lacks, and of its `affect_data` (aftype, name, owner, message). A flag or a field that KBK's own code never reads is only kept and shown: the flags attack_evil, attack_good (a mob's) and current (an exit's), and the fields style, styles and forms. |
 | `commands/notes.py`, `lib/notes_helpers.py`, `hooks/notes.py` | KBK's note, idea, news and changes (note.c parse_note), with its rules of who reads what, `unread`'s count, and its 30-day prune at boot. Notes stay on the engine's boards; KBK's sqlite quirks that lose or change a note (a quote doubled; a note with a double quote, or a second one of the same key, lost while the player is told "Note sent.") are not copied: every note is kept as typed. |
 | `commands/stock_rows.py` | Core's commands that KBK has as stock does, under KBK's rows of interp.c where those differ (clone, disconnect, newlock, switch, wizlock). Each command, spell and special that PORT_STATUS.md calls "stock" was checked against KBK's C: it does what KBK's does, but for KBK's colour codes, which the port leaves out. |
@@ -104,6 +104,38 @@ Never keep the module in a variable of your file: after a reload it would be
 the old one. A file in `lib/` registers nothing and keeps no state; state
 lives on the world (`thing.packs["kbk"]`).
 
+### Where a rule is
+
+Each rule of KBK's C is written once. Before you write a helper, search `lib/`
+for the C function's name (docstrings name it): it may be there under a
+Python name. If it is not, put it in the file of its subject:
+
+| File of `lib/` | What it has |
+| --- | --- |
+| `state.py` | What one reads of a character, an affect, a room or a skill: `char`, `affect`, `skill`, `learned`, `skill_level`, `improve`, `is_newbie`, `is_ghost`, `is_permanent_ghost`, `people`, `characters`, `playing`, `room`, `move`, `carrying`, `by_name`, `owner`, `wait_state`, `recall_room`, the cloak, and merc.h's macros. |
+| `sys_handler.py` | handler.c, and the rolls of magic.c and skills.c: `init_affect`, `can_pk`, `saves_spell`, `saves_dispel`, `check_dispel`, `get_skill`, `check_improve`, `attack_lookup`. |
+| `fight.py` | Damage, blows, defenses and `raw_kill` (fight.c). |
+| `sys_fight.py` | Who may attack whom, who joins, what a kill gives, the corpse (fight.c). |
+| `skills_fight_helpers.py` | What the fight skills share (fight.c, morefight.c): `is_wielded`, `check_chargeset`, `victim_of`, `strangers`, `disarm`. |
+| `magic.py` | What the spells share (magic.c, moremagic.c, commune.c): `cast_spell`, `spell_target`, `check_spellcraft`, `yell_at`, `still_here`, `skill_kinds`, `int_cut`. |
+| `sys_world.py` | act_move.c: `move_char`, `find_door`, the `un_` functions, `in_wilderness`; also `random_room` and the group. |
+| `sys_update.py` | update.c: the tick, the objects, aggression, the weather, `gain_quest_credits`. |
+| `cabals_helpers.py` | The cabals and the Empire: their tables, `of`, `cabal_down`, `is_cabal_item`, the cabal items' file. |
+| `creation_helpers.py` | The order of the races and classes, the hometowns, a name's rules, the log of logins. |
+| `remainder_helpers.py` | act_obj.c: `wear_obj`, `remove_obj`, `restrict_bit_name`. |
+| `room_affects_helpers.py` | Affects of rooms. |
+| `extra_helpers.py` | Words: `myell`, `garble`, `prefix` (str_prefix), `upstring`, `timestamp`. |
+| `wiz_helpers.py` | act_wiz.c: `add_history`, the gods' log, `areas`. |
+| `progs_helpers.py`, `specials_helpers.py`, `classes_helpers.py`, `notes_helpers.py` | What only progs, special procedures, the undead and the notes need. |
+
+The engine has some of KBK's rules already, because the pack answers its
+hooks: `ch.is_same_group(other)`, `ch.check_immune(dam_type)`, `ch.get_skill`,
+`handler_magic.saves_spell`. Use those.
+
+`tests/test_one_copy.py` fails when two functions of the pack have the same
+body. The small accessors (`def _state(): return api.pack_module(...)`) are
+the pack's import lines, and may repeat.
+
 ### What a skill or a spell calls (KBK fight.c)
 
 `dt` is a skill's name ("bash"), a blow (`api.TYPE_HIT` and up) or
@@ -113,6 +145,7 @@ lives on the world (`thing.packs["kbk"]`).
 | KBK's C | Here |
 | --- | --- |
 | `damage(ch, victim, dam, dt, dam_type, show)`, `damage_old` | `fight.damage(ch, victim, dam, dt, dam_type, show=True) -> bool` |
+| `damage_new(ch, victim, dam, TYPE_UNDEFINED, dam_type, TRUE, HIT_UNBLOCKABLE, HIT_NOADD, multiplier, dnoun)` | `fight.named_blow(ch, victim, dam, dam_type, noun, multiplier) -> bool` |
 | `damage_new(..., blockable, addition, multiplier, dnoun)` | `fight.damage_new(ch, victim, dam, dt, dam_type, show, blockable, addition, multiplier, dnoun) -> bool` |
 | `damage_newer(..., isPlural, showCharName, dealtByAffect, keep_invisible)` | `fight.damage_newer(ch, victim, dam, dt, dam_type, show, blockable, addition, multiplier, dnoun, plural, show_name, by_affect, keep_invisible) -> bool` |
 | `damage_calculate(ch, victim, dt, dam_type, show, blockable, addition, multiplier)` | `fight.damage_calculate(...) -> int` |
@@ -126,7 +159,10 @@ lives on the world (`thing.packs["kbk"]`).
 | `get_skill`, `check_improve` | `state.skill(ch, name)` (0 for a skill not here yet), `state.improve(ch, name, success, mult)` |
 | `GET_HITROLL`, `GET_DAMROLL`, `IS_GOOD`, `IS_EVIL` | `state.hitroll(ch)`, `state.damroll(ch)`, `state.is_good(ch)`, `state.is_evil(ch)` (KBK's: no strength, alignment past 0) |
 | `get_eq_char(ch, WEAR_DUAL_WIELD)`, `count_hands` | `state.second_weapon(ch)`, `state.count_hands(ch)` |
-| `ch->original_name`, `find_char_by_name` | `state.original_name(ch)`, `state.by_name(name)` |
+| `ch->original_name`, `find_char_by_name(name)`, `find_char_by_name(paf->owner_name)` | `state.original_name(ch)`, `state.by_name(name)`, `state.owner(paf)` |
+| `init_affect(&af)`, its fields, `affect_to_char(ch, &af)` | `ch.affect_add(handler.init_affect(sn, level, duration, location, modifier, bitvector, where, aftype, msg, owner, name, strippable))`; `handler` is `lib/sys_handler.py` |
+| `WAIT_STATE(ch, n)`, `ADD_WAIT_STATE` | `state.wait_state(ch, n)`, `state.add_wait_state(ch, n)` (not the engine's `WAIT_STATE`: KBK's highest trust never waits) |
+| `raw_kill(ch, victim)`, `raw_kill_new(..., deathCry, ...)` | `fight.raw_kill(ch, victim, cry=True)` (not the engine's: see below) |
 
 The defenses that KBK's skills give are KBK's: `fight.check_parry`,
 `check_dodge`, `check_shield_block`, `check_spin`, `check_distance`,

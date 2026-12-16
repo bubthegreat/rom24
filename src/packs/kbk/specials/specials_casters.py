@@ -44,19 +44,9 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: a mob at its turn of mobile_update is in a room
 
 
-def _people(ch: Living) -> list[Living]:
-    """specials_helpers.people of ``ch``'s room, typed."""
-    return cast("list[Living]", _h().people(ch.in_room))
-
-
 def _half(saved: bool, dam: int) -> int:
     """KBK ``saves_spell(...) ? dam / 2 : dam``."""
     return game_utils.c_div(dam, 2) if saved else dam
-
-
-def _hurt(ch: Living, victim: Living, dam: int, dt: str | int, dam_type: int) -> None:
-    """KBK damage_old(ch, victim, dam, dt, dam_type, TRUE)."""
-    _fight().damage(ch, victim, dam, dt, dam_type, True)
 
 
 def _known(name: str) -> str | None:
@@ -78,7 +68,8 @@ def _slayer(ch: Living) -> Npc | None:
 
 
 def _slayer_here(ch: Living) -> bool:
-    return any(vch.is_npc() and _h().vnum(vch) == MOB_VNUM_SLAYER for vch in _h().people(ch.in_room))
+    state = api.pack_module("kbk/lib/state.py")
+    return any(vch.is_npc() and state.mob_vnum(vch) == MOB_VNUM_SLAYER for vch in state.people(ch.in_room))
 
 
 def _foe_spell(ch: Npc, odds: int, high: int, spells: tuple[str, ...], default: str, level: int | None = None) -> bool:
@@ -86,6 +77,7 @@ def _foe_spell(ch: Npc, odds: int, high: int, spells: tuple[str, ...], default: 
     sage, familiar, stalker, phantom, grand assassin, cast_cold): at odds of
     ``odds`` in 100, in a fight, at the first who fights it, the spell of
     number_range(0, high) (``default`` past the list)."""
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if game_utils.number_percent() > odds:
         return False
@@ -98,7 +90,7 @@ def _foe_spell(ch: Npc, odds: int, high: int, spells: tuple[str, ...], default: 
     spell = spells[number] if number < len(spells) else default
     if not h.known(spell):
         return False
-    h.cast_spell(spell, ch.level if level is None else level, ch, victim)
+    magic.cast_spell(spell, ch.level if level is None else level, ch, victim)
     return True
 
 
@@ -109,22 +101,23 @@ def _foe_spell(ch: Npc, odds: int, high: int, spells: tuple[str, ...], default: 
 def spec_enforcer(ch: Npc) -> bool:
     """KBK special.c 1231-1265: a guard will not follow a criminal, and
     attacks one it sees."""
-    h = _h()
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     if not ch.is_awake() or ch.fighting is not None:
         return False
     criminal = int(api.pack_module("kbk/lib/state.py").flag(api.PlrFlag, "criminal"))
-    leader = h.leader(ch)
+    leader = state.by_id(ch.leader)
     if leader is not None and leader.act & criminal:
         leader.send("Guards will not follow a CRIMINAL!\n")
         ch.affected_by &= ~AffectFlag.CHARM
-        h.do(ch, "follow", "self")
+        state.do(ch, "follow", "self")
     victim = next(
-        (vch for vch in h.people(ch.in_room) if not vch.is_npc() and vch.act & criminal and ch.can_see(vch)), None
+        (vch for vch in state.people(ch.in_room) if not vch.is_npc() and vch.act & criminal and ch.can_see(vch)), None
     )
     if victim is None:
         return False
     ch.comm &= ~api.CommFlag.NOSHOUT
-    h.myell(ch, "%s is a criminal!  PROTECT THE INNOCENT!!" % victim.name)
+    extra.myell(ch, "%s is a criminal!  PROTECT THE INNOCENT!!" % victim.name)
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return True
 
@@ -150,10 +143,12 @@ def spec_godfather(ch: Npc) -> bool:
     """KBK special.c 1754-1786: it casts gsn_revolt at a player who fights
     it. KBK never gives gsn_revolt a skill (const.c has none), so it is 0,
     "reserved", and the cast does nothing (spell_null)."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    state = api.pack_module("kbk/lib/state.py")
     if ch.position != merc.POS_FIGHTING:
         return False
     victim = None
-    for vch in _h().people(ch.in_room):
+    for vch in state.people(ch.in_room):
         if vch.is_npc():
             continue
         if vch.fighting is ch and game_utils.number_bits(2) == 0:
@@ -161,9 +156,9 @@ def spec_godfather(ch: Npc) -> bool:
             break
     if victim is None:
         return False
-    if _h().absorbed(ch, victim, "reserved"):
+    if _fight().check_absorb(ch, victim, "reserved"):
         return False
-    _h().cast_spell("reserved", 52, ch, victim)
+    magic.cast_spell("reserved", 52, ch, victim)
     return True
 
 
@@ -175,6 +170,7 @@ PRESERVER = ((60, "acid blast"),) * 3 + ((63, "firestream"), (57, "earthmaw"), (
 @api.special("spec_preserver")
 def spec_preserver(ch: Npc) -> bool:
     """KBK special.c 1269-1324."""
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -182,9 +178,9 @@ def spec_preserver(ch: Npc) -> bool:
     if victim is None:
         return False
     level, spell = PRESERVER[game_utils.number_range(0, 6)]
-    if not h.known(spell) or h.absorbed(ch, victim, spell):
+    if not h.known(spell) or _fight().check_absorb(ch, victim, spell):
         return False
-    h.cast_spell(spell, level, ch, victim)
+    magic.cast_spell(spell, level, ch, victim)
     return True
 
 
@@ -192,6 +188,7 @@ def spec_preserver(ch: Npc) -> bool:
 def spec_fallen_angel(ch: Npc) -> bool:
     """KBK special.c 1372-1405: unholy fire, windwall (both given no victim,
     as KBK's NULL) or a breath of gas."""
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.fighting is None:
         return False
@@ -200,11 +197,11 @@ def spec_fallen_angel(ch: Npc) -> bool:
         return False
     if num < 10:
         h.say(ch, "Burn in Hell!")
-        h.cast_spell("unholy fire", 60, ch, None)
+        magic.cast_spell("unholy fire", 60, ch, None)
         return True
     if num < 30:
         handler_game.act("$n rise up on $s blackened wings and beats them into the air!", ch, None, None, merc.TO_ROOM)
-        h.cast_spell("windwall", 60, ch, None)
+        magic.cast_spell("windwall", 60, ch, None)
         return True
     handler_game.act("$n hisses and a steaming green gas explodes forth!", ch, None, None, merc.TO_ROOM)
     return bool(h.spec("spec_breath_gas", ch))
@@ -220,6 +217,9 @@ DAROKIN = (
 def spec_darokin(ch: Npc) -> bool:
     """KBK special.c 1652-1752: out of a fight it summons the one it last
     fought; in one, a familiar when no one is picked, else a spell."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     familiar = "familiar" if game_utils.number_range(0, 8) < 6 and h.known("familiar") else None
     if ch.position != merc.POS_FIGHTING:
@@ -236,21 +236,21 @@ def spec_darokin(ch: Npc) -> bool:
             return False
         handler_game.act("$n has summoned you!", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n disappears!", victim, None, None, merc.TO_ROOM)
-        h.move_to(victim, _room(ch))
+        state.move(victim, _room(ch))
         victim.do_look("auto")
-        h.myell(victim, "Help! I'm being summoned by %s!" % ch.short_descr)
+        extra.myell(victim, "Help! I'm being summoned by %s!" % ch.short_descr)
         fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
         return True
     victim = h.attacker(ch)
     if victim is None and familiar is None:
         return False
     if victim is None:
-        h.cast_spell("familiar", ch.level, ch, None)
+        magic.cast_spell("familiar", ch.level, ch, None)
         return True
     spell = DAROKIN[game_utils.number_range(0, 9)]
     if not h.known(spell):
         return False
-    h.cast_spell(spell, ch.level, ch, victim)
+    magic.cast_spell(spell, ch.level, ch, victim)
     return True
 
 
@@ -276,13 +276,16 @@ def spec_bane(ch: Npc) -> bool:
     - Not fighting, with a foe, it summons that foe's group in its area.
     - Else a spell, or a slayer to serve it. Its room spells (deathspell,
       iceball, fireball) are cast with no victim when no one is picked."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     room = _room(ch)
     foe = h.last_fought(ch)
     if ch.fighting is None and foe is None:
         if game_utils.number_percent() > 2 and game_utils.number_percent() > 10:
             return False
-        for vch in h.characters():
+        for vch in state.characters():
             if vch.in_room is None or vch.in_room.area != room.area or vch.is_npc():
                 continue
             num = game_utils.number_range(0, 40)
@@ -291,36 +294,36 @@ def spec_bane(ch: Npc) -> bool:
     if ch.position == merc.POS_SLEEPING:
         return False
     if ch.fighting is None:
-        everyone = h.characters()
+        everyone = state.characters()
         head = everyone[0] if everyone else None
         if head is not None and head.in_room is room:
-            here = h.people(room)
+            here = state.people(room)
             for vch in here[here.index(head):] if head in here else []:
                 if not ch.is_same_group(vch) or game_utils.number_bits(2) != 0:
                     continue
-                h.myell(vch, "Help! %s is attacking me!" % ch.short_descr)
+                extra.myell(vch, "Help! %s is attacking me!" % ch.short_descr)
                 fight.multi_hit(ch, vch, merc.TYPE_UNDEFINED)
                 return True
     if ch.fighting is None and foe is not None:
         if game_utils.number_percent() > 5:
             return False
-        for vch in h.characters():
+        for vch in state.characters():
             if not h.present(vch) or vch.in_room is None or vch.in_room.area != room.area:
                 continue
             if vch.is_same_group(foe) and not handler_magic.saves_spell(ch.level, vch, merc.DAM_OTHER):
                 handler_game.act("$n suddenly disappears!", vch, None, None, merc.TO_ROOM)
                 vch.send("You have been summoned!\n")
-                h.move_to(vch, room)
+                state.move(vch, room)
                 vch.do_look("auto")
                 handler_game.act("$n arrives suddenly!", vch, None, None, merc.TO_ROOM)
                 num = game_utils.number_percent()
                 who = state_checks.PERS(ch, vch)
                 if num < 30:
-                    h.myell(vch, "Help! I've been summoned by %s!" % who)
+                    extra.myell(vch, "Help! I've been summoned by %s!" % who)
                 elif num < 70:
-                    h.myell(vch, "Help! I'm being attacked by %s!" % who)
+                    extra.myell(vch, "Help! I'm being attacked by %s!" % who)
                 else:
-                    h.myell(vch, "NO! I'm being slayed by %s!" % who)
+                    extra.myell(vch, "NO! I'm being slayed by %s!" % who)
                 fight.multi_hit(ch, vch, merc.TYPE_UNDEFINED)
         return True
     num = game_utils.number_percent()
@@ -345,7 +348,7 @@ def spec_bane(ch: Npc) -> bool:
     vch = h.attacker(ch)
     if vch is None and spell not in ("deathspell", "iceball", "fireball"):
         return False
-    h.cast_spell(spell, ch.level, ch, vch)
+    magic.cast_spell(spell, ch.level, ch, vch)
     return True
 
 
@@ -378,11 +381,12 @@ def spec_rakshasa_lich(ch: Npc) -> bool:
 def _three_foes(ch: Npc) -> list[Living | None]:
     """KBK spec_beholder and spec_hydra: up to three who fight it, each at a
     draw of number_percent() < 30, in up to three passes of the room."""
+    state = api.pack_module("kbk/lib/state.py")
     picked: list[Living | None] = [None, None, None]
     for _pass in range(3):
         if picked[2] is not None:
             break
-        for victim in _h().people(ch.in_room):
+        for victim in state.people(ch.in_room):
             if victim.fighting is ch and game_utils.number_percent() < 30:
                 if None not in picked:
                     break
@@ -405,6 +409,7 @@ def spec_beholder(ch: Npc) -> bool:
     As KBK, the second eye's spell is told the first's sn, and the third
     eye's words name the first victim. A victim that an earlier eye took out
     of the game is not cast at."""
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -426,13 +431,13 @@ def spec_beholder(ch: Npc) -> bool:
     handler_game.act("$n turns one of it's eyestalks upon $N.", ch, None, victim1, merc.TO_NOTVICT)
     handler_game.act("$n turns one of it's eyestalks upon you.", ch, None, victim1, merc.TO_VICT)
     if sn1 is not None:
-        h.cast_spell(spell1, ch.level, ch, victim1)
+        magic.cast_spell(spell1, ch.level, ch, victim1)
     if victim2 is not None and sn2 is not None and spell2 and h.present(victim2):
-        h.cast_spell(spell2, ch.level, ch, victim2, as_sn=sn1)
+        magic.cast_spell(spell2, ch.level, ch, victim2, as_sn=sn1)
     if victim3 is not None and sn3 is not None and spell3 and h.present(victim3):
         handler_game.act("$n turns one of it's eyestalks upon $N.", ch, None, victim1, merc.TO_NOTVICT)
         handler_game.act("$n turns one of it's eyestalks upon you.", ch, None, victim1, merc.TO_VICT)
-        h.cast_spell(spell3, ch.level, ch, victim3)
+        magic.cast_spell(spell3, ch.level, ch, victim3)
     return True
 
 
@@ -449,6 +454,7 @@ DEATHKNIGHT = (
 @api.special("spec_deathknight")
 def spec_deathknight(ch: Npc) -> bool:
     """KBK special.c 2355-2418: with no one picked, spec_room_throw."""
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -460,7 +466,7 @@ def spec_deathknight(ch: Npc) -> bool:
         h.say(ch, words)
     if not h.known(spell):
         return False
-    h.cast_spell(spell, level or ch.level, ch, victim)
+    magic.cast_spell(spell, level or ch.level, ch, victim)
     return True
 
 
@@ -470,6 +476,7 @@ SPECTRE_KING = ("blindness", "chill touch", "iceball", "energy drain", "cone of 
 @api.special("spec_spectre_king")
 def spec_spectre_king(ch: Npc) -> bool:
     """KBK special.c 2422-2471."""
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -480,7 +487,7 @@ def spec_spectre_king(ch: Npc) -> bool:
     spell = SPECTRE_KING[number] if number < len(SPECTRE_KING) else "frost breath"
     if not h.known(spell):
         return False
-    h.cast_spell(spell, ch.level, ch, victim)
+    magic.cast_spell(spell, ch.level, ch, victim)
     return True
 
 
@@ -499,6 +506,7 @@ def spec_hydra(ch: Npc) -> bool:
     """KBK special.c 2592-2740: away from a fight it slips back where it
     came from; in one, up to three heads. As KBK, the heads share one level
     (the last head's), and the second head's spell is told the first's sn."""
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING and h.last_fought(ch) is not None:
         return False
@@ -544,20 +552,20 @@ def spec_hydra(ch: Npc) -> bool:
         sn3 = _known(spell3)
     if sn1 == "flame scorch":
         handler_game.act("The hydra's heads swing around and rise up above you.", ch, None, None, merc.TO_ROOM)
-        h.cast_spell(spell1, ch.level, ch, victim1)
+        magic.cast_spell(spell1, ch.level, ch, victim1)
         return True
     if sn1 is not None:
         handler_game.act("$n brings it's massive red head down to bear upon $N!", ch, None, victim1, merc.TO_NOTVICT)
         handler_game.act("$n brings it's massive red head around to bear upon you!", ch, None, victim1, merc.TO_VICT)
-        h.cast_spell(spell1, level, ch, victim1)
+        magic.cast_spell(spell1, level, ch, victim1)
     if victim2 is not None and sn2 is not None and h.present(victim2) and victim2.in_room is ch.in_room:
         handler_game.act("$n brings it's massive green head down to bear upon $N!", ch, None, victim2, merc.TO_NOTVICT)
         handler_game.act("$n brings it's massive green head around to bear upon you!", ch, None, victim2, merc.TO_VICT)
-        h.cast_spell(spell2, level, ch, victim2, as_sn=sn1)
+        magic.cast_spell(spell2, level, ch, victim2, as_sn=sn1)
     if victim3 is not None and h.present(victim3) and victim3.in_room is ch.in_room and sn3 is not None:
         handler_game.act("$n brings it's massive blue head down to bear upon $N!", ch, None, victim3, merc.TO_NOTVICT)
         handler_game.act("$n brings it's massive blue head around to bear upon you!", ch, None, victim3, merc.TO_VICT)
-        h.cast_spell(spell3, level, ch, victim3)
+        magic.cast_spell(spell3, level, ch, victim3)
     return True
 
 
@@ -565,6 +573,8 @@ def spec_hydra(ch: Npc) -> bool:
 def spec_valere_knight(ch: Npc) -> bool:
     """KBK special.c 2779-2827: a knight of the horn fades away out of a
     fight; in one with the Lord of Darkness (13718), it strikes him."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         if game_utils.number_percent() < 90:
@@ -577,7 +587,7 @@ def spec_valere_knight(ch: Npc) -> bool:
     bane = ch.fighting
     if bane is None or not bane.is_npc():
         return False
-    if h.vnum(bane) == 13718:
+    if state.mob_vnum(bane) == 13718:
         number = game_utils.number_range(0, 3)
         if number in (0, 1):
             h.say(ch, "Pay for your evil against my people Lord of Darkness!")
@@ -587,11 +597,11 @@ def spec_valere_knight(ch: Npc) -> bool:
             handler_game.act("$n is surrounded in a bright halo of burning white light!", ch, None, None, merc.TO_ROOM)
             if not h.known("concatenate"):
                 return False
-            h.cast_spell("concatenate", ch.level, ch, bane)
+            magic.cast_spell("concatenate", ch.level, ch, bane)
         else:
             if not h.known("wrath"):
                 return False
-            h.cast_spell("wrath", ch.level, ch, bane)
+            magic.cast_spell("wrath", ch.level, ch, bane)
     return True
 
 
@@ -601,6 +611,7 @@ def spec_bone_demon(ch: Npc) -> bool:
     blood, or it bursts into shards of bone. KBK's loop over what it carries
     (obj_to_room without obj_from_char, then extract_char) leaves nothing in
     the room: all it carries goes with it."""
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -621,10 +632,10 @@ def spec_bone_demon(ch: Npc) -> bool:
             if size != 6 and ch.in_room is not vch.in_room:
                 continue
             dam = game_utils.dice(ch.level, size)
-            _hurt(ch, vch, _half(handler_magic.saves_spell(ch.level, vch, merc.DAM_SLASH), dam), "flail arms", merc.DAM_SLASH)
+            _fight().damage(ch, vch, _half(handler_magic.saves_spell(ch.level, vch, merc.DAM_SLASH), dam), "flail arms", merc.DAM_SLASH)
         return True
     if number in (3, 4):
-        h.do(ch, "kick")
+        state.do(ch, "kick")
     elif number in (5, 6):
         handler_game.act("$n raises it's bone arms and calls forth the demons of hell!", ch, None, None, merc.TO_ROOM)
         if not h.known("demonfire"):
@@ -632,26 +643,26 @@ def spec_bone_demon(ch: Npc) -> bool:
         dam = game_utils.dice(ch.level, 7)
         if handler_magic.saves_spell(ch.level, vch, merc.DAM_NEGATIVE):
             dam = game_utils.c_div(dam, 2)
-        _hurt(ch, vch, dam, "demonfire", merc.DAM_NEGATIVE)
+        _fight().damage(ch, vch, dam, "demonfire", merc.DAM_NEGATIVE)
     elif ch.hit > 250:
         h.say(ch, "Come share your bones mortal!")
         handler_game.act("$n raises it's bone arms and the bloody waters surge up around you!", ch, None, None, merc.TO_ROOM)
         dam = game_utils.dice(ch.level, 7)
-        for other in h.people(room):
+        for other in state.people(room):
             if other is ch or not h.present(other) or other.in_room is not room:
                 continue
             if fight.is_safe(other, ch):
                 continue
-            _hurt(ch, other, _half(handler_magic.saves_spell(ch.level, other, merc.DAM_OTHER), dam), "blood tide", merc.DAM_COLD)
+            _fight().damage(ch, other, _half(handler_magic.saves_spell(ch.level, other, merc.DAM_OTHER), dam), "blood tide", merc.DAM_COLD)
     else:
         handler_game.act("$n's body suddenly shudders and explodes into shards of shattered bone!", ch, None, None, merc.TO_ROOM)
         dam = game_utils.dice(ch.level, 12)
-        for other in h.characters():
+        for other in state.characters():
             if not h.present(other) or other.in_room is None or other.in_room.area != room.area or other is ch:
                 continue
             if other.in_room is room:
                 saved = handler_magic.saves_spell(ch.level, other, merc.DAM_PIERCE)
-                _hurt(ch, other, _half(saved, dam), "shattered bone", merc.DAM_PIERCE)
+                _fight().damage(ch, other, _half(saved, dam), "shattered bone", merc.DAM_PIERCE)
             else:
                 other.send("You hear an explosive detonation and shattered bits of bone fall around you.\n")
         ch.extract(True)
@@ -687,12 +698,15 @@ def spec_necromancer(ch: Npc) -> bool:
     speak a word of death to one who sees them; in a fight, a spell of
     their level. KBK's branch for animate dead is never reached (no case
     picks it) and is not ported."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
-        if ch.level < 45 or h.vnum(ch) not in (29723, 29731):
+        if ch.level < 45 or state.mob_vnum(ch) not in (29723, 29731):
             return False
         victim = None
-        for vch in h.people(ch.in_room):
+        for vch in state.people(ch.in_room):
             if _not_own(ch, vch) and vch.can_see(ch) and game_utils.number_bits(2) == 0:
                 victim = vch
                 break
@@ -700,8 +714,8 @@ def spec_necromancer(ch: Npc) -> bool:
             return False
         handler_game.act("$n raises $s cowled face and burning red eyes turn upon you in hatred!", ch, None, None, merc.TO_ROOM)
         if not victim.is_npc():
-            h.myell(victim, "Help! %s is casting on me!" % ch.short_descr)
-        h.cast_spell("power word kill", 60 if victim.is_npc() else ch.level - 2, ch, victim)
+            extra.myell(victim, "Help! %s is casting on me!" % ch.short_descr)
+        magic.cast_spell("power word kill", 60 if victim.is_npc() else ch.level - 2, ch, victim)
         return True
     victim = h.attacker(ch)
     if victim is None:
@@ -712,7 +726,7 @@ def spec_necromancer(ch: Npc) -> bool:
             break
     if not h.known(spell):
         return False
-    h.cast_spell(spell, ch.level, ch, victim)
+    magic.cast_spell(spell, ch.level, ch, victim)
     return True
 
 
@@ -728,19 +742,22 @@ def spec_demonologist(ch: Npc) -> bool:
     ``victim + 4``, no character); in a fight, a spell or a slayer. As KBK,
     once its loop draws the slayer (7 or 8) it calls one, whatever it draws
     after for its level."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
-        if ch.level < 51 or h.vnum(ch) != 29732:
+        if ch.level < 51 or state.mob_vnum(ch) != 29732:
             return False
-        if not any(_not_own(ch, vch) and vch.can_see(ch) and not vch.is_npc() for vch in h.people(ch.in_room)):
+        if not any(_not_own(ch, vch) and vch.can_see(ch) and not vch.is_npc() for vch in state.people(ch.in_room)):
             return False
         if not h.known("fireball"):
             return False
         handler_game.act("$n intones a word of death and the pentegram flares up!", ch, None, None, merc.TO_ROOM)
-        for vch in h.people(ch.in_room):
+        for vch in state.people(ch.in_room):
             if _not_own(ch, vch):
-                h.myell(vch, "Help! %s is casting on me!" % ch.short_descr)
-        h.cast_spell("fireball", ch.level, ch, None)
+                extra.myell(vch, "Help! %s is casting on me!" % ch.short_descr)
+        magic.cast_spell("fireball", ch.level, ch, None)
         return True
     victim = h.attacker(ch)
     if victim is None:
@@ -775,7 +792,7 @@ def spec_demonologist(ch: Npc) -> bool:
     elif spell == "cone of cold" and game_utils.number_percent() > 75:
         handler_game.act("$n gestures and blue runes etched into the floor explode!", ch, None, None, merc.TO_ROOM)
         level += 3
-    h.cast_spell(spell, level, ch, victim)
+    magic.cast_spell(spell, level, ch, victim)
     return True
 
 
@@ -784,6 +801,7 @@ def spec_legionlord(ch: Npc) -> bool:
     """KBK special.c 3468-3530: it will not sleep; out of a fight it burns
     one in the room with demonfire; in one, a necromancer's, a
     demonologist's or a dragon's breath."""
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     game_utils.number_range(0, 5)  # KBK draws num, which it never reads
     if ch.position == merc.POS_SLEEPING:
@@ -791,8 +809,8 @@ def spec_legionlord(ch: Npc) -> bool:
         ch.position = merc.POS_STANDING
     if ch.position != merc.POS_FIGHTING:
         victim = None
-        for vch in h.people(ch.in_room):
-            if vch is ch or (vch.is_npc() and h.vnum(vch) == 29782):
+        for vch in state.people(ch.in_room):
+            if vch is ch or (vch.is_npc() and state.mob_vnum(vch) == 29782):
                 continue
             if game_utils.number_percent() < 80:
                 victim = vch
@@ -803,7 +821,7 @@ def spec_legionlord(ch: Npc) -> bool:
         dam = 400 + game_utils.dice(ch.level, 5)
         if handler_magic.saves_spell(ch.level, victim, merc.DAM_NEGATIVE):
             dam = game_utils.c_div(dam, 2)
-        _hurt(ch, victim, dam, "demonfire", merc.DAM_NEGATIVE)
+        _fight().damage(ch, victim, dam, "demonfire", merc.DAM_NEGATIVE)
         return True
     number = game_utils.number_range(0, 4)
     if number == 0:
@@ -819,23 +837,25 @@ def spec_legionlord(ch: Npc) -> bool:
 def _wings(ch: Npc) -> bool:
     """KBK special.c spec_wings 3605-3626: a storm of wings at all in the
     room."""
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     if not h.known("windwall"):
         return False
     handler_game.act("$n spreads $s wings and beats violently at the air!", ch, None, None, merc.TO_ROOM)
     dam = game_utils.dice(ch.level, 6)
-    for victim in h.people(ch.in_room):
+    for victim in state.people(ch.in_room):
         if not h.present(victim) or victim.in_room is not ch.in_room:
             continue
         if fight.is_safe(victim, ch) or victim is ch or victim.is_same_group(ch):
             continue
-        _hurt(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER), dam), "windwall", merc.DAM_BASH)
+        _fight().damage(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER), dam), "windwall", merc.DAM_BASH)
     return True
 
 
 def _seen_foe(ch: Npc) -> Living | None:
     """KBK's dragons' pick: one it sees, at number_bits(1) == 0."""
-    for victim in _people(ch):
+    state = api.pack_module("kbk/lib/state.py")
+    for victim in cast("list[Living]", state.people(ch.in_room)):
         if victim is not ch and ch.can_see(victim) and game_utils.number_bits(1) == 0:
             return victim
     return None
@@ -844,12 +864,13 @@ def _seen_foe(ch: Npc) -> Living | None:
 def _chain(ch: Npc, victim: Living, sn: str, level: int) -> None:
     """KBK spec_red_dragon 3651-3740: the bolt leaps on to others while its
     level lasts."""
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     room = _room(ch)
     last: Living = victim
     while level > 0:
         found = False
-        for other in _people(ch):
+        for other in cast("list[Living]", state.people(ch.in_room)):
             if not h.present(other) or other.in_room is not room:
                 continue
             if fight.is_safe_spell(ch, other, True) or other is last:
@@ -870,7 +891,7 @@ def _chain(ch: Npc, victim: Living, sn: str, level: int) -> None:
                 dam = game_utils.dice(level, 6)
                 if handler_magic.saves_spell(level, other, merc.DAM_LIGHTNING):
                     dam = game_utils.c_div(dam, 2)
-                _hurt(ch, other, dam, sn, merc.DAM_LIGHTNING)
+                _fight().damage(ch, other, dam, sn, merc.DAM_LIGHTNING)
                 level -= 3
         if not found:
             if last is ch:
@@ -904,7 +925,7 @@ def spec_red_dragon(ch: Npc) -> bool:
         dam = game_utils.dice(level, 6)
         if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
             dam = game_utils.c_div(dam, 2)
-        _hurt(ch, victim, dam, sn, merc.DAM_LIGHTNING)
+        _fight().damage(ch, victim, dam, sn, merc.DAM_LIGHTNING)
         _chain(ch, victim, sn, level - 3)
         return True
     if num in (1, 2, 3):
@@ -918,6 +939,8 @@ def spec_red_dragon(ch: Npc) -> bool:
 def spec_black_dragon(ch: Npc) -> bool:
     """KBK special.c 3748-3791: a word of power (acid, poison and blindness
     at all in the room), its breath of acid, its wings or a mage's spell."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    state = api.pack_module("kbk/lib/state.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -928,15 +951,15 @@ def spec_black_dragon(ch: Npc) -> bool:
             return False
         handler_game.act("$n hisses out a word of draconic power!", ch, None, None, merc.TO_ROOM)
         dam = game_utils.dice(level, 5)
-        for victim in h.people(ch.in_room):
+        for victim in state.people(ch.in_room):
             if not h.present(victim) or victim.in_room is not ch.in_room:
                 continue
             if fight.is_safe(victim, ch) or victim is ch:
                 continue
-            _hurt(ch, victim, _half(handler_magic.saves_spell(level, victim, merc.DAM_ACID), dam), "acid breath", merc.DAM_ACID)
+            _fight().damage(ch, victim, _half(handler_magic.saves_spell(level, victim, merc.DAM_ACID), dam), "acid breath", merc.DAM_ACID)
             if h.present(victim):
-                h.cast_spell("poison", level, ch, victim)
-                h.cast_spell("blindness", level, ch, victim)
+                magic.cast_spell("poison", level, ch, victim)
+                magic.cast_spell("blindness", level, ch, victim)
         return True
     if num in (1, 2, 3):
         return bool(h.spec("spec_breath_acid", ch))
@@ -963,7 +986,7 @@ def spec_gold_dragon(ch: Npc) -> bool:
         handler_game.act("You point a talon at $N and unleash a blast of light!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n points a talon at you and unleashes a blast of light!", ch, None, victim, merc.TO_VICT)
         dam = game_utils.dice(ch.level, 13)
-        _hurt(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_LIGHT), dam), "concatenate", merc.DAM_LIGHT)
+        _fight().damage(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_LIGHT), dam), "concatenate", merc.DAM_LIGHT)
         return True
     if num in (1, 2, 3):
         return bool(h.spec("spec_breath_fire", ch))
@@ -1049,12 +1072,12 @@ def spec_cast_cold(ch: Npc) -> bool:
 def spec_necruvian(ch: Npc) -> bool:
     """KBK special.c 4569-4632: now and then a yell, then a spell at one
     level above its own."""
-    h = _h()
+    state = api.pack_module("kbk/lib/state.py")
     if game_utils.number_percent() == 1:
         if game_utils.number_percent() > 50:
-            h.do(ch, "yell", "Make sure their corpses are properly embalmed before bringing them to me this time, hmm?")
+            state.do(ch, "yell", "Make sure their corpses are properly embalmed before bringing them to me this time, hmm?")
         else:
-            h.do(ch, "yell", "Ah, more corpses to serve me! Splendid.")
+            state.do(ch, "yell", "Ah, more corpses to serve me! Splendid.")
     return _foe_spell(
         ch, 65, 5, ("nova", "windwall", "concatenate", "hellfire", "slow", "haunting"), "haunting", ch.level + 1
     )
@@ -1066,6 +1089,8 @@ ELTHIAN = ("scourge", "nova", "nova", "crushing hand", "scourge", "concatenate",
 @api.special("spec_elthian")
 def spec_elthian(ch: Npc) -> bool:
     """KBK special.c 5229-5296."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     h = _h()
     if game_utils.number_percent() > 50 or ch.position != merc.POS_FIGHTING:
         return False
@@ -1076,18 +1101,18 @@ def spec_elthian(ch: Npc) -> bool:
     if not h.known(spell):
         return False
     if game_utils.number_percent() == 1:
-        h.myell(ch, "It'll all end in tragedy!")
-    h.cast_spell(spell, ch.level, ch, victim)
+        extra.myell(ch, "It'll all end in tragedy!")
+    magic.cast_spell(spell, ch.level, ch, victim)
     return True
 
 
 @api.special("spec_spitting_snake")
 def spec_spitting_snake(ch: Npc) -> bool:
     """KBK special.c 5370-5382: it spits acid at its foe."""
+    magic = api.pack_module("kbk/lib/magic.py")
     victim = ch.fighting
     if victim is not None and game_utils.number_percent() > 60:
         handler_game.act("$n hisses loudly towards $N!", ch, None, victim, merc.TO_ROOM)
-        _h().cast_spell("acid spit", 55, ch, victim)
+        magic.cast_spell("acid spit", 55, ch, victim)
         return True
     return False
-

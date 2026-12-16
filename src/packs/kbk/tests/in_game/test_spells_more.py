@@ -516,7 +516,7 @@ def test_group_teleport_takes_the_group(players, monkeypatch, said):
     friend = players("Smteleported")
     friend.leader = ch.instance_id
     temple = instance.rooms[instance.instances_by_room[TEMPLE][0]]
-    magic = registry.module_of("kbk/lib/spells_magicA_helpers.py")
+    magic = registry.module_of("kbk/lib/magic.py")
 
     def teleport(name, level, caster, vo, target):
         caster.in_room.get(caster)
@@ -724,9 +724,9 @@ def test_mana_shield(players, said):
 
 def test_doublecast_casts_twice(players, monkeypatch, said):
     ch = players("Smdouble", guild="channeler")
-    helpers = registry.module_of("kbk/lib/specials_helpers.py")
+    state = registry.module_of("kbk/lib/state.py")
     calls = []
-    monkeypatch.setattr(helpers, "do", lambda who, command, argument="": calls.append((command, argument)))
+    monkeypatch.setattr(state, "do", lambda who, command, argument="": calls.append((command, argument)))
     handler_magic.target_name = "'magic missile' bob armor self"
     cast_on("doublecast", ch, None, kind=merc.TARGET_NONE)
     assert calls == [("cast", "'magic missile' bob"), ("cast", "'armor' self")]
@@ -741,7 +741,7 @@ def test_group_spells(players, monkeypatch, name, spell):
     friend = players("Smgrouped")
     friend.leader = ch.instance_id
     players("Smstranger")
-    magic = registry.module_of("kbk/lib/spells_magicA_helpers.py")
+    magic = registry.module_of("kbk/lib/magic.py")
     calls = []
     monkeypatch.setattr(magic, "cast_spell", lambda sn, level, c, vo, target: calls.append((sn, vo.name)))
     cast_on(name, ch, ch)

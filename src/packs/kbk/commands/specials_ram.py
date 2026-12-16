@@ -27,7 +27,6 @@ def do_ram(ctx: api.CommandCtx) -> None:
     gsn_chimera_goat is the skill "ram")."""
     kfight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    h = api.pack_module("kbk/lib/specials_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     vch = ch.get_char_room(arg) if arg else ch.fighting
@@ -50,6 +49,6 @@ def do_ram(ctx: api.CommandCtx) -> None:
         handler_game.act("$n slams $s's goat head into you, sending you sprawling!", ch, None, vch, merc.TO_VICT)
         handler_game.act("You slam your goat head into $N, sending $M sprawling!", ch, None, vch, merc.TO_CHAR)
         dam = game_utils.dice(ch.level, 4)
-        h.wait(vch, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(vch, 2 * merc.PULSE_VIOLENCE)
     kfight.damage(ch, vch, dam, "ram", merc.DAM_BASH, True)
-    h.wait(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)

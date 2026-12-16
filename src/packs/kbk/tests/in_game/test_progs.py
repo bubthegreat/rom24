@@ -1,6 +1,6 @@
 """KBK's object, mob and room progs (iprog.c, mprog.c, rprog.c) in a running game."""
 import pytest
-from helpers import _room, pin_range, run, spawn_item, spawn_mob
+from helpers import _room, corpse_in_room, pin_range, run, spawn_item, spawn_mob
 
 from rom24 import const, fight, handler_game, instance, merc, prog_triggers
 from rom24.flags import AffectFlag, ExitFlag, ImmFlag, RoomFlag
@@ -79,6 +79,18 @@ def test_a_golden_weapon_heals(ch, foe, item, monkeypatch):
     assert ch.hit == 175 and sword.equipped_to
 
 
+@pytest.mark.parametrize("slot", ["main_hand", "dual_wield"])
+def test_a_cabal_leaders_golden_weapon_casts_from_either_hand(ch, foe, item, monkeypatch, slot):
+    """KBK iprog.c 553-554: get_eq_char WEAR_WIELD or WEAR_DUAL_WIELD."""
+    from rom24 import api
+
+    ch.packs["kbk"].induct = api.pack_module("kbk/lib/cabals_helpers.py").CABAL_LEADER
+    item(4503, slot)
+    rolls(monkeypatch, 50, 3, 1)  # no healing, then under 4, then the second spell
+    fight_round(ch, foe)
+    assert "You feel a surge of power as your divine might pulses through your body!" in text(ch)
+
+
 # --- the tattoos (limbo) -------------------------------------------------------------
 
 
@@ -114,6 +126,18 @@ def test_kats_tattoo_calls_the_banshee(ch, foe, item, monkeypatch):
     fight_round(ch, foe)
     assert "You feel a sinister force taking you over." in text(ch)
     assert foe.is_affected("plague") and foe.is_affected("poison") and foe.is_affected("haunting")
+
+
+def test_a_named_blow_asks_no_safety(ch, players, item, monkeypatch):
+    """KBK fight.c damage_newer 1486: is_safe only when the blow has no noun.
+    The banshee's three "death coil" (iprog.c 984-986) hurt even a newbie."""
+    newbie = players("Kbkcoiled")
+    newbie.packs["kbk"].newbie, newbie.hit, newbie.max_hit = True, 30000, 30000
+    assert fight.is_safe(ch, newbie)
+    item(52, "float")
+    rolls(monkeypatch, 95, 100, 100, 100, 50)
+    fight_round(ch, newbie)
+    assert newbie.hit < 30000 and "death coil" in text(ch)
 
 
 def test_daedelexs_tattoo_hastes_and_blinds(ch, foe, item, monkeypatch):
@@ -553,25 +577,32 @@ def test_the_threshold_leads_by_the_hour(ch, monkeypatch):
     assert _room(31068).exit[merc.DIR_NORTH].to_room_vnum == 31075
 
 
-def test_the_falls_of_esiraen(ch, monkeypatch):
+def test_the_falls_of_esiraen(ch):
     room = _room(27517)
-    died = []
-    monkeypatch.setattr(fight, "raw_kill", lambda victim, cry=True: died.append(victim))
+    ch.packs["kbk"].newbie = True
     ch.in_room.get(ch)
     room.put(ch)  # KBK char_to_room runs the room's entry prog (hooks/remainder_handler.py)
-    assert "fallen from impossible heights" in text(ch) and died == [ch]
-    ch.level = ch.trust = merc.LEVEL_IMMORTAL
-    prog_triggers._fire("entry", 27517, lambda: prog_triggers.Ctx(actor=ch, room=room))
-    assert died == [ch]
+    assert text(ch) == "" and ch.in_room is room  # KBK rprog.c 92: isNewbie
+    ch.packs["kbk"].newbie = False
+    room.get(ch)
+    room.put(ch)
+    assert "fallen from impossible heights" in text(ch)
+    assert ch.packs["kbk"].ghost_timer == 8 and ch.in_room is _room(3054)  # KBK raw_kill_new: a short ghost at its recall
+    corpse_in_room(room).extract()
+    ch.packs["kbk"].ghost_timer, ch.level, ch.trust = 0, merc.LEVEL_IMMORTAL, merc.LEVEL_IMMORTAL
+    ch.in_room.get(ch)
+    room.put(ch)
+    assert text(ch) == "" and ch.in_room is room
 
 
 def test_a_prog_affect_keeps_kbks_fields_in_its_section(players):
-    """lib/progs_helpers.affect: KBK's fields go where `affects` and the
+    """lib/sys_handler.init_affect: KBK's fields go where `affects` and the
     player file read them, the affect's KBK section (sections.py Affect)."""
     from rom24 import api
 
-    helpers = api.pack_module("kbk/lib/progs_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = players("Progaffect")
-    af = helpers.affect(ch, "armor", duration=5, aftype=2, name="strange", owner="Someone", shown="glows")
+    ch.affect_add(handler.init_affect("armor", duration=5, aftype=2, name="strange", owner="Someone", msg="glows"))
+    [af] = ch.affected
     held = af.packs["kbk"]
     assert (held.aftype, held.name, held.owner_name, held.affect_list_msg) == (2, "strange", "Someone", "glows")

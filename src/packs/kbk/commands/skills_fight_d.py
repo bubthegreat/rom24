@@ -39,14 +39,14 @@ _BURNS = {
 def do_shield_cleave(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_shield_cleave 8203-8358: cleave the shield of one's foe
     in two with an axe or a sword."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight_kbk = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     victim = ch.fighting if not arg else ch.get_char_room(arg)
     chance = state.skill(ch, "shield cleave")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "shield cleave"):
+    if chance == 0 or ch.level < state.skill_level(ch, "shield cleave"):
         ch.send("You don't know the methods to cleave a shield in two.\n")
         return
     using_primary = True
@@ -67,7 +67,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
     if shield is None:
         ch.send("But they aren't using a shield.\n")
         return
-    chance = helpers.c_div(chance * 9, 10)
+    chance = game_utils.c_div(chance * 9, 10)
     chance += (ch.level - victim.level) * 3
     chance -= shield.level
     if ch.is_affected(AffectFlag.BLIND):
@@ -75,7 +75,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
     if not using_primary:
         chance -= 15
     if victim.is_pc and ch.fighting is not victim:
-        helpers.myell(victim, "Help! %s is trying to cleave my shield!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help! %s is trying to cleave my shield!" % state_checks.PERS(ch, victim))
 
     if victim.is_affected("shield of purity"):
         handler_game.act("$n attempts to strike a mighty blow to $N's shield!", ch, None, victim, merc.TO_NOTVICT)
@@ -89,7 +89,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
             "strike of purity",
         )
         state.improve(ch, "shield cleave", False, 1)
-        helpers.wait_state(ch, 12)
+        state.wait_state(ch, 12)
         return
     if victim.is_affected("shield of justice"):
         handler_game.act("$n attempts to strike a mighty blow to $N's shield!", ch, None, victim, merc.TO_NOTVICT)
@@ -112,7 +112,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
             "reflected attack",
         )
         state.improve(ch, "shield cleave", False, 1)
-        helpers.wait_state(ch, 12)
+        state.wait_state(ch, 12)
         return
     if victim.is_affected("shield of redemption"):
         handler_game.act("$N positions $Mself to minimize the effectiveness of your shield-cleave.", ch, None, victim, merc.TO_CHAR)
@@ -120,7 +120,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act("You position yourself to minimize the effectiveness of $n's shield-cleave.", ch, None, victim, merc.TO_VICT)
         chance -= 25
     # KBK reads a mob's pcdata here, which it has not: a mob has learned nothing.
-    if victim.is_affected("shield of truth") and api.pack_module("kbk/lib/skills_fight_helpers.py").learned(victim, "shieldbash") > 75:
+    if victim.is_affected("shield of truth") and state.learned(victim, "shieldbash") > 75:
         handler_game.act(
             "Striking preemptively, $N catches you offguard during your shield-cleave attempt and drives at you with $S shield!",
             ch, None, victim, merc.TO_CHAR,
@@ -136,7 +136,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
             ch, None, victim, merc.TO_VICT,
         )
         handler_game.act("You slam into $n with your shield and send $M flying!", ch, None, victim, merc.TO_VICT)
-        helpers.wait_state(victim, const.skill_table["shieldbash"].beats + merc.PULSE_VIOLENCE)
+        state.wait_state(victim, const.skill_table["shieldbash"].beats + merc.PULSE_VIOLENCE)
         ch.position = merc.POS_RESTING
         state.improve(victim, "shieldbash", True, 1)
         handler_game.act("Your god senses the proximity of $n through your shield!", ch, None, victim, merc.TO_VICT)
@@ -158,7 +158,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act("$n lands a mighty blow to your shield but fails to cleave it.", ch, None, victim, merc.TO_VICT)
         handler_game.act("You strike a mighty blow to $N's shield but fail to cleave it.", ch, None, victim, merc.TO_CHAR)
         state.improve(ch, "shield cleave", False, 1)
-        helpers.wait_state(ch, 12)
+        state.wait_state(ch, 12)
         fight_kbk.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         return
     handler_game.act("$n's mighty blow cleaves $N's shield in half!", ch, None, victim, merc.TO_NOTVICT)
@@ -174,7 +174,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
                 fight_kbk.HIT_UNBLOCKABLE, fight_kbk.HIT_NOADD, fight_kbk.HIT_NOMULT, "holy fire",
             )
     shield.extract()
-    helpers.wait_state(ch, 12)
+    state.wait_state(ch, 12)
     state.improve(ch, "shield cleave", True, 1)
     fight_kbk.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
@@ -188,7 +188,7 @@ def do_breath_fire(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     level = helpers.drain(ch) + ch.level
     chance = state.skill(ch, "breath fire")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "breath fire"):
+    if chance == 0 or ch.level < state.skill_level(ch, "breath fire"):
         ch.send("You aren't able to breath fire.\n")
         return
     if ch.is_affected("breath fire"):
@@ -228,9 +228,9 @@ def do_breath_fire(ctx: api.CommandCtx) -> None:
             handler_game.act(msg, victim, obj, None, merc.TO_CHAR)
             obj.extract()
     hpch = max(10, ch.hit)
-    dam = game_utils.number_range(helpers.c_div(hpch, 7) + 1, helpers.c_div(hpch, 3))
+    dam = game_utils.number_range(game_utils.c_div(hpch, 7) + 1, game_utils.c_div(hpch, 3))
     if handler_magic.saves_spell(level - 2, victim, merc.DAM_FIRE):
-        dam = helpers.c_div(dam, 2)
+        dam = game_utils.c_div(dam, 2)
     fight_kbk.damage(ch, victim, dam, "breath fire", merc.DAM_FIRE, True)
     state.improve(ch, "breath fire", True, 1)
 
@@ -244,7 +244,7 @@ def do_rear_kick(ctx: api.CommandCtx) -> None:
     if ch.race.name != "centaur":
         ch.send("You don't have a centaur's rear legs to kick like that.\n")
         return
-    if ch.is_pc and ch.level < helpers.skill_level(ch, "rear kick"):
+    if ch.is_pc and ch.level < state.skill_level(ch, "rear kick"):
         ch.send("You do not have the ability to rear kick yet.\n")
         return
     if ch.is_npc() and not helpers.off(ch, OffFlag.KICK):
@@ -253,15 +253,15 @@ def do_rear_kick(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("You are not fighting anyone.\n")
         return
-    helpers.wait_state(ch, 24)
+    state.wait_state(ch, 24)
     handler_game.act("$n whips about and kicks out with $s hind legs!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You whip about and kick out with your hind legs!", ch, None, None, merc.TO_CHAR)
-    if ch.is_npc() or game_utils.number_percent() < api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "rear kick"):
+    if ch.is_npc() or game_utils.number_percent() < state.learned(ch, "rear kick"):
         levels = helpers.drain(ch) + ch.level
-        dam = game_utils.number_range(helpers.c_div(ch.level, 2), ch.level)
+        dam = game_utils.number_range(game_utils.c_div(ch.level, 2), ch.level)
         dam += ch.stat(merc.STAT_STR)
         dam += game_utils.number_range(1, levels)
-        dam += game_utils.number_range(helpers.c_div(levels, 4), helpers.c_div(levels, 2))
+        dam += game_utils.number_range(game_utils.c_div(levels, 4), game_utils.c_div(levels, 2))
         dam = max(1, min(dam, 140))
         fight_kbk.damage(ch, victim, dam, "rear kick", merc.DAM_BASH, True)
         state.improve(ch, "rear kick", True, 1)
@@ -273,10 +273,9 @@ def do_rear_kick(ctx: api.CommandCtx) -> None:
 def do_forage(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_forage 8616-8675: berries from a forest, one or two."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "forage")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "forage"):
+    if chance == 0 or ch.level < state.skill_level(ch, "forage"):
         ch.send("You aren't able to decide on which plants are edible.\n")
         return
     if ch.in_room is None or ch.in_room.sector_type != merc.SECT_FOREST:
@@ -287,7 +286,7 @@ def do_forage(ctx: api.CommandCtx) -> None:
         handler_game.act("$n messes about in the undergrowth but comes up looking perplexed.", ch, None, None, merc.TO_ROOM)
         ch.send("You search around but find nothing you can recognise as edible.\n")
         state.improve(ch, "forage", False, 2)
-        helpers.wait_state(ch, 12)
+        state.wait_state(ch, 12)
         return
     handler_game.act("$n messes about in the nearby bushes and comes out with some berries.", ch, None, None, merc.TO_ROOM)
     ch.send("You search around and find some edible berries in the bushes.\n")
@@ -305,10 +304,9 @@ def do_defend(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_defend 8677-8726: name the player one defends
     (Char.defending keeps its id). Nothing else in KBK reads it."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
-    if state.skill(ch, "defend") == 0 or ch.level < helpers.skill_level(ch, "defend"):
+    if state.skill(ch, "defend") == 0 or ch.level < state.skill_level(ch, "defend"):
         ch.send("You aren't able to defend other people.\n")
         return
     held = state.char(ch)
@@ -350,7 +348,7 @@ def do_pugil(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     arg = ctx.word()
     chance = state.skill(ch, "pugil")
-    if chance == 0 or ch.is_npc() or ch.level < helpers.skill_level(ch, "pugil"):
+    if chance == 0 or ch.is_npc() or ch.level < state.skill_level(ch, "pugil"):
         ch.send("You're not trained in the art of pugiling.\n")
         return
     if not arg:
@@ -375,17 +373,17 @@ def do_pugil(ctx: api.CommandCtx) -> None:
         return
     chance += ch.level - victim.level
     chance = max(5, min(chance, 90))
-    helpers.wait_state(ch, const.skill_table["pugil"].beats)
+    state.wait_state(ch, const.skill_table["pugil"].beats)
     if game_utils.number_percent() < chance:
         handler_game.act("You smash $N with a bone crushing pugil!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n smashes you with a bone crushing pugil!", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n pugils $N with a bone crushing pugil!", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "pugil", True, 1)
         dam = game_utils.dice(cast("int", obj.value[1]), cast("int", obj.value[2]))
-        dam += helpers.c_div(state.skill(ch, "enhanced damage") * dam, 100)
+        dam += game_utils.c_div(state.skill(ch, "enhanced damage") * dam, 100)
         low, high = next(((lo, hi) for most, lo, hi in _PUGIL if ch.level <= most), (14, 20))
         dam *= game_utils.number_range(low, high)
-        dam = helpers.c_div(dam, 10)
+        dam = game_utils.c_div(dam, 10)
         fight_kbk.damage(ch, victim, dam, "pugil", helpers.attack_damage(cast("int", obj.value[3])), True)
     else:
         state.improve(ch, "pugil", False, 1)
@@ -397,10 +395,9 @@ def do_protection_heat_cold(ctx: api.CommandCtx) -> None:
     and cold for a while. What it lessens is the code of the spells that read
     it."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "protection heat cold")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "protection heat cold"):
+    if chance == 0 or ch.level < state.skill_level(ch, "protection heat cold"):
         ch.send("You don't know how to protect yourself from the elements.\n")
         return
     if ch.is_affected("protection heat cold"):
@@ -426,7 +423,6 @@ def do_executioners_grace(ctx: api.CommandCtx) -> None:
     night, and berserk; its strikes and ripostes are lib/fight.py's
     ripostes. KBK takes the 300 mana however much one has."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "executioners grace")
     if chance == 0:
@@ -434,17 +430,17 @@ def do_executioners_grace(ctx: api.CommandCtx) -> None:
         return
     if game_utils.number_percent() > chance:
         ch.send("You fail to move with the deadly grace of an executioner.\n")
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 4)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
         return
     if ch.is_affected("executioners grace"):
         ch.send("You are already moving with the deadly grace of an executioner.\n")
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 4)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
         return
     ch.send("You begin to flow with the deadly grace of an executioner.\n")
     night = handler_game.weather_info.sunlight == merc.SUN_DARK
     af = handler_game.AFFECT_DATA(
         where=merc.TO_AFFECTS, type="executioners grace", level=ch.level, location=merc.APPLY_DAMROLL,
-        modifier=25 if night else 15, duration=helpers.c_div(ch.level, 2 if night else 4), bitvector=AffectFlag.BERSERK,
+        modifier=25 if night else 15, duration=game_utils.c_div(ch.level, 2 if night else 4), bitvector=AffectFlag.BERSERK,
     )
     state.affect(af).aftype = state.AFT_SKILL
     ch.mana -= 300
@@ -456,7 +452,6 @@ def do_spike(ctx: api.CommandCtx) -> None:
     fighting; it kills, or it hurts."""
     fight_kbk = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if ch.is_npc():
@@ -464,7 +459,7 @@ def do_spike(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_FIGHTING:
         ch.send("You can't spike them in the heat of battle.\n")
         return
-    if state.skill(ch, "spike") == 0 or ch.level < helpers.skill_level(ch, "spike"):
+    if state.skill(ch, "spike") == 0 or ch.level < state.skill_level(ch, "spike"):
         ch.send("Huh?\n")
         return
     if not arg:
@@ -482,9 +477,9 @@ def do_spike(ctx: api.CommandCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    chance = helpers.c_div(state.skill(ch, "spike"), 2)
+    chance = game_utils.c_div(state.skill(ch, "spike"), 2)
     chance += ch.level
-    chance -= helpers.c_div(victim.level * 3, 2)
+    chance -= game_utils.c_div(victim.level * 3, 2)
     chance -= game_utils.number_range(0, 15)
     if not victim.can_see(ch):
         chance += 10
@@ -494,7 +489,7 @@ def do_spike(ctx: api.CommandCtx) -> None:
         chance += 10
     else:
         chance -= 10
-    chance = helpers.c_div(chance, 2)
+    chance = game_utils.c_div(chance, 2)
     chance = max(2, min(chance, 90))
     handler_game.act("$n strikes out at $N with deadly intensity.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("You strike out at $N with deadly intensity.", ch, None, victim, merc.TO_CHAR)
@@ -504,14 +499,14 @@ def do_spike(ctx: api.CommandCtx) -> None:
         handler_game.act("Your blow shatters $N's skull into bloody fragments!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$N's skull is shattered into bits of mangled flesh and bone by $n's strike!", ch, None, victim, merc.TO_NOTVICT)
         api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         state.improve(ch, "spike", True, 2)
         return
     victim.send("You feel a sharp pain searing your skull!\n")
     handler_game.act("Your deathstrike smashes $N's skull but fails to kill.", ch, None, victim, merc.TO_CHAR)
     dam = ch.level * 2 + game_utils.dice(ch.level, 4)
     fight_kbk.damage(ch, victim, dam, "spike", merc.DAM_PIERCE, True)
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     state.improve(ch, "spike", False, 1)
 
 

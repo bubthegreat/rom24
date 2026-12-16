@@ -50,11 +50,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# KBK comm.c 2682 check_parse_name: names a player may not take (is_name).
-RESERVED = (
-    "all auto immortal self zzz someone something the you demise balance circle loner honor outlaw rager arcana "
-    "knight life enforcer ancient empire sylvan builder"
-)
 _WORDS = {"g": "good", "n": "neutral", "e": "evil"}
 # KBK comm.c 2259-2270: the classes that are not asked their ethos (3, 4, 6).
 _NO_ETHOS_ASKED = ("paladin", "anti-paladin", "druid")
@@ -90,7 +85,7 @@ def legal_name(name: str) -> str:
     second connection that makes a new character of that name, before the
     first is in the game, closes the first and is refused ("Double newbie
     alert")."""
-    if game_utils.is_name(name, RESERVED):
+    if game_utils.is_name(name, _tables().RESERVED):
         return ""
     if len(name) < 3 or len(name) > 12:
         return ""
@@ -322,6 +317,7 @@ def get_alignment(self: TelnetClient) -> None:
 def get_ethos(self: TelnetClient) -> None:
     """KBK comm.c 2258-2307 CON_GET_ETHOS. An anti-paladin and a druid are
     not asked, yet their Return is no answer: KBK then asks them."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     argument = _line(self)[:1].lower()
     ch = _ch(self)
     if cast("const.Guild", ch.guild).name == "paladin":
@@ -335,7 +331,7 @@ def get_ethos(self: TelnetClient) -> None:
     tables = _tables()
     ch.send("The following cabals are available to you based on your race, class, alignment, and ethos.\n\n")
     ch.send("Cabal                           Name       Align  Ethos  Active Chars  Limit\n")
-    for number, cabal in enumerate(tables.CABALS):
+    for number, cabal in enumerate(cabals.CABALS):
         if number == 0 or not tables.can_join_cabal(ch, number):
             continue
         ch.send(
@@ -343,9 +339,9 @@ def get_ethos(self: TelnetClient) -> None:
             % (
                 cabal.long_name,
                 cabal.name,
-                tables.ALIGN_NAMES.get(cabal.align, "None"),
-                tables.ETHOS_NAMES.get(cabal.ethos, "None"),
-                tables.members(cabal.name),
+                tables.ALIGN_NAMES.get(cabals.RESTRICTIONS[number].align, "None"),
+                tables.ETHOS_NAMES.get(cabals.RESTRICTIONS[number].ethos, "None"),
+                cabals.members(cabal.name),
                 0 if cabal.max_members == 1 else cabal.max_members,
             )
         )
@@ -359,13 +355,16 @@ def get_ethos(self: TelnetClient) -> None:
 def get_cabal(self: TelnetClient) -> None:
     """KBK comm.c 2310-2372 CON_GET_CABAL. A word that names no cabal is
     "none" (cabal_lookup gives 0)."""
+    wiz = api.pack_module("kbk/lib/wiz_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     argument = _line(self)
     ch = _ch(self)
     tables = _tables()
     if not argument:
         ch.send("Which cabal do you wish to join? ")
         return
-    number = max(0, tables.lookup(tuple(cabal.name for cabal in tables.CABALS), argument))
+    number = cabals.number(cabals.lookup(argument))
     if number and not tables.can_join_cabal(ch, number):
         ch.send(
             "That cabal is either closed, full, or incompatible with your character. "
@@ -373,10 +372,10 @@ def get_cabal(self: TelnetClient) -> None:
         )
         ch.send("Which cabal do you wish to join? ")
         return
-    cabal = tables.CABALS[number]
+    cabal = cabals.CABALS[number]
     _held(ch).cabal = cabal.name
     ch.send("You have been inducted into the %s.\n" % cabal.long_name)
-    tables.add_history(ch, "AUTO: Inducted into %s by Nanny.\n" % cabal.name.capitalize())
+    wiz.add_history(None, ch, "AUTO: Inducted into %s by Nanny.\n" % cabal.name.capitalize())
     if number:
         ch.group_add(cabal.name, False)
         group = const.group_table.get(cabal.name)
@@ -384,13 +383,13 @@ def get_cabal(self: TelnetClient) -> None:
             found = handler_magic.skill_lookup(spell)
             if found is not None and cast("const.Guild", ch.guild).level_of(const.skill_table[found]) < merc.LEVEL_HERO + 1:
                 ch.learned[const.skill_table[found].name] = 70
-    if number == tables.CABAL_KNIGHT:
-        tables.set_extitle(ch, ", Knight of Thera")
-    if number == tables.CABAL_BOUNTY:
-        tables.set_extitle(ch, ", Neophyte Hunter")
-    if number == tables.CABAL_EMPIRE:
-        _held(ch).empire = tables.EMPIRE_CITIZEN
-        tables.set_extitle(ch, ", Citizen of the Empire")
+    if cabal.name == "knight":
+        state.set_extitle(ch, ", Knight of Thera")
+    if cabal.name == "bounty":
+        state.set_extitle(ch, ", Neophyte Hunter")
+    if cabal.name == "empire":
+        _held(ch).empire = cabals.EMPIRE_CITIZEN
+        state.set_extitle(ch, ", Citizen of the Empire")
     ch.send("\nYour hometown can be: %s.\nWhich hometown will you begin in? " % tables.hometowns_of(ch))
     self.set_connected(default_choice)
 
@@ -417,10 +416,11 @@ def default_choice(self: TelnetClient) -> None:
 def tell_login(ch: Pc, d: TelnetClient) -> bool:
     """KBK comm.c 1749-1765: the time, the room one comes back to, and
     whether another of its site plays (auto_check_multi)."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     tables = _tables()
     room = ch.in_room.vnum if ch.in_room is not None else 0  # the saved room; KBK's has one, at least Limbo
     log_buf = "(%s) %s@%s has connected. Room: %d %s" % (
-        tables.timestamp(), ch.true_name, d.host, room, tables.multi_char(d),
+        extra.timestamp(), ch.true_name, d.host, room, tables.multi_char(d),
     )
     logger.info(log_buf)
     handler_game.wiznet(log_buf, None, None, api.WizFlag.SITES, 0, ch.trust)
@@ -432,10 +432,11 @@ def tell_reconnect(ch: Pc, d: TelnetClient) -> bool:
     """KBK comm.c check_reconnect 2779-2786: the log, the immortals of its
     trust, and four rounds of wait. (KBK then frees its static log_buf,
     which C may not do: left out.)"""
-    tables = _tables()
-    logger.info("(%s) %s@%s reconnected.", tables.timestamp(), ch.name, d.host)
-    handler_game.wiznet("(%s) $N recovers from link death." % tables.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    logger.info("(%s) %s@%s reconnected.", extra.timestamp(), ch.name, d.host)
+    handler_game.wiznet("(%s) $N recovers from link death." % extra.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
     ch.comm |= api.CommFlag.TELNET_GA  # 2788-2789
     return True
 
@@ -450,10 +451,11 @@ def tell_link_lost(ch: Living, d: TelnetClient) -> bool:
     immortal (d.original), and save_char_obj saves no mob. A player under
     age death is not saved (save.c save_char_obj 97-98; the line it
     would tell goes to the closing connection)."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     held = api.pack_module("kbk/lib/state.py").char(ch)
     seconds = int(merc.current_time - held.last_fight_time) if held.last_fight_time else -1
     text = "(%s) $N has lost $S link: (Last fought %s %d seconds ago)." % (
-        _tables().timestamp(), held.last_fight_name or "nobody", seconds,
+        extra.timestamp(), held.last_fight_name or "nobody", seconds,
     )
     if ch.is_pc and not state_checks.is_affected(ch, "age death"):
         cast("Pc", ch).save()
@@ -599,15 +601,16 @@ def _cloak_again(ch: Pc) -> None:
 
 def _own_rot(ch: Pc) -> None:
     """KBK comm.c 2427-2455: rot, as it was, of one's own making."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     rot = next((af for af in ch.affected if af.type == "rot"), None)
     if rot is None:
         return
     level, duration, modifier = rot.level, rot.duration, rot.modifier
     ch.affect_strip("rot")
-    progs = api.pack_module("kbk/lib/progs_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    progs.affect(
-        ch, "rot", level=level, duration=duration, location=merc.APPLY_CON, modifier=modifier,
-        aftype=state.AFT_MALADY, owner=state.original_name(ch),
+    ch.affect_add(
+        handler.init_affect(
+            "rot", level, duration, location=merc.APPLY_CON, modifier=modifier, aftype=state.AFT_MALADY,
+            owner=state.original_name(ch),
+        )
     )
-

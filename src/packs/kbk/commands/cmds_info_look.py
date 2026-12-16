@@ -24,7 +24,6 @@ from rom24 import (
     handler_game,
     instance,
     merc,
-    nanny,
     state_checks,
 )
 from rom24.flags import AffectFlag, CommFlag, ContainerFlag, ExitFlag, ExtraFlag, PlrFlag, RoomFlag
@@ -47,7 +46,6 @@ NOBASH = api.flag(api.ExitFlag, "nobash", 1 << 12)
 NONOBVIOUS = api.flag(api.ExitFlag, "nonobvious", 1 << 13)
 EVALUATION = api.flag(api.PlrFlag, "evaluation", 1 << 9)
 
-MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
 HIGHEST = 60  # KBK's MAX_LEVEL: `ch->level == 60`
 
 # KBK act_info.c 36-58 where_name, by the engine's places in KBK's order
@@ -93,17 +91,9 @@ def _loc_name(location: int) -> str:
     return cast("str", api.pack_module("kbk/lib/state.py").APPLY_NAMES.get(location, "(unknown)"))
 
 
-def _kbk(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (sections.py)
-    return cast("Pc", ch).packs["kbk"]
-
-
 def _room(ch: Living) -> Room:
     """The room one is in. KBK reads it without asking (a NULL crashes)."""
     return cast("Room", ch.in_room)
-
-
-def _people(room: Room) -> list[Living]:
-    return [instance.characters[number] for number in room.people]
 
 
 def _to_room(exit_: Any) -> Room | None:  # noqa: ANN401 the engine's exit (world_classes.EXIT_DATA)
@@ -111,25 +101,6 @@ def _to_room(exit_: Any) -> Room | None:  # noqa: ANN401 the engine's exit (worl
     if exit_ is None or exit_.is_broken or not exit_.to_room:
         return None
     return instance.rooms[exit_.to_room]
-
-
-def is_newbie(ch: Living) -> bool:
-    """KBK act_info.c 4442-4451 isNewbie."""
-    return not ch.is_npc() and bool(_kbk(ch).newbie)
-
-
-def can_pk(ch: Living, victim: Living) -> bool:
-    """KBK handler.c 1089-1108 can_pk. KBK's char_data ghost is the short
-    ghost (Player.ghost_timer), and this pack's permanent ghost counts too
-    (hooks/ghosts.py)."""
-    if ch is victim:
-        return True
-    ghost = api.pack_module("kbk/lib/progs_helpers.py").is_ghost
-    if ch.is_npc() or victim.is_npc() or ghost(ch) or ghost(victim):
-        return False
-    if ch.level < MIN_LEVEL_TO_PK or victim.level < MIN_LEVEL_TO_PK:
-        return False
-    return not (_kbk(victim).newbie or _kbk(ch).newbie)
 
 
 def true_name(ch: Living) -> str:
@@ -239,10 +210,11 @@ def show_char_0(victim: Living, ch: Living) -> None:
     this pack's ghosts (hooks/ghosts.py). KBK's "(GHOST)" for one who has
     just died (pc_data death_status) is not here: the pack has no such
     state."""
+    state = api.pack_module("kbk/lib/state.py")
     buf = ""
     if ch.is_immortal() and victim.is_npc():
         buf += "[[Mob: %d]] " % cast("Npc", victim).vnum
-    if is_newbie(victim):
+    if state.is_newbie(victim):
         buf += "(NEWBIE) "
     if victim.is_affected(AffectFlag.INVISIBLE):
         buf += "(Invis) "
@@ -445,8 +417,9 @@ def show_chars(room: Room, ch: Living) -> None:
     """KBK act_info.c 678-729 show_char_to_char. In a globe of darkness one
     sees only the eyes of those who see in the dark (KBK reads the infrared
     of the one seen)."""
+    state = api.pack_module("kbk/lib/state.py")
     cant_see = _dark_by_globe(ch)
-    for rch in _people(room):
+    for rch in state.people(room):
         if rch is ch or ch.trust < rch.invis_level:
             continue
         if cant_see and rch.is_affected(AffectFlag.INFRARED):
@@ -570,7 +543,7 @@ def _dark_by_globe(ch: Living) -> bool:
     room from a player who is no dark-elf, unless what one wears gives a
     light of 8 (a glowing thing 1, a light 3)."""
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
-    if ch.is_npc() or ch.race.name == "dark-elf" or not raffects.is_affected_room(ch.in_room, "globe of darkness"):
+    if ch.is_npc() or ch.race.name == "dark-elf" or not raffects.room_affected(ch.in_room, "globe of darkness"):
         return False
     worn = [instance.items[i] for i in ch.equipped.values() if i is not None and i in instance.items]
     second = api.pack_module("kbk/lib/state.py").second_weapon(ch)
@@ -598,9 +571,9 @@ def _room_affect_lines(ch: Living) -> None:
         api.pack_module("kbk/commands/wiz_world.py").raffects(ch)
     if raffects.room_affected(room, raffects.AFF_ROOM_ICE_SLICK):
         ch.send("\nThe ground here is covered in a sheet of ice.\n")
-    if raffects.is_affected_room(room, "hurricane"):
+    if raffects.room_affected(room, "hurricane"):
         ch.send("\nThe billowing winds of a hurricane rage in this room.\n")
-    if raffects.is_affected_room(room, "blizzard room affect"):
+    if raffects.room_affected(room, "blizzard room affect"):
         ch.send("Biting winds blow furiously from a mighty blizzard here!\n")
 
 
@@ -804,8 +777,9 @@ _DISTANCE = " **** %d %s **** "  # KBK act_info.c 4620-4623 distance
 
 def _scan_list(room: Room, ch: Living, depth: int, door: int) -> None:
     """KBK act_info.c 4691-4717 scan_list."""
+    state = api.pack_module("kbk/lib/state.py")
     ch.send(_DISTANCE % (depth, merc.dir_name[door]) + "\n")
-    for rch in _people(room):
+    for rch in state.people(room):
         if rch is ch or (not rch.is_npc() and rch.invis_level > ch.trust):
             continue
         if ch.can_see(rch):
@@ -858,16 +832,8 @@ def _shown_where(ch: Living, victim: Living) -> bool:
 
 
 def _where_line(ch: Living, victim: Living, name: str) -> str:
-    return "%s%s %s\n" % ("(PK) " if can_pk(ch, victim) else "", terminal.as_typed("%-28s" % name), cast("Room", victim.in_room).name)
-
-
-def _playing() -> list[Living]:
-    """Each descriptor's character that is in the game, in their order."""
-    return [
-        cast("Living", d.character)
-        for d in merc.descriptor_list
-        if d.is_connected(nanny.con_playing) and d.character is not None
-    ]
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    return "%s%s %s\n" % ("(PK) " if handler.can_pk(ch, victim) else "", terminal.as_typed("%-28s" % name), cast("Room", victim.in_room).name)
 
 
 @api.command("where", pos=merc.POS_RESTING, override=True)
@@ -875,6 +841,8 @@ def do_where(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 3380-3451 do_where. "(PK)" marks one who may be
     fought; `where pk` lists only those. A name finds one who does not
     sneak (a hidden one too)."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
     if ch.is_affected(AffectFlag.BLIND):
@@ -883,7 +851,7 @@ def do_where(ctx: api.CommandCtx) -> None:
     if not arg:
         ch.send("Players near you:\n")
         found = False
-        for victim in _playing():
+        for victim in state.playing():
             if not victim.is_npc() and _shown_where(ch, victim) and ch.can_see(victim):
                 found = True
                 ch.send(_where_line(ch, victim, victim.name))
@@ -891,8 +859,8 @@ def do_where(ctx: api.CommandCtx) -> None:
             ch.send("None.\n")
     elif "pk".startswith(arg):
         found = False
-        for victim in _playing():
-            if not victim.is_npc() and _shown_where(ch, victim) and can_pk(ch, victim) and ch.can_see(victim):
+        for victim in state.playing():
+            if not victim.is_npc() and _shown_where(ch, victim) and handler.can_pk(ch, victim) and ch.can_see(victim):
                 found = True
                 ch.send(_where_line(ch, victim, victim.name))
         if not found:
@@ -1015,8 +983,9 @@ def do_compare(ctx: api.CommandCtx) -> None:
 def do_count(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 3196-3235 do_count. The day's most counts those one
     cannot see too, and one is told of the most when one sees fewer."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    on = _playing()
+    on = state.playing()
     count = len([victim for victim in on if ch.can_see(victim)])
     merc.max_on = max(merc.max_on, len(on))
     if count >= merc.max_on:
@@ -1065,21 +1034,6 @@ def do_equipment(ctx: api.CommandCtx) -> None:
 
 # --- lore, eye of the predator, xlook ------------------------------------------------------
 
-# KBK handler.c 3358-3421 restrict_bit_name, in its order: the section's
-# names (convert_areas.py _RESTRICT) and what KBK prints. KBK prints no
-# sylvan, and "assassin_only" without its space.
-_RESTRICT_WORDS = (
-    ("human", " human_only"), ("dwarf", " dwarf_only"), ("elf", " elf_only"), ("drow", " drow_only"),
-    ("giant", " giant_only"), ("centaur", " centaur_only"), ("troll", " troll_only"),
-    ("draconian", " draconian_only"), ("gnome", " gnome_only"), ("warrior", " warrior_only"),
-    ("thief", " thief_only"), ("zealot", " zealot_only"), ("paladin", " paladin_only"),
-    ("anti_paladin", " AP_only"), ("bard", " bard_only"), ("ranger", " ranger_only"),
-    ("channeler", " channeler_only"), ("assassin", "assassin_only"), ("necromancer", " necromancer_only"),
-    ("elementalist", " elementalist_only"), ("healer", " healer_only"), ("rager", " rager_only"),
-    ("ancient", " ancient_only"), ("mage", " mage_only"), ("arcana", " arcana_only"),
-    ("knight", " knight_only"), ("outlaw", " outlaw_only"), ("bounty", " bounty_only"),
-    ("newbie", " newbie_only"),
-)
 
 # KBK act_info.c 4834-4866: the weapon's class, by the engine's name of it.
 _WEAPON_WORDS = {
@@ -1090,9 +1044,8 @@ _WEAPON_WORDS = {
 
 def _restrict_text(item: Items) -> str:
     index = instance.item_templates.get(item.vnum)
-    held = set(cast("list[str]", index.packs["kbk"].restrict)) if index is not None else set()
-    text = "".join(words for name, words in _RESTRICT_WORDS if name in held)
-    return text[1:] if text else "none"
+    held = cast("list[str]", index.packs["kbk"].restrict) if index is not None else []
+    return cast("str", api.pack_module("kbk/lib/remainder_helpers.py").restrict_bit_name(held))
 
 
 def _spell_names(values: Iterable[object]) -> str:
@@ -1168,13 +1121,15 @@ def do_eye(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 4143-4197 do_eye_of_the_predator: to see the
     invisible and the hidden, for a level in four, while the Ancient's
     cabal has its power."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     sn = "eye of the predator"
     guild = ch.guild
     if ch.get_skill(sn) == 0 or guild is None or ch.level < guild.level_of(const.skill_table[sn]):
         ch.send("Huh?\n")
         return
-    if api.pack_module("kbk/lib/state.py").cabal_down(ch, "ancient", True):
+    if api.pack_module("kbk/lib/cabals_helpers.py").cabal_down(ch, "ancient", True):
         return
     if ch.is_affected(sn):
         ch.send("You already watch things through predatory eyes.\n")
@@ -1188,16 +1143,10 @@ def do_eye(ctx: api.CommandCtx) -> None:
         ch.mana -= 20
         return
     ch.send("You begin watching things through the eyes of a hunter.\nThe shadows are revealed to you.\n")
-    for bit in (AffectFlag.DETECT_INVIS, AffectFlag.DETECT_HIDDEN):
-        af = handler_game.AFFECT_DATA()
-        af.where = merc.TO_AFFECTS
-        af.type = sn
-        af.level = ch.level
-        af.modifier = 0
-        af.location = merc.APPLY_NONE
-        af.duration = ch.level // 4
-        af.bitvector = bit
-        ch.affect_add(af)
+    for bit, seen in ((AffectFlag.DETECT_INVIS, "invisible"), (AffectFlag.DETECT_HIDDEN, "hidden")):
+        ch.affect_add(handler.init_affect(
+            sn, ch.level, ch.level // 4, bitvector=bit, aftype=state.AFT_POWER, msg="grants the ability to detect the %s" % seen,
+        ))
     ch.mana -= 40
     ctx.improve(sn, True, 1)
 
@@ -1206,6 +1155,7 @@ def do_eye(ctx: api.CommandCtx) -> None:
 def do_xlook(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 4464-4566 do_xlook: where one is, who is there with
     one, whom one fights, and what one has, for an immortal."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if not ctx.arg:
         ch.send("Syntax: xlook <char>\n")
@@ -1222,7 +1172,7 @@ def do_xlook(ctx: api.CommandCtx) -> None:
     )
     ch.send("In room: ")
     found = 0
-    for vch in _people(room):
+    for vch in state.people(room):
         if vch is victim or vch.is_npc() or not ch.can_see(vch):
             continue
         if vch.is_same_group(victim):

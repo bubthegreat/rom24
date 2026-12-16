@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, cast
 
 from rom24 import api, fight, game_utils, handler_game, instance, merc
 from rom24.flags import AffectFlag
+from rom24.game_utils import c_div
 
 if TYPE_CHECKING:
     from rom24.handler_game import AFFECT_DATA
@@ -25,7 +26,6 @@ MOB_VNUM_PRACTICE_DUMMY = 3059  # KBK fight.c 3994
 MOB_VNUM_DECOY = 2916  # KBK merc.h 851
 DARKSHOUT_NECRUVIAN = 6  # KBK merc.h 1980
 QUEST_CREDITS_PER_PK = 5  # KBK merc.h 206
-HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)  # KBK tables.c hometown_table
 
 
 @api.hook(api.hooks.death_stopped)
@@ -120,12 +120,8 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     held.starving = 0
     pc.act &= ~state.flag(api.PlrFlag, "criminal")
     pc.send("You have died and turned into an invincible ghost for a few minutes.\n")
-    town = held.hometown
-    vnum = HOMETOWN_RECALL[town] if 0 < town < len(HOMETOWN_RECALL) else merc.ROOM_VNUM_TEMPLE
-    ids = instance.instances_by_room.get(vnum)
-    if ids and pc.in_room is not None:
-        pc.in_room.get(pc)
-        instance.rooms[ids[0]].put(pc)
+    if pc.in_room is not None:
+        state.move(pc, state.recall_room(pc) or state.room(merc.ROOM_VNUM_TEMPLE))
     spirit = handler_game.AFFECT_DATA(
         where=merc.TO_AFFECTS, type="infravision", duration=20, location=0, modifier=0, level=pc.level,
         bitvector=AffectFlag.INFRARED | AffectFlag.PASS_DOOR | AffectFlag.FLYING,
@@ -138,8 +134,7 @@ def back_at_recall(victim: Living, killer: Living) -> None:
         handler_game.act(
             "As $N collapses, you find yourself holding %d quest credits!" % QUEST_CREDITS_PER_PK, killer, None, pc, merc.TO_CHAR
         )
-        mine = state.char(killer)
-        mine.quest_credits = max(0, mine.quest_credits + QUEST_CREDITS_PER_PK)
+        api.pack_module("kbk/lib/sys_update.py").gain_quest_credits(killer, QUEST_CREDITS_PER_PK)
         guard = handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="quest guard", duration=30, location=0, modifier=0, level=pc.level)
         state.affect(guard).aftype = state.AFT_SKILL
         state.affect(guard).name = "quest guard"
@@ -150,7 +145,3 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     api.pack_module("kbk/lib/sys_fight.py").duel_won(killer, pc)
     held.last_fight_time = 0
     pc.do_look("auto")
-
-
-def c_div(a: int, b: int) -> int:
-    return game_utils.c_div(a, b)

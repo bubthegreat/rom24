@@ -49,9 +49,7 @@ WHERE = (
     ("right_wrist", "<worn around wrist> "), ("main_hand", "<wielded>           "), ("held", "<held>              "),
     ("dual_wield", "<dual wielded>      "), ("brand", "<branded>           "), ("strapped", "<strapped on back>  "),
 )
-EMPIRE_WHO = ("[ANATHEMA] ", "", "", "[BLOODOATH] ", "[CITIZEN] ", "[LEADER] ", "[EMPEROR] ", "")  # tables.c empire_table
 SEXES = ("none", "male", "female", "either")  # tables.c sex_table
-EMPIRE_SLEADER, CABAL_LEADER = 4, 5  # merc.h 763, 768
 
 
 def _state() -> types.ModuleType:
@@ -286,6 +284,7 @@ def do_divine_intervention(ctx: api.CommandCtx) -> None:
 @api.command("ccb", pos=merc.POS_DEAD, level=merc.L7)
 def do_ccb(ctx: api.CommandCtx) -> None:
     """KBK extra.c 2717-2780: an immortal speaks on a cabal's channel."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state, helpers = _state(), _helpers()
     ch = ctx.ch
     arg1 = ctx.word()
@@ -293,11 +292,11 @@ def do_ccb(ctx: api.CommandCtx) -> None:
     if not arg1 or not arg2:
         ch.send("Syntax: ccb <cabal> <message>\n")
         return
-    cabal = helpers.cabal_lookup(arg1)
+    cabal = cabals.lookup(arg1)
     if not cabal:
         ch.send("That's not a valid cabal.\n")
         return
-    who = helpers.CABAL_WHO[cabal]
+    who = cabals.row(cabal).who_name
     name = ch.short_descr if ch.is_npc() else ch.name
     if not state_checks.IS_IMMORTAL(ch):
         ch.send("%s%s: %s\n" % (who, name, arg2))
@@ -398,6 +397,7 @@ def do_finger(ctx: api.CommandCtx) -> None:
     is here, away or dead. Not kept here, and so as KBK shows a file without
     them: security (OLC, 0) and the minutes of the last stay (-1). The
     objects are counted from the files of what one carries."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg1, arg2 = ctx.word(), ctx.word()
     if not arg1:
@@ -441,18 +441,18 @@ def do_finger(ctx: api.CommandCtx) -> None:
             % (game_utils.c_div(file.played, 3600), age, age_name, death, "Yes" if held.history else "No"))
     ch.send("Level: %d, Class: %s, Race: %s, Sex: %s\n"
             % (file.level, file.guild, file.race, SEXES[file.sex] if 0 <= file.sex < len(SEXES) else "(none)"))
-    helpers = _helpers()
     empire = held.empire
     ch.send("Cabal: %s%s%s, Align: %s, Ethos: %s\n" % (
-        helpers.CABAL_WHO.get(held.cabal, "[None]"),
-        EMPIRE_WHO[empire + 1] if -1 <= empire < len(EMPIRE_WHO) - 1 else "",
-        "(Leader)" if held.induct == CABAL_LEADER or empire >= EMPIRE_SLEADER else "",
+        cabals.row(held.cabal).who_name or "[None]",
+        cabals.empire_who(empire),
+        "(Leader)" if held.induct == cabals.CABAL_LEADER or empire >= cabals.EMPIRE_SLEADER else "",
         "evil" if file.alignment < 0 else "neutral" if file.alignment == 0 else "good",
         "chaotic" if held.ethos < 0 else "neutral" if held.ethos == 0 else "lawful",
     ))
     state = _state()
     plr = "".join(" " + word for word in ("heroimm", "empowered", "betrayer", "moron") if file.act & state.flag(PlrFlag, word))
-    town = state.HOMETOWNS[held.hometown] if 0 < held.hometown < len(state.HOMETOWNS) else "(none)"
+    towns = api.pack_module("kbk/lib/creation_helpers.py").HOMETOWNS
+    town = towns[held.hometown].name if 0 < held.hometown < len(towns) else "(none)"
     ch.send("Town: %s, Plr:%s, Objs: %d (%d L)\n" % (town, plr, aobj, lobj))
     ch.send("Security: %d.\n" % 0)
     kills, killed = held.kills, held.killed

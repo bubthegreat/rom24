@@ -46,18 +46,9 @@ def _held(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (section
     return cast("Pc", ch).packs["kbk"]
 
 
-def _is_ghost(ch: Living) -> bool:
-    return not ch.is_npc() and bool(_held(ch).ghost)
-
-
-def _played(ch: Living) -> int:
-    """Seconds played, in all."""
-    player = cast("Pc", ch)
-    return player.played + int(merc.current_time - player.logon)
-
-
 def _hours_left(ch: Living) -> int:
-    return HOURS - (_played(ch) - cast("int", _held(ch).ghost_since)) // 3600
+    state = api.pack_module("kbk/lib/state.py")
+    return HOURS - cast("int", state.played(ch) - _held(ch).ghost_since) // 3600
 
 
 # --- how one becomes a ghost ---------------------------------------------------------
@@ -67,6 +58,7 @@ def _hours_left(ch: Living) -> int:
 def con_death(victim: Living, killer: Living) -> None:
     """KBK raw_kill_new 4283-4296: each fourth death, and each by a lich,
     takes a point of constitution. Under 3, KBK deletes the character."""
+    state = api.pack_module("kbk/lib/state.py")
     if victim.is_npc() or state_checks.IS_IMMORTAL(victim):
         return
     held = _held(victim)
@@ -80,7 +72,7 @@ def con_death(victim: Living, killer: Living) -> None:
         victim.send("With this death you feel your vitality draining away from you.\n")
     if victim.perm_stat[merc.STAT_CON] < 3:
         victim.send("You gasp your final breaths. Your vitality has faded.\n")
-        held.die_for_good("CON-DIE", _played(victim))
+        held.die_for_good("CON-DIE", state.played(victim))
     elif victim.perm_stat[merc.STAT_CON] < 5:
         victim.send("The banshee wails as you feel closer to a permanent death.\n")
 
@@ -88,7 +80,8 @@ def con_death(victim: Living, killer: Living) -> None:
 @api.hook(api.hooks.corpse_made)
 def rise(dead: Living, corpse: Items) -> None:
     """The last corpse of one who is a ghost now. Anyone living may loot it."""
-    if not _is_ghost(dead):
+    state = api.pack_module("kbk/lib/state.py")
+    if not state.is_permanent_ghost(dead):
         return
     corpse.owner = ""
     if dead.gold or dead.silver:  # stock lets one who is in no clan keep them
@@ -107,7 +100,8 @@ def _leave_the_group(ch: Living) -> None:
 
 @api.hook(api.hooks.logged_in)
 def tell_the_hours(ch: Pc) -> None:
-    if _is_ghost(ch):
+    state = api.pack_module("kbk/lib/state.py")
+    if state.is_permanent_ghost(ch):
         ch.send("You are a ghost. The light will take you in %d hours.\n" % max(0, _hours_left(ch)))
 
 
@@ -115,7 +109,8 @@ def tell_the_hours(ch: Pc) -> None:
 def mark(ch: Living) -> str:
     """KBK act_info.c 362: "(Ghost)" for a short ghost (char_data ghost);
     this pack's permanent ghost shows it too."""
-    return "(Ghost) " if _is_ghost(ch) or (not ch.is_npc() and _held(ch).ghost_timer > 0) else ""
+    state = api.pack_module("kbk/lib/state.py")
+    return "(Ghost) " if state.is_ghost(ch) else ""
 
 
 # --- what the living and the ghosts may not do to each other ----------------------
@@ -134,12 +129,13 @@ def attack_refusal(ch: Living, victim: Living) -> str | None:
 
 
 def _refused(ch: Living, deed: str, target: Living | Items | Room | None) -> str | None:
+    state = api.pack_module("kbk/lib/state.py")
     one = handler_ch.answers_for(ch)
     if deed == "steal":
-        return "The coins of the dead stick to their fingers." if _is_ghost(cast("Living", target)) else None
+        return "The coins of the dead stick to their fingers." if state.is_permanent_ghost(cast("Living", target)) else None
     if one.is_npc() or state_checks.IS_IMMORTAL(one):
         return None
-    ghost = _is_ghost(one)
+    ghost = state.is_permanent_ghost(one)
     if deed == "enter":
         return "The dead have no part in cabals." if ghost and cast("Room", target).packs["kbk"].cabal else None
     if deed == "drop coins":
@@ -154,15 +150,16 @@ def _refused(ch: Living, deed: str, target: Living | Items | Room | None) -> str
         return _of_a_mob(ch, deed, other) if ghost else None
     if state_checks.IS_IMMORTAL(other):
         return None
-    if ghost and _is_ghost(other):
+    if ghost and state.is_permanent_ghost(other):
         return "The dead have nothing left to fight for." if deed == "attack" else None
     if ghost:
         return "You have no part in the affairs of the living."
-    return "Your hand passes through the ghost." if _is_ghost(other) else None
+    return "Your hand passes through the ghost." if state.is_permanent_ghost(other) else None
 
 
 def _of_a_mob(ch: Living, deed: str, mob: Living) -> str | None:
     """What a ghost, or its charmed mob ``ch``, may not do to a mob."""
+    state = api.pack_module("kbk/lib/state.py")
     if deed == "give coins":
         return None if mob.act & api.ActFlag.CHANGER else "Nobody living takes the coins of the dead."
     if deed not in ("attack", "cast"):
@@ -171,7 +168,7 @@ def _of_a_mob(ch: Living, deed: str, mob: Living) -> str | None:
         return "The dead have no part in cabals."
     if ch.fighting is mob:
         return None  # whose_fight settles it
-    return "That is a fight of the living." if any(not _is_ghost(one) for _foe, one in _foes_of(mob)) else None
+    return "That is a fight of the living." if any(not state.is_permanent_ghost(one) for _foe, one in _foes_of(mob)) else None
 
 
 def _foes_of(mob: Living) -> list[tuple[Living, Living]]:
@@ -185,18 +182,19 @@ def _foes_of(mob: Living) -> list[tuple[Living, Living]]:
 def whose_fight(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
     """When the living join a ghost's fight it is theirs, and the ghost is out
     of it: it neither shields them nor keeps a mob from them."""
+    state = api.pack_module("kbk/lib/state.py")
     if kind != "violence":
         return
     for mob in list(instance.npcs.values()):
         if mob.fighting is None or not (foes := _foes_of(mob)):
             continue
-        ghosts = [foe for foe, one in foes if _is_ghost(one)]
+        ghosts = [foe for foe, one in foes if state.is_permanent_ghost(one)]
         mob.packs["kbk"].ghosts = len(ghosts) == len(foes)
         for foe in ghosts if len(ghosts) < len(foes) else ():
             fight.stop_fighting(foe, False)
             foe.send("The living have joined this fight, and it slips out of your hands.\n")
             if mob.fighting is foe:
-                mob.fighting = next(other for other, one in foes if not _is_ghost(one))
+                mob.fighting = next(other for other, one in foes if not state.is_permanent_ghost(one))
 
 
 # --- a ghost's death --------------------------------------------------------------------
@@ -205,7 +203,8 @@ def whose_fight(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
 @api.hook(api.hooks.death_stopped)
 def ghost_death(victim: Living, killer: Living) -> Literal[True] | None:
     """It cannot die. All it has crumbles, and it wakes at recall."""
-    if not _is_ghost(victim):
+    state = api.pack_module("kbk/lib/state.py")
+    if not state.is_permanent_ghost(victim):
         return None
     handler_game.act("$n fades like mist in the wind.", victim, None, None, merc.TO_ROOM)
     fight.stop_fighting(victim, True)
@@ -235,11 +234,12 @@ def _crumble(ch: Living) -> None:
 @api.command("go", pos=merc.POS_STANDING, override=True, before="gossip")
 def do_go(ctx: api.CommandCtx) -> None:
     """`go to the light`, for a ghost. Any other `go` is stock's: `enter`."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     words = ctx.arg.lower().split()
     if words[:3] != ["to", "the", "light"]:
         ch.do_enter(ctx.arg)
-    elif not _is_ghost(ch):
+    elif not state.is_permanent_ghost(ch):
         ch.send("You see no light.\n")
     elif words[3:] == ["now"]:
         into_the_light(ch)
@@ -252,7 +252,8 @@ def do_go(ctx: api.CommandCtx) -> None:
 
 def into_the_light(ch: Living) -> None:
     """The end, as a death by constitution is in KBK (fight.c 4297-4310)."""
-    name, hours = ch.name, _played(ch) // 3600
+    state = api.pack_module("kbk/lib/state.py")
+    name, hours = ch.name, state.played(ch) // 3600
     ch.send("You walk into the light, and it is warm.\n")
     handler_game.act("$n walks into a light that nobody else can see.", ch, None, None, merc.TO_ROOM)
     handler_game.wiznet("$N has gone to the light.", ch, None, 0, 0, 0)
@@ -271,14 +272,14 @@ def _write_down(ch: Living, hours: int, kind: str) -> None:
     are those KBK's temp_death_log counts (Player.kills, killed)."""
     if hours < IS_LOGGED:
         return
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     held = _held(ch)
-    empire = cast("int", held.empire)
     row = (
         kind,
         "[%2d %5s %s]" % (ch.level, const.pc_race_table[ch.race.name].who_name, cast("const.Guild", ch.guild).who_name),
         "%s%s%s%s%s" % (
-            CABAL_WHO.get(cast("str", held.cabal), ""),
-            EMPIRE_WHO[empire + 1] if -1 <= empire < len(EMPIRE_WHO) - 1 else "",
+            cabals.row(cabals.of(ch)).who_name,
+            cabals.empire_who(cast("int", held.empire)),
             api.pack_module("kbk/lib/state.py").original_name(ch),
             cast("Pc", ch).title,
             held.extitle,
@@ -291,28 +292,21 @@ def _write_down(ch: Living, hours: int, kind: str) -> None:
         fp.write("||".join(row) + "\n")
 
 
-# KBK tables.c cabal_table and empire_table: the who entries.
-CABAL_WHO = {
-    "ancient": "[ANCIENT] ", "knight": "[KNIGHT] ", "arcana": "[ARCANA] ", "rager": "[RAGER] ", "outlaw": "[OUTLAW] ",
-    "empire": "[EMPIRE] ", "bounty": "[BOUNTY] ", "sylvan": "[SYLVAN] ", "enforcer": "[ENFORCER] ",
-}
-EMPIRE_WHO = ("[ANATHEMA] ", "", "", "[BLOODOATH] ", "[CITIZEN] ", "[LEADER] ", "[EMPEROR] ", "")
-
-
 @api.command("delete", pos=merc.POS_STANDING, log=merc.LOG_ALWAYS, override=True)
 def do_delete(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c do_delete 45-99. A ghost has only the light. After
     15 hours of play the name is never free again, and the player is told
     so; the first `delete` costs 3 rounds; one who played 5 hours is
     written down (perm_death_log)."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc():
         return
-    if _is_ghost(ch):
+    if state.is_permanent_ghost(ch):
         ch.send("You are dead already. Type 'go to the light'.\n")
         return
     player = cast("Pc", ch)
-    hours = _played(ch) // 3600
+    hours = state.played(ch) // 3600
     if player.confirm_delete:
         if ctx.arg:
             ch.send("Delete status removed.\n")
@@ -338,7 +332,7 @@ def do_delete(ctx: api.CommandCtx) -> None:
     if hours >= NAME_IS_KEPT:
         ch.send("ALERT: Deletion will render this name unusable.\n")
     handler_game.wiznet("$N is contemplating deletion.", ch, None, 0, 0, ch.trust)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
 
 
 @api.hook(api.hooks.name_denied)
@@ -351,10 +345,11 @@ def name_of_the_dead(name: str) -> Literal[True] | None:
 
 @api.hook(api.hooks.pulse)
 def the_light_comes(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
+    state = api.pack_module("kbk/lib/state.py")
     if kind != "tick":
         return
     for ch in list(instance.players.values()):
-        if ch.in_room is None or not _is_ghost(ch):
+        if ch.in_room is None or not state.is_permanent_ghost(ch):
             continue
         held, left = _held(ch), _hours_left(ch)
         if left <= 0:
@@ -373,6 +368,7 @@ def the_light_comes(kind: Literal["area", "mobile", "violence", "tick"]) -> None
 @api.command("ghost", pos=merc.POS_DEAD, level=merc.L6, log=merc.LOG_ALWAYS)
 def do_ghost(ctx: api.CommandCtx) -> None:
     """ghost <name> yes|no. KBK act_wiz.c has one for the short ghosts."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     answer, name = game_utils.read_word(ctx.arg)
     answer = answer.strip().lower()
@@ -383,11 +379,11 @@ def do_ghost(ctx: api.CommandCtx) -> None:
         ch.send("They aren't here.\n")
     elif victim is not ch and victim.trust >= ch.trust:
         ch.send("You failed.\n")
-    elif _is_ghost(victim) == (answer == "yes"):
+    elif state.is_permanent_ghost(victim) == (answer == "yes"):
         ch.send("They are one already.\n" if answer == "yes" else "They are no ghost.\n")
     elif answer == "yes":
         fight.stop_fighting(victim, True)
-        _held(victim).die_for_good("BY-WORD", _played(victim))
+        _held(victim).die_for_good("BY-WORD", state.played(victim))
         for number in victim.inventory:
             hooks.carried(victim, instance.items[number])  # limits.py: what a ghost has is ghostly
         _leave_the_group(victim)

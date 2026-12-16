@@ -10,12 +10,12 @@ Shared code of the pack: ``api.pack_module("kbk/lib/sys_fight.py")``.
 - What a kill gives: ``group_gain``, ``quest_credit_compute``. The corpse:
   ``make_corpse``. The severed head: ``death_cry_part``.
 - The arena's death (``arena_death``), KBK's short ghost after a death
-  (``ghost_timer``, ``ghost_tick``), the log of player kills
+  (``ghost_tick``), the log of player kills
   (``temp_death_log``, ``pk_rows``), the unholy bless that steals a soul
   (``check_unholy_new``) and the lich's elixir (``lich_elixir``).
 
 KBK's short ghost is KBK's char_data ``ghost``: for 8 ticks after a death a
-player is an invincible ghost (Player.ghost_timer). It is not the pack's
+player is an invincible ghost (Player.ghost_timer, state.ghost_timer). It is not the pack's
 permanent ghost (hooks/ghosts.py, Player.ghost). The permanent ghost's rules
 come first: ``is_safe`` and ``is_safe_spell`` ask ghosts.py's
 ``attack_refusal`` before KBK's own rules.
@@ -56,7 +56,6 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-MIN_LEVEL_TO_PK = 10  # KBK merc.h 2015
 MOB_VNUM_PHANTOM = 2929  # KBK merc.h 863
 MOB_VNUM_ENFORCER = 4524  # KBK merc.h 864
 MOB_VNUM_CENTURION = 8102  # KBK merc.h
@@ -91,41 +90,13 @@ def _held(ch: Living) -> Any:  # noqa: ANN401 sections.py's Player or Mob
     return _state().char(ch)
 
 
-def _master(ch: Living) -> Living | None:
-    return instance.characters.get(ch.master or 0)
-
-
 def _charmed(ch: Living) -> bool:
     return bool(ch.is_affected(AffectFlag.CHARM))
 
 
-def _newbie(ch: Living) -> bool:
-    return ch.is_pc and bool(_held(ch).newbie)
-
-
-def _cabal(ch: Living) -> bool:
-    """KBK handler.c is_cabal 388-391."""
-    return bool(_held(ch).cabal)
-
-
-def _centurion(ch: Living) -> bool:
+def is_centurion(ch: Living) -> bool:
     """KBK morecabal.c is_centurion 1033-1039."""
     return bool(_state().mob_vnum(ch) == MOB_VNUM_CENTURION)
-
-
-def ghost_timer(ch: Living) -> int:
-    """KBK ch->ghost: the ticks left as a short ghost; a mob has none."""
-    return cast("int", _held(ch).ghost_timer) if ch.is_pc else 0
-
-
-def can_pk(ch: Living, victim: Living | None) -> bool:
-    """KBK handler.c can_pk 1089-1108: the pack's (spells_magicB_helpers.py),
-    with KBK's short ghost. No one (KBK would read NULL) is no one to kill."""
-    if victim is None:
-        return False
-    if ch is not victim and (ghost_timer(ch) > 0 or ghost_timer(victim) > 0):
-        return False
-    return bool(api.pack_module("kbk/lib/spells_magicB_helpers.py").can_pk(ch, victim))
 
 
 def _protected(ch: Living, victim: Living) -> None:
@@ -144,6 +115,7 @@ def is_safe(ch: Living, victim: Living) -> bool:
     KBK has no safe room, shop or pet here: those are is_safe_spell's.
     pc_data death_status HAS_DIED is left out: KBK never sets it (only a
     player's file could hold it)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim is not ch and (reason := _ghosts().attack_refusal(ch, victim)):
@@ -167,12 +139,12 @@ def is_safe(ch: Living, victim: Living) -> bool:
         handler_game.act("The gods protect $N from $n.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("The gods protect $N from you.", ch, None, victim, merc.TO_CHAR)
         return True
-    if _newbie(victim) and ch.is_pc:
+    if _state().is_newbie(victim) and ch.is_pc:
         handler_game.act("$N is too young for $n to harm.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$N is too young for you to harm.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("You are too young for $n to harm.", ch, None, victim, merc.TO_VICT)
         return True
-    if _newbie(ch) and victim.is_pc:
+    if _state().is_newbie(ch) and victim.is_pc:
         handler_game.act("$n is too young to harm $N.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("You are too young to harm $N. Type newbie to change this.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n is too young to harm you.", ch, None, victim, merc.TO_VICT)
@@ -186,11 +158,11 @@ def is_safe(ch: Living, victim: Living) -> bool:
         return False
     if ch.is_npc() and _held(ch).last_fought == victim.instance_id:
         return False
-    if ghost_timer(victim) > 0:
+    if _state().ghost_timer(victim) > 0:
         _protected(ch, victim)
         return True
-    if ghost_timer(ch) > 0:
-        master = _master(victim)
+    if _state().ghost_timer(ch) > 0:
+        master = _state().by_id(victim.master)
         if victim.is_pc or (_charmed(victim) and master is not None and master.is_pc):
             _protected(ch, victim)
             return True
@@ -206,19 +178,19 @@ def is_safe(ch: Living, victim: Living) -> bool:
         return False
     if victim.is_npc():
         if ch.is_pc:
-            if _charmed(victim) and not can_pk(ch, _master(victim)) and not _centurion(victim):
+            if _charmed(victim) and not handler.can_pk(ch, _state().by_id(victim.master)) and not is_centurion(victim):
                 _protected(ch, victim)
                 return True
         elif _charmed(ch) and _charmed(victim) and not _pk_of_masters(ch, victim):
             return True
         return False
     if ch.is_npc():
-        master = _master(ch)
-        if _charmed(ch) and master is not None and master.fighting is not victim and not _centurion(ch):
+        master = _state().by_id(ch.master)
+        if _charmed(ch) and master is not None and master.fighting is not victim and not is_centurion(ch):
             ch.send("Players are your friends!\n")
             return True
         return False
-    if not can_pk(ch, victim):
+    if not handler.can_pk(ch, victim):
         if not victim.is_immortal():
             _protected(ch, victim)
         return True
@@ -226,14 +198,16 @@ def is_safe(ch: Living, victim: Living) -> bool:
 
 
 def _pk_of_masters(ch: Living, victim: Living) -> bool:
-    master = _master(ch)
-    return master is not None and can_pk(master, _master(victim))
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    master = _state().by_id(ch.master)
+    return bool(master is not None and handler.can_pk(master, _state().by_id(victim.master)))
 
 
 def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     """KBK fight.c is_safe_spell 2341-2434: stock's, with a newbie safe from
     players, and a cabal where stock asks for a clan. First a ghost's rules
     (ghosts.py attack_refusal)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim is ch and area:
@@ -244,7 +218,7 @@ def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
         return False
     if ch.is_immortal() and ch.level > merc.LEVEL_IMMORTAL and not area:
         return False
-    if _newbie(victim) and ch.is_pc:
+    if _state().is_newbie(victim) and ch.is_pc:
         return True
     if victim.is_npc():
         mob = cast("Npc", victim)
@@ -262,17 +236,17 @@ def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     if area and victim.is_immortal() and victim.level > merc.LEVEL_IMMORTAL:
         return True
     if ch.is_npc():
-        master = _master(ch)
+        master = _state().by_id(ch.master)
         if _charmed(ch) and master is not None and master.fighting is not victim:
             return True
         if victim.in_room.room_flags & RoomFlag.SAFE:
             return True
         return ch.fighting is not None and not ch.fighting.is_same_group(victim)
-    if not _cabal(ch):
+    if not cabals.is_cabal(ch):
         return True
     if victim.act & (PlrFlag.KILLER | PlrFlag.THIEF):
         return False
-    return not _cabal(victim) or ch.level > victim.level + 8
+    return not cabals.is_cabal(victim) or ch.level > victim.level + 8
 
 
 def check_killer(ch: Living, victim: Living) -> None:
@@ -280,7 +254,8 @@ def check_killer(ch: Living, victim: Living) -> None:
     charmed mob that attacks keeps its master. A player of a cabal who
     attacks a player who is no killer or thief, and not in a fight with it,
     is saved."""
-    while _charmed(victim) and (master := _master(victim)) is not None:
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    while _charmed(victim) and (master := cast("Living | None", _state().by_id(victim.master))) is not None:
         victim = master
     if victim.is_npc() or victim.act & (PlrFlag.KILLER | PlrFlag.THIEF):
         return
@@ -288,7 +263,7 @@ def check_killer(ch: Living, victim: Living) -> None:
         ch.is_npc()
         or ch is victim
         or ch.level >= merc.LEVEL_IMMORTAL
-        or not _cabal(ch)
+        or not cabals.is_cabal(ch)
         or ch.act & PlrFlag.KILLER
         or ch.fighting is victim
     ):
@@ -305,7 +280,7 @@ def check_assist(ch: Living, victim: Living) -> None:
     room = cast("Room", ch.in_room)  # violence_update skips a fighter in no room
     for rch_id in room.people[:]:
         rch = instance.characters.get(rch_id)
-        if rch is None or ghost_timer(rch) > 0:
+        if rch is None or _state().ghost_timer(rch) > 0:
             continue
         if not (state_checks.IS_AWAKE(rch) and rch.fighting is None):
             continue
@@ -375,7 +350,7 @@ def set_fighting(ch: Living, victim: Living) -> None:
             one.affect_strip("trip wire")
     for one in (ch, victim):
         _held(one).pause = max(_held(one).pause, 10)
-    if _centurion(victim):
+    if is_centurion(victim):
         call = getattr(victim, "do_ccb", None)
         if call is not None:
             room = victim.in_room.name if victim.in_room else ""
@@ -428,11 +403,6 @@ def quest_credit_compute(ch: Living, victim: Living, group_amount: int) -> int:
     return game_utils.c_div(share, group_amount - 2) if group_amount > 3 else 0
 
 
-def gain_quest_credits(ch: Living, amount: int) -> None:
-    """KBK gain_quest_credits: never below none."""
-    _held(ch).quest_credits = max(0, _held(ch).quest_credits + amount)
-
-
 def group_gain(ch: Living, victim: Living) -> None:
     """KBK fight.c group_gain 4367-4474. One more than 8 levels from the
     group's leader gets nothing. A kill of a mob is told, with the mob's quest
@@ -440,6 +410,7 @@ def group_gain(ch: Living, victim: Living) -> None:
     gear zaps it, once for each player in the group (as KBK: ``ch``'s, not
     the member's), by alignment, by ethos, and an unholy weapon that is not
     its own. The experience is exp_for_kill's (hooks/experience.py)."""
+    update_lib = api.pack_module("kbk/lib/sys_update.py")
     if victim is ch or ch.in_room is None:
         return
     room = ch.in_room
@@ -471,7 +442,7 @@ def group_gain(ch: Living, victim: Living) -> None:
                     % victim.short_descr
                 )
                 gch.send("You find an extra %d quest credits in your possession!\n" % credits)
-                gain_quest_credits(gch, credits)
+                update_lib.gain_quest_credits(gch, credits)
         update.gain_exp(gch, xp)
         _zapped(ch)
 
@@ -561,7 +532,7 @@ def make_corpse(ch: Living, killer: Living) -> None:
         corpse = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_CORPSE_PC], 0)
         corpse.packs["kbk"].corpse_of = ch.name
         corpse.timer = game_utils.number_range(20, 35)
-        if api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(room):
+        if state.is_explore(room):
             corpse.timer = game_utils.number_range(6, 9)
         corpse.value[4] = _held(ch).hometown
         ch.act &= ~PlrFlag.CAN_LOOT
@@ -586,15 +557,15 @@ def make_corpse(ch: Living, killer: Living) -> None:
 def _by_a_ghost(mob: Living, killer: Living) -> bool:
     """hooks/limits.py a_mob_died: is this a ghost's kill? A poison kills in
     the mob's own name, so there its last fight tells (ghosts.py)."""
-    limits = api.pack_module("kbk/hooks/limits.py")
     if killer is mob:
         return bool(_held(mob).ghosts)
-    return bool(limits._is_ghost(handler_ch.answers_for(killer)))
+    return bool(_state().is_permanent_ghost(handler_ch.answers_for(killer)))
 
 
 def _into_corpse(ch: Living, item: Items, corpse: Items) -> None:
     """KBK fight.c make_corpse 3769-3837: one thing of the dead. A brand
     stays on it (3778, 3816)."""
+    update_lib = api.pack_module("kbk/lib/sys_update.py")
     state = _state()
     own = bool(item.owner) and item.owner.lower() == state.original_name(ch).lower()
     brand = item.equipped_to == "brand"
@@ -621,7 +592,7 @@ def _into_corpse(ch: Living, item: Items, corpse: Items) -> None:
             "$p flashes brightly and vaporizes, and you find yourself with a quest credit as compensation.",
             ch, item, None, merc.TO_CHAR,
         )
-        gain_quest_credits(ch, 1)
+        update_lib.gain_quest_credits(ch, 1)
         if own or brand:
             ch.get(item)
         item.extract()
@@ -643,11 +614,11 @@ def death_cry_part(ch: Living, msg: str, vnum: int) -> tuple[str, int]:
 def killer_of(ch: Living) -> Living:
     """KBK fight.c raw_kill_new 4043-4048: a charmed mob kills for its
     master when the master is there; the bard's phantom for its owner."""
-    master = _master(ch)
+    master = cast("Living | None", _state().by_id(ch.master))
     if ch.is_npc() and _charmed(ch) and master is not None and master.in_room is not None and master.in_room is ch.in_room:
         ch = master
     if _state().mob_vnum(ch) == MOB_VNUM_PHANTOM and _held(ch).owner:
-        ch = instance.characters.get(_held(ch).owner) or ch
+        ch = cast("Living | None", _state().by_id(_held(ch).owner)) or ch
     return ch
 
 
@@ -726,10 +697,10 @@ def temp_death_log(killer: Living, dead: Living) -> None:
         return
     if killer.is_npc() and dead.is_pc:
         _held(dead).killed[1] += 1  # MOB_KILLED
-    master = _master(killer)
+    master = cast("Living | None", _state().by_id(killer.master))
     if killer.is_npc() and master is not None:
         killer = master
-    if killer.is_npc() or dead.is_npc() or _newbie(dead) or killer.in_room is None or dead is killer:
+    if killer.is_npc() or dead.is_npc() or _state().is_newbie(dead) or killer.in_room is None or dead is killer:
         return
     state = _state()
     with _pk_db() as db:
@@ -774,11 +745,11 @@ def check_unholy_new(ch: Living, victim: Living, obj: Items | None) -> bool:
     steals the soul of a player that ``ch`` kills, who is not guarded: it
     grows by 1 hitroll and damroll and 50 health and mana, and is ``ch``'s.
     The second weapon (carried here, state.second_weapon) changes too."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if obj is None or not any(paf.type == "unholy bless" for paf in obj.affected):
         return False
     if victim.is_npc() or victim.is_affected("unholy guard"):
         return False
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     worn = obj.equipped_to
     if worn:
         ch.unequip(obj, silent=True)
@@ -790,7 +761,7 @@ def check_unholy_new(ch: Living, victim: Living, obj: Items | None) -> bool:
     owner = _state().original_name(ch)
     for location in (merc.APPLY_HIT, merc.APPLY_MANA, merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
         obj.affect_add(
-            helpers.affect("unholy bless", ch.level, -1, location=location, modifier=more[location], where=merc.TO_OBJECT, owner=owner)
+            handler.init_affect("unholy bless", ch.level, -1, location=location, modifier=more[location], where=merc.TO_OBJECT, owner=owner)
         )
     if worn:
         ch.equip(obj, True, False, False, worn)
@@ -802,10 +773,10 @@ def check_unholy_new(ch: Living, victim: Living, obj: Items | None) -> bool:
 def unholy_guard(victim: Living) -> None:
     """KBK fight.c raw_kill_new 4237-4254: one whose soul was stolen is safe
     from the next theft for 18 ticks, past its death."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if victim.is_affected("unholy guard"):
         return
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
-    guard = helpers.affect(
+    guard = handler.init_affect(
         "unholy guard", victim.level, 18, aftype=_state().AFT_SPELL, msg="protects your soul from unholy bless"
     )
     _state().affect(guard).dispel_at_death = False
@@ -862,7 +833,6 @@ def _becomes_lich(ch: Pc) -> None:
     _held(ch).ghost_timer += 10
 
 
-
 # --- what is strapped on, and the duel room -------------------------------------------------------
 
 OBJ_VNUM_STRAPPED_EXPLOSIVES, OBJ_VNUM_STRAPPED_VEST = 5750, 5751  # KBK fight.c do_strap 8538, 8567
@@ -905,12 +875,12 @@ def duel_won(ch: Living, victim: Living) -> None:
     could walk the other room's zombies for ever; here it does not). With no
     room to go back to, KBK's char_to_room sends one to room 1, and nothing
     goes along."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if ch.is_npc() or ch.in_room is None or ch.in_room.vnum != ROOM_FORCE_DUEL:
         return
     state = _state()
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     victim.affect_add(
-        helpers.affect("honorable combat", ch.level, 50, aftype=state.AFT_POWER, msg="safe from honorable combat")
+        handler.init_affect("honorable combat", ch.level, 50, aftype=state.AFT_POWER, msg="safe from honorable combat")
     )
     arena = ch.in_room
     old = instance.instances_by_room.get(state.char(ch).old_room) or instance.instances_by_room.get(1)

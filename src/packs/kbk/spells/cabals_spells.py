@@ -23,7 +23,6 @@ from rom24 import (
     instance,
     merc,
     object_creator,
-    state_checks,
 )
 from rom24.flags import ActFlag, AffectFlag, ImmFlag, PlrFlag, WeaponFlag
 
@@ -37,59 +36,10 @@ OBJ_VNUM_ANCIENT_WHIP, OBJ_VNUM_ANCIENT_SWORD, OBJ_VNUM_ANCIENT_DAGGER = 3810, 3
 OBJ_VNUM_DRAGON_WEAPON, OBJ_VNUM_SHIELD_ORDER = 9, 4523  # KBK merc.h 1449, 1453
 
 
-def _ghost(ch: Living) -> bool:
-    """A ghost has no part in the cabals' powers: told so, it does nothing."""
-    helpers = api.pack_module("kbk/lib/cabals_helpers.py")
-    if helpers.is_ghost(ch):
-        ch.send(helpers.GHOST_REFUSAL + "\n")
-        return True
-    return False
-
-
-def _affect(
-    sn: str,
-    level: int,
-    duration: int,
-    location: int = merc.APPLY_NONE,
-    modifier: int = 0,
-    bitvector: int = 0,
-    where: int = merc.TO_AFFECTS,
-    msg: str = "",
-    owner: str = "",
-) -> object:
-    """KBK init_affect and a power's fields: aftype AFT_POWER."""
-    state = api.pack_module("kbk/lib/state.py")
-    return api.pack_module("kbk/lib/spells_magicA_helpers.py").affect(
-        sn, level, duration, location, modifier, bitvector, where, state.AFT_POWER, msg, owner
-    )
-
-
-def _to_char(ch: Living, af: object) -> None:
-    ch.affect_add(cast("handler_game.AFFECT_DATA", af))
-
-
-def _run(ch: Living, name: str, argument: str) -> None:
-    """KBK do_<name>(ch, argument): the command as the game has it."""
-    api.pack_module("kbk/lib/progs_helpers.py").command(ch, name, argument)
-
-
-def _attack_lookup(word: str) -> int:
-    """KBK lookup.c attack_lookup: the first attack whose name ``word`` starts
-    (with the same first letter); 0 for none."""
-    for number, attack in const.attack_table.items():
-        if attack.name and attack.name[0].lower() == word[0].lower() and attack.name.lower().startswith(word.lower()):
-            return number
-    return 0
-
-
 def _capitalize(text: str) -> str:
     """KBK db.c capitalize 4304-4314: all lowercase, the first letter upper."""
     lowered = "".join(c.lower() if "A" <= c <= "Z" else c for c in text)
     return lowered[:1].upper() + lowered[1:]
-
-
-def _people(room: Room | None) -> list[Living]:
-    return cast("list[Living]", api.pack_module("kbk/lib/cabals_helpers.py").in_room(room))
 
 
 @api.spell(
@@ -107,9 +57,11 @@ def _people(room: Room | None) -> list[Living]:
 )
 def spell_bloodthirst(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_bloodthirst 72-154 (rager's)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     chance = state.skill(ch, "bloodthirst")
     if chance == 0:
@@ -127,24 +79,33 @@ def spell_bloodthirst(ctx: api.SpellCtx) -> None:
     if ch.is_affected("fatigue"):
         ch.send("You're too tired to be bloodthirsty.\n")
         return
-    if state.cabal_down(ch, "rager", True):
+    if cabals.cabal_down(ch, "rager", True):
         return
     hp_percent = 100 * ch.hit // ch.max_hit
     chance += 35 - hp_percent // 2
     if game_utils.number_percent() < chance:
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         ch.send("You hunger for blood!\n")
         handler_game.act("$n gets a bloodthirsty look in $s eyes.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "bloodthirst", True, 2)
         duration = ch.level // 5
-        _to_char(ch, _affect("bloodthirst", ch.level, duration, merc.APPLY_HITROLL, 20))
-        _to_char(ch, _affect("bloodthirst", ch.level, duration, merc.APPLY_DAMROLL, 20))
-        _to_char(ch, _affect("bloodthirst", ch.level, duration, merc.APPLY_AC, ch.level * 2))
-        _to_char(ch, _affect("bloodthirst", ch.level, duration, merc.APPLY_DEX, 4, AffectFlag.HASTE))
+        ch.affect_add(handler.init_affect(
+            "bloodthirst", ch.level, duration, location=merc.APPLY_HITROLL, modifier=20, aftype=state.AFT_POWER,
+        ))
+        ch.affect_add(handler.init_affect(
+            "bloodthirst", ch.level, duration, location=merc.APPLY_DAMROLL, modifier=20, aftype=state.AFT_POWER,
+        ))
+        ch.affect_add(handler.init_affect(
+            "bloodthirst", ch.level, duration, location=merc.APPLY_AC, modifier=ch.level * 2, aftype=state.AFT_POWER,
+        ))
+        ch.affect_add(handler.init_affect(
+            "bloodthirst", ch.level, duration, location=merc.APPLY_DEX, modifier=4, bitvector=AffectFlag.HASTE,
+            aftype=state.AFT_POWER,
+        ))
     else:
         ch.send("You feel bloodthirsty for a moment, but it passes.\n")
         state.improve(ch, "bloodthirst", False, 2)
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -164,9 +125,12 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_stalker 537-618 (enforcer's): a stalker as strong
     as a criminal hunts it down. It shackles the criminal (do_shackles, the
     command of this pack's cabal commands) and attacks."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch) or state.cabal_down(ch, "enforcer", True):
+    if cabals.ghost_refused(ch) or cabals.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("This power was used too recently.\n")
@@ -181,7 +145,7 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
         handler_game.act("You can't do that.", ch, None, None, merc.TO_CHAR)
         return
     stalker = object_creator.create_mobile(instance.npc_templates[MOB_VNUM_STALKER])
-    _to_char(ch, _affect(sn, level, 24, msg="prevents usage of stalker"))
+    ch.affect_add(handler.init_affect(sn, level, 24, aftype=state.AFT_POWER, msg="prevents usage of stalker"))
     stalker.perm_stat = list(victim.perm_stat)
     stalker.max_hit = min(20000, victim.max_hit)
     stalker.hit = stalker.max_hit
@@ -204,8 +168,8 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
     victim.send("An invisible stalker arrives to stalk you!\n")
     handler_game.act("An invisible stalker arrives to stalk $n!\n", victim, None, None, merc.TO_ROOM)
     ch.send("An invisible stalker has been sent to destroy the criminal!\n")
-    _run(stalker, "shackles", victim.name)
-    _run(stalker, "murder", victim.name)
+    progs.command(stalker, "shackles", victim.name)
+    progs.command(stalker, "murder", victim.name)
 
 
 @api.spell(
@@ -224,16 +188,23 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
 def spell_divine_aura(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_divine_aura 678-717. KBK's check of the
     enforcers' power is commented out."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.is_affected(sn):
         ch.send("You already have an aura.\n")
         return
-    _to_char(ch, _affect(sn, level, level, merc.APPLY_AC, -150))
-    _to_char(ch, _affect(sn, level, level, merc.APPLY_HITROLL, 15))
-    _to_char(ch, _affect(sn, level, level, merc.APPLY_SAVING_SPELL, -15))
-    _to_char(ch, _affect("fly", level, level, merc.APPLY_NONE, 0, AffectFlag.FLYING, msg="grants flight"))
+    ch.affect_add(handler.init_affect(sn, level, level, location=merc.APPLY_AC, modifier=-150, aftype=state.AFT_POWER))
+    ch.affect_add(handler.init_affect(sn, level, level, location=merc.APPLY_HITROLL, modifier=15, aftype=state.AFT_POWER))
+    ch.affect_add(handler.init_affect(
+        sn, level, level, location=merc.APPLY_SAVING_SPELL, modifier=-15, aftype=state.AFT_POWER,
+    ))
+    ch.affect_add(handler.init_affect(
+        "fly", level, level, bitvector=AffectFlag.FLYING, aftype=state.AFT_POWER, msg="grants flight",
+    ))
     ch.send("You feel an aura surround you and lift you from the ground.\n")
 
 
@@ -254,15 +225,21 @@ def spell_shield_onyx(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_shield_onyx 1545-1577 (ancient's). As in KBK the
     second affect keeps the first's bit (RES_HOLY, bit N) as an affect's
     bit: AFF_PROTECT_EVIL."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch) or state.cabal_down(ch, "ancient", True):
+    if cabals.ghost_refused(ch) or cabals.cabal_down(ch, "ancient", True):
         return
     if ch.is_affected(sn):
         ch.send("The power of the vanguard already protects you.\n")
         return
-    _to_char(ch, _affect(sn, level, level // 5, merc.APPLY_NONE, 0, ImmFlag.HOLY, where=merc.TO_RESIST))
-    _to_char(ch, _affect(sn, level, level // 5, merc.APPLY_SAVES, -8, ImmFlag.HOLY))
+    ch.affect_add(handler.init_affect(
+        sn, level, level // 5, bitvector=ImmFlag.HOLY, where=merc.TO_RESIST, aftype=state.AFT_POWER,
+    ))
+    ch.affect_add(handler.init_affect(
+        sn, level, level // 5, location=merc.APPLY_SAVES, modifier=-8, bitvector=ImmFlag.HOLY, aftype=state.AFT_POWER,
+    ))
     ch.send("You bow your head, uttering blasphemies under your breath as you draw your arms together.\n")
     ch.send("A putrid black ooze begins to seep from your pores, covering your body in a second, shadowy skin.\n")
 
@@ -282,14 +259,20 @@ def spell_shield_onyx(ctx: api.SpellCtx) -> None:
 )
 def spell_maehslin(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_maehslin 1579-1605 (ancient's)."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if victim.is_affected("mantle of maehslin"):
         ch.send("You already have it.\n")
         return
-    _to_char(victim, _affect("mantle of maehslin", level, level // 6, 0, 0, msg="grants a chance to deliver an additional attack"))
+    victim.affect_add(handler.init_affect(
+        "mantle of maehslin", level, level // 6, aftype=state.AFT_POWER,
+        msg="grants a chance to deliver an additional attack",
+    ))
     handler_game.act("A fitful violet glow begins to surround $n.", victim, None, None, merc.TO_ROOM)
     victim.send("A fitful violet glow begins to surround you, radiating a chill wind.\n")
 
@@ -318,9 +301,11 @@ DARKFORGED = {
 def spell_darkforge(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_darkforge 1607-1711 (ancient's): a sword, a
     dagger or a whip. A word that is none of them does nothing, as in KBK."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.mana < 25:
         ch.send("You don't have the mana.\n")
@@ -342,7 +327,9 @@ def spell_darkforge(ctx: api.SpellCtx) -> None:
     shadow = object_creator.create_item(instance.item_templates[vnum], level)
     shadow.timer = 60
     ch.put(shadow)
-    _to_char(ch, _affect(gsn, ch.level, 60, 0, 0, msg="prevents usage of darkforge %s" % arg1))
+    ch.affect_add(handler.init_affect(
+        gsn, ch.level, 60, aftype=state.AFT_POWER, msg="prevents usage of darkforge %s" % arg1,
+    ))
     state.improve(ch, "darkforge", True, 1)
 
 
@@ -364,40 +351,40 @@ def spell_pandemonium(ctx: api.SpellCtx) -> None:
     here but the caster and the outlaws is confused, garbled, blinded and
     changed in sex unless each saves, and is sent somewhere else. As in
     KBK the caster gets an affect for each one it reaches."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn = ctx.ch, ctx.sn
-    if _ghost(ch):
+    if helpers.ghost_refused(ch):
         return
     if ch.is_affected(sn):
         ch.send("You haven't regained enough energy to cause such great pandemonium.\n")
         return
-    if state.cabal_down(ch, "outlaw", True):
+    if helpers.cabal_down(ch, "outlaw", True):
         return
     level = ch.level
     spell = state.AFT_SPELL
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    for vch in _people(ch.in_room):
+    for vch in state.people(ch.in_room):
         if vch.is_npc() or vch is ch or helpers.of(vch) == "outlaw":
             continue
-        _to_char(ch, _affect(sn, 30, 48, 0, 0, msg="prevents usage of pandemonium"))
+        ch.affect_add(handler.init_affect(sn, 30, 48, aftype=state.AFT_POWER, msg="prevents usage of pandemonium"))
         vch.send("Pandemonium has been perpetrated.\n")
         if not vch.is_affected("confuse") and not handler_magic.saves_spell(level, vch, merc.DAM_NONE):
-            vch.affect_add(magic.affect("confuse", level, level // 10, aftype=spell, msg="inflicts confusion"))
+            vch.affect_add(handler.init_affect("confuse", level, level // 10, aftype=spell, msg="inflicts confusion"))
         if not vch.is_affected("garble") and not handler_magic.saves_spell(level, vch, merc.DAM_NONE):
             vch.affect_add(
-                magic.affect("garble", level, level // 5, aftype=spell, msg="prevents casting and inflicts a deafened state")
+                handler.init_affect("garble", level, level // 5, aftype=spell, msg="prevents casting and inflicts a deafened state")
             )
         if not vch.is_affected("blindness") and not handler_magic.saves_spell(level, vch, merc.DAM_ENERGY):
             vch.send("Swirling mass of chaotic energy blinds you")
             vch.affect_add(
-                magic.affect("blindness", level, level // 10, bitvector=AffectFlag.BLIND, aftype=spell, msg="inflicts blindness")
+                handler.init_affect("blindness", level, level // 10, bitvector=AffectFlag.BLIND, aftype=spell, msg="inflicts blindness")
             )
         if not vch.is_affected("change sex") and not handler_magic.saves_spell(level, vch, merc.DAM_NONE):
-            vch.affect_add(magic.affect("change sex", level, level // 2, merc.APPLY_SEX, -1, aftype=spell))
+            vch.affect_add(handler.init_affect("change sex", level, level // 2, merc.APPLY_SEX, -1, aftype=spell))
         vch.send("The world spins around ou and you find yourself somewhere else!\n")
         handler_game.act("$n disappears!", vch, None, None, merc.TO_ROOM)
-        there = api.pack_module("kbk/lib/progs_helpers.py").random_room(vch)
+        there = api.pack_module("kbk/lib/sys_world.py").random_room(vch)
         cast("Room", vch.in_room).get(vch)
         there.put(vch)
         handler_game.act("$n appears!", vch, None, None, merc.TO_ROOM)
@@ -439,9 +426,11 @@ def spell_dragonweapon(ctx: api.SpellCtx) -> None:
     kind one names; a cabal's leader gets 'Shadowbane', which never fades.
     Only the dagger's description goes through KBK's capitalize (which
     lowers the rest); the others only raise the first letter."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch):
+    if helpers.ghost_refused(ch):
         return
     rest, arg = game_utils.read_word(handler_magic.target_name)
     rest, _arg2 = game_utils.read_word(rest)
@@ -461,7 +450,7 @@ def spell_dragonweapon(ctx: api.SpellCtx) -> None:
     described = name + " is here."
     obj.description = _capitalize(described) if arg == "dagger" else described[0].upper() + described[1:]
     obj.value[0] = kind
-    obj.value[3] = _attack_lookup(attack)
+    obj.value[3] = handler.attack_lookup(attack)
     if two_hands:
         obj.weapon_flags = obj.weapon_flags ^ WeaponFlag.TWO_HANDED
     obj.weight = weight
@@ -469,9 +458,8 @@ def spell_dragonweapon(ctx: api.SpellCtx) -> None:
     obj.value[2] = ch.level // 4
     obj.level = level
     obj.timer = 24
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     for location in (merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
-        obj.affect_add(magic.affect(sn, level, -1, location, level // 10, where=merc.TO_OBJECT))
+        obj.affect_add(handler.init_affect(sn, level, -1, location, level // 10, where=merc.TO_OBJECT))
     if helpers.is_leader(ch):
         obj.name = obj.short_descr = "'Shadowbane' the Bringer of Light"
         obj.description = "'Shadowbane' the Bringer of Light is here."
@@ -481,7 +469,7 @@ def spell_dragonweapon(ctx: api.SpellCtx) -> None:
     ch.put(obj)
     handler_game.act("You create $p.", ch, obj, None, merc.TO_CHAR)
     handler_game.act("$n creates $p.", ch, obj, None, merc.TO_ROOM)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -502,12 +490,13 @@ def spell_scourge(ctx: api.SpellCtx) -> None:
     and weaken (each at 70%) on each foe here, then a fireball named for
     the scourge. As in KBK, one of no cabal spares all others of none
     (handler.c is_same_cabal)."""
+    state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch):
+    if helpers.ghost_refused(ch):
         return
     room = ch.in_room
-    for vch in _people(room):
+    for vch in state.people(room):
         if vch.in_room is not room or vch.instance_id not in instance.characters:
             continue
         if vch.is_same_group(ch) or fight.is_safe(ch, vch) or helpers.same(ch, vch):
@@ -539,7 +528,7 @@ def spell_eavesdrop(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
-    if _ghost(ch) or state.cabal_down(ch, "ancient", True):
+    if helpers.ghost_refused(ch) or helpers.cabal_down(ch, "ancient", True):
         return
     held = state.char(ch)
     if handler_magic.target_name.lower() == "none":
@@ -577,15 +566,17 @@ def spell_guard_call(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_guard_call 2711-2787 (enforcer's): three guards
     in a lawful place. Each guard's armor against magic is set from its
     own level before it takes the caster's, as in KBK."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch) or state.cabal_down(ch, "enforcer", True):
+    if helpers.ghost_refused(ch) or helpers.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("You can't call more guard's yet.\n")
         return
-    for check in helpers.characters():
+    for check in state.characters():
         if check.is_npc() and check.master == ch.instance_id and state.mob_vnum(check) == MOB_VNUM_ENFORCER:
             ch.send("You still have guards under your command!\n")
             return
@@ -596,8 +587,8 @@ def spell_guard_call(ctx: api.SpellCtx) -> None:
     if not room.room_flags & api.RoomFlag.LAW:
         ch.send("You cannot call guards outside of protected areas!\n")
         return
-    _to_char(ch, _affect(sn, level, 6, 0, 0, msg="prohibits summoning of guards"))
-    _run(ch, "yell", "Guards! Guards!")
+    ch.affect_add(handler.init_affect(sn, level, 6, aftype=state.AFT_POWER, msg="prohibits summoning of guards"))
+    progs.command(ch, "yell", "Guards! Guards!")
     ch.send("You shout out for guards!\n")
     ch.send("A guard contingent arrives to aid you.\n")
     for _ in range(3):
@@ -636,15 +627,20 @@ def spell_guard_call(ctx: api.SpellCtx) -> None:
 )
 def spell_vigilance(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_vigilance 2863-2886 (enforcer's)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if _ghost(ch) or state.cabal_down(ch, "enforcer", True):
+    if cabals.ghost_refused(ch) or cabals.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("You are already vigilant.\n")
         return
     bits = AffectFlag.DETECT_INVIS | AffectFlag.DETECT_HIDDEN
-    _to_char(ch, _affect(sn, level, ch.level // 2, 0, 0, bits, msg="grants the ability to detect the hidden and the invisible"))
+    ch.affect_add(handler.init_affect(
+        sn, level, ch.level // 2, bitvector=bits, aftype=state.AFT_POWER,
+        msg="grants the ability to detect the hidden and the invisible",
+    ))
     ch.send("You become more alert.\n")
 
 
@@ -664,9 +660,11 @@ def spell_vigilance(ctx: api.SpellCtx) -> None:
 def spell_shield_order(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_shield_order 2888-2918 (enforcer's): a shield for
     one's own, for a day or so. KBK's affect has init_affect's level, 0."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn = ctx.ch, ctx.sn
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.is_affected(sn):
         ch.send("You aren't ready to create another shield of order yet.\n")
@@ -678,6 +676,8 @@ def spell_shield_order(ctx: api.SpellCtx) -> None:
     timer = game_utils.number_range(24, 36)
     shield.timer = timer
     ch.put(shield)
-    _to_char(ch, _affect(sn, 0, timer + 2, msg="prevents creation of another shield of order"))
+    ch.affect_add(handler.init_affect(
+        sn, 0, timer + 2, aftype=state.AFT_POWER, msg="prevents creation of another shield of order",
+    ))
     shield.owner = state.original_name(ch)
     handler_game.act("The Immortal lords of Enforcer provide you with $p.", ch, shield, None, merc.TO_CHAR)

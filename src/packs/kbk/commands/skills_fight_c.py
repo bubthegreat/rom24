@@ -18,13 +18,6 @@ if TYPE_CHECKING:
 THROW_DAMAGE = ((18, 30), (22, 35), (25, 40), (28, 45), (32, 48), (35, 52), (38, 56), (40, 60), (43, 64), (45, 68), (48, 70))
 
 
-def _say(ch: Living, text: str) -> None:
-    """``ch`` says ``text`` by its say command (KBK do_say)."""
-    run = getattr(ch, "do_say", None)
-    if run is not None:
-        run(text)
-
-
 def _neutral(ch: Living) -> bool:
     """KBK merc.h IS_NEUTRAL: neither good nor evil."""
     state = api.pack_module("kbk/lib/state.py")
@@ -43,7 +36,7 @@ def do_throw(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "throw")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "throw"):
+    if chance == 0 or ch.level < state.skill_level(ch, "throw"):
         ch.send("Throwing? What's that?\n")
         return
     arg = ctx.word()
@@ -64,7 +57,7 @@ def do_throw(ctx: api.CommandCtx) -> None:
         handler_game.act("$N's throw seems to slide around you.", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$N's throw seems to slide around $n.", victim, None, ch, merc.TO_NOTVICT)
         handler_game.act("Your throw seems to slide around $n.", victim, None, ch, merc.TO_VICT)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         return
     chance += helpers.drain(ch) + ch.level - victim.level - helpers.drain(victim)
     chance -= victim.stat(merc.STAT_DEX)
@@ -88,9 +81,9 @@ def do_throw(ctx: api.CommandCtx) -> None:
         handler_game.act("$n grabs you and throws you to the ground with stunning force!", ch, None, victim, merc.TO_VICT)
         dam += api.pack_module("kbk/lib/skills_fight_helpers.py").str_todam(ch)
         state.improve(ch, "throw", True, 3)
-        helpers.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+        state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
     fight.damage(ch, victim, dam, "throw", merc.DAM_BASH, True)
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     if ch.fighting is victim:
         helpers.check_ground_control(ch, victim, chance, dam)
 
@@ -101,7 +94,7 @@ def do_palm(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "palm")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "palm"):
+    if chance == 0 or ch.level < state.skill_level(ch, "palm"):
         ch.send("You don't have the ability to use palm striking martial arts.\n")
         return
     if ch.is_affected("palm"):
@@ -133,12 +126,13 @@ def do_palm(ctx: api.CommandCtx) -> None:
 def do_nerve(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_nerve 7579-7662: pressure points weaken the victim's
     strength."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "nerve")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "nerve"):
+    if chance == 0 or ch.level < state.skill_level(ch, "nerve"):
         ch.send("You don't know how to use nerve pressure tactics.\n")
         return
     arg = ctx.word()
@@ -163,7 +157,7 @@ def do_nerve(ctx: api.CommandCtx) -> None:
         handler_game.act("You grasp $N's arm but fail to apply the right pressure point.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n grasps your arm but fails to apply the right pressure point.", ch, None, victim, merc.TO_VICT)
         state.improve(ch, "nerve", False, 3)
-        helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         return
     handler_game.act("$n grasps $N's arm and weakens $m with pressure points.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("You grasp $N's arm and weaken $m with pressure points.", ch, None, victim, merc.TO_CHAR)
@@ -176,9 +170,9 @@ def do_nerve(ctx: api.CommandCtx) -> None:
     )
     state.affect(af).aftype = state.AFT_SKILL
     victim.affect_add(af)
-    helpers.wait_state(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     if ch.is_pc and victim.is_pc and (ch.fighting is None or victim.fighting is None):
-        helpers.myell(victim, "Help, %s is attacking me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help, %s is attacking me!" % state_checks.PERS(ch, victim))
     if victim.fighting is None:
         fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
@@ -192,6 +186,7 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
     """KBK fight.c do_blindness_dust 7695-7764 and do_poison_dust 7766-7834,
     written alike: dust thrown into the room blinds (or poisons) all but
     ``ch``'s group, and each one it reaches fights back."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
@@ -199,7 +194,7 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
     blind = kind == "blindness"
     cost = 18 if blind else 20
     chance = state.skill(ch, sn)
-    if chance == 0 or ch.level < helpers.skill_level(ch, sn):
+    if chance == 0 or ch.level < state.skill_level(ch, sn):
         ch.send("You don't know how to make %s dust to throw.\n" % kind)
         return
     if ch.mana < cost:
@@ -211,9 +206,9 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
         ch.mana -= cost // 2
         if blind:
             state.improve(ch, sn, False, 2)
-            helpers.wait_state(ch, 12)
+            state.wait_state(ch, 12)
         else:
-            helpers.wait_state(ch, 12)
+            state.wait_state(ch, 12)
             state.improve(ch, sn, False, 2)
         return
     handler_game.act("$n hurls a handful of dust into the room!", ch, None, None, merc.TO_ROOM)
@@ -229,7 +224,7 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
     )
     state.affect(af).aftype = state.AFT_SKILL
     ch.mana -= cost
-    helpers.wait_state(ch, 12)
+    state.wait_state(ch, 12)
     for number in engine_fight._char_list_from_room_head(_here(ch)):  # KBK's order: the newest first
         vch = instance.characters.get(number)
         if vch is None or vch.in_room is not ch.in_room:
@@ -246,7 +241,7 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
                 vch.send("You suddenly feel very sick.\n")
             vch.affect_add(af)
         if vch.is_pc and ch.is_pc and (vch.fighting is None or not fighting):
-            helpers.myell(vch, "Help! %s just threw dust in my eyes!" % state_checks.PERS(ch, vch))
+            extra.myell(vch, "Help! %s just threw dust in my eyes!" % state_checks.PERS(ch, vch))
         if vch.fighting is None:
             fight.multi_hit(vch, ch, merc.TYPE_UNDEFINED)
 
@@ -267,7 +262,7 @@ def do_warcry(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "warcry")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "warcry"):
+    if chance == 0 or ch.level < state.skill_level(ch, "warcry"):
         ch.send("You don't know how to warcry properly.\n")
         return
     if ch.is_affected("warcry"):
@@ -281,7 +276,7 @@ def do_warcry(ctx: api.CommandCtx) -> None:
         ch.send("You make soft grunting sounds but nothing happens.\n")
         state.improve(ch, "warcry", False, 2)
         ch.mana -= 10
-        helpers.wait_state(ch, 12)
+        state.wait_state(ch, 12)
         return
     handler_game.act("$n lets out a blood freezing warcry!", ch, None, None, merc.TO_ROOM)
     ch.send("You let out a fierce warcry!\n")
@@ -297,18 +292,19 @@ def do_warcry(ctx: api.CommandCtx) -> None:
     af.modifier = -game_utils.c_div(ch.level, 10)
     ch.affect_add(af)
     ch.mana -= 20
-    helpers.wait_state(ch, 12)
+    state.wait_state(ch, 12)
 
 
 def do_enlist(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_enlist 7953-8055: ``ch`` enlists a warrior mob, which
     follows it, charmed; or the mob scorns it and attacks."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "enlist")
-    if chance <= 10 or ch.level < helpers.skill_level(ch, "enlist"):
+    if chance <= 10 or ch.level < state.skill_level(ch, "enlist"):
         ch.send("You do not have the skills required to enlist mercenary aid.\n")
         return
     arg = ctx.word()
@@ -346,10 +342,10 @@ def do_enlist(ctx: api.CommandCtx) -> None:
         level = 0
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or level == 0:
         if game_utils.number_percent() < 50:
-            _say(victim, "I don't follow scum such as you!")
+            victim.do_say("I don't follow scum such as you!")
         else:
-            _say(victim, "You couldn't recruit a mangy dog to your company!")
-        helpers.myell(ch, "Help! I'm being attacked by %s!" % state_checks.PERS(victim, ch))
+            victim.do_say("You couldn't recruit a mangy dog to your company!")
+        extra.myell(ch, "Help! I'm being attacked by %s!" % state_checks.PERS(victim, ch))
         fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         return
     victim.leader = ch.instance_id
@@ -391,7 +387,7 @@ def do_tame(ctx: api.CommandCtx) -> None:
         return
     chance += (helpers.drain(ch) + ch.level - victim.level - helpers.drain(victim)) * 3
     chance = min(chance, 90)
-    helpers.wait_state(ch, 12)
+    state.wait_state(ch, 12)
     if game_utils.number_percent() > chance:
         handler_game.act("$n tries to calm down $N but fails.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n tries to calm you down but fails.", ch, None, victim, merc.TO_VICT)
@@ -411,10 +407,9 @@ def do_tame(ctx: api.CommandCtx) -> None:
 def do_find_water(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_find_water 8108-8147: ``ch`` digs up a spring."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = min(state.skill(ch, "find water"), 95)
-    if chance == 0 or ch.level < helpers.skill_level(ch, "find water"):
+    if chance == 0 or ch.level < state.skill_level(ch, "find water"):
         ch.send("You poke the ground with a stick but find no water that way.\n")
         return
     if ch.mana < 15:
@@ -429,11 +424,11 @@ def do_find_water(ctx: api.CommandCtx) -> None:
         ch.send("You poke about on the ground but fail to find any water.\n")
         state.improve(ch, "find water", False, 1)
         ch.mana -= 7
-        helpers.wait_state(ch, 18)
+        state.wait_state(ch, 18)
         return
     handler_game.act("$n pokes at the ground and digs up a spring of natural water!", ch, None, None, merc.TO_ROOM)
     ch.send("You poke about for a bit and eventually dig up a spring of water.\n")
-    helpers.wait_state(ch, 18)
+    state.wait_state(ch, 18)
     ch.mana -= 15
     spring = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_SPRING], 0)
     state.improve(ch, "find water", True, 1)
@@ -447,11 +442,10 @@ def do_track(ctx: api.CommandCtx) -> None:
     level 99 has. Past that, KBK reads the tracks only of a player and then
     asks for a mob: the track is never found (the draw is still made)."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     sn = "reserved"  # gsn_track
     chance = state.skill(ch, sn)
-    if chance == 0 or ch.level < helpers.skill_level(ch, sn):
+    if chance == 0 or ch.level < state.skill_level(ch, sn):
         ch.send("You peer intently at the ground but discern nothing.\n")
         return
     victim = ch.get_char_world(ctx.word())
@@ -472,12 +466,12 @@ def do_track(ctx: api.CommandCtx) -> None:
         handler_game.act("$n peers intently at the ground but doesn't seem to find anything.", ch, None, None, merc.TO_ROOM)
         ch.send("You peer intently at the ground but uncover nothing new.\n")
         state.improve(ch, sn, False, 2)
-        helpers.wait_state(ch, 18)
+        state.wait_state(ch, 18)
         return
     handler_game.act("$n peers at the ground and seems more enlightened.", ch, None, None, merc.TO_ROOM)
     way = {1: "north", 2: "east", 3: "south", 4: "west", 5: "up"}.get(direction, "down")
     ch.send("You peer at the surroundings and find that %s left %s last time they were here.\n" % (victim.name, way))
-    helpers.wait_state(ch, 18)
+    state.wait_state(ch, 18)
     state.improve(ch, sn, True, 2)
 
 

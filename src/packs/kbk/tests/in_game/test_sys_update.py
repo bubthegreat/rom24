@@ -1,7 +1,7 @@
 """KBK's update.c: the tick, the objects, the mobs, aggression and the weather
 (lib/sys_update.py, hooks/sys_update.py)."""
 import pytest
-from helpers import pin_bits, pin_range, spawn_item, spawn_mob
+from helpers import corpse_in_room, pin_bits, pin_range, spawn_item, spawn_mob
 
 from rom24 import api, const, handler_game, handler_magic, hooks, instance, interp, merc, state_checks, update
 from rom24.flags import AffectFlag
@@ -115,6 +115,20 @@ def test_an_affect_hurts_each_tick(lib, players, said, monkeypatch, name, line):
     assert line in said(ch) and ch.hit < 1000
     if name == "haunting":
         assert ch.mana == 950
+
+
+def test_an_affects_owner_is_a_player_of_just_that_name(players):
+    """KBK lookup.c find_char_by_name 51-74: it passes over every mob, and
+    compares with strcmp: the case counts. A cloaked one is found."""
+    state = api.pack_module("kbk/lib/state.py")
+    ch = players("Updowner")
+    guard = spawn_mob(CITYGUARD, ch.in_room)
+    assert state.by_name("Updowner") is ch and state.by_name("updowner") is None and state.by_name("") is None
+    assert state.by_name("UPDOWNER", case=False) is ch  # tracerah.c blizzard_update: str_cmp
+    assert state.by_name(state.original_name(guard)) is None
+    state.cloak(ch)
+    assert state.by_name("Updowner") is ch
+    guard.extract(True)
 
 
 def test_a_tick_hurts_for_the_affects_owner(lib, players, said, monkeypatch):
@@ -276,6 +290,23 @@ def test_one_drowns_under_water(lib, players, said, monkeypatch):
     assert not ch.is_affected("drowning")
 
 
+def test_the_drowned_die_without_a_cry(lib, players, said, monkeypatch):
+    """KBK update.c 879: raw_kill_new(ch, ch, FALSE, TRUE), no death cry."""
+    ch = players("Updgone")
+    here = ch.in_room
+    kbk(ch).newbie = False
+    monkeypatch.setattr(ch.in_room, "sector_type", lib.SECT_UNDERWATER)
+    cried = []
+    monkeypatch.setattr("rom24.fight.death_cry", cried.append)
+    for _ in range(12):
+        if kbk(ch).ghost_timer == 0:
+            ch.hit = 30000  # the water's own blows do not kill it first
+            lib.drowning(ch)
+    assert "Peace fills your mind as the struggle to breathe ends..." in said(ch)
+    assert kbk(ch).ghost_timer == 8 and cried == []
+    corpse_in_room(here).extract()
+
+
 def test_quest_credits_do_not_go_below_nothing(lib, players):
     ch = players("Updcredits")
     kbk(ch).quest_credits = 3
@@ -388,7 +419,7 @@ def test_a_newbie_is_spared_the_explosive(lib, players, said):
 
 def test_a_cabal_item_waits_for_its_guardian(lib, players):
     ch = players("Updcabal")
-    vnum = api.pack_module("kbk/lib/progs2_helpers.py").CABAL_ITEMS[1]
+    vnum = api.pack_module("kbk/lib/cabals_helpers.py").CABALS[1].item_vnum
     if vnum not in instance.item_templates:
         pytest.skip("the cabal's item is in no area here")
     item = spawn_item(vnum, ch.in_room)
@@ -457,7 +488,7 @@ def test_a_mob_remembers_its_foe(lib, players, said, monkeypatch):
     mob = spawn_mob(CITYGUARD, ch.in_room)
     kbk(mob).last_fought = ch.instance_id
     yells = []
-    monkeypatch.setattr(api.pack_module("kbk/lib/skills_fight_helpers.py"), "myell", lambda who, text: yells.append(text))
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda who, text: yells.append(text))
     lib.track_update()
     assert yells == ["Updfoe, now you die!"] and mob.fighting is ch
     mob.fighting = None

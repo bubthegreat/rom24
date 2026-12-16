@@ -48,8 +48,8 @@ def _undead(ch: Living) -> bool:
 def _shield(ctx: api.SpellCtx, own: str, other: str) -> None:
     """KBK magic.c spell_fireshield 7147-7177 and spell_iceshield 7179-7208:
     one shield, or the other's end in steam."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
     fire = own == "fireshield"
     if ch.is_affected(own):
@@ -64,7 +64,7 @@ def _shield(ctx: api.SpellCtx, own: str, other: str) -> None:
         handler_game.act("$n's %s vaporises in a blast of steam!" % other, ch, None, None, merc.TO_ROOM)
         ch.affect_strip(other)
         return
-    ch.affect_add(magic.affect(own, ctx.level, 3 + game_utils.c_div(ch.level, 10), aftype=state.AFT_SPELL))
+    ch.affect_add(handler.init_affect(own, ctx.level, 3 + game_utils.c_div(ch.level, 10), aftype=state.AFT_SPELL))
     if fire:
         ch.send("You are surrounded in a flaming halo of heat.\n")
         handler_game.act("$n is surrounded by a flaming halo of heat.", ch, None, None, merc.TO_ROOM)
@@ -92,8 +92,9 @@ def spell_acidneedles(ctx: api.SpellCtx) -> None:
     as the acid melts away your muscle tissue." are never seen; only the
     affect's modifier changes (and, as in KBK, not the stat it applies to). A
     victim dead before the last needle takes no more; the draws stay."""
+    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -167,7 +168,7 @@ def spell_acidneedles(ctx: api.SpellCtx) -> None:
         if game_utils.number_percent() < 100 - num * 5 and _alive(victim):
             fight.damage(ch, victim, dam, ctx.sn, merc.DAM_ACID, True)
         dam = dam - game_utils.c_div(dam, 5)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -186,10 +187,10 @@ def spell_acidneedles(ctx: api.SpellCtx) -> None:
 def spell_deathspell(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8273-8330. As in KBK, one unaffected by the field still
     rolls its saves and may take the damage (the test only sets the bonus),
-    and the bonus stays from the one before. KBK's raw_kill is the engine's
-    (fight.raw_kill): a death with no experience, as KBK's."""
+    and the bonus stays from the one before."""
+    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     klevel = level - 7
     handler_game.act(
@@ -199,7 +200,7 @@ def spell_deathspell(ctx: api.SpellCtx) -> None:
     bonus = 0
     dam = game_utils.dice(klevel, 4)
     room = ch.in_room
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room) or rom_fight.is_safe(ch, vch):
             continue
         magic.yell_at(ch, vch)
@@ -220,7 +221,7 @@ def spell_deathspell(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$n gets a horrible look in $s eye's then keels over dead!", vch, None, None, merc.TO_ROOM)
             vch.send("You feel your an intense pain in your head as the energy ruptures your skull!\n")
-            rom_fight.raw_kill(vch)
+            fight.raw_kill(ch, vch)
 
 
 @api.spell(
@@ -240,7 +241,7 @@ def spell_animate_object(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8099-8271. KBK reckons an armor class for the object
     (ac, acm) and never uses it: left out. The object's limit is KBK's
     limtotal (the pack's object section, ``limit``)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if any(
@@ -264,7 +265,7 @@ def spell_animate_object(ctx: api.SpellCtx) -> None:
     if kind == merc.ITEM_ARMOR and not obj.wear_flags & (WearFlag.BODY | WearFlag.HANDS | WearFlag.SHIELD):
         ch.send("You can only animate armor that is body, hands, or shields.\n")
         return
-    chance = max(2, min(magic.learned(ch, ctx.sn) + (level - ilevel) * 3, 95))
+    chance = max(2, min(state.learned(ch, ctx.sn) + (level - ilevel) * 3, 95))
     if game_utils.number_percent() > chance:
         handler_game.act("$p shudders for a moment then flares up and vaporises!", ch, obj, None, merc.TO_ROOM)
         handler_game.act("$p shudders for a moment then flares up and vaporises!", ch, obj, None, merc.TO_CHAR)
@@ -329,13 +330,14 @@ def spell_lifebane(ctx: api.SpellCtx) -> None:
     (tmp_dam) and never uses it: each takes the full ``dam``, or half on a
     save. Poison, weaken and curse are the spells of those names that are
     in the game (KBK's where ported)."""
+    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
     inside = bool(room.room_flags & RoomFlag.INDOORS) or room.sector_type == merc.SECT_INSIDE
     dam = game_utils.dice(level, 4)
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room) or rom_fight.is_safe(ch, vch):
             continue
         if not inside and ch.is_same_group(vch):
@@ -366,10 +368,11 @@ def spell_lifebane(ctx: api.SpellCtx) -> None:
 def spell_call_slaves(ctx: api.SpellCtx) -> None:
     """KBK magic.c 9703-9758. The outlaws' power may be down (lib/state.py
     cabal_down)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
-    if state.cabal_down(ch, "outlaw", True):
+    if cabals.cabal_down(ch, "outlaw", True):
         return
     if ch.gold < 500:
         ch.send("You can't afford to buy slaves!\n")
@@ -387,7 +390,7 @@ def spell_call_slaves(ctx: api.SpellCtx) -> None:
         mob.damroll = game_utils.c_div(level, 2)
         mob.armor = [-level * 5, -level * 5, -level * 5, -level * 3]
         mob.affected_by |= AffectFlag.CHARM
-    ch.affect_add(magic.affect(ctx.sn, level, 5, aftype=state.AFT_POWER))
+    ch.affect_add(handler.init_affect(ctx.sn, level, 5, aftype=state.AFT_POWER))
     handler_game.act("$n calls and two slaves appear.", ch, None, None, merc.TO_ROOM)
     ch.send("You pay the slaves for their services.\n")
     ch.gold -= 500
@@ -409,7 +412,7 @@ def spell_call_slaves(ctx: api.SpellCtx) -> None:
 def spell_firestream(ctx: api.SpellCtx) -> None:
     """KBK magic.c 7089-7145."""
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -495,7 +498,7 @@ def spell_concatenate(ctx: api.SpellCtx) -> None:
     ``if``): the damage is always halved. Blindness is the spell of that
     name in the game; it is not cast on a victim the blast killed."""
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -539,14 +542,14 @@ def spell_concatenate(ctx: api.SpellCtx) -> None:
 def spell_heavenly_sceptre_frenzy(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8703-8740. KBK then readies a third affect (saves, for
     one past level 40) and never adds it: left out."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
     if ch.is_affected(ctx.sn) or (not state.is_good(ch) and not state.is_evil(ch)):
         handler_game.act("$n's sceptre hums softly but nothing seems to happen.", ch, None, None, merc.TO_ROOM)
         handler_game.act("Your sceptre hums softly but nothing seems to happen.", ch, None, None, merc.TO_CHAR)
         return
-    af = magic.affect(ctx.sn, ctx.level, 10, merc.APPLY_DAMROLL, game_utils.c_div(ch.level, 7), aftype=state.AFT_SPELL)
+    af = handler.init_affect(ctx.sn, ctx.level, 10, merc.APPLY_DAMROLL, game_utils.c_div(ch.level, 7), aftype=state.AFT_SPELL)
     ch.affect_add(af)
     af.location = merc.APPLY_HITROLL
     ch.affect_add(af)
@@ -579,15 +582,15 @@ def spell_heavenly_sceptre_fire(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8743-8788. When the sceptre crumbles KBK extracts a
     NULL object (it never finds the sceptre): the message is shown and
     nothing is taken away here."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
     victim = ch.fighting
     if ch.is_affected(ctx.sn) or victim is None or ch.level < 30:
         handler_game.act("$n's sceptre hums softly but nothing seems to happen.", ch, None, None, merc.TO_ROOM)
         ch.send("Your sceptre hums softly but nothing seems to happen.\n")
-        state_checks.WAIT_STATE(ch, 12)
+        state.wait_state(ch, 12)
         return
     dam = game_utils.dice(15, 20)
     if handler_magic.saves_spell(ch.level, victim, merc.DAM_HOLY):
@@ -601,7 +604,7 @@ def spell_heavenly_sceptre_fire(ctx: api.SpellCtx) -> None:
         handler_game.act("Your sceptre of heavenly orders crumbles to dust.", ch, None, None, merc.TO_ROOM)
         ch.send("Your sceptre of heavenly orders crumbles to dust.\n")
         return
-    ch.affect_add(magic.affect(ctx.sn, ch.level, 1, aftype=state.AFT_SPELL))
+    ch.affect_add(handler.init_affect(ctx.sn, ch.level, 1, aftype=state.AFT_SPELL))
 
 
 @api.spell(
@@ -619,7 +622,7 @@ def spell_heavenly_sceptre_fire(ctx: api.SpellCtx) -> None:
 )
 def spell_wrath(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2076-2105. Curse is the spell of that name in the game."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -661,7 +664,7 @@ def spell_wrath(ctx: api.SpellCtx) -> None:
 )
 def spell_dark_wrath(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2467-2489. Curse is the spell of that name in the game."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -698,8 +701,8 @@ def spell_dark_wrath(ctx: api.SpellCtx) -> None:
 def spell_power_word_stun(ctx: api.SpellCtx) -> None:
     """KBK magic.c 4531-4579. KBK's last line to the victim has no line
     end."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -713,13 +716,13 @@ def spell_power_word_stun(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level - 4, victim, merc.DAM_NEGATIVE):
         handler_game.act("$n reels from the dark energy but resists the power.", victim, None, None, merc.TO_ROOM)
         handler_game.act("You feel the power blast at you, but you resist the stun.", victim, None, None, merc.TO_CHAR)
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
+        state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
         return
-    af = magic.affect("power word stun", level, 0, merc.APPLY_HITROLL, -4, aftype=state.AFT_SPELL)
+    af = handler.init_affect("power word stun", level, 0, merc.APPLY_HITROLL, -4, aftype=state.AFT_SPELL)
     victim.affect_add(af)
     af.location, af.modifier = merc.APPLY_DEX, -3
     victim.affect_add(af)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
     handler_game.act("The word of power sends $N to the ground with stunning force!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$N is crushed to the floor by your word of power!", ch, None, victim, merc.TO_CHAR)
     victim.send("You are sent crashing to the ground as the word hits you!")
@@ -744,7 +747,7 @@ def spell_turn_undead(ctx: api.SpellCtx) -> None:
     the last one's, from 0: none. One the blow killed does not flee."""
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
     if not state.is_evil(ch):
@@ -761,7 +764,7 @@ def spell_turn_undead(ctx: api.SpellCtx) -> None:
         ch.send("You turn your unholy influence upon those in the room.\n")
     if not state.is_evil(ch):
         dam = 0
-        for victim in magic.people(room):
+        for victim in state.people(room):
             if not magic.still_here(victim, room) or victim.is_same_group(ch) or not _undead(victim):
                 continue
             value = max(1, level - victim.level + 10)
@@ -788,7 +791,7 @@ def spell_turn_undead(ctx: api.SpellCtx) -> None:
         if follower.master == ch.instance_id and _undead(follower) and follower is not ch:
             num += 1
             count += follower.level
-    for victim in magic.people(room):
+    for victim in state.people(room):
         if not magic.still_here(victim, room) or victim.is_same_group(ch) or not _undead(victim):
             continue
         if victim.is_affected(AffectFlag.CHARM):

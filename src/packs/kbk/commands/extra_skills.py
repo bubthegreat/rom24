@@ -27,14 +27,6 @@ def _helpers() -> types.ModuleType:
     return api.pack_module("kbk/lib/extra_helpers.py")
 
 
-def _affect(sn: str, aftype: int, name: str = "", **fields: object) -> handler_game.AFFECT_DATA:
-    """KBK init_affect, then the fields, and the affect's own name."""
-    paf = handler_game.AFFECT_DATA(type=sn, where=merc.TO_AFFECTS, **fields)
-    _state().affect(paf).aftype = aftype
-    _state().affect(paf).name = name
-    return paf
-
-
 def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: one who types a command stands somewhere
 
@@ -44,16 +36,20 @@ def _room(ch: Living) -> Room:
 
 def _stance(ch: Living, level: int, name: str, *applies: tuple[int, int]) -> None:
     """The affects of a stance: one for each (location, modifier)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     for location, modifier in applies:
         ch.affect_add(
-            _affect("stance", state.AFT_SKILL, name, level=level, duration=-1, location=location, modifier=modifier)
+            handler.init_affect(
+                "stance", level, -1, location=location, modifier=modifier, aftype=state.AFT_SKILL, name=name,
+            )
         )
 
 
 @api.command("stance", pos=merc.POS_FIGHTING)
 def do_stance(ctx: api.CommandCtx) -> None:
     """KBK extra.c 4189-4379. Some stances are for some races only."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     prefix = _helpers().prefix
     ch, argument = ctx.ch, ctx.arg
@@ -106,13 +102,15 @@ def do_stance(ctx: api.CommandCtx) -> None:
         shown = "Ent"
     elif prefix(argument, "hawk"):
         _stance(ch, 8, "hawk stance", (state.APPLY_ENHANCED_MOD, 6), (merc.APPLY_HITROLL, 20))
-        flight = _affect("stance", state.AFT_SKILL, "hawk stance", level=8, duration=-1, bitvector=AffectFlag.FLYING)
+        flight = handler.init_affect(
+            "stance", 8, -1, bitvector=AffectFlag.FLYING, aftype=state.AFT_SKILL, name="hawk stance",
+        )
         state.affect(flight).affect_list_msg = "grants flight"
         ch.affect_add(flight)
         shown = "Hawk"
     elif prefix(argument, "diamondback"):
-        ch.affect_add(_affect("stance", state.AFT_INVIS, "diamondback stance", level=8, duration=-1))
-        diamond = _affect("body of diamond", state.AFT_SKILL, "diamondback stance", level=8, duration=-1)
+        ch.affect_add(handler.init_affect("stance", 8, -1, aftype=state.AFT_INVIS, name="diamondback stance"))
+        diamond = handler.init_affect("body of diamond", 8, -1, aftype=state.AFT_SKILL, name="diamondback stance")
         state.affect(diamond).affect_list_msg = "grants a chance to reflect spellcasting"
         ch.affect_add(diamond)
         shown = "Diamondback"
@@ -130,6 +128,7 @@ def do_stance(ctx: api.CommandCtx) -> None:
 def do_march(ctx: api.CommandCtx) -> None:
     """KBK extra.c 4381-4409: moves for life. KBK's number_range(1.2, 1.3)
     takes ints, 1 and 1: one's moves are doubled."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     ch = ctx.ch
     if state.skill(ch, "march") < 75:
@@ -141,23 +140,23 @@ def do_march(ctx: api.CommandCtx) -> None:
     move, hp = ch.move, ch.hit
     ch.move = min(ch.move + move * game_utils.number_range(1, 1), ch.max_move)
     ch.hit = int(ch.hit - hp * 0.2)
-    paf = _affect(
-        "march", state.AFT_SKILL, "march of the zephyr", duration=10, bitvector=AffectFlag.FLYING,
-        location=merc.APPLY_DEX, modifier=2,
+    paf = handler.init_affect(
+        "march", duration=10, location=merc.APPLY_DEX, modifier=2, bitvector=AffectFlag.FLYING, aftype=state.AFT_SKILL,
+        name="march of the zephyr",
     )
     state.affect(paf).affect_list_msg = "grants flight and raises dexterity by 2"
     ch.affect_add(paf)
     handler_game.act("Sacrificing some of your life energy, you summon divine winds to aid you!", ch, None, None, merc.TO_CHAR)
     handler_game.act("The winds sweep under your feet and you begin marching upon them.", ch, None, None, merc.TO_CHAR)
     handler_game.act("The wind sweeps under $n's feet and lifts him slightly into the air.", ch, None, None, merc.TO_ROOM)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
 
 
 def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK extra.c 2370: where one cannot walk to, in KBK's order (the saves
     draw only where they are reached)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
-    move2 = api.pack_module("kbk/commands/cmds_world_move2.py")
     if victim is None or victim is ch or victim.in_room is None:
         return True
     room, here = victim.in_room, _room(ch)
@@ -170,7 +169,7 @@ def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
     if victim.level >= level + 4:
         return True
     if victim.is_pc:
-        if not move2.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON:
+        if not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON:
             return True
         return bool(handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.level > merc.LEVEL_HERO)
     return bool(victim.imm_flags & ImmFlag.SUMMON or handler_magic.saves_spell(level, victim, merc.DAM_OTHER))
@@ -179,14 +178,15 @@ def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
 @api.command("lightwalk", pos=merc.POS_STANDING)
 def do_lightwalk(ctx: api.CommandCtx) -> None:
     """KBK extra.c 2338-2400: the knights' walk to anyone, in a flash."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    world = api.pack_module("kbk/lib/sys_world.py")
     state = _state()
-    move2 = api.pack_module("kbk/commands/cmds_world_move2.py")
     ch = ctx.ch
     arg1 = ctx.word()
     if state.skill(ch, "lightwalk") == 0:
         ch.send("Huh?\n")
         return
-    if state.cabal_down(ch, "knight", True):
+    if cabals.cabal_down(ch, "knight", True):
         return
     if ch.is_affected("insectswarm"):
         ch.send(
@@ -206,13 +206,13 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
     if _lightwalk_fails(ch, victim, ch.level):
         ch.mana -= 35
         ch.send("You failed.\n")
-        state_checks.WAIT_STATE(ch, 12)
+        state.wait_state(ch, 12)
         return
     target = cast("Living", victim)  # Living: _lightwalk_fails is true for none
-    move2.un_camouflage(ch)
-    _helpers().un_earthfade(ch)
-    move2.un_hide(ch)
-    move2.un_sneak(ch)
+    world.un_camouflage(ch)
+    world.un_earthfade(ch)
+    world.un_hide(ch)
+    world.un_sneak(ch)
     ch.mana -= 70
     handler_game.act("$n becomes enshrouded in a bright white light and vanishes!", ch, None, None, merc.TO_ROOM)
     _room(ch).get(ch)
@@ -220,13 +220,15 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
     ch.send("You become enshrouded in a bright white light and appear at your target.\n")
     handler_game.act("$n appears in a bright flash of light.", ch, None, None, merc.TO_ROOM)
     ch.do_look("auto")
-    state_checks.WAIT_STATE(ch, 12)
+    state.wait_state(ch, 12)
 
 
 @api.command("snare", pos=merc.POS_STANDING)
 def do_snare(ctx: api.CommandCtx) -> None:
     """KBK extra.c 430-489: a snare on the room, which holds the next player
     who walks in (hooks/room_affects.py arrived)."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch = ctx.ch
@@ -237,22 +239,21 @@ def do_snare(ctx: api.CommandCtx) -> None:
         ch.send("You do not feel ready to lay a new snare yet.\n")
         return
     room = _room(ch)
-    if raffects.is_affected_room(room, "snare"):
+    if raffects.room_affected(room, "snare"):
         ch.send("There is already a snare here.\n")
         return
-    move2 = api.pack_module("kbk/commands/cmds_world_move2.py")
-    if (not move2.is_in_wilderness(ch) and not state_checks.IS_IMMORTAL(ch)) or room.vnum == 5700 or room.packs["kbk"].cabal:
+    if (not world.in_wilderness(ch) and not state_checks.IS_IMMORTAL(ch)) or room.vnum == 5700 or room.packs["kbk"].cabal:
         ch.send("You cannot create a snare in this environment.\n")
         return
     raffects.affect_to_room(
         room, raffects.new_affect("snare", ch.level, 24, aftype=state.AFT_SKILL, owner=state.original_name(ch))
     )
-    paf = _affect("snaretimer", state.AFT_SKILL, level=ch.level, duration=24)
+    paf = handler.init_affect("snaretimer", ch.level, 24, aftype=state.AFT_SKILL)
     state.affect(paf).affect_list_msg = "unable to create a snare"
     ch.affect_add(paf)
     ch.send("You lay down vines and plants in a cunningly concealed snare to trap the unwary.\n")
     handler_game.act("$n lays down vines and plants in a cunningly concealed snare to trap the unwary.\n", ch, None, None, merc.TO_ROOM)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
+    state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
 
 
 @api.command("assess", pos=merc.POS_STANDING)
@@ -280,7 +281,7 @@ def do_assess(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > skill:
         ch.send("You lose your concentration before finding any telltale signs of affliction.\n")
         state.improve(ch, "assess", False, 1)
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+        state.wait_state(ch, merc.PULSE_VIOLENCE)
         ch.mana -= 20
         return
     if not victim.affected:
@@ -297,7 +298,7 @@ def do_assess(ctx: api.CommandCtx) -> None:
             line = "%s seems to be affected by %s permanently.\n" % (who, name)
         ch.send(line)
     state.improve(ch, "assess", True, 1)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     ch.mana -= 40
 
 
@@ -333,7 +334,8 @@ def do_powers(ctx: api.CommandCtx) -> None:
         ch.send("You are homeless; you have no powers.\n")
         return
     lists = api.pack_module("kbk/commands/cmds_world_skills.py")
-    found = lists._level_range(ch, ctx.arg, filtering=False)  # noqa: SLF001 KBK's do_powers reads its levels as do_spells
+    magic = api.pack_module("kbk/lib/magic.py")
+    found = magic.level_range(ch, ctx.arg, filtering=False)  # KBK's do_powers reads its levels as do_spells
     if found is None:
         return
     min_lev, max_lev, _name = found

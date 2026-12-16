@@ -139,7 +139,8 @@ def test_plant_explosive_hides_a_bomb(players, monkeypatch):
     bomb = instance.items[victim.inventory[-1]]
     assert bomb.vnum == 218 and bomb.short_descr == "a black iron whip" and bomb.timer == 5
     assert bomb.name == "iron whip" and bomb.owner == "Skplanter"
-    assert ch.is_affected("plant explosive")
+    [held] = [af.packs["kbk"] for af in ch.affected if af.type == "plant explosive"]
+    assert (held.aftype, held.affect_list_msg) == (2, "prevents planting of explosives")  # KBK skills.c 1279-1282: AFT_POWER
     assert run(ch, "plantexplosive skplanted 5") == "You have not yet crafted another explosive to plant.\n"
     bomb.extract()
 
@@ -256,6 +257,7 @@ def test_gag_slides_a_gag_in(players, monkeypatch):
     out = run(ch, "gag skgagged")
     assert out == "Skgagged wakes and stands up.\nYou deftly slide a gag into Skgagged's mouth.\n"
     assert victim.is_affected("gag") and victim.position == merc.POS_STANDING  # woken by it
+    assert victim.affected[0].packs["kbk"].aftype == 1  # KBK skills.c do_gag: AFT_SKILL
 
 
 def test_a_failed_gag_falls_off(players, monkeypatch):

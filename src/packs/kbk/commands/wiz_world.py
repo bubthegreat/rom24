@@ -26,9 +26,7 @@ from rom24 import (
     game_utils,
     handler_game,
     instance,
-    interp,
     merc,
-    nanny,
     object_creator,
     settings,
 )
@@ -42,8 +40,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.world_classes import Area
 
-# KBK act_wiz.c 7722: arealinks names the first five ways (it never looks down).
-DIR_NAME = ("north", "east", "south", "west", "up", "down")
 MAX_KEY_HASH = 1024  # KBK merc.h: room_index_hash's buckets
 OBJ_VNUM_ARENA_TROPHY = 26010  # KBK merc.h 1394
 # KBK act_wiz.c do_arena: where the arena starts and ends.
@@ -65,8 +61,6 @@ WEAR_FLAGS = {
     "feet": "feet", "hands": "hands", "arms": "arms", "shield": "shield", "about": "about", "waist": "waist",
     "wrist": "wrist", "wield": "wield", "hold": "hold", "nosac": "no_sac", "brand": "brand", "strap": "strap",
 }
-# KBK tables.c weapon_class: a weapon's value[0].
-WEAPON_CLASS = ("exotic", "sword", "dagger", "spear", "mace", "axe", "flail", "whip", "polearm", "staff")
 WEAR_BRAND = "brand"  # KBK's slot; the engine has none yet
 
 # KBK's global `arena` (act_wiz.c do_arena). Nothing else reads it yet; a
@@ -82,42 +76,12 @@ def _wiz() -> types.ModuleType:
     return api.pack_module("kbk/lib/wiz_helpers.py")
 
 
-def _run(ch: Living, name: str, argument: str) -> None:
-    """KBK do_<name>(ch, argument): the game's command of that name."""
-    found = interp.cmd_table.get(name)
-    if found is not None:
-        found.do_fun(ch, argument)
-
-
-def _areas() -> list[Area]:
-    """KBK area_first's list: the areas in the order they load."""
-    return sorted(instance.areas.values(), key=lambda area: area.index)
-
-
 def _room_hash() -> list[Room]:
     """KBK room_index_hash's walk: bucket by bucket (vnum % 1024), and in a
     bucket the last loaded first (db.c puts each new room at the head)."""
     rooms = list(instance.room_templates.values())
     order = {id(room): place for place, room in enumerate(rooms)}
     return sorted(rooms, key=lambda room: (room.vnum % MAX_KEY_HASH, -order[id(room)]))
-
-
-def _playing() -> list[Living]:
-    """The characters of KBK's descriptors at CON_PLAYING."""
-    return [
-        cast("Living", d.character)
-        for d in list(merc.descriptor_list)
-        if d.is_connected(nanny.con_playing) and d.character is not None
-    ]
-
-
-def _move(ch: Living, room: Room | None) -> None:
-    """KBK char_from_room, then char_to_room."""
-    if room is None:
-        return
-    if ch.in_room is not None:
-        ch.in_room.get(ch)
-    room.put(ch)
 
 
 # --- astrip, rastrip, raffects -------------------------------------------------------------
@@ -175,7 +139,7 @@ def raffects(ch: Living) -> None:
     ch.send("The room is affected by:\n")
     buf = ""
     for paf in room.affected:
-        owner = raffects.owner(paf)
+        owner = _state().owner(paf)
         kind = raffects.aftype(paf)
         if kind != AFT_MALADY:
             buf = "%s: '%s' " % (AFTYPE_WORDS.get(kind, "Spell"), paf.type)
@@ -331,6 +295,7 @@ def do_vmstat(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_vmstat 6522-6550: a mob of that vnum is made here,
     shown by ``mstat <its name>`` (the first of that name in the world, as
     in KBK), and taken away."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if not arg or not game_utils.is_number(arg):
@@ -343,7 +308,7 @@ def do_vmstat(ctx: api.CommandCtx) -> None:
         return
     victim = object_creator.create_mobile(template)
     cast("Room", ch.in_room).put(victim)  # Room: an immortal stands somewhere
-    _run(ch, "mstat", victim.name)
+    progs.command(ch, "mstat", victim.name)
     victim.extract(True)
 
 
@@ -352,6 +317,7 @@ def do_vostat(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c do_vostat 6552-6606: an object of that vnum (or the
     first by vnum whose names hold the whole argument) is made here, shown
     by ``ostat <its names>``, and taken away."""
+    progs = api.pack_module("kbk/lib/progs_helpers.py")
     ch = ctx.ch
     argument = ctx.arg
     arg1 = ctx.word()
@@ -376,14 +342,8 @@ def do_vostat(ctx: api.CommandCtx) -> None:
         return
     obj = object_creator.create_item(template, 0)
     cast("Room", ch.in_room).put(obj)  # Room: an immortal stands somewhere
-    _run(ch, "ostat", obj.name)
+    progs.command(ch, "ostat", obj.name)
     obj.extract()
-
-
-def _item_type(obj: Items) -> str:
-    """The object's type as KBK names it: KBK's own (instrument, skeleton)
-    is kept in its kbk section, where the engine has none."""
-    return cast("str", obj.packs["kbk"].item_type or obj.item_type)  # str: item_type is a name (merc ITEM_*)
 
 
 @api.command("otype", pos=merc.POS_DEAD, level=0)
@@ -409,7 +369,7 @@ def do_otype(ctx: api.CommandCtx) -> None:
             return
         wear = int(flag)
     elif word == "weapon":
-        if arg2.lower() not in WEAPON_CLASS:
+        if arg2.lower() not in api.pack_module("kbk/lib/progs_helpers.py").WEAPON_CLASSES:
             ch.send("No such weapon type.\n")
             return
         weapon = arg2.lower()
@@ -421,7 +381,7 @@ def do_otype(ctx: api.CommandCtx) -> None:
     rows = []
     for vnum in sorted(instance.item_templates):
         obj = instance.item_templates[vnum]
-        if _item_type(obj) != kind:
+        if _wiz().item_type(obj) != kind:
             continue
         if word == "armor":
             if not int(obj.wear_flags) & wear:
@@ -457,7 +417,7 @@ def do_areset(ctx: api.CommandCtx) -> None:
         ch.send("Syntax: areset <filename>.\n")
         ch.send("Syntax: areset <vnum>.\n")
         return
-    for number, area in enumerate(_areas()):
+    for number, area in enumerate(_wiz().areas()):
         if number == choice or arg.lower() == area.file_name.lower():
             db.reset_area(area)
             area.age = game_utils.number_range(0, 3)
@@ -480,7 +440,7 @@ def _links(area: Area) -> list[str]:
                 continue
             to_room = instance.room_templates.get(cast("int", pexit.to_room_vnum))
             if to_room is not None and not area.min_vnum <= to_room.vnum <= area.max_vnum:
-                found.append((room.vnum, DIR_NAME[door], to_room.area, to_room.vnum))
+                found.append((room.vnum, merc.dir_name[door], to_room.area, to_room.vnum))
     return [" (%d) links %s to %s (%d)" % link for link in found]
 
 
@@ -501,7 +461,7 @@ def do_arealinks(ctx: api.CommandCtx) -> None:
     arg1, arg2 = ctx.word(), ctx.word()
     if arg1.lower() == "all":
         text = ""
-        for area in _areas():
+        for area in _wiz().areas():
             text += "*** %s (%d to %d) ***\n" % (area.name, area.min_vnum, area.max_vnum)
             links = _links(area)
             text += "".join("   %s\n" % line for line in links)
@@ -523,12 +483,12 @@ def do_arealinks(ctx: api.CommandCtx) -> None:
         if vnum <= 0 or vnum > 65536:
             ch.send("The vnum must be between 1 and 65536.\n")
             return
-        area = next((one for one in _areas() if one.min_vnum <= vnum <= one.max_vnum), None)
+        area = next((one for one in _wiz().areas() if one.min_vnum <= vnum <= one.max_vnum), None)
         if area is None:
             ch.send("There is no area containing that vnum.\n")
             return
     else:
-        area = next((one for one in _areas() if one.name.lower().startswith(arg1.lower())), None)
+        area = next((one for one in _wiz().areas() if one.name.lower().startswith(arg1.lower())), None)
         if area is None:
             ch.send("There is no such area.\n")
             return
@@ -549,7 +509,7 @@ def do_arealinks(ctx: api.CommandCtx) -> None:
 
 def arena_echo(text: str) -> None:
     """KBK act_wiz.c do_arena_echo 6088-6105: a line to every player."""
-    for ch in _playing():
+    for ch in _state().playing():
         ch.send("ARENA> %s\n" % text)
 
 
@@ -566,11 +526,11 @@ def do_arena(ctx: api.CommandCtx) -> None:
     if _arena["on"]:
         arena_echo("ARENA MODE STARTING UP...")
         mortals, immortals = ctx.room_at(ARENA_MORTALS), ctx.room_at(ARENA_IMMORTALS)
-        for player in _playing():
+        for player in _state().playing():
             if player.is_npc() or _state().char(player).newbie:
                 continue
             handler_game.act("$n disappears to the Arena.", player, None, None, merc.TO_ROOM)
-            _move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
+            _state().move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
             if player.level <= merc.LEVEL_HERO:
                 _state().char(player).ghost_timer = 2
             handler_game.act("$n arrives suddenly into the Arena.", player, None, None, merc.TO_ROOM)
@@ -589,9 +549,9 @@ def do_arena(ctx: api.CommandCtx) -> None:
     arena_echo("ARENA MODE SHUTTING DOWN...")
     arena_echo("Results for Arena:")
     arena_echo("------------------")
-    for player in _playing():
+    for player in _state().playing():
         handler_game.act("$n disappears out of the Arena.", player, None, None, merc.TO_ROOM)
-        _move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
+        _state().move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
         if player.level <= merc.LEVEL_HERO:
             _state().char(player).ghost_timer = 2
         handler_game.act("$n arrives suddenly from the Arena.", player, None, None, merc.TO_ROOM)

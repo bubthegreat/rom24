@@ -19,6 +19,8 @@ from rom24 import api, game_utils, handler_game, instance, merc, object_creator
 from rom24.flags import ImmFlag
 
 if TYPE_CHECKING:
+    import types
+
     from rom24.handler_item import Items
     from rom24.living import Living
 
@@ -28,19 +30,13 @@ ROOM_VNUM_ALTAR = 3054  # KBK merc.h 1764
 ARMOR, WEAPON, BOOST, MISC = range(4)  # KBK merc.h 1611-1614 REWARD_*
 ALIGN_G, ALIGN_N, ALIGN_GN, ALIGN_E, ALIGN_GE, ALIGN_NE = 1, 2, 3, 4, 5, 6  # KBK merc.h 1870-1877
 ETHOS_L, ETHOS_N, ETHOS_LN, ETHOS_C, ETHOS_LC, ETHOS_NC = 1, 2, 3, 4, 5, 6  # KBK merc.h 1880-1887
-# KBK const.c class_table and race_table, in KBK's order (a race's number is
-# its place here and 1 more: 0 is "null").
-CLASSES = (
-    "warrior", "thief", "zealot", "paladin", "anti-paladin", "ranger", "druid",
-    "channeler", "assassin", "necromancer", "elementalist", "bard", "healer",
-)
-RACES = (
-    "human", "dwarf", "elf", "svirfnebli", "dark-elf", "centaur", "troll", "cloud", "gnome", "draconian",
-    "ethereal", "changeling", "arial", "fire", "duergar", "storm", "lich", "angel", "wood-elf", "illithid",
-    "vuuhu", "ruugrah", "malefisti",
-)
 # KBK tables.c 1129-1137 set_type_table: a set's name.
 SET_NAMES = ("", "Victory (Warrior)", "Consciousness (Channeler)", "Imperception (Thief)", "Devotion (Healer)", "Control (Elementalist)")
+
+
+def _tables() -> types.ModuleType:
+    """KBK's classes and player races, in KBK's order."""
+    return api.pack_module("kbk/lib/creation_helpers.py")
 
 
 class Reward(NamedTuple):
@@ -147,24 +143,14 @@ def _refund(ch: Living, keyword: str) -> bool:
     return False
 
 
-def _carried(ch: Living) -> list[Items]:
-    """KBK ch->carrying: what one carries and wears."""
-    ids = list(ch.inventory) + [number for number in ch.equipped.values() if number]
-    seen: list[Items] = []
-    for number in ids:
-        obj = instance.items.get(number)
-        if obj is not None and obj not in seen:
-            seen.append(obj)
-    return seen
-
-
 def check_already_has(ch: Living, vnum: int, keyword: str) -> bool:
     """KBK queststore.c check_already_has 614-643: one of these that is
     one's own already, and the price back. KBK's channeler necklace asks
     for "channeler set neck", which the table does not have: then nothing
     comes back, and another is made."""
+    state = api.pack_module("kbk/lib/state.py")
     own = api.pack_module("kbk/lib/state.py").original_name(ch)
-    for dup in _carried(ch):
+    for dup in state.carrying(ch):
         if dup.vnum == vnum and dup.owner and dup.owner.lower() == own.lower():
             _to_char(ch, "You can only carry one of those.")
             if _refund(ch, keyword):
@@ -385,13 +371,14 @@ def _heart(ch: Living) -> tuple[int, int]:
 
 
 def _race_number(ch: Living) -> int:
-    name = ch.race.name
-    return RACES.index(name) + 1 if name in RACES else 0
+    name, races = ch.race.name, _tables().RACES
+    return cast("int", races.index(name)) if name in races else 0
 
 
 def _class_number(ch: Living) -> int:
     guild = ch.guild.name if ch.guild is not None else "warrior"
-    return CLASSES.index(guild) if guild in CLASSES else 0
+    classes = _tables().CLASSES
+    return cast("int", classes.index(guild)) if guild in classes else 0
 
 
 @api.command("redeem", pos=merc.POS_SLEEPING, level=0, log=merc.LOG_NORMAL, show=1)
@@ -460,8 +447,8 @@ def info(reward: Reward) -> str:
     text = rule + "KEYWORD: %-20sPRICE: %d quest credits\n" % (reward.keyword, reward.price) + rule
     text += "CLASSES: \n"
     count = 0
-    for number, guild in enumerate(CLASSES):
-        if number == len(CLASSES) - 2:
+    for number, guild in enumerate(_tables().CLASSES):
+        if guild == "bard":
             continue
         text += "%12s [%c]    " % (game_utils.capitalize(guild), "X" if reward.classes[number] == "1" else " ")
         count += 1
@@ -469,7 +456,7 @@ def info(reward: Reward) -> str:
             text += "\n"
     text += "\nRACES: \n"
     count = 0
-    for number, race in enumerate(RACES, 1):
+    for number, race in enumerate(_tables().RACES[1:], 1):
         if race in ("ruugrah", "vuuhu", "malefisti", "changeling", "angel"):
             continue
         text += "%12s [%c]    " % (game_utils.capitalize(race), "X" if reward.races[number] == "1" else " ")
@@ -518,7 +505,6 @@ def do_redeeminfo(ctx: api.CommandCtx) -> None:
             found = True
     if not found:
         ch.send("That is not a valid redeemable reward.\n")
-
 
 
 # --- the sets' bonuses ----------------------------------------------------------------------
@@ -612,7 +598,7 @@ def _set_of(obj: Items) -> int:
 
 
 def _set_steps(ch: Living, steps: tuple[tuple[str, object], ...]) -> None:
-    learn = api.pack_module("kbk/lib/progs2_helpers.py").learn
+    learn = api.pack_module("kbk/lib/state.py").learn
     for kind, what in steps:
         if kind == "say":
             _to_char(ch, cast("str", what))

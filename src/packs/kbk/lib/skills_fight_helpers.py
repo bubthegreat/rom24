@@ -4,8 +4,8 @@ Shared code of the pack (README, "Shared code"): get it with
 uses it. It registers nothing and keeps no state.
 
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
-    helpers.myell(victim, "Help! %s is bashing me!" % state_checks.PERS(ch, victim))
+    victim = helpers.victim_of(ch, arg)
+    if helpers.check_chargeset(ch, victim): ...
 """
 
 from __future__ import annotations
@@ -15,13 +15,12 @@ from typing import TYPE_CHECKING, cast
 from rom24 import api, const, game_utils, handler_game, handler_item, merc, state_checks
 from rom24 import fight as rom_fight
 from rom24.flags import AffectFlag, ExtraFlag, OffFlag
+from rom24.game_utils import c_div
 
 if TYPE_CHECKING:
     import types
 
-    from rom24.handler_item import Items
     from rom24.handler_npc import Npc
-    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -40,73 +39,14 @@ def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
 
 
-def c_div(a: int, b: int) -> int:
-    """C's ``/`` of two ints."""
-    return game_utils.c_div(a, b)
-
-
 def off(ch: Living, flag: OffFlag) -> bool:
     """KBK IS_SET(ch->off_flags, flag): a player's off_flags are 0."""
     return bool(ch.is_npc() and cast("Npc", ch).off_flags & flag)
 
 
-def skill_level(ch: Living, name: str) -> int:
-    """KBK skill_table[sn].skill_level[ch->class]: a mob's class is 0, the
-    warrior."""
-    row = const.skill_table[name]
-    if ch.is_npc() or ch.guild is None:
-        return row.skill_level.get("warrior", merc.LEVEL_IMMORTAL + 1)
-    return ch.guild.level_of(row)
-
-
 def drain(ch: Living) -> int:
     """KBK ch->drain_level: levels drained, counted in many checks."""
     return cast("int", _state().char(ch).drain_level)
-
-
-def trust(ch: Living) -> int:
-    """KBK get_trust."""
-    return ch.trust
-
-
-def wait_state(ch: Living, npulse: int) -> None:
-    """KBK tracerah.c WAIT_STATE 618-627: the highest immortal waits for
-    nothing."""
-    if trust(ch) == merc.MAX_LEVEL:
-        npulse = 0
-    ch.wait = max(ch.wait, int(npulse))
-
-
-def add_wait_state(ch: Living, npulse: int) -> None:
-    """KBK tracerah.c ADD_WAIT_STATE 609-616."""
-    wait_state(ch, ch.wait + npulse)
-
-
-def get_ac(ch: Living, kind: int) -> int:
-    """KBK merc.h GET_AC: the armor and, awake, dexterity's part."""
-    return state_checks.GET_AC(ch, kind)
-
-
-def garble(ch: Living, text: str) -> str:
-    """KBK act_comm.c garble 799-823: one under garble says random letters."""
-    if not ch.is_affected("garble"):
-        return text
-    out = []
-    for letter in text:
-        if "A" <= letter <= "Z":
-            out.append(chr(game_utils.number_range(65, 90)))
-        elif "a" <= letter <= "z":
-            out.append(chr(game_utils.number_range(97, 122)))
-        else:
-            out.append(letter)
-    return "".join(out)
-
-
-def myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
 
 
 def is_wielded(ch: Living, weapon: str, kind: int) -> bool:
@@ -144,22 +84,6 @@ def spike_toed_boots(ch: Living) -> bool:
     return boots is not None and boots.vnum == OBJ_VNUM_SPIKE_TOED_BOOTS
 
 
-def hitroll_multiplier(ch: Living, victim: Living, most: float) -> float:
-    """KBK fight.c hitroll_multiplier 2512-2529: the victim's hitroll over
-    ``ch``'s (ints), at most ``most``; 1 when ``ch``'s is the higher."""
-    state = _state()
-    mine, theirs = state.hitroll(ch), state.hitroll(victim)
-    if theirs < mine:
-        return 1
-    if mine == 0:
-        ratio = 1
-    elif mine > 0:
-        ratio = c_div(theirs, mine)
-    else:
-        ratio = c_div(mine, theirs)
-    return min(float(ratio), most)
-
-
 def check_cheap_shot(ch: Living, victim: Living) -> None:
     """KBK fight.c check_cheap_shot 9719-9760: ``ch`` kicks ``victim`` while
     it is down. KBK asks is_affected(victim, AFF_HASTE), a skill of that
@@ -180,12 +104,12 @@ def check_cheap_shot(ch: Living, victim: Living) -> None:
             handler_game.act("You grunt in pain as $n lands a particularly vicious kick!", ch, None, victim, merc.TO_VICT)
             handler_game.act("$N grunts in pain as $n lands a particularly vicious kick!", ch, None, victim, merc.TO_NOTVICT)
             dam = 125
-            add_wait_state(victim, merc.PULSE_VIOLENCE)
+            state.add_wait_state(victim, merc.PULSE_VIOLENCE)
         if spike_toed_boots(ch):
             dam = int(dam * 1.5)
         fight.damage(ch, victim, dam, "cheap shot", merc.DAM_PIERCE, True)
         state.improve(ch, "cheap shot", True, 1)
-        add_wait_state(victim, merc.PULSE_VIOLENCE)
+        state.add_wait_state(victim, merc.PULSE_VIOLENCE)
         return
     ch.send("You were unable to get a cheap shot in.\n")
     state.improve(ch, "cheap shot", False, 1)
@@ -201,7 +125,7 @@ def check_ground_control(ch: Living, victim: Living, chance: int, dam: int) -> N
     chance = c_div(chance, 3)
     chance -= game_utils.number_range(5, 15)
     chance = max(5, min(chance, 60))
-    if ch.level < skill_level(ch, "ground control"):
+    if ch.level < state.skill_level(ch, "ground control"):
         return
     if game_utils.number_percent() > chance:
         state.improve(ch, "ground control", False, 3)
@@ -212,14 +136,14 @@ def check_ground_control(ch: Living, victim: Living, chance: int, dam: int) -> N
     dam -= 10
     state.improve(ch, "ground control", True, 2)
     _fight().damage(ch, victim, dam, "ground control", merc.DAM_BASH, True)
-    wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+    state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
 
 
 def check_follow_through(ch: Living, victim: Living, dam: int) -> None:
     """KBK fight.c check_follow_through 7664-7693: a kick that follows."""
     state = _state()
     chance = state.skill(ch, "follow through")
-    if ch.level < skill_level(ch, "follow through"):
+    if ch.level < state.skill_level(ch, "follow through"):
         return
     chance = c_div(chance, 2)
     chance -= game_utils.number_range(0, 15)
@@ -240,7 +164,7 @@ def check_roll(ch: Living, victim: Living, dt: int | str) -> bool:
     """KBK fight.c check_roll 7836-7855: ``victim`` rolls out of a fall."""
     state = _state()
     chance = state.skill(victim, "roll")
-    if chance == 0 or victim.level < skill_level(victim, "roll"):
+    if chance == 0 or victim.level < state.skill_level(victim, "roll"):
         return False
     chance = c_div(chance * 4, 5)
     chance += victim.stat(merc.STAT_DEX)
@@ -257,7 +181,7 @@ def check_downstrike(ch: Living, victim: Living) -> None:
     at one who is down."""
     state = _state()
     chance = state.skill(ch, "downstrike")
-    if chance <= 10 or ch.level < skill_level(ch, "downstrike"):
+    if chance <= 10 or ch.level < state.skill_level(ch, "downstrike"):
         return
     chance = int(chance / 4.5)
     chance += drain(ch) + ch.level - victim.level - drain(victim)
@@ -300,14 +224,10 @@ def check_parting_blow(ch: Living, victim: Living) -> None:
     state.improve(victim, "parting blow", True, 1)  # as KBK: a success either way
 
 
-def affected_obj(obj: Items, name: str) -> bool:
-    """KBK is_affected_obj."""
-    return state_checks.affect_find(obj.affected, name) is not None
-
-
 def disarm(ch: Living, victim: Living) -> None:
     """KBK fight.c disarm 4990-5052: ``ch`` disarms ``victim``. A weapon
     that knows its owner (obj->owner) returns to it."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = _state()
     obj = victim.get_eq("main_hand") or state.second_weapon(victim)
     if obj is None:
@@ -321,7 +241,7 @@ def disarm(ch: Living, victim: Living) -> None:
         handler_game.act("$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT)
         return
     mine = ch.get_eq("main_hand")
-    if ch.is_affected("unholy affinity") and mine is not None and affected_obj(mine, "unholy bless"):
+    if ch.is_affected("unholy affinity") and mine is not None and handler.is_affected_obj(mine, "unholy bless"):
         handler_game.act("$n tries to disarm you, but you refuse to let go!", victim, None, ch, merc.TO_CHAR)
         handler_game.act("You try to disarm $n, but he won't let go of $s weapon!", victim, None, ch, merc.TO_VICT)
         handler_game.act("$N tries to disarm $n, but $n holds onto $s weapon!", victim, None, ch, merc.TO_NOTVICT)
@@ -345,6 +265,17 @@ def disarm(ch: Living, victim: Living) -> None:
             victim.put(obj)
 
 
+def victim_here(ch: Living, arg: str) -> Living | None:
+    """KBK get_char_room: no word finds no one."""
+    return ch.get_char_room(arg) if arg else None
+
+
+def strangers(ch: Living, victim: Living) -> bool:
+    """KBK's test before a victim yells: two players, one of them not yet
+    fighting."""
+    return ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None)
+
+
 def victim_of(ch: Living, arg: str) -> Living | None:
     """The common start of a KBK fight skill: no word, whom ``ch`` fights
     ("But you aren't fighting anyone!"); else the one of that name here
@@ -357,11 +288,6 @@ def victim_of(ch: Living, arg: str) -> Living | None:
     if victim is None:
         ch.send("They aren't here.\n")
     return victim
-
-
-def pc(ch: Living) -> Pc:
-    """``ch`` as a player (the caller has tested ch.is_pc)."""
-    return cast("Pc", ch)
 
 
 def check_fam(ch: Living, attack: str) -> bool:
@@ -414,7 +340,7 @@ def check_fam(ch: Living, attack: str) -> bool:
         handler_game.act("You dodge $N's %s and disappear into the trees momentarily." % attack, ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n dodges your %s and disappears into the trees." % attack, ch, None, victim, merc.TO_VICT)
         rom_fight.stop_fighting(ch, True)
-        fight._do(ch, "camouflage")
+        state.do(ch, "camouflage")
         if not victim.can_see(ch):
             weapon = ch.get_eq("main_hand")
             damroll = state.damroll(ch)
@@ -441,12 +367,6 @@ def str_todam(ch: Living) -> int:
     return STR_TODAM[max(0, min(ch.stat(merc.STAT_STR), len(STR_TODAM) - 1))]
 
 
-def learned(ch: Living, name: str) -> int:
-    """KBK ch->pcdata->learned[sn]: what a player has learned, its level
-    aside; a mob, 0 (KBK would read a mob's missing pcdata)."""
-    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else 0
-
-
 def check_chargeset(ch: Living, victim: Living) -> bool:
     """KBK extra.c check_chargeset 3628-3666: ``victim`` stops a charge on the
     tip of its polearm and strikes at 350%. As KBK, the level that counts is
@@ -454,7 +374,7 @@ def check_chargeset(ch: Living, victim: Living) -> bool:
     fight = _fight()
     state = _state()
     chance = state.skill(victim, "charge set")
-    if chance == 0 or victim.level < skill_level(ch, "charge set"):
+    if chance == 0 or victim.level < state.skill_level(ch, "charge set"):
         return False
     weapon = victim.get_eq("main_hand")
     if weapon is None or weapon.value[0] != "polearm":

@@ -49,11 +49,6 @@ QUIT_TAKES = 1231  # KBK act_comm.c 1876: this object never leaves with a player
 NEWBIE_HEALER = 2002  # healer.c 211: the training grounds' healer asks a quarter
 
 
-def _cabal(thing: Npc | Room) -> str:
-    """The cabal a mob or a room is of (KBK's section, sections.py); "": none."""
-    return cast("str", thing.packs["kbk"].cabal)
-
-
 # --- switches ------------------------------------------------------------------------------
 
 
@@ -95,6 +90,7 @@ def do_quit_new(ctx: api.CommandCtx) -> None:
     behind. Its name is not do_quit: the game's own quits (delete, a ghost's
     light) call ``ch.do_quit``, which stays the engine's, as KBK's call
     do_quit_new with autoq, which asks nothing."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -114,11 +110,10 @@ def do_quit_new(ctx: api.CommandCtx) -> None:
     for name in ("channel", "fortitude"):
         if state_checks.is_affected(ch, name):
             ch.affect_strip(name)
-    cabal = _cabal(room)
+    cabal = cabals.of(room)
     if not room.room_flags & RoomFlag.LAW and not cabal and not state_checks.IS_IMMORTAL(ch):
         ch.send("You don't feel safe enough to quit here.\n")
         return
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     if cabal and not state_checks.IS_IMMORTAL(ch) and cabal != cabals.of(ch):
         ch.send("You can't quit out in an enemy Cabal!\n")
         return
@@ -174,6 +169,7 @@ def _leave(ch: Pc) -> None:
 @api.command("save", pos=merc.POS_DEAD, override=True)
 def do_save(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 1943-1961."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -181,7 +177,7 @@ def do_save(ctx: api.CommandCtx) -> None:
         ch.send("You are dead; you cannot be saved.\n")
         return
     ch.send("Saving. Remember that KBK has automatic saving.\n")
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     cast("Pc", ch).save(force=True)  # Pc: is_npc() above
 
 
@@ -207,6 +203,9 @@ BLESSINGS = (
 def do_heal(ctx: api.CommandCtx) -> None:
     """KBK healer.c 38-243: prices in gold, and restoration. One may name
     the object that remove curse is for."""
+    state = api.pack_module("kbk/lib/state.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     room = cast("Room", ch.in_room)  # Room: KBK reads ch->in_room
     mob = next(
@@ -220,7 +219,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
         ch.send("The healer must be awake to heal you.\n")
         return
     argument, arg = game_utils.read_word(ctx.arg)
-    own = _cabal(cast("Npc", mob))  # Npc: a healer is a mob (is_npc() above)
+    own = cabals.of(cast("Npc", mob))  # Npc: a healer is a mob (is_npc() above)
     friend = bool(own) and own == api.pack_module("kbk/lib/cabals_helpers.py").of(ch)
     if own and not friend:
         mob.do_say("I do not heal intruders in my cabal!")
@@ -276,7 +275,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
     if cost > ch.gold:
         mob.do_say("I'm afraid you don't have enough gold for that.")
         return
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state.wait_state(ch, merc.PULSE_VIOLENCE)
     ch.gold -= min(ch.gold, cost)  # KBK handler.c deduct_cost: gold only
     handler_game.act("$n closes $s eyes for a moment and nods at $N.", mob, None, ch, merc.TO_NOTVICT)
     handler_game.act("$n closes $s eyes for a moment and nods at you.", mob, None, ch, merc.TO_VICT)
@@ -286,40 +285,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
         ch.send("A warm glow passes through you.\n")
         return
     cast("SpellFun", fun)(spell, mob.level, mob, ch, merc.TARGET_CHAR)  # SpellFun: tested above
-    _visible(ch)
-
-
-def _visible(ch: Living) -> None:
-    """KBK act_move.c do_visible 2378-2387: out of every way of hiding."""
-    if state_checks.is_affected(ch, "earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
-    camouflage = api.flag(api.AffectFlag, "camouflage", 1 << 30)
-    if ch.affected_by & camouflage:
-        ch.affected_by &= ~camouflage
-        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out from your cover.\n")
-    if ch.affected_by & AffectFlag.HIDE:
-        ch.affected_by &= ~AffectFlag.HIDE
-        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out of the shadows.\n")
-    if ch.affected_by & AffectFlag.INVISIBLE:
-        ch.affect_strip("invis")
-        ch.affect_strip("mass invis")
-        ch.affected_by &= ~AffectFlag.INVISIBLE
-        handler_game.act("$n fades into existence.\n", ch, None, None, merc.TO_ROOM)
-        ch.send("You fade into existence.\n")
-    if ch.race.name not in ("elf", "svirfnebli", "dark-elf") and ch.affected_by & AffectFlag.SNEAK:  # KBK's races 3, 4 and 5
-        ch.affect_strip("sneak")
-        ch.affected_by &= ~AffectFlag.SNEAK
-        ch.send("You trample around loudly again.\n")
-    if state_checks.is_affected(ch, "duo dimension"):
-        ch.affect_strip("duo dimension")
-        handler_game.act("$n pops back into existence.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step back into three dimensions.\n")
-        state_checks.WAIT_STATE(ch, 2)
+    world.visible(ch)
 
 
 # --- notes ---------------------------------------------------------------------------------
@@ -399,4 +365,3 @@ def do_renam(ctx: api.CommandCtx) -> None:
     """KBK comm.c 3379-3389."""
     ctx.ch.send("If you want to RENAME an existing player your must type rename in full.\n")
     ctx.ch.send("rename <current name> <new name>\n")
-

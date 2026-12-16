@@ -10,6 +10,7 @@ import pytest
 from helpers import run
 
 from rom24 import (
+    api,
     comm,
     const,
     handler_game,
@@ -20,7 +21,6 @@ from rom24 import (
     nanny,
     object_creator,
     pyom,
-    registry,
     settings,
     update,
 )
@@ -283,9 +283,9 @@ def test_a_login_sees_to_skills_and_takes_cabal_items(players, monkeypatch):
 
 def test_a_login_owns_its_rot(players):
     """comm.c 2427-2455."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = players("Kbkrotten")
-    progs = registry.module_of("kbk/lib/progs_helpers.py")
-    progs.affect(ch, "rot", level=30, duration=5, location=merc.APPLY_CON, modifier=-2, owner="Someoneelse")
+    ch.affect_add(handler.init_affect("rot", 30, 5, location=merc.APPLY_CON, modifier=-2, owner="Someoneelse"))
     hooks.logged_in(ch)
     [rot] = [af for af in ch.affected if af.type == "rot"]
     assert (rot.level, rot.duration, rot.modifier, rot.packs["kbk"].owner_name, rot.packs["kbk"].aftype) == (30, 5, -2, "Kbkrotten", 3)

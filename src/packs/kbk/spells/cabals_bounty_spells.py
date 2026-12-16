@@ -11,7 +11,6 @@ from rom24 import api, fight, game_utils, handler_ch, handler_game, handler_magi
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
-    import types
 
     from rom24.handler_room import Room
     from rom24.living import Living
@@ -24,19 +23,6 @@ MOB_VNUM_ASSASSIN_MERCENARY, MOB_VNUM_SHAMAN_MERCENARY = 8807, 8808
 def _ranks() -> tuple[int, ...]:
     """bounty_table's credits_required (hooks/cabals_bounty.py)."""
     return tuple(cast("int", rank.credits_required) for rank in api.pack_module("kbk/hooks/cabals_bounty.py").BOUNTY_TABLE)
-
-
-def _helpers() -> types.ModuleType:
-    return api.pack_module("kbk/lib/spells_magicB_helpers.py")
-
-
-def _ghost(ch: Living) -> bool:
-    """A ghost has no part in the cabals: it is told so."""
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    if cabals.is_ghost(ch):
-        ch.send(cabals.GHOST_REFUSAL + "\n")
-        return True
-    return False
 
 
 @api.spell(
@@ -56,11 +42,13 @@ def spell_hire_mercenary(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_hire_mercenary 305-370. KBK makes the mercenary
     before it counts the gold (create_mobile draws); one that is not paid
     for is taken out of the game here, where KBK leaves it nowhere."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
-    if state.cabal_down(ch, "bounty", True) or ch.is_npc():
+    if cabals.cabal_down(ch, "bounty", True) or ch.is_npc():
         return
     if ch.is_affected(ctx.sn):
         ch.send("You cannot hire another mercenary yet.\n")
@@ -115,9 +103,9 @@ def spell_hire_mercenary(ctx: api.SpellCtx) -> None:
     if merc_vnum != MOB_VNUM_SHAMAN_MERCENARY:
         hired.leader = ch.instance_id
     hired.affected_by |= AffectFlag.CHARM
-    api.pack_module("kbk/lib/specials_helpers.py").do(hired, "gtell", "Reporting for duty.")
+    state.do(hired, "gtell", "Reporting for duty.")
     ch.affect_add(
-        _helpers().affect(
+        handler.init_affect(
             ctx.sn, level, 50, aftype=state.AFT_POWER, msg="unable to hire another mercenary"
         )
     )
@@ -138,20 +126,22 @@ def spell_hire_mercenary(ctx: api.SpellCtx) -> None:
 )
 def spell_hunters_strength(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_hunters_strength 372-392."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.is_affected(ctx.sn) or ch.is_npc():
         ch.send("You already have the enhanced strength of a hunter.\n")
         return
     duration = ch.get_skill(ctx.sn) - 60
     ch.affect_add(
-        _helpers().affect(ctx.sn, level, duration, location=merc.APPLY_STR, modifier=5, aftype=state.AFT_POWER)
+        handler.init_affect(ctx.sn, level, duration, location=merc.APPLY_STR, modifier=5, aftype=state.AFT_POWER)
     )
     damroll = 10 + cast("int", state.char(ch).bounty_credits) // 40
     ch.affect_add(
-        _helpers().affect(ctx.sn, level, duration, location=merc.APPLY_DAMROLL, modifier=damroll, aftype=state.AFT_POWER)
+        handler.init_affect(ctx.sn, level, duration, location=merc.APPLY_DAMROLL, modifier=damroll, aftype=state.AFT_POWER)
     )
     ch.send("You feel your body surge with the newfound strength of a hunter seeking his prey!\n")
     handler_game.act("$n seems to move with a newfound strength and agility.", ch, None, None, merc.TO_ROOM)
@@ -172,11 +162,13 @@ def spell_hunters_strength(ctx: api.SpellCtx) -> None:
 )
 def spell_web(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_web 394-423 (the hunter rank's)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if fight.is_safe(ch, victim):
         return
@@ -193,7 +185,7 @@ def spell_web(ctx: api.SpellCtx) -> None:
     modifier = -game_utils.number_range(7, 15)
     if not victim.is_affected(ctx.sn):
         victim.affect_add(
-            _helpers().affect(ctx.sn, level, 3, location=merc.APPLY_DEX, modifier=modifier, aftype=state.AFT_MALADY)
+            handler.init_affect(ctx.sn, level, 3, location=merc.APPLY_DEX, modifier=modifier, aftype=state.AFT_MALADY)
         )
 
 
@@ -212,11 +204,12 @@ def spell_web(ctx: api.SpellCtx) -> None:
 )
 def spell_informant(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_informant 425-446."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
-    if state.cabal_down(ch, "bounty", True):
+    if cabals.cabal_down(ch, "bounty", True):
         return
     target_name = handler_magic.target_name
     victim = ch.get_char_world(target_name) if target_name else None
@@ -252,15 +245,17 @@ def spell_informant(ctx: api.SpellCtx) -> None:
 )
 def spell_hunters_vision(ctx: api.SpellCtx) -> None:
     """KBK bounty.c spell_hunters_vision 448-465 (the master rank's)."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if _ghost(ch):
+    if cabals.ghost_refused(ch):
         return
     if ch.is_affected(ctx.sn):
         ch.send("You already see with the guile of a predator.\n")
         return
     ch.affect_add(
-        _helpers().affect(
+        handler.init_affect(
             ctx.sn,
             level,
             10,

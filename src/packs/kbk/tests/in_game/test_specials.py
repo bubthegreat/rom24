@@ -77,7 +77,7 @@ def casts(monkeypatch):
 def yells(monkeypatch):
     """The yells that the game makes (do_myell), as (who, text)."""
     heard = []
-    monkeypatch.setattr(helpers(), "myell", lambda ch, text: heard.append((ch, text)))
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: heard.append((ch, text)))
     return heard
 
 
@@ -106,9 +106,9 @@ def specs(monkeypatch):
 def done(monkeypatch):
     """What the specials have mobs do (do_x), say and yell, as (kind, who, text)."""
     seen = []
-    monkeypatch.setattr(helpers(), "do", lambda ch, command, argument="": seen.append((command, ch, argument)))
+    monkeypatch.setattr(api.pack_module("kbk/lib/state.py"), "do", lambda ch, command, argument="": seen.append((command, ch, argument)))
     monkeypatch.setattr(helpers(), "say", lambda ch, text: seen.append(("say", ch, text)))
-    monkeypatch.setattr(helpers(), "myell", lambda ch, text: seen.append(("myell", ch, text)))
+    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: seen.append(("myell", ch, text)))
     return seen
 
 
@@ -157,8 +157,8 @@ def alone(ch, mob, spec_name):
     newest arrival (the first of the room's people)."""
     room = next(r for r in instance.rooms.values() if not r.people and r.vnum > 3000)
     it = mob(ch, spec_name)
-    helpers().move_to(it, room)
-    helpers().move_to(ch, room)
+    kstate().move(it, room)
+    kstate().move(ch, room)
     fight_each_other(ch, it)
     return it
 
@@ -426,7 +426,7 @@ def test_goodie_slays_the_saintly(players, mob, monkeypatch):
     it = mob(ch, "spec_goodie")
     fight_each_other(ch, it)
     died = []
-    monkeypatch.setattr(helpers(), "raw_kill", lambda killer, victim: died.append((killer, victim)))
+    monkeypatch.setattr(api.pack_module("kbk/lib/fight.py"), "raw_kill", lambda killer, victim: died.append((killer, victim)))
     ch.alignment = 999
     assert spec("spec_goodie")(it) is True and died == []
     ch.alignment = 1000
@@ -531,10 +531,11 @@ def test_agamemnon_pincers(players, mob, no_blows, done, monkeypatch):
 
 
 def test_meph_burns_away_fire_shields_and_casts(players, mob, no_blows, casts, done, monkeypatch):
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = players("Spmeph")
     it = mob(ch, "spec_meph")
     fight_each_other(ch, it)
-    helpers().affect(ch, "fireshield", level=50, duration=5)
+    ch.affect_add(handler.init_affect("fireshield", 50, 5))
     seen = casts("spire of flames")
     rolls(monkeypatch, 2)
     assert spec("spec_meph")(it) is True
@@ -559,7 +560,7 @@ def test_obsidian_prince_counts_down_and_kills(players, mob, done, monkeypatch):
     ch = players("Spprince")
     it = alone(ch, mob, "spec_obsidian_prince")
     died = []
-    monkeypatch.setattr(helpers(), "raw_kill", lambda killer, victim: died.append(victim))
+    monkeypatch.setattr(api.pack_module("kbk/lib/fight.py"), "raw_kill", lambda killer, victim: died.append(victim))
     monkeypatch.setitem(fighters().TIMER, "obsidian prince", 46)
     assert spec("spec_obsidian_prince")(it) is True
     assert done == [("say", it, "The time of my ascension approaches!")]
@@ -803,7 +804,7 @@ def test_darokin_summons_the_one_it_fought(players, mob, yells, monkeypatch, sai
     ch = players("Spcdaro")
     it = mob(ch, "spec_darokin")
     here = it.in_room
-    helpers().move_to(ch, _other_room(here))
+    kstate().move(ch, _other_room(here))
     kstate().char(it).last_fought = ch.instance_id
     pin_range(monkeypatch, lambda low, high: 7 if high == 8 else 100)
     assert spec("spec_darokin")(it) is True
@@ -835,7 +836,7 @@ def test_bane_casts_or_calls_a_slayer(players, mob, casts, monkeypatch, said):
     pin_range(monkeypatch, lambda low, high: 60)
     assert spec("spec_bane")(it) is True
     assert "a dark figure materialises beside" in said(ch)
-    slayer = next(v for v in helpers().people(it.in_room) if v.is_npc() and v.vnum == SLAYER)
+    slayer = next(v for v in kstate().people(it.in_room) if v.is_npc() and v.vnum == SLAYER)
     assert slayer.master == it.instance_id and slayer.affected_by & AffectFlag.CHARM
     assert spec("spec_bane")(it) is False  # one slayer is enough
 
@@ -871,7 +872,7 @@ def test_beholder_turns_three_eyes(players, mob, casts, monkeypatch, said):
     bits = iter([0, 2, 0, 7])
     pin_bits(monkeypatch, lambda width: next(bits))
     assert spec("spec_beholder")(it) is True
-    first, second = (v for v in helpers().people(it.in_room) if v in (ch, other))
+    first, second = (v for v in kstate().people(it.in_room) if v in (ch, other))
     assert seen == [
         ("blindness", "blindness", 50, it, first),
         ("harm", "blindness", 50, it, second),  # KBK tells it the first eye's sn

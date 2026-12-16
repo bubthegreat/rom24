@@ -25,8 +25,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.miniboa.telnet import TelnetClient
 
-CABAL_LEADER = 5  # KBK merc.h 768: pc_data induct
-EMPIRE_EMPEROR = 5  # KBK merc.h 764: pc_data empire
 PK_KILLS = PK_KILLED = 0  # KBK merc.h 2017, 2022
 # KBK act_wiz.c 250-254 pos_table: a position's word, at its number.
 POS_WORDS = ("dead", "mortal", "incap", "stun", "sleep", "rest", "sit", "fight", "stand")
@@ -62,12 +60,6 @@ def _wiz() -> types.ModuleType:
     return api.pack_module("kbk/lib/wiz_helpers.py")
 
 
-def _starts(word: str, text: str) -> bool:
-    """KBK ``!str_prefix(word, text)``: ``word`` starts ``text``, case aside.
-    An empty word starts every text."""
-    return text.lower().startswith(word.lower())
-
-
 # --- leader, leaderpeek ---------------------------------------------------------------------
 
 
@@ -75,6 +67,7 @@ def _starts(word: str, text: str) -> bool:
 def do_leader(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 193-248: give a player the power to induct into a
     cabal (pc_data induct CABAL_LEADER), or take it back."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     if ch.level < 54 or ch.is_npc():
         ch.send("Huh?\n")
@@ -92,7 +85,7 @@ def do_leader(ctx: api.CommandCtx) -> None:
         return
     held = _state().char(victim)
     # KBK passes add_history a line that ends in "\n\r" and adds another.
-    if held.induct == CABAL_LEADER:
+    if held.induct == cabals.CABAL_LEADER:
         victim.send("Your power to INDUCT has been taken away!\n")
         ch.send("You have taken away %s's power to induct.\n" % victim.name)
         held.induct = 0
@@ -100,7 +93,7 @@ def do_leader(ctx: api.CommandCtx) -> None:
     else:
         victim.send("You have been given the power to INDUCT!\n")
         ch.send("You have given %s the power to induct.\n" % victim.name)
-        held.induct = CABAL_LEADER
+        held.induct = cabals.CABAL_LEADER
         line = "AUTO: Made cabal leader by %s.\n" % _state().original_name(ch)
     if not victim.is_immortal():
         _wiz().add_history(None, victim, line)
@@ -111,13 +104,14 @@ def do_leaderpeek(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 727-807: a cabal's leader (or the emperor, or an
     immortal) sees what one of the cabal in the room knows best, its record
     of kills, its alignment and ethos, and its hours."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg1 = ctx.word()
     if ch.is_npc():
         return
     state = _state()
     mine = state.char(ch)
-    if ch.level < 56 and mine.induct != CABAL_LEADER and mine.empire != EMPIRE_EMPEROR:
+    if ch.level < 56 and mine.induct != cabals.CABAL_LEADER and mine.empire != cabals.EMPIRE_EMPEROR:
         ch.send("Huh?\n")
         return
     victim = ch.get_char_room(arg1)
@@ -334,7 +328,7 @@ def do_lagout(ctx: api.CommandCtx) -> None:
     victim = ch.get_char_world(arg)
     if victim is None:
         return
-    api.pack_module("kbk/lib/skills_fight_helpers.py").wait_state(victim, 24)
+    _state().wait_state(victim, 24)
 
 
 @api.command("clearreply", pos=merc.POS_DEAD, level=54)
@@ -366,6 +360,7 @@ def do_clearreply(ctx: api.CommandCtx) -> None:
 @api.command("empower", pos=merc.POS_DEAD, level=merc.L5, log=merc.LOG_ALWAYS)
 def do_empower(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 7177-7243: set or take away a player's PLR_EMPOWERED."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     arg, arg2 = ctx.word(), ctx.word()
     if not arg or not arg2:
@@ -376,7 +371,7 @@ def do_empower(ctx: api.CommandCtx) -> None:
         ch.send("They aren't here.\n")
         return
     empowered = _state().flag(PlrFlag, "empowered")
-    if _starts(arg2, "no"):
+    if extra.prefix(arg2, "no"):
         if not victim.act & empowered:
             ch.send("They are not empowered in the first place.\n")
             return
@@ -385,7 +380,7 @@ def do_empower(ctx: api.CommandCtx) -> None:
         ch.send("OK.\n")
         handler_game.wiznet("$N revokes %s's empowerment." % victim.name, ch, None, WizFlag.PENALTIES, 0, 0)
         _wiz().add_history(None, victim, "AUTO: Unempowered by %s.\n" % ch.name)
-    elif _starts(arg2, "yes"):
+    elif extra.prefix(arg2, "yes"):
         if victim.act & empowered:
             ch.send("They are already empowered.\n")
             return
@@ -487,6 +482,7 @@ def _worn(victim: Living, slot: str) -> Items | None:
 def do_smite(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 263-439: an immortal's wrath takes a share of one's
     life, mana and moves, may knock one down and blow away a thing worn."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     arg1, arg2, arg3, arg4, arg5, arg6 = (ctx.word() for _ in range(6))
     if ch.is_npc():
@@ -531,7 +527,7 @@ def do_smite(ctx: api.CommandCtx) -> None:
     if hp_percent > 75 and victim.hit > victim.max_hit // 4:
         victim.send("That really did HURT!\n")
     for word, slot in EQ_WORDS:
-        if _starts(word, arg6):
+        if extra.prefix(word, arg6):
             item = _worn(victim, slot)
             if item is not None:
                 handler_game.act("$n's %s is blown away!" % item.short_descr, victim, None, None, merc.TO_ROOM)
@@ -540,7 +536,7 @@ def do_smite(ctx: api.CommandCtx) -> None:
                 cast("Room", victim.in_room).put(item)
             break
     for pos, word in enumerate(POS_WORDS):
-        if _starts(word, arg5):
+        if extra.prefix(word, arg5):
             victim.position = pos
             if victim.position == merc.POS_FIGHTING:
                 victim.position = merc.POS_STANDING

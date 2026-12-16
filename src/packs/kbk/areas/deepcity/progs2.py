@@ -21,13 +21,8 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
-def _affect(ch: Living, sn: str, **fields: object) -> None:
-    """KBK init_affect and affect_to_char (lib/progs2_helpers.py affect)."""
-    api.pack_module("kbk/lib/progs2_helpers.py").affect(ch, sn, **fields)
-
-
 def _rager(ch: Living) -> bool:
-    return bool(api.pack_module("kbk/lib/progs2_helpers.py").cabal(ch) == "rager")
+    return bool(api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager")
 
 
 @api.on_fight(obj=EMBRACE)
@@ -44,12 +39,13 @@ def fight_prog_cloak_embrace(ctx: Ctx) -> None:
 @api.on_wear(DISPLACEMENT)
 def wear_prog_cloak_displacement(ctx: Ctx) -> None:
     """KBK iprog.c 3987-4012: displacement while it is worn."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = cast("Living", ctx.actor)
     if _rager(ch) or ch.is_affected("displacement"):
         return
     act("Your bodily form begins to flicker.", ch, None, None, merc.TO_CHAR)
     act("$n's bodily form begins to flicker.", ch, None, None, merc.TO_ROOM)
-    _affect(ch, "displacement", duration=-1, level=ch.level, name="displacement")
+    ch.affect_add(handler.init_affect("displacement", ch.level, -1, name="displacement"))
 
 
 @api.on_remove(DISPLACEMENT)

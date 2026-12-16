@@ -48,15 +48,6 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
-def _affect(ch: Living, sn: str, **fields: object) -> None:
-    """KBK init_affect and affect_to_char (lib/progs2_helpers.py affect)."""
-    api.pack_module("kbk/lib/progs2_helpers.py").affect(ch, sn, **fields)
-
-
-def _learn(ch: Living, name: str, value: int) -> None:
-    api.pack_module("kbk/lib/progs2_helpers.py").learn(ch, name, value)
-
-
 def _who(ctx: Ctx) -> tuple[Living, Items]:
     return cast("Living", ctx.actor), cast("Items", ctx.obj)
 
@@ -68,12 +59,12 @@ def _teacher(skill: str, worn: str, taken_off: str) -> tuple[Callable[[Ctx], Non
     def wear(ctx: Ctx) -> None:
         ch = cast("Living", ctx.actor)
         act(worn, ch, None, None, merc.TO_CHAR)
-        _learn(ch, skill, 100)
+        api.pack_module("kbk/lib/state.py").learn(ch, skill, 100)
 
     def remove(ctx: Ctx) -> None:
         ch = cast("Living", ctx.actor)
         act(taken_off, ch, None, None, merc.TO_CHAR)
-        _learn(ch, skill, -2)
+        api.pack_module("kbk/lib/state.py").learn(ch, skill, -2)
 
     return wear, remove
 
@@ -87,6 +78,8 @@ for _vnum, _skill, _worn, _off in TEACHERS:
 @api.on_invoke(ANKH)
 def invoke_prog_quest_reward_channeler_ankh(ctx: Ctx) -> None:
     """KBK iprog.c 3777-3798: displacement for ten hours."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj = _who(ctx)
     if ch.fighting is not None:
         ch.send("You are fighting, you can't invoke this now!\n")
@@ -94,9 +87,10 @@ def invoke_prog_quest_reward_channeler_ankh(ctx: Ctx) -> None:
     if ch.is_affected("displacement"):
         ch.send("You are already masking your location.\n")
         return
-    _affect(
-        ch, "displacement", aftype=_kbk().AFT_POWER, duration=10, level=55,
-        shown="grants a chance to completely avoid attacks",
+    ch.affect_add(
+        handler.init_affect(
+            "displacement", 55, 10, aftype=state.AFT_POWER, msg="grants a chance to completely avoid attacks",
+        )
     )
     act("You hold $p into the air and invoke its magic!", ch, obj, None, merc.TO_CHAR)
     act("You feel a strange sensation as you pass between two dimensions, displacing yourself.", ch, None, None, merc.TO_CHAR)
@@ -108,6 +102,8 @@ def invoke_prog_quest_reward_channeler_ankh(ctx: Ctx) -> None:
 def pulse_prog_quest_reward_thief_robe(ctx: Ctx) -> None:
     """KBK iprog.c 3695-3733: at each tick, the shroud eats faerie dust,
     and feeds its hidden wearer on the shadows."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj = ctx.actor, cast("Items", ctx.obj)
     if ch is None or ch.is_npc() or not _kbk().is_worn(obj) or ctx.arg != "tick":
         return
@@ -118,7 +114,11 @@ def pulse_prog_quest_reward_thief_robe(ctx: Ctx) -> None:
     if ch.is_affected(api.AffectFlag.HIDE) and not ch.is_affected("shadowfeed") and game_utils.number_percent() < 20:
         act("$p feeds upon the darkness of the shadows, strengthening you.", ch, obj, None, merc.TO_CHAR)
         for location, modifier in ((merc.APPLY_DAMROLL, 5), (merc.APPLY_HITROLL, 35)):
-            _affect(ch, "shadowfeed", aftype=_kbk().AFT_POWER, duration=3, location=location, modifier=modifier)
+            ch.affect_add(
+                handler.init_affect(
+                    "shadowfeed", duration=3, location=location, modifier=modifier, aftype=state.AFT_POWER,
+                )
+            )
         if game_utils.number_percent() < 50 and ch.hit < ch.max_hit:
             ch.send("You feel healed as the shadows wash over you.\n")
             ch.hit += (ch.max_hit - ch.hit) // 4
@@ -128,6 +128,8 @@ def pulse_prog_quest_reward_thief_robe(ctx: Ctx) -> None:
 def invoke_prog_quest_reward_healer_statue(ctx: Ctx) -> None:
     """KBK iprog.c 3898-3932: a bolt takes its holder, stunned, to the gods'
     sanctum; not again for sixty hours."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj = _who(ctx)
     if ch.is_affected("sacrifice"):
         ch.send("The gods will not yet grant you shelter.\n")
@@ -138,11 +140,13 @@ def invoke_prog_quest_reward_healer_statue(ctx: Ctx) -> None:
     act("$n is struck by a bolt of lightning and disappears in a puff of smoke!", ch, obj, None, merc.TO_ROOM)
     if ch.fighting is not None:
         fight.stop_fighting(ch, True)
-    _kbk().move(ch, _kbk().room(ROOM_VNUM_STATUE_SACRIFICE))
+    state.move(ch, state.room(ROOM_VNUM_STATUE_SACRIFICE))
     act("Your sacrifice delivers you into the sanctum of the gods, but has taken its toll.", ch, None, None, merc.TO_CHAR)
     act("$n arrives and collapses in shock.", ch, None, None, merc.TO_ROOM)
-    _affect(
-        ch, "sacrifice", aftype=_kbk().AFT_POWER, duration=60, shown="unable to invoke the power of Sacrifice",
+    ch.affect_add(
+        handler.init_affect(
+            "sacrifice", duration=60, aftype=state.AFT_POWER, msg="unable to invoke the power of Sacrifice",
+        )
     )
     ch.hit, ch.mana, ch.move = -2, -100, -100
     ch.position = merc.POS_STUNNED
@@ -202,10 +206,13 @@ def invoke_prog_charm_ivory_knowledge(ctx: Ctx) -> None:
 @api.on_invoke(EARTHEN)
 def invoke_prog_charm_earthen_vitality(ctx: Ctx) -> None:
     """KBK iprog.c 4123-4142: 15% more hit points until death."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj = _who(ctx)
-    _affect(
-        ch, "vitality", aftype=_kbk().AFT_SKILL, location=merc.APPLY_HIT, duration=-1,
-        modifier=int(ch.max_hit * 0.15), level=ch.level,
+    ch.affect_add(
+        handler.init_affect(
+            "vitality", ch.level, -1, location=merc.APPLY_HIT, modifier=int(ch.max_hit * 0.15), aftype=state.AFT_SKILL,
+        )
     )
     ch.send("You will be more healthy until your next death.\n")
     act("$p explodes into tiny fragments of clay.", ch, obj, None, merc.TO_CHAR)
@@ -215,9 +222,11 @@ def invoke_prog_charm_earthen_vitality(ctx: Ctx) -> None:
 @api.on_invoke(DRAGONBONE)
 def invoke_prog_charm_dragonbone_strength(ctx: Ctx) -> None:
     """KBK iprog.c 4144-4164: dragon might until death."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj = _who(ctx)
-    _affect(
-        ch, "dragon might", aftype=_kbk().AFT_SKILL, duration=-1, level=ch.level, shown="grants invariable strength",
+    ch.affect_add(
+        handler.init_affect("dragon might", ch.level, -1, aftype=state.AFT_SKILL, msg="grants invariable strength")
     )
     ch.send("The might of the dragon-kind strengthens your arms.\n")
     act("$p explodes into tiny fragments of dragonbone.", ch, obj, None, merc.TO_CHAR)
@@ -233,6 +242,7 @@ def _hunted(mob: Npc) -> Living | None:
 def pulse_prog_sequestered(ctx: Ctx) -> None:
     """KBK mprog.c 968-1006: a sequestered demon follows its quarry and
     strikes; with none, or once its quarry is a ghost, it fades."""
+    state = api.pack_module("kbk/lib/state.py")
     mob = cast("Npc", ctx.mob)
     victim = _hunted(mob)
     if victim is None or mob.in_room is None or victim.in_room is None:
@@ -241,7 +251,7 @@ def pulse_prog_sequestered(ctx: Ctx) -> None:
         return
     if mob.position < merc.POS_STANDING:
         mob.position = merc.POS_STANDING
-    if _kbk().is_ghost(victim):
+    if state.is_ghost(victim):
         act("Having finished it's task, $n fades into the gloom.", mob, None, None, merc.TO_ALL)
         mob.extract(True)
         return
@@ -251,13 +261,16 @@ def pulse_prog_sequestered(ctx: Ctx) -> None:
         fight.stop_fighting(mob, True)
     if victim.in_room.vnum != mob.in_room.vnum:
         act("$n disappears in a flash of black light.", mob, None, None, merc.TO_ALL)
-        _kbk().move(mob, victim.in_room)
+        state.move(mob, victim.in_room)
         act("$n appears in a flash of black light.", mob, None, None, merc.TO_ALL)
     fight.multi_hit(mob, victim, merc.TYPE_UNDEFINED)
 
 
 def fight_prog_sequestered(ctx: Ctx) -> None:
     """KBK mprog.c 1008-1054: each demon's own attack."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     mob = cast("Npc", ctx.mob)
     if game_utils.number_percent() > 50:
         return
@@ -273,10 +286,10 @@ def fight_prog_sequestered(ctx: Ctx) -> None:
             "savage clawing",
         )
     elif mob.vnum == APPARITION:
-        _kbk().spell("vampiric touch", 70, mob, ch, merc.TARGET_CHAR)
+        magic.cast_spell("vampiric touch", 70, mob, ch, merc.TARGET_CHAR)
     elif mob.vnum == DEVIL:
         if not ch.is_affected("hold person") and not handler_magic.saves_spell(60, ch, merc.DAM_OTHER):
-            _affect(ch, "hold person", aftype=_kbk().AFT_MALADY, duration=0, level=ch.level)
+            ch.affect_add(handler.init_affect("hold person", ch.level, 0, aftype=state.AFT_MALADY))
             ch.send("Your muscles stop responding as the terror of the Abyss strikes you!\n")
             act("$n suddenly stiffens up, $s face the only sign of the terrors $e faces.", ch, None, None, merc.TO_ROOM)
 

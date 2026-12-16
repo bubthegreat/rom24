@@ -29,11 +29,6 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
 
 
-def _prefix(word: str, argument: str) -> bool:
-    """KBK !str_prefix(word, argument): ``word`` begins ``argument``."""
-    return argument.lower().startswith(word)
-
-
 # --- serpent strike -------------------------------------------------------------------------
 
 
@@ -44,10 +39,9 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
     takes nothing; that is kept. A miss is a blow of 0%."""
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "serpent strike")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "serpent strike"):
+    if chance == 0 or ch.level < state.skill_level(ch, "serpent strike"):
         ch.send("You don't know how to move with the speed of a serpent.\n")
         return
     victim = ch.fighting
@@ -62,7 +56,7 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
     beats = const.skill_table["serpent strike"].beats
     if game_utils.number_percent() < chance:
         state.improve(ch, "serpent strike", True, 1)
-        helpers.wait_state(ch, beats)
+        state.wait_state(ch, beats)
         handler_game.act("$n strikes forward suddenly, piercing through your defenses!", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n strikes forward suddenly, piercing through $N's defenses!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("With the speed of an Anaconda, you penetrate $N's defenses!", ch, None, victim, merc.TO_CHAR)
@@ -95,7 +89,7 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
         victim.affect_add(venom)
         return
     state.improve(ch, "serpent strike", False, 1)
-    helpers.wait_state(ch, beats)
+    state.wait_state(ch, beats)
     handler_game.act("$n strikes forward suddenly, but cannot penetrate your defenses!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n strikes forward suddenly, but cannot penetrate through $N's defenses!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("Your serpent strike is blocked by $N's defenses!", ch, None, victim, merc.TO_CHAR)
@@ -139,25 +133,26 @@ def do_clearbrush(ctx: api.CommandCtx) -> None:
     again), and the ranger rests a twelfth of its level in hours. KBK's
     test for up and down comes after the one that takes only n, e, s and
     w, so it is never reached."""
-    fight = api.pack_module("kbk/lib/fight.py")
+    world = api.pack_module("kbk/lib/sys_world.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch = ctx.ch
     argument = ctx.rest
     if ch.is_affected("clear brush"):
         ch.send("You don't have the energy to clear more brush right now.\n")
         return
-    if raffects.is_affected_room(ch.in_room, "clear brush"):
+    if raffects.room_affected(ch.in_room, "clear brush"):
         ch.send("The brush here is too thin to clear.\n")
         return
-    if not fight.in_wilderness(ch):
+    if not world.in_wilderness(ch):
         ch.send("You must be in the wilderness to clear brush.\n")
         return
-    if not argument or not any(_prefix(word, argument) for word in "nesw"):
+    if not argument or not any(extra.prefix(word, argument) for word in "nesw"):
         ch.send("Invalid direction.\n")
         return
     door = merc.DIR_NORTH
     for word, number in (("e", merc.DIR_EAST), ("n", merc.DIR_NORTH), ("s", merc.DIR_SOUTH), ("w", merc.DIR_WEST)):
-        if _prefix(word, argument):
+        if extra.prefix(word, argument):
             door = number
     room = cast("Room", ch.in_room)  # Room: one who acts is somewhere
     if room.exit[door]:
@@ -195,27 +190,28 @@ def do_dragsnare(ctx: api.CommandCtx) -> None:
     wait. Who walks in next is pulled to its maker (hooks/room_affects.py
     arrived). KBK asks for no skill; only n, s, e and w pass its test of the
     direction."""
-    fight = api.pack_module("kbk/lib/fight.py")
+    world = api.pack_module("kbk/lib/sys_world.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     ch = ctx.ch
     argument = ctx.rest
     room = cast("Room", ch.in_room)  # Room: one who acts is somewhere
-    if not fight.in_wilderness(ch):
+    if not world.in_wilderness(ch):
         ch.send("You must be in the wilds to set a dragging snare.\n")
         return
     if ch.is_affected("drag snare"):
         ch.send("You already have a snare waiting for someone!\n")
         return
-    if raffects.is_affected_room(room, "drag snare"):
+    if raffects.room_affected(room, "drag snare"):
         ch.send("This room can't be prepared for a dragsnare right now.\n")
         return
-    if not argument or not any(_prefix(word, argument) for word in "nsew"):
+    if not argument or not any(extra.prefix(word, argument) for word in "nsew"):
         ch.send("Invalid direction.\n")
         return
     door = merc.DIR_NORTH
     for word, number in (("n", merc.DIR_NORTH), ("s", merc.DIR_SOUTH), ("e", merc.DIR_EAST), ("w", merc.DIR_WEST)):
-        if _prefix(word, argument):
+        if extra.prefix(word, argument):
             door = number
     pexit = room.exit[door]
     if pexit is None or not pexit.to_room:

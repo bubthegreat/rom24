@@ -189,6 +189,7 @@ def test_animate_dead(ch, monkeypatch):
     assert sword.in_room is ch.in_room and corpse.instance_id not in instance.items
     # 12 hours until the next.
     assert [(af.type, af.duration) for af in ch.affected] == [("animate dead", 12)]
+    assert ch.affected[0].packs["kbk"].affect_list_msg == "unable to attempt animating the dead"  # KBK necro.c
     assert _animate(ch) == "You have not yet regained your powers over the dead.\n"
     zombie.extract(True)
     sword.extract()

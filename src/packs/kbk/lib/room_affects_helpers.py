@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, handler_game, handler_room, instance, merc
+from rom24 import api, handler_game, handler_room, merc
 
 if TYPE_CHECKING:
     import types
@@ -91,14 +91,10 @@ def affect_join_room(room: Room, raf: handler_game.AFFECT_DATA) -> None:
     room.affect_join(raf)
 
 
-def is_affected_room(room: Room | None, sn: str) -> bool:
-    """KBK handler.c is_affected_room 4153: an affect of ``sn`` on the room."""
-    return room is not None and room.is_affected(sn)
-
-
-def room_affected(room: Room | None, bit: int) -> bool:
-    """KBK merc.h 3292 IS_ROOM_AFFECTED: one of the room's bits."""
-    return room is not None and room.is_affected(bit)
+def room_affected(room: Room | None, aff: str | int) -> bool:
+    """KBK handler.c is_affected_room 4153 (``aff`` the name of an affect on
+    the room) and merc.h 3292 IS_ROOM_AFFECTED (one of the room's bits)."""
+    return room is not None and room.is_affected(aff)
 
 
 def room_affect_find(room: Room | None, sn: str) -> handler_game.AFFECT_DATA | None:
@@ -114,25 +110,6 @@ def owner_name(raf: handler_game.AFFECT_DATA) -> str:
 def aftype(raf: handler_game.AFFECT_DATA) -> int:
     """KBK raf->aftype."""
     return cast("int", _state().affect(raf).aftype)
-
-
-def player_named(name: str | None, case: bool = True) -> Living | None:
-    """KBK lookup.c find_char_by_name 51-74: the player (never a mob) whose
-    original name is ``name``; None for none or NULL. ``case`` False: KBK's
-    str_cmp, which reads no case (tracerah.c blizzard_update)."""
-    if not name:
-        return None
-    state = _state()
-    for ch in instance.characters.values():
-        own = state.original_name(ch) if ch.is_pc else None
-        if own is not None and (own == name if case else own.lower() == name.lower()):
-            return ch
-    return None
-
-
-def owner(raf: handler_game.AFFECT_DATA) -> Living | None:
-    """KBK find_char_by_name(raf->owner_name)."""
-    return player_named(owner_name(raf))
 
 
 def raffect_loc_name(location: int) -> str:
@@ -169,5 +146,5 @@ def strip_owned(ch: Living) -> None:
     made go when it leaves the game."""
     for room in handler_room.affected_rooms[:]:
         for raf in room.affected[:]:
-            if raf in room.affected and owner(raf) is ch:
+            if raf in room.affected and _state().owner(raf) is ch:
                 room.affect_remove(raf)

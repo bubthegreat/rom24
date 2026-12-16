@@ -16,7 +16,6 @@ if TYPE_CHECKING:
 AC_PER_ONE_PERCENT_DECREASE_DAMAGE = -75.0  # KBK merc.h 1244
 # KBK merc.h 982: a damage type of KBK's own, which KBK's check_immune
 # reckons as bash (hooks/spells_more_immune.py).
-DAM_EARTH = 21
 # KBK magic.c spell_dispel_magic 10562-10703: what it may unravel, in its
 # order. skill_lookup's prefixes are written out: "chill" is chill touch,
 # "invis" invisibility, "protection" protection evil.
@@ -120,7 +119,7 @@ def spell_demonfire(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2493-2513: plain damage, then KBK's curse at 3/4 of the
     level (KBK left out stock's alignment rules). The curse is not cast on one
     the blow killed and the game let go."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
@@ -154,8 +153,8 @@ def spell_demonfire(ctx: api.SpellCtx) -> None:
 )
 def spell_detect_evil(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2515-2543: its aftype is always AFT_COMMUNE."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     if victim.is_affected(AffectFlag.DETECT_EVIL):
@@ -164,7 +163,7 @@ def spell_detect_evil(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$N can already detect evil.", ch, None, victim, merc.TO_CHAR)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn,
         ctx.level,
         ctx.level,
@@ -194,7 +193,8 @@ def spell_detect_evil(ctx: api.SpellCtx) -> None:
 )
 def spell_detect_good(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2545-2573."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     if victim.is_affected(AffectFlag.DETECT_GOOD):
@@ -203,12 +203,12 @@ def spell_detect_good(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$N can already detect good.", ch, None, victim, merc.TO_CHAR)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn,
         ctx.level,
         ctx.level,
         bitvector=AffectFlag.DETECT_GOOD,
-        aftype=magic.spell_aftype(ch),
+        aftype=state.spell_aftype(ch),
         msg="allows you to distinguish light-hearts",
     )
     victim.affect_add(af)
@@ -233,7 +233,8 @@ def spell_detect_good(ctx: api.SpellCtx) -> None:
 )
 def spell_detect_invis(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2615-2644."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     if victim.is_affected(AffectFlag.DETECT_INVIS):
@@ -242,12 +243,12 @@ def spell_detect_invis(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$N can already see invisible things.", ch, None, victim, merc.TO_CHAR)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn,
         ctx.level,
         ctx.level,
         bitvector=AffectFlag.DETECT_INVIS,
-        aftype=magic.spell_aftype(ch),
+        aftype=state.spell_aftype(ch),
         msg="grants the ability to detect the invisible",
     )
     victim.affect_add(af)
@@ -272,7 +273,8 @@ def spell_detect_invis(ctx: api.SpellCtx) -> None:
 )
 def spell_detect_magic(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2646-2675."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     if victim.is_affected(AffectFlag.DETECT_MAGIC):
@@ -281,12 +283,12 @@ def spell_detect_magic(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$N can already detect magic.", ch, None, victim, merc.TO_CHAR)
         return
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn,
         ctx.level,
         ctx.level,
         bitvector=AffectFlag.DETECT_MAGIC,
-        aftype=magic.spell_aftype(ch),
+        aftype=state.spell_aftype(ch),
         msg="grants the ability to detect magical auras",
     )
     victim.affect_add(af)
@@ -394,11 +396,12 @@ def spell_dispel_magic(ctx: api.SpellCtx) -> None:
     for a communer) may unravel. KBK's skill_lookup finds a name by its start:
     "chill" is chill touch, "invis" invisibility, "protection" protection
     evil. KBK tries shield of wind twice."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    commune = magic.class_kind(ctx.ch) == "communer"
+    commune = state.class_kind(ctx.ch) == "communer"
     for name in _DISPELLED:
         magic.check_dispel_cancellation(ctx.level, victim, ctx.ch, name, commune)
 
@@ -421,7 +424,7 @@ def spell_earthquake(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2756-2802. One the engine's rules keep out of the spell (a
     ghost: hooks "cast") is passed over, as in core's room spells."""
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
     ch.send("The earth trembles beneath your feet!\n")
@@ -433,9 +436,9 @@ def spell_earthquake(ctx: api.SpellCtx) -> None:
             if vch is not ch and not rom_fight.is_safe_spell(ch, vch, True) and not hooks.refusal(ch, "cast", vch):
                 magic.yell_at(ch, vch)
                 if vch.is_affected(AffectFlag.FLYING):
-                    fight.damage(ch, vch, 0, ctx.sn, DAM_EARTH, True)
+                    fight.damage(ch, vch, 0, ctx.sn, fight.DAM_EARTH, True)
                 else:
-                    fight.damage(ch, vch, level + game_utils.dice(2, 8), ctx.sn, DAM_EARTH, True)
+                    fight.damage(ch, vch, level + game_utils.dice(2, 8), ctx.sn, fight.DAM_EARTH, True)
             continue
         if room is not None and vch.in_room.area == room.area:
             vch.send("The earth trembles and shivers.\n")
@@ -530,7 +533,7 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2989-3220. KBK differs from stock: an unholy blessed weapon
     cannot be enchanted, it fails as KBK's enchant armor does, and an
     exceptional enchant adds no glow."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_WEAPON:
@@ -539,7 +542,7 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
     if obj.equipped_to is not None:
         ch.send("The item must be carried to be enchanted.\n")
         return
-    if magic.is_affected_obj(obj, "unholy bless"):
+    if handler.is_affected_obj(obj, "unholy bless"):
         ch.send("The unholy aura surrounding that prevents you.\n")
         return
     hit_found = dam_found = False
@@ -610,9 +613,9 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
 def spell_energy_drain(ctx: api.SpellCtx) -> None:
     """KBK magic.c 7926-8031. In the drain of moves KBK sets the location to
     strength and then to moves at once: only the moves count, as there."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level, sn = ctx.ch, ctx.level, ctx.sn
     victim = cast(
         "Living", ctx.target
@@ -637,7 +640,7 @@ def spell_energy_drain(ctx: api.SpellCtx) -> None:
     duration = game_utils.c_div(level, 2)
 
     def drain(location: int, modifier: int) -> None:
-        victim.affect_add(magic.affect(sn, level, duration, location, modifier, aftype=state.AFT_SPELL))
+        victim.affect_add(handler.init_affect(sn, level, duration, location, modifier, aftype=state.AFT_SPELL))
 
     if kind == 1:
         handler_game.act("You drain $N's vitality with vampiric magic.", ch, None, victim, merc.TO_CHAR)
@@ -683,7 +686,8 @@ def spell_faerie_fire(ctx: api.SpellCtx) -> None:
     """KBK magic.c 3308-3363: it takes one out of hiding, and armor of 375
     worse (-5 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE). KBK's gsn_invis is the
     spell "invisibility"."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -704,7 +708,7 @@ def spell_faerie_fire(ctx: api.SpellCtx) -> None:
         return
     _unhide(victim)
     modifier = int(-5 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE)
-    af = magic.affect(ctx.sn, level, 5, merc.APPLY_AC, modifier, AffectFlag.FAERIE_FIRE, aftype=magic.spell_aftype(ch))
+    af = handler.init_affect(ctx.sn, level, 5, merc.APPLY_AC, modifier, AffectFlag.FAERIE_FIRE, aftype=state.spell_aftype(ch))
     victim.affect_add(af)
     victim.send("You are surrounded by a pink outline.\n")
     handler_game.act("$n is surrounded by a pink outline.", victim, None, None, merc.TO_ROOM)
@@ -728,17 +732,18 @@ def spell_faerie_fog(ctx: api.SpellCtx) -> None:
     """KBK magic.c 3365-3411. An immortal (trust past 51) and one the
     engine's rules keep out of the spell (hooks "cast", as core's) stay
     hidden."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     handler_game.act("$n conjures a cloud of purple smoke.", ch, None, None, merc.TO_ROOM)
     ch.send("You conjure a cloud of purple smoke.\n")
-    aftype = magic.spell_aftype(ch)
-    for ich in magic.people(ch.in_room):
+    aftype = state.spell_aftype(ch)
+    for ich in state.people(ch.in_room):
         if ich.invis_level > 0 or ich.trust > 51:
             continue
         if ich is ch or hooks.refusal(ch, "cast", ich) or handler_magic.saves_spell(level, ich, merc.DAM_OTHER):
             continue
-        af = magic.affect(
+        af = handler.init_affect(
             ctx.sn, level, 4 + game_utils.c_div(level, 8), aftype=aftype, msg="unable to conceal yourself"
         )
         ich.affect_add(af)
@@ -769,7 +774,7 @@ def spell_fireball(ctx: api.SpellCtx) -> None:
     of the spell (hooks "cast") is passed over, as in core's room spells."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
     dam = game_utils.number_range(125, 135)
@@ -780,7 +785,7 @@ def spell_fireball(ctx: api.SpellCtx) -> None:
     handler_game.act("$n conjures a fireball into the room!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You conjure a fireball into the room!", ch, None, None, merc.TO_CHAR)
     cabal = state.char(ch).cabal
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room):
             continue
         if (vch.is_same_group(ch) or vch.is_immortal()) and ch.fighting is not vch:
@@ -812,15 +817,15 @@ def spell_fireball(ctx: api.SpellCtx) -> None:
 )
 def spell_fireproof(ctx: api.SpellCtx) -> None:
     """KBK magic.c 3266-3291."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.extra_flags & ExtraFlag.BURN_PROOF:
         handler_game.act("$p is already protected from burning.", ch, obj, None, merc.TO_CHAR)
         return
     duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
-    af = magic.affect(
+    af = handler.init_affect(
         ctx.sn, level, duration, bitvector=ExtraFlag.BURN_PROOF, where=merc.TO_OBJECT, aftype=state.AFT_SPELL
     )
     obj.affect_add(af)
@@ -845,7 +850,7 @@ def spell_fireproof(ctx: api.SpellCtx) -> None:
 def spell_flamestrike(ctx: api.SpellCtx) -> None:
     """KBK magic.c 3293-3306."""
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target

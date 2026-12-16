@@ -4,8 +4,6 @@ undisguise, gag and specialize."""
 
 from __future__ import annotations
 
-import functools
-import json
 import logging
 import os
 from typing import TYPE_CHECKING, cast
@@ -37,29 +35,6 @@ _PACK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJ_VNUM_THIEF_PLANT_EXPLOSIVE = 218  # KBK merc.h 1310
 
 
-@functools.cache
-def _skill_kinds() -> dict[str, str]:
-    """Each KBK skill's ctype (skill_table[sn].ctype): "none", "spell",
-    "commune", "power" or "both" (kbk_skills.json, made by the converter)."""
-    with open(os.path.join(_PACK, "kbk_skills.json"), encoding="utf-8") as fp:
-        rows = cast("dict[str, dict[str, str]]", json.load(fp))  # the converter writes it so
-    return {name: row["ctype"] for name, row in rows.items()}
-
-
-def _int_mana(ch: Living, mana: int) -> int:
-    """KBK's cut of the mana by intelligence (skills.c 214-236, 1036-1058)."""
-    cut = {25: (43, 50), 24: (22, 25), 23: (45, 50), 22: (23, 25), 21: (47, 50), 20: (24, 25), 19: (49, 50)}
-    times = cut.get(ch.stat(merc.STAT_INT))
-    return game_utils.c_div(times[0] * mana, times[1]) if times else mana
-
-
-def _myell(ch: Living, argument: str) -> None:
-    """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
-    in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
-    one port of it)."""
-    api.pack_module("kbk/lib/extra_helpers.py").myell(ch, argument)
-
-
 # --- groups, skills, spells, gain -----------------------------------------------------
 
 
@@ -73,37 +48,6 @@ def do_groups(ctx: api.CommandCtx) -> None:
 
 api.register("groups", do_groups, pos=merc.POS_SLEEPING, override=True)
 api.register("ginfo", do_groups, pos=merc.POS_SLEEPING)
-
-
-def _level_range(ch: Living, argument: str, filtering: bool) -> tuple[int, int, str] | None:
-    """The levels (and, for skills, the name filter) of `skills` and
-    `spells` (KBK skills.c 139-182, 283-333). None: the caller is told why."""
-    min_lev, max_lev, name = 1, merc.LEVEL_HERO, ""
-    if not argument or "all".startswith(argument.lower()):  # str_prefix(argument, "all") is false
-        return min_lev, max_lev, name
-    argument, arg = game_utils.read_word(argument)
-    if not game_utils.is_number(arg):
-        if filtering:
-            return min_lev, max_lev, arg
-        ch.send("Arguments must be numerical or all.\n")
-        return None
-    max_lev = game_utils.atoi(arg)
-    if max_lev < 1 or max_lev > merc.LEVEL_HERO:
-        ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
-        return None
-    if argument:
-        argument, arg = game_utils.read_word(argument)
-        if not game_utils.is_number(arg):
-            ch.send("Arguments must be numerical or all.\n")
-            return None
-        min_lev, max_lev = max_lev, game_utils.atoi(arg)
-        if max_lev < 1 or max_lev > merc.LEVEL_HERO:
-            ch.send("Levels must be between 1 and %d.\n" % merc.LEVEL_HERO)
-            return None
-        if min_lev > max_lev:
-            ch.send("That would be silly.\n")
-            return None
-    return min_lev, max_lev, name
 
 
 def _page_columns(ch: Living, rows: list[tuple[int, str]]) -> None:
@@ -129,11 +73,12 @@ def do_skills(ctx: api.CommandCtx) -> None:
     """KBK skills.c 263-390. Unlike stock it shows the skills of every
     level, not only those one has, and `skills <word>` shows those whose
     name holds the word."""
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     if ch.is_npc():
         return
     pc = cast("Pc", ch)  # Pc: the is_npc() test above
-    found = _level_range(ch, ctx.arg, filtering=True)
+    found = magic.level_range(ch, ctx.arg, filtering=True)
     if found is None:
         return
     min_lev, max_lev, name = found
@@ -160,6 +105,7 @@ api.register("skills", do_skills, pos=merc.POS_DEAD, override=True)
 def do_spells(ctx: api.CommandCtx) -> None:
     """KBK skills.c 119-261: a caster's spells (those KBK casts, not those it
     communes), with their mana, of every level."""
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -167,11 +113,11 @@ def do_spells(ctx: api.CommandCtx) -> None:
     if getattr(pc.guild, "ctype", None) != "caster":  # KbkGuild.ctype (races.py)
         ch.send("Your class knows no spells.\n")
         return
-    found = _level_range(ch, ctx.arg, filtering=False)
+    found = magic.level_range(ch, ctx.arg, filtering=False)
     if found is None:
         return
     min_lev, max_lev, _name = found
-    kinds = _skill_kinds()
+    kinds = magic.skill_kinds()
     rows = []
     for sn, skill in const.skill_table.items():
         level = pc.guild.level_of(skill)  # ty: ignore[missing-union-attribute] a Pc has a guild once creation chose one
@@ -186,7 +132,7 @@ def do_spells(ctx: api.CommandCtx) -> None:
         if pc.level < level:
             rows.append((level, "%-18s n/a      " % skill.name))
         else:
-            mana = _int_mana(ch, max(skill.min_mana, game_utils.c_div(100, 2 + pc.level - level)))
+            mana = magic.int_cut(ch, max(skill.min_mana, game_utils.c_div(100, 2 + pc.level - level)))
             rows.append((level, "%-18s  %3d mana  " % (skill.name, mana)))
     if not rows:
         ch.send("No spells found.\n")
@@ -322,6 +268,9 @@ def do_call(ctx: api.CommandCtx) -> None:
     cast calls a spell. An immortal may call any. A row with no code
     (KBK's NULL spell_fun, such as "icelance wound") is refused: KBK would
     call through the NULL and crash."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc() and not ch.desc:
         return
@@ -342,7 +291,7 @@ def do_call(ctx: api.CommandCtx) -> None:
     if ch.position < sn.minimum_position and ch.trust < merc.MAX_LEVEL - 1:
         ch.send("You can't concentrate enough.\n")
         return
-    if _skill_kinds().get(sn.name) != "power" and not state_checks.IS_IMMORTAL(ch):
+    if magic.skill_kinds().get(sn.name) != "power" and not state_checks.IS_IMMORTAL(ch):
         ch.send("You can't call that.\n")
         return
     if sn.spell_fun is const.SPELL_FUN_NULL:
@@ -350,7 +299,7 @@ def do_call(ctx: api.CommandCtx) -> None:
         return
     skill_level = (const.first_guild() if ch.is_npc() else ch.guild).level_of(sn)  # ty: ignore[missing-union-attribute] a Pc has a guild; a mob's class is KBK's 0, the first
     mana = 50 if ch.level + 2 == skill_level else max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - skill_level))
-    mana = _int_mana(ch, mana)
+    mana = magic.int_cut(ch, mana)
     found = _call_target(ch, sn, target_name, arg2)
     if found is None:
         return
@@ -360,7 +309,7 @@ def do_call(ctx: api.CommandCtx) -> None:
     if not ch.is_npc() and ch.mana < mana:
         ch.send("You don't have enough mana.\n")
         return
-    state_checks.WAIT_STATE(ch, sn.beats)
+    state.wait_state(ch, sn.beats)
     if not ch.is_npc() and game_utils.number_percent() > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")
         cast("Pc", ch).check_improve(sn.name, False, 1)  # Pc: not is_npc()
@@ -377,7 +326,7 @@ def do_call(ctx: api.CommandCtx) -> None:
                 else:
                     buf = "Help! %s is casting a spell on me!" % state_checks.PERS(ch, hurt)
                 if hurt is not ch:
-                    _myell(hurt, buf)
+                    extra.myell(hurt, buf)
         if sn.spell_fun is None:
             ch.send("That's not a spell!\n")  # KBK magic.c spell_null 4358
         else:
@@ -420,8 +369,10 @@ _WORD_THREE = (
 def do_plant_explosive(ctx: api.CommandCtx) -> None:
     """KBK skills.c 1235-1596: hide a timed explosive among a player's
     things. The explosion itself is KBK update.c obj_update 1459-1505
-    (hooks/room_affects.py item_expired), when its timer ends.
+    (lib/sys_update.py _explodes), when its timer ends.
     A newbie or a short ghost (isNewbie, ch->ghost) is refused (1263)."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.get_skill("plant explosive") <= 0:
         ch.send("You don't know how to plant explosives.\n")
@@ -458,8 +409,8 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
         ch.send("You can't set a timer that is less than at least an hour!\n")
         return
     chance = game_utils.number_percent()
-    af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="plant explosive", level=60, duration=duration, location=merc.APPLY_NONE, bitvector=0
+    af = handler.init_affect(
+        "plant explosive", 60, duration, aftype=state.AFT_POWER, msg="prevents planting of explosives",
     )
     if chance <= 80:
         explosive = object_creator.create_item(instance.item_templates[OBJ_VNUM_THIEF_PLANT_EXPLOSIVE], 55)
@@ -554,6 +505,9 @@ api.register("undisguise", do_undisguise, pos=merc.POS_STANDING, show=0)
 def do_gag(ctx: api.CommandCtx) -> None:
     """KBK skills.c 915-994: gag one who sleeps, so it cannot speak (KBK's
     speech commands test the affect)."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     chance = ch.get_skill("gag")
@@ -580,10 +534,10 @@ def do_gag(ctx: api.CommandCtx) -> None:
         return
     chance += ch.stat(merc.STAT_DEX) - victim.stat(merc.STAT_DEX)
     chance += max(-10, min(ch.level - victim.level, 10))
-    state_checks.WAIT_STATE(ch, const.skill_table["gag"].beats)
+    state.wait_state(ch, const.skill_table["gag"].beats)
     percent = game_utils.number_percent()
     if percent > chance or percent > 90:
-        _myell(victim, "Help!  %s just tried to gag me!" % state_checks.PERS(ch, victim))
+        extra.myell(victim, "Help!  %s just tried to gag me!" % state_checks.PERS(ch, victim))
         if ch.is_pc:
             cast("Pc", ch).check_improve("gag", False, 1)  # Pc: is_pc
         fight.damage(ch, victim, 1, "gag", merc.DAM_NONE, True)
@@ -594,10 +548,7 @@ def do_gag(ctx: api.CommandCtx) -> None:
             victim.do_wake("")
         if victim.is_npc() and state_checks.IS_AWAKE(victim):
             fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
-        af = handler_game.AFFECT_DATA(
-            type="gag", level=ch.level, duration=game_utils.number_range(0, 1), location=merc.APPLY_NONE, modifier=0, bitvector=0
-        )
-        victim.affect_add(af)
+        victim.affect_add(handler.init_affect("gag", ch.level, game_utils.number_range(0, 1), aftype=state.AFT_SKILL))
         if ch.is_pc:
             cast("Pc", ch).check_improve("gag", True, 1)  # Pc: is_pc
         handler_game.act("You deftly slide a gag into $N's mouth.", ch, None, victim, merc.TO_CHAR)

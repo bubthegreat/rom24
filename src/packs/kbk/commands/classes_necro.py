@@ -11,7 +11,6 @@ from rom24 import api, const, game_utils, handler_game, instance, merc, object_c
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
 
-CABAL_LEADER = 5  # KBK merc.h 768
 # KBK merc.h 1315-1347: the phylacteries.
 BLACK_SAPPHIRE, FIRE_OPAL, BLACK_OPAL, SOAPSTONE, BLOODSTONE, BLACK_PEARL, DIAMOND = 2969, 2970, 2971, 2972, 2973, 2974, 2975
 PALE_JADE, VIOLET_GARNET, SPHERICAL_MALACHITE, SUNSTONE, ZIRCON, STRIPED_GLASS = 2976, 2977, 2978, 2979, 2980, 2981
@@ -120,12 +119,6 @@ def do_ritual_of_abominations(ctx: api.CommandCtx) -> None:
 
 api.register("ritual", do_ritual_of_abominations, pos=merc.POS_STANDING, show=1)
 
-# KBK necro.c 399-407: what a lich learns.
-LICH_SKILLS = (
-    "minion tactics", "minion sanc", "minion flight", "minion sneak", "minion recall", "minion haste",
-    "minion trans", "ritual of abominations", "vampiric touch",
-)
-
 
 def do_lich(ctx: api.CommandCtx) -> None:
     """KBK necro.c do_lich 357-428: an immortal of level 56 or more, or a
@@ -138,7 +131,7 @@ def do_lich(ctx: api.CommandCtx) -> None:
     if ch.is_npc():
         return
     arg1 = ctx.word()
-    if ch.level < 56 and state.char(ch).induct != CABAL_LEADER:
+    if ch.level < 56 and state.char(ch).induct != api.pack_module("kbk/lib/cabals_helpers.py").CABAL_LEADER:
         ch.send("Huh?\n")
         return
     if not arg1:
@@ -154,7 +147,7 @@ def do_lich(ctx: api.CommandCtx) -> None:
     ch.send("%s is now a Lich.\n" % victim.name)
     victim.send("Your mortal body begins to decompose as you gain unholy power!\n")
     player = cast("Pc", victim)
-    for name in LICH_SKILLS:
+    for name in api.pack_module("kbk/lib/sys_fight.py").LICH_SKILLS:
         player.learned[name] = 1
     player.race = "lich"
     maker = const.pc_race_table.get(ch.race.name)

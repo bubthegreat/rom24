@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, merc, state_checks
+from rom24 import api, game_utils, handler_game, merc
 from rom24.flags import ExitFlag
 
 if TYPE_CHECKING:
@@ -22,16 +22,9 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
-DAM_WIND = 22  # KBK merc.h 983: a damage type the engine lacks
-DIRECTIONS = ("north", "east", "south", "west", "up", "down")  # KBK's do_north to do_down
-
 
 def _raffects() -> types.ModuleType:
     return api.pack_module("kbk/lib/room_affects_helpers.py")
-
-
-def _magic() -> types.ModuleType:
-    return api.pack_module("kbk/lib/spells_magicA_helpers.py")
 
 
 def _state() -> types.ModuleType:
@@ -57,18 +50,19 @@ def _room(ch: Living) -> Room:
 )
 def spell_ice_slick(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_ice_slick 575-621."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn = ctx.ch, ctx.sn
     raffects, state = _raffects(), _state()
     if ch.is_affected(sn):
         ch.send("You cannot make another ice slick so soon.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("The ground is already frozen.\n")
         return
-    if game_utils.number_percent() > _magic().learned(ch, sn):
+    if game_utils.number_percent() > state.learned(ch, sn):
         ch.send("You attempt to freeze the ground but fail.\n")
         return
-    ch.affect_add(_magic().affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="restricts casting of Ice Slick"))
+    ch.affect_add(handler.init_affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="restricts casting of Ice Slick"))
     raffects.affect_to_room(
         ch.in_room,
         raffects.new_affect(sn, ch.level, ch.level // 5, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_ICE_SLICK),
@@ -93,18 +87,19 @@ def spell_ice_slick(ctx: api.SpellCtx) -> None:
 def spell_create_vacume(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_create_vacume 623-668. A failed roll costs a
     wait, and KBK goes on and makes the vacume all the same."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn = ctx.ch, ctx.sn
     raffects, state = _raffects(), _state()
     if ch.is_affected(sn):
         ch.send("You cannot create another vacume yet.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("There already is a vacume here.\n")
         return
-    if game_utils.number_percent() > _magic().learned(ch, sn):
+    if game_utils.number_percent() > state.learned(ch, sn):
         ch.send("You attempt to pull all the air out of the room but fail.\n")
-        state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
-    ch.affect_add(_magic().affect(sn, ch.level, 60, aftype=state.AFT_SPELL))
+        state.wait_state(ch, merc.PULSE_TICK // 2)
+    ch.affect_add(handler.init_affect(sn, ch.level, 60, aftype=state.AFT_SPELL))
     raffects.affect_to_room(
         ch.in_room, raffects.new_affect(sn, ch.level, 4, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_VACUME)
     )
@@ -112,7 +107,7 @@ def spell_create_vacume(ctx: api.SpellCtx) -> None:
     handler_game.act(
         "You feel a slight breeze and relize that there is no longer any air around you!", ch, None, None, merc.TO_ROOM
     )
-    state_checks.WAIT_STATE(ch, merc.PULSE_TICK)
+    state.wait_state(ch, merc.PULSE_TICK)
 
 
 @api.spell(
@@ -130,23 +125,25 @@ def spell_create_vacume(ctx: api.SpellCtx) -> None:
 )
 def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_wall_of_thorns 2497-2551 (Sylvan's)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn = ctx.ch, ctx.sn
     raffects, state = _raffects(), _state()
-    if state.cabal_down(ch, "sylvan", True) and not ch.is_immortal():
+    if cabals.cabal_down(ch, "sylvan", True) and not ch.is_immortal():
         return
     if ch.is_affected(sn):
         ch.send("It's too soon to make another wall of thorns.\n")
         return
-    if not api.pack_module("kbk/lib/fight.py").in_wilderness(ch):
+    if not api.pack_module("kbk/lib/sys_world.py").in_wilderness(ch):
         ch.send("There isn't enough foliage here to call a wall of thorns.\n")
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("There is already a wall of thorns constructed here.\n")
         return
-    if game_utils.number_percent() > _magic().learned(ch, sn):
+    if game_utils.number_percent() > state.learned(ch, sn):
         ch.send("You attempt to create a wall of thorns but fail.\n")
         return
-    ch.affect_add(_magic().affect(sn, ch.level, 48, aftype=state.AFT_POWER, msg="prevents usage of wall of thorns"))
+    ch.affect_add(handler.init_affect(sn, ch.level, 48, aftype=state.AFT_POWER, msg="prevents usage of wall of thorns"))
     raffects.affect_to_room(
         ch.in_room,
         raffects.new_affect(sn, ch.level, ch.level // 5, aftype=state.AFT_POWER, bitvector=raffects.AFF_ROOM_WALL_THORNS),
@@ -173,11 +170,13 @@ def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
 def spell_hallow_cry(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_hallow_cry 2665-2709 (Rager's): no mana comes
     back in the room (its mana rate less 100) for 8 to 16 area pulses."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     raffects, state = _raffects(), _state()
-    if state.cabal_down(ch, "rager", True):
+    if cabals.cabal_down(ch, "rager", True):
         return
-    if raffects.is_affected_room(ch.in_room, sn):
+    if raffects.room_affected(ch.in_room, sn):
         ch.send("This ground is already halllowed.\n")
         return
     if ch.is_affected(sn):
@@ -191,7 +190,7 @@ def spell_hallow_cry(ctx: api.SpellCtx) -> None:
             owner=state.original_name(ch),
         ),
     )
-    ch.affect_add(_magic().affect(sn, level, dur + 2, aftype=state.AFT_POWER))
+    ch.affect_add(handler.init_affect(sn, level, dur + 2, aftype=state.AFT_POWER))
     handler_game.act("You cry out with an ancestral war cry, hallowing the ground you stand upon!", ch, None, None, merc.TO_CHAR)
     handler_game.act("$n cries out with an ancestral war cry, hallowing this ground!", ch, None, None, merc.TO_ROOM)
 
@@ -233,7 +232,7 @@ def spell_hurricane(ctx: api.SpellCtx) -> None:
         ch.send("You aren't ready to summon another hurricane.\n")
         return
     room = _room(ch)
-    if raffects.is_affected_room(room, "hurricane"):
+    if raffects.room_affected(room, "hurricane"):
         ch.send("There is already a hurricane here.\n")
         return
     if not any(ex is not None and not ex.exit_info & ExitFlag.CLOSED for ex in room.exit):
@@ -242,12 +241,12 @@ def spell_hurricane(ctx: api.SpellCtx) -> None:
     handler_game.act("Focusing intently on the wind, $n conjures a powerful hurricane!", ch, None, None, merc.TO_ROOM)
     handler_game.act("Focusing intently on the wind, you conjure a powerful hurricane!", ch, None, None, merc.TO_CHAR)
     kbk_fight.damage_newer(
-        ch, victim, ch.level * game_utils.number_range(2, 3), merc.TYPE_UNDEFINED, DAM_WIND, True,
+        ch, victim, ch.level * game_utils.number_range(2, 3), merc.TYPE_UNDEFINED, kbk_fight.DAM_WIND, True,
         kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "hurricane", kbk_fight.PLURAL,
         kbk_fight.DAM_POSSESSIVE, None, False,
     )
     throw_attempts, throw_attempts_max = 0, 10
-    for rch in _magic().people(room):
+    for rch in _state().people(room):
         if rch.is_npc() or rch is ch or rch is victim or rch.is_immortal():
             continue
         thrown_out = False
@@ -257,7 +256,7 @@ def spell_hurricane(ctx: api.SpellCtx) -> None:
                 ex = _room(ch).exit[exits]
                 if ex is not None and not ex.exit_info & ExitFlag.CLOSED:
                     was_in = _room(rch).vnum
-                    getattr(rch, "do_" + DIRECTIONS[exits])("")
+                    getattr(rch, "do_" + merc.dir_name[exits])("")
                     if _room(rch).vnum != was_in:
                         thrown_out = True
                         handler_game.act("$N is violently blown out of the room by the billowing winds!", ch, None, rch, merc.TO_ROOM)
@@ -270,7 +269,7 @@ def spell_hurricane(ctx: api.SpellCtx) -> None:
                 handler_game.act("$N is thrown against the ground by the billowing winds!", ch, None, rch, merc.TO_NOTVICT)
                 handler_game.act("You are thrown against the ground by the billowing winds!", ch, None, rch, merc.TO_VICT)
                 kbk_fight.damage_newer(
-                    ch, victim, game_utils.number_range(212, 335), merc.TYPE_UNDEFINED, DAM_WIND, True,
+                    ch, victim, game_utils.number_range(212, 335), merc.TYPE_UNDEFINED, kbk_fight.DAM_WIND, True,
                     kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "the billowing winds",
                     kbk_fight.SINGULAR, kbk_fight.DAM_NOT_POSSESSIVE, None, False,
                 )
