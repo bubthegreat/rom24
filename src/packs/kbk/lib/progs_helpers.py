@@ -33,12 +33,6 @@ def is_worn(obj: Items) -> bool:
     return bool(obj.equipped_to)
 
 
-def wields(ch: Living, obj: Items) -> bool:
-    """KBK's get_eq_char(ch, WEAR_WIELD) == obj (or WEAR_DUAL_WIELD): the
-    engine's second weapon is in the off hand."""
-    return obj is ch.slots.main_hand or obj is ch.slots.off_hand
-
-
 def room(vnum: int) -> Room:
     """KBK get_room_index."""
     return instance.rooms[instance.instances_by_room[vnum][0]]

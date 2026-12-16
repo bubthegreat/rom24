@@ -79,6 +79,18 @@ def test_a_golden_weapon_heals(ch, foe, item, monkeypatch):
     assert ch.hit == 175 and sword.equipped_to
 
 
+@pytest.mark.parametrize("slot", ["main_hand", "dual_wield"])
+def test_a_cabal_leaders_golden_weapon_casts_from_either_hand(ch, foe, item, monkeypatch, slot):
+    """KBK iprog.c 553-554: get_eq_char WEAR_WIELD or WEAR_DUAL_WIELD."""
+    from rom24 import api
+
+    ch.packs["kbk"].induct = api.pack_module("kbk/lib/cabals_helpers.py").CABAL_LEADER
+    item(4503, slot)
+    rolls(monkeypatch, 50, 3, 1)  # no healing, then under 4, then the second spell
+    fight_round(ch, foe)
+    assert "You feel a surge of power as your divine might pulses through your body!" in text(ch)
+
+
 # --- the tattoos (limbo) -------------------------------------------------------------
 
 
