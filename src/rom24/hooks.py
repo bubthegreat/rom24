@@ -12,7 +12,7 @@ answer: the pack's, or, when no pack answers or its handler returns None, the
 stock rule, which is the body of the function below. Only one file may take a
 decision, unless it says `override=True`. A question may be answered by any
 number of files: the first answer that is not None counts (refusal), or all of
-them together (marks).
+them together (marks, room_lines).
 
 What belongs to one race, class, item or area is no hook: it is a method of
 that race, or a function registered for that thing.
@@ -32,7 +32,7 @@ import pluggy
 from rom24 import boundary, registry
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterable
 
     from rom24.const import Guild, PcRace
     from rom24.handler_game import AFFECT_DATA
@@ -1069,7 +1069,8 @@ def command_refusal(ch: Living, command: str, position: int) -> str:
 
 @_point(str, "all")
 def marks(ch: Living) -> str:
-    """What `look`, `who` and `whois` show before a name: "(Ghost) "."""
+    """What `look`, `who` and `whois` show before a name: "(Ghost) ". Each
+    pack may add its own. (char_marks is all that `look` shows there.)"""
     return ""
 
 
@@ -1137,6 +1138,123 @@ def name_denied(name: str) -> bool:
 def name_refused(name: str) -> bool:
     """A new character asks for a name that the stock rules allow."""
     return False
+
+
+# --- what one sees -------------------------------------------------------------------
+
+
+@_point(str)
+def name_seen(ch: Living, viewer: Living) -> str:
+    """What ``viewer`` calls ``ch``: "$n" and "$N" of every act(), and each
+    list of people (state_checks.PERS). Stock merc.h PERS: a mob's short
+    description or a player's name; "someone" when it cannot see it."""
+    from rom24 import state_checks
+
+    return state_checks.stock_pers(ch, viewer)
+
+
+@_point(str)
+def item_line(item: Items, viewer: Living, short: bool) -> str:
+    """One object in a list, without the line's end: what `look`, `inventory`,
+    `equipment` and a look in a thing show. ``short``: by its short
+    description; else by the one it has on the ground. ``item.equipped_to``
+    tells if it is worn. "": the list leaves it out. Asked once for each
+    object. Stock act_info.c format_obj_to_char: "(Glowing) a sword"."""
+    from rom24 import handler_item
+
+    return handler_item.format_item_to_char(item, viewer, short)
+
+
+@_point(str)
+def char_marks(victim: Living, viewer: Living) -> str:
+    """The words before one in a room: "(Invis) (White Aura) ". A pack's
+    answer is all of them. To add one to stock's, and to `who`, answer
+    ``marks``, which stock's answer ends with; a pack's own should ask it too.
+    Stock act_info.c show_char_to_char_0 249-263."""
+    from rom24 import handler_ch
+
+    return handler_ch.stock_char_marks(victim, viewer)
+
+
+@_point(str)
+def char_line(victim: Living, viewer: Living) -> str:
+    """One who is in a room, as `look` shows it: the whole line, its marks
+    (char_marks) and its end too. handler_ch.position_words has stock's
+    " is resting at a bench.". Stock act_info.c show_char_to_char_0."""
+    from rom24 import handler_ch
+
+    return handler_ch.stock_char_line(victim, viewer)
+
+
+@_point(bool)
+def show_people(viewer: Living, people: Iterable[int]) -> bool:
+    """Show ``viewer`` those in a room (``people``: their ids), each by
+    char_line. True when done. Stock act_info.c show_char_to_char: those it
+    sees, and the red eyes of those who see in the dark."""
+    from rom24 import handler_ch
+
+    handler_ch.stock_show_people(viewer, people)
+    return True
+
+
+@_point(str)
+def description_seen(victim: Living, viewer: Living) -> str:
+    """What a look at one tells first, with its line's end. "": "You see
+    nothing special about him.". Stock act_info.c show_char_to_char_1 424-433:
+    its description."""
+    return victim.description or ""
+
+
+@_point(str)
+def condition_words(victim: Living, percent: int) -> str:
+    """What a look at one says of its health, after its name: " has a few
+    scratches.". ``percent``: of its hit points; -1 when it has none. Stock
+    act_info.c show_char_to_char_1 438-457."""
+    from rom24 import handler_ch
+
+    return handler_ch.stock_condition_words(percent)
+
+
+@_point(bool)
+def gear_seen(victim: Living, viewer: Living) -> bool:
+    """Whether a look at one shows what it wears, and lets a thief peek at
+    what it carries. Stock act_info.c show_char_to_char_1: it does."""
+    return True
+
+
+@_point(bool)
+def too_dark(ch: Living, room: Room) -> bool:
+    """Is ``room`` too dark for ``ch`` to look at it? Then it is told "It is
+    pitch black ... ", and shown only who show_people shows. Stock act_info.c
+    do_look 1013: a dark room, to a player without holylight."""
+    from rom24.flags import PlrFlag
+
+    return not ch.is_npc() and not ch.act & PlrFlag.HOLYLIGHT and room.is_dark()
+
+
+@_point(str)
+def room_mark(room: Room, viewer: Living) -> str:
+    """What `look` shows after a room's name. Stock act_info.c do_look
+    1030-1034: " [Room 3001]", to an immortal with holylight. The port's omni
+    mode adds the room's instance id."""
+    from rom24.flags import PlrFlag
+
+    words = ""
+    if viewer.is_immortal() and (viewer.is_npc() or viewer.act & PlrFlag.HOLYLIGHT):
+        words = " [[Room %d]]" % room.vnum
+    # PLR_OMNI is ACT_GAIN's bit, so read it only on a player, as stock
+    # reads every PLR_ bit (`!IS_NPC(ch) && IS_SET(ch->act, ...)`).
+    if not viewer.is_npc() and viewer.act & PlrFlag.OMNI:
+        words += " Room[[%d]]" % room.instance_id
+    return words
+
+
+@_point(str, "all")
+def room_lines(room: Room, viewer: Living) -> str:
+    """What `look` tells of a room after its description, before its exits:
+    whole lines, each with its end ("The ground is icy.\\n"). Stock tells
+    nothing more."""
+    return ""
 
 
 # --- handlers ----------------------------------------------------------------------

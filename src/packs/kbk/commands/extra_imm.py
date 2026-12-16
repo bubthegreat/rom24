@@ -39,16 +39,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 CON_DIE_BOUND = 3  # KBK merc.h 231
-# KBK act_info.c where_name, by the engine's slot (KBK's WEAR_* order).
-WHERE = (
-    ("light", "<used as light>     "), ("left_finger", "<worn on finger>    "), ("right_finger", "<worn on finger>    "),
-    ("neck", "<worn around neck>  "), ("collar", "<worn around neck>  "), ("body", "<worn on torso>     "),
-    ("head", "<worn on head>      "), ("legs", "<worn on legs>      "), ("feet", "<worn on feet>      "),
-    ("hands", "<worn on hands>     "), ("arms", "<worn on arms>      "), ("off_hand", "<worn as shield>    "),
-    ("about_body", "<worn on body>      "), ("waist", "<worn on waist>     "), ("left_wrist", "<worn around wrist> "),
-    ("right_wrist", "<worn around wrist> "), ("main_hand", "<wielded>           "), ("held", "<held>              "),
-    ("dual_wield", "<dual wielded>      "), ("brand", "<branded>           "), ("strapped", "<strapped on back>  "),
-)
 SEXES = ("none", "male", "female", "either")  # tables.c sex_table
 
 
@@ -360,7 +350,7 @@ def _equipment(folder: str, file: player_files.PlayerFile, held: Any) -> str:  #
     """KBK save.c FingEQ: each worn thing, in KBK's order of places."""
     vnums = {row.id: row.vnum for row in _objects(folder, list(file.worn.values()))}
     lines = ["%s%s (%d)\n" % (where, _short(vnums[file.worn[slot]]), vnums[file.worn[slot]])
-             for slot, where in WHERE if file.worn.get(slot) in vnums]
+             for slot, where in merc.eq_slot_strings.items() if file.worn.get(slot) in vnums]
     return "".join(lines)
 
 

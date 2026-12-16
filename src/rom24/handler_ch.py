@@ -10,14 +10,13 @@ from rom24 import handler_game
 from rom24 import const
 from rom24 import game_utils
 from rom24 import state_checks
-from rom24 import handler_item
 from rom24 import instance
 from rom24 import hooks
 from rom24.miniboa import terminal
 from rom24.flags import ActFlag, AffectFlag, CommFlag, ExitFlag, FurnitureFlag, PlrFlag, RoomFlag
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable
 
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
@@ -283,7 +282,7 @@ def show_list_to_char(clist: Iterable[int], ch: Living, fShort: bool, fShowNothi
     for item_id in clist:
         item = instance.items[item_id]
         if not item.equipped_to and ch.can_see_item(item):
-            frmt = handler_item.format_item_to_char(item, ch, fShort)
+            frmt = hooks.item_line(item, ch, fShort)
             for entry in shown if combine else ():
                 if entry[0] == frmt:
                     entry[1] += 1  # ty: ignore[unsupported-operator] entry[1] is the count: each entry is [text, count]
@@ -315,56 +314,10 @@ def show_list_to_char(clist: Iterable[int], ch: Living, fShort: bool, fShowNothi
     comm.page_to_char(output.string, ch)
 
 
-def show_char_to_char_0(victim: Living, ch: Living) -> None:
+def position_words(victim: Living, ch: Living) -> str:
+    """What one is doing, as ``ch`` sees it: " is resting at a bench.",
+    " is here, fighting YOU!" (stock act_info.c show_char_to_char_0 285-397)."""
     buf = ""
-    if victim.comm & CommFlag.AFK:
-        buf += "[[AFK]] "
-    if victim.is_affected(AffectFlag.INVISIBLE):
-        buf += "(Invis) "
-    if victim.invis_level >= merc.LEVEL_HERO:
-        buf += "(Wizi) "
-    if victim.is_affected(AffectFlag.HIDE):
-        buf += "(Hide) "
-    if victim.is_affected(AffectFlag.CHARM):
-        buf += "(Charmed) "
-    if victim.is_affected(AffectFlag.PASS_DOOR):
-        buf += "(Translucent) "
-    if victim.is_affected(AffectFlag.FAERIE_FIRE):
-        buf += "(Pink Aura) "
-    if victim.is_evil() and ch.is_affected(AffectFlag.DETECT_EVIL):
-        buf += "(Red Aura) "
-    if victim.is_good() and ch.is_affected(AffectFlag.DETECT_GOOD):
-        buf += "(Golden Aura) "
-    if victim.is_affected(AffectFlag.SANCTUARY):
-        buf += "(White Aura) "
-    if not victim.is_npc() and victim.act & PlrFlag.KILLER:
-        buf += "(KILLER) "
-    if not victim.is_npc() and victim.act & PlrFlag.THIEF:
-        buf += "(THIEF) "
-    buf += terminal.as_typed(hooks.marks(victim))
-
-    if victim.is_npc() and victim.position == cast("Npc", victim).start_pos and victim.long_descr:  # Npc: victim.is_npc() first (see Living.is_npc)
-        # Stock 265-270 sends the long description as it is: area text
-        # ends in a newline (db.c fread_string keeps it), and stock adds
-        # none. `string` can set it, so it goes in as typed.
-        buf += terminal.as_typed(victim.long_descr)
-        # PLR_OMNI is ACT_GAIN's bit: a player's only.
-        if not ch.is_npc() and ch.act & PlrFlag.OMNI and buf.endswith("\n"):
-            buf = buf[:-1] + "(%d)\n" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
-        ch.send(buf)
-        return
-
-    # Stock 272-275 copies the name (a mob's short description, which
-    # `string` can set) and the title as they are; both go in as typed.
-    buf += terminal.as_typed(state_checks.PERS(victim, ch))
-    if (
-        not victim.is_npc()
-        and not ch.comm & CommFlag.BRIEF
-        and victim.position == merc.POS_STANDING
-        and not ch.on
-    ):
-        buf += terminal.as_typed(cast("Pc", victim).title)  # Pc: not victim.is_npc() above (see Living.is_npc)
-
     # A missing furniture id reads as no furniture (stock never has one).
     # Only furniture is sat on (do_sit, do_rest, do_sleep, do_stand), and its
     # value[2] is its position bits (a number).
@@ -428,13 +381,75 @@ def show_char_to_char_0(victim: Living, ch: Living) -> None:
             buf += "%s." % terminal.as_typed(state_checks.PERS(victim.fighting, ch))
         else:
             buf += "someone who left??"
+    return buf
+
+
+def stock_char_marks(victim: Living, ch: Living) -> str:
+    """Stock act_info.c show_char_to_char_0 249-263, then the packs' marks."""
+    buf = ""
+    if victim.comm & CommFlag.AFK:
+        buf += "[[AFK]] "
+    if victim.is_affected(AffectFlag.INVISIBLE):
+        buf += "(Invis) "
+    if victim.invis_level >= merc.LEVEL_HERO:
+        buf += "(Wizi) "
+    if victim.is_affected(AffectFlag.HIDE):
+        buf += "(Hide) "
+    if victim.is_affected(AffectFlag.CHARM):
+        buf += "(Charmed) "
+    if victim.is_affected(AffectFlag.PASS_DOOR):
+        buf += "(Translucent) "
+    if victim.is_affected(AffectFlag.FAERIE_FIRE):
+        buf += "(Pink Aura) "
+    if victim.is_evil() and ch.is_affected(AffectFlag.DETECT_EVIL):
+        buf += "(Red Aura) "
+    if victim.is_good() and ch.is_affected(AffectFlag.DETECT_GOOD):
+        buf += "(Golden Aura) "
+    if victim.is_affected(AffectFlag.SANCTUARY):
+        buf += "(White Aura) "
+    if not victim.is_npc() and victim.act & PlrFlag.KILLER:
+        buf += "(KILLER) "
+    if not victim.is_npc() and victim.act & PlrFlag.THIEF:
+        buf += "(THIEF) "
+    return buf + terminal.as_typed(hooks.marks(victim))
+
+
+def stock_char_line(victim: Living, ch: Living) -> str:
+    """Stock act_info.c show_char_to_char_0 265-401, after the marks."""
+    buf = hooks.char_marks(victim, ch)
+    if victim.is_npc() and victim.position == cast("Npc", victim).start_pos and victim.long_descr:  # Npc: victim.is_npc() first (see Living.is_npc)
+        # Stock 265-270 sends the long description as it is: area text
+        # ends in a newline (db.c fread_string keeps it), and stock adds
+        # none. `string` can set it, so it goes in as typed.
+        buf += terminal.as_typed(victim.long_descr)
+        # PLR_OMNI is ACT_GAIN's bit: a player's only.
+        if not ch.is_npc() and ch.act & PlrFlag.OMNI and buf.endswith("\n"):
+            buf = buf[:-1] + "(%d)\n" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
+        return buf
+
+    # Stock 272-275 copies the name (a mob's short description, which
+    # `string` can set) and the title as they are; both go in as typed.
+    buf += terminal.as_typed(state_checks.PERS(victim, ch))
+    if (
+        not victim.is_npc()
+        and not ch.comm & CommFlag.BRIEF
+        and victim.position == merc.POS_STANDING
+        and not ch.on
+    ):
+        buf += terminal.as_typed(cast("Pc", victim).title)  # Pc: not victim.is_npc() above (see Living.is_npc)
+
+    buf += position_words(victim, ch)
     # Stock 399-401: add the line end, then raise only the first letter
     # (buf[0] = UPPER(buf[0])). str.capitalize() lower-cased the rest.
     buf = buf[:1].upper() + buf[1:]
     if victim.is_npc() and not ch.is_npc() and ch.act & PlrFlag.OMNI:
         buf += "(%s)" % cast("Npc", victim).vnum  # Npc: victim.is_npc() above (see Living.is_npc)
-    ch.send(buf + "\n")
-    return
+    return buf + "\n"
+
+
+def show_char_to_char_0(victim: Living, ch: Living) -> None:
+    """One who is in a room, in one line (hooks.char_line)."""
+    ch.send(hooks.char_line(victim, ch))
 
 
 def show_char_to_char_1(victim: Living, ch: Living) -> None:
@@ -444,41 +459,50 @@ def show_char_to_char_1(victim: Living, ch: Living) -> None:
         else:
             handler_game.act("$n looks at you.", ch, None, victim, merc.TO_VICT)
             handler_game.act("$n looks at $N.", ch, None, victim, merc.TO_NOTVICT)
-    if victim.description:
+    description = hooks.description_seen(victim, ch)
+    if description:
         # Stock 426-429 sends the description as it is; it ends in a
         # newline (do_description adds one, and db.c fread_string keeps
         # an area's). A player's own text (or `string`'s): as typed.
-        ch.send(terminal.as_typed(victim.description))
+        ch.send(terminal.as_typed(description))
     else:
         handler_game.act(
             "You see nothing special about $M.", ch, None, victim, merc.TO_CHAR
         )
-    if victim.max_hit > 0:
-        # victim.hit can be negative (mortally wounded); c_div truncates
-        # toward zero like stock's `/` instead of floor `//`.
-        percent = game_utils.c_div(100 * victim.hit, victim.max_hit)
-    else:
-        percent = -1
-    buf = terminal.as_typed(state_checks.PERS(victim, ch))
-    if percent >= 100:
-        buf += " is in excellent condition.\n"
-    elif percent >= 90:
-        buf += " has a few scratches.\n"
-    elif percent >= 75:
-        buf += " has some small wounds and bruises.\n"
-    elif percent >= 50:
-        buf += " has quite a few wounds.\n"
-    elif percent >= 30:
-        buf += " has some big nasty wounds and scratches.\n"
-    elif percent >= 15:
-        buf += " looks pretty hurt.\n"
-    elif percent >= 0:
-        buf += " is in awful condition.\n"
-    else:
-        buf += " is bleeding to death.\n"
+    show_condition(victim, ch)
+    if hooks.gear_seen(victim, ch):
+        show_worn(victim, ch)
+        peek(victim, ch)
+
+
+def show_condition(victim: Living, ch: Living, words: Callable[[Living, int], str] = hooks.condition_words) -> None:
+    """The line of one's health (stock act_info.c show_char_to_char_1 431-460)."""
+    # victim.hit can be negative (mortally wounded); c_div truncates
+    # toward zero like stock's `/` instead of floor `//`.
+    percent = game_utils.c_div(100 * victim.hit, victim.max_hit) if victim.max_hit > 0 else -1
+    buf = terminal.as_typed(state_checks.PERS(victim, ch)) + words(victim, percent) + "\n"
     # Stock 459: buf[0] = UPPER(buf[0]); the rest keeps its case.
-    buf = buf[:1].upper() + buf[1:]
-    ch.send(buf)
+    ch.send(buf[:1].upper() + buf[1:])
+
+
+def stock_condition_words(percent: int) -> str:
+    """Stock act_info.c show_char_to_char_1 438-457."""
+    for least, words in (
+        (100, " is in excellent condition."),
+        (90, " has a few scratches."),
+        (75, " has some small wounds and bruises."),
+        (50, " has quite a few wounds."),
+        (30, " has some big nasty wounds and scratches."),
+        (15, " looks pretty hurt."),
+        (0, " is in awful condition."),
+    ):
+        if percent >= least:
+            return words
+    return " is bleeding to death."
+
+
+def show_worn(victim: Living, ch: Living) -> None:
+    """What one wears (stock act_info.c show_char_to_char_1 462-478)."""
     found = False
     # Stock 463 walks iWear 0..MAX_WEAR; eq_slot_strings is that order
     # (the equipped dict puts the shield after the weapon).
@@ -490,7 +514,12 @@ def show_char_to_char_1(victim: Living, ch: Living) -> None:
                 handler_game.act("$N is using:", ch, None, victim, merc.TO_CHAR)
                 found = True
             ch.send(merc.eq_slot_strings[location])
-            ch.send(handler_item.format_item_to_char(item, ch, True) + "\n")
+            ch.send(hooks.item_line(item, ch, True) + "\n")
+
+
+def peek(victim: Living, ch: Living) -> None:
+    """A thief may see what one carries (stock act_info.c
+    show_char_to_char_1 480-488)."""
     if (
         victim != ch
         and not ch.is_npc()
@@ -500,10 +529,15 @@ def show_char_to_char_1(victim: Living, ch: Living) -> None:
         if ch.is_pc:
             cast("Pc", ch).check_improve("peek", True, 4)  # Pc: ch.is_pc above (see Living.is_npc)
         show_list_to_char(victim.inventory, ch, True, True)
-    return
 
 
 def show_char_to_char(plist: Iterable[int], ch: Living) -> None:
+    """Those in a room, each in one line (hooks.show_people)."""
+    hooks.show_people(ch, plist)
+
+
+def stock_show_people(ch: Living, plist: Iterable[int]) -> None:
+    """Stock act_info.c show_char_to_char 494-518."""
     for rch in plist:
         character = instance.characters[rch]
         if character == ch:

@@ -75,3 +75,42 @@ def test_an_immortal_sees_through_a_disguise(players):
     assert "Somebody is here.\n" in run(other, "look")
     ch.name = "Lkdisg"
     ch.comm &= ~CommFlag.BRIEF
+
+
+def test_stocks_lists_have_kbks_marks(players):
+    """KBK act_info.c format_obj_to_char 125-160, showEq 4374, show_list_to_char
+    190-210, and where_name's "worn on body" (49)."""
+    from rom24.flags import ExtraFlag, PlrFlag
+
+    ch, imm = players("Lkbearer"), players("Lkseer", level=60)
+    plate, hidden = spawn_item(PLATE, ch), spawn_item(PLATE, ch.in_room)
+    plate.affected.append(handler_game.AFFECT_DATA(type="unholy bless", level=1, duration=5))
+    ch.raw_equip(plate, "about_body")
+    assert run(ch, "equipment") == "You are using:\n<worn on body>      (Unholy Blessing) a bronze breast plate\n"
+    imm.act |= PlrFlag.HOLYLIGHT
+    assert "<worn on body>      (Unholy Blessing) a bronze breast plate  [[ 3046]]\n" in run(imm, "look lkbearer")
+    hidden.extra_flags |= ExtraFlag(1 << 28)
+    assert hidden.description not in run(ch, "look")
+    assert "     (Hidden) %s  [[ 3046]]\n" % hidden.description in run(imm, "look")
+    for item in (plate, hidden):
+        item.extract()
+
+
+def test_an_immortal_one_cannot_see_is_an_immortal(players):
+    """KBK act_info.c pers 5017: act()'s $n too."""
+    god, ch = players("Lkwizi", level=60), players("Lkplain")
+    god.invis_level = 60
+    assert "An Immortal says 'boo'\n" in (run(god, "say boo"), "".join(ch.captured))[1]
+
+
+def test_a_globe_of_darkness(players, monkeypatch):
+    """KBK act_info.c 685-716 and 1488-1508."""
+    from rom24.flags import AffectFlag
+
+    raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
+    ch, imm, seer = players("Lkglobed"), players("Lkglobgod", level=60), players("Lkredeyes")
+    monkeypatch.setattr(raffects, "room_affected", lambda room, sn: sn == "globe of darkness")
+    seer.affected_by |= AffectFlag.INFRARED
+    assert run(ch, "look") == "It is pitch black ... \nYou see glowing red eyes watching YOU!\n"
+    text = run(imm, "look")
+    assert text.startswith(ch.in_room.name) and text.endswith("You see glowing red eyes watching YOU!\n") and "Lkglobed" not in text

@@ -139,7 +139,8 @@ from rom24.prog_triggers import (  # noqa: E402 as above
 )
 
 # A pack's place to wear things: api.wear_slot("badge", BADGE, "<pinned on>  ", "You pin it on.").
-from rom24.equipment import wear_slot as wear_slot  # noqa: E402 as above
+# Other words for one of stock's: api.wear_label("waist", "<girt about waist>  ").
+from rom24.equipment import wear_label as wear_label, wear_slot as wear_slot  # noqa: E402 as above
 
 # A pack's own data on a player, an area, a room, a mob or an object.
 from rom24.sections import Section as Section, section as section  # noqa: E402 as above

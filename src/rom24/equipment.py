@@ -52,6 +52,21 @@ def wear_slot(
     return slot
 
 
+# The words `equipment` and `look` show before what is worn at each of
+# stock's places (act_info.c where_name); a pack's own place says its words
+# itself (wear_slot). Stock's are under each pack's, and come back.
+LABELS: registry.Kind[str, str] = registry.Kind("wear label", merc.eq_slot_strings)
+_STOCK_PLACES = frozenset(merc.eq_slot_strings)
+
+
+def wear_label(name: str, where: str) -> None:
+    """Give one of stock's places other words: wear_label("waist",
+    "<girt about waist>  "), padded as stock's are."""
+    if name not in _STOCK_PLACES:
+        raise ValueError("%r is no place of stock's (%s)" % (name, ", ".join(merc.eq_slot_strings)))
+    LABELS.add(name, where, override=True)
+
+
 class Equipment:
     # Always None: Living keeps its worn items in slots (Equipped), and an
     # Items finds its slot through equipped_to. They are still saved.
