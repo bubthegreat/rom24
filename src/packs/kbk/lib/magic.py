@@ -144,7 +144,6 @@ def spell_target(
     return None
 
 
-
 def level_range(ch: Living, argument: str, filtering: bool) -> tuple[int, int, str] | None:
     """The levels (and, for skills, the name filter) of `skills` and
     `spells` (KBK skills.c 139-182, 283-333). None: the caller is told why."""
@@ -176,13 +175,11 @@ def level_range(ch: Living, argument: str, filtering: bool) -> tuple[int, int, s
     return min_lev, max_lev, name
 
 
-
 def trusts(ch: Living, victim: Living) -> bool:
     """KBK extra.c trusts 1329-1336: only a player trusts, and only itself."""
     if ch.is_npc() or victim.is_npc():
         return False
     return ch is victim
-
 
 
 # KBK merc.h IS_METAL 3301-3309: the materials a ward of magnetism minds.
@@ -192,7 +189,6 @@ METALS = ("iron", "metal", "tin", "titanium", "mithril", "copper", "silver", "st
 def is_metal(obj: Items) -> bool:
     """KBK merc.h IS_METAL 3301-3309, by the object's material."""
     return str(obj.material or "").lower() in METALS
-
 
 
 def cast_spell(

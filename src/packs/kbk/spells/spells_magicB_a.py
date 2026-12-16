@@ -42,8 +42,6 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)
 
 
-
-
 def _dice_f(level: int, factor: float, size: int) -> int:
     """KBK dice(level * f, size): C turns the double into an int first."""
     return game_utils.dice(int(level * factor), size)

@@ -23,7 +23,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 
-
 def _raffects() -> types.ModuleType:
     return api.pack_module("kbk/lib/room_affects_helpers.py")
 

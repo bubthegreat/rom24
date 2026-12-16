@@ -254,7 +254,6 @@ def test_a_rager_prays_for_recall(players, said):
     assert said(ch) == "You have already been granted recall by your Immortal recently.\n"
 
 
-
 def test_a_guardian_reports_its_items_and_where_they_are(players, said, mobs):
     ch = member(players("Askknight"), "knight")
     guardian = mobs(GUARDIAN, ch.in_room)

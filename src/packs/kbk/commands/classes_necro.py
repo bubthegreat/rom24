@@ -120,7 +120,6 @@ def do_ritual_of_abominations(ctx: api.CommandCtx) -> None:
 api.register("ritual", do_ritual_of_abominations, pos=merc.POS_STANDING, show=1)
 
 
-
 def do_lich(ctx: api.CommandCtx) -> None:
     """KBK necro.c do_lich 357-428: an immortal of level 56 or more, or a
     cabal's leader, makes a player a lich: its race, the minion spells and

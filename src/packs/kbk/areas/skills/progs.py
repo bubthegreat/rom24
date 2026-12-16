@@ -524,6 +524,7 @@ def _resist(vnum: int, bit: api.ImmFlag, sn: str, already: str, told: str, durat
 
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
+
     def resist(ch: Living, obj: Items, argument: str) -> bool | None:
         _raise(ch, obj)
         if bit == api.ImmFlag.MAGIC:  # the malachite disc asks for the shell, not the flag
@@ -679,6 +680,7 @@ def _sight(vnum: int, sn: str, already: str, told: str, bit: int) -> None:
 
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
+
     def sight(ch: Living, obj: Items, argument: str) -> bool | None:
         _raise(ch, obj)
         if _guard(ch, sn, already):

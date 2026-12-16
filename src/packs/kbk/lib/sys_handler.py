@@ -26,6 +26,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 def _state() -> types.ModuleType:
     return registry.module_of("kbk/lib/state.py")
 

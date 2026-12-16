@@ -507,7 +507,6 @@ def do_redeeminfo(ctx: api.CommandCtx) -> None:
         ch.send("That is not a valid redeemable reward.\n")
 
 
-
 # --- the sets' bonuses ----------------------------------------------------------------------
 
 # KBK queststore.c check_set_item_* 1302-1540: for each set, what the n-th

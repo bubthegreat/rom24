@@ -294,8 +294,6 @@ def test_followers_go_with_the_dead(players):
 CH_CITYGUARD, CH_SWORD, CH_DAGGER = 3060, 3022, 3020  # KBK: 3021 is a small sword
 
 
-
-
 def ch_low(a, b):
     return a
 
@@ -1093,8 +1091,6 @@ def test_unpinned_draws_still_run(players, c_mob):
 D_CITYGUARD, D_SWORD, D_STAFF, D_SHIELD, D_BERRY, D_FOREST = 3060, 3022, 3027, 3117, 2924, 3256
 
 
-
-
 @pytest.fixture
 def d_guard():
     """guard(ch): a cityguard by ``ch`` with much life; gone after the test."""
@@ -1544,8 +1540,6 @@ def test_lash_brings_the_foe_down(players, e_mob, monkeypatch):
 
 M_SWORD, M_CITYGUARD = 3022, 3060
 M_WOOD_MAPLE, M_STAFF_MAPLE = 2960, 2963
-
-
 
 
 def m_armed(ch, kind, second=None):

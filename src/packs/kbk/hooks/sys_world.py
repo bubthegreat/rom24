@@ -86,8 +86,6 @@ def _area_of(vnum: int) -> Area | None:
     return room.in_area if room is not None else None
 
 
-
-
 @api.hook(api.hooks.name_refused)
 def kbk_names(name: str) -> Literal[True] | None:
     """KBK comm.c check_parse_name 2682-2746: no name of fewer than 3

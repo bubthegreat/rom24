@@ -833,7 +833,6 @@ def _becomes_lich(ch: Pc) -> None:
     _held(ch).ghost_timer += 10
 
 
-
 # --- what is strapped on, and the duel room -------------------------------------------------------
 
 OBJ_VNUM_STRAPPED_EXPLOSIVES, OBJ_VNUM_STRAPPED_VEST = 5750, 5751  # KBK fight.c do_strap 8538, 8567

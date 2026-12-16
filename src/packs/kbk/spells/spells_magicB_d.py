@@ -35,8 +35,6 @@ if TYPE_CHECKING:
 DAM_REDUX_SANC, DAM_REDUX_BLACK_SANC = 50, 65  # KBK magic.h 425-426
 
 
-
-
 # --- protection -------------------------------------------------------------------------
 
 

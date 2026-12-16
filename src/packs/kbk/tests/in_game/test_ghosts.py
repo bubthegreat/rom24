@@ -416,8 +416,6 @@ def test_the_ghost_command(players, said):
     assert kbk(higher).ghost == "" and "You failed." in said(imm)
 
 
-
-
 # --- KBK's short ghost (char_data ghost) where KBK reads it --------------------------------
 
 

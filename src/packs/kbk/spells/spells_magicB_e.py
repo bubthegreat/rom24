@@ -38,10 +38,6 @@ ROOM_ORB_OF_MAGIC = 5805  # where the Seneschal keeps the Orb of Magic (spell_sc
 WARD_TIMER = "ward timer"
 
 
-
-
-
-
 def _look_from(ch: Living, room: Room) -> None:
     """Look as if standing in ``room``, then come back (char_from_room,
     char_to_room, do_look, and back)."""

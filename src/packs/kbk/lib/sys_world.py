@@ -150,7 +150,6 @@ def revealed(ch: Living) -> bool:
     return bool(ch.is_affected("faerie fog") or ch.is_affected("faerie fire") or ch.is_affected("incandescense"))
 
 
-
 def visible(ch: Living) -> None:
     """KBK act_move.c do_visible 2378-2387: out of every way of hiding."""
     un_earthfade(ch)
@@ -205,7 +204,6 @@ def find_door(ch: Living, arg: str) -> int:
     return door
 
 
-
 def in_wilderness(ch: Living) -> bool:
     """KBK act_move.c isInWilderness 3463-3470."""
     room = ch.in_room
@@ -230,7 +228,6 @@ def random_room(ch: Living) -> Room:
             and (ch.is_npc() or ch.act & ActFlag.AGGRESSIVE or not room.room_flags & RoomFlag.LAW)
         ):
             return room
-
 
 
 # --- move_char --------------------------------------------------------------------------------
@@ -380,8 +377,6 @@ def _hurricane(ch: Living, room: Room, times: int) -> bool:
     )
     _state().wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     return True
-
-
 
 
 def _water(ch: Living, in_room: Room, to_room: Room) -> None:

@@ -43,7 +43,6 @@ def test_fly_is_kbks_and_a_bolo_stops_it(players, said):
     assert "Your magic cannot overcome the weight of the bolo" in said(other)
 
 
-
 def test_frenzy_is_a_commune_with_kbks_armor(players, said):
     ch = players("Mbfrenzy", guild="healer", level=36)
     cast_on("frenzy", ch, ch)

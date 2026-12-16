@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from rom24.handler_room import Room
     from rom24.living import Living
 
+
 def prefix(word: str, whole: str) -> bool:
     """KBK ``!str_prefix(word, whole)``: ``word`` starts ``whole``, case
     aside. An empty word starts every text."""

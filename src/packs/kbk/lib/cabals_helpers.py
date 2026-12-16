@@ -399,7 +399,6 @@ def report_cabal_items(ch: Living, argument: str) -> None:
                 return
 
 
-
 # --- where the cabal items are, over a reboot --------------------------------------------------
 
 CABAL_ITEMS_FILE = "citems.txt"  # KBK merc.h 3466, in the system folder

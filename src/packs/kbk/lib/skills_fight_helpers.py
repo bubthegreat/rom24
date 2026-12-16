@@ -4,8 +4,8 @@ Shared code of the pack (README, "Shared code"): get it with
 uses it. It registers nothing and keeps no state.
 
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
-    helpers.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
-    helpers.myell(victim, "Help! %s is bashing me!" % state_checks.PERS(ch, victim))
+    victim = helpers.victim_of(ch, arg)
+    if helpers.check_chargeset(ch, victim): ...
 """
 
 from __future__ import annotations
@@ -270,12 +270,10 @@ def victim_here(ch: Living, arg: str) -> Living | None:
     return ch.get_char_room(arg) if arg else None
 
 
-
 def strangers(ch: Living, victim: Living) -> bool:
     """KBK's test before a victim yells: two players, one of them not yet
     fighting."""
     return ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None)
-
 
 
 def victim_of(ch: Living, arg: str) -> Living | None:
