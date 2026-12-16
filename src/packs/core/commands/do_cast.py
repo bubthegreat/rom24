@@ -189,7 +189,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
 
     if sn.name != "ventriloquate":
         handler_magic.say_spell(ch, sn)
-    state_checks.WAIT_STATE(ch, sn.beats)
+    state_checks.WAIT_STATE(ch, sn.beats, sn.name)
 
     if game_utils.number_percent() > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")

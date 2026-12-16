@@ -98,7 +98,7 @@ def do_pincer(ctx: api.CommandCtx) -> None:
         _act("$n tries some fancy axe-work, but blunders it.", ch, None, None, merc.TO_ROOM)
         fight_k.damage(ch, victim, 0, "pincer", merc.DAM_NONE, True)
         state.improve(ch, "pincer", False, 2)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     _act("You brutally hack your axes together into $N, momentarily stunning $M!", ch, None, victim, merc.TO_CHAR)
     _act("$n brutally hacks $s axes together into you, momentarily stunning you!", ch, None, victim, merc.TO_VICT)
@@ -106,8 +106,8 @@ def do_pincer(ctx: api.CommandCtx) -> None:
     fight_k.one_hit_new(ch, victim, "pincer", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, strdam, fight_k.HIT_NOMULT, None)
     fight_k.one_hit_new(ch, victim, "pincer", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, strdam, 150, None)
     state.improve(ch, "pincer", True, 2)
-    state.wait_state(ch, 3 * merc.PULSE_VIOLENCE)
-    state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 3 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(victim, 2 * merc.PULSE_VIOLENCE)
 
 
 def strip(ch: Living, victim: Living) -> None:
@@ -194,11 +194,11 @@ def do_strip(ctx: api.CommandCtx) -> None:
     if victim.position == merc.POS_SLEEPING:
         chance -= 5
     if game_utils.number_percent() < chance:
-        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
         strip(ch, victim)
         state.improve(ch, "strip", True, 1)
     else:
-        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
         _act("You fail to strip $N of $s weapon.", ch, None, victim, merc.TO_CHAR)
         _act("$n tries to strip you of your weapon, but fails.", ch, None, victim, merc.TO_VICT)
         _act("$n tries to strip $N of $s weapon, but fails.", ch, None, victim, merc.TO_NOTVICT)
@@ -269,12 +269,12 @@ def do_choke(ctx: api.CommandCtx) -> None:
         fight.stop_fighting(victim, True)
         victim.position = merc.POS_SLEEPING
         state.improve(ch, "choke", True, 2)
-        state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
         return
     fight_k.damage(ch, victim, 0, "choke", merc.DAM_NONE, True)
     state.improve(ch, "choke", False, 3)
-    state.wait_state(ch, 3 * merc.PULSE_VIOLENCE)
-    state.wait_state(victim, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 3 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE)
 
 
 def do_overhead(ctx: api.CommandCtx) -> None:
@@ -303,11 +303,11 @@ def do_overhead(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > state.skill(ch, "overhead") - 10:
         fight_k.damage(ch, victim, 0, "overhead", merc.DAM_NONE, True)
         state.improve(ch, "overhead", False, 2)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     state.improve(ch, "overhead", True, 2)
     fight_k.one_hit_new(ch, victim, "overhead", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD, 275, None)
-    state.wait_state(ch, 4 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 4 * merc.PULSE_VIOLENCE)
 
 
 def do_bearcharge(ctx: api.CommandCtx) -> None:
@@ -347,12 +347,12 @@ def do_bearcharge(ctx: api.CommandCtx) -> None:
         _act("$N's charge seems to slide around you.", victim, None, ch, merc.TO_CHAR)
         _act("$N's charge seems to slide around $n.", victim, None, ch, merc.TO_NOTVICT)
         _act("Your charge seems to slide around $n.", victim, None, ch, merc.TO_VICT)
-        state.wait_state(ch, int(merc.PULSE_VIOLENCE * 0.5))
+        state_checks.WAIT_STATE(ch, int(merc.PULSE_VIOLENCE * 0.5))
         return
     if ch.is_affected("shadowstrike"):
         ch.send("The shadowy arms restrict you.\n")
         _act("$N's tries to bash, but is restrained by shadowy arms!", ch, None, None, merc.TO_ROOM)
-        state.wait_state(ch, 20)
+        state_checks.WAIT_STATE(ch, 20)
         return
     chance += game_utils.c_div(ch.carry_weight, 250)
     chance -= game_utils.c_div(victim.carry_weight, 200)
@@ -377,10 +377,10 @@ def do_bearcharge(ctx: api.CommandCtx) -> None:
         _act("You slam into $N, and send $M flying!", ch, None, victim, merc.TO_CHAR)
         _act("$n sends $N sprawling with a powerful bear charge.", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "bearcharge", True, 1)
-        state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(victim, 2 * merc.PULSE_VIOLENCE)
         dam = game_utils.number_range(2, 2 + 2 * ch.size + game_utils.c_div(chance, 20))
         fight_k.damage(ch, victim, dam, "bearcharge", merc.DAM_BASH, True)
-        state.wait_state(ch, ctx.skill_beats("bearcharge"))
+        state_checks.WAIT_STATE(ch, ctx.skill_beats("bearcharge"))
         victim.position = merc.POS_RESTING
         if ch.is_pc and ch.guild is not None and ch.guild.name == "warrior" and game_utils.number_percent() < ch.level:
             state.char(ch).sp += 1
@@ -392,7 +392,7 @@ def do_bearcharge(ctx: api.CommandCtx) -> None:
         state.improve(ch, "bearcharge", False, 1)
         helpers.check_cheap_shot(victim, ch)
         ch.position = merc.POS_RESTING
-        state.wait_state(ch, ctx.skill_beats("bearcharge"))
+        state_checks.WAIT_STATE(ch, ctx.skill_beats("bearcharge"))
     fight.check_killer(ch, victim)
 
 
@@ -446,7 +446,7 @@ def do_whirl(ctx: api.CommandCtx) -> None:
     else:
         fight_k.damage(ch, victim, dam, "pincer", merc.DAM_SLASH, True)
         state.improve(ch, "whirl", False, 1)
-    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
 
 
 def do_crushing_blow(ctx: api.CommandCtx) -> None:
@@ -475,18 +475,18 @@ def do_crushing_blow(ctx: api.CommandCtx) -> None:
         _act("You lace your fingers together to jab at $N but miss.", ch, None, victim, merc.TO_CHAR)
         fight_k.damage(ch, victim, 0, "crushing blow", merc.DAM_BASH, True)
         state.improve(ch, "crushing blow", False, 2)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     _act("$n laces $s fingers together and hammers $s fists at $N!", ch, None, victim, merc.TO_NOTVICT)
     _act("$n laces $s fingers together and hammers $s fists at you!", ch, None, victim, merc.TO_VICT)
     _act("You lace your fingers together and hammer your fists at $N!", ch, None, victim, merc.TO_CHAR)
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
     if game_utils.number_percent() > 60:
         _act("$n crushing blow knocks $N down!", ch, None, victim, merc.TO_NOTVICT)
         _act("Your crushing blow knocks $N down!", ch, None, victim, merc.TO_CHAR)
         _act("$n crushing blow knocks you down!", ch, None, victim, merc.TO_VICT)
-        state.wait_state(victim, merc.PULSE_VIOLENCE * 2)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
     fight_k.one_hit_new(ch, victim, "crushing blow", fight_k.HIT_SPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD, 150, None)
     state.improve(ch, "crushing blow", True, 1)
 
@@ -619,7 +619,7 @@ def do_dash(ctx: api.CommandCtx) -> None:
         handler_ch.move_char(ch, where, True)
         _act("$n stumbles in from the $t!", ch, came_from, None, merc.TO_ROOM)
         state.improve(ch, "dash", False, 2)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
 
 
 def do_crossslice(ctx: api.CommandCtx) -> None:
@@ -654,7 +654,7 @@ def do_crossslice(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() >= chance:
         _act("$n tries to do something fancy with $s swords but fails.", ch, None, None, merc.TO_ROOM)
         ch.send("You mix up your swords and fail to cross them properly.\n")
-        state.wait_state(ch, 12)
+        state_checks.WAIT_STATE(ch, 12)
         state.improve(ch, "crossslice", False, 2)
         return
     _act("$n slices $s swords across $N in a smooth scissor motion.", ch, None, victim, merc.TO_NOTVICT)
@@ -675,7 +675,7 @@ def do_crossslice(ctx: api.CommandCtx) -> None:
         state.affect(af).owner_name = state.original_name(ch)
         victim.affect_add(af)
     state.improve(ch, "crossslice", True, 2)
-    state.wait_state(ch, 24)
+    state_checks.WAIT_STATE(ch, 24)
 
 
 # KBK interp.c: name, position, level, show.

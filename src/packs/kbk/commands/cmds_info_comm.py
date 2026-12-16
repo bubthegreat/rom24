@@ -503,7 +503,7 @@ def do_pray(ctx: api.CommandCtx) -> None:
     if ch.comm & CommFlag.NOCHANNELS:
         ch.send("You can't pray.\n")
         return
-    state.wait_state(ch, 10)
+    state_checks.WAIT_STATE(ch, 10)
     ch.send("You pray to the heavens!\n")
     for victim in state.playing():
         god = original(victim)
@@ -836,7 +836,6 @@ def do_split(ctx: api.CommandCtx) -> None:
 def do_order(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 2100-2201. A charmed one will not remove, delete, nor
     use the skills KBK names."""
-    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     argument, arg = game_utils.read_word(ctx.arg)
     _rest, arg2 = game_utils.read_word(argument)
@@ -883,7 +882,7 @@ def do_order(ctx: api.CommandCtx) -> None:
             handler_game.act("$n orders you to '%s'." % terminal.as_typed(argument), ch, None, och, merc.TO_VICT)
             och.interpret(argument)
     if found:
-        state.wait_state(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         ch.send("Ok.\n")
     else:
         ch.send("You have no followers here.\n")

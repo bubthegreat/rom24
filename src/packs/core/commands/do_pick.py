@@ -32,7 +32,7 @@ def do_pick(ctx: api.CommandCtx) -> None:
         ch.send("Pick what?\n")
         return
 
-    state_checks.WAIT_STATE(ch, const.skill_table["pick lock"].beats)
+    state_checks.WAIT_STATE(ch, const.skill_table["pick lock"].beats, "pick lock")
 
     # look for guards. Stock act_move.c do_pick (757-766) checks every
     # person in the room first; only then does it roll the skill (once)

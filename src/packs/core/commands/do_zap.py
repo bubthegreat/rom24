@@ -50,7 +50,7 @@ def do_zap(ctx: api.CommandCtx) -> None:
             ch.send("You can't find it.\n")
             return
     # Stock act_obj.c do_zap 2089: the lag follows either target branch.
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE, "zap")
 
     if cast("int", wand.value[2]) > 0:  # a wand (item type tested above): value[2] is its charges, a number
         if victim:

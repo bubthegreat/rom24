@@ -17,6 +17,7 @@ from rom24 import (
     instance,
     merc,
     object_creator,
+    state_checks,
 )
 from rom24.flags import ActFlag, AffectFlag, ExtraFlag, OffFlag
 
@@ -407,7 +408,6 @@ def spell_preserve(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_preserve 777-813: a body part rots more slowly. As
     KBK, the chance is the skill times 90, so it fails only at 0."""
     state = api.pack_module("kbk/lib/state.py")
-    wait_state = state.wait_state
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     obj = cast("Items", ctx.target)  # TAR_OBJ_INV: an object
     if obj.vnum not in _helpers().BODY_PARTS:
@@ -415,17 +415,17 @@ def spell_preserve(ctx: api.SpellCtx) -> None:
         return
     if obj.timer > 10:
         ch.send("It's already in very well preserved condition.\n")
-        wait_state(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         return
     chance = state.skill(ch, sn) * 90
     if game_utils.number_percent() > chance:
         handler_game.act("$n destroys $p.", ch, obj, None, merc.TO_ROOM)
         handler_game.act("You fail and destroy $p.", ch, obj, None, merc.TO_CHAR)
         obj.extract()
-        wait_state(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         return
     handler_game.act("You surround $p with necromantic magic to slow it's decay.", ch, obj, None, merc.TO_CHAR)
-    wait_state(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
     obj.timer += game_utils.number_range(level // 2, level)
 
 

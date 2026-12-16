@@ -22,7 +22,7 @@ def do_save(ctx: api.CommandCtx) -> None:
     # Stock act_comm.c do_save: save_char_obj every time.
     cast("Pc", ch).save(force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     ch.send("Saving. Remember that ROM has automatic saving now.\n")
-    state_checks.WAIT_STATE(ch, 4 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 4 * merc.PULSE_VIOLENCE, "save")
     return
 
 

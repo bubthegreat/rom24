@@ -645,6 +645,24 @@ def name_matches(text: str, namelist: str) -> bool:
 
 
 @_point(int)
+def wait_pulses(ch: Living, pulses: int, what: str) -> int:
+    """How many pulses ``ch`` waits before its next command. ``what`` made it
+    wait: a skill's or a spell's name (a skill_table key), else a command's
+    ("shout"), "healer" for a healer (heal is a spell), "walk" for a step, "" when a pack's code did not say. One who
+    already waits longer still does. Stock merc.h WAIT_STATE 1841: as many as
+    the command asks."""
+    return pulses
+
+
+@_point(int)
+def daze_pulses(ch: Living, pulses: int, what: str) -> int:
+    """How many pulses ``ch`` is dazed (its skills are worse). ``what`` is as in
+    wait_pulses, and "shock" for lightning. Stock merc.h DAZE_STATE 1842: as
+    many as asked."""
+    return pulses
+
+
+@_point(int)
 def mob_trust(mob: Living) -> int:
     """The trust of a mob that has none of its own (Living.trust). Stock
     handler.c get_trust: its level, but LEVEL_HERO - 1 for a hero or more."""

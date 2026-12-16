@@ -149,7 +149,7 @@ def do_march(ctx: api.CommandCtx) -> None:
     handler_game.act("Sacrificing some of your life energy, you summon divine winds to aid you!", ch, None, None, merc.TO_CHAR)
     handler_game.act("The winds sweep under your feet and you begin marching upon them.", ch, None, None, merc.TO_CHAR)
     handler_game.act("The wind sweeps under $n's feet and lifts him slightly into the air.", ch, None, None, merc.TO_ROOM)
-    state.wait_state(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
 
 
 def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
@@ -206,7 +206,7 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
     if _lightwalk_fails(ch, victim, ch.level):
         ch.mana -= 35
         ch.send("You failed.\n")
-        state.wait_state(ch, 12)
+        state_checks.WAIT_STATE(ch, 12)
         return
     target = cast("Living", victim)  # Living: _lightwalk_fails is true for none
     world.un_camouflage(ch)
@@ -220,7 +220,7 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
     ch.send("You become enshrouded in a bright white light and appear at your target.\n")
     handler_game.act("$n appears in a bright flash of light.", ch, None, None, merc.TO_ROOM)
     ch.do_look("auto")
-    state.wait_state(ch, 12)
+    state_checks.WAIT_STATE(ch, 12)
 
 
 @api.command("snare", pos=merc.POS_STANDING)
@@ -253,7 +253,7 @@ def do_snare(ctx: api.CommandCtx) -> None:
     ch.affect_add(paf)
     ch.send("You lay down vines and plants in a cunningly concealed snare to trap the unwary.\n")
     handler_game.act("$n lays down vines and plants in a cunningly concealed snare to trap the unwary.\n", ch, None, None, merc.TO_ROOM)
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
 
 
 @api.command("assess", pos=merc.POS_STANDING)
@@ -281,7 +281,7 @@ def do_assess(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > skill:
         ch.send("You lose your concentration before finding any telltale signs of affliction.\n")
         state.improve(ch, "assess", False, 1)
-        state.wait_state(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         ch.mana -= 20
         return
     if not victim.affected:
@@ -298,7 +298,7 @@ def do_assess(ctx: api.CommandCtx) -> None:
             line = "%s seems to be affected by %s permanently.\n" % (who, name)
         ch.send(line)
     state.improve(ch, "assess", True, 1)
-    state.wait_state(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
     ch.mana -= 40
 
 

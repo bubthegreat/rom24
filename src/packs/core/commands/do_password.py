@@ -36,7 +36,7 @@ def do_password(ctx: api.CommandCtx) -> None:
     # Stock act_info.c 2722-2734: check the old password, then the length
     # of the new one as typed (a hash is never short).
     if not passwords.verify(arg1, cast("Pc", ch).pwd):  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
-        state_checks.WAIT_STATE(ch, 40)
+        state_checks.WAIT_STATE(ch, 40, "password")
         ch.send("Wrong password.  Wait 10 seconds.\n")
         return
     if len(arg2) < 5:

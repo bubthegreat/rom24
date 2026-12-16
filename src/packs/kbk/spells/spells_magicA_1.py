@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, handler_magic, merc
+from rom24 import api, game_utils, handler_game, handler_magic, merc, state_checks
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -131,7 +131,7 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
         return
     if game_utils.number_percent() > state.learned(ch, sn):
         ch.send("You call to the storm but it does not heed your summons.\n")
-        state.wait_state(ch, merc.PULSE_TICK // 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
     ch.affect_add(handler.init_affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="unable to summon an electrical storm"))
     raffects.affect_to_room(
         ch.in_room,
@@ -141,7 +141,7 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
     handler_game.act(
         "$n raises their arms to the sky and a massive storm cloud begins to form overhead.", ch, None, None, merc.TO_ROOM
     )
-    state.wait_state(ch, merc.PULSE_TICK)
+    state_checks.WAIT_STATE(ch, merc.PULSE_TICK)
 
 
 @api.spell(

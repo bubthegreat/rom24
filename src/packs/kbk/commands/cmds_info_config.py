@@ -515,7 +515,6 @@ def do_wimpy(ctx: api.CommandCtx) -> None:
 def do_password(ctx: api.CommandCtx) -> None:
     """KBK act_info.c do_password 4003-4089. The password is kept hashed,
     as the engine keeps every one."""
-    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -526,7 +525,7 @@ def do_password(ctx: api.CommandCtx) -> None:
         ch.send("Syntax: password <old> <new>.\n")
         return
     if not passwords.verify(old, player.pwd):
-        state.wait_state(ch, 40)
+        state_checks.WAIT_STATE(ch, 40)
         ch.send("Wrong password.  Wait 10 seconds.\n")
         return
     if len(new) < 5:

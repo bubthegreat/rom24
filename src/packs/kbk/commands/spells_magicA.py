@@ -110,7 +110,7 @@ def _kept_from_casting(ch: Living) -> bool:
     for curse in ("deafen", "garble"):
         if ch.is_affected(curse) and game_utils.number_percent() < 40:
             ch.send("You can't get the right intonations.\n")
-            state.wait_state(ch, merc.PULSE_VIOLENCE)
+            state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
             return True
     if ch.is_affected("tigerclaw"):
         if game_utils.number_percent() > 65:
@@ -235,7 +235,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
     if ch.is_affected("shadowstrike") and game_utils.number_percent() < 35:
         ch.send("The shadowy arms restrict your movements.\n")
         handler_game.act("$n tries to cast a spell but is held back by shadowy arms.", ch, None, None, merc.TO_ROOM)
-        state.wait_state(ch, 12)
+        state_checks.WAIT_STATE(ch, 12)
         return
     mana = _mana(ch, sn)
     found = magic.spell_target(ch, sn, arg2, magic.CAST_WORDS)
@@ -249,7 +249,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
         return
     if sn.name != "ventriloquate":
         _say_spell(ch, sn)
-    state.wait_state(ch, sn.beats)
+    state_checks.WAIT_STATE(ch, sn.beats)
     if game_utils.number_percent() > ch.get_skill(sn.name):
         ch.send("You lost your concentration.\n")
         state.improve(ch, sn.name, False, 1)
@@ -339,7 +339,7 @@ def do_laying_hands(ctx: api.CommandCtx) -> None:
         return
     skill = const.skill_table["laying hands"]
     ch.mana -= skill.min_mana
-    state.wait_state(ch, skill.beats)
+    state_checks.WAIT_STATE(ch, skill.beats)
     af = handler.init_affect(
         "laying hands", ch.level, 24, location=0, aftype=state.AFT_SKILL, msg="prevents usage of laying hands"
     )

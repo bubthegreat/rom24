@@ -136,7 +136,7 @@ def check_ground_control(ch: Living, victim: Living, chance: int, dam: int) -> N
     dam -= 10
     state.improve(ch, "ground control", True, 2)
     _fight().damage(ch, victim, dam, "ground control", merc.DAM_BASH, True)
-    state.wait_state(victim, 2 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(victim, 2 * merc.PULSE_VIOLENCE)
 
 
 def check_follow_through(ch: Living, victim: Living, dam: int) -> None:

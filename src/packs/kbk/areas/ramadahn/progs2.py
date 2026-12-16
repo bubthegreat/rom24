@@ -6,7 +6,7 @@ from __future__ import annotations
 from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, handler_magic, merc
+from rom24 import api, game_utils, handler_game, handler_magic, merc, state_checks
 
 if TYPE_CHECKING:
     from rom24.handler_item import Items
@@ -25,7 +25,6 @@ def _kbk() -> ModuleType:
 @api.on_fight(obj=ORB)
 def fight_prog_orb_dominion(ctx: Ctx) -> None:
     """KBK iprog.c 899-920."""
-    state = api.pack_module("kbk/lib/state.py")
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
     if game_utils.number_percent() < 8 and _kbk().is_worn(obj):
         act("$n's $p glows bright blue!", ch, obj, None, merc.TO_ROOM)
@@ -40,4 +39,4 @@ def fight_prog_orb_dominion(ctx: Ctx) -> None:
             ch, ch, game_utils.number_range(10, 50), merc.TYPE_UNDEFINED, fight.DAM_TRUESTRIKE, True,
             fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "mental assault",
         )
-        state.wait_state(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)

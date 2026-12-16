@@ -405,7 +405,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
     handler_game.act("A lightning bolt leaps from $n's hand and arcs to $N.", ch, None, victim, merc.TO_ROOM)
     handler_game.act("A lightning bolt leaps from your hand and arcs to $N.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("A lightning bolt leaps from $n's hand and hits you!", ch, None, victim, merc.TO_VICT)
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
     dam = game_utils.dice(level, 6)
     if handler_magic.saves_spell(level, victim, merc.DAM_LIGHTNING):
         dam = game_utils.c_div(dam, 3)

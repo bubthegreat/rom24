@@ -103,7 +103,7 @@ def do_crescent_kick(ctx: api.CommandCtx) -> None:
         handler_game.act("$n begins the fluid motions of the crescent kick.", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n begins the fluid motions of the crescent kick.", ch, None, victim, merc.TO_NOTVICT)
         dam = _kick_damage(ch, game_utils.c_div(_levels(ch), 2))
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         fight.damage(ch, victim, dam, "crescent kick", merc.DAM_BASH, True)
         chance = int(chance / 1.4)
         obj = victim.get_eq("main_hand") or state.second_weapon(victim)
@@ -129,13 +129,13 @@ def do_crescent_kick(ctx: api.CommandCtx) -> None:
             else:
                 _here(victim).put(obj)
                 if victim.is_npc() and victim.wait == 0 and victim.can_see_item(obj):
-                    state.wait_state(victim, merc.PULSE_VIOLENCE * 3)
+                    state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 3)
                     handler_item.get_item(victim, obj, None)
                     state.do(victim, "wear", obj.name)
         state.improve(ch, "crescent kick", True, 1)
         helpers.check_follow_through(ch, victim, dam)
     else:
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         fight.damage(ch, victim, 0, "crescent kick", merc.DAM_BASH, True)
         state.improve(ch, "crescent kick", False, 1)
 
@@ -169,7 +169,7 @@ def do_axe_kick(ctx: api.CommandCtx) -> None:
         handler_game.act("$n raises $s leg high above your shoulder and lowers it in a swift strike.", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n raises $s leg high above $S's shoulder and lowers it in a swift strike.", ch, None, victim, merc.TO_NOTVICT)
         dam = _kick_damage(ch, int(_levels(ch) / 1.5))
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         fight.damage_new(
             ch, victim, dam, "axe kick", merc.DAM_BASH, True, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT,
             "axe kick",
@@ -194,7 +194,7 @@ def do_axe_kick(ctx: api.CommandCtx) -> None:
             helpers.check_follow_through(ch, victim, dam)
         state.improve(ch, "axe kick", True, 1)
     else:
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         fight.damage(ch, victim, 0, "axe kick", merc.DAM_BASH, True)
         state.improve(ch, "axe kick", False, 1)
 
@@ -239,7 +239,7 @@ def do_scissor_kick(ctx: api.CommandCtx) -> None:
     else:
         fight.damage(ch, victim, 0, "scissor kick", merc.DAM_BASH, True)
         state.improve(ch, "scissor kick", False, 1)
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
 
 
 api.register("scissorkick", do_scissor_kick, pos=merc.POS_FIGHTING, show=1)
@@ -302,7 +302,7 @@ def do_tigerclaw(ctx: api.CommandCtx) -> None:
         extra.myell(victim, "Help! %s is jabbing at my throat!" % state_checks.PERS(ch, victim))
         fight.damage(ch, victim, 0, "tigerclaw", merc.DAM_BASH, True)
         state.improve(ch, "tigerclaw", False, 1)
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
 
 
 api.register("tigerclaw", do_tigerclaw, pos=merc.POS_FIGHTING, show=1)
@@ -419,7 +419,7 @@ def do_vanish(ctx: api.CommandCtx) -> None:
         handler_game.act("$n attempts to slide into the shadows but fails.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "vanish", False, 2)
         ch.mana -= 10
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     candidates = [
         room for room in instance.rooms.values() if room.vnum <= 30000 and _vanish_room(ch, room)
@@ -428,7 +428,7 @@ def do_vanish(ctx: api.CommandCtx) -> None:
         ch.send("You attempt to vanish without trace but fail.\n")
         handler_game.act("$n attempts to slide into the shadows but fails.", ch, None, None, merc.TO_ROOM)
         ch.mana -= 10
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     ch.mana -= 20
     while True:
@@ -447,7 +447,7 @@ def do_vanish(ctx: api.CommandCtx) -> None:
         if victim is not None:
             engine_fight.stop_fighting(victim, False)
     ch.affect_add(handler.init_affect("vanish", ch.level, 0, aftype=state.AFT_SKILL))
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
 
 
 api.register("vanish", do_vanish, pos=merc.POS_FIGHTING, show=1)
@@ -474,7 +474,7 @@ def do_endure(ctx: api.CommandCtx) -> None:
     if ch.is_affected("endure"):
         ch.send("You are already prepared for magical encounters.\n")
         return
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
     if game_utils.number_percent() < chance:
         handler_game.act("$n concentrates and resumes $s position.", ch, None, None, merc.TO_ROOM)
         ch.send("You prepare yourself for magical encounters.\n")
@@ -513,7 +513,7 @@ def do_heightened_awareness(ctx: api.CommandCtx) -> None:
     if ch.is_affected("heightened awareness"):
         ch.send("You cannot heighten your awareness any further.\n")
         return
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 1)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 1)
     if game_utils.number_percent() < chance:
         ch.send("You feel more aware of your surroundings.\n")
         ch.mana -= 20
@@ -567,7 +567,7 @@ def do_owaza(ctx: api.CommandCtx) -> None:
         ch.affect_add(af)
     else:
         ch.send("You attempt to prepare yourself for a complex maneuver, but lose your rhythm.\n")
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
 
 
 api.register("owaza", do_owaza, pos=merc.POS_FIGHTING, show=1)
@@ -637,7 +637,7 @@ def check_owaza(ch: Living, victim: Living | None) -> None:
     handler_game.act("Int a swift motion, $n throws $N to the ground.", ch, None, victim, merc.TO_NOTVICT)
     fight.damage(ch, victim, dam, "throw", merc.DAM_BASH, True)
     if dam != 0:
-        state.wait_state(victim, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 2)
         dam = _owaza_damage(ch)
         helpers.check_ground_control(ch, victim, chance, dam)
     state.improve(ch, "owaza", True, 3)
@@ -712,7 +712,7 @@ def do_assassinate(ctx: api.CommandCtx) -> None:
         extra.myell(victim, "Help! %s just tried to assassinate me!" % state_checks.PERS(ch, victim))
         fight.damage(ch, victim, 0, "assassinate", merc.DAM_OTHER, True)
         state.improve(ch, "assassinate", True, 1)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     chance = game_utils.c_div(chance * 2, 3)
     chance += ch.level * 3

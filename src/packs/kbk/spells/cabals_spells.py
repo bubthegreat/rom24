@@ -23,6 +23,7 @@ from rom24 import (
     instance,
     merc,
     object_creator,
+    state_checks,
 )
 from rom24.flags import ActFlag, AffectFlag, ImmFlag, PlrFlag, WeaponFlag
 
@@ -84,7 +85,7 @@ def spell_bloodthirst(ctx: api.SpellCtx) -> None:
     hp_percent = 100 * ch.hit // ch.max_hit
     chance += 35 - hp_percent // 2
     if game_utils.number_percent() < chance:
-        state.wait_state(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         ch.send("You hunger for blood!\n")
         handler_game.act("$n gets a bloodthirsty look in $s eyes.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "bloodthirst", True, 2)
@@ -105,7 +106,7 @@ def spell_bloodthirst(ctx: api.SpellCtx) -> None:
     else:
         ch.send("You feel bloodthirsty for a moment, but it passes.\n")
         state.improve(ch, "bloodthirst", False, 2)
-        state.wait_state(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -426,7 +427,6 @@ def spell_dragonweapon(ctx: api.SpellCtx) -> None:
     kind one names; a cabal's leader gets 'Shadowbane', which never fades.
     Only the dagger's description goes through KBK's capitalize (which
     lowers the rest); the others only raise the first letter."""
-    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
@@ -469,7 +469,7 @@ def spell_dragonweapon(ctx: api.SpellCtx) -> None:
     ch.put(obj)
     handler_game.act("You create $p.", ch, obj, None, merc.TO_CHAR)
     handler_game.act("$n creates $p.", ch, obj, None, merc.TO_ROOM)
-    state.wait_state(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
 
 
 @api.spell(

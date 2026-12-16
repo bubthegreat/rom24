@@ -214,7 +214,7 @@ def invoke_prog_tattoo_ormthrak(ctx: Ctx) -> None:
     act("Shadowy arms fade into existence and grasp $N's body, restricting his movement!", ch, None, victim, merc.TO_CHAR)
     victim.affect_add(handler.init_affect("shadowstrike", ch.level, 5, aftype=state.AFT_POWER, name="dark embrace"))
     ch.affect_add(handler.init_affect("dark embrace", ch.level, 5, aftype=state.AFT_POWER))
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
 
 
 @api.on_fight(obj=ORMTHRAK)

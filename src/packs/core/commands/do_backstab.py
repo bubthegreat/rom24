@@ -61,7 +61,7 @@ def do_backstab(ctx: api.CommandCtx) -> None:
             )
             return
         fight.check_killer(ch, victim)
-        state_checks.WAIT_STATE(ch, const.skill_table["backstab"].beats)
+        state_checks.WAIT_STATE(ch, const.skill_table["backstab"].beats, "backstab")
         if game_utils.number_percent() < ch.get_skill("backstab") or (
             ch.get_skill("backstab") >= 2 and not state_checks.IS_AWAKE(victim)
         ):

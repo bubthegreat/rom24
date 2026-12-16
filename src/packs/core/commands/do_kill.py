@@ -47,7 +47,7 @@ def do_kill(ctx: api.CommandCtx) -> None:
         ch.send("You do the best you can!\n")
         return
 
-    state_checks.WAIT_STATE(ch, 1 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 1 * merc.PULSE_VIOLENCE, "kill")
     fight.check_killer(ch, victim)
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return

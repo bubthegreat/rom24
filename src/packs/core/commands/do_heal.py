@@ -123,7 +123,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
             merc.TO_CHAR,
         )
         return
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE, "healer")
 
     ch.deduct_cost(cost)
     mob.gold += game_utils.c_div(cost, 100)

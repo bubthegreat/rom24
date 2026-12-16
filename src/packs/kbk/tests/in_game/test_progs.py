@@ -632,8 +632,6 @@ def test_a_death_by_raw_kill_is_told_to_the_immortals(ch, foe, monkeypatch):
 def test_a_prog_affect_is_owned_by_ones_true_name(ch, foe, item, monkeypatch):
     """KBK iprog.c 1007-1026: ch->original_name, so the owner is found while
     cloaked too."""
-    from rom24 import api
-
     ch.true_name, ch.name = ch.name, "cloaked figure"
     obj = item(52, "float")
     ch.fighting, foe.fighting = foe, ch

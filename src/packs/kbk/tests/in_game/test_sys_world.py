@@ -5,7 +5,7 @@ import os
 import pytest
 from helpers import _room, pin_bits, pin_range, run, spawn_item, spawn_mob
 
-from rom24 import api, handler_game, handler_pc, hooks, instance, merc, settings
+from rom24 import api, const, handler_game, handler_pc, hooks, instance, merc, settings
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, WearFlag
 
 CITYGUARD = 3060
@@ -114,6 +114,9 @@ def test_the_highest_trust_waits_for_nothing(players, level, wait):
     assert ch.wait == (8 if wait else 0)
     run(ch, "pray hello")  # 10
     assert ch.wait == wait
+    ch.wait = 0
+    run(ch, "pick north")  # stock's command: it asks the same rule (hooks.wait_pulses)
+    assert ch.wait == (const.skill_table["pick lock"].beats if wait else 0)
 
 
 # --- wear_obj: no level gate --------------------------------------------------------------

@@ -60,7 +60,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         return
     if victim == ch:
         ch.send("You fall flat on your face!\n\r")
-        state_checks.WAIT_STATE(ch, 2 * const.skill_table["trip"].beats)
+        state_checks.WAIT_STATE(ch, 2 * const.skill_table["trip"].beats, "trip")
         handler_game.act("$n trips over $s own feet!", ch, None, None, merc.TO_ROOM)
         return
 
@@ -100,8 +100,8 @@ def do_trip(ctx: api.CommandCtx) -> None:
         )
         if ch.is_pc:
             cast("Pc", ch).check_improve("trip", True, 1)  # Pc: is_pc above (see Living.is_npc)
-        state_checks.DAZE_STATE(victim, 2 * merc.PULSE_VIOLENCE)
-        state_checks.WAIT_STATE(ch, const.skill_table["trip"].beats)
+        state_checks.DAZE_STATE(victim, 2 * merc.PULSE_VIOLENCE, "trip")
+        state_checks.WAIT_STATE(ch, const.skill_table["trip"].beats, "trip")
         victim.position = merc.POS_RESTING
         fight.damage(
             ch,
@@ -113,7 +113,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         )
     else:
         fight.damage(ch, victim, 0, "trip", merc.DAM_BASH, True)
-        state_checks.WAIT_STATE(ch, game_utils.c_div(const.skill_table["trip"].beats * 2, 3))
+        state_checks.WAIT_STATE(ch, game_utils.c_div(const.skill_table["trip"].beats * 2, 3), "trip")
         if ch.is_pc:
             cast("Pc", ch).check_improve("trip", False, 1)  # Pc: is_pc above (see Living.is_npc)
     fight.check_killer(ch, victim)

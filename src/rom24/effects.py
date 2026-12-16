@@ -411,7 +411,7 @@ def shock_effect(vo: Target, level: int, dam: int, target: int) -> None:
             game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_LIGHTNING
         ):
             victim.send("Your muscles stop responding.\n\r")
-            state_checks.DAZE_STATE(victim, max(12, game_utils.c_div(level, 4) + game_utils.c_div(dam, 20)))
+            state_checks.DAZE_STATE(victim, max(12, game_utils.c_div(level, 4) + game_utils.c_div(dam, 20)), "shock")
         # toast some gear */
         for item_id in victim.items:
             item = instance.items[item_id]

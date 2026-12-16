@@ -116,7 +116,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         victim.send("You can't see a thing!\n")
         if ch.is_pc:
             cast("Pc", ch).check_improve("dirt kicking", True, 2)  # Pc: is_pc above (see Living.is_npc)
-        state_checks.WAIT_STATE(ch, const.skill_table["dirt kicking"].beats)
+        state_checks.WAIT_STATE(ch, const.skill_table["dirt kicking"].beats, "dirt kicking")
         af = handler_game.AFFECT_DATA()
         af.where = merc.TO_AFFECTS
         af.type = "dirt kicking"
@@ -130,7 +130,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         fight.damage(ch, victim, 0, "dirt kicking", merc.DAM_NONE, True)
         if ch.is_pc:
             cast("Pc", ch).check_improve("dirt kicking", False, 2)  # Pc: is_pc above (see Living.is_npc)
-        state_checks.WAIT_STATE(ch, const.skill_table["dirt kicking"].beats)
+        state_checks.WAIT_STATE(ch, const.skill_table["dirt kicking"].beats, "dirt kicking")
     fight.check_killer(ch, victim)
 
 

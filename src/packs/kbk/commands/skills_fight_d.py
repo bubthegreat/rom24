@@ -89,7 +89,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
             "strike of purity",
         )
         state.improve(ch, "shield cleave", False, 1)
-        state.wait_state(ch, 12)
+        state_checks.WAIT_STATE(ch, 12)
         return
     if victim.is_affected("shield of justice"):
         handler_game.act("$n attempts to strike a mighty blow to $N's shield!", ch, None, victim, merc.TO_NOTVICT)
@@ -112,7 +112,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
             "reflected attack",
         )
         state.improve(ch, "shield cleave", False, 1)
-        state.wait_state(ch, 12)
+        state_checks.WAIT_STATE(ch, 12)
         return
     if victim.is_affected("shield of redemption"):
         handler_game.act("$N positions $Mself to minimize the effectiveness of your shield-cleave.", ch, None, victim, merc.TO_CHAR)
@@ -136,7 +136,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
             ch, None, victim, merc.TO_VICT,
         )
         handler_game.act("You slam into $n with your shield and send $M flying!", ch, None, victim, merc.TO_VICT)
-        state.wait_state(victim, const.skill_table["shieldbash"].beats + merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(victim, const.skill_table["shieldbash"].beats + merc.PULSE_VIOLENCE)
         ch.position = merc.POS_RESTING
         state.improve(victim, "shieldbash", True, 1)
         handler_game.act("Your god senses the proximity of $n through your shield!", ch, None, victim, merc.TO_VICT)
@@ -158,7 +158,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act("$n lands a mighty blow to your shield but fails to cleave it.", ch, None, victim, merc.TO_VICT)
         handler_game.act("You strike a mighty blow to $N's shield but fail to cleave it.", ch, None, victim, merc.TO_CHAR)
         state.improve(ch, "shield cleave", False, 1)
-        state.wait_state(ch, 12)
+        state_checks.WAIT_STATE(ch, 12)
         fight_kbk.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         return
     handler_game.act("$n's mighty blow cleaves $N's shield in half!", ch, None, victim, merc.TO_NOTVICT)
@@ -174,7 +174,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
                 fight_kbk.HIT_UNBLOCKABLE, fight_kbk.HIT_NOADD, fight_kbk.HIT_NOMULT, "holy fire",
             )
     shield.extract()
-    state.wait_state(ch, 12)
+    state_checks.WAIT_STATE(ch, 12)
     state.improve(ch, "shield cleave", True, 1)
     fight_kbk.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
@@ -253,7 +253,7 @@ def do_rear_kick(ctx: api.CommandCtx) -> None:
     if victim is None:
         ch.send("You are not fighting anyone.\n")
         return
-    state.wait_state(ch, 24)
+    state_checks.WAIT_STATE(ch, 24)
     handler_game.act("$n whips about and kicks out with $s hind legs!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You whip about and kick out with your hind legs!", ch, None, None, merc.TO_CHAR)
     if ch.is_npc() or game_utils.number_percent() < state.learned(ch, "rear kick"):
@@ -286,7 +286,7 @@ def do_forage(ctx: api.CommandCtx) -> None:
         handler_game.act("$n messes about in the undergrowth but comes up looking perplexed.", ch, None, None, merc.TO_ROOM)
         ch.send("You search around but find nothing you can recognise as edible.\n")
         state.improve(ch, "forage", False, 2)
-        state.wait_state(ch, 12)
+        state_checks.WAIT_STATE(ch, 12)
         return
     handler_game.act("$n messes about in the nearby bushes and comes out with some berries.", ch, None, None, merc.TO_ROOM)
     ch.send("You search around and find some edible berries in the bushes.\n")
@@ -373,7 +373,7 @@ def do_pugil(ctx: api.CommandCtx) -> None:
         return
     chance += ch.level - victim.level
     chance = max(5, min(chance, 90))
-    state.wait_state(ch, const.skill_table["pugil"].beats)
+    state_checks.WAIT_STATE(ch, const.skill_table["pugil"].beats)
     if game_utils.number_percent() < chance:
         handler_game.act("You smash $N with a bone crushing pugil!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n smashes you with a bone crushing pugil!", ch, None, victim, merc.TO_VICT)
@@ -430,11 +430,11 @@ def do_executioners_grace(ctx: api.CommandCtx) -> None:
         return
     if game_utils.number_percent() > chance:
         ch.send("You fail to move with the deadly grace of an executioner.\n")
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
         return
     if ch.is_affected("executioners grace"):
         ch.send("You are already moving with the deadly grace of an executioner.\n")
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 4)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
         return
     ch.send("You begin to flow with the deadly grace of an executioner.\n")
     night = handler_game.weather_info.sunlight == merc.SUN_DARK
@@ -499,14 +499,14 @@ def do_spike(ctx: api.CommandCtx) -> None:
         handler_game.act("Your blow shatters $N's skull into bloody fragments!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$N's skull is shattered into bits of mangled flesh and bone by $n's strike!", ch, None, victim, merc.TO_NOTVICT)
         api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         state.improve(ch, "spike", True, 2)
         return
     victim.send("You feel a sharp pain searing your skull!\n")
     handler_game.act("Your deathstrike smashes $N's skull but fails to kill.", ch, None, victim, merc.TO_CHAR)
     dam = ch.level * 2 + game_utils.dice(ch.level, 4)
     fight_kbk.damage(ch, victim, dam, "spike", merc.DAM_PIERCE, True)
-    state.wait_state(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
     state.improve(ch, "spike", False, 1)
 
 

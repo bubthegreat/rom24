@@ -279,7 +279,7 @@ def spell_hydrolic_ram(ctx: api.SpellCtx) -> None:
     handler_game.act("Your hydrolic ram blasts $N off $S feet!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n's hydrolic ram blasts you off your feet!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n's hydrolic ram knocks $N off $S feet!", ch, None, victim, merc.TO_NOTVICT)
-    state.wait_state(victim, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -327,7 +327,7 @@ def spell_shockwave(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
-    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
     handler_game.act("$n stomps $s foot and the ground begins to shake!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You stomp your foot and the ground begins to shake!", ch, None, None, merc.TO_CHAR)
     room = ch.in_room
@@ -345,7 +345,7 @@ def spell_shockwave(ctx: api.SpellCtx) -> None:
         if lag and not vch.is_affected(AffectFlag.FLYING):
             handler_game.act("$n is knocked of $s feet by the shockwave!", vch, None, None, merc.TO_ROOM)
             handler_game.act("You are knocked off your feet by the shockwave!", vch, None, None, merc.TO_CHAR)
-            state.wait_state(vch, lag * merc.PULSE_VIOLENCE)
+            state_checks.WAIT_STATE(vch, lag * merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -659,7 +659,7 @@ def spell_pyrotechnics(ctx: api.SpellCtx) -> None:
         if handler_magic.saves_spell(level + 1, vch, merc.DAM_FIRE):
             dam = int(dam * 0.66)
         kbk_fight.damage(ch, vch, dam, ctx.sn, merc.DAM_FIRE, True)
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
 
 
 @api.spell(
@@ -833,7 +833,7 @@ def spell_psi_blast(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level - 4, victim, merc.DAM_NEGATIVE):
         handler_game.act("$n reels but is not over come by your mind.", victim, None, None, merc.TO_ROOM)
         handler_game.act("Your mind is brutally assaulted, but you resist.", victim, None, None, merc.TO_CHAR)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 1)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 1)
         return
     if magic.check_spellcraft(ch, ctx.sn):
         dam = magic.spellcraft_dam(int(6 + level / 1.5), 9)
@@ -846,7 +846,7 @@ def spell_psi_blast(ctx: api.SpellCtx) -> None:
     handler_game.act("$N reels from your mental blast!", ch, None, victim, merc.TO_CHAR)
     victim.send("Your reels from the brutal assault.")
     ch.affect_add(handler.init_affect(ctx.sn, level, 10, aftype=state.AFT_SPELL))
-    state.wait_state(victim, merc.PULSE_VIOLENCE * 3)
+    state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 3)
 
 
 @api.spell(

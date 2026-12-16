@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from rom24 import api, fight, game_utils, handler_game, merc
+from rom24 import api, fight, game_utils, handler_game, merc, state_checks
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
@@ -49,6 +49,6 @@ def do_ram(ctx: api.CommandCtx) -> None:
         handler_game.act("$n slams $s's goat head into you, sending you sprawling!", ch, None, vch, merc.TO_VICT)
         handler_game.act("You slam your goat head into $N, sending $M sprawling!", ch, None, vch, merc.TO_CHAR)
         dam = game_utils.dice(ch.level, 4)
-        state.wait_state(vch, 2 * merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(vch, 2 * merc.PULSE_VIOLENCE)
     kfight.damage(ch, vch, dam, "ram", merc.DAM_BASH, True)
-    state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)

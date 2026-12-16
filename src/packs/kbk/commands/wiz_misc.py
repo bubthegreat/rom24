@@ -13,7 +13,7 @@ import os
 import shutil
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, comm, const, fight, game_utils, handler_game, handler_pc, instance, merc, nanny, settings
+from rom24 import api, comm, const, fight, game_utils, handler_game, handler_pc, instance, merc, nanny, settings, state_checks
 from rom24.flags import CommFlag, PlrFlag, WizFlag
 
 if TYPE_CHECKING:
@@ -328,7 +328,7 @@ def do_lagout(ctx: api.CommandCtx) -> None:
     victim = ch.get_char_world(arg)
     if victim is None:
         return
-    _state().wait_state(victim, 24)
+    state_checks.WAIT_STATE(victim, 24)
 
 
 @api.command("clearreply", pos=merc.POS_DEAD, level=54)

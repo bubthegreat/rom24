@@ -920,7 +920,7 @@ def check_distance(ch: Living, victim: Living, dt: int | str) -> bool:
         handler_game.act("$N keeps you at bay with $S $p, knocking you off balance with a counter strike.", ch, wield, victim, merc.TO_CHAR)
         handler_game.act("$N keeps $n at bay with $S $p, knocking $m off balance with a counter strike.", ch, wield, victim, merc.TO_NOTVICT)
         one_hit_new(victim, ch, "distance", HIT_SPECIALS, HIT_UNBLOCKABLE, HIT_NOADD, 75, None)
-        state.wait_state(ch, int(merc.PULSE_VIOLENCE * 1.5))
+        state_checks.WAIT_STATE(ch, int(merc.PULSE_VIOLENCE * 1.5))
         return True
     buf1 = "You keep $n's %s at bay with your polearm." % attack
     buf2 = "$N keeps your %s at bay with $s polearm." % attack

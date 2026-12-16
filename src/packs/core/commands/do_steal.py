@@ -44,7 +44,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
             "Kill stealing is not permitted.\nYou'd better not -- you might get hit.\n"
         )
         return
-    state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats)
+    state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats, "steal")
     percent = game_utils.number_percent()
 
     if not state_checks.IS_AWAKE(victim):

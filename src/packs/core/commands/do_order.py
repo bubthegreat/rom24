@@ -72,7 +72,7 @@ def do_order(ctx: api.CommandCtx) -> None:
             och.interpret(argument)
 
     if found:
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE, "order")
         ch.send("Ok.\n")
     else:
         ch.send("You have no followers here.\n")

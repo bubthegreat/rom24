@@ -23,7 +23,7 @@ def do_kick(ctx: api.CommandCtx) -> None:
         ctx.send("You aren't fighting anyone.")
         return
 
-    ctx.wait(ctx.skill_beats("kick"))
+    ctx.wait(ctx.skill_beats("kick"), "kick")
     # Stock fight.c 2958: `if ( get_skill(ch,gsn_kick) > number_percent())`.
     if ctx.skill("kick") > ctx.percent():
         ctx.damage(victim, ctx.rand(1, ch.level), "kick", api.DAM_BASH, True)

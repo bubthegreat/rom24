@@ -92,7 +92,6 @@ def spell_acidneedles(ctx: api.SpellCtx) -> None:
     as the acid melts away your muscle tissue." are never seen; only the
     affect's modifier changes (and, as in KBK, not the stat it applies to). A
     victim dead before the last needle takes no more; the draws stay."""
-    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
@@ -168,7 +167,7 @@ def spell_acidneedles(ctx: api.SpellCtx) -> None:
         if game_utils.number_percent() < 100 - num * 5 and _alive(victim):
             fight.damage(ch, victim, dam, ctx.sn, merc.DAM_ACID, True)
         dam = dam - game_utils.c_div(dam, 5)
-    state.wait_state(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
 
 
 @api.spell(
@@ -590,7 +589,7 @@ def spell_heavenly_sceptre_fire(ctx: api.SpellCtx) -> None:
     if ch.is_affected(ctx.sn) or victim is None or ch.level < 30:
         handler_game.act("$n's sceptre hums softly but nothing seems to happen.", ch, None, None, merc.TO_ROOM)
         ch.send("Your sceptre hums softly but nothing seems to happen.\n")
-        state.wait_state(ch, 12)
+        state_checks.WAIT_STATE(ch, 12)
         return
     dam = game_utils.dice(15, 20)
     if handler_magic.saves_spell(ch.level, victim, merc.DAM_HOLY):
@@ -716,13 +715,13 @@ def spell_power_word_stun(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level - 4, victim, merc.DAM_NEGATIVE):
         handler_game.act("$n reels from the dark energy but resists the power.", victim, None, None, merc.TO_ROOM)
         handler_game.act("You feel the power blast at you, but you resist the stun.", victim, None, None, merc.TO_CHAR)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
         return
     af = handler.init_affect("power word stun", level, 0, merc.APPLY_HITROLL, -4, aftype=state.AFT_SPELL)
     victim.affect_add(af)
     af.location, af.modifier = merc.APPLY_DEX, -3
     victim.affect_add(af)
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
     handler_game.act("The word of power sends $N to the ground with stunning force!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$N is crushed to the floor by your word of power!", ch, None, victim, merc.TO_CHAR)
     victim.send("You are sent crashing to the ground as the word hits you!")

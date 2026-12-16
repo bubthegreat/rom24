@@ -49,7 +49,7 @@ def do_envenom(ctx: api.CommandCtx) -> None:
                 item.value[3] = 1
                 if ch.is_pc:
                     cast("Pc", ch).check_improve("envenom", True, 4)  # Pc: is_pc above (see Living.is_npc)
-            state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
+            state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats, "envenom")
             return
         # Stock act_obj.c do_envenom 874-878: only the improve depends on
         # value[3]; the lag and the return always follow a failure.
@@ -57,7 +57,7 @@ def do_envenom(ctx: api.CommandCtx) -> None:
         if not item.value[3]:
             if ch.is_pc:
                 cast("Pc", ch).check_improve("envenom", False, 4)  # Pc: is_pc above (see Living.is_npc)
-        state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
+        state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats, "envenom")
         return
     if item.item_type == merc.ITEM_WEAPON:
         if (
@@ -105,13 +105,13 @@ def do_envenom(ctx: api.CommandCtx) -> None:
             handler_game.act("You coat $p with venom.", ch, item, None, merc.TO_CHAR)
             if ch.is_pc:
                 cast("Pc", ch).check_improve("envenom", True, 3)  # Pc: is_pc above (see Living.is_npc)
-            state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
+            state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats, "envenom")
             return
         else:
             handler_game.act("You fail to envenom $p.", ch, item, None, merc.TO_CHAR)
             if ch.is_pc:
                 cast("Pc", ch).check_improve("envenom", False, 3)  # Pc: is_pc above (see Living.is_npc)
-            state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats)
+            state_checks.WAIT_STATE(ch, const.skill_table["envenom"].beats, "envenom")
             return
     handler_game.act("You can't poison $p.", ch, item, None, merc.TO_CHAR)
     return

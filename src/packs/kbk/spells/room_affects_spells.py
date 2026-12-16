@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, merc
+from rom24 import api, game_utils, handler_game, merc, state_checks
 from rom24.flags import ExitFlag
 
 if TYPE_CHECKING:
@@ -98,7 +98,7 @@ def spell_create_vacume(ctx: api.SpellCtx) -> None:
         return
     if game_utils.number_percent() > state.learned(ch, sn):
         ch.send("You attempt to pull all the air out of the room but fail.\n")
-        state.wait_state(ch, merc.PULSE_TICK // 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
     ch.affect_add(handler.init_affect(sn, ch.level, 60, aftype=state.AFT_SPELL))
     raffects.affect_to_room(
         ch.in_room, raffects.new_affect(sn, ch.level, 4, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_VACUME)
@@ -107,7 +107,7 @@ def spell_create_vacume(ctx: api.SpellCtx) -> None:
     handler_game.act(
         "You feel a slight breeze and relize that there is no longer any air around you!", ch, None, None, merc.TO_ROOM
     )
-    state.wait_state(ch, merc.PULSE_TICK)
+    state_checks.WAIT_STATE(ch, merc.PULSE_TICK)
 
 
 @api.spell(

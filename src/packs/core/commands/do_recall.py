@@ -44,7 +44,7 @@ def do_recall(ctx: api.CommandCtx) -> None:
         if game_utils.number_percent() < game_utils.c_div(80 * skill, 100):
             if ch.is_pc:
                 cast("Pc", ch).check_improve("recall", False, 6)  # Pc: is_pc above (see Living.is_npc)
-            state_checks.WAIT_STATE(ch, 4)
+            state_checks.WAIT_STATE(ch, 4, "recall")
             ch.send("You failed!.\n")
             return
         lose = 25 if ch.desc else 50

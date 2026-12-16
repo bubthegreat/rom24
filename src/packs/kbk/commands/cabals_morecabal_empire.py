@@ -246,7 +246,7 @@ def do_nightfist(ctx: api.CommandCtx) -> None:
         ch.send("Your pulse races, then calms.\n")
         state.improve(ch, "nightfist", False, 2)
         ch.mana -= 40
-        state.wait_state(ch, PULSE)
+        state_checks.WAIT_STATE(ch, PULSE)
         return
     handler_game.act("$n's eyes fill with unholy anger.", ch, None, None, merc.TO_ROOM)
     ch.send("Your pulse races as you are filled with unholy might!\n")
@@ -258,7 +258,7 @@ def do_nightfist(ctx: api.CommandCtx) -> None:
             )
         )
     ch.mana -= 80
-    state.wait_state(ch, PULSE)
+    state_checks.WAIT_STATE(ch, PULSE)
 
 
 def room_centurions(ch: Living) -> int:
@@ -366,7 +366,7 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
         ch.send("Centurions do not respond to your call.\n")
         state.improve(ch, "centurions", False, 1)
         ch.mana -= 50
-        state.wait_state(ch, PULSE * 2)
+        state_checks.WAIT_STATE(ch, PULSE * 2)
         return
     ch.mana -= 100
     most = 2 + (empire_of(ch) >= _cabals().EMPIRE_SLEADER) + (empire_of(ch) >= _cabals().EMPIRE_EMPEROR)
@@ -430,7 +430,7 @@ def do_devour(ctx: api.CommandCtx) -> None:
         handler_game.act("Your stomach churns and you destroy the corpse.", ch, corpse, None, merc.TO_CHAR)
         handler_game.act("$n tries to devour a corpse but destroys it.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "devour", False, 2)
-        state.wait_state(ch, PULSE // 2)
+        state_checks.WAIT_STATE(ch, PULSE // 2)
         return
     handler_game.act("$n thrashes in a flurry of blood as $e devours $p.", ch, corpse, None, merc.TO_ROOM)
     handler_game.act("You thrash in a flurry of blood as you devour $p.", ch, corpse, None, merc.TO_CHAR)
@@ -438,7 +438,7 @@ def do_devour(ctx: api.CommandCtx) -> None:
     ch.hit = min(ch.hit + gain, ch.max_hit)
     ch.mana = min(ch.mana + gain, ch.max_mana)
     ch.move = min(ch.move + gain, ch.max_move)
-    state.wait_state(ch, PULSE // 2)
+    state_checks.WAIT_STATE(ch, PULSE // 2)
     state.improve(ch, "devour", True, 1)
 
 
@@ -485,7 +485,7 @@ def do_shove(ctx: api.CommandCtx) -> None:
         state.improve(ch, "shove", False, 1)
         fight.set_fighting(ch, victim)
         fight.set_fighting(victim, ch)
-        state.wait_state(ch, PULSE * 2)
+        state_checks.WAIT_STATE(ch, PULSE * 2)
         return
     fight.stop_fighting(ch, False)
     for fch in state.characters():
@@ -498,7 +498,7 @@ def do_shove(ctx: api.CommandCtx) -> None:
     handler_game.act("$n shoves you in front of $m to take $s blows!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n shoves $N in front of $m to take $s blows!", ch, None, victim, merc.TO_NOTVICT)
     state.improve(ch, "shove", True, 1)
-    state.wait_state(ch, PULSE)
+    state_checks.WAIT_STATE(ch, PULSE)
 
 
 SYNTAX = "Syntax: imperial none\n        imperial offense\n        imperial defense\n"
@@ -531,7 +531,7 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
         else:
             ch.send("Your training is currently focused on nothing.\n")
         return
-    state.wait_state(ch, PULSE)
+    state_checks.WAIT_STATE(ch, PULSE)
     word = argument.lower()
     if "none".startswith(word):
         if ch.is_affected("imperial training"):

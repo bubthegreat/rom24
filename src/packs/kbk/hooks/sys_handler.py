@@ -56,6 +56,13 @@ def improve_skill(ch: Pc, sn: str, success: bool, multiplier: int) -> bool:
     return True
 
 
+@api.hook(api.hooks.wait_pulses)
+def wait_pulses(ch: Living, pulses: int, what: str) -> int:
+    """KBK tracerah.c WAIT_STATE 618-627: one of the highest trust waits for
+    nothing."""
+    return 0 if ch.trust == merc.MAX_LEVEL else pulses
+
+
 @api.hook(api.hooks.joined_duration)
 def joined_duration(old: AFFECT_DATA, new: AFFECT_DATA, holder: Living | Room) -> int:
     """KBK handler.c affect_join 1746-1768; a room's join is affect_join_room

@@ -41,7 +41,7 @@ def do_brandish(ctx: api.CommandCtx) -> None:
     ):
         logger.error("BUG: Do_brandish: bad sn %s.", sn)
         return
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE, "brandish")
     if cast("int", staff.value[2]) > 0:  # a staff (item type tested above): value[2] is its charges, a number
         handler_game.act("$n brandishes $p.", ch, staff, None, merc.TO_ROOM)
         handler_game.act("You brandish $p.", ch, staff, None, merc.TO_CHAR)

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, const, flags, game_utils, instance, merc, nanny
+from rom24 import api, const, flags, game_utils, instance, merc, nanny, state_checks
 
 if TYPE_CHECKING:
     import enum
@@ -219,18 +219,9 @@ def do(ch: Living, command: str, argument: str = "") -> None:
         run(argument)
 
 
-def wait_state(ch: Living, npulse: int) -> None:
-    """KBK tracerah.c WAIT_STATE 618-627: ``ch`` waits at least so many
-    pulses; one of the highest trust waits for nothing (the engine's
-    state_checks.WAIT_STATE, stock's macro, has no such test)."""
-    if ch.trust == merc.MAX_LEVEL:
-        npulse = 0
-    ch.wait = max(ch.wait, int(npulse))
-
-
 def add_wait_state(ch: Living, npulse: int) -> None:
     """KBK tracerah.c ADD_WAIT_STATE 609-616: so many pulses more."""
-    wait_state(ch, ch.wait + npulse)
+    state_checks.WAIT_STATE(ch, ch.wait + npulse)
 
 
 def by_id(number: int | None) -> Living | None:

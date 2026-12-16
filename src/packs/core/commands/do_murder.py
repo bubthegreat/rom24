@@ -44,7 +44,7 @@ def do_murder(ctx: api.CommandCtx) -> None:
         ch.send("You do the best you can!\n")
         return
 
-    state_checks.WAIT_STATE(ch, 1 * merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, 1 * merc.PULSE_VIOLENCE, "murder")
     if ch.is_npc():
         buf = "Help! I am being attacked by %s!" % ch.short_descr
     else:

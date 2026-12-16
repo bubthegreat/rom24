@@ -190,7 +190,6 @@ def spell_looking_glass(ctx: api.SpellCtx) -> None:
 def spell_barrier(ctx: api.SpellCtx) -> None:
     """KBK extra.c 689-724: 50 armor, on oneself only (an immortal may give
     it); sanctuary makes it fade."""
-    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
@@ -206,7 +205,7 @@ def spell_barrier(ctx: api.SpellCtx) -> None:
             "The interference of $n's sanctuary causes $s magical barrier to flicker and fade away.",
             ch, None, None, merc.TO_ROOM,
         )
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         ch.mana -= 20
         return
     victim.affect_add(

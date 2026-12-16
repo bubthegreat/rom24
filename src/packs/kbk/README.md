@@ -112,7 +112,7 @@ Python name. If it is not, put it in the file of its subject:
 
 | File of `lib/` | What it has |
 | --- | --- |
-| `state.py` | What one reads of a character, an affect, a room or a skill: `char`, `affect`, `skill`, `learned`, `skill_level`, `improve`, `is_newbie`, `is_ghost`, `is_permanent_ghost`, `people`, `characters`, `playing`, `room`, `move`, `carrying`, `by_name`, `owner`, `wait_state`, `recall_room`, the cloak, and merc.h's macros. |
+| `state.py` | What one reads of a character, an affect, a room or a skill: `char`, `affect`, `skill`, `learned`, `skill_level`, `improve`, `is_newbie`, `is_ghost`, `is_permanent_ghost`, `people`, `characters`, `playing`, `room`, `move`, `carrying`, `by_name`, `owner`, `add_wait_state`, `recall_room`, the cloak, and merc.h's macros. |
 | `sys_handler.py` | handler.c, and the rolls of magic.c and skills.c: `init_affect`, `can_pk`, `saves_spell`, `saves_dispel`, `check_dispel`, `get_skill`, `check_improve`, `attack_lookup`. |
 | `fight.py` | Damage, blows, defenses and `raw_kill` (fight.c). |
 | `sys_fight.py` | Who may attack whom, who joins, what a kill gives, the corpse (fight.c). |

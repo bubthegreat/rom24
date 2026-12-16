@@ -34,7 +34,7 @@ def do_shout(ctx: api.CommandCtx) -> None:
         ch.send("You can't shout.\n")
         return
     ch.comm &= ~CommFlag.SHOUTSOFF
-    state_checks.WAIT_STATE(ch, 12)
+    state_checks.WAIT_STATE(ch, 12, "shout")
     handler_game.act("You shout '$T'", ch, None, argument, merc.TO_CHAR)
     for d in merc.descriptor_list:
         victim = handler_ch.CH(d)

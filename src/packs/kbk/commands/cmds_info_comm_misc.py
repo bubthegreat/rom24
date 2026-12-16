@@ -169,7 +169,6 @@ def _leave(ch: Pc) -> None:
 @api.command("save", pos=merc.POS_DEAD, override=True)
 def do_save(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 1943-1961."""
-    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -177,7 +176,7 @@ def do_save(ctx: api.CommandCtx) -> None:
         ch.send("You are dead; you cannot be saved.\n")
         return
     ch.send("Saving. Remember that KBK has automatic saving.\n")
-    state.wait_state(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
     cast("Pc", ch).save(force=True)  # Pc: is_npc() above
 
 
@@ -203,7 +202,6 @@ BLESSINGS = (
 def do_heal(ctx: api.CommandCtx) -> None:
     """KBK healer.c 38-243: prices in gold, and restoration. One may name
     the object that remove curse is for."""
-    state = api.pack_module("kbk/lib/state.py")
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
@@ -275,7 +273,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
     if cost > ch.gold:
         mob.do_say("I'm afraid you don't have enough gold for that.")
         return
-    state.wait_state(ch, merc.PULSE_VIOLENCE)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
     ch.gold -= min(ch.gold, cost)  # KBK handler.c deduct_cost: gold only
     handler_game.act("$n closes $s eyes for a moment and nods at $N.", mob, None, ch, merc.TO_NOTVICT)
     handler_game.act("$n closes $s eyes for a moment and nods at you.", mob, None, ch, merc.TO_VICT)

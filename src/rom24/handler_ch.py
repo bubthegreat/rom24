@@ -132,7 +132,7 @@ def stock_move_char(ch: Living, door: int, follow: bool) -> None:
         if ch.move < move:
             ch.send("You are too exhausted.\n")
             return
-        state_checks.WAIT_STATE(ch, 1)
+        state_checks.WAIT_STATE(ch, 1, "walk")
         ch.move -= move
     # Stock act_move.c move_char (192-200): every character without
     # AFF_SNEAK and below invis level LEVEL_HERO is seen leaving and

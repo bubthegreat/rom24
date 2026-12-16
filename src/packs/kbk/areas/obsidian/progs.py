@@ -118,7 +118,7 @@ def speech(ctx: Ctx) -> None:
     handler_game.act("$n arrives in a blaze of light, $p burning brightly!", ch, sword, None, merc.TO_ROOM)
     ch.hit //= 2
     ch.mana //= 10
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 8)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 8)
     ch.do_look("auto")
 
 
@@ -335,8 +335,8 @@ def speech_prog_crown_prince(ctx: Ctx) -> None:
     if game_utils.number_percent() > 75:
         act("$n seems to shudder for a moment.", victim, None, None, merc.TO_ROOM)
         act("You reel under $n's assault, but it passes.", ch, None, victim, merc.TO_VICT)
-        state.wait_state(victim, merc.PULSE_VIOLENCE)
-        state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
+        state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     act("Your wrath crushes $N into submission!", ch, None, victim, merc.TO_CHAR)
     act("$n's wrath crushes $N into submission!", ch, None, victim, merc.TO_NOTVICT)
@@ -344,7 +344,7 @@ def speech_prog_crown_prince(ctx: Ctx) -> None:
     fight.stop_fighting(victim, True)
     victim.position = merc.POS_SLEEPING
     victim.affect_add(handler.init_affect("stun", obj.level, 2, bitvector=api.AffectFlag.SLEEP, aftype=state.AFT_MALADY))
-    state.wait_state(ch, merc.PULSE_VIOLENCE * 3)
+    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
 
 
 @api.on_fight(obj=28014)

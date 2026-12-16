@@ -60,7 +60,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
     chance += 25 - game_utils.c_div(hp_percent, 2)
 
     if game_utils.number_percent() < chance:
-        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE, "berserk")
         ch.mana -= 50
         ch.move = game_utils.c_div(ch.move, 2)
         # heal a little damage
@@ -91,7 +91,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
         af.location = merc.APPLY_AC
         ch.affect_add(af)
     else:
-        state_checks.WAIT_STATE(ch, 3 * merc.PULSE_VIOLENCE)
+        state_checks.WAIT_STATE(ch, 3 * merc.PULSE_VIOLENCE, "berserk")
         ch.mana -= 25
         ch.move = game_utils.c_div(ch.move, 2)
 

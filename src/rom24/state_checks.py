@@ -128,12 +128,19 @@ def IS_OUTSIDE(ch: Living) -> bool:
     return not ch.in_room.room_flags & RoomFlag.INDOORS  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock IS_OUTSIDE (merc.h 1837) reads the NULL in_room's room_flags
 
 
-def WAIT_STATE(ch: Living, npulse: int) -> None:
-    ch.wait = max(ch.wait, npulse)
+def WAIT_STATE(ch: Living, npulse: int, what: str = "") -> None:
+    """merc.h WAIT_STATE; a pack may change how long, by ``what`` made ``ch``
+    wait (hooks.wait_pulses)."""
+    from rom24 import hooks
+
+    ch.wait = max(ch.wait, hooks.wait_pulses(ch, npulse, what))
 
 
-def DAZE_STATE(ch: Living, npulse: int) -> None:
-    ch.daze = max(ch.daze, npulse)
+def DAZE_STATE(ch: Living, npulse: int, what: str = "") -> None:
+    """merc.h DAZE_STATE; a pack may change how long (hooks.daze_pulses)."""
+    from rom24 import hooks
+
+    ch.daze = max(ch.daze, hooks.daze_pulses(ch, npulse, what))
 
 
 def get_carry_weight(ch: Living) -> int:

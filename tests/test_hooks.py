@@ -450,3 +450,63 @@ def test_followers_at_extract_is_the_one_hook_of_a_leader_who_goes(pack):
     for one in (pet, friend):
         one.master = one.leader = None
         one.extract(True)
+
+
+def test_the_stock_lag(booted_world):
+    """Stock merc.h WAIT_STATE and DAZE_STATE 1841-1842: the longer of the two."""
+    ch = make_pc(name="Hooklag")
+    assert hooks.wait_pulses(ch, 12, "shout") == 12 and hooks.daze_pulses(ch, 24, "trip") == 24
+    state_checks.WAIT_STATE(ch, 12, "shout")
+    state_checks.WAIT_STATE(ch, 4)
+    state_checks.DAZE_STATE(ch, 24, "trip")
+    state_checks.DAZE_STATE(ch, 8)
+    assert (ch.wait, ch.daze) == (12, 24)
+    ch.extract(True)
+
+
+def test_a_pack_changes_the_lag_of_one_command_or_of_all(pack, monkeypatch):
+    """The pack hears what makes one wait: a skill's, a spell's or a command's
+    name, so it may change one stock command and leave the rest."""
+    told = pack("a/one.py", _answer(
+        "wait_pulses", "ch, pulses, what", "told.append((what, pulses)); return {'shout': 2, 'pick lock': 0}.get(what)",
+    ))
+    pack("a/two.py", _answer("daze_pulses", "ch, pulses, what", "return pulses * 2"))
+    monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
+    ch = make_pc(name="Hooklag", level=20)
+    for command, what, pulses, wait in (("shout hello", "shout", 12, 2), ("pick north", "pick lock", 12, 0), ("recall", None, 0, 0)):
+        ch.wait = 0
+        told.clear()
+        run(ch, command)
+        assert told == ([(what, pulses)] if what else []) and ch.wait == wait
+    state_checks.DAZE_STATE(ch, 8, "trip")
+    assert ch.daze == 16
+    ch.extract(True)
+
+
+def test_each_stock_lag_says_what_makes_one_wait():
+    """A pack can change the lag of one stock command only when the command
+    names it: each call in the engine and in core gives ``what``, and none
+    sets ch.wait or ch.daze by itself."""
+    import ast
+    import pathlib
+
+    root = pathlib.Path(__file__).parents[1] / "src"
+    files = [*(root / "rom24").rglob("*.py"), *(root / "packs" / "core").rglob("*.py")]
+    nameless, calls = [], 0
+    for path in files:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            where = "%s:%d" % (path.relative_to(root), getattr(node, "lineno", 0))
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                owner = getattr(node.func.value, "id", "")
+                wants = {("state_checks", "WAIT_STATE"): 3, ("state_checks", "DAZE_STATE"): 3, ("ctx", "wait"): 2, ("ctx", "daze"): 3}.get(
+                    (owner, node.func.attr)
+                )
+                if wants:
+                    calls += 1
+                    if len(node.args) < wants:
+                        nameless.append(where)
+            if "commands" in path.parts and isinstance(node, ast.Assign | ast.AugAssign):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                if any(isinstance(one, ast.Attribute) and one.attr in ("wait", "daze") for one in targets):
+                    nameless.append(where)
+    assert nameless == [] and calls > 30

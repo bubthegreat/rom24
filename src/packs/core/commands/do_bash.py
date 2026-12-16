@@ -81,8 +81,8 @@ def do_bash(ctx: api.CommandCtx) -> None:
         ctx.act("You slam into $N, and send $M flying!", None, victim, to=api.TO_CHAR)
         ctx.act("$n sends $N sprawling with a powerful bash.", None, victim, to=api.TO_NOTVICT)
         ctx.improve("bash", True, 1)
-        ctx.daze(victim, 3 * api.PULSE_VIOLENCE)
-        ctx.wait(ctx.skill_beats("bash"))
+        ctx.daze(victim, 3 * api.PULSE_VIOLENCE, "bash")
+        ctx.wait(ctx.skill_beats("bash"), "bash")
         victim.position = api.POS_RESTING
         ctx.damage(victim, game_utils.number_range(2, 2 + 2 * ch.size + game_utils.c_div(chance, 20)), "bash", api.DAM_BASH, False)
     else:
@@ -92,5 +92,5 @@ def do_bash(ctx: api.CommandCtx) -> None:
         ctx.act("You evade $n's bash, causing $m to fall flat on $s face.", None, victim, to=api.TO_VICT)
         ctx.improve("bash", False, 1)
         ch.position = api.POS_RESTING
-        ctx.wait(game_utils.c_div(ctx.skill_beats("bash") * 3, 2))
+        ctx.wait(game_utils.c_div(ctx.skill_beats("bash") * 3, 2), "bash")
     ctx.check_killer(victim)

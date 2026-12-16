@@ -74,12 +74,12 @@ def do_disarm(ctx: api.CommandCtx) -> None:
 
     # and now the attack
     if game_utils.number_percent() < chance:
-        state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats)
+        state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats, "disarm")
         fight.disarm(ch, victim)
         if ch.is_pc:
             cast("Pc", ch).check_improve("disarm", True, 1)  # Pc: is_pc above (see Living.is_npc)
     else:
-        state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats)
+        state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats, "disarm")
         handler_game.act("You fail to disarm $N.", ch, None, victim, merc.TO_CHAR)
         handler_game.act(
             "$n tries to disarm you, but fails.", ch, None, victim, merc.TO_VICT

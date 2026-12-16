@@ -49,7 +49,7 @@ def do_rescue(ctx: api.CommandCtx) -> None:
         return
     if hooks.refused(ch, "rescue", victim):
         return
-    state_checks.WAIT_STATE(ch, const.skill_table["rescue"].beats)
+    state_checks.WAIT_STATE(ch, const.skill_table["rescue"].beats, "rescue")
     if game_utils.number_percent() > ch.get_skill("rescue"):
         ch.send("You fail the rescue.\n")
         if ch.is_pc:

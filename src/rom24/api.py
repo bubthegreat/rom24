@@ -288,11 +288,13 @@ class BaseCtx:
             typing.cast("SpellFun", sk.spell_fun)(spell_name, self.ch.level, self.ch, target or self.ch, merc.TARGET_CHAR)
 
     # --- timing ---
-    def wait(self, beats: int) -> None:
-        state_checks.WAIT_STATE(self.ch, beats)
+    def wait(self, beats: int, what: str = "") -> None:
+        """Wait before the next command. ``what``: the skill's or the
+        command's name, so a pack may change it (hooks.wait_pulses)."""
+        state_checks.WAIT_STATE(self.ch, beats, what)
 
-    def daze(self, victim: Living, beats: int) -> None:
-        state_checks.DAZE_STATE(victim, beats)
+    def daze(self, victim: Living, beats: int, what: str = "") -> None:
+        state_checks.DAZE_STATE(victim, beats, what)
 
     # --- rng ---
     def rand(self, low: int, high: int) -> int:
