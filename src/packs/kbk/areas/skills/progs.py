@@ -7,7 +7,7 @@ from __future__ import annotations
 from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, fight, game_utils, handler_game, instance, merc, nanny
+from rom24 import api, fight, game_utils, handler_game, instance, merc, nanny, state_checks
 
 
 def _kbk() -> ModuleType:
@@ -99,7 +99,7 @@ def remove_prog_quest_reward_warrior_plate(ctx: Ctx) -> None:
 def remove_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
     """KBK iprog.c 3499-3511."""
     ch, obj = _who(ctx)
-    af = _kbk().find_affect(ch, "spiderhands")
+    af = state_checks.affect_find(ch.affected, "spiderhands")
     if af is not None and af.packs["kbk"].name == "weaponmeld":
         act("As you remove $p, your weapon is freed from their clasp.", ch, obj, None, merc.TO_CHAR)
         act("$n's weapon is freed from $p's clasp as $e removes them.", ch, obj, None, merc.TO_ROOM)

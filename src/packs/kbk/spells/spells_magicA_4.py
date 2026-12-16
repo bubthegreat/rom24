@@ -78,7 +78,7 @@ def spell_tsunami(ctx: api.SpellCtx) -> None:
     KBK checks no is_safe here."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
     if room is None or room.sector_type not in (merc.SECT_WATER_SWIM, merc.SECT_WATER_NOSWIM):
@@ -117,7 +117,7 @@ def spell_earthmaw(ctx: api.SpellCtx) -> None:
     engine's check_immune does not know yet (KBK takes it as bash)."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -165,7 +165,7 @@ def spell_windwall(ctx: api.SpellCtx) -> None:
     KBK. DAM_WIND is KBK's damage type 22 (check_immune: hooks/spells_more_immune.py)."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
@@ -319,7 +319,7 @@ def spell_cone_of_cold(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6340-6389: all but one's group; no is_safe, as KBK."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     room = ch.in_room
     handler_game.act("$n creates a freezing blast of air!", ch, None, None, merc.TO_ROOM)
@@ -396,7 +396,7 @@ def spell_timestop(ctx: api.SpellCtx) -> None:
     a day before one may stop time again. Who is frozen has "timestop" for a
     tick; what it stops is in the code that reads it."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected("timestop spell"):
@@ -711,7 +711,7 @@ def spell_wrath_of_purity(ctx: api.SpellCtx) -> None:
     KBK draws number_range(0, 2) for the yell, whose two words are the same."""
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room

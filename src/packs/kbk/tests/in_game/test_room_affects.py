@@ -402,20 +402,21 @@ def test_alarm_on_a_walk(pc, said):
 
 def test_plant_explosive_bursts(pc, said, monkeypatch):
     """KBK update.c obj_update 1459-1506."""
+    sys_update = api.pack_module("kbk/lib/sys_update.py")
     pc("Rathief")  # the bomb's owner: the blow is his
     carrier = pc("Racarry")
     bomb = spawn_item(EXPLOSIVE, carrier)
     bomb.level, bomb.owner, bomb.short_descr = 4, "Rathief", "a small package"
     pin_range(monkeypatch, lambda a, b: 20 if (a, b) == (1, 100) else a)
     before = carrier.hit
-    hooks.item_expired(bomb)
+    sys_update._explodes(bomb, carrier)
     out = said(carrier)
     assert out.startswith("a small package suddenly ignites and explodes into a million fragments!\n")
     assert "Fragments of the explosive pierce deep into your flesh!\n" in out
     assert "Everything goes silent as the loud explosion consumes your hearing.\n" in out
     assert carrier.is_affected("critical strike") and carrier.is_affected("deafen") and carrier.hit < before
     carrier.packs["kbk"].newbie = True
-    hooks.item_expired(bomb)
+    sys_update._explodes(bomb, carrier)
     assert said(carrier).endswith("The gods protect you from harm.\n")
     bomb.extract()
 

@@ -22,7 +22,7 @@ def _kbk() -> ModuleType:
 @api.on_fight(obj=SCIMITAR)
 def fight_prog_arcana_sword(ctx: Ctx) -> None:
     """KBK iprog.c 735-743: now and then, faerie fire at the foe."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
     if _kbk().is_worn(obj) and game_utils.number_percent() < 7 and ch.fighting is not None:
         magic.cast_spell("faerie fire", 56, ch, ch.fighting, merc.TARGET_CHAR)

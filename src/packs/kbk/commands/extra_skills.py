@@ -334,7 +334,7 @@ def do_powers(ctx: api.CommandCtx) -> None:
         ch.send("You are homeless; you have no powers.\n")
         return
     lists = api.pack_module("kbk/commands/cmds_world_skills.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     found = magic.level_range(ch, ctx.arg, filtering=False)  # KBK's do_powers reads its levels as do_spells
     if found is None:
         return

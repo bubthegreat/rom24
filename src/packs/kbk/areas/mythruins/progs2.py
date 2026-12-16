@@ -27,7 +27,7 @@ def _who(ctx: Ctx) -> tuple[Living, Items]:
 
 def _bracelet(ctx: Ctx, side: str, spell: str, room: str, you: str) -> None:
     """KBK iprog.c 745-797: a player's bracelet dispels a foe of one side."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, obj = _who(ctx)
     victim = ch.fighting
     if not _kbk().is_worn(obj) or ch.is_npc() or victim is None:

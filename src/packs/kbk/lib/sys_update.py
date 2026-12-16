@@ -881,22 +881,21 @@ def _explodes(obj: Items, holder: Living) -> None:
     state = _state()
     holder.send("%s suddenly ignites and explodes into a million fragments!\n" % obj.short_descr)
     handler_game.act("$n's $p suddenly ignites and explodes into a million fragments!", holder, obj, None, merc.TO_ROOM)
-    if holder.is_pc and state.char(holder).newbie or _ghost(holder):
+    if state.is_newbie(holder) or _ghost(holder):
         holder.send("The gods protect you from harm.\n")
         return
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     if game_utils.number_percent() <= 20:
-        af = handler_game.AFFECT_DATA(type="critical strike", duration=5, level=5)
-        held = state.affect(af)
-        held.name, held.affect_list_msg, held.aftype = "fragmentation wounds", "induces uncontrollable bleeding", state.AFT_SKILL
-        holder.affect_add(af)
+        holder.affect_add(handler.init_affect(
+            "critical strike", 5, 5, aftype=state.AFT_SKILL, name="fragmentation wounds",
+            msg="induces uncontrollable bleeding",
+        ))
         holder.send("Fragments of the explosive pierce deep into your flesh!\n")
     if game_utils.number_percent() <= 20:
-        af = handler_game.AFFECT_DATA(type="deafen", duration=2, level=50)
-        held = state.affect(af)
-        held.name = "explosive deafening"
-        held.affect_list_msg = "prevents casting and induces a deafened state"
-        held.aftype = state.AFT_SKILL
-        holder.affect_add(af)
+        holder.affect_add(handler.init_affect(
+            "deafen", 50, 2, aftype=state.AFT_SKILL, name="explosive deafening",
+            msg="prevents casting and induces a deafened state",
+        ))
         holder.send("Everything goes silent as the loud explosion consumes your hearing.\n")
     dam = (obj.level * game_utils.c_div(obj.level, 2) + 3) * 19
     owner = state.by_name(obj.owner or "")
@@ -1141,13 +1140,6 @@ def mobile_update() -> None:
 # --- aggr_update -----------------------------------------------------------------------------
 
 
-def check_darkshout(ch: Living) -> int:
-    """KBK tracerah.c check_darkshout 1683-1698: the devil of one's darkshout
-    (the affect's modifier), or -1."""
-    paf = state_checks.affect_find(ch.affected, "darkshout")
-    return paf.modifier if paf is not None else -1
-
-
 def _murders(wch: Living, spare: Callable[[Living, Living], bool], line: str) -> None:
     """KBK update.c aggr_update 1774-1830: ``wch`` murders those in its room
     whom ``spare`` does not spare, while it does not fight."""
@@ -1197,7 +1189,7 @@ def _aggression(wch: Living, chargeset: Callable[[Living, Living], bool]) -> Non
         _murders(wch, _bloodthirst_spares, "MORE BLOOD! MORE BLOOD! MOOORE BLOOOOOOD!!!\n")
     if wch.instance_id not in instance.characters or wch.in_room is None:
         return
-    if wch.is_awake() and check_darkshout(wch) == DARKSHOUT_BAAL and wch.fighting is None:
+    if wch.is_awake() and _fight().affect_modifier(wch, "darkshout", -1) == DARKSHOUT_BAAL and wch.fighting is None:
         _murders(wch, _baal_spares, "The unholy will of Baal reaches out and attacks %s!\n")
     if wch.instance_id not in instance.characters or wch.in_room is None:
         return

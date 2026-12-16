@@ -31,7 +31,7 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
     d8. A neutral one blesses only itself. Nobody above LEVEL_HERO's
     invisibility is touched. The caster keeps nine tenths of its moves,
     mana and health (stock: no moves and half its health)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level

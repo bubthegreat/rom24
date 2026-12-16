@@ -119,7 +119,7 @@ def spell_demonfire(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2493-2513: plain damage, then KBK's curse at 3/4 of the
     level (KBK left out stock's alignment rules). The curse is not cast on one
     the blow killed and the game let go."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
@@ -397,7 +397,7 @@ def spell_dispel_magic(ctx: api.SpellCtx) -> None:
     "chill" is chill touch, "invis" invisibility, "protection" protection
     evil. KBK tries shield of wind twice."""
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
@@ -424,7 +424,7 @@ def spell_earthquake(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2756-2802. One the engine's rules keep out of the spell (a
     ghost: hooks "cast") is passed over, as in core's room spells."""
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
     ch.send("The earth trembles beneath your feet!\n")
@@ -774,7 +774,7 @@ def spell_fireball(ctx: api.SpellCtx) -> None:
     of the spell (hooks "cast") is passed over, as in core's room spells."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
     dam = game_utils.number_range(125, 135)
@@ -850,7 +850,7 @@ def spell_fireproof(ctx: api.SpellCtx) -> None:
 def spell_flamestrike(ctx: api.SpellCtx) -> None:
     """KBK magic.c 3293-3306."""
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target

@@ -145,7 +145,7 @@ DEFENSIVE = (
 def spell_chromatic_fire(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_chromatic_fire_new 1797-1863: a fire of many
     colors casts a random spell on its target, a helpful one on oneself. A
-    spell that has no code here yet does nothing (lib/spells_magicA_helpers
+    spell that has no code here yet does nothing (lib/magic.py
     cast_spell)."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -168,7 +168,7 @@ def spell_chromatic_fire(ctx: api.SpellCtx) -> None:
     else:
         spell = OFFENSIVE[game_utils.number_range(0, 14)]
     slev = 70 if spell == "summon earth elemental" else ch.level
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").cast_spell(spell, slev, ch, victim, merc.TARGET_CHAR)
+    api.pack_module("kbk/lib/magic.py").cast_spell(spell, slev, ch, victim, merc.TARGET_CHAR)
     if game_utils.number_range(1, 4) == 1 and not ch.is_affected("chromatic fire"):
         ch.affect_add(
             handler.init_affect(

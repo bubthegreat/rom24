@@ -1096,7 +1096,7 @@ def check_absorb(ch: Living, victim: Living, dt: int | str) -> bool:
     """KBK magic.c check_absorb 862-900: the absorb spell's shield takes an
     offensive spell (not a supplication), and gives its caster's mana to the
     victim. KBK reads a mob victim's pcdata (a crash): a mob learns nothing."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     if not isinstance(dt, str) or dt not in const.skill_table:
         return False
     spell = const.skill_table[dt]

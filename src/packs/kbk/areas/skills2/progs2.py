@@ -268,7 +268,7 @@ def pulse_prog_sequestered(ctx: Ctx) -> None:
 
 def fight_prog_sequestered(ctx: Ctx) -> None:
     """KBK mprog.c 1008-1054: each demon's own attack."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     mob = cast("Npc", ctx.mob)

@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, fight, game_utils, handler_game, handler_magic, merc
+from rom24 import api, fight, game_utils, handler_game, handler_magic, merc, state_checks
 
 
 def _kbk() -> ModuleType:
@@ -255,7 +255,7 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
         act("Your body begins shimmering softly as Zornath's power channels through it.", ch, None, victim, merc.TO_CHAR)
         _channel(ch, 1, 4)
         return
-    counter = cast("AFFECT_DATA", _kbk().find_affect(ch, "omnipotent wrath")).level  # AFFECT_DATA: is_affected above
+    counter = cast("AFFECT_DATA", state_checks.affect_find(ch.affected, "omnipotent wrath")).level  # AFFECT_DATA: is_affected above
     if counter >= 4:
         act("A bolt of energy explodes from within $n towards $N!", ch, None, victim, merc.TO_NOTVICT)
         act("A bolt of energy explodes from within $n towards you!", ch, None, victim, merc.TO_VICT)

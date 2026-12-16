@@ -516,7 +516,7 @@ def test_group_teleport_takes_the_group(players, monkeypatch, said):
     friend = players("Smteleported")
     friend.leader = ch.instance_id
     temple = instance.rooms[instance.instances_by_room[TEMPLE][0]]
-    magic = registry.module_of("kbk/lib/spells_magicA_helpers.py")
+    magic = registry.module_of("kbk/lib/magic.py")
 
     def teleport(name, level, caster, vo, target):
         caster.in_room.get(caster)
@@ -741,7 +741,7 @@ def test_group_spells(players, monkeypatch, name, spell):
     friend = players("Smgrouped")
     friend.leader = ch.instance_id
     players("Smstranger")
-    magic = registry.module_of("kbk/lib/spells_magicA_helpers.py")
+    magic = registry.module_of("kbk/lib/magic.py")
     calls = []
     monkeypatch.setattr(magic, "cast_spell", lambda sn, level, c, vo, target: calls.append((sn, vo.name)))
     cast_on(name, ch, ch)

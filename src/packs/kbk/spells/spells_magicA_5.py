@@ -102,7 +102,7 @@ def spell_acid_blast(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1158-1172. Stock: dice(level, 12); KBK: spellcraft, else dice(level, 8.5), which C rolls as
     d8s."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -352,7 +352,7 @@ def spell_cancellation(ctx: api.SpellCtx) -> None:
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     commune = state.class_kind(ch) == "communer"
     if victim is not ch and victim.master != ch.instance_id:
         ch.send("You can only cast cancel on followers.\n")
@@ -395,7 +395,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     if ch.is_affected("grounding"):
         ch.send("The electricity fizzles at your feet.\n")
         handler_game.act(
@@ -599,7 +599,7 @@ def spell_chill_touch(ctx: api.SpellCtx) -> None:
         "Living", ctx.target
     )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     level, dam = _from_table(CHILL_TOUCH, ctx.level)
     dam *= 2
     if magic.check_spellcraft(ch, ctx.sn):

@@ -43,7 +43,7 @@ def dragon(ch: Npc, spell_name: str) -> bool:
     """KBK special.c dragon 526-555: stock's, and the victim's absorb may
     take the breath."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -106,7 +106,7 @@ ADEPT = ("armor", "bless", "cure blindness", "cure light", "cure poison", "refre
 def spec_cast_adept(ch: Npc) -> bool:
     """KBK special.c 615-672: the adept nods at a young player and casts
     (stock's utters a word of each spell)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     if not ch.is_awake():
         return False
@@ -131,7 +131,7 @@ def _caster(ch: Npc, pick: list[tuple[int, str]]) -> bool:
     mob, then a spell of its level by number_bits(4) (the last row for 11 and
     up of a list of 11, ...), then the victim's absorb."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -232,7 +232,7 @@ def spec_guard(ch: Npc) -> bool:
 def spec_poison(ch: Npc) -> bool:
     """KBK special.c 1182-1194: it bites as often as number_range(60, 80)
     (stock: twice its level)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     victim = ch.fighting
     if ch.position != merc.POS_FIGHTING or victim is None or game_utils.number_percent() > game_utils.number_range(60, 80):
         return False

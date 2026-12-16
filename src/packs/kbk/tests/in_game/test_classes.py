@@ -639,7 +639,7 @@ def test_ne_chromatic_fire_casts_a_random_spell(players, said, ne_mobs, monkeypa
     ch = players("Nechroma")
     mob = ne_mobs(NE_CITYGUARD, ch.in_room)
     cast = []
-    monkeypatch.setattr(ne_lib("spells_magicA_helpers"), "cast_spell", lambda name, lvl, c, v, t: cast.append((name, lvl, v)))
+    monkeypatch.setattr(ne_lib("magic"), "cast_spell", lambda name, lvl, c, v, t: cast.append((name, lvl, v)))
     pin_range(monkeypatch, lambda low, high: low)  # offensive[0]; one in four: yes
     ne_cast("chromatic fire", ch, mob)
     assert cast == [("blindness", 50, mob)]
@@ -759,7 +759,7 @@ def test_ne_minion_spells_cast_on_zombies(players, said, ne_mobs, monkeypatch, s
     zombie = ne_mobs(NE_ZOMBIE, ch.in_room, master=ch)
     golem = ne_mobs(NE_G_GOLEM, ch.in_room, master=ch)
     cast = []
-    monkeypatch.setattr(ne_lib("spells_magicA_helpers"), "cast_spell", lambda name, lvl, c, v, t: cast.append((name, c, v)))
+    monkeypatch.setattr(ne_lib("magic"), "cast_spell", lambda name, lvl, c, v, t: cast.append((name, c, v)))
     ne_cast(spell, ch, ch)
     caster = zombie if cast_as == "pass door" else ch
     assert cast == [(cast_as, caster, zombie)] and golem not in [v for _, _, v in cast]
@@ -771,7 +771,7 @@ def test_ne_minion_recall(players, said, ne_mobs, monkeypatch):
     zombie = ne_mobs(NE_ZOMBIE, ch.in_room, master=ch)
     temple = instance.rooms[instance.instances_by_room[NE_TEMPLE][0]]
     move = ne_lib("state").move
-    monkeypatch.setattr(ne_lib("spells_magicA_helpers"), "cast_spell", lambda name, lvl, c, v, t: move(c, temple))
+    monkeypatch.setattr(ne_lib("magic"), "cast_spell", lambda name, lvl, c, v, t: move(c, temple))
     ne_cast("minion recall", ch, ch)
     assert ch.in_room is temple and zombie.in_room is temple
 

@@ -125,7 +125,7 @@ def speech(ctx: Ctx) -> None:
 @api.on_fight(obj=INFINITY)
 def fight_prog_sword_infinity(ctx: Ctx) -> None:
     """KBK iprog.c 1418-1462. KBK's wrath and dispel magic answer by name."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, sword, _room_ = _who(ctx)
     victim = ch.fighting
     if not _kbk().is_worn(sword):
@@ -230,7 +230,7 @@ def _bearer(ctx: Ctx) -> tuple[Living, Items, Living | None]:
 @api.on_fight(obj=28018)
 def fight_prog_sword_baalzebub(ctx: Ctx) -> None:
     """KBK iprog.c 1160-1169."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, obj, victim = _bearer(ctx)
     if _kbk().is_worn(obj) and game_utils.number_percent() < 16 and victim is not None:
         text = "The unholy sword of Baalzebub pulses with dark energy as it siphons the life from $N!"
@@ -255,7 +255,7 @@ def fight_prog_sword_belal(ctx: Ctx) -> None:
 @api.on_fight(obj=28026)
 def fight_prog_sword_prince(ctx: Ctx) -> None:
     """KBK iprog.c 1183-1193."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, obj, victim = _bearer(ctx)
     if _kbk().is_worn(obj) and game_utils.number_percent() < 9 and victim is not None:
         act("$p glows with a crimson light and engulfs $N in a blaze of hellfire!", ch, obj, victim, merc.TO_NOTVICT)

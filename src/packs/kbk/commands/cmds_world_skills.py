@@ -73,7 +73,7 @@ def do_skills(ctx: api.CommandCtx) -> None:
     """KBK skills.c 263-390. Unlike stock it shows the skills of every
     level, not only those one has, and `skills <word>` shows those whose
     name holds the word."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -105,7 +105,7 @@ api.register("skills", do_skills, pos=merc.POS_DEAD, override=True)
 def do_spells(ctx: api.CommandCtx) -> None:
     """KBK skills.c 119-261: a caster's spells (those KBK casts, not those it
     communes), with their mana, of every level."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -268,7 +268,7 @@ def do_call(ctx: api.CommandCtx) -> None:
     cast calls a spell. An immortal may call any. A row with no code
     (KBK's NULL spell_fun, such as "icelance wound") is refused: KBK would
     call through the NULL and crash."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
@@ -369,7 +369,7 @@ _WORD_THREE = (
 def do_plant_explosive(ctx: api.CommandCtx) -> None:
     """KBK skills.c 1235-1596: hide a timed explosive among a player's
     things. The explosion itself is KBK update.c obj_update 1459-1505
-    (hooks/room_affects.py item_expired), when its timer ends.
+    (lib/sys_update.py _explodes), when its timer ends.
     A newbie or a short ghost (isNewbie, ch->ghost) is refused (1263)."""
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")

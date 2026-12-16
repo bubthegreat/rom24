@@ -81,7 +81,7 @@ def spell_iceball(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_iceball 6302-6338. It strikes all in the room but
     one's group and cabal. KBK draws a cry for each victim and never uses it;
     the draw is kept."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level

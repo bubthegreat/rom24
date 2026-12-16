@@ -62,7 +62,7 @@ def _same_cabal(ch: Living, other: Living) -> bool:
 def _bolt(ctx: api.SpellCtx, dam_type: int) -> None:
     """KBK magic.c spell_mental_knife 9943-9958 and spell_light_of_heaven
     10444-10459: the same blow, of the mind or of heaven."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
@@ -336,7 +336,7 @@ def spell_confuse(ctx: api.SpellCtx) -> None:
 )
 def spell_crushing_hand(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_crushing_hand 10279-10309."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
@@ -460,7 +460,7 @@ def spell_scrying(ctx: api.SpellCtx) -> None:
 def spell_nova(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_nova 10000-10049: heat sears all in the room but
     one's group, the safe and one's cabal."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level

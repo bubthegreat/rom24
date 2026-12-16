@@ -342,7 +342,7 @@ def spell_group_sanctuary(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_group_sanctuary 2391-2405: sanctuary on each of
     one's group here (players for a player, mobs for a mob) who has none."""
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     room = ch.in_room
     for gch in state.people(room):
@@ -375,7 +375,7 @@ def spell_group_recall(ctx: api.SpellCtx) -> None:
     of one's group here, then on oneself. KBK walks the room's list while
     recall moves people out of it; this takes them all as they stood."""
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     room = ch.in_room
     for gch in state.people(room):
@@ -432,7 +432,7 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
     caster when it has come."""
     state = api.pack_module("kbk/lib/state.py")
     world = api.pack_module("kbk/lib/sys_world.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     if state_checks.affect_find(ch.affected, "insectswarm") is not None:
         ch.send(
@@ -938,7 +938,7 @@ def spell_ward_of_magnetism(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_ward_of_magnetism 3120-3159: metal weapons are
     repelled (lib/fight.py check_shield_magnetism). Not with more than 5
     metal things, or more than 20 pounds of them, carried or worn."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)

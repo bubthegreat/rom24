@@ -545,7 +545,7 @@ _MISSILE_DAM = (
 def _bolt(ctx: api.SpellCtx, table: tuple[int, ...], dam_type: int) -> None:
     """KBK's table spells (lightning bolt, magic missile): a draw from the
     level's row, the caster's level more with spellcraft, half on a save."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character

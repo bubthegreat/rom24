@@ -1,12 +1,14 @@
-"""The small helpers of KBK's magic.c that its spells share (part spells_magicA).
+"""What KBK's spells share (magic.c, moremagic.c, commune.c): the choice of
+a target, a spell cast by its name, spellcraft, curing and dispelling, and
+the mana that intelligence saves.
 
 Shared code of the pack (README, "Shared code"): get it with
-``api.pack_module("kbk/lib/spells_magicA_helpers.py")`` inside the function
+``api.pack_module("kbk/lib/magic.py")`` inside the function
 that uses it. It registers nothing and keeps no state.
 
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     dam = magic.spellcraft_dam(level, 9) if magic.check_spellcraft(ch, sn) else game_utils.dice(level, 8)
-    af = magic.affect(sn, level, 24, aftype=state.AFT_SPELL, msg="grants a chance to absorb spells")
+    magic.cast_spell("curse", level, ch, victim)
 """
 
 from __future__ import annotations

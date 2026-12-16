@@ -976,7 +976,8 @@ def test_blindness_dust_blinds_the_room(players, c_mob, monkeypatch):
 
 
 def test_poison_dust_poisons_and_a_miss_costs_half(players, c_mob, monkeypatch):
-    ch = players("Sfcpoison", guild="assassin")
+    empty = next(room.vnum for room in instance.rooms.values() if not room.people and not room.room_flags)
+    ch = players("Sfcpoison", guild="assassin", room_vnum=empty)  # else the smith of the school strikes back too
     ch.learned = {"poisondust": 100}
     victim = c_mob(ch)
     c_percents(monkeypatch, 1, 100)

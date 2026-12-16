@@ -419,7 +419,7 @@ def spell_sleep(ctx: api.SpellCtx) -> None:
 )
 def spell_slow(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_slow 4990-5064."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")

@@ -94,7 +94,7 @@ def spell_acidneedles(ctx: api.SpellCtx) -> None:
     victim dead before the last needle takes no more; the draws stay."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -190,7 +190,7 @@ def spell_deathspell(ctx: api.SpellCtx) -> None:
     and the bonus stays from the one before."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     klevel = level - 7
     handler_game.act(
@@ -332,7 +332,7 @@ def spell_lifebane(ctx: api.SpellCtx) -> None:
     in the game (KBK's where ported)."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
     inside = bool(room.room_flags & RoomFlag.INDOORS) or room.sector_type == merc.SECT_INSIDE
@@ -412,7 +412,7 @@ def spell_call_slaves(ctx: api.SpellCtx) -> None:
 def spell_firestream(ctx: api.SpellCtx) -> None:
     """KBK magic.c 7089-7145."""
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -498,7 +498,7 @@ def spell_concatenate(ctx: api.SpellCtx) -> None:
     ``if``): the damage is always halved. Blindness is the spell of that
     name in the game; it is not cast on a victim the blast killed."""
     fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
@@ -622,7 +622,7 @@ def spell_heavenly_sceptre_fire(ctx: api.SpellCtx) -> None:
 )
 def spell_wrath(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2076-2105. Curse is the spell of that name in the game."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -664,7 +664,7 @@ def spell_wrath(ctx: api.SpellCtx) -> None:
 )
 def spell_dark_wrath(ctx: api.SpellCtx) -> None:
     """KBK magic.c 2467-2489. Curse is the spell of that name in the game."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -747,7 +747,7 @@ def spell_turn_undead(ctx: api.SpellCtx) -> None:
     the last one's, from 0: none. One the blow killed does not flee."""
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
     if not state.is_evil(ch):

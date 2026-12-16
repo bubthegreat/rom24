@@ -216,7 +216,7 @@ def _zombies(ch: Living) -> list[Living]:
 
 
 def _cast(name: str, level: int, ch: Living, victim: Living) -> None:
-    api.pack_module("kbk/lib/spells_magicA_helpers.py").cast_spell(name, level, ch, victim, merc.TARGET_CHAR)
+    api.pack_module("kbk/lib/magic.py").cast_spell(name, level, ch, victim, merc.TARGET_CHAR)
 
 
 @api.spell(

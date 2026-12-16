@@ -24,7 +24,7 @@ _PACK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _mana(ch: Living, sn: skill_type) -> int:
     """KBK commune.c do_commune 241-300: the price by level; under garble
     twice the least; then less by intelligence (not at 2 levels below)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     level = state.skill_level(ch, sn.name)
     if ch.level + 2 == level:
@@ -81,7 +81,7 @@ def do_commune(ctx: api.CommandCtx) -> None:
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     if ch.is_npc() and not ch.desc:
         return
     rest, arg1 = game_utils.read_word(ctx.arg)
@@ -161,7 +161,7 @@ api.register("commune", do_commune, pos=merc.POS_FIGHTING)
 def do_supps(ctx: api.CommandCtx) -> None:
     """KBK commune.c do_supps 38-181: a priest's supplications, with their
     mana, of every level (or of the levels asked for)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_npc():

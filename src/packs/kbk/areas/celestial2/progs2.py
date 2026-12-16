@@ -24,7 +24,7 @@ def _kbk() -> ModuleType:
 def fight_prog_seraphim_axe(ctx: Ctx) -> None:
     """KBK iprog.c 866-873: now and then, concatenate at the foe. KBK's
     concatenate has no code here yet; till it has, nothing comes of it."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
     if _kbk().is_worn(obj) and game_utils.number_percent() < 7 and ch.fighting is not None:
         magic.cast_spell("concatenate", 60, ch, ch.fighting, merc.TARGET_CHAR)

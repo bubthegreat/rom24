@@ -65,7 +65,7 @@ def _dice_f(level: int, factor: float, size: int) -> int:
 def spell_fire_and_ice(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_fire_and_ice 9565-9621: a blast of frost or fire,
     then one of the other."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, sn, level, victim = ctx.ch, ctx.sn, ctx.level, _victim(ctx)
     if "fire breath" not in const.skill_table or "frost breath" not in const.skill_table:

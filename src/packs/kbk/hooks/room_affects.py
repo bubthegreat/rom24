@@ -1,8 +1,8 @@
 """KBK's affects of rooms at work (lib/room_affects_helpers.py has KBK's
 functions): when they count down, the blizzard's cold (its tick_fun, in
-spells/classes_tracerah.py), the owner's going, the tripwire (KBK handler.c
-char_to_room and char_from_room, so any arrival trips it), and the explosive
-that a thief plants (KBK update.c obj_update).
+spells/classes_tracerah.py), the owner's going, and the tripwire (KBK
+handler.c char_to_room and char_from_room, so any arrival trips it). The
+explosive that a thief plants is lib/sys_update.py's, with KBK's obj_update.
 
 What a room's affect does to one who walks (hurricane, randomizer, snare,
 drag snare, alarm) is in KBK's walk, lib/sys_world.py move_char, at the
@@ -16,7 +16,7 @@ listener here.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Literal, cast
+from typing import TYPE_CHECKING, Literal
 
 from rom24 import api, game_utils, handler_game, merc
 from rom24.flags import AffectFlag
@@ -25,11 +25,9 @@ if TYPE_CHECKING:
     import types
 
     from rom24.handler_game import AFFECT_DATA
-    from rom24.handler_item import Items
     from rom24.handler_room import Room
     from rom24.living import Living
 
-OBJ_VNUM_THIEF_PLANT_EXPLOSIVE = 218  # KBK merc.h 1310
 
 
 def _raffects() -> types.ModuleType:
@@ -145,49 +143,3 @@ def entered_room(ch: Living, room: Room) -> None:
         state.wait_state(ch, merc.PULSE_VIOLENCE * 2)
         owner.affect_strip("tripwire")
         raffects.affect_strip_room(room, "tripwire")
-
-
-# --- the explosive (KBK update.c obj_update 1459-1506) -----------------------------------------
-
-
-def _explosive_affect(ch: Living, sn: str, name: str, msg: str, duration: int, level: int) -> None:
-    state = _state()
-    paf = handler_game.AFFECT_DATA(type=sn, duration=duration, level=level)
-    state.affect(paf).name = name
-    state.affect(paf).affect_list_msg = msg
-    state.affect(paf).aftype = state.AFT_SKILL
-    ch.affect_add(paf)
-
-
-@api.hook(api.hooks.item_expired)
-def item_expired(item: Items) -> None:
-    """KBK update.c obj_update 1459-1506: a planted explosive whose timer ran
-    out bursts in the hands of who carries it (not in a container). One in a
-    room bursts unseen: KBK's act there has no character, and shows nothing."""
-    if item.vnum != OBJ_VNUM_THIEF_PLANT_EXPLOSIVE:
-        return
-    where = item.environment
-    if where is None or not where.is_living:
-        return  # in a room, or in a container: KBK's obj->carried_by is NULL
-    carrier = cast("Living", where)  # Living: is_living above
-    carrier.send("%s suddenly ignites and explodes into a million fragments!\n" % item.short_descr)
-    handler_game.act("$n's $p suddenly ignites and explodes into a million fragments!", carrier, item, None, merc.TO_ROOM)
-    if _state().is_newbie(carrier) or _state().is_ghost(carrier):
-        carrier.send("The gods protect you from harm.\n")
-        return
-    if game_utils.number_percent() <= 20:
-        _explosive_affect(carrier, "critical strike", "fragmentation wounds", "induces uncontrollable bleeding", 5, 5)
-        carrier.send("Fragments of the explosive pierce deep into your flesh!\n")
-    if game_utils.number_percent() <= 20:
-        _explosive_affect(
-            carrier, "deafen", "explosive deafening", "prevents casting and induces a deafened state", 2, 50
-        )
-        carrier.send("Everything goes silent as the loud explosion consumes your hearing.\n")
-    dam = (item.level * game_utils.c_div(item.level, 2) + 3) * 19
-    kbk_fight = _kbk_fight()
-    af_owner = _state().by_name(item.owner)
-    kbk_fight.damage_newer(
-        af_owner if af_owner is not None else carrier, carrier, dam, merc.TYPE_UNDEFINED, merc.DAM_NONE, True,
-        kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "A sudden explosion", kbk_fight.PLURAL,
-        kbk_fight.DAM_NOT_POSSESSIVE, None, af_owner is not None,
-    )

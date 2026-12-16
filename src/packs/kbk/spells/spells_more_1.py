@@ -325,7 +325,7 @@ def spell_shockwave(ctx: api.SpellCtx) -> None:
     caster, and most are knocked down for 1 to 3 rounds. It deals no
     damage."""
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     state.wait_state(ch, 2 * merc.PULSE_VIOLENCE)
     handler_game.act("$n stomps $s foot and the ground begins to shake!", ch, None, None, merc.TO_ROOM)
@@ -593,7 +593,7 @@ def spell_hellfire(ctx: api.SpellCtx) -> None:
     lib/sys_update.py)."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     dambase = 320
@@ -634,7 +634,7 @@ def spell_pyrotechnics(ctx: api.SpellCtx) -> None:
     fight yells, whoever casts."""
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     dambase = 150
@@ -679,7 +679,7 @@ def spell_ball_lightning(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_ball_lightning 745-790: the foe takes the most,
     each of its group the rest."""
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     target_dam = 225 + game_utils.number_range(10, 20)
     offtarget_dam = 185 + game_utils.number_range(5, 15)
@@ -824,7 +824,7 @@ def spell_psi_blast(ctx: api.SpellCtx) -> None:
     with no new line."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     if ch.is_affected(ctx.sn):

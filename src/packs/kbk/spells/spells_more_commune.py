@@ -112,7 +112,7 @@ def spell_blade_barrier(ctx: api.SpellCtx) -> None:
     KBK stops when the one struck is a ghost; here also when it is gone
     from the room (dead)."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     room = ch.in_room

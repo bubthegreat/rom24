@@ -51,11 +51,6 @@ def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
 
 
-def _off(ch: Living) -> int:
-    """KBK ch->off_flags: a mob's; a player has none here."""
-    return int(getattr(ch, "off_flags", 0))
-
-
 def _blows(ch: Npc, victim: Living, hits: int, miss_over: int, dt: str) -> None:
     """The blows of a flurry, a pincer or a drum: each misses when
     number_percent() is past ``miss_over`` (a damage of 0), else hits."""
@@ -306,13 +301,13 @@ def spec_blitz(ch: Npc) -> bool:
     chance += ch.stat(merc.STAT_STR) + 5
     chance -= victim.stat(merc.STAT_DEX)
     chance -= c_div(state_checks.GET_AC(victim, merc.AC_BASH), 20)
-    if _off(ch) & OffFlag.FAST or ch.is_affected(AffectFlag.HASTE):
+    if api.pack_module("kbk/lib/skills_fight_helpers.py").off(ch, OffFlag.FAST) or ch.is_affected(AffectFlag.HASTE):
         chance += 10
     if ch.is_affected("bloodthirst"):
         chance += 10
     if ch.is_affected("berserk"):
         chance += 10
-    if _off(victim) & OffFlag.FAST or victim.is_affected(AffectFlag.HASTE):
+    if api.pack_module("kbk/lib/skills_fight_helpers.py").off(victim, OffFlag.FAST) or victim.is_affected(AffectFlag.HASTE):
         chance -= 5
     chance += ch.level - victim.level
     dodge = _state().skill(victim, "dodge")
@@ -471,7 +466,7 @@ def spec_meph(ch: Npc) -> bool:
     """KBK special.c 4453-4511: no shield of fire lasts near it; then fire
     of a spell, or a pillar of flame that burns (incinerate's affect, -5
     strength, 3 hours), after which it does more at this turn."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     victim = ch.fighting
@@ -591,7 +586,7 @@ def spec_obsidian_prince(ch: Npc) -> bool:
 def spec_golden_knight(ch: Npc) -> bool:
     """KBK special.c 4694-4801: a flurry (then not again while the trophy
     affect lasts), a jab, a doublethrust, or a spell of light."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
@@ -755,7 +750,7 @@ def spec_marshall(ch: Npc) -> bool:
     """KBK special.c 5656-5700: words of the law, the hand of vengeance on a
     criminal, else a drum. KBK draws until it picks one who fights it, and
     hangs when no one here does; here it does nothing then."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.fighting is None:
         return False
@@ -796,7 +791,7 @@ def spec_monk(ch: Npc) -> bool:
 def spec_chimera(ch: Npc) -> bool:
     """KBK special.c 1553-1588: its goat head rams, its dragon head breathes
     fire, or its tail lashes."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.fighting is None:
         return False
@@ -823,7 +818,7 @@ def spec_titan(ch: Npc) -> bool:
     """KBK special.c 3340-3466: out of a fight, now and then words (then not
     again while its trophy affect lasts); in one, a crush, a wind or a bolt
     of acid."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     h = _h()
     if ch.fighting is None:
@@ -908,7 +903,7 @@ def spec_healer_mercenary(ch: Npc) -> bool:
     blindness, bless or cure critical (KBK's switch falls through), a heal
     only below 60% of the master's life. An immortal master sees the
     spell's name."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     master = _state().by_id(ch.master)
     if master is None or master.in_room != ch.in_room:
@@ -949,7 +944,7 @@ def spec_elemental(ch: Npc) -> bool:
     spell, and waits its beats; it does more at this turn. (KBK tests the
     spell's number against 0 where skill_lookup gives -1; a spell not in the
     table is cast by none here.)"""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     victim = ch.fighting
     if victim is None or game_utils.number_percent() > 65:

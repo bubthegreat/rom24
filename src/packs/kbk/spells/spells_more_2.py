@@ -66,7 +66,7 @@ def spell_cleanse(ctx: api.SpellCtx) -> None:
     (cleansed). The caster always learns from it. C leaves the order of
     the two draws of the first test to the compiler; this draws
     number_percent first."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     roll = game_utils.number_percent()
@@ -443,7 +443,7 @@ def spell_group_teleport(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_group_teleport 1435-1463: the caster teleports
     (KBK's teleport), and those of its group not fighting follow."""
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     old_room = _room(ch)
     magic.cast_spell("teleport", ctx.level, ch, ch, merc.TARGET_CHAR)
@@ -702,7 +702,7 @@ def spell_prismatic_spray(ctx: api.SpellCtx) -> None:
     duration)."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.fighting is None:
@@ -823,7 +823,7 @@ def spell_icy_shards(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_icy_shards 1960-1988: six shards, each likelier
     to miss and a fifth weaker than the last."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
     if magic.check_spellcraft(ch, ctx.sn):
         dam = magic.spellcraft_dam(game_utils.c_div(level, 2), 11)

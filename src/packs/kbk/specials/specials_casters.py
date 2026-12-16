@@ -77,7 +77,7 @@ def _foe_spell(ch: Npc, odds: int, high: int, spells: tuple[str, ...], default: 
     sage, familiar, stalker, phantom, grand assassin, cast_cold): at odds of
     ``odds`` in 100, in a fight, at the first who fights it, the spell of
     number_range(0, high) (``default`` past the list)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if game_utils.number_percent() > odds:
         return False
@@ -143,7 +143,7 @@ def spec_godfather(ch: Npc) -> bool:
     """KBK special.c 1754-1786: it casts gsn_revolt at a player who fights
     it. KBK never gives gsn_revolt a skill (const.c has none), so it is 0,
     "reserved", and the cast does nothing (spell_null)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -170,7 +170,7 @@ PRESERVER = ((60, "acid blast"),) * 3 + ((63, "firestream"), (57, "earthmaw"), (
 @api.special("spec_preserver")
 def spec_preserver(ch: Npc) -> bool:
     """KBK special.c 1269-1324."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -188,7 +188,7 @@ def spec_preserver(ch: Npc) -> bool:
 def spec_fallen_angel(ch: Npc) -> bool:
     """KBK special.c 1372-1405: unholy fire, windwall (both given no victim,
     as KBK's NULL) or a breath of gas."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.fighting is None:
         return False
@@ -217,7 +217,7 @@ DAROKIN = (
 def spec_darokin(ch: Npc) -> bool:
     """KBK special.c 1652-1752: out of a fight it summons the one it last
     fought; in one, a familiar when no one is picked, else a spell."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     h = _h()
@@ -276,7 +276,7 @@ def spec_bane(ch: Npc) -> bool:
     - Not fighting, with a foe, it summons that foe's group in its area.
     - Else a spell, or a slayer to serve it. Its room spells (deathspell,
       iceball, fireball) are cast with no victim when no one is picked."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     h = _h()
@@ -409,7 +409,7 @@ def spec_beholder(ch: Npc) -> bool:
     As KBK, the second eye's spell is told the first's sn, and the third
     eye's words name the first victim. A victim that an earlier eye took out
     of the game is not cast at."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -454,7 +454,7 @@ DEATHKNIGHT = (
 @api.special("spec_deathknight")
 def spec_deathknight(ch: Npc) -> bool:
     """KBK special.c 2355-2418: with no one picked, spec_room_throw."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -476,7 +476,7 @@ SPECTRE_KING = ("blindness", "chill touch", "iceball", "energy drain", "cone of 
 @api.special("spec_spectre_king")
 def spec_spectre_king(ch: Npc) -> bool:
     """KBK special.c 2422-2471."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
@@ -506,7 +506,7 @@ def spec_hydra(ch: Npc) -> bool:
     """KBK special.c 2592-2740: away from a fight it slips back where it
     came from; in one, up to three heads. As KBK, the heads share one level
     (the last head's), and the second head's spell is told the first's sn."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING and h.last_fought(ch) is not None:
         return False
@@ -573,7 +573,7 @@ def spec_hydra(ch: Npc) -> bool:
 def spec_valere_knight(ch: Npc) -> bool:
     """KBK special.c 2779-2827: a knight of the horn fades away out of a
     fight; in one with the Lord of Darkness (13718), it strikes him."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
@@ -698,7 +698,7 @@ def spec_necromancer(ch: Npc) -> bool:
     speak a word of death to one who sees them; in a fight, a spell of
     their level. KBK's branch for animate dead is never reached (no case
     picks it) and is not ported."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     h = _h()
@@ -742,7 +742,7 @@ def spec_demonologist(ch: Npc) -> bool:
     ``victim + 4``, no character); in a fight, a spell or a slayer. As KBK,
     once its loop draws the slayer (7 or 8) it calls one, whatever it draws
     after for its level."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     h = _h()
@@ -939,7 +939,7 @@ def spec_red_dragon(ch: Npc) -> bool:
 def spec_black_dragon(ch: Npc) -> bool:
     """KBK special.c 3748-3791: a word of power (acid, poison and blindness
     at all in the room), its breath of acid, its wings or a mage's spell."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     state = api.pack_module("kbk/lib/state.py")
     h = _h()
     if ch.position != merc.POS_FIGHTING:
@@ -1089,7 +1089,7 @@ ELTHIAN = ("scourge", "nova", "nova", "crushing hand", "scourge", "concatenate",
 @api.special("spec_elthian")
 def spec_elthian(ch: Npc) -> bool:
     """KBK special.c 5229-5296."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     h = _h()
     if game_utils.number_percent() > 50 or ch.position != merc.POS_FIGHTING:
@@ -1109,7 +1109,7 @@ def spec_elthian(ch: Npc) -> bool:
 @api.special("spec_spitting_snake")
 def spec_spitting_snake(ch: Npc) -> bool:
     """KBK special.c 5370-5382: it spits acid at its foe."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     victim = ch.fighting
     if victim is not None and game_utils.number_percent() > 60:
         handler_game.act("$n hisses loudly towards $N!", ch, None, victim, merc.TO_ROOM)

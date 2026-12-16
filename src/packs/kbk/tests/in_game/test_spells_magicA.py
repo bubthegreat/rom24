@@ -201,7 +201,7 @@ def mobs_led(mage):
 def casts(monkeypatch):
     """The other spells that a spell of this part casts (curse, blindness...):
     their names and levels, instead of their work."""
-    module = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    module = api.pack_module("kbk/lib/magic.py")
     seen = []
     monkeypatch.setattr(module, "cast_spell", lambda name, level, ch, victim, target=0: seen.append((name, level)))
     return seen
@@ -1193,7 +1193,7 @@ def _carried(ch, kind):
 
 def test_demonfire(mage, guard, said, no_saves, monkeypatch):
     cursed = []
-    module = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    module = api.pack_module("kbk/lib/magic.py")
     monkeypatch.setattr(
         module, "cast_spell", lambda name, level, ch, victim, target=0: cursed.append((name, level, victim))
     )

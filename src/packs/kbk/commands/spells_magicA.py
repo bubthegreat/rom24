@@ -87,7 +87,7 @@ def _mana(ch: Living, sn: skill_type) -> int:
         mana = 50
     else:
         mana = max(sn.min_mana, game_utils.c_div(100, 2 + ch.level - level))
-    mana = cast("int", api.pack_module("kbk/lib/spells_magicA_helpers.py").int_cut(ch, mana))
+    mana = cast("int", api.pack_module("kbk/lib/magic.py").int_cut(ch, mana))
     for hand in ("right_finger", "left_finger"):
         ring = ch.get_eq(hand)
         if ring is not None and ring.vnum == OBJ_VNUM_WIZARDRY_1:
@@ -151,7 +151,7 @@ def _casts(
     """KBK magic.c do_cast 761-844: the spell, once its words are said."""
     state = api.pack_module("kbk/lib/state.py")
     fight_ = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     clear = state.skill(ch, "mental clarity") > 75
     ch.mana -= game_utils.c_div(mana, 2) if clear else mana
     room = ch.in_room
@@ -208,7 +208,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
     one's own and a twentieth of one's hitroll (stock: a non-caster casts at
     3/4). Before the mana is taken, the engine's refusals ("cast") are asked,
     as stock's cast does here."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
     if _kept_from_casting(ch):
@@ -313,7 +313,7 @@ def do_laying_hands(ctx: api.CommandCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    magic = api.pack_module("kbk/lib/magic.py")
     if state.skill(ch, "laying hands") == 0 or ch.level < state.skill_level(ch, "laying hands"):
         ch.send("You do not have the ability to divinely heal.\n")
         return
