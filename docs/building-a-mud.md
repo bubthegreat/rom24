@@ -151,6 +151,9 @@ what you want, and add `"__override__": true`. A table's row does the same.
 The name says what for. A pack may change the lag of any command, stock's too:
 
 ```python
+from rom24 import api
+
+
 @api.hook(api.hooks.wait_pulses)
 def lag(ch, pulses, what):
     return pulses // 2 if what == "shout" else None  # None: stock's
@@ -180,6 +183,9 @@ A deed is a word: "drop", "put", "remove", "give", "take", "quaff", "recite",
 "transfer" and more (`hooks.Deed` has them all).
 
 ```python
+from rom24 import api
+
+
 @api.hook(api.hooks.refusal)
 def refusal(ch, deed, target):
     return "It is stuck to your hand." if deed == "drop" and target.vnum == 60011 else None
@@ -191,6 +197,9 @@ of its area: `api.on_quaff(vnum)`, `on_recite`, `on_brandish`, `on_drop`,
 prog returns `True` it has seen to it all, and the command ends there:
 
 ```python
+from rom24 import api
+
+
 @api.on_quaff(60012)
 def the_bitter_vial(ctx):
     ctx.send("It tastes of ash, and nothing happens.")
@@ -201,6 +210,9 @@ def the_bitter_vial(ctx):
 When your command does more before or after stock's, run stock's from yours:
 
 ```python
+from rom24 import api
+
+
 @api.command("weather", pos=api.POS_RESTING, override=True)
 def do_weather(ctx):
     api.pack_module("core/commands/do_weather.py").do_weather(ctx)

@@ -50,7 +50,8 @@ def _guide_code(pack: Path) -> None:
 def _guide_portal(pack: Path) -> None:
     """The guide's portal into the glade from stock's temple: a row of the
     glade's objects.json and one of its resets.json ("Getting into a new area")."""
-    portal, reset = (json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S))
+    blocks = re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S)
+    portal, reset = map(json.loads, blocks[:2])  # the third shows a row in part ("One of stock's rooms...")
     glade = pack / "areas" / "glade"
     for name, row in (("objects.json", portal), ("resets.json", reset)):
         rows = json.loads((glade / name).read_text(encoding="utf-8"))
