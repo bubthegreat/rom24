@@ -478,7 +478,8 @@ def channel(
     the list of `channels` (listed="": not there). ``heard_at`` is the least
     position in which one hears it. ``scope(ch, listener)`` says who may hear
     it (None: everyone; api.same_area). The rest is as in `command`:
-    ``override`` takes the place of another pack's channel. `drop_command`
+    ``override`` takes the place of another pack's channel, or of a command
+    that was none (stock's shout). `drop_command`
     takes one away."""
     row = channels.Channel(
         name=name,
@@ -490,7 +491,8 @@ def channel(
         scope=scope,
         listed=name if listed is None else listed,
     )
-    channels.CHANNELS.add(name, row, override)
+    # override: the command's own check is enough; its old holder may be no channel (stock's shout).
+    channels.CHANNELS.add(name, row, None if override else False)
 
     def talk(ctx: CommandCtx) -> None:
         channels.play(ctx.ch, ctx.arg, row)

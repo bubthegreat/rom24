@@ -49,6 +49,8 @@ def command_refusal(ch: Living, command: str, position: int, argument: str) -> s
 def speech(ch: Living, text: str, channel: str) -> str:
     """KBK act_comm.c garble 799-822 and upstring 845-857. One who is deafened
     yells what it would say or whisper (do_say 887-891)."""
+    if channel == "kept tell":
+        return text  # KBK keeps it as typed (1146, 1229, 1268)
     extra = _extra()
     reason = extra.mouth_stopped(ch, channel)
     if reason:

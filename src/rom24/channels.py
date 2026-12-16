@@ -64,12 +64,17 @@ def tell(ch: Living, victim: Living, text: str, channel: str, min_pos: int = mer
     hooks.spoke(ch, said, channel)
 
 
-def keep_tell(ch: Living, victim: Living, text: str) -> None:
+def keep_tell(ch: Living, victim: Living, text: str) -> bool:
     """A tell to a player who is away waits for its `replay` (stock do_tell
-    855-859, 886-889)."""
-    buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(text))
+    855-859, 886-889). False: no words came out (`words`, which is asked with
+    the channel "kept tell"), and nothing waits."""
+    said = words(ch, text, "kept tell")
+    if said is None:
+        return False
+    buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(said))
     # Stock: buf[0] = UPPER(buf[0]) ("Someone").
     cast("Pc", victim).buffer.add(buf[:1].upper() + buf[1:])  # Pc: the callers test is_npc()
+    return True
 
 
 def listeners(ch: Living) -> Iterator[tuple[Living, Living]]:

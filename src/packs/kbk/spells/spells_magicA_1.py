@@ -159,7 +159,7 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
 )
 def spell_globe_of_darkness(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8646-8698: darkness over the room (a room affect), which
-    `look` reads (commands/cmds_info_look.py). KBK works out a chance from
+    `look` reads (hooks/looks.py). KBK works out a chance from
     the room's flags and never uses it: no roll."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level

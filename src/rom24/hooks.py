@@ -1285,8 +1285,9 @@ def item_line(item: Items, viewer: Living, short: bool) -> str:
     """One object in a list, without the line's end: what `look`, `inventory`,
     `equipment` and a look in a thing show. ``short``: by its short
     description; else by the one it has on the ground. ``item.equipped_to``
-    tells if it is worn. "": the list leaves it out. Asked once for each
-    object. Stock act_info.c format_obj_to_char: "(Glowing) a sword"."""
+    tells if it is worn. "": the list leaves it out, but a worn place still
+    shows, and no "Nothing." comes; to hide a thing from all eyes answer
+    ``sees_object``. Asked once for each object. Stock act_info.c format_obj_to_char: "(Glowing) a sword"."""
     from rom24 import handler_item
 
     return handler_item.format_item_to_char(item, viewer, short)
@@ -1395,7 +1396,8 @@ def room_lines(room: Room, viewer: Living) -> str:
 def speech(ch: Living, text: str, channel: str) -> str:
     """The words that come out when ``ch`` says ``text``. "": none do, and the
     handler has told ``ch`` why. Asked after stock's own refusals, and not of
-    no words; in pmote also for each listener. Stock act_comm.c: the text as
+    no words; in pmote also for each listener. A tell that waits for one who
+    is away has the channel "kept tell". Stock act_comm.c: the text as
     typed."""
     return text
 

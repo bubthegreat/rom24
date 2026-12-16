@@ -40,6 +40,8 @@ def do_tell(ctx: api.CommandCtx) -> None:
         ch.send("They aren't here.\n")
         return
     if victim.desc is None and not victim.is_npc():
+        if not channels.keep_tell(ch, victim, argument):
+            return
         handler_game.act(
             "$N seems to have misplaced $S link...try again later.",
             ch,
@@ -47,7 +49,6 @@ def do_tell(ctx: api.CommandCtx) -> None:
             victim,
             merc.TO_CHAR,
         )
-        channels.keep_tell(ch, victim, argument)
         return
 
     if (
@@ -69,6 +70,8 @@ def do_tell(ctx: api.CommandCtx) -> None:
                 "$E is AFK, and not receiving tells.", ch, None, victim, merc.TO_CHAR
             )
             return
+        if not channels.keep_tell(ch, victim, argument):
+            return
         handler_game.act(
             "$E is AFK, but your tell will go through when $E returns.",
             ch,
@@ -76,7 +79,6 @@ def do_tell(ctx: api.CommandCtx) -> None:
             victim,
             merc.TO_CHAR,
         )
-        channels.keep_tell(ch, victim, argument)
         return
     channels.tell(ch, victim, argument, "tell")
 

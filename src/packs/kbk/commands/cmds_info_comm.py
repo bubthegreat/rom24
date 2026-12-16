@@ -56,7 +56,8 @@ def in_room(ch: Living) -> Room:
 @api.command("whisper", pos=merc.POS_RESTING, aliases=("[",))
 def do_whisper(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 955-1022. Only a player needs words; all in the room
-    who are awake hear it."""
+    who are awake hear it. (In KBK's C a cloaked immortal also reads its own
+    whisper as another's, 1008: a slip, for do_say leaves the speaker out.)"""
     ch, argument = ctx.ch, ctx.arg
     if not ch.is_npc() and not argument:
         ch.send("Whisper what?\n")

@@ -280,3 +280,37 @@ def test_a_live_reload_keeps_the_channels(two):
     run(ch, "gossip hi")
     assert said(other) == "Talkone gossips 'hi'\n"
     assert hooks.hears(ch, other, "gossip")
+
+
+# --- what the review of these points found ------------------------------------------------
+
+
+@pytest.mark.parametrize("command", ["tell talktwo hi", "reply hi"])
+@pytest.mark.parametrize("away", ["afk", "no link"])
+def test_a_tell_that_waits_is_speech_too(pack, two, command, away):
+    """One who is away gets it from `replay`: a pack's words count there too
+    (channel "kept tell"), and no words keep nothing."""
+    ch, victim = two
+    ch.reply = victim
+    told = pack(
+        "@api.hook(api.hooks.speech)\ndef gag(ch, text, channel):\n    told.append(channel)\n"
+        "    if text == 'hi':\n        ch.send('Mmf.\\n')\n        return ''\n    return text.upper()\n"
+    )
+    if away == "afk":
+        victim.comm |= CommFlag.AFK
+    else:
+        victim.desc = None
+    ch.captured.clear()
+    run(ch, command)
+    assert "".join(ch.captured) == "Mmf.\n" and victim.buffer.string == ""
+    run(ch, command.replace("hi", "hello"))
+    assert "Talkone tells you 'HELLO'" in victim.buffer.string
+    assert told == ["kept tell"] * 2
+
+
+def test_a_channel_may_take_the_place_of_a_plain_command(pack, two):
+    """Stock's clan and shout are commands, not rows of the registry."""
+    ch, other = two
+    pack("api.channel('shout', off=api.CommFlag.NOGOSSIP, to_others='$n bellows: $t', override=True)\n")
+    run(ch, "shout hello")
+    assert "Talkone bellows: hello\n" in "".join(other.captured)

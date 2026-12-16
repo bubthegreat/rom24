@@ -32,6 +32,8 @@ def do_reply(ctx: api.CommandCtx) -> None:
         return
     victim = cast("Living", victim)  # Living: the test above returned for reply's 0 and None; any other reply is a character (do_tell, do_give, do_buy and the rest store one)
     if not victim.desc and not victim.is_npc():
+        if not channels.keep_tell(ch, victim, argument):
+            return
         handler_game.act(
             "$N seems to have misplaced $S link...try again later.",
             ch,
@@ -39,7 +41,6 @@ def do_reply(ctx: api.CommandCtx) -> None:
             victim,
             merc.TO_CHAR,
         )
-        channels.keep_tell(ch, victim, argument)
         return
     if (not ch.is_immortal() and not state_checks.IS_AWAKE(victim)) or not hooks.hears(ch, victim, "reply"):
         handler_game.act("$E can't hear you.", ch, None, victim, merc.TO_CHAR)
@@ -68,6 +69,8 @@ def do_reply(ctx: api.CommandCtx) -> None:
                 merc.POS_DEAD,
             )
             return
+        if not channels.keep_tell(ch, victim, argument):
+            return
         handler_game.act(
             "$E is AFK, but your tell will go through when $E returns.",
             ch,
@@ -76,7 +79,6 @@ def do_reply(ctx: api.CommandCtx) -> None:
             merc.TO_CHAR,
             merc.POS_DEAD,
         )
-        channels.keep_tell(ch, victim, argument)
         return
     channels.tell(ch, victim, argument, "reply", merc.POS_DEAD)
 
