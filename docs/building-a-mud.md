@@ -76,6 +76,9 @@ The pack's `README.md` says how to add each kind of thing. In short:
 | To add | Where | A bigger example in KBK (`src/packs/kbk`) |
 | --- | --- | --- |
 | A command | `commands/`, `@api.command` | `hooks/ghosts.py` (`ghost`, and `go` over stock's) |
+| A channel | `commands/`, `api.channel` (below) | `commands/cmds_info_comm.py` (auction, question, answer) |
+| How things and people look | `hooks/`, the hooks under "what one sees" (below) | `hooks/looks.py` |
+| What one says, and who hears it | `hooks/`, the hooks under "talk" (below) | `hooks/speech.py` |
 | A skill (not a spell) | a row in `skill_table.json`, and a command that uses it | `skill_table.json`, `commands/skills_fight_*.py` |
 | A rule of the whole game | `hooks/`, `@api.hook` (the list: `src/rom24/hooks.py`) | `hooks/experience.py`, `hooks/armor.py`, `hooks/weight.py` |
 | A race | `race_table.json`, `races/`, `@api.race` | `race_table.json`, `races/races.py` |
@@ -157,6 +160,59 @@ def lag(ch, pulses, what):
 ```
 
 `daze_pulses` is the same for a daze, after a trip or a bash.
+
+### How things and people look
+
+Do not copy `look` to change a line of it. Answer the hook for that part:
+stock's commands then show it. Each is asked in one place, and `None` keeps
+stock's text.
+
+- `item_line(item, viewer, short)`: one object in any list. `""` leaves it out.
+- `marks(ch)`: adds a mark before a name, in `who` too. `char_marks` is all the
+  marks in a room, and `char_line` the whole line.
+- `name_seen(ch, viewer)`: what one calls another, in every message.
+- `description_seen`, `condition_words`, `gear_seen`: a look at one.
+- `too_dark`, `room_mark`, `room_lines`, `show_people`: a look at the room.
+- `api.wear_label("waist", "<girt about waist>  ")`: the words of a stock place.
+
+```python
+@api.hook(api.hooks.item_line)
+def item_line(item, viewer, short):
+    from rom24 import handler_item
+
+    line = handler_item.format_item_to_char(item, viewer, short)  # stock's
+    return "(Cursed) " + line if line and item.extra_flags & api.ExtraFlag.NO_DROP else None
+```
+
+### Talk and channels
+
+A channel is one row. `newbie hi` talks on it, and `newbie` turns it on or off:
+
+```python
+from rom24 import api
+
+OFF = api.flag(api.CommFlag, "nonewbie", 1 << 28)
+api.channel("newbie", off=OFF, to_others="[[NEWBIE]] $n: $t")
+```
+
+- `scope=api.same_area` lets only the speaker's area hear it. Any function of the
+  speaker and a listener will do.
+- `override=True` takes the place of a stock channel. `api.drop_command("music")`
+  takes a channel, or any command, away.
+- `channels` lists it by itself.
+
+Four hooks change all talk: say, tell, reply, yell, shout, emote, pmote, gtell
+and the channels. `channel` says which:
+
+- `speech(ch, text, channel)`: the words that come out. `""`: none do, and you
+  have told `ch` why.
+- `hears(ch, listener, channel)`: may this one hear it?
+- `talk_line(ch, listener, line, channel)`: the line it reads. `line` is stock's,
+  such as `"$n says '$t'"`.
+- `spoke(ch, text, channel)`: an event, when all have heard it.
+
+A command of your own that talks uses `rom24.channels`: `words`, `hear`,
+`in_room` and `tell` ask the same hooks.
 
 ### A skill, a special, and data of your own
 

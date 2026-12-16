@@ -22,6 +22,9 @@ It must never name another pack (`tests/test_engine_pack_line.py` checks).
   or of a whole set with `"replaces"` in `pack.json`.
 - Change how long any command makes one wait with the hook `wait_pulses`. Do
   not replace a stock command only to change its lag.
+- Change how a thing, a person or a room is shown, what one says and who hears
+  it with the hooks under "what one sees" and "talk", and add a channel with
+  `api.channel`. Do not replace `look`, `say` or a channel only for that.
 - Keep data of your own on a player, mob, object, room or area with
   `@api.section`. It is saved under the pack's name.
 - Put code that several files share in `lib/`. Reach it with
