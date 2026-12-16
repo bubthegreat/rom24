@@ -557,8 +557,13 @@ def test_the_falls_of_esiraen(ch, monkeypatch):
     room = _room(27517)
     died = []
     monkeypatch.setattr(fight, "raw_kill", lambda victim, cry=True: died.append(victim))
+    ch.packs["kbk"].newbie = True
     ch.in_room.get(ch)
     room.put(ch)  # KBK char_to_room runs the room's entry prog (hooks/remainder_handler.py)
+    assert text(ch) == "" and died == []  # KBK rprog.c 92: isNewbie
+    ch.packs["kbk"].newbie = False
+    room.get(ch)
+    room.put(ch)
     assert "fallen from impossible heights" in text(ch) and died == [ch]
     ch.level = ch.trust = merc.LEVEL_IMMORTAL
     prog_triggers._fire("entry", 27517, lambda: prog_triggers.Ctx(actor=ch, room=room))
