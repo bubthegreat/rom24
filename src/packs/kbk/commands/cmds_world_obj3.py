@@ -62,12 +62,6 @@ def _is_evil(ch: Living) -> bool:
     return ch.alignment <= -1  # KBK merc.h 3263
 
 
-def _is_cabal_item(obj: Items) -> bool:
-    """KBK act_info.c 4433 isCabalItem: a cabal's own item. The cabals are not
-    here yet, so no object is one."""
-    return False
-
-
 def _after_three_words(text: str) -> str:
     """KBK's three one_argument calls over a short description ("the corpse of
     the cityguard" gives "the cityguard")."""
@@ -180,10 +174,10 @@ def do_request(ctx: api.CommandCtx) -> None:
     if too_much:
         victim.do_say("You can't carry that %s, I'm afraid." % ("much weight" if too_much == "weight" else "many items"))
         return
-    if _is_cabal_item(obj):
+    if api.pack_module("kbk/lib/cabals_helpers.py").is_cabal_item(obj):
         handler_game.act("A bolt from the heavens comes down and smites $n!", ch, obj, None, merc.TO_ROOM)
         handler_game.act("A bolt from the heavens comes down and smites you!", ch, obj, None, merc.TO_CHAR)
-        fight.raw_kill(ch)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
         return
     handler_game.act("$n requests $p from $N.", ch, obj, victim, merc.TO_ROOM)
     _hands_over(ch, victim, obj)

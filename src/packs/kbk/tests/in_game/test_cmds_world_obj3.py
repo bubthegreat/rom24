@@ -124,6 +124,20 @@ def test_request_a_good_mob_gives(players, monkeypatch):
     mob.extract(True)
 
 
+def test_one_who_requests_a_cabals_item_is_smitten(players):
+    """KBK act_obj.c do_request 3129-3135: isCabalItem, then raw_kill(ch, ch)."""
+    ch = players("Requestcab")
+    ch.alignment, ch.packs["kbk"].newbie = 1000, False
+    mob = spawn_mob(CITYGUARD, ch.in_room, level=1)
+    mob.alignment = 1000
+    banner = spawn_item(4502, mob)  # the knights' item (tables.c cabal_table)
+    banner.level, banner.extra_flags = 0, 0
+    here = ch.in_room
+    assert "A bolt from the heavens comes down and smites you!\n" in run(ch, "request %s cityguard" % banner.name.split()[0])
+    assert banner.in_living is mob and ch.in_room is not here  # dead: it wakes at its recall
+    mob.extract(True)
+
+
 def test_request_of_an_evil_mob_is_refused(players):
     ch = players("Requestbad")
     ch.alignment = 1000
