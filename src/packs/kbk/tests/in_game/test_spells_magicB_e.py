@@ -111,8 +111,9 @@ def test_incinerate_burns_and_ashes(players, said, mobs, saves, monkeypatch):
     fight.stop_fighting(guard, True)
     saves(False)
     victim = mobs(CITYGUARD, ch.in_room)
+    victim.level, ch.packs["kbk"].newbie, exp = 50, False, ch.exp
     cast_on("incinerate", ch, victim)
-    assert "collapses into a pile of ash!" in said(ch)
+    assert "collapses into a pile of ash!" in said(ch) and ch.exp == exp  # KBK magic.c 10436 raw_kill: no reward
     assert victim.instance_id not in instance.characters
 
 

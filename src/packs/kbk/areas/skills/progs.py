@@ -776,7 +776,7 @@ def invoke_prog_rainbow_moonstone(ch: Living, obj: Items, argument: str) -> bool
         text = "With a blinding flash, %s is blown away into particles!" % victim.short_descr
         act(text, ch, None, None, merc.TO_CHAR)
         act(text, ch, None, None, merc.TO_ROOM)
-        _kbk().kill(ch, victim, cry=False)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim, cry=False)
     else:
         act("%s is unaffected by your dark magic." % victim.short_descr, ch, None, None, merc.TO_CHAR)
         act("%s is unaffected by $n's dark magic." % victim.short_descr, ch, None, None, merc.TO_ROOM)

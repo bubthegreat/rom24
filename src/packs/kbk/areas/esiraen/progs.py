@@ -2,16 +2,9 @@
 
 from __future__ import annotations
 
-from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api
-
-
-def _kbk() -> ModuleType:
-    """KBK's prog helpers (lib/progs_helpers.py), as loaded now."""
-    return api.pack_module("kbk/lib/progs_helpers.py")
-
 
 if TYPE_CHECKING:
     from rom24.living import Living
@@ -28,4 +21,4 @@ def rprog_entry_esiraen_fall(ctx: Ctx) -> None:
         return
     ch.send("You scream in absolute terror as you realize that you've fallen from impossible heights.\n")
     ch.send("The last thing you hear is the sound of your body being slammed against the icy water.\n")
-    _kbk().kill(ch, ch)
+    api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)

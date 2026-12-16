@@ -1,7 +1,7 @@
 """KBK's update.c: the tick, the objects, the mobs, aggression and the weather
 (lib/sys_update.py, hooks/sys_update.py)."""
 import pytest
-from helpers import pin_bits, pin_range, spawn_item, spawn_mob
+from helpers import corpse_in_room, pin_bits, pin_range, spawn_item, spawn_mob
 
 from rom24 import api, const, handler_game, handler_magic, hooks, instance, interp, merc, state_checks, update
 from rom24.flags import AffectFlag
@@ -274,6 +274,23 @@ def test_one_drowns_under_water(lib, players, said, monkeypatch):
     monkeypatch.setattr(ch.in_room, "sector_type", merc.SECT_CITY)
     lib.drowning(ch)
     assert not ch.is_affected("drowning")
+
+
+def test_the_drowned_die_without_a_cry(lib, players, said, monkeypatch):
+    """KBK update.c 879: raw_kill_new(ch, ch, FALSE, TRUE), no death cry."""
+    ch = players("Updgone")
+    here = ch.in_room
+    kbk(ch).newbie = False
+    monkeypatch.setattr(ch.in_room, "sector_type", lib.SECT_UNDERWATER)
+    cried = []
+    monkeypatch.setattr("rom24.fight.death_cry", cried.append)
+    for _ in range(12):
+        if kbk(ch).ghost_timer == 0:
+            ch.hit = 30000  # the water's own blows do not kill it first
+            lib.drowning(ch)
+    assert "Peace fills your mind as the struggle to breathe ends..." in said(ch)
+    assert kbk(ch).ghost_timer == 8 and cried == []
+    corpse_in_room(here).extract()
 
 
 def test_quest_credits_do_not_go_below_nothing(lib, players):

@@ -583,7 +583,7 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
     if cabals.is_cabal_item(item):
         handler_game.act("A bolt from the heavens comes down and smites $n!", ch, item, None, merc.TO_ROOM)
         handler_game.act("A bolt from the heavens comes down and smites you!", ch, item, None, merc.TO_CHAR)
-        fight.raw_kill(ch)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
         return
     if item.item_type == merc.ITEM_CORPSE_NPC:
         room = cast("Room", item.in_room)

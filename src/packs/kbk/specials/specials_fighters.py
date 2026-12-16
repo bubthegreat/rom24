@@ -174,7 +174,7 @@ def spec_goodie(ch: Npc) -> bool:
     if victim.alignment == 1000:
         handler_game.act("$n sighs softly and calls the wrath of an Immortal onto $N.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n sighs softly and calls the wrath of an Immortal onto you.", ch, None, victim, merc.TO_VICT)
-        _h().raw_kill(ch, victim)
+        _fight().raw_kill(ch, victim)
     return True
 
 
@@ -581,7 +581,7 @@ def spec_obsidian_prince(ch: Npc) -> bool:
             victim.send("The devil gestures at you, uttering a word of power.\n")
             handler_game.act("$n gets a horrible expression on his face and falls over, dead.", victim, None, None, merc.TO_NOTVICT)
             victim.send("You feel your mind begin to disintegrate under the torments of Hell.\n")
-            h.raw_kill(ch, victim)
+            _fight().raw_kill(ch, victim)
         TIMER["obsidian prince"] = 50
         return True
     if game_utils.number_percent() > 92:

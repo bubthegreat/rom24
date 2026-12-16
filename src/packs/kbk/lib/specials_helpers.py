@@ -126,12 +126,6 @@ def myell(ch: Living, text: str) -> None:
 # --- moves ------------------------------------------------------------------------------------
 
 
-def raw_kill(ch: Living, victim: Living) -> None:
-    """KBK fight.c raw_kill(ch, victim): ``victim`` dies by ``ch``, with no
-    experience for it: KBK's death (lib/fight.py raw_kill)."""
-    api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
-
-
 def wait(ch: Living, beats: int) -> None:
     """KBK tracerah.c WAIT_STATE 618-628: ``ch`` waits at least so many
     beats; one of the highest trust never waits."""

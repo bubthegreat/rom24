@@ -277,7 +277,7 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
         act("You feel an immense pain and a charge of electricity, and everything goes black.", ch, None, victim, merc.TO_VICT)
         act("Zornath's lightning bolts obliterate $N completely!", ch, None, victim, merc.TO_CHAR)
         if not victim.is_npc():
-            _kbk().kill(ch, victim)
+            api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         else:
             _kbk().damage_new(ch, victim, game_utils.number_range(100, 150), merc.DAM_SLASH, "wrath of Zornath", 1500)
         ch.affect_strip("omnipotent wrath")

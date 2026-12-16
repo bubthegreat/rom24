@@ -251,6 +251,47 @@ def test_a_short_ghost_after_a_death(two, mobs, said):
     corpse_in_room(guard.in_room).extract()
 
 
+def _cast(sn, ch, victim, kind=merc.TARGET_CHAR):
+    from rom24 import const
+
+    const.skill_table[sn].spell_fun(sn, 60, ch, victim, kind)
+
+
+def _takes_a_cabal_item(ch, _victim):
+    item = spawn_item(4502, ch.in_room)
+    run(ch, "sacrifice code")
+    item.extract()
+
+
+def _sits_on_graeliks_throne(ch, _victim):
+    throne = spawn_item(27, ch.in_room)
+    run(ch, "sit throne")
+    throne.extract()
+
+
+@pytest.mark.parametrize(
+    "deed, dead",
+    [
+        (_takes_a_cabal_item, 0),  # KBK act_obj.c 2134-2140
+        (_sits_on_graeliks_throne, 0),  # KBK act_move.c 1801
+        (lambda a, b: _cast("power word fear", a, b), 1),  # KBK magic.c 9339
+        (lambda a, b: _cast("deathspell", a, None, merc.TARGET_NONE), 1),  # KBK magic.c 8326
+    ],
+    ids=["cabal item", "throne", "fear", "deathspell"],
+)
+def test_a_death_without_a_blow_is_kbks_too(two, said, monkeypatch, deed, dead):
+    """Each of them is KBK's raw_kill (fight.c 4362): the dead wakes at its
+    recall, fed, as a short ghost."""
+    from rom24 import handler_magic
+
+    monkeypatch.setattr(handler_magic, "saves_spell", lambda *a: False)
+    one, here = two[dead], two[0].in_room
+    two[1].level = 12
+    deed(*two)
+    assert kbk(one).ghost_timer == 8 and one.in_room.vnum == 3054 and one.condition[merc.COND_HUNGER] == 48
+    corpse_in_room(here).extract()
+
+
 def test_the_arena(two, mobs, said, monkeypatch):
     a, b = two
     wiz = api.pack_module("kbk/commands/wiz_world.py")

@@ -575,7 +575,7 @@ def spell_incinerate(ctx: api.SpellCtx) -> None:
             handler_game.act("Seared beyond recognition by your spell, $N collapses into a pile of ash!", ch, None, victim, merc.TO_CHAR)
             handler_game.act("Seared beyond recognition by $n's spell, $N collapses into a pile of ash!", ch, None, victim, merc.TO_NOTVICT)
             handler_game.act("Seared beyond recognition by $n's spell, you collapse into a pile of ash!", ch, None, victim, merc.TO_VICT)
-            fight.slain(ch, victim)  # KBK raw_kill: the engine's death, as the pack's kills use (lib fight.after)
+            kbk_fight.raw_kill(ch, victim)
             killed = True
     # KBK goes on to damage the ash; here the dead (gone, or carried off to
     # their temple) take no blow from a room they are no longer in.

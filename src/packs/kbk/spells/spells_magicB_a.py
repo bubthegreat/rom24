@@ -237,9 +237,7 @@ def spell_hold_person(ctx: api.SpellCtx) -> None:
     msg_obj="",
 )
 def spell_power_word_fear(ctx: api.SpellCtx) -> None:
-    """KBK magic.c spell_power_word_fear 9273-9386. KBK's raw_kill (a death
-    with no reward) is the engine's raw_kill here, until KBK's raw_kill_new
-    is ported."""
+    """KBK magic.c spell_power_word_fear 9273-9386."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level, victim = ctx.ch, ctx.sn, ctx.level, _victim(ctx)
@@ -269,7 +267,7 @@ def spell_power_word_fear(ctx: api.SpellCtx) -> None:
     if utter_fail:
         handler_game.act("$n's eyes widen and $s heart ruptures from shock!", victim, None, None, merc.TO_ROOM)
         victim.send("You feel a terror so intense your heart stops dead!\n")
-        fight.raw_kill(victim)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         return
     handler_game.act(
         "$n's eyes widen in shock and $s entire body freezes in momentary terror.", victim, None, None, merc.TO_ROOM

@@ -186,8 +186,7 @@ def spell_acidneedles(ctx: api.SpellCtx) -> None:
 def spell_deathspell(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8273-8330. As in KBK, one unaffected by the field still
     rolls its saves and may take the damage (the test only sets the bonus),
-    and the bonus stays from the one before. KBK's raw_kill is the engine's
-    (fight.raw_kill): a death with no experience, as KBK's."""
+    and the bonus stays from the one before."""
     state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -221,7 +220,7 @@ def spell_deathspell(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$n gets a horrible look in $s eye's then keels over dead!", vch, None, None, merc.TO_ROOM)
             vch.send("You feel your an intense pain in your head as the energy ruptures your skull!\n")
-            rom_fight.raw_kill(vch)
+            fight.raw_kill(ch, vch)
 
 
 @api.spell(

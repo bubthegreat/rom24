@@ -426,7 +426,7 @@ def test_goodie_slays_the_saintly(players, mob, monkeypatch):
     it = mob(ch, "spec_goodie")
     fight_each_other(ch, it)
     died = []
-    monkeypatch.setattr(helpers(), "raw_kill", lambda killer, victim: died.append((killer, victim)))
+    monkeypatch.setattr(api.pack_module("kbk/lib/fight.py"), "raw_kill", lambda killer, victim: died.append((killer, victim)))
     ch.alignment = 999
     assert spec("spec_goodie")(it) is True and died == []
     ch.alignment = 1000
@@ -560,7 +560,7 @@ def test_obsidian_prince_counts_down_and_kills(players, mob, done, monkeypatch):
     ch = players("Spprince")
     it = alone(ch, mob, "spec_obsidian_prince")
     died = []
-    monkeypatch.setattr(helpers(), "raw_kill", lambda killer, victim: died.append(victim))
+    monkeypatch.setattr(api.pack_module("kbk/lib/fight.py"), "raw_kill", lambda killer, victim: died.append(victim))
     monkeypatch.setitem(fighters().TIMER, "obsidian prince", 46)
     assert spec("spec_obsidian_prince")(it) is True
     assert done == [("say", it, "The time of my ascension approaches!")]

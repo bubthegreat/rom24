@@ -512,8 +512,7 @@ def spell_change_sex(ctx: api.SpellCtx) -> None:
     override=True,
 )
 def spell_charm_person(ctx: api.SpellCtx) -> None:
-    """KBK magic.c 1699-1786. KBK: only mobs; a shopkeeper kills the caster (raw_kill: here fight.slain, the
-    engine's death, with the shopkeeper as the killer); a mob with a special, an aggressive one or a cabal guard
+    """KBK magic.c 1699-1786. KBK: only mobs; a shopkeeper kills the caster; a mob with a special, an aggressive one or a cabal guard
     ignores it; one charmed follower at most; and words for each refusal."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
@@ -532,7 +531,7 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
     if victim.is_npc() and instance.npc_templates[cast("Npc", victim).vnum].pShop is not None:  # Npc: is_npc()
         handler_game.act("$N suddenly becomes very angry and destroys $n!", ch, None, victim, merc.TO_ROOM)
         handler_game.act("$N suddenly becomes very angry and destroys you!", ch, None, victim, merc.TO_CHAR)
-        fight.slain(victim, ch)  # KBK raw_kill(victim, ch): the shopkeeper kills the caster
+        api.pack_module("kbk/lib/fight.py").raw_kill(victim, ch)
         return
     if (
         victim.is_affected(AffectFlag.CHARM)

@@ -414,7 +414,7 @@ def fight_prog_devil_shield(ctx: Ctx) -> None:
         act("As your weapon nears $p, it shifts into a gaping maw, poised to devour you AND your weapon!", ch, obj, victim, merc.TO_VICT)
         act("The mouth of $p shifts into a gaping maw and DEVOURS $n!", victim, obj, ch, merc.TO_ROOM)
         act("The world goes permanently black as the shield closes its maw around you.", victim, None, None, merc.TO_CHAR)
-        _kbk().kill(ch, victim)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         return
     if wield.extra_flags & api.ExtraFlag.NO_REMOVE and game_utils.number_percent() < 5 and wield.level < 54:
         return

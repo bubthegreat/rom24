@@ -665,7 +665,7 @@ def drowning(ch: Living) -> bool:
             _act(line[0], ch, merc.TO_ROOM)
             ch.send(line[1] + "\n")
         if level == 10:
-            _fight().raw_kill(ch, ch)  # KBK raw_kill_new(ch, ch, no death cry, a look): the pack's has the cry
+            _fight().raw_kill(ch, ch, cry=False)
             ch.affect_strip("drowning")
     if gone(ch):
         return False

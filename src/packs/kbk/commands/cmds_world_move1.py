@@ -475,7 +475,7 @@ def _graelik_chair(ch: Living, obj: Items, you: str, them: str, burnt: str) -> N
     else:
         handler_game.act("The mere touch of $p burns you to a crisp.", ch, obj, None, merc.TO_CHAR)
         handler_game.act(burnt, ch, obj, None, merc.TO_ROOM)
-        fight.raw_kill(ch)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
 
 
 def do_sit(ctx: api.CommandCtx) -> None:

@@ -7,7 +7,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, fight, game_utils, handler_game, hooks, instance, interp, merc
+from rom24 import api, const, fight, game_utils, handler_game, instance, interp, merc
 
 if TYPE_CHECKING:
     from rom24.const import SpellFun
@@ -49,16 +49,6 @@ def damage_new(
     if multiplier != HIT_NOMULT:
         dam = int(dam * (multiplier / 100.1))
     return fight.damage(ch, victim, dam, noun, dam_type, True)
-
-
-def kill(ch: Living, victim: Living, cry: bool = True) -> None:
-    """KBK fight.c raw_kill_new(ch, victim, cry, ...): death without a blow, as
-    `slay` has it. Its death progs may stop it, as in KBK (fight.c 4024-4040)."""
-    if fight.is_saved(victim, ch):
-        return
-    hooks.character_died(victim, ch)
-    if victim.in_room is not None:
-        fight.raw_kill(victim, cry=cry)
 
 
 def spell(name: str, level: int, ch: Living, victim: Living | None, target: int = merc.TARGET_CHAR) -> None:

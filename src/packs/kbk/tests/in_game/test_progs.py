@@ -1,6 +1,6 @@
 """KBK's object, mob and room progs (iprog.c, mprog.c, rprog.c) in a running game."""
 import pytest
-from helpers import _room, pin_range, run, spawn_item, spawn_mob
+from helpers import _room, corpse_in_room, pin_range, run, spawn_item, spawn_mob
 
 from rom24 import const, fight, handler_game, instance, merc, prog_triggers
 from rom24.flags import AffectFlag, ExitFlag, ImmFlag, RoomFlag
@@ -565,21 +565,22 @@ def test_the_threshold_leads_by_the_hour(ch, monkeypatch):
     assert _room(31068).exit[merc.DIR_NORTH].to_room_vnum == 31075
 
 
-def test_the_falls_of_esiraen(ch, monkeypatch):
+def test_the_falls_of_esiraen(ch):
     room = _room(27517)
-    died = []
-    monkeypatch.setattr(fight, "raw_kill", lambda victim, cry=True: died.append(victim))
     ch.packs["kbk"].newbie = True
     ch.in_room.get(ch)
     room.put(ch)  # KBK char_to_room runs the room's entry prog (hooks/remainder_handler.py)
-    assert text(ch) == "" and died == []  # KBK rprog.c 92: isNewbie
+    assert text(ch) == "" and ch.in_room is room  # KBK rprog.c 92: isNewbie
     ch.packs["kbk"].newbie = False
     room.get(ch)
     room.put(ch)
-    assert "fallen from impossible heights" in text(ch) and died == [ch]
-    ch.level = ch.trust = merc.LEVEL_IMMORTAL
-    prog_triggers._fire("entry", 27517, lambda: prog_triggers.Ctx(actor=ch, room=room))
-    assert died == [ch]
+    assert "fallen from impossible heights" in text(ch)
+    assert ch.packs["kbk"].ghost_timer == 8 and ch.in_room is _room(3054)  # KBK raw_kill_new: a short ghost at its recall
+    corpse_in_room(room).extract()
+    ch.packs["kbk"].ghost_timer, ch.level, ch.trust = 0, merc.LEVEL_IMMORTAL, merc.LEVEL_IMMORTAL
+    ch.in_room.get(ch)
+    room.put(ch)
+    assert text(ch) == "" and ch.in_room is room
 
 
 def test_a_prog_affect_keeps_kbks_fields_in_its_section(players):
