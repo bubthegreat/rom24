@@ -418,9 +418,13 @@ def test_a_fix_whose_source_changed_stops_the_area(tool, area, fix):
         tool.apply_fixes(area, [fix])
 
 
-def test_the_fixes_file_names_air(tool):
+def test_the_fixes_file_names_the_areas_kbk_left_out(tool):
+    """Every .are file that area.lst leaves out, but social2.are: its 223
+    socials are social.are's, word for word."""
     fixes = tool.read_fixes()
-    assert "air" in fixes["areas"]
+    assert fixes["areas"] == [
+        "air", "astral", "catacomb", "drow", "marsh", "moria", "newcity", "nirvana", "pyramid", "sewer",
+    ]
     assert all(set(fix) == {"room", "exit", "was", "now", "why"} and fix["why"] for fix in fixes["exits"])
 
 

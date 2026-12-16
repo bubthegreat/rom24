@@ -1,0 +1,906 @@
+[
+ {
+  "vnum": 5100,
+  "name": "City Entrance",
+  "description": "You are at the entrance to a small underground city. A great adamantite\ngate lies open to the west allowing entrance into the city.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 5101,
+    "description": "A huge gate opens to the west allowing entrance into the city.",
+    "keyword": "gate",
+    "key": 0
+   },
+   "down": {
+    "to": 17223,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "gate",
+    "description": "A large adamantite gate with giant spider shaped emblems stands here.\n"
+   },
+   {
+    "keyword": "hole",
+    "description": "A small hole that looks to have been sealed at one time.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 5101,
+  "name": "City street",
+  "description": "You walk along a highly ornate street going north-south. A large gate\nlies to the east while a building lies to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5123,
+    "key": 0
+   },
+   "east": {
+    "to": 5100,
+    "key": 0
+   },
+   "south": {
+    "to": 5102,
+    "key": 0
+   },
+   "west": {
+    "to": 5122,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5102,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street going north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5101,
+    "key": 0
+   },
+   "west": {
+    "to": 5103,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5103,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street going east-west. A large house\nstands to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5102,
+    "key": 0
+   },
+   "south": {
+    "to": 5104,
+    "key": 0
+   },
+   "west": {
+    "to": 5106,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5104,
+  "name": "3rd House",
+  "description": "You stand inside the 3rd house of the city; it is fairly well decorated\nby drow standards having a few statues, murals and such. A door leads to the\nsouth.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5103,
+    "key": 0
+   },
+   "south": {
+    "to": 5105,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5105,
+  "name": "Throne Room",
+  "description": "The throne room of the 3rd house is about as decorated as the inner\ncourtyard except with a blood covered altar in the center of the room.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5104,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5106,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street going east-west. To the north\nis a large building.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5118,
+    "key": 0
+   },
+   "east": {
+    "to": 5103,
+    "key": 0
+   },
+   "west": {
+    "to": 5107,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5107,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street leading north and east. To the\nsouth is an extremely large house.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5110,
+    "key": 0
+   },
+   "east": {
+    "to": 5106,
+    "key": 0
+   },
+   "south": {
+    "to": 5108,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5108,
+  "name": "2nd House",
+  "description": "You stand inside the 2nd house of the city. The room is highly decorated\nwith statues of spiders and murals everywhere.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5107,
+    "key": 0
+   },
+   "west": {
+    "to": 5109,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5109,
+  "name": "Throne Room",
+  "description": "The throne room of the 2nd house is just a little more decorative than\nthe inner courtyard having an altar in the center of the room.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5108,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5110,
+  "name": "Main Gate",
+  "description": "You are at the entrance to the 1st house of the city. A large gate, almost\nas big and elegant as the one at the entrance to the city, stands here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5114,
+    "key": 0
+   },
+   "south": {
+    "to": 5107,
+    "key": 0
+   },
+   "west": {
+    "to": 5111,
+    "description": "A large gate lies to the west.",
+    "keyword": "gate",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5111,
+  "name": "1st House",
+  "description": "You stand in the inner courtyard of the 1st and largest house in the city.\nThe room is extremely large and decorative. Mural and paintings hang on the\nwalls depicting some battles and a spider queen.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5110,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 5112,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5112,
+  "name": "Throne Room",
+  "description": "The throne room of the 1st house is in one word...awesome. It is so\nhorrifying it is almost beautiful.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5113,
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 5111
+   }
+  }
+ },
+ {
+  "vnum": 5113,
+  "name": "Main Chamber",
+  "description": "This is the council chamber for the Matron Mother herself. A huge table\nand chairs surrounding it sits in the center of the room.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5112,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5114,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street leading north-south and east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5115,
+    "key": 0
+   },
+   "east": {
+    "to": 5117,
+    "key": 0
+   },
+   "south": {
+    "to": 5110,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5115,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street leading south. A building is\nto the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5114,
+    "key": 0
+   },
+   "west": {
+    "to": 5116,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5116,
+  "name": "Cleric Academy",
+  "description": "This is the most lavish of the academies being that it is for the clerics.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5115,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5117,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street going east-west. To the north\nis a giant temple.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5119,
+    "description": "The entrance to the temple of Lloth.",
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 5121,
+    "key": 0
+   },
+   "west": {
+    "to": 5114,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5118,
+  "name": "Warrior's Academy",
+  "description": "This looks more like a barracks than a school.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5106,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5119,
+  "name": "Entrance to the Temple of Lloth",
+  "description": "The temple is the largest building in the city. Even it's doors are beyond\nimagination. Inside of the temple entrance, the walls are made of gold and\nadamantite.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5117,
+    "flags": ["isdoor"]
+   },
+   "down": {
+    "to": 5126,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5120,
+  "name": "Mage's Academy",
+  "description": "The mages academy is fairly well decorated see that the drow prefer magic\nover physical power greatly.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5121,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5121,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street going eastward. To the north is\na building.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5120,
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 5123,
+    "key": 0
+   },
+   "south": {
+    "to": 5122,
+    "key": 0
+   },
+   "west": {
+    "to": 5117,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5122,
+  "name": "Slave Chamber",
+  "description": "The room is in shambles. Straw is strewn all about the room as beds for the\nunfortunate creatures who have fallen prey to drow imperialism.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5121,
+    "key": 0
+   },
+   "east": {
+    "to": 5101,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5123,
+  "name": "City street",
+  "description": "You walk along a highly ornate city street leading west and south. To the\nnorth is a relatively small house.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5124,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 5101,
+    "key": 0
+   },
+   "west": {
+    "to": 5121,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5124,
+  "name": "4th house",
+  "description": "You stand inside the 4th house of the city. Its inner courtyard is rather\ndull by drow standards and rather small as well.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5125,
+    "key": 0
+   },
+   "south": {
+    "to": 5123,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5125,
+  "name": "Throne Room",
+  "description": "The throne room is basically similar to the inner courtyard in regards\nto decor. there is a small throne behind the altar but that is about it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 5124,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5126,
+  "name": "Entrance Way",
+  "description": "You stand in the entrance way to the temple which opens up to the north\ninto a large hallway going east and west. Small statues of spiders line the\nentrance way's walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5127,
+    "key": 0
+   },
+   "up": {
+    "to": 5119,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5127,
+  "name": "Hallway",
+  "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the north is a obsidian stairway.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5135,
+    "key": 0
+   },
+   "east": {
+    "to": 5128,
+    "key": 0
+   },
+   "south": {
+    "to": 5126,
+    "key": 0
+   },
+   "west": {
+    "to": 5131,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5128,
+  "name": "Long Hallway",
+  "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5129,
+    "key": 0
+   },
+   "west": {
+    "to": 5127,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5129,
+  "name": "Long Hallway",
+  "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the north is a door.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5150,
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 5130,
+    "key": 0
+   },
+   "west": {
+    "to": 5128,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5130,
+  "name": "Long Hallway",
+  "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5134,
+    "key": 0
+   },
+   "west": {
+    "to": 5129,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5131,
+  "name": "Long Hallway",
+  "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5127,
+    "key": 0
+   },
+   "west": {
+    "to": 5132,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5132,
+  "name": "Long Hallway",
+  "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\nTo the south is a door.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5131,
+    "key": 0
+   },
+   "south": {
+    "to": 5133,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 5134,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5133,
+  "name": "Warrior's Barracks",
+  "description": "The room is a complete mess. None of the beds are made, clothes and other\nitems have been left all about the room. Well drow warriors never were known\nfor neatness.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5132,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5134,
+  "name": "Long Hallway",
+  "description": "You are in a long hallway lined with adamantite. The walls are engraved\nwith pictures of elves and spiders. The hallway continues east and west. As you\nlook down the hallway you can make out one or two figures moving away from you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5132,
+    "key": 0
+   },
+   "west": {
+    "to": 5130,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5135,
+  "name": "Grand Stairway",
+  "description": "You are standing at the bottom of a giant obsidian and adamantite\nstairway. The edges are trimmed with gold.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5127,
+    "key": 0
+   },
+   "up": {
+    "to": 5136,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5136,
+  "name": "Grand Hallway",
+  "description": "You are standing in the middle of a grand hallway. The walls are\nof the purest adamantite with gold trim. Mosaics line the walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5138,
+    "key": 0
+   },
+   "east": {
+    "to": 5137,
+    "flags": ["isdoor"]
+   },
+   "down": {
+    "to": 5135,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5137,
+  "name": "Mage's Barracks",
+  "description": "The mage's living quarters is rather clean with the exception of a few\nused component containers. It is rather well decorated as well. Cots line the\nfloor for the mages to sleep on. the only door is to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 5136,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5138,
+  "name": "Grand Hallway",
+  "description": "You are walking down a grand hallway, heavily decorated with adamantite\nand gold. To the north the hall goes down a flight of stairs while a door is\ntoo the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5136,
+    "key": 0
+   },
+   "west": {
+    "to": 5139,
+    "flags": ["isdoor"]
+   },
+   "down": {
+    "to": 5140,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5139,
+  "name": "Cleric's Barracks",
+  "description": "The bed chamber is brightly decorated with spider shaped statues, murals\nand the like. Large beds line the floor making this a comfortable room to live\nin.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5138,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5140,
+  "name": "Grand Stairway",
+  "description": "You are climbing a set of obsidian stairs surrounded by adamantite walls.\nTo the north are a set of large golden doors.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5141,
+    "flags": ["isdoor"]
+   },
+   "up": {
+    "to": 5138,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5141,
+  "name": "Main Chamber",
+  "description": "This is the south side of a large auditorium used for services by the\ndrow priestesses. In the center is a large sacrificial pit and beyond that is\nan altar.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5142,
+    "key": 0
+   },
+   "south": {
+    "to": 5140,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 5144,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5142,
+  "name": "Eastern side of Chamber",
+  "description": "You are on the eastern side of the chamber overlooking the pit. To the east\nis a door while to the north is an altar.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5145,
+    "key": 0
+   },
+   "east": {
+    "to": 5146,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 5141,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5143,
+  "name": "Sacrificial Pit",
+  "description": "A you climb down into the pit thousands of spiders cover you tearing your\nbody to shreds.\n\nLloth thanks you for your sacrifice.\n\nYou've fallen, and you can't get up!!!\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors"]
+ },
+ {
+  "vnum": 5144,
+  "name": "Western side of Chamber",
+  "description": "You are on the western side of the main chamber overlooking a sacrificial\npit. To the north is an altar.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5145,
+    "key": 0
+   },
+   "south": {
+    "to": 5141,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5145,
+  "name": "The Altar",
+  "description": "You are standing in front of a highly and freshly bloodstained altar.\nEngraved on the top of the altar is a giant spider with a human head. Looking\ndown from the altar you see a large sacrificial pit.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5148,
+    "key": 0
+   },
+   "east": {
+    "to": 5142,
+    "key": 0
+   },
+   "west": {
+    "to": 5144,
+    "key": 0
+   },
+   "down": {
+    "to": 5143,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5146,
+  "name": "Slave Cells",
+  "description": "This is the main room to the cell chambers for the slaves to be\nsacrificed. You notice there are no guards around.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 5147,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 5142,
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5147,
+  "name": "Slave Pen",
+  "description": "Rotten meat and breads lie about the floor while shackles hang from the\nwalls. The room wreaks of death. You almost become nauseous and decide to leave\nthe room since you were obviously too late to save the slave.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5146,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5148,
+  "name": "Dais",
+  "description": "You stand upon a dais behind the altar. Above you is a enormous illusion\nof a female drow turning into a giant spider and back again. There is a door\nto the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5145,
+    "key": 0
+   },
+   "west": {
+    "to": 5149,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5149,
+  "name": "The Treasury",
+  "description": "This is obviously only a temporary storage place for the collected\ntreasure being rather bare.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 5148,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 5150,
+  "name": "Weaponsmaster's Chamber",
+  "description": "This one person bedchamber is very elegant. The owner must be held in high\nto get this kind of treatment.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 5129,
+    "flags": ["isdoor"]
+   }
+  }
+ }
+]

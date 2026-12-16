@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Drow City",
+ "credits": "{15 25} Drkside Drow City",
+ "file_name": "drow.are",
+ "index": 92,
+ "min_vnum": 5100,
+ "max_vnum": 5199
+}

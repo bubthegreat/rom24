@@ -340,3 +340,41 @@ def test_a_flyer_goes_up_from_temple_square_into_air(players):
     run(ch, "down")
     run(ch, "down")
     assert ch.in_room.vnum == 3005
+
+
+@pytest.mark.parametrize(
+    ("near", "way", "far", "back"),
+    [
+        (1036, "up", 7700, "down"),  # air to astral
+        (7747, "up", 9000, "down"),  # astral to nirvana
+        (6524, "down", 2001, "up"),  # the dwarves' barracks to the catacombs
+        (6527, "down", 2065, "up"),  # their wine cellar to the same
+        (17223, "up", 5100, "down"),  # the Vast Corridor to the drow city
+        (26128, "south", 8301, "north"),  # Sywilm's muddy path to the marsh
+        (3052, "north", 3900, "south"),  # the trail around Midgaard, west
+        (3053, "north", 3908, "south"),  # and east
+        (6562, "west", 4000, "east"),  # the dwarves' mountains to Moria's hills
+        (3500, "up", 4000, "down"),  # the plains to the same hills
+        (9026, "west", 9039, "east"),  # Nirvana's west wing
+        (5057, "east", 8700, "west"),  # the nomads' tent to the pyramid's desert
+        (3030, "down", 7030, "up"),  # the Dump to the sewers
+        (3002, "down", 7026, None),  # the guilds' wells: no way back up
+        (3019, "down", 7017, None),
+        (3023, "down", 7048, None),
+        (3029, "down", 7043, None),
+    ],
+)
+def test_the_ways_into_the_areas_kbk_left_out(players, near, way, far, back):
+    """area_fixes.json joins the areas area.lst leaves out to the world."""
+    from rom24.flags import AffectFlag
+    from rom24.handler_room import get_room_by_vnum
+
+    ch = players("Wayfarer")
+    ch.affected_by |= AffectFlag.FLYING
+    for start, go, end in ((near, way, far), (far, back, near)):
+        if go is None:
+            continue
+        move_to(ch, get_room_by_vnum(start))
+        run(ch, "open %s" % go)
+        run(ch, go)
+        assert ch.in_room.vnum == end

@@ -1,0 +1,66 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["necromancer"]
+   }
+  },
+  "vnum": 23600,
+  "name": "ghoulthorn obsidian kris obscenity",
+  "short_descr": "'Ghoulthorn', the Obsidian Kris of Obscenity",
+  "description": "A long, slender obsidian kris is barely visible on the ground.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 6, 9, 31, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["necromancer"]
+   }
+  },
+  "vnum": 23601,
+  "name": "no name",
+  "short_descr": "the Infernal Apocrypha of Necruvian",
+  "description": "Level 54",
+  "material": "none",
+  "item_type": "treasure",
+  "extra_flags": ["evil", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 54,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 54
+   }
+  ]
+ }
+]

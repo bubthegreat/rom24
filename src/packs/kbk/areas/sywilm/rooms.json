@@ -931,6 +931,10 @@
     "description": "You can see a crumbling stone facade to the north.\n",
     "key": 0
    },
+   "south": {
+    "to": 8301,
+    "description": "You smell marsh gas.\n"
+   },
    "west": {
     "to": 26127,
     "description": "The muddy path continues in this direction.\n",

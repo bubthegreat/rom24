@@ -714,6 +714,10 @@
   "sector_type": 0,
   "room_flags": ["indoors"],
   "exits": {
+   "east": {
+    "to": 8700,
+    "description": "Waving in the heat over the sand you see a HUGE pyramid.\n"
+   },
    "west": {
     "to": 5056,
     "description": "You see the center of the nomad camp.\n",

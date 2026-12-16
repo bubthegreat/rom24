@@ -142,6 +142,9 @@
   "sector_type": 0,
   "room_flags": ["indoors"],
   "exits": {
+   "north": {
+    "to": 6509
+   },
    "south": {
     "to": 6507
    }
@@ -416,6 +419,11 @@
   "exits": {
    "north": {
     "to": 6523
+   },
+   "down": {
+    "to": 2001,
+    "keyword": "floorboards boards",
+    "flags": ["isdoor"]
    }
   }
  },
@@ -472,6 +480,11 @@
    "up": {
     "to": 6526,
     "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 2065,
+    "keyword": "floorboards boards",
+    "flags": ["isdoor"]
    }
   }
  },
@@ -823,6 +836,10 @@
    "east": {
     "to": 6500,
     "description": "The dwarven kingdom awaits!\n"
+   },
+   "west": {
+    "to": 4000,
+    "description": "You see the foothills of this mighty mountain range.\n"
    }
   }
  }

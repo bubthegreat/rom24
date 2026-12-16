@@ -40,3 +40,21 @@ def test_air_is_reached_the_way_stock_reaches_it(report):
     assert not any(note.startswith("one-way exit: 3057") for note in notes)
     assert "unreachable room: 1017" not in notes
     assert "unreachable room: 3057" not in notes
+
+
+# The areas area.lst leaves out that the pack loads (area_fixes.json), by the
+# vnums of their files.
+JOINED = {
+    "astral": (7700, 7799), "catacomb": (2000, 2099), "drow": (5100, 5199), "marsh": (8300, 8399),
+    "moria": (3900, 4199), "nirvana": (9000, 9099), "pyramid": (8700, 8799), "sewer": (7000, 7499),
+}
+# Two rooms the sewer's builder never joined, in stock ROM too.
+APART = {7130, 7301}
+
+
+def test_the_areas_kbk_left_out_are_reached(report):
+    vnums = {int(note.split()[2]) for note in report["notes"] if note.startswith("unreachable room: ")}
+    apart = {vnum for vnum in vnums if any(low <= vnum <= high for low, high in JOINED.values())}
+    assert apart == APART
+    assert not {vnum for vnum in vnums if 6500 <= vnum <= 6599}  # the dwarves, whose only way in was Moria
+    assert 23600 in vnums  # newcity is one room with no name, and no exits

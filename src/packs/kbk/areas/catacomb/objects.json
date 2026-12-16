@@ -1,0 +1,328 @@
+[
+ {
+  "vnum": 2001,
+  "name": "glowing key",
+  "short_descr": "a glowing key",
+  "description": "A circular, glowing key radiates a bright aura around it.",
+  "material": "none",
+  "item_type": "key",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["take"],
+  "value": [39, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 2002,
+  "name": "granite plate mail platemail",
+  "short_descr": "a suit of granite platemail",
+  "description": "A suit of platemail hewn from granite stands by itself in the corner.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [14, 14, 14, 14, 0],
+  "level": 23,
+  "weight": 30,
+  "cost": 3600,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 2003,
+  "name": "onyx ring",
+  "short_descr": "an onyx ring",
+  "description": "A ring with a very dark onyx stone in it has been left in the dirt.",
+  "material": "none",
+  "item_type": "jewelry",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 4,
+  "cost": 800,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 7
+   },
+   {
+    "location": 17,
+    "modifier": -1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 2004,
+  "name": "neutralizer sword",
+  "short_descr": "the neutralizer",
+  "description": "A long thin sword with a wide blade makes you wonder.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 5, 3, 0],
+  "level": 16,
+  "weight": 15,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 16
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 2005,
+  "name": "sword excalibur",
+  "short_descr": "the sword Excalibur",
+  "description": "A sword gleams by the light of its magical silvery blade.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 4, 3, 0],
+  "level": 24,
+  "weight": 15,
+  "cost": 3400,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 24
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 2006,
+  "name": "crown",
+  "short_descr": "a kingly crown",
+  "description": "The crown of a long lost King lies forgotten here.",
+  "material": "none",
+  "item_type": "key",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 24,
+  "weight": 24,
+  "cost": 1850,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -6,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 2007,
+  "name": "stone",
+  "short_descr": "stone",
+  "description": "The stone is surrounded by a bright glow, better look closer.",
+  "material": "none",
+  "item_type": "container",
+  "extra_flags": ["glow"],
+  "value": [15, 15, 2006, 15, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 2008,
+  "name": "holy water flask",
+  "short_descr": "a flask of holy water",
+  "description": "A flask of holy water is here.",
+  "material": "none",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [25, "bless", "armor", "frenzy", ""],
+  "level": 11,
+  "weight": 9,
+  "cost": 880
+ },
+ {
+  "vnum": 2009,
+  "name": "chainmail chain mail suit",
+  "short_descr": "a suit of chainmail",
+  "description": "A nice suit of chainmail has been left behind.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "body"],
+  "value": [2, 2, 2, 2, 0],
+  "level": 10,
+  "weight": 30,
+  "cost": 1450
+ },
+ {
+  "vnum": 2010,
+  "name": "white cape",
+  "short_descr": "a white cape",
+  "description": "A blazing cape of white lies in a careful pile.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [2, 2, 2, 2, 0],
+  "level": 12,
+  "weight": 12,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 2011,
+  "name": "shield defense",
+  "short_descr": "the shield of defense",
+  "description": "A large shield lies protecting the ground.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "shield"],
+  "value": [8, 8, 8, 8, 0],
+  "level": 13,
+  "weight": 36,
+  "cost": 1920,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -1,
+    "level": 13
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 13
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 13
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 13
+   },
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 13
+   }
+  ]
+ },
+ {
+  "vnum": 2012,
+  "name": "scale shield dragonscale",
+  "short_descr": "a dragonscale shield",
+  "description": "A shield from from the scales of a large dragon lies here.",
+  "material": "none",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [23, 23, 23, 23, 0],
+  "level": 22,
+  "weight": 36,
+  "cost": 3500,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 2013,
+  "name": "prism wand",
+  "short_descr": "a prism wand",
+  "description": "A wand made of a triangular prism twinkles in the dust.",
+  "material": "none",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [11, 4, 4, "colour spray", 0],
+  "level": 12,
+  "weight": 9,
+  "cost": 2200
+ },
+ {
+  "vnum": 2014,
+  "name": "shadow cloak",
+  "short_descr": "a shadow cloak",
+  "description": "The shadows in the corner of the room seems strange ...",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "about"],
+  "value": [4, 4, 4, 4, 0],
+  "level": 14,
+  "weight": 24,
+  "cost": 210,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": -30,
+    "level": 14
+   }
+  ]
+ },
+ {
+  "vnum": 2015,
+  "name": "misty potion",
+  "short_descr": "a misty potion",
+  "description": "A potion of swirling mist-like substance is here.",
+  "material": "none",
+  "item_type": "potion",
+  "wear_flags": ["take", "hold"],
+  "value": [10, "pass door", "faerie fire", "", ""],
+  "level": 12,
+  "weight": 9,
+  "cost": 920
+ },
+ {
+  "vnum": 2016,
+  "name": "templar templars sword wooden",
+  "short_descr": "a templar's sword",
+  "description": "A sword made of wood has been left here.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 6, 3, 0],
+  "level": 10,
+  "weight": 15,
+  "cost": 830,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ }
+]

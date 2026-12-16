@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Catacombs",
+ "credits": "{10 20} Raff    Dwarven Catacombs",
+ "file_name": "catacomb.are",
+ "index": 91,
+ "min_vnum": 2000,
+ "max_vnum": 2099
+}

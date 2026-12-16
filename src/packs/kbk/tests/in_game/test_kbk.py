@@ -50,14 +50,14 @@ def text(ch):
 
 
 def test_the_world_is_kbks(booted_world):
-    # All of KBK's areas (its area.lst but helps and socials, and air.are, which
+    # All of KBK's areas (its area.lst but helps and socials, and the ten that
     # tools/area_fixes.json adds), as convert_areas.py --check counts them.
-    assert len(instance.area_templates) == 88
-    assert {"limbo.are", "midgaard.are", "obsidian.are", "school.are", "skills.are", "air.are"} <= {
+    assert len(instance.area_templates) == 97
+    assert {"limbo.are", "midgaard.are", "obsidian.are", "school.are", "skills.are", "air.are", "moria.are"} <= {
         area.file_name for area in instance.area_templates.values()
     }
-    assert len(instance.room_templates) == 7863
-    assert len(instance.npc_templates) == 1895 and len(instance.item_templates) == 3111
+    assert len(instance.room_templates) == 8500
+    assert len(instance.npc_templates) == 2050 and len(instance.item_templates) == 3268
     assert instance.area_templates["In the Air"].min_vnum == 1000 and 1017 in instance.room_templates
     assert loading.report.failed == {}
     prince = instance.npc_templates[28011]

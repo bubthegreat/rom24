@@ -41,6 +41,10 @@
    "east": {
     "to": 3003,
     "description": "You see your favorite place, the bar of divination.\n"
+   },
+   "down": {
+    "to": 7026,
+    "description": "You can't see what is down there, it is too dark.  Looks like it would be\nimpossible to climb back up.\n"
    }
   }
  },
@@ -400,6 +404,10 @@
    "west": {
     "to": 3018,
     "description": "You see the bar.\n"
+   },
+   "down": {
+    "to": 7017,
+    "description": "You can't see what is down there, it is too dark.  Looks like it would be\nimpossible to climb back up.\n"
    }
   }
  },
@@ -466,6 +474,10 @@
    "north": {
     "to": 3022,
     "description": "You see the bar.\n"
+   },
+   "down": {
+    "to": 7048,
+    "description": "You can't see what is down there, it is too dark.  Looks like it would be\nimpossible to climb back up.\n"
    }
   }
  },
@@ -596,6 +608,10 @@
    "north": {
     "to": 3028,
     "description": "You see the bar.\n"
+   },
+   "down": {
+    "to": 7043,
+    "description": "You can't see what is down there, it is too dark.  Looks like it would be\nimpossible to climb back up.\n"
    }
   }
  },
@@ -613,6 +629,10 @@
    "south": {
     "to": 3254,
     "description": "You see a river between northern and southern Midgaard.  A small bridge\nspans the flow.\n"
+   },
+   "down": {
+    "to": 7030,
+    "description": "You see the sewers.\n"
    }
   }
  },
@@ -1057,6 +1077,10 @@
   "sector_type": 1,
   "room_flags": ["law"],
   "exits": {
+   "north": {
+    "to": 3900,
+    "description": "The trail continues around the City of Midgaard.\n"
+   },
    "east": {
     "to": 3040,
     "description": "The city gate is to the east.\n",
@@ -1091,6 +1115,10 @@
   "sector_type": 1,
   "room_flags": ["law"],
   "exits": {
+   "north": {
+    "to": 3908,
+    "description": "The trail continues around the City of Midgaard.\n"
+   },
    "east": {
     "to": 3503,
     "description": "You see the plains."

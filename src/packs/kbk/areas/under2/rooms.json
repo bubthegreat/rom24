@@ -4510,6 +4510,10 @@
   "sector_type": 1,
   "room_flags": ["dark", "indoors"],
   "exits": {
+   "up": {
+    "to": 5100,
+    "description": "The corridor rises to the Drow City entrance.\n"
+   },
    "down": {
     "to": 17224,
     "description": "The corridor descends\n"

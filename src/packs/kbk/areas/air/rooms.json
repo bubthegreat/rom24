@@ -1030,6 +1030,10 @@
     "description": "More of the same.\n",
     "key": 0
    },
+   "up": {
+    "to": 7700,
+    "description": "The rainbow leads onward and upward into the sky.\nIt looks safe to travel on.\n"
+   },
    "down": {
     "to": 1016,
     "description": "More of the same.\n",
