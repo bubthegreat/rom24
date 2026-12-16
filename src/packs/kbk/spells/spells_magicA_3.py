@@ -14,7 +14,6 @@ from rom24 import (
     instance,
     merc,
     object_creator,
-    state_checks,
 )
 from rom24.flags import AffectFlag, ExtraFlag, ImmFlag, PlrFlag, RoomFlag, WeaponFlag
 
@@ -44,15 +43,6 @@ def _guild_room(room: Room) -> bool:
     no room's guild, so a room counts when a class lists it among its
     guild_rooms (KBK's class_table rooms)."""
     return any(room.vnum in guild.guild_rooms for guild in const.guild_table.values())
-
-
-def _un_earthfade(ch: Living) -> None:
-    """KBK act_move.c un_earthfade 2351-2364."""
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
 
 
 def _move(ch: Living, room: Room) -> None:
@@ -464,6 +454,7 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     it leaves and the room it comes to see it go and arrive. A room's guild is
     not kept by the area converter: a class's guild room (guild_rooms) counts
     as one. KBK's cabals are not here, so no cabal is down."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch, level = ctx.ch, ctx.level
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
@@ -507,7 +498,7 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     ch.send("\n")
     _move(ch, there)
     handler_game.act("$n arrives suddenly!", ch, None, None, merc.TO_ROOM)
-    _un_earthfade(ch)
+    world.un_earthfade(ch)
     if last_to_venue is ch:
         ch.do_look("auto")
         return

@@ -1153,39 +1153,14 @@ def spellbaned(caster: Living, victim: Living, dt: int | str) -> bool:
 
 
 def reveal(ch: Living) -> None:
-    """KBK act_move.c un_camouflage, un_earthfade, un_hide, un_invis, un_sneak
-    and un_duo: an attacker comes out of hiding."""
-    state = _state()
-    camouflage = state.flag(AffectFlag, "camouflage")
-    if ch.is_affected(camouflage):
-        ch.affected_by &= ~camouflage
-        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out from your cover.\n")
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
-    if ch.is_affected(AffectFlag.HIDE):
-        ch.affected_by &= ~AffectFlag.HIDE
-        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out of the shadows.\n")
-    if ch.is_affected(AffectFlag.INVISIBLE):
-        ch.affect_strip("invis")
-        ch.affect_strip("mass invis")
-        ch.affected_by &= ~AffectFlag.INVISIBLE
-        handler_game.act("$n fades into existence.\n", ch, None, None, merc.TO_ROOM)
-        ch.send("You fade into existence.\n")
-    # KBK's races 3, 4 and 5 (pc_race_table: the elves) move quietly anyway.
-    if ch.race.name not in ("elf", "dark-elf", "drow") and ch.is_affected(AffectFlag.SNEAK):
-        ch.affect_strip("sneak")
-        ch.affected_by &= ~AffectFlag.SNEAK
-        ch.send("You trample around loudly again.\n")
-    if ch.is_affected("duo"):
-        ch.affect_strip("duo")
-        handler_game.act("$n pops back into existence.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step back into three dimensions.\n")
-        state_checks.WAIT_STATE(ch, 2)
+    """KBK fight.c damage_newer 1655-1663: an attacker comes out of hiding."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    world.un_camouflage(ch)
+    world.un_earthfade(ch)
+    world.un_hide(ch)
+    world.un_invis(ch)
+    world.un_sneak(ch)
+    world.un_duo(ch)
 
 
 # --- the message ----------------------------------------------------------------------------

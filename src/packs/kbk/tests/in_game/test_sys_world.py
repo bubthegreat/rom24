@@ -61,6 +61,49 @@ def walker(players):
     return ch, door, to
 
 
+# --- out of hiding (act_move.c un_*) --------------------------------------------------------
+
+
+HIDDEN = ("invisibility", "mass invis", "duo dimension", "earthfade")
+
+
+def hide_every_way(ch):
+    affect(ch, "invisibility", AffectFlag.INVISIBLE)
+    affect(ch, "mass invis", AffectFlag.INVISIBLE)
+    affect(ch, "duo dimension")
+    affect(ch, "earthfade")
+    affect(ch, "sneak", AffectFlag.SNEAK)
+
+
+@pytest.mark.parametrize("race", ["human", "svirfnebli"])
+def test_an_attack_ends_every_way_of_hiding(players, said, race):
+    """KBK fight.c damage_newer 1655-1663. The spells end too, not only
+    their flags (un_invis strips gsn_invis, "invisibility", 2329; un_duo
+    gsn_duo, "duo dimension", 2368). KBK's races 3, 4 and 5 (elf,
+    svirfnebli, dark-elf) go on sneaking (un_sneak 2339)."""
+    ch, victim = players("Swhidden", race=race), players("Swfound")
+    kbk(ch).newbie = kbk(victim).newbie = False
+    hide_every_way(ch)
+    api.pack_module("kbk/lib/fight.py").damage(ch, victim, 5, merc.TYPE_HIT, merc.DAM_BASH)
+    assert not any(ch.is_affected(sn) for sn in HIDDEN) and not ch.affected_by & AffectFlag.INVISIBLE
+    assert bool(ch.is_affected("sneak")) is (race == "svirfnebli")
+    text = said(ch)
+    assert "You fade into existence.\n" in text and "You step back into three dimensions.\n" in text
+    assert ("You trample around loudly again.\n" in text) is (race == "human")
+
+
+def test_the_healer_sees_one_out_of_hiding(players):
+    """KBK healer.c: do_visible after its spell (act_move.c 2378-2387)."""
+    ch = players("Swhealed")
+    healer = spawn_mob(CITYGUARD, ch.in_room)
+    healer.act |= ActFlag.HEALER
+    hide_every_way(ch)
+    ch.gold = 100000
+    run(ch, "heal refresh")
+    healer.extract(True)
+    assert not any(ch.is_affected(sn) for sn in HIDDEN) and not ch.is_affected("sneak")
+
+
 # --- wear_obj: no level gate --------------------------------------------------------------
 
 

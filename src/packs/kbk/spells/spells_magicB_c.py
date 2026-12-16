@@ -139,8 +139,8 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
 )
 def spell_gate(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_gate 3506-3550."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.fighting is not None:
@@ -184,10 +184,10 @@ def spell_gate(ctx: api.SpellCtx) -> None:
     there.put(ch)
     handler_game.act("$n has arrived through a gate.", ch, None, None, merc.TO_ROOM)
     ch.do_look("auto")
-    helpers.un_camouflage(ch)
-    helpers.un_earthfade(ch)
-    helpers.un_hide(ch)
-    helpers.un_sneak(ch)
+    world.un_camouflage(ch)
+    world.un_earthfade(ch)
+    world.un_hide(ch)
+    world.un_sneak(ch)
 
 
 @api.spell(

@@ -90,7 +90,75 @@ def _imm_in_room(fmt: str, ch: Living, arg2: str | None) -> None:
             handler_game.act(fmt.replace("$T", arg2 or ""), ch, None, to, merc.TO_VICT)
 
 
-# --- the un_ functions of act_move.c that no other part has -------------------------------------
+# --- out of hiding (the un_ functions of act_move.c) --------------------------------------------
+
+# KBK const.c race_table 3, 4 and 5: they sneak by nature (un_sneak).
+NATURAL_SNEAKS = ("elf", "svirfnebli", "dark-elf")
+
+
+def un_camouflage(ch: Living) -> None:
+    """KBK act_move.c un_camouflage 2289-2298."""
+    camouflage = _state().flag(AffectFlag, "camouflage")
+    if ch.is_affected(camouflage):
+        ch.affected_by &= ~camouflage
+        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
+        ch.send("You step out from your cover.\n")
+
+
+def un_hide(ch: Living) -> None:
+    """KBK act_move.c un_hide 2314-2323."""
+    if ch.is_affected(AffectFlag.HIDE):
+        ch.affected_by &= ~AffectFlag.HIDE
+        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
+        ch.send("You step out of the shadows.\n")
+
+
+def un_invis(ch: Living) -> None:
+    """KBK act_move.c un_invis 2325-2336."""
+    if ch.is_affected(AffectFlag.INVISIBLE):
+        ch.affect_strip("invisibility")
+        ch.affect_strip("mass invis")
+        ch.affected_by &= ~AffectFlag.INVISIBLE
+        handler_game.act("$n fades into existence.\n", ch, None, None, merc.TO_ROOM)  # KBK's act has a \n\r too
+        ch.send("You fade into existence.\n")
+
+
+def un_sneak(ch: Living) -> None:
+    """KBK act_move.c un_sneak 2337-2349."""
+    if ch.race.name in NATURAL_SNEAKS:
+        return
+    if ch.is_affected(AffectFlag.SNEAK):
+        ch.affect_strip("sneak")
+        ch.affected_by &= ~AffectFlag.SNEAK
+        ch.send("You trample around loudly again.\n")
+
+
+def un_earthfade(ch: Living) -> None:
+    """KBK act_move.c un_earthfade 2351-2364."""
+    if ch.is_affected("earthfade"):
+        ch.affect_strip("earthfade")
+        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
+        ch.send("You slowly emerge from the ground.\n")
+        state_checks.WAIT_STATE(ch, 8)
+
+
+def un_duo(ch: Living) -> None:
+    """KBK act_move.c un_duo 2366-2376."""
+    if ch.is_affected("duo dimension"):
+        ch.affect_strip("duo dimension")
+        handler_game.act("$n pops back into existence.", ch, None, None, merc.TO_ROOM)
+        ch.send("You step back into three dimensions.\n")
+        state_checks.WAIT_STATE(ch, 2)
+
+
+def visible(ch: Living) -> None:
+    """KBK act_move.c do_visible 2378-2387: out of every way of hiding."""
+    un_earthfade(ch)
+    un_camouflage(ch)
+    un_hide(ch)
+    un_invis(ch)
+    un_sneak(ch)
+    un_duo(ch)
 
 
 def un_forest_blend(ch: Living) -> None:
@@ -184,19 +252,19 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
         ch.affect_strip("drag snare")
     creeps = ch.is_affected("creep")
     if ch.is_affected(state.flag(AffectFlag, "camouflage")) and not creeps:
-        magic_b.un_camouflage(ch)
-    magic_b.un_earthfade(ch)
+        un_camouflage(ch)
+    un_earthfade(ch)
     if ch.is_affected(AffectFlag.HIDE) and to_room.sector_type not in OPEN_SECTORS and not creeps:
-        magic_b.un_hide(ch)
+        un_hide(ch)
     dir_name = merc.dir_name[door]
     seen = ch.invis_level < merc.LEVEL_HERO and not creeps and not ch.is_affected(AffectFlag.SNEAK) and state.skill(ch, "shadowstep") <= 90
     if seen:
-        magic_b.un_hide(ch)
+        un_hide(ch)
         handler_game.act(_leaving(ch, in_room, to_room), ch, None, dir_name, merc.TO_ROOM)
     else:
         _imm_in_room("IMM: $n sneaks $T.", ch, dir_name)
     if to_room.sector_type not in CAMOUFLAGE_SECTORS:
-        magic_b.un_camouflage(ch)
+        un_camouflage(ch)
     if not ch.is_npc():
         state.char(ch).track_dir[in_room.vnum] = door + 1  # KBK 383-387: tracking stuff
         state.char(ch).empire_prev = in_room.vnum

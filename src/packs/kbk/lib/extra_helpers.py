@@ -135,15 +135,6 @@ def is_wielded(ch: Living, kind: str, how: int) -> bool:
     return bool(second is not None and second.value[0] == kind)
 
 
-def un_earthfade(ch: Living) -> None:
-    """KBK act_move.c un_earthfade 2351-2363."""
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
-
-
 def check_chargeset(ch: Living, victim: Living) -> bool:
     """KBK extra.c check_chargeset 3628-3667: ``victim``, standing awake out
     of a fight with a polearm, may stop ``ch``'s charge on its tip (a blow of

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, comm, const, game_utils, handler_ch, handler_game, hooks, merc, nanny, state_checks
+from rom24 import api, comm, const, game_utils, handler_ch, hooks, merc, nanny, state_checks
 from rom24.flags import CommFlag, PlrFlag
 from rom24.miniboa import terminal
 
@@ -80,15 +80,6 @@ def players(ch: Living) -> list[Living]:
     return found
 
 
-def un_duo(ch: Living) -> None:
-    """KBK act_move.c un_duo 2366-2376."""
-    if ch.is_affected("duo dimension"):
-        ch.affect_strip("duo dimension")
-        handler_game.act("$n pops back into existence.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step back into three dimensions.\n")
-        state_checks.WAIT_STATE(ch, 2)
-
-
 def line(ch: Living, wch: Living, full: bool, who: bool) -> str:
     """One line of `who` (``who``) or `whois`. ``full`` is the form one sees
     of an immortal, of oneself, or as an immortal (act_info.c 3138-3186,
@@ -131,6 +122,7 @@ def do_who(ctx: api.CommandCtx) -> None:
     """KBK act_info.c do_who 2869-3194: `who [immortals|pk|newbie|<race>]`,
     and a class for an immortal. One who wears the cloak of Ancient is
     hidden from mortals."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
@@ -139,7 +131,7 @@ def do_who(ctx: api.CommandCtx) -> None:
     races: set[str] = set()
     guilds: set[str] = set()
     cabals: set[str] = set()
-    un_duo(ch)
+    world.un_duo(ch)
     while True:
         argument, arg = game_utils.read_word(argument)
         if not arg:

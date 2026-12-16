@@ -30,8 +30,6 @@ GRAELIK_CHAIR = 27  # KBK act_move.c 1782: only Graelik may sit on it
 # KBK tables.c 136-146 hometown_table: each hometown's recall room.
 HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)
 HOMETOWN_MIDGAARD = 1
-# KBK const.c race_table 3, 4 and 5: they sneak by nature (un_sneak, act_move.c 2339).
-NATURAL_SNEAKS = ("elf", "svirfnebli", "dark-elf")
 CAMOUFLAGE = api.flag(api.AffectFlag, "camouflage", 1 << 30)  # flags/flags.py, KBK merc.h
 DIR_LETTERS = "neswud"  # dir_name[door][0], KBK act_move.c 36
 
@@ -695,35 +693,7 @@ def do_hide(ctx: api.CommandCtx) -> None:
 
 def do_visible(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_visible 2378, and its un_* 2289-2376."""
-    ch = ctx.ch
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
-    if ch.is_affected(CAMOUFLAGE):
-        ch.affected_by &= ~CAMOUFLAGE
-        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out from your cover.\n")
-    if ch.is_affected(AffectFlag.HIDE):
-        ch.affected_by &= ~AffectFlag.HIDE
-        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out of the shadows.\n")
-    if ch.is_affected(AffectFlag.INVISIBLE):
-        ch.affect_strip("invisibility")
-        ch.affect_strip("mass invis")
-        ch.affected_by &= ~AffectFlag.INVISIBLE
-        handler_game.act("$n fades into existence.\n", ch, None, None, merc.TO_ROOM)  # KBK's act has a \n\r too
-        ch.send("You fade into existence.\n")
-    if ch.race.name not in NATURAL_SNEAKS and ch.is_affected(AffectFlag.SNEAK):
-        ch.affect_strip("sneak")
-        ch.affected_by &= ~AffectFlag.SNEAK
-        ch.send("You trample around loudly again.\n")
-    if ch.is_affected("duo dimension"):
-        ch.affect_strip("duo dimension")
-        handler_game.act("$n pops back into existence.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step back into three dimensions.\n")
-        state_checks.WAIT_STATE(ch, 2)
+    api.pack_module("kbk/lib/sys_world.py").visible(ctx.ch)
 
 
 api.register("sneak", do_sneak, pos=merc.POS_STANDING, show=1, override=True)

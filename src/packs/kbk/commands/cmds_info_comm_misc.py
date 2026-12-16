@@ -207,6 +207,7 @@ BLESSINGS = (
 def do_heal(ctx: api.CommandCtx) -> None:
     """KBK healer.c 38-243: prices in gold, and restoration. One may name
     the object that remove curse is for."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     room = cast("Room", ch.in_room)  # Room: KBK reads ch->in_room
     mob = next(
@@ -286,40 +287,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
         ch.send("A warm glow passes through you.\n")
         return
     cast("SpellFun", fun)(spell, mob.level, mob, ch, merc.TARGET_CHAR)  # SpellFun: tested above
-    _visible(ch)
-
-
-def _visible(ch: Living) -> None:
-    """KBK act_move.c do_visible 2378-2387: out of every way of hiding."""
-    if state_checks.is_affected(ch, "earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
-    camouflage = api.flag(api.AffectFlag, "camouflage", 1 << 30)
-    if ch.affected_by & camouflage:
-        ch.affected_by &= ~camouflage
-        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out from your cover.\n")
-    if ch.affected_by & AffectFlag.HIDE:
-        ch.affected_by &= ~AffectFlag.HIDE
-        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out of the shadows.\n")
-    if ch.affected_by & AffectFlag.INVISIBLE:
-        ch.affect_strip("invis")
-        ch.affect_strip("mass invis")
-        ch.affected_by &= ~AffectFlag.INVISIBLE
-        handler_game.act("$n fades into existence.\n", ch, None, None, merc.TO_ROOM)
-        ch.send("You fade into existence.\n")
-    if ch.race.name not in ("elf", "svirfnebli", "dark-elf") and ch.affected_by & AffectFlag.SNEAK:  # KBK's races 3, 4 and 5
-        ch.affect_strip("sneak")
-        ch.affected_by &= ~AffectFlag.SNEAK
-        ch.send("You trample around loudly again.\n")
-    if state_checks.is_affected(ch, "duo dimension"):
-        ch.affect_strip("duo dimension")
-        handler_game.act("$n pops back into existence.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step back into three dimensions.\n")
-        state_checks.WAIT_STATE(ch, 2)
+    world.visible(ch)
 
 
 # --- notes ---------------------------------------------------------------------------------
@@ -399,4 +367,3 @@ def do_renam(ctx: api.CommandCtx) -> None:
     """KBK comm.c 3379-3389."""
     ctx.ch.send("If you want to RENAME an existing player your must type rename in full.\n")
     ctx.ch.send("rename <current name> <new name>\n")
-

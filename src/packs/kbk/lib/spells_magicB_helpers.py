@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 from rom24 import api, const, game_utils, handler_game, merc, nanny, registry, state_checks
-from rom24.flags import AffectFlag, CommFlag
+from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
     import types
@@ -99,43 +99,6 @@ def trusts(ch: Living, victim: Living) -> bool:
     if ch.is_npc() or victim.is_npc():
         return False
     return ch is victim
-
-
-def un_camouflage(ch: Living) -> None:
-    """KBK act_move.c un_camouflage 2289-2298."""
-    camouflage = _state().flag(AffectFlag, "camouflage")
-    if ch.is_affected(camouflage):
-        ch.affected_by &= ~camouflage
-        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out from your cover.\n")
-
-
-def un_hide(ch: Living) -> None:
-    """KBK act_move.c un_hide 2314-2323."""
-    if ch.is_affected(AffectFlag.HIDE):
-        ch.affected_by &= ~AffectFlag.HIDE
-        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out of the shadows.\n")
-
-
-def un_sneak(ch: Living) -> None:
-    """KBK act_move.c un_sneak 2337-2349. KBK's races 3, 4 and 5 (the elves)
-    move quietly anyway."""
-    if ch.race.name in ("elf", "dark-elf", "drow"):
-        return
-    if ch.is_affected(AffectFlag.SNEAK):
-        ch.affect_strip("sneak")
-        ch.affected_by &= ~AffectFlag.SNEAK
-        ch.send("You trample around loudly again.\n")
-
-
-def un_earthfade(ch: Living) -> None:
-    """KBK act_move.c un_earthfade 2351-2364."""
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
 
 
 def saves_dispel(dis_level: int, spell_level: int, duration: int) -> bool:

@@ -437,8 +437,8 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
     here (not fighting) step through to one anywhere. Each of the group
     arrives there, waits in the venueport (room 9302) and joins the
     caster when it has come."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch = ctx.ch
     if state_checks.affect_find(ch.affected, "insectswarm") is not None:
@@ -486,7 +486,7 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
     here.get(ch)
     there.put(ch)
     handler_game.act("$n arrives through a gate in the fabric of reality.", ch, None, None, merc.TO_ROOM)
-    helpers.un_earthfade(ch)
+    world.un_earthfade(ch)
     if last_to_venue is ch:
         ch.do_look("auto")
         return

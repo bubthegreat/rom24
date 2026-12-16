@@ -42,7 +42,6 @@ ROOM_NO_GATE = RoomFlag(1 << 20)
 MOB_VNUM_FALCON, MOB_VNUM_WOLF, MOB_VNUM_BEAR, MOB_VNUM_LION = 2906, 2907, 2908, 2909  # KBK merc.h 842-845
 ROOM_VNUM_HOMETOWNS = 3008  # KBK merc.h 1788
 WILDERNESS = (merc.SECT_FIELD, merc.SECT_FOREST, merc.SECT_HILLS, merc.SECT_MOUNTAIN, merc.SECT_DESERT)
-SNEAKING_RACES = ("elf", "svirfnebli", "dark-elf")  # KBK race_table 3, 4 and 5 (un_sneak)
 
 
 # --- KBK's small helpers --------------------------------------------------------------
@@ -80,41 +79,6 @@ def _revealed(ch: Living) -> bool:
     sets gsn_incandescense, so that test there is of skill 0 and never true;
     here it is of a skill nothing gives yet."""
     return any(ch.is_affected(sn) for sn in ("faerie fog", "faerie fire", "incandescense"))
-
-
-def un_camouflage(ch: Living) -> None:
-    """KBK act_move.c 2289."""
-    if ch.affected_by & AFF_CAMOUFLAGE:
-        ch.affected_by &= ~AFF_CAMOUFLAGE
-        handler_game.act("$n steps out from their cover.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out from your cover.\n")
-
-
-def un_hide(ch: Living) -> None:
-    """KBK act_move.c 2314."""
-    if ch.affected_by & AffectFlag.HIDE:
-        ch.affected_by &= ~AffectFlag.HIDE
-        handler_game.act("$n steps out of the shadows.", ch, None, None, merc.TO_ROOM)
-        ch.send("You step out of the shadows.\n")
-
-
-def un_sneak(ch: Living) -> None:
-    """KBK act_move.c 2337."""
-    if ch.race.name in SNEAKING_RACES:
-        return
-    if ch.affected_by & AffectFlag.SNEAK:
-        ch.affect_strip("sneak")
-        ch.affected_by &= ~AffectFlag.SNEAK
-        ch.send("You trample around loudly again.\n")
-
-
-def un_earthfade(ch: Living) -> None:
-    """KBK act_move.c 2351."""
-    if ch.is_affected("earthfade"):
-        ch.affect_strip("earthfade")
-        handler_game.act("$n slowly emerges from the ground.", ch, None, None, merc.TO_ROOM)
-        ch.send("You slowly emerge from the ground.\n")
-        state_checks.WAIT_STATE(ch, 8)
 
 
 def find_door(ch: Living, arg: str) -> int:
@@ -395,6 +359,7 @@ def do_acute_vision(ctx: api.CommandCtx) -> None:
 @api.command("shadowgate", pos=merc.POS_STANDING)
 def do_shadowgate(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2662."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     arg1 = ctx.word()
     if ch.get_skill("shadowgate") == 0:
@@ -422,10 +387,10 @@ def do_shadowgate(ctx: api.CommandCtx) -> None:
         return
     there = cast("Room", cast("Living", victim).in_room)  # _may_gate_to: a victim in a room
     ch.mana -= 70
-    un_camouflage(ch)
-    un_earthfade(ch)
-    un_hide(ch)
-    un_sneak(ch)
+    world.un_camouflage(ch)
+    world.un_earthfade(ch)
+    world.un_hide(ch)
+    world.un_sneak(ch)
     handler_game.act("$n becomes enshrouded in darkness and disappears!", ch, None, None, merc.TO_ROOM)
     _room(ch).get(ch)
     there.put(ch)

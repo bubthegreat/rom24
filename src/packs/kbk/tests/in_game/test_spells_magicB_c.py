@@ -77,6 +77,17 @@ def test_gate_takes_one_to_the_one_sought(players, said, no_saves):
     gone(guard)
 
 
+def test_a_svirfnebli_sneaks_on_through_a_gate(players, no_saves):
+    """KBK magic.c 3549 un_sneak: not races 3, 4 and 5 (act_move.c 2339),
+    which are elf, svirfnebli and dark-elf (const.c race_table 183-210)."""
+    ch, friend = players("Mbgatesn", guild="channeler", race="svirfnebli"), players("Mbgatefr", room_vnum=3001)
+    ch.packs["kbk"].newbie = friend.packs["kbk"].newbie = False
+    ch.affected_by |= AffectFlag.SNEAK
+    handler_magic.target_name = "mbgatefr"
+    cast_on("gate", ch, None, kind=merc.TARGET_NONE)
+    assert ch.in_room is friend.in_room and ch.affected_by & AffectFlag.SNEAK
+
+
 def test_gate_fails_in_a_fight_and_past_ones_level(players, said, no_saves):
     ch = players("Mbgatef", guild="channeler", level=20)
     guard = spawn_mob(CITYGUARD, _room(3054), level=30)

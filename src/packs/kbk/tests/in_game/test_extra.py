@@ -566,7 +566,7 @@ def test_lightwalk(players, said, monkeypatch):
     ch.packs["kbk"].newbie = friend.packs["kbk"].newbie = False  # KBK can_pk: a newbie with nosummon is no target
     ch.learned["lightwalk"] = 100
     low(monkeypatch)
-    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "un_earthfade", lambda ch: None)
+    monkeypatch.setattr(api.pack_module("kbk/lib/sys_world.py"), "un_earthfade", lambda ch: None)
     monkeypatch.setattr("rom24.handler_magic.saves_spell", lambda *a: False)
     run(ch, "lightwalk exlight2")
     assert "appear at your target" in said(ch) and ch.in_room is friend.in_room and ch.mana == 930

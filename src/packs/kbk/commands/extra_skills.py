@@ -178,8 +178,8 @@ def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
 @api.command("lightwalk", pos=merc.POS_STANDING)
 def do_lightwalk(ctx: api.CommandCtx) -> None:
     """KBK extra.c 2338-2400: the knights' walk to anyone, in a flash."""
+    world = api.pack_module("kbk/lib/sys_world.py")
     state = _state()
-    move2 = api.pack_module("kbk/commands/cmds_world_move2.py")
     ch = ctx.ch
     arg1 = ctx.word()
     if state.skill(ch, "lightwalk") == 0:
@@ -208,10 +208,10 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
         state_checks.WAIT_STATE(ch, 12)
         return
     target = cast("Living", victim)  # Living: _lightwalk_fails is true for none
-    move2.un_camouflage(ch)
-    _helpers().un_earthfade(ch)
-    move2.un_hide(ch)
-    move2.un_sneak(ch)
+    world.un_camouflage(ch)
+    world.un_earthfade(ch)
+    world.un_hide(ch)
+    world.un_sneak(ch)
     ch.mana -= 70
     handler_game.act("$n becomes enshrouded in a bright white light and vanishes!", ch, None, None, merc.TO_ROOM)
     _room(ch).get(ch)
