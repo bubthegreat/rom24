@@ -37,7 +37,8 @@ def _guide_code(pack: Path) -> None:
 
     core = json.loads((ROOT / "src" / "packs" / "core" / "skill_table.json").read_text(encoding="utf-8"))
     row = {**core["mace"], "name": "fishing", "skill_level": {"druid": 1}, "rating": {"druid": 2}, "beats": 12}
-    (pack / "skill_table.json").write_text(json.dumps({"fishing": row}, indent=4), encoding="utf-8")
+    blast = next(json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S) if "acid blast" in block)
+    (pack / "skill_table.json").write_text(json.dumps({"fishing": row, **blast}, indent=4), encoding="utf-8")
     guilds = json.loads((pack / "guild_table.json").read_text(encoding="utf-8"))
     guilds["druid"]["skills"]["fishing"] = [1, 2]
     (pack / "guild_table.json").write_text(json.dumps(guilds, indent=4), encoding="utf-8")
@@ -51,7 +52,7 @@ def _guide_portal(pack: Path) -> None:
     """The guide's portal into the glade from stock's temple: a row of the
     glade's objects.json and one of its resets.json ("Getting into a new
     area"); and its long sword in the place of stock's."""
-    portal, reset, sword = (json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S))
+    portal, reset, sword, _blast = (json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S))
     glade = pack / "areas" / "glade"
     for name, row in (("objects.json", portal), ("resets.json", reset), ("objects.json", sword)):
         rows = json.loads((glade / name).read_text(encoding="utf-8"))
@@ -98,6 +99,9 @@ def test_a_new_pack_is_played_over_telnet(tmp_path: Path, world: bool) -> None:
         p.cmd("hello", expect=r"Hello, everyone! This is the mygame pack\.")  # the command
         p.cmd("sset Zorbo glimmer 100")
         p.cmd("cast glimmer", expect=r"A soft glimmer surrounds you\.")  # the spell
+        p.cmd("sset Zorbo armor 100")
+        p.cmd("cast armor", expect=r"You feel someone protecting you\.")
+        p.cmd("affects", expect=r"Spell: armor .*for 48 hours")  # the guide's hook, over stock's 24
         p.cmd("sset Zorbo fishing 100")
         p.cmd("fish", expect=r"You catch a trout!")  # the guide's skill
         p.cmd("recall", expect=r"The Temple")
@@ -111,7 +115,7 @@ def test_a_new_pack_is_played_over_telnet(tmp_path: Path, world: bool) -> None:
         p.cmd("north", expect=r"A glade sprite says 'Welcome to the glade, Zorbo\.'")  # the prog
         p.cmd("look", expect=r"\(Sprite\) A glade sprite hovers here")  # the hook answer, and the mob's reset
         p.wait_for(r"A glade sprite snaps at a fish\.", timeout=30, what="the guide's special")
-        p.cmd("reload", expect=r"mygame: .*section 1.*special procedure 1")  # the guide's section and special loaded
+        p.cmd("reload", expect=r"mygame: .*section 1.*special procedure 1.*'acid blast': mygame over core/spells")  # the guide's section, special and row loaded
 
         # Live reload: new words in the command's file, then `reload mygame`.
         hello = pack / "commands" / "do_hello.py"

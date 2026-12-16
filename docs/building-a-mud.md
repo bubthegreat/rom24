@@ -167,8 +167,21 @@ spell, stock's or another pack's:
 ```
 
 ```python
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from rom24 import api
+
+if TYPE_CHECKING:
+    from rom24.handler_game import AFFECT_DATA
+    from rom24.handler_item import Items
+    from rom24.living import Living
+
+
 @api.hook(api.hooks.spell_affects)
-def stronger(ch, sn, target, paf):
+def longer(ch: Living, sn: str, target: Living | Items, paf: AFFECT_DATA) -> list[AFFECT_DATA] | None:
+    """Armor lasts two days."""
     if sn != "armor":
         return None  # stock's
     paf.duration = 48
