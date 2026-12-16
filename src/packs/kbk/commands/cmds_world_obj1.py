@@ -360,7 +360,8 @@ def do_drop(ctx: api.CommandCtx) -> None:
 @api.command("give", pos=merc.POS_RESTING, override=True)
 def do_give(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 722-869: a thing is given as in stock (one with a give
-    prog gives itself, or not); coins are only gold, and no mob changes them."""
+    prog gives itself, or not); coins are only gold, no mob changes them, and
+    a thousand by one of the bounty cabal goes in its log."""
     ch = ctx.ch
     if not game_utils.is_number(game_utils.read_word(ctx.arg)[1]):
         api.pack_module("core/commands/do_give.py").do_give(ctx)
@@ -391,6 +392,9 @@ def do_give(ctx: api.CommandCtx) -> None:
     handler_game.act("$n gives you %d gold." % amount, ch, None, victim, merc.TO_VICT)
     handler_game.act("$n gives $N some coins.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("You give $N %d gold." % amount, ch, None, victim, merc.TO_CHAR)
+    if amount > 999 and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "bounty":
+        true_name = api.pack_module("kbk/lib/state.py").original_name(victim)
+        api.pack_module("kbk/hooks/cabals_bounty.py").bounty_log("%s gives %d gold to %s." % (ch.name, amount, true_name))
 
 
 # --- sacrifice and junk ------------------------------------------------------------------
