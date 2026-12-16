@@ -44,7 +44,8 @@ Method (see the task brief):
 - A stock ``spell_X`` / ``spec_X`` is mapped the same way, through
   const.skill_table[...].spell_fun / special.spec_table.
 - Everything else is looked up directly by name in the same AST index
-  (every ``def`` across src/rom24 and src/packs, however nested).
+  (every ``def`` across src/rom24 and src/packs, however nested; a row
+  ``api.channel("gossip", ...)`` counts as do_gossip).
 - A name that resolves to a live port function, or that matches the AST
   index directly, but isn't found in either, is reported MISSING -- honestly,
   not fuzzy-matched. The audit tasks (6-18) resolve those by reading code.
@@ -206,6 +207,16 @@ def _is_type_checking(test: ast.expr) -> bool:
     return isinstance(test, ast.Attribute) and test.attr == "TYPE_CHECKING"
 
 
+def _channel(node: ast.AST) -> str | None:
+    """The name in a row `api.channel("gossip", ...)`: it makes do_gossip."""
+    if not (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)):
+        return None
+    call = node.value
+    if ast.unparse(call.func) != "api.channel" or not call.args or not isinstance(call.args[0], ast.Constant):
+        return None
+    return str(call.args[0].value)
+
+
 def _collect_defs(
     node: ast.AST, rel: str, exclude_classes: Collection[str], excluded: bool, index: Index
 ) -> None:
@@ -223,6 +234,9 @@ def _collect_defs(
                 index.setdefault(child.name, []).append((rel, child.lineno))
             _collect_defs(child, rel, exclude_classes, excluded, index)
         else:
+            channel = _channel(child)
+            if channel:
+                index.setdefault("do_" + channel, []).append((rel, cast("ast.Expr", child).lineno))  # Expr: _channel gave a name
             _collect_defs(child, rel, exclude_classes, excluded, index)
 
 

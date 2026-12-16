@@ -8,13 +8,13 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import channels
 from rom24 import handler_game
+from rom24 import hooks
 from rom24 import state_checks
-from rom24.miniboa import terminal
 from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
-    from rom24.handler_pc import Pc
     from rom24.living import Living
 
 
@@ -39,11 +39,9 @@ def do_reply(ctx: api.CommandCtx) -> None:
             victim,
             merc.TO_CHAR,
         )
-        buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(argument))
-        # Stock: buf[0] = UPPER(buf[0]) ("Someone").
-        cast("Pc", victim).buffer.add(buf[:1].upper() + buf[1:])  # Pc: the not is_npc() test above (see Living.is_npc)
+        channels.keep_tell(ch, victim, argument)
         return
-    if not ch.is_immortal() and not state_checks.IS_AWAKE(victim):
+    if (not ch.is_immortal() and not state_checks.IS_AWAKE(victim)) or not hooks.hears(ch, victim, "reply"):
         handler_game.act("$E can't hear you.", ch, None, victim, merc.TO_CHAR)
         return
 
@@ -78,18 +76,9 @@ def do_reply(ctx: api.CommandCtx) -> None:
             merc.TO_CHAR,
             merc.POS_DEAD,
         )
-        buf = "%s tells you '%s'\n" % (terminal.as_typed(state_checks.PERS(ch, victim)), terminal.as_typed(argument))
-        # Stock: buf[0] = UPPER(buf[0]) ("Someone").
-        cast("Pc", victim).buffer.add(buf[:1].upper() + buf[1:])  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        channels.keep_tell(ch, victim, argument)
         return
-    handler_game.act(
-        "You tell $N '$t'", ch, argument, victim, merc.TO_CHAR, merc.POS_DEAD
-    )
-    handler_game.act(
-        "$n tells you '$t'", ch, argument, victim, merc.TO_VICT, merc.POS_DEAD
-    )
-    victim.reply = ch
-    return
+    channels.tell(ch, victim, argument, "reply", merc.POS_DEAD)
 
 
 api.register("reply", do_reply, pos=merc.POS_SLEEPING, level=0, log=merc.LOG_NORMAL, show=1)

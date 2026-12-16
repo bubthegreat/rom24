@@ -7,6 +7,7 @@ against — engine internals can change behind it.
 
 - ``@api.command(name, pos=..., level=..., aliases=(...))`` registers a
   ``def do_x(ctx): ...`` command.
+- ``api.channel(name, off=...)`` adds a channel such as gossip.
 - ``@api.spell(name, ...)`` registers a ``def spell_x(ctx): ...`` spell.
 - ``api.POS_FIGHTING`` etc. re-export every ``merc`` constant; ``api.merc`` is
   the full module.
@@ -25,6 +26,7 @@ from typing import TYPE_CHECKING
 from rom24 import (
     merc,
     interp,
+    channels,
     fight,
     handler_game,
     state_checks,
@@ -141,6 +143,9 @@ from rom24.prog_triggers import (  # noqa: E402 as above
 # A pack's place to wear things: api.wear_slot("badge", BADGE, "<pinned on>  ", "You pin it on.").
 # Other words for one of stock's: api.wear_label("waist", "<girt about waist>  ").
 from rom24.equipment import wear_label as wear_label, wear_slot as wear_slot  # noqa: E402 as above
+
+# Who may hear a channel (api.channel's scope): those in the speaker's area.
+from rom24.channels import same_area as same_area  # noqa: E402 as above
 
 # A pack's own data on a player, an area, a room, a mob or an object.
 from rom24.sections import Section as Section, section as section  # noqa: E402 as above
@@ -420,6 +425,68 @@ def command(
         return func
 
     return deco
+
+
+def channel(
+    name: str,
+    *,
+    off: int,
+    title: str | None = None,
+    to_self: str | None = None,
+    to_others: str | None = None,
+    heard_at: int = merc.POS_SLEEPING,
+    scope: Callable[[Living, Living], bool] | None = None,
+    listed: str | None = None,
+    pos: int = merc.POS_SLEEPING,
+    level: int = 0,
+    log: int = merc.LOG_NORMAL,
+    show: int = 1,
+    aliases: tuple[str, ...] = (),
+    override: bool = False,
+    before: str | None = None,
+) -> channels.Channel:
+    """Add a channel, and its command ``name``: `gossip hi` talks on it, and
+    `gossip` alone turns it on or off.
+
+        OFF = api.flag(api.CommFlag, "nonewbie", 1 << 28)
+        api.channel("newbie", off=OFF, to_others="[[NEWBIE]] $n: $t")
+
+    ``off`` is the comm flag of one who has it off. ``title``, ``to_self``,
+    ``to_others`` and ``listed`` are stock's words when left out: "Newbie
+    channel is now ON.", "You newbie '$t'", "$n newbies '$t'", and the name in
+    the list of `channels` (listed="": not there). ``heard_at`` is the least
+    position in which one hears it. ``scope(ch, listener)`` says who may hear
+    it (None: everyone; api.same_area). The rest is as in `command`:
+    ``override`` takes the place of another pack's channel. `drop_command`
+    takes one away."""
+    row = channels.Channel(
+        name=name,
+        off=off,
+        title=name.capitalize() if title is None else title,
+        to_self="You %s '$t'" % name if to_self is None else to_self,
+        to_others="$n %ss '$t'" % name if to_others is None else to_others,
+        heard_at=heard_at,
+        scope=scope,
+        listed=name if listed is None else listed,
+    )
+    channels.CHANNELS.add(name, row, override)
+
+    def talk(ctx: CommandCtx) -> None:
+        channels.play(ctx.ch, ctx.arg, row)
+
+    talk.__name__ = "do_" + name
+    command(name, pos=pos, level=level, log=log, show=show, aliases=aliases, override=override, before=before)(talk)
+    return row
+
+
+def _dropped(ctx: CommandCtx) -> None:
+    """Nobody's trust reaches a dropped command (drop_command)."""
+
+
+def drop_command(name: str) -> None:
+    """Take another pack's command, or channel, away: nobody can type it, and a
+    prefix finds the next one. An alias is a command too ("." of gossip)."""
+    register(name, _dropped, pos=merc.POS_DEAD, level=merc.MAX_LEVEL + 1, show=0, override=True)
 
 
 def spell(

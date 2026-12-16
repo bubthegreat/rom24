@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import channels
 from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
@@ -21,36 +22,8 @@ def do_channels(ctx: api.CommandCtx) -> None:
     # lists all channels and their status
     ch.send("   channel     status\n")
     ch.send("---------------------\n")
-    ch.send("gossip         ")
-    if not ch.comm & CommFlag.NOGOSSIP:
-        ch.send("ON\n")
-    else:
-        ch.send("OFF\n")
-    ch.send("auction        ")
-    if not ch.comm & CommFlag.NOAUCTION:
-        ch.send("ON\n")
-    else:
-        ch.send("OFF\n")
-    ch.send("music          ")
-    if not ch.comm & CommFlag.NOMUSIC:
-        ch.send("ON\n")
-    else:
-        ch.send("OFF\n")
-    ch.send("Q/A            ")
-    if not ch.comm & CommFlag.NOQUESTION:
-        ch.send("ON\n")
-    else:
-        ch.send("OFF\n")
-    ch.send("Quote          ")
-    if not ch.comm & CommFlag.NOQUOTE:
-        ch.send("ON\n")
-    else:
-        ch.send("OFF\n")
-    ch.send("grats          ")
-    if not ch.comm & CommFlag.NOGRATS:
-        ch.send("ON\n")
-    else:
-        ch.send("OFF\n")
+    for channel in channels.listed(ch):
+        ch.send("%-15s%s\n" % (channel.listed, "OFF" if ch.comm & channel.off else "ON"))
 
     if ch.is_immortal():
         ch.send("god channel    ")

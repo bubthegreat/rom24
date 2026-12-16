@@ -1257,6 +1257,46 @@ def room_lines(room: Room, viewer: Living) -> str:
     return ""
 
 
+# --- talk ----------------------------------------------------------------------------
+
+# ``channel`` is how one talks: "say", "tell", "reply", "yell", "shout",
+# "emote", "pmote", "gtell", "clan", "immtalk", a channel's name ("gossip",
+# api.channel), or a pack's own word for a command of its own (rom24.channels).
+
+
+@_point(str)
+def speech(ch: Living, text: str, channel: str) -> str:
+    """The words that come out when ``ch`` says ``text``. "": none do, and the
+    handler has told ``ch`` why. Asked after stock's own refusals, and not of
+    no words; in pmote also for each listener. Stock act_comm.c: the text as
+    typed."""
+    return text
+
+
+@_point(bool)
+def hears(ch: Living, listener: Living, channel: str) -> bool:
+    """Whether ``listener`` hears ``ch``. Asked for each player who would, by
+    stock's rules; a no to a tell or a reply tells ``ch`` "$E can't hear
+    you.". A mob's speech prog runs all the same. Stock act_comm.c: it does."""
+    return True
+
+
+@_point(str)
+def talk_line(ch: Living, listener: Living, line: str, channel: str) -> str:
+    """The line by which ``listener`` reads what ``ch`` says, in act()'s
+    format: ``line`` is stock's, "$n says '$t'" ($n is ``ch``, $t the words).
+    Asked for each listener; in tell and reply also for the speaker's own,
+    "You tell $N '$t'" ($N is ``listener``). Text put in goes through
+    terminal.as_typed. Stock act_comm.c: its line."""
+    return line
+
+
+@_point(None)
+def spoke(ch: Living, text: str, channel: str) -> None:
+    """``ch`` has said ``text``, and all have heard it. In say the mobs' speech
+    progs have run, and the objects' come next."""
+
+
 # --- handlers ----------------------------------------------------------------------
 
 

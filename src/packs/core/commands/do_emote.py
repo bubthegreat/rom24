@@ -4,7 +4,8 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-from rom24 import handler_game
+from rom24 import channels
+from rom24 import hooks
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
@@ -20,9 +21,10 @@ def do_emote(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send("Emote what?\n")
         return
-    handler_game.act("$n $T", ch, None, argument, merc.TO_ROOM)
-    handler_game.act("$n $T", ch, None, argument, merc.TO_CHAR)
-    return
+    said = channels.words(ch, argument, "emote")
+    if said is not None:
+        channels.in_room(ch, said, "$n $t", "$n $T", "emote")
+        hooks.spoke(ch, said, "emote")
 
 
 api.register("emote", do_emote, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

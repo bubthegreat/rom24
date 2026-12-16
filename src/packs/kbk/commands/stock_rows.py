@@ -27,6 +27,7 @@ for _name, _func, _pos, _level, _log, _before in (
     ("newlock", "do_newlock", merc.POS_DEAD, 60, merc.LOG_ALWAYS, None),
     ("switch", "do_switch", merc.POS_DEAD, 56, merc.LOG_ALWAYS, None),
     ("wizlock", "do_wizlock", merc.POS_DEAD, 60, merc.LOG_ALWAYS, None),
+    ("reply", "do_reply", merc.POS_RESTING, 0, merc.LOG_NORMAL, None),
     ("l", "do_look", merc.POS_RESTING, 0, merc.LOG_NORMAL, None),
     ("lo", "do_look", merc.POS_RESTING, 0, merc.LOG_NORMAL, None),
     ("i", "do_inventory", merc.POS_DEAD, 0, merc.LOG_NORMAL, "inventory"),
