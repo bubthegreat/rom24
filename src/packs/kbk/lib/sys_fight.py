@@ -789,7 +789,7 @@ def unholy_guard(victim: Living) -> None:
 
 def lich_elixir(ch: Living) -> None:
     """KBK fight.c violence_update 134-221: each round the elixir of the
-    lich quest works on one who drank it (quaff, cmds_world_obj2.py). The
+    lich quest works on one who drank it (areas/skills2/progs2.py). The
     right one (level 59) makes a lich of it; the wrong one (60) kills it for
     good: KBK's age_death (8577-8614), here the pack's permanent ghost, as
     old age makes one (aging.py). As KBK's C, the modifier goes down on the

@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING, cast
 from rom24 import (
     api,
     const,
-    fight,
     game_utils,
     handler_game,
     handler_magic,
@@ -24,7 +23,7 @@ from rom24 import (
     state_checks,
     update,
 )
-from rom24.flags import ActFlag, AffectFlag, ExtraFlag, WeaponFlag, WearFlag
+from rom24.flags import AffectFlag, ExtraFlag, WeaponFlag, WearFlag
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
@@ -36,15 +35,6 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 # KBK merc.h
-OBJ_VNUM_CORRECT_LICH_ELIXIR = 200
-OBJ_VNUM_INCORRECT_LICH_ELIXIR = 201
-OBJ_VNUM_DIVERS_DRAUGHT = 31109
-OBJ_VNUM_HORN_VALERE = 13739
-OBJ_VNUM_SCEPTRE_DEAD = 29750  # act_obj.c do_brandish
-OBJ_VNUM_LIBRAM_CONJURATION = 29806  # act_obj.c do_recite
-MOB_VNUM_DRANNOR_KNIGHT = 13730
-MOB_VNUM_BANE = 13718  # act_obj.c obj_brandish_horn_valere
-APPLY_ENHANCED_MOD = 30  # KBK's own affect location; the engine logs it as unknown, and keeps the affect
 WEAR_BRAND = "brand"  # KBK's tattoo slot; the engine has none yet
 
 
@@ -184,141 +174,21 @@ def do_sell(ctx: api.CommandCtx) -> None:
     keeper.do_say("I don't want to buy anything from the likes of you.")
 
 
-# --- staves, wands, potions and scrolls --------------------------------------------------
+# --- staves --------------------------------------------------
 
 
 @api.command("brandish", pos=merc.POS_RESTING, override=True)
 def do_brandish(ctx: api.CommandCtx) -> None:
-    """KBK act_obj.c do_brandish 2355-2461."""
-    state = api.pack_module("kbk/lib/state.py")
+    """KBK act_obj.c do_brandish 2355-2461: stock's, but a staff that is a
+    phylactery (value[4] 1) is invoked. The sceptre of the dead and the horn
+    of Valere are progs (areas/legion, areas/mythruins); a Rager's refusal is
+    hooks/commands.py's."""
     ch = ctx.ch
     staff = ch.get_eq("held")
-    if staff is None:
-        ch.send("You hold nothing in your hand.\n")
-        return
-    if staff.vnum == OBJ_VNUM_SCEPTRE_DEAD:
-        _brandish_sceptre_dead(ch)
-        return
-    if staff.vnum == OBJ_VNUM_HORN_VALERE:
-        _brandish_horn_valere(ch, staff)
-        return
-    if hooks.refused(ch, "brandish", staff):  # a Rager (hooks/commands.py)
-        return
-    if staff.item_type != merc.ITEM_STAFF:
-        ch.send("You can brandish only with a staff.\n")
-        return
-    if staff.value[4] == 1:
+    if staff is not None and staff.item_type == merc.ITEM_STAFF and staff.value[4] == 1 and not hooks.refusal(ch, "brandish", staff):
         _brandish_phylactery(ch, staff)
         return
-    sn = _spell(staff.value[3])
-    if sn not in const.skill_table or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL:
-        logger.error("BUG: Do_brandish: bad sn %s.", sn)
-        return
-    state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
-    if cast("int", staff.value[2]) > 0:  # a staff: value[2] is its charges
-        handler_game.act("$n brandishes $p.", ch, staff, None, merc.TO_ROOM)
-        handler_game.act("You brandish $p.", ch, staff, None, merc.TO_CHAR)
-        if ch.level < staff.level or game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("staves") * 4, 5):
-            handler_game.act("You fail to invoke $p.", ch, staff, None, merc.TO_CHAR)
-            handler_game.act("...and nothing happens.", ch, None, None, merc.TO_ROOM)
-            state.improve(ch, "staves", False, 2)
-        else:
-            target = const.skill_table[sn].target
-            for vch_id in list(cast("Room", ch.in_room).people):  # Room: one who does this is in a room, as in KBK's C
-                vch = instance.characters.get(vch_id)
-                if vch is None:  # an earlier invoke took it away
-                    continue
-                if target in (merc.TAR_IGNORE, merc.TAR_CHAR_SELF):
-                    if vch is not ch:
-                        continue
-                elif target == merc.TAR_CHAR_OFFENSIVE:
-                    if vch.is_npc() if ch.is_npc() else not vch.is_npc():
-                        continue
-                elif target == merc.TAR_CHAR_DEFENSIVE:
-                    if not vch.is_npc() if ch.is_npc() else vch.is_npc():
-                        continue
-                else:
-                    logger.error("BUG: Do_brandish: bad target for sn %s.", sn)
-                    return
-                handler_magic.obj_cast_spell(sn, cast("int", staff.value[0]), ch, vch, None)  # value[0]: the staff's level
-                state.improve(ch, "staves", True, 2)
-    staff.value[2] = cast("int", staff.value[2]) - 1
-    if staff.value[2] <= 0:
-        handler_game.act("$n's $p blazes bright and is gone.", ch, staff, None, merc.TO_ROOM)
-        handler_game.act("Your $p blazes bright and is gone.", ch, staff, None, merc.TO_CHAR)
-        staff.extract()
-
-
-def _brandish_sceptre_dead(ch: Living) -> None:
-    """KBK act_obj.c brandish_sceptre_dead 4017-4062: the undead mobs here
-    stand still, and may be stunned."""
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    stun = "power word stun" if "power word stun" in const.skill_table else ""
-    for victim_id in list(cast("Room", ch.in_room).people):  # Room: one who does this is in a room, as in KBK's C
-        victim = instance.characters.get(victim_id)
-        if victim is None or not victim.is_npc() or not victim.act & ActFlag.UNDEAD:
-            continue
-        chance = 65 + (ch.level - victim.level) * 3
-        if game_utils.number_percent() > chance:
-            handler_game.act("$n's eyes flicker as the sceptre draws their attention, but then they return to normal.", victim, None, None, merc.TO_ROOM)
-            continue
-        handler_game.act("$n is transfixed by the power of the unholy sceptre of the dead and stops still.", victim, None, None, merc.TO_ROOM)
-        handler_game.act("You are transfixed by the unholy power of the sceptre of dead.", victim, None, None, merc.TO_CHAR)
-        fight.stop_fighting(victim, True)
-        if ch.fighting is victim:
-            fight.stop_fighting(ch, True)
-        if not stun:
-            continue
-        if not victim.is_affected(stun) and not handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER):
-            victim.affect_add(handler.init_affect(stun, ch.level, 6, location=merc.APPLY_DEX, modifier=-5))
-
-
-def _horn_count(ch: Living) -> int:
-    """KBK act_obj.c obj_brandish_horn_valere: how many knights answer each
-    class."""
-    name = cast("const.Guild", ch.guild).name if ch.guild else ""
-    return {"warrior": 3, "paladin": 3, "ranger": 2, "healer": 2, "monk": 3, "anti-paladin": 0, "assassin": 0, "necromancer": 0}.get(name, 1)
-
-
-def _horn_used(ch: Living, horn: Items) -> None:
-    horn.value[1] = cast("int", horn.value[1]) - 1
-    if horn.value[1] > 0:
-        return
-    handler_game.act("$p crumbles to dust.", ch, horn, None, merc.TO_ROOM)
-    handler_game.act("$p crumbles to dust.", ch, horn, None, merc.TO_CHAR)
-    horn.extract()
-
-
-def _brandish_horn_valere(ch: Living, horn: Items) -> None:
-    """KBK act_obj.c obj_brandish_horn_valere 3688-3788: against Bane, the
-    knights of Drannor come."""
-    people = [instance.characters[number] for number in cast("Room", ch.in_room).people]  # Room: one who does this is in a room, as in KBK's C
-    bane = next(
-        (mob for mob in people if mob.is_npc() and getattr(mob, "vnum", 0) == MOB_VNUM_BANE and (mob.fighting is ch or ch.fighting is mob)),
-        None,
-    )
-    num = _horn_count(ch)
-    if bane is None or ch.is_npc() or num == 0:
-        handler_game.act("$n raises $p and blows a resounding call but nothing happens.", ch, horn, None, merc.TO_ROOM)
-        handler_game.act("You raise $p and blow a resounding call but nothing happens.", ch, horn, None, merc.TO_CHAR)
-        _horn_used(ch, horn)
-        return
-    handler_game.act("$n raises $p and blows a resounding battle call!", ch, horn, None, merc.TO_ROOM)
-    handler_game.act("You raise $p and blow a resounding battle call!", ch, horn, None, merc.TO_CHAR)
-    template = instance.npc_templates.get(MOB_VNUM_DRANNOR_KNIGHT)
-    if template is None:
-        _horn_used(ch, horn)
-        return
-    warriors = []
-    for _ in range(max(1, num)):
-        warrior = object_creator.create_mobile(template)
-        cast("Room", ch.in_room).put(warrior)
-        warriors.append(warrior)
-    for warrior in warriors:
-        handler_game.act("$n appears in a burning halo of light!", warrior, None, None, merc.TO_ROOM)
-        handler_game.act("$n screams and attacks!", warrior, None, None, merc.TO_ROOM)
-        fight.multi_hit(warrior, bane, merc.TYPE_UNDEFINED)
-    _horn_used(ch, horn)
+    api.pack_module("core/commands/do_brandish.py").do_brandish(ctx)
 
 
 def _brandish_phylactery(ch: Living, staff: Items) -> None:
@@ -356,141 +226,6 @@ def is_restricted(ch: Living, obj: Items) -> bool:
     status |= "anti_paladin" in held and guild != "anti-paladin"
     status |= "mage" in held and guild not in _MAGES
     return status
-
-
-@api.command("quaff", pos=merc.POS_RESTING, override=True)
-def do_quaff(ctx: api.CommandCtx) -> None:
-    """KBK act_obj.c do_quaff 2167-2267. No level test; not while fighting; the lich
-    quest's elixirs and the Timekeeper's diver's draught."""
-    state = api.pack_module("kbk/lib/state.py")
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    ch = ctx.ch
-    _rest, arg = game_utils.read_word(ctx.arg)
-    if not arg:
-        ch.send("Quaff what?\n")
-        return
-    obj = ch.get_item_carry(arg, ch)
-    if obj is None:
-        ch.send("You do not have that potion.\n")
-        return
-    if obj.item_type != merc.ITEM_POTION:
-        ch.send("You can quaff only potions.\n")
-        return
-    if ch.fighting is not None:
-        ch.send("You're too busy fighting to quaff.\n")
-        return
-    handler_game.act("$n quaffs $p.", ch, obj, None, merc.TO_ROOM)
-    handler_game.act("You quaff $p.", ch, obj, None, merc.TO_CHAR)
-    state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
-    if obj.vnum in (OBJ_VNUM_CORRECT_LICH_ELIXIR, OBJ_VNUM_INCORRECT_LICH_ELIXIR):
-        # The lich quest reads the level: 59 is the right elixir, 60 the wrong.
-        level = 59 if obj.vnum == OBJ_VNUM_CORRECT_LICH_ELIXIR else 60
-        ch.affect_add(handler.init_affect(
-            "lich elixir affect", level, -1, location=APPLY_ENHANCED_MOD, modifier=8, aftype=state.AFT_INVIS,
-        ))
-        obj.extract()
-        return
-    if obj.vnum == OBJ_VNUM_DIVERS_DRAUGHT:
-        # The diver's draught. AffectFlag.SWIM is KBK's AFF_WATERBREATHING (flags.py).
-        ch.affect_add(handler.init_affect(
-            "water breathing", cast("int", obj.value[0]), 3, bitvector=AffectFlag.SWIM, aftype=state.AFT_SKILL,
-            msg="lets you breathe water, for a while",
-        ))
-        if ch.is_affected("drowning"):
-            ch.affect_strip("drowning")
-        ch.send("Your chest tightens, then eases. The next breath tastes of pondwater.\n")
-        obj.extract()
-        return
-    for slot in (1, 2, 3):
-        handler_magic.obj_cast_spell(_spell(obj.value[slot]), cast("int", obj.value[0]), ch, ch, None)
-    obj.extract()
-
-
-@api.command("recite", pos=merc.POS_RESTING, override=True)
-def do_recite(ctx: api.CommandCtx) -> None:
-    """KBK act_obj.c do_recite 2269-2353. Not while fighting; the libram of
-    infinite conjuration."""
-    state = api.pack_module("kbk/lib/state.py")
-    ch = ctx.ch
-    rest, arg1 = game_utils.read_word(ctx.arg)
-    _rest, arg2 = game_utils.read_word(rest)
-    scroll = ch.get_item_carry(arg1, ch)
-    if scroll is None:
-        ch.send("You do not have that scroll.\n")
-        return
-    if scroll.item_type != merc.ITEM_SCROLL:
-        ch.send("You can recite only scrolls.\n")
-        return
-    if ch.level < scroll.level:
-        ch.send("This scroll is too complex for you to comprehend.\n")
-        return
-    if ch.fighting is not None:
-        ch.send("You're too busy fighting to recite.\n")
-        return
-    obj = None
-    victim: Living | None = ch
-    if arg2:
-        victim = ch.get_char_room(arg2)
-        if victim is None:
-            obj = ch.get_item_here(arg2)
-        if victim is None and obj is None:
-            ch.send("You can't find it.\n")
-            return
-    handler_game.act("$n recites $p.", ch, scroll, None, merc.TO_ROOM)
-    handler_game.act("You recite $p.", ch, scroll, None, merc.TO_CHAR)
-    if game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("scrolls") * 4, 5):
-        ch.send("You mispronounce a syllable.\n")
-        state.improve(ch, "scrolls", False, 2)
-        if scroll.vnum == OBJ_VNUM_LIBRAM_CONJURATION:
-            _recite_libram(ch, victim, scroll, obj, False)
-            return
-    elif scroll.vnum == OBJ_VNUM_LIBRAM_CONJURATION:
-        _recite_libram(ch, victim, scroll, obj, True)
-        return
-    else:
-        for slot in (1, 2, 3):
-            handler_magic.obj_cast_spell(_spell(scroll.value[slot]), cast("int", scroll.value[0]), ch, victim, obj)
-        state.improve(ch, "scrolls", True, 2)
-    scroll.extract()
-
-
-# recite_libram_conjuration: number_range(0, 53) picks one; 0 and 53 fall to "detect invis".
-_LIBRAM = (
-    "detect invis", "armor", "shield", "bless", "protection good", "protection evil", "protective shield", "detect invis",
-    "detect evil", "detect magic", "fireball", "iceball", "cone of cold", "power word kill", "curse", "blindness",
-    "cure blind", "poison", "cure poison", "plague", "cure disease", "word of recall", "haste", "slow", "absorb",
-    "chain lightning", "lightning bolt", "magic missile", "acid blast", "acid needles", "frostbolt", "grounding", "fly",
-    "passdoor", "chill touch", "create spring", "pox", "charm", "energy drain", "teleport", "deathspell",
-    "enchant weapon", "enchant armor", "invis", "mass invis", "timestop", "earthquake", "firestream", "sanctuary",
-    "forget", "concatenate", "harm", "heal", "detect invis",
-)
-
-
-def _recite_libram(ch: Living, victim: Living | None, scroll: Items, obj: Items | None, read: bool) -> None:
-    """KBK act_obj.c recite_libram_conjuration 3790-4016: it casts if read
-    right, then (19 times in 20) writes itself new spells."""
-    state = api.pack_module("kbk/lib/state.py")
-    if read:
-        for slot in (1, 2, 3):
-            handler_magic.obj_cast_spell(_spell(scroll.value[slot]), cast("int", scroll.value[0]), ch, victim, obj)
-        state.improve(ch, "scrolls", True, 5)
-    if game_utils.number_percent() < 5:
-        handler_game.act("$n's libram of infinite conjuration glows brightly and vanishes!", ch, None, None, merc.TO_ROOM)
-        handler_game.act("Your libram of infinite conjuration glows brightly then vanishes!", ch, None, None, merc.TO_CHAR)
-        scroll.extract()
-        return
-    scroll.value[0] = game_utils.number_range(44, 56)
-    scroll.value[1] = scroll.value[2] = scroll.value[3] = ""  # KBK's -1: no spell
-    slot = 1
-    while True:
-        spell = _LIBRAM[game_utils.number_range(0, 53)]
-        if spell not in const.skill_table or spell == "reserved":  # skill_lookup's sn <= 0
-            continue
-        scroll.value[slot] = spell
-        if slot == 3 or game_utils.number_percent() < (75 if slot == 1 else 85):
-            break
-        slot += 1
-    ch.send("Your libram of infinite conjuration glows softly and new words appear on the page.\n")
 
 
 # --- food and drink ---------------------------------------------------------------------

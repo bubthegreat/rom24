@@ -59,8 +59,10 @@ def improve_skill(ch: Pc, sn: str, success: bool, multiplier: int) -> bool:
 @api.hook(api.hooks.wait_pulses)
 def wait_pulses(ch: Living, pulses: int, what: str) -> int:
     """KBK tracerah.c WAIT_STATE 618-627: one of the highest trust waits for
-    nothing."""
-    return 0 if ch.trust == merc.MAX_LEVEL else pulses
+    nothing. A potion makes one wait a round (act_obj.c do_quaff 2207)."""
+    if ch.trust == merc.MAX_LEVEL:
+        return 0
+    return merc.PULSE_VIOLENCE if what == "quaff" else pulses
 
 
 @api.hook(api.hooks.joined_duration)

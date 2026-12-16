@@ -221,3 +221,43 @@ def test_kill_is_of_mobs_and_steals_a_kill(players):
     finally:
         ch.fighting = guard.fighting = other.fighting = None
         guard.extract(True)
+
+
+def test_potions_and_scrolls_wait_for_the_end_of_a_fight(players):
+    """KBK act_obj.c do_quaff 2199-2207, do_recite 2302: not in a fight; a
+    potion asks no level, and takes a round."""
+    ch, other = players("Drinker", level=5), players("Foe")
+    potion = spawn_item(200, ch)  # of level 50
+    ch.fighting = other
+    assert run(ch, "quaff elixir") == "You're too busy fighting to quaff.\n"
+    ch.fighting = None
+    run(ch, "quaff elixir")
+    assert potion.instance_id not in instance.items and ch.wait == merc.PULSE_VIOLENCE
+    (elixir,) = [paf for paf in ch.affected if paf.type == "lich elixir affect"]
+    assert (elixir.level, elixir.modifier) == (59, 8)
+
+
+def test_a_rager_may_brandish_what_answers_for_itself(players):
+    """KBK act_obj.c do_brandish 2368-2388: the sceptre and the horn come
+    before the Rager's refusal."""
+    ch = players("Ragehorn")
+    kstate().char(ch).cabal = "rager"
+    horn = spawn_item(13739, ch)
+    horn.value[1] = 2
+    ch.raw_equip(horn, "held")
+    assert "blow a resounding call but nothing happens" in run(ch, "brandish") and horn.value[1] == 1
+
+
+def test_the_libram_writes_itself_new_spells(players, monkeypatch):
+    ch = players("Librarian")
+    libram = spawn_item(29806, ch)
+    cast = []
+    monkeypatch.setattr("rom24.handler_magic.obj_cast_spell", lambda *spell: cast.append(spell))
+    monkeypatch.setattr("rom24.game_utils.number_percent", lambda: 10)
+    sword = spawn_item(SWORD, ch)
+    run(ch, "recite libram sword")
+    assert [spell[2:] for spell in cast] == [(ch, None, sword)] * 3
+    assert libram.in_living is ch and 44 <= libram.value[0] <= 56 and libram.value[1]
+    monkeypatch.setattr("rom24.game_utils.number_percent", lambda: 100)
+    cast.clear()
+    assert "You mispronounce a syllable.\n" in run(ch, "recite libram") and cast == [] and libram.in_living is ch

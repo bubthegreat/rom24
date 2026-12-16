@@ -1,5 +1,5 @@
 """The Timekeeper's rooms (KBK rprog.c 108-251): a door that opens at noon, a
-hidden switch, and an archway that leads by the hour."""
+hidden switch, an archway that leads by the hour, and the diver's draught."""
 
 from __future__ import annotations
 
@@ -8,12 +8,14 @@ from typing import TYPE_CHECKING, cast
 from rom24 import api, handler_game, merc
 
 if TYPE_CHECKING:
+    from rom24.handler_item import Items
     from rom24.handler_room import Room
     from rom24.living import Living
     from rom24.prog_context import Ctx
     from rom24.world_classes import Exit
 
 CLOSED, LOCKED = api.ExitFlag.CLOSED, api.ExitFlag.LOCKED
+DIVERS_DRAUGHT = 31109
 
 
 def _back(pexit: Exit, door: int) -> Exit | None:
@@ -109,3 +111,21 @@ def rprog_entry_threshold_route(ctx: Ctx) -> None:
         return
     pexit.to_room_vnum, pexit.to_room = dest, state.room(dest).instance_id
     ch.send("The sundial's shadow settles, and the archway north opens onto %s.\n" % era)
+
+
+@api.on_quaff(DIVERS_DRAUGHT)
+def quaff_divers_draught(ctx: Ctx) -> bool:
+    """KBK act_obj.c do_quaff 2239-2258: some hours of breath under water, by
+    the flag that the drowning asks for. AffectFlag.SWIM is KBK's
+    AFF_WATERBREATHING (flags/flags.py)."""
+    state = api.pack_module("kbk/lib/state.py")
+    ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
+    ch.affect_add(api.pack_module("kbk/lib/sys_handler.py").init_affect(
+        "water breathing", cast("int", obj.value[0]), 3, bitvector=api.AffectFlag.SWIM, aftype=state.AFT_SKILL,
+        msg="lets you breathe water, for a while",
+    ))
+    if ch.is_affected("drowning"):
+        ch.affect_strip("drowning")
+    ch.send("Your chest tightens, then eases. The next breath tastes of pondwater.\n")
+    obj.extract()
+    return True

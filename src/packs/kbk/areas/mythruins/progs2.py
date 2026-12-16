@@ -1,18 +1,22 @@
-"""The fallen angel's relics in the ruins (KBK iprog.c 745-823)."""
+"""The fallen angel's relics in the ruins (KBK iprog.c 745-823), and the horn
+of Valere (act_obj.c 3688-3788)."""
 
 from __future__ import annotations
 
 from types import ModuleType
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, merc, state_checks
+from rom24 import api, fight, game_utils, handler_game, instance, merc, object_creator, state_checks
 
 if TYPE_CHECKING:
+    from rom24.const import Guild
     from rom24.handler_item import Items
+    from rom24.handler_room import Room
     from rom24.living import Living
     from rom24.prog_context import Ctx
 
-WINGS, BLOOD_BRACELET, HAIR_BRACELET = 13711, 13720, 13725
+WINGS, BLOOD_BRACELET, HAIR_BRACELET, HORN = 13711, 13720, 13725, 13739
+BANE, DRANNOR_KNIGHT = 13718, 13730
 
 act = handler_game.act
 
@@ -80,3 +84,52 @@ def fight_prog_shredded_wings(ctx: Ctx) -> None:
         )
         if victim.check_immune(wind) != merc.IS_IMMUNE:
             state_checks.WAIT_STATE(victim, 1 * merc.PULSE_VIOLENCE)
+
+
+def _horn_count(ch: Living) -> int:
+    """KBK act_obj.c obj_brandish_horn_valere: how many knights answer each
+    class."""
+    name = cast("Guild", ch.guild).name if ch.guild else ""
+    return {"warrior": 3, "paladin": 3, "ranger": 2, "healer": 2, "monk": 3, "anti-paladin": 0, "assassin": 0, "necromancer": 0}.get(name, 1)
+
+
+def _horn_used(ch: Living, horn: Items) -> bool:
+    horn.value[1] = cast("int", horn.value[1]) - 1
+    if horn.value[1] > 0:
+        return True
+    handler_game.act("$p crumbles to dust.", ch, horn, None, merc.TO_ROOM)
+    handler_game.act("$p crumbles to dust.", ch, horn, None, merc.TO_CHAR)
+    horn.extract()
+    return True
+
+
+@api.on_brandish(HORN)
+def brandish_horn_valere(ctx: Ctx) -> bool:
+    """KBK act_obj.c obj_brandish_horn_valere 3688-3788: against Bane, the
+    knights of Drannor come."""
+    ch, horn = _who(ctx)
+    people = [instance.characters[number] for number in cast("Room", ch.in_room).people]  # Room: one who does this is in a room, as in KBK's C
+    bane = next(
+        (mob for mob in people if mob.is_npc() and getattr(mob, "vnum", 0) == BANE and (mob.fighting is ch or ch.fighting is mob)),
+        None,
+    )
+    num = _horn_count(ch)
+    if bane is None or ch.is_npc() or num == 0:
+        handler_game.act("$n raises $p and blows a resounding call but nothing happens.", ch, horn, None, merc.TO_ROOM)
+        handler_game.act("You raise $p and blow a resounding call but nothing happens.", ch, horn, None, merc.TO_CHAR)
+        return _horn_used(ch, horn)
+    handler_game.act("$n raises $p and blows a resounding battle call!", ch, horn, None, merc.TO_ROOM)
+    handler_game.act("You raise $p and blow a resounding battle call!", ch, horn, None, merc.TO_CHAR)
+    template = instance.npc_templates.get(DRANNOR_KNIGHT)
+    if template is None:
+        return _horn_used(ch, horn)
+    warriors = []
+    for _ in range(max(1, num)):
+        warrior = object_creator.create_mobile(template)
+        cast("Room", ch.in_room).put(warrior)
+        warriors.append(warrior)
+    for warrior in warriors:
+        handler_game.act("$n appears in a burning halo of light!", warrior, None, None, merc.TO_ROOM)
+        handler_game.act("$n screams and attacks!", warrior, None, None, merc.TO_ROOM)
+        fight.multi_hit(warrior, bane, merc.TYPE_UNDEFINED)
+    return _horn_used(ch, horn)

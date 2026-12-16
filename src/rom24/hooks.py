@@ -649,8 +649,8 @@ def wait_pulses(ch: Living, pulses: int, what: str) -> int:
     """How many pulses ``ch`` waits before its next command. ``what`` made it
     wait: a skill's or a spell's name (a skill_table key), else a command's
     ("shout"), "healer" for a healer (heal is a spell), "walk" for a step, "" when a pack's code did not say. One who
-    already waits longer still does. Stock merc.h WAIT_STATE 1841: as many as
-    the command asks."""
+    already waits longer still does. quaff asks too, with 0: stock's makes no
+    wait. Stock merc.h WAIT_STATE 1841: as many as the command asks."""
     return pulses
 
 
@@ -1034,6 +1034,7 @@ type Deed = Literal[
     "cast", "rescue", "follow", "group", "give", "give coins", "drop coins", "take", "sacrifice",
     "sell", "buy", "buy many", "use", "steal", "enter", "invoke", "transfer", "zap", "brandish",
     "drop", "put", "remove", "stand", "rest", "sit", "sleep", "wake", "kill",
+    "quaff", "recite",
 ]
 
 
@@ -1047,7 +1048,8 @@ def refusal(ch: Living, deed: Deed, target: Living | Items | Room | None) -> str
     victim; "enter" wherever the engine asks if one can see a room; "invoke" of the room
     where a spell from an object or a prog is cast (obj_cast_spell); "transfer"
     of each whom an immortal is about to transfer; "zap" and
-    "brandish" of what one holds in hand, before a target is looked for.
+    "brandish" of what one holds in hand, before a target is looked for;
+    "quaff" and "recite" of the potion and the scroll, once one's level allows.
     "put" is of the object that goes into a container (put all: it is left
     out, and nothing is told); "remove" of what one wears. "stand", "rest",
     "sit" and "sleep" are asked twice: first of nothing (None), once one's
@@ -1187,6 +1189,13 @@ def mana_cost(ch: Living, skill: skill_type) -> int:
     from rom24 import handler_magic
 
     return handler_magic.stock_mana_cost(ch, skill)
+
+
+@_point(int)
+def level_to_use(item: Items) -> int:
+    """The level one needs to quaff or recite ``item``. (To wear it:
+    may_wear.) Stock act_obj.c do_quaff 1863, do_recite 1907: its own."""
+    return item.level
 
 
 @_point(bool)

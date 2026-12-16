@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, hooks, instance, merc, state_checks
+from rom24 import api, hooks, instance, merc, prog_triggers, state_checks
 
 if TYPE_CHECKING:
     from rom24.const import skill_type
@@ -43,8 +43,11 @@ def command_refusal(ch: Living, command: str, position: int, argument: str) -> s
 
 @api.hook(api.hooks.refusal)
 def refusal(ch: Living, deed: hooks.Deed, target: Living | Items | Room | None) -> str | None:
-    if deed == "brandish":  # KBK act_obj.c do_brandish 2377
-        return _rager_refusal(ch, "staves")
+    if deed == "brandish":  # KBK act_obj.c do_brandish 2368-2388: a thing with a prog of its own comes first
+        own = ("object brandish", cast("Items", target).vnum) in prog_triggers.PROGS.table
+        return None if own else _rager_refusal(ch, "staves")
+    if deed in ("quaff", "recite"):  # KBK act_obj.c 2199, 2302
+        return "You're too busy fighting to %s." % deed if ch.fighting is not None else None
     if deed == "zap":  # KBK act_obj.c do_zap 2498
         restricted = api.pack_module("kbk/commands/cmds_world_obj2.py").is_restricted(ch, target)
         return "This wand was not meant for your use." if restricted else None
@@ -85,6 +88,12 @@ def _wake_refusal(ch: Living, sleeper: Living) -> str | None:
         held = any(ch.is_affected(name) for name in ("blackjack", "pummel", "healing sleep"))
         return "You can't wake up!" if held else None
     return "You can't wake %s!" % ("it", "him", "her")[sleeper.sex] if ch.is_affected("blackjack") else None
+
+
+@api.hook(api.hooks.level_to_use)
+def level_to_use(item: Items) -> int | None:
+    """KBK act_obj.c do_quaff 2167-2205: no level for a potion."""
+    return 0 if item.item_type == merc.ITEM_POTION else None
 
 
 @api.hook(api.hooks.may_join_fight)

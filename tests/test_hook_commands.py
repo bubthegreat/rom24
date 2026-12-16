@@ -5,9 +5,9 @@ import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
 from rom24 import const, hooks, instance, merc, nanny, registry
-from rom24.flags import AffectFlag, FurnitureFlag
+from rom24.flags import AffectFlag, ExtraFlag, FurnitureFlag
 
-CITYGUARD, SWORD, BAG, WAND, FURNITURE = 3060, 3022, 3032, 3044, 3134
+CITYGUARD, SWORD, BAG, WAND, FURNITURE, POTION, SCROLL = 3060, 3022, 3032, 3044, 3134, 3083, 3040
 FLAGS = int(FurnitureFlag.STAND_ON | FurnitureFlag.SIT_ON | FurnitureFlag.REST_ON | FurnitureFlag.SLEEP_ON)
 HEAD = "from rom24 import api\ntold = []\n"
 
@@ -339,3 +339,68 @@ def test_the_chance_of_a_skill(pack, make):
         for one in (ch, guard, friend):
             one.fighting = None
         guard.extract(True)
+
+
+def test_the_progs_of_using_one_thing(pack, make):
+    """A prog of a potion, a scroll, a held thing, and of one given or dropped
+    sees to it all, or (a pass) leaves it to stock."""
+    ch, other = make("Cmdprogs"), make("Cmdtaker")
+    told = pack(
+        "def prog(ctx):\n"
+        "    told.append((ctx.obj.vnum, ctx.arg, ctx.victim))\n"
+        "    ctx.send('A prog.')\n"
+        "    return ctx.actor.gold == 0\n"
+        "api.on_quaff(%d)(prog)\napi.on_recite(%d)(prog)\napi.on_brandish(%d)(prog)\n"
+        "api.on_give(obj=%d)(prog)\napi.on_drop(%d)(prog)\n" % (POTION, SCROLL, SWORD, SWORD, SWORD)
+    )
+    for gold in (0, 1):  # 0: the prog has seen to it
+        ch.gold = gold
+        potion, scroll, sword = spawn_item(POTION, ch), spawn_item(SCROLL, ch), spawn_item(SWORD, ch)
+        assert "You quaff %s.\nA prog.\n" % potion.short_descr in run(ch, "quaff potion")
+        assert (potion.instance_id in instance.items) is (gold == 0)
+        assert run(ch, "recite scroll cmdtaker").startswith("You recite %s.\nA prog.\n" % scroll.short_descr)
+        assert (scroll.instance_id in instance.items) is (gold == 0)
+        ch.raw_equip(sword, "held")
+        assert run(ch, "brandish") == "A prog.\n" + ("You can brandish only with a staff.\n" if gold else "")
+        ch.raw_unequip(sword)
+        text = run(ch, "drop sword")
+        assert text == "You drop %s.\nA prog.\n" % sword.short_descr and sword.in_room is ch.in_room
+        run(ch, "get sword")
+        text = run(ch, "give sword cmdtaker")
+        assert text.startswith("A prog.\n") and sword.in_living is (other if gold else ch)
+        assert told == [(POTION, "", None), (SCROLL, "cmdtaker", other), (SWORD, "", None), (SWORD, "", None), (SWORD, "", other)]
+        told.clear()
+        for one in (potion, scroll, sword):
+            if one.instance_id in instance.items:
+                one.extract()
+
+
+def test_a_melting_thing_and_its_drop_prog(pack, make):
+    ch = make("Cmdmelt")
+    sword = spawn_item(SWORD, ch)
+    sword.extra_flags |= ExtraFlag.MELT_DROP
+    pack("@api.on_drop(%d)\ndef keeps(ctx):\n    return True\n" % SWORD)
+    assert "dissolves" not in run(ch, "drop all") and sword.in_room is ch.in_room
+    registry.change([], gone=["a/one.py"])
+    run(ch, "get sword")
+    assert "dissolves into smoke" in run(ch, "drop sword") and sword.instance_id not in instance.items
+
+
+def test_quaff_and_recite_ask(pack, no, make):
+    ch = make("Cmdquaff", level=1)
+    potion, scroll = spawn_item(POTION, ch), spawn_item(SCROLL, ch)
+    potion.level = scroll.level = 10
+    assert hooks.level_to_use(potion) == 10
+    told = no("quaff", "recite")
+    assert run(ch, "quaff potion") == "This liquid is too powerful for you to drink.\n" and told == []
+    assert run(ch, "recite scroll") == "This scroll is too complex for you to comprehend.\n" and told == []
+    pack(
+        "@api.hook(api.hooks.level_to_use)\ndef any_level(item):\n    return 0\n"
+        "@api.hook(api.hooks.wait_pulses)\ndef slow(ch, pulses, what):\n    return 12 if what == 'quaff' else None\n",
+        "b/two.py",
+    )
+    assert run(ch, "quaff potion") == "No quaff.\n" and run(ch, "recite scroll") == "No recite.\n"
+    assert told == [("quaff", potion), ("recite", scroll)] and ch.wait == 0
+    registry.change([], gone=["a/one.py"])
+    run(ch, "quaff potion")
+    assert potion.instance_id not in instance.items and ch.wait == 12

@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 from rom24 import merc
 from rom24 import interp
 from rom24 import api
+from rom24 import prog_triggers
 from rom24 import game_utils
 from rom24 import handler_game
 from rom24 import state_checks
@@ -145,14 +146,14 @@ def do_give(ctx: api.CommandCtx) -> None:
     if not victim.can_see_item(item):
         handler_game.act("$N can't see it.", ch, None, victim, merc.TO_CHAR)
         return
+    if prog_triggers.fire_object("give", item, ch, victim=victim):
+        return
     ch.get(item)
     victim.put(item)
     handler_game.act("$n gives $p to $N.", ch, item, victim, merc.TO_NOTVICT)
     handler_game.act("$n gives you $p.", ch, item, victim, merc.TO_VICT)
     handler_game.act("You give $p to $N.", ch, item, victim, merc.TO_CHAR)
     if victim.is_npc():
-        from rom24 import prog_triggers
-
         prog_triggers.fire_give(cast("Npc", victim), ch, item, victim.in_room)  # Npc: is_npc() above (see Living.is_npc)
     return
 

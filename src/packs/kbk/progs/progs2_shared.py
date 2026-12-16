@@ -189,12 +189,10 @@ def move_prog_outer_guardian(ctx: Ctx) -> bool:
 def give_prog_cabal_item(ctx: Ctx) -> bool:
     """KBK iprog.c 499-529: a cabal's item is given only to a cabal's
     guardian, by one of its cabal; any other give does nothing (KBK's
-    do_give returns after the prog)."""
+    do_give returns after the prog, whatever its answer: so always True)."""
     frm, to, obj = cast("Living", ctx.actor), ctx.victim, cast("Items", ctx.obj)
-    if frm.is_immortal():
+    if frm.is_immortal() or to is None or not _state().cabal_guard(to):
         return True
-    if to is None or not _state().cabal_guard(to):
-        return False
     cabals = _cabals()
     if cabals.of(frm) != cabals.of(to) and not frm.is_immortal():
         _kbk().command(to, "say", "I want nothing from the likes of you.")
