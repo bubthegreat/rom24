@@ -184,11 +184,12 @@ def do_unbind(ctx: api.CommandCtx) -> None:
 def do_blitz(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_blitz 9783-9982: the rager's charge. It pummels the
     victim to the ground, and one time in ten it may strip a protection."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
-    if state.cabal_down(ch, "rager", True):
+    if cabals.cabal_down(ch, "rager", True):
         return
     arg = ctx.word()
     chance = state.skill(ch, "blitz")
@@ -307,7 +308,7 @@ def do_ambush(ctx: api.CommandCtx) -> None:
     if api.pack_module("kbk/lib/skills_fight_helpers.py").check_chargeset(ch, victim):
         return
     chance = state.skill(ch, "moving ambush")
-    if victim.fighting is not None and (chance < 3 or ch.level < helpers.skill_level(ch, "moving ambush")):
+    if victim.fighting is not None and (chance < 3 or ch.level < state.skill_level(ch, "moving ambush")):
         ch.send("They are moving around too much to ambush.\n")
         return
     if victim.fighting is not None and game_utils.number_percent() >= chance:

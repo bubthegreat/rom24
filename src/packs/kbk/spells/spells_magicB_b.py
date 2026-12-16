@@ -28,14 +28,6 @@ MOB_VNUM_UNICORN, MOB_VNUM_DRAGON, MOB_VNUM_SLAVE = 2912, 2913, 2924  # KBK merc
 CABAL_ITEMS = (5801, 5701, 3801, 4502, 9902, 8800, 8101, 4521)
 
 
-def _learned(ch: Living, sn: str) -> int:
-    """KBK ch->pcdata->learned[sn]. A mob has no pcdata (KBK's C would crash
-    there); here it knows nothing."""
-    return cast("Pc", ch).learned.get(sn, 0) if ch.is_pc else 0
-
-
-
-
 @api.spell(
     "spiritblade",
     skill_level={},
@@ -52,17 +44,18 @@ def _learned(ch: Living, sn: str) -> int:
 def spell_spiritblade(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_spiritblade 6274-6300 (arcana's)."""
     state = api.pack_module("kbk/lib/state.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
-    if state.cabal_down(ch, "arcana", True):
+    if cabals.cabal_down(ch, "arcana", True):
         return
     handler_game.act("A shadowy blade appears above $n and strikes down!", victim, None, None, merc.TO_ROOM)
     victim.send("A shadowy blade manifests above you and suddenly descends!\n")
     dam = game_utils.dice(level, 5)
     if handler_magic.saves_spell(level, victim, merc.DAM_ENERGY):
         dam //= 2
-    if game_utils.number_percent() < (level + _learned(ch, ctx.sn)) // 10:
+    if game_utils.number_percent() < (level + state.learned(ch, ctx.sn)) // 10:
         handler_game.act("$n's spiritblade brutally cleaves $N!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("Your spiritblade brutally cleaves $N!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n's spiritblade brutally cleaves you!", ch, None, victim, merc.TO_VICT)
@@ -160,7 +153,7 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
     familiar.move = familiar.max_move
     room.put(familiar)
     if not state.is_good(ch):
-        chance = _learned(ch, ctx.sn) * 9 // 10
+        chance = state.learned(ch, ctx.sn) * 9 // 10
         if game_utils.number_percent() > chance:
             handler_game.act("$n says, 'I do not follow such weak willed mortals!'", familiar, None, None, merc.TO_ROOM)
             api.pack_module("kbk/lib/spells_magicB_helpers.py").myell(ch, "Help! I'm being attacked by %s!" % familiar.short_descr)
@@ -249,10 +242,11 @@ def spell_slave_of_purgatory(ctx: api.SpellCtx) -> None:
 def spell_shroud(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_shroud 9898-9941 (ancient's): damroll, hitroll,
     saves, and protection from good."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level, sn = ctx.ch, ctx.level, ctx.sn
-    if state.cabal_down(ch, "ancient", True):
+    if cabals.cabal_down(ch, "ancient", True):
         return
     if ch.is_affected(sn):
         ch.send("You are still shrouded.\n")

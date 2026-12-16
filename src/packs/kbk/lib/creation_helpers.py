@@ -1,20 +1,17 @@
 """KBK's tables and rules of a new character (comm.c nanny 1595-2680): the
-order of its races and classes, the hometowns (tables.c 136), the cabals a
-new character may join (tables.c 42-120, comm.c 3756 can_join_cabal) and
-its weapon (const.c 75 weapon_table). A plain module: hooks/creation.py
+order of its races and classes, the hometowns (tables.c 136), which cabals
+a new character may join (comm.c 3756 can_join_cabal) and its weapon (const.c 75 weapon_table). A plain module: hooks/creation.py
 gets it with ``api.pack_module("kbk/lib/creation_helpers.py")`` at call
 time. It registers nothing and keeps no state."""
 
 from __future__ import annotations
 
-import glob
-import json
 import logging
 import os
 import time
 from typing import TYPE_CHECKING, Any, NamedTuple, cast
 
-from rom24 import api, instance, merc, settings
+from rom24 import api, merc, settings
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -23,13 +20,13 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 # KBK const.c race_table 183 and pc_race_table 437: the player races by their
-# number (acc_race below). Row 0 is "null".
+# number (cabals_helpers Restriction.races). Row 0 is "null".
 RACES = (
     "null", "human", "dwarf", "elf", "svirfnebli", "dark-elf", "centaur", "troll", "cloud", "gnome", "draconian",
     "ethereal", "changeling", "arial", "fire", "duergar", "storm", "lich", "angel", "wood-elf", "illithid", "vuuhu",
     "ruugrah", "malefisti",
 )
-# KBK const.c class_table 489, by number (acc_class below, CLASS_*).
+# KBK const.c class_table 489, by number (Restriction.classes, CLASS_*).
 CLASSES = (
     "warrior", "thief", "zealot", "paladin", "anti-paladin", "ranger", "druid", "channeler", "assassin", "necromancer",
     "elementalist", "bard", "healer",
@@ -63,64 +60,6 @@ HOMETOWNS = (
     Hometown("Asgard", 1213, 1200, ALIGN_NONE, ETHOS_NONE),
 )
 
-
-class Cabal(NamedTuple):
-    """What creation reads of KBK tables.h cabal_type and cabal_restr_type."""
-
-    name: str
-    long_name: str
-    max_members: int
-    induct: bool
-    acc_class: tuple[int, ...]  # by CLASSES
-    acc_race: tuple[int, ...]  # by RACES
-    align: int
-    ethos: int
-    login: str  # cabal_messages' login
-
-
-# KBK tables.c 42-120 cabal_table, cabal_restr_table and cabal_messages. Row
-# 0 ("") is no cabal: its max_members is 0 (its row has fewer fields).
-CABALS = (
-    Cabal("", "", 0, False, (0,) * 13, (0,) * 24, ALIGN_NONE, ETHOS_NONE, ""),
-    Cabal("ancient", "Masters of Intrigue", 50, True,
-          (1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1),
-          (0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0),
-          ALIGN_E, ETHOS_ANY, "%s has joined the Hunt."),
-    Cabal("knight", "Knights of Thera", 50, True,
-          (1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1),
-          (0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0),
-          ALIGN_G, ETHOS_ANY, "The Code of Honor gleams as %s enters the Castle."),
-    Cabal("arcana", "Masters of the Five Magics", 50, True,
-          (0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0),
-          (0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0),
-          ALIGN_ANY, ETHOS_ANY, "The Orb of Magic hums briefly as %s enters the lands."),
-    Cabal("rager", "Battleragers, Haters of Magic", 50, True,
-          (1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0),
-          (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0),
-          ALIGN_ANY, ETHOS_ANY, "Greetings great warrior of the village!"),
-    Cabal("outlaw", "Outlaw, Barons of Chaos", 50, True,
-          (1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1),
-          (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0),
-          ALIGN_ANY, ETHOS_C, "The encampment of Outlaws grows as %s enters the realm."),
-    Cabal("empire", "Empire, Subjugator of Nations", 50, True,
-          (1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1),
-          (0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0),
-          ALIGN_E, ETHOS_L, "Imperial power grows as %s enters our realm."),
-    Cabal("bounty", "Bounty Hunters", 50, True,
-          (1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1),
-          (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0),
-          ALIGN_ANY, ETHOS_ANY, "%s has joined the watch."),
-    Cabal("sylvan", "Sylvan Warders of the Glades", 50, True,
-          (1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1),
-          (0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0),
-          ALIGN_GN, ETHOS_NC, "Welcome, %s, protector of the wilderness."),
-    Cabal("enforcer", "Enforcers of Justice", 50, True,
-          (1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1),
-          (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0),
-          ALIGN_ANY, ETHOS_L, "The law grows stronger with the arrival of %s."),
-)
-CABAL_KNIGHT, CABAL_EMPIRE, CABAL_BOUNTY = 2, 6, 7  # KBK merc.h 748-753
-EMPIRE_CITIZEN = 3  # KBK merc.h 762
 
 # KBK const.c 75-87 weapon_table: (name, school vnum, skill). Both the hand to
 # hand row and the sword's teach the sword.
@@ -196,34 +135,19 @@ def hometowns_of(ch: Living) -> str:
     return ", ".join(town.name for number, town in enumerate(HOMETOWNS) if can_live_in(ch, number))
 
 
-def members(cabal: str) -> int:
-    """KBK db.c 986 cabal_members: the players of a cabal, in the files of
-    the players (KBK counts them at boot) and in the game."""
-    names = {ch.name for ch in instance.players.values() if _player(ch).cabal == cabal}
-    for path in glob.glob(os.path.join(settings.PLAYER_DIR, "?", "*", "player.json")):
-        try:
-            with open(path, encoding="utf-8") as fp:
-                held = json.load(fp)
-        except (OSError, ValueError, RecursionError) as exc:
-            logger.error("Could not read %s for a cabal's members: %s", path, exc)
-            continue
-        if ((held.get("packs") or {}).get("kbk") or {}).get("cabal") == cabal:
-            names.add(held.get("name"))
-    return len(names)
-
-
 def can_join_cabal(ch: Pc, cabal: int) -> bool:
-    """KBK comm.c 3756 can_join_cabal."""
+    """KBK comm.c 3756 can_join_cabal (the tables: lib/cabals_helpers.py)."""
     if cabal == 0:
         return True
-    row = CABALS[cabal]
-    if not row.align & _align_bit(ch) or not row.ethos & _ethos_bit(ch):
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    row, takes = cabals.CABALS[cabal], cabals.RESTRICTIONS[cabal]
+    if not takes.align & _align_bit(ch) or not takes.ethos & _ethos_bit(ch):
         return False
     guild = CLASSES.index(ch.guild.name) if ch.guild and ch.guild.name in CLASSES else -1
     race = RACES.index(ch.race.name) if ch.race.name in RACES else -1
-    if guild < 0 or race < 0 or not row.acc_class[guild] or not row.acc_race[race]:
+    if guild < 0 or race < 0 or not takes.classes[guild] or not takes.races[race]:
         return False
-    return row.induct and members(row.name) < row.max_members
+    return bool(row.induct and cabals.members(row.name) < row.max_members)
 
 
 def add_history(ch: Pc, text: str) -> None:

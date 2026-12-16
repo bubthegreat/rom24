@@ -137,6 +137,7 @@ def spell_acid_blast(ctx: api.SpellCtx) -> None:
 def spell_armor(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1174-1201. Stock: -20 armor; KBK: -75 (AC_PER_ONE_PERCENT_DECREASE_DAMAGE), and the caster's
     aftype."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     victim = cast(
@@ -148,9 +149,8 @@ def spell_armor(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$N is already armored.", ch, None, victim, merc.TO_CHAR)
         return
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     af = handler.init_affect(
-        ctx.sn, ctx.level, 24, merc.APPLY_AC, AC_PER_ONE_PERCENT_DECREASE_DAMAGE, aftype=magic.spell_aftype(ch)
+        ctx.sn, ctx.level, 24, merc.APPLY_AC, AC_PER_ONE_PERCENT_DECREASE_DAMAGE, aftype=state.spell_aftype(ch)
     )
     victim.affect_add(af)
     victim.send("You feel someone protecting you.\n")
@@ -215,6 +215,7 @@ def spell_bless(ctx: api.SpellCtx) -> None:
 def spell_blindness(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1251-1286. Stock: 1 + level hours, and the race may shrug it off; KBK: level / 3 hours, at
     most 9, and a lich always makes the caster fail."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
@@ -226,9 +227,8 @@ def spell_blindness(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.race.name == "lich":
         handler_game.act("You failed to blind $N.", ch, None, victim, merc.TO_CHAR)
         return
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     af = handler.init_affect(
-        ctx.sn, level, min(level // 3, 9), merc.APPLY_HITROLL, -4, AffectFlag.BLIND, aftype=magic.spell_aftype(ch)
+        ctx.sn, level, min(level // 3, 9), merc.APPLY_HITROLL, -4, AffectFlag.BLIND, aftype=state.spell_aftype(ch)
     )
     victim.affect_add(af)
     victim.send("You are blinded!\n")
@@ -296,10 +296,9 @@ def spell_calm(ctx: api.SpellCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, level = ctx.ch, ctx.level
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     room = ch.in_room
     count = mlevel = high_level = 0
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if vch.position == merc.POS_FIGHTING:
             count += 1
             mlevel += vch.level  # KBK counts a player's whole level (stock: half)
@@ -309,7 +308,7 @@ def spell_calm(ctx: api.SpellCtx) -> None:
         mlevel = 0
     if game_utils.number_range(0, chance) < mlevel:  # hard to stop large fights
         return
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if vch is not ch and hooks.refusal(ch, "cast", vch):
             continue  # the engine's rule for a spell on another (do_cast asks it of a target too)
         if vch.is_npc() and (vch.imm_flags & ImmFlag.MAGIC or vch.act & ActFlag.UNDEAD):
@@ -327,7 +326,7 @@ def spell_calm(ctx: api.SpellCtx) -> None:
         else:
             duration, modifier = 2, game_utils.c_div(-1 * level, 10)
         af = handler.init_affect(
-            ctx.sn, level, duration, merc.APPLY_HITROLL, modifier, AffectFlag.CALM, aftype=magic.spell_aftype(ch)
+            ctx.sn, level, duration, merc.APPLY_HITROLL, modifier, AffectFlag.CALM, aftype=state.spell_aftype(ch)
         )
         vch.affect_add(af)
         af.location = merc.APPLY_DAMROLL
@@ -351,12 +350,13 @@ def spell_calm(ctx: api.SpellCtx) -> None:
 def spell_cancellation(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1438-1551. Stock's list and check_dispel; KBK: check_dispel_cancellation (only a spell's
     affect, or a supplication's for a communer), at level + 2, and its own list."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast(
         "Living", ctx.target
     )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    commune = magic.class_kind(ch) == "communer"
+    commune = state.class_kind(ch) == "communer"
     if victim is not ch and victim.master != ch.instance_id:
         ch.send("You can only cast cancel on followers.\n")
         return
@@ -392,6 +392,7 @@ def spell_cancellation(ctx: api.SpellCtx) -> None:
 def spell_chain_lightning(ctx: api.SpellCtx) -> None:
     """KBK magic.c 1571-1663. KBK: grounding stops it, a wait of two rounds, and the bolt that arcs back to the
     caster does no harm (stock's hurts)."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, level, sn = ctx.ch, ctx.level, ctx.sn
     victim = cast(
         "Living", ctx.target
@@ -416,7 +417,7 @@ def spell_chain_lightning(ctx: api.SpellCtx) -> None:
     while level > 0:
         found = False
         room = ch.in_room
-        for tmp_vict in magic.people(room):
+        for tmp_vict in state.people(room):
             if not magic.still_here(tmp_vict, room):
                 continue  # killed by an arc before it
             if fight.is_safe_spell(ch, tmp_vict, True) or tmp_vict is last_vict:
@@ -735,7 +736,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
                 )
             return
         af = handler.init_affect(
-            sn, level, 2 * level, merc.APPLY_SAVES, 5, ExtraFlag.EVIL, merc.TO_OBJECT, aftype=magic.spell_aftype(ch)
+            sn, level, 2 * level, merc.APPLY_SAVES, 5, ExtraFlag.EVIL, merc.TO_OBJECT, aftype=state.spell_aftype(ch)
         )
         obj.affect_add(af)
         handler_game.act("$p glows with a malevolent aura.", ch, obj, None, merc.TO_ALL)
@@ -766,7 +767,7 @@ def spell_curse(ctx: api.SpellCtx) -> None:
         merc.APPLY_HITROLL,
         -1 * game_utils.c_div(level, 8),
         AffectFlag.CURSE,
-        aftype=magic.spell_aftype(ch),
+        aftype=state.spell_aftype(ch),
     )
     victim.affect_add(af)
     af.location, af.modifier = merc.APPLY_SAVING_SPELL, game_utils.c_div(level, 8)

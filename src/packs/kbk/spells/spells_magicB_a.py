@@ -155,7 +155,6 @@ def spell_atrophy(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_atrophy 9623-9656: the body wastes away (its
     regeneration falls by 10)."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level, victim = ctx.ch, ctx.sn, ctx.level, _victim(ctx)
     if victim.is_affected(sn):
@@ -165,7 +164,7 @@ def spell_atrophy(ctx: api.SpellCtx) -> None:
         ch.send("Spell failed.\n")
         return
     victim.affect_add(
-        handler.init_affect(sn, level, 2, location=state.APPLY_REGENERATION, modifier=-10, aftype=helpers.spell_aftype(ch))
+        handler.init_affect(sn, level, 2, location=state.APPLY_REGENERATION, modifier=-10, aftype=state.spell_aftype(ch))
     )
     victim.send("You feel an intense pain as your body begins to waste away.\n")
     handler_game.act("$n looks very sick as $s body starts wasting away before your eyes!", victim, None, None, merc.TO_ROOM)
@@ -412,10 +411,11 @@ def spell_restoration(ctx: api.SpellCtx) -> None:
 def spell_channel(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_channel 4142-4172 (Arcana's power): 40% of one's
     own mana as health, for a day."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if state.cabal_down(ch, "arcana", True):
+    if cabals.cabal_down(ch, "arcana", True):
         return
     if ch.is_affected(sn) or ch.hit > ch.max_hit:
         ch.send("You are already as healthy as you can get.\n")
@@ -483,7 +483,7 @@ def spell_safety(ctx: api.SpellCtx) -> None:
     destination = ctx.room_at(recall) or ctx.room_at(api.pack_module("kbk/lib/spells_magicB_helpers.py").ROOM_VNUM_TEMPLE)
     room = _room(ch)
     present = [instance.characters[number] for number in room.people]
-    cabal = api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(room)
+    cabal = api.pack_module("kbk/lib/cabals_helpers.py").of(room)
     for gch in present:
         if gch.is_npc() or not ch.is_same_group(gch):
             continue
@@ -541,9 +541,10 @@ def _give(ch: Living, plate: Items) -> None:
 )
 def spell_badge(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_badge 7835-7876 (the Outlaw's power)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    if state.cabal_down(ch, "outlaw", True):
+    if cabals.cabal_down(ch, "outlaw", True):
         return
     mod = min(2 + ch.level // 20, 4)
     plate = _cabal_armor(
@@ -615,10 +616,11 @@ def spell_protectorate_plate(ctx: api.SpellCtx) -> None:
 def spell_decoy(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_decoy 7633-7688 (the Outlaw's power): one or two
     images of the target, of 1 hit point each."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level, victim = ctx.ch, ctx.sn, ctx.level, _victim(ctx)
-    if state.cabal_down(ch, "outlaw", True):
+    if cabals.cabal_down(ch, "outlaw", True):
         return
     if ch.is_affected(sn):
         ch.send("The Godfather has not yet prepared more decoys for you.\n")
@@ -660,7 +662,7 @@ def spell_alarm(ctx: api.SpellCtx) -> None:
     ch = ctx.ch
     room = _room(ch)
     held = state.char(ch)
-    cabal = api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(room)
+    cabal = api.pack_module("kbk/lib/cabals_helpers.py").of(room)
     if cabal and cabal != held.cabal:
         ch.send("You can't place alarms in an enemy Cabal.\n")
         return
@@ -695,7 +697,6 @@ def spell_alarm(ctx: api.SpellCtx) -> None:
 def spell_holy_fire(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_holy_fire 7789-7833: fire from the heavens, which
     may turn on a caster who is not good."""
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch, sn, level, victim = ctx.ch, ctx.sn, ctx.level, _victim(ctx)
@@ -704,9 +705,9 @@ def spell_holy_fire(ctx: api.SpellCtx) -> None:
         dam_mod, chance = 5, 0
     elif state.is_evil(ch):
         dam_mod, chance = 7, 0
-    elif state.is_good(ch) and helpers.is_neutral(victim):
+    elif state.is_good(ch) and state.is_neutral(victim):
         dam_mod = 8
-    elif helpers.is_neutral(ch):
+    elif state.is_neutral(ch):
         dam_mod, chance = 6, 70
     dam = game_utils.dice(level, 7)
     if game_utils.number_percent() > chance:

@@ -13,7 +13,7 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, handler_game, merc, nanny, state_checks
+from rom24 import api, game_utils, handler_game, merc, nanny, state_checks
 from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
@@ -23,12 +23,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 WIELD_ONE, WIELD_TWO, WIELD_PRIMARY = 1, 2, 3  # KBK merc.h 1732-1734
-# KBK tables.c cabal_table: a cabal's name to its who entry (do_ccb, the cabal channel).
-CABAL_WHO = {
-    "ancient": "[ANCIENT] ", "knight": "[KNIGHT] ", "arcana": "[ARCANA] ", "rager": "[RAGER] ",
-    "outlaw": "[OUTLAW] ", "empire": "[EMPIRE] ", "bounty": "[BOUNTY] ", "sylvan": "[SYLVAN] ",
-    "enforcer": "[ENFORCER] ",
-}
 
 
 def _state() -> types.ModuleType:
@@ -41,22 +35,10 @@ def prefix(word: str, whole: str) -> bool:
     return whole.lower().startswith(word.lower())
 
 
-def cabal_lookup(name: str) -> str:
-    """KBK lookup.c cabal_lookup 97-108 (lib/cabals_helpers.py)."""
-    return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").lookup(name))
-
-
 def timestamp() -> str:
     """KBK act_wiz.c timestamp 8118-8123: strftime "%l:%M%P" of the game's time."""
     moment = time.localtime(merc.current_time)
     return "%2d:%02d%s" % ((moment.tm_hour % 12) or 12, moment.tm_min, "am" if moment.tm_hour < 12 else "pm")
-
-
-def skill_level(ch: Living, name: str) -> int:
-    """KBK ``skill_table[sn].skill_level[ch->class]``. A mob's class is KBK's
-    0, the warrior."""
-    guild = ch.guild if ch.guild is not None else const.guild_table["warrior"]
-    return guild.level_of(const.skill_table[name])
 
 
 def garble(ch: Living, text: str) -> str:
@@ -141,7 +123,7 @@ def check_chargeset(ch: Living, victim: Living) -> bool:
     350%). KBK reads the skill's level of ``ch``'s class, not ``victim``'s."""
     state = _state()
     chance = state.skill(victim, "charge set")
-    if chance == 0 or victim.level < skill_level(ch, "charge set"):
+    if chance == 0 or victim.level < state.skill_level(ch, "charge set"):
         return False
     weapon = victim.get_eq("main_hand")
     if weapon is None or weapon.value[0] != "polearm":

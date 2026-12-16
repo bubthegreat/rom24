@@ -88,7 +88,7 @@ def fight_prog_assassin_mercenary(ctx: Ctx) -> None:
         act("Your throw seems to slide around $n.", ch, None, mob, merc.TO_VICT)
         return
     dam = 40 + game_utils.number_range(10, 20) * 2 // 3
-    dam += api.pack_module("kbk/lib/progs2_helpers.py").STR_TODAM[mob.stat(merc.STAT_STR)]
+    dam += api.pack_module("kbk/lib/skills_fight_helpers.py").str_todam(mob)
     act("$n grabs $N and throws $M to the ground with stunning force!", mob, None, ch, merc.TO_NOTVICT)
     act("You grab $N and throw $M to the ground with stunning force!", mob, None, ch, merc.TO_CHAR)
     act("$n grabs you and throws you to the ground with stunning force!", mob, None, ch, merc.TO_VICT)

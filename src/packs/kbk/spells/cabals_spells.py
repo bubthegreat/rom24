@@ -57,10 +57,6 @@ def _capitalize(text: str) -> str:
     return lowered[:1].upper() + lowered[1:]
 
 
-def _people(room: Room | None) -> list[Living]:
-    return cast("list[Living]", api.pack_module("kbk/lib/cabals_helpers.py").in_room(room))
-
-
 @api.spell(
     "bloodthirst",
     skill_level={},
@@ -98,7 +94,7 @@ def spell_bloodthirst(ctx: api.SpellCtx) -> None:
     if ch.is_affected("fatigue"):
         ch.send("You're too tired to be bloodthirsty.\n")
         return
-    if state.cabal_down(ch, "rager", True):
+    if cabals.cabal_down(ch, "rager", True):
         return
     hp_percent = 100 * ch.hit // ch.max_hit
     chance += 35 - hp_percent // 2
@@ -148,7 +144,7 @@ def spell_stalker(ctx: api.SpellCtx) -> None:
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if cabals.ghost_refused(ch) or state.cabal_down(ch, "enforcer", True):
+    if cabals.ghost_refused(ch) or cabals.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("This power was used too recently.\n")
@@ -247,7 +243,7 @@ def spell_shield_onyx(ctx: api.SpellCtx) -> None:
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if cabals.ghost_refused(ch) or state.cabal_down(ch, "ancient", True):
+    if cabals.ghost_refused(ch) or cabals.cabal_down(ch, "ancient", True):
         return
     if ch.is_affected(sn):
         ch.send("The power of the vanguard already protects you.\n")
@@ -378,11 +374,11 @@ def spell_pandemonium(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("You haven't regained enough energy to cause such great pandemonium.\n")
         return
-    if state.cabal_down(ch, "outlaw", True):
+    if helpers.cabal_down(ch, "outlaw", True):
         return
     level = ch.level
     spell = state.AFT_SPELL
-    for vch in _people(ch.in_room):
+    for vch in state.people(ch.in_room):
         if vch.is_npc() or vch is ch or helpers.of(vch) == "outlaw":
             continue
         ch.affect_add(handler.init_affect(sn, 30, 48, aftype=state.AFT_POWER, msg="prevents usage of pandemonium"))
@@ -507,12 +503,13 @@ def spell_scourge(ctx: api.SpellCtx) -> None:
     and weaken (each at 70%) on each foe here, then a fireball named for
     the scourge. As in KBK, one of no cabal spares all others of none
     (handler.c is_same_cabal)."""
+    state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     if helpers.ghost_refused(ch):
         return
     room = ch.in_room
-    for vch in _people(room):
+    for vch in state.people(room):
         if vch.in_room is not room or vch.instance_id not in instance.characters:
             continue
         if vch.is_same_group(ch) or fight.is_safe(ch, vch) or helpers.same(ch, vch):
@@ -544,7 +541,7 @@ def spell_eavesdrop(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
-    if helpers.ghost_refused(ch) or state.cabal_down(ch, "ancient", True):
+    if helpers.ghost_refused(ch) or helpers.cabal_down(ch, "ancient", True):
         return
     held = state.char(ch)
     if handler_magic.target_name.lower() == "none":
@@ -586,12 +583,12 @@ def spell_guard_call(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if helpers.ghost_refused(ch) or state.cabal_down(ch, "enforcer", True):
+    if helpers.ghost_refused(ch) or helpers.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("You can't call more guard's yet.\n")
         return
-    for check in helpers.characters():
+    for check in state.characters():
         if check.is_npc() and check.master == ch.instance_id and state.mob_vnum(check) == MOB_VNUM_ENFORCER:
             ch.send("You still have guards under your command!\n")
             return
@@ -646,7 +643,7 @@ def spell_vigilance(ctx: api.SpellCtx) -> None:
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
-    if cabals.ghost_refused(ch) or state.cabal_down(ch, "enforcer", True):
+    if cabals.ghost_refused(ch) or cabals.cabal_down(ch, "enforcer", True):
         return
     if ch.is_affected(sn):
         ch.send("You are already vigilant.\n")

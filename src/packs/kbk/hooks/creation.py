@@ -322,6 +322,7 @@ def get_alignment(self: TelnetClient) -> None:
 def get_ethos(self: TelnetClient) -> None:
     """KBK comm.c 2258-2307 CON_GET_ETHOS. An anti-paladin and a druid are
     not asked, yet their Return is no answer: KBK then asks them."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     argument = _line(self)[:1].lower()
     ch = _ch(self)
     if cast("const.Guild", ch.guild).name == "paladin":
@@ -335,7 +336,7 @@ def get_ethos(self: TelnetClient) -> None:
     tables = _tables()
     ch.send("The following cabals are available to you based on your race, class, alignment, and ethos.\n\n")
     ch.send("Cabal                           Name       Align  Ethos  Active Chars  Limit\n")
-    for number, cabal in enumerate(tables.CABALS):
+    for number, cabal in enumerate(cabals.CABALS):
         if number == 0 or not tables.can_join_cabal(ch, number):
             continue
         ch.send(
@@ -343,9 +344,9 @@ def get_ethos(self: TelnetClient) -> None:
             % (
                 cabal.long_name,
                 cabal.name,
-                tables.ALIGN_NAMES.get(cabal.align, "None"),
-                tables.ETHOS_NAMES.get(cabal.ethos, "None"),
-                tables.members(cabal.name),
+                tables.ALIGN_NAMES.get(cabals.RESTRICTIONS[number].align, "None"),
+                tables.ETHOS_NAMES.get(cabals.RESTRICTIONS[number].ethos, "None"),
+                cabals.members(cabal.name),
                 0 if cabal.max_members == 1 else cabal.max_members,
             )
         )
@@ -359,13 +360,14 @@ def get_ethos(self: TelnetClient) -> None:
 def get_cabal(self: TelnetClient) -> None:
     """KBK comm.c 2310-2372 CON_GET_CABAL. A word that names no cabal is
     "none" (cabal_lookup gives 0)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     argument = _line(self)
     ch = _ch(self)
     tables = _tables()
     if not argument:
         ch.send("Which cabal do you wish to join? ")
         return
-    number = max(0, tables.lookup(tuple(cabal.name for cabal in tables.CABALS), argument))
+    number = cabals.number(cabals.lookup(argument))
     if number and not tables.can_join_cabal(ch, number):
         ch.send(
             "That cabal is either closed, full, or incompatible with your character. "
@@ -373,7 +375,7 @@ def get_cabal(self: TelnetClient) -> None:
         )
         ch.send("Which cabal do you wish to join? ")
         return
-    cabal = tables.CABALS[number]
+    cabal = cabals.CABALS[number]
     _held(ch).cabal = cabal.name
     ch.send("You have been inducted into the %s.\n" % cabal.long_name)
     tables.add_history(ch, "AUTO: Inducted into %s by Nanny.\n" % cabal.name.capitalize())
@@ -384,12 +386,12 @@ def get_cabal(self: TelnetClient) -> None:
             found = handler_magic.skill_lookup(spell)
             if found is not None and cast("const.Guild", ch.guild).level_of(const.skill_table[found]) < merc.LEVEL_HERO + 1:
                 ch.learned[const.skill_table[found].name] = 70
-    if number == tables.CABAL_KNIGHT:
+    if cabal.name == "knight":
         tables.set_extitle(ch, ", Knight of Thera")
-    if number == tables.CABAL_BOUNTY:
+    if cabal.name == "bounty":
         tables.set_extitle(ch, ", Neophyte Hunter")
-    if number == tables.CABAL_EMPIRE:
-        _held(ch).empire = tables.EMPIRE_CITIZEN
+    if cabal.name == "empire":
+        _held(ch).empire = cabals.EMPIRE_CITIZEN
         tables.set_extitle(ch, ", Citizen of the Empire")
     ch.send("\nYour hometown can be: %s.\nWhich hometown will you begin in? " % tables.hometowns_of(ch))
     self.set_connected(default_choice)

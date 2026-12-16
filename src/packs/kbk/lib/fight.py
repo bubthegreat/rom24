@@ -61,6 +61,7 @@ DAM_NOT_POSSESSIVE, DAM_POSSESSIVE = False, True
 TYPE_TRUESTRIKE = -3  # a dt: a blow that strikes true
 DAM_TRUESTRIKE = 20  # a damage type that no armor, sanctuary or skin lessens
 MAX_DAMAGE_MESSAGE = 63
+DAM_EARTH, DAM_WIND = 21, 22  # KBK merc.h 982-983: damage types the engine lacks
 CAP = 3000  # KBK's "residual loopholes": no blow deals more
 IMPERIAL_OFFENSE, IMPERIAL_NONE, IMPERIAL_DEFENSE = 1, 0, -1
 DARKSHOUT_MEPHISTOPHELES = 4
@@ -665,10 +666,9 @@ def check_shield_block(ch: Living, victim: Living, dt: int | str) -> bool:
     shield. A shield of purity helps; a shield of justice hinders, and
     strikes back at 200%."""
     state = _state()
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     if not state_checks.IS_AWAKE(victim):
         return False
-    if victim.level < helpers.skill_level(victim, "shield block"):
+    if victim.level < state.skill_level(victim, "shield block"):
         return False
     chance = float(c_div(state.skill(victim, "shield block"), 4) + 15)
     chance = _hit_ratio(chance, ch, victim, 1.35)
@@ -1103,16 +1103,16 @@ def check_absorb(ch: Living, victim: Living, dt: int | str) -> bool:
     if spell.target != merc.TAR_CHAR_OFFENSIVE or not victim.is_affected("absorb"):
         return False
     kind = magic.skill_kind(dt)
-    if kind == "commune" or (kind == "both" and magic.class_kind(ch) == "communer"):
+    if kind == "commune" or (kind == "both" and _state().class_kind(ch) == "communer"):
         return False
     if ch is victim:
         return False
     if ch.is_npc():
         mana = spell.min_mana
-    elif ch.level + 2 == magic.skill_level(ch, dt):
+    elif ch.level + 2 == _state().skill_level(ch, dt):
         mana = 50
     else:
-        mana = max(spell.min_mana, c_div(100, 2 + ch.level - magic.skill_level(ch, dt)))
+        mana = max(spell.min_mana, c_div(100, 2 + ch.level - _state().skill_level(ch, dt)))
     learned = 0 if victim.is_npc() else cast("Pc", victim).learned.get("absorb", 0)
     if game_utils.number_percent() < victim.level * 2 + c_div(learned, 2) and game_utils.number_percent() > 40:
         handler_game.act("The air about $N shimmers as it absorbs $n's spell.", ch, None, victim, merc.TO_NOTVICT)
@@ -1126,8 +1126,9 @@ def check_absorb(ch: Living, victim: Living, dt: int | str) -> bool:
 
 def spellbaned(caster: Living, victim: Living, dt: int | str) -> bool:
     """KBK fight.c spellbaned 7345: the victim's spellbane turns a spell back."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = _state()
-    if state.cabal_down(victim, "rager", False) or not victim.is_affected("spellbane"):
+    if cabals.cabal_down(victim, "rager", False) or not victim.is_affected("spellbane"):
         return False
     if game_utils.number_percent() < 26:
         return False
@@ -1311,6 +1312,7 @@ def one_hit_new(
     ``blockable``: the victim's defenses may stop it; ``addition`` and
     ``multiplier`` as damage_newer; ``dnoun`` names the blow. TYPE_TRUESTRIKE
     strikes true. The dual wield skill's name is a blow of the second weapon."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = _state()
     first_dt = dt
     if victim == ch:
@@ -1389,7 +1391,7 @@ def one_hit_new(
         state.char(ch).cabal == "knight"
         and state.skill(ch, "truestrike")
         and game_utils.number_percent() < c_div(state.skill(ch, "truestrike") - 40, 5) - 3
-        and not state.cabal_down(ch, "knight", False)
+        and not cabals.cabal_down(ch, "knight", False)
         and specials
     ):
         handler_game.act(
@@ -1447,6 +1449,7 @@ def ripostes(ch: Living, victim: Living, dt: int | str, first_dt: int | str, spe
 def parried_back(ch: Living, victim: Living, dt: int | str, specials: bool) -> bool:
     """KBK fight.c one_hit_new 950-972: a knight's blademaster parries and
     strikes back."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = _state()
     if state.char(victim).cabal != "knight" or state.skill(victim, "blademaster") <= 0 or not specials:
         return False
@@ -1455,7 +1458,7 @@ def parried_back(ch: Living, victim: Living, dt: int | str, specials: bool) -> b
     if game_utils.number_percent() >= 3 + c_div(state.skill(victim, "blademaster") - 75, 3):
         return False
     attack = attack_noun(ch, dt)
-    if state.cabal_down(victim, "knight", False):
+    if cabals.cabal_down(victim, "knight", False):
         return True
     handler_game.act(
         "$n parries $N's %s, and skillfully unleashes an attack of $s own!" % attack, victim, None, ch, merc.TO_NOTVICT
@@ -1561,6 +1564,7 @@ def enhanced(ch: Living, dam: int) -> int:
 def lucky(ch: Living, victim: Living, wield: Items | None, dam: int, specials: bool) -> int:
     """KBK fight.c one_hit_new 1104-1143: a vorpal blade's glow, the
     avenger's flare, a rager's devastating blow."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = _state()
     if wield and wield.weapon_flags & WeaponFlag.VORPAL and game_utils.number_percent() < 20:
         handler_game.act("$p emits a fierce red glow as it lashes violently at $N!", ch, wield, victim, merc.TO_CHAR)
@@ -1578,7 +1582,7 @@ def lucky(ch: Living, victim: Living, wield: Items | None, dam: int, specials: b
     if (
         ch.is_pc
         and rager
-        and not state.cabal_down(ch, "rager", False)
+        and not cabals.cabal_down(ch, "rager", False)
         and game_utils.number_percent() <= 5
         and specials
     ):
@@ -1779,11 +1783,6 @@ def check_critical_strike(ch: Living, victim: Living, dt: int | str) -> None:
         victim.affect_add(shatter)
 
 
-def _learned(ch: Living, name: str) -> int:
-    """``ch->pcdata->learned[sn]``: what a player has learned, its level aside."""
-    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else 0
-
-
 def multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
     """KBK fight.c multi_hit 354-626: a round of ``ch``'s blows at ``victim``.
     A mob's are mob_hit's. A player's: haste's, the second, third and fourth
@@ -1884,7 +1883,7 @@ def multi_hit(ch: Living, victim: Living, dt: int | str) -> None:
             dual_chance = c_div(state.skill(ch, "dual wield"), 4) + c_div(hitroll, hit_divisor)
             if dual_hasted and ch.is_affected(AffectFlag.HASTE):
                 dual_chance = times(dual_chance, dual_hasted)
-        if candual and _learned(ch, attack) > 10:
+        if candual and state.learned(ch, attack) > 10:
             if game_utils.number_percent() < dual_chance:
                 one_hit(ch, victim, "dual wield")
                 state.improve(ch, "dual wield", True, dual_gain)

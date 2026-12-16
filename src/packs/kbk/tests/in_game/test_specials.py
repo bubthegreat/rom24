@@ -157,8 +157,8 @@ def alone(ch, mob, spec_name):
     newest arrival (the first of the room's people)."""
     room = next(r for r in instance.rooms.values() if not r.people and r.vnum > 3000)
     it = mob(ch, spec_name)
-    helpers().move_to(it, room)
-    helpers().move_to(ch, room)
+    kstate().move(it, room)
+    kstate().move(ch, room)
     fight_each_other(ch, it)
     return it
 
@@ -804,7 +804,7 @@ def test_darokin_summons_the_one_it_fought(players, mob, yells, monkeypatch, sai
     ch = players("Spcdaro")
     it = mob(ch, "spec_darokin")
     here = it.in_room
-    helpers().move_to(ch, _other_room(here))
+    kstate().move(ch, _other_room(here))
     kstate().char(it).last_fought = ch.instance_id
     pin_range(monkeypatch, lambda low, high: 7 if high == 8 else 100)
     assert spec("spec_darokin")(it) is True
@@ -836,7 +836,7 @@ def test_bane_casts_or_calls_a_slayer(players, mob, casts, monkeypatch, said):
     pin_range(monkeypatch, lambda low, high: 60)
     assert spec("spec_bane")(it) is True
     assert "a dark figure materialises beside" in said(ch)
-    slayer = next(v for v in helpers().people(it.in_room) if v.is_npc() and v.vnum == SLAYER)
+    slayer = next(v for v in kstate().people(it.in_room) if v.is_npc() and v.vnum == SLAYER)
     assert slayer.master == it.instance_id and slayer.affected_by & AffectFlag.CHARM
     assert spec("spec_bane")(it) is False  # one slayer is enough
 
@@ -872,7 +872,7 @@ def test_beholder_turns_three_eyes(players, mob, casts, monkeypatch, said):
     bits = iter([0, 2, 0, 7])
     pin_bits(monkeypatch, lambda width: next(bits))
     assert spec("spec_beholder")(it) is True
-    first, second = (v for v in helpers().people(it.in_room) if v in (ch, other))
+    first, second = (v for v in kstate().people(it.in_room) if v in (ch, other))
     assert seen == [
         ("blindness", "blindness", 50, it, first),
         ("harm", "blindness", 50, it, second),  # KBK tells it the first eye's sn

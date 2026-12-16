@@ -26,20 +26,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# KBK merc.h 758-765: the ranks of the Empire.
-EMPIRE_ANATH, EMPIRE_NONE, EMPIRE_PBLOOD, EMPIRE_BLOOD = -1, 0, 1, 2
-EMPIRE_CITIZEN, EMPIRE_SLEADER, EMPIRE_EMPEROR, EMPIRE_IMM = 3, 4, 5, 6
-# KBK tables.c 894-906 empire_table: each rank's name and who entry, from anathema (-1).
-EMPIRE_TABLE = (
-    ("anathema", "[ANATHEMA] "),
-    ("nonempire", ""),
-    ("prebloodoath", ""),
-    ("bloodoath", "[BLOODOATH] "),
-    ("citizen", "[CITIZEN] "),
-    ("leader", "[LEADER] "),
-    ("emperor", "[EMPEROR] "),
-    ("immortal", ""),
-)
 IMPERIAL_OFFENSE, IMPERIAL_NONE, IMPERIAL_DEFENSE = 1, 0, -1  # KBK merc.h 1956-1958
 MOB_VNUM_CENTURION, MOB_VNUM_EMPIRE = 8102, 8103  # KBK merc.h 884, 873
 MOB_VNUM_STALKER = 2925  # KBK merc.h 861
@@ -72,7 +58,7 @@ def empire_of(ch: Living) -> int:
 def empire_lookup(name: str) -> int:
     """KBK lookup.c empire_lookup 149-160: the rank whose name ``name``
     starts (first letters alike); -2 for none."""
-    for number, (rank, _who) in enumerate(EMPIRE_TABLE):
+    for number, (rank, _who) in enumerate(_cabals().EMPIRE_TABLE):
         if name and name[0].lower() == rank[0] and rank.startswith(name.lower()):
             return number - 1
     return -2
@@ -108,11 +94,11 @@ def check_bloodoath(victim: Living, argument: str) -> None:
     if argument.lower() != BLOODOATH.lower() or victim.is_npc():
         return
     held = _state().char(victim)
-    if held.empire != EMPIRE_PBLOOD or victim.affected_by & AffectFlag.CHARM:
+    if held.empire != _cabals().EMPIRE_PBLOOD or victim.affected_by & AffectFlag.CHARM:
         return
     handler_game.wiznet("$N has bloodoathed.", victim, None, 0, 0, victim.trust)
     handler_game.act("The bloodoath is finalized.", victim, None, None, merc.TO_ALL)
-    held.empire = EMPIRE_BLOOD
+    held.empire = _cabals().EMPIRE_BLOOD
     _cabals().easy_uninduct(victim)
     if not _state().is_evil(victim):
         victim.act |= _state().flag(PlrFlag, "betrayer")
@@ -141,7 +127,7 @@ def do_empire(ctx: api.CommandCtx) -> None:
         return
     arg1, arg2 = ctx.word(), ctx.word()
     mine = empire_of(ch)
-    if ch.level < 56 and mine not in (EMPIRE_SLEADER, EMPIRE_EMPEROR):
+    if ch.level < 56 and mine not in (_cabals().EMPIRE_SLEADER, _cabals().EMPIRE_EMPEROR):
         ch.send("Huh?\n")
         return
     if _cabals().ghost_refused(ch):
@@ -161,37 +147,37 @@ def do_empire(ctx: api.CommandCtx) -> None:
         ch.send("No such Empire state.\n")
         return
     theirs = empire_of(victim)
-    if empire == EMPIRE_ANATH and (mine < EMPIRE_SLEADER or theirs <= EMPIRE_PBLOOD or theirs >= mine):
+    if empire == _cabals().EMPIRE_ANATH and (mine < _cabals().EMPIRE_SLEADER or theirs <= _cabals().EMPIRE_PBLOOD or theirs >= mine):
         ch.send("You can't make them anathema.\n")
         return
-    if empire == EMPIRE_IMM and ch.level != merc.MAX_LEVEL:
+    if empire == _cabals().EMPIRE_IMM and ch.level != merc.MAX_LEVEL:
         ch.send("You can't do that!\n")
         return
-    if empire == EMPIRE_EMPEROR and mine < EMPIRE_IMM:
+    if empire == _cabals().EMPIRE_EMPEROR and mine < _cabals().EMPIRE_IMM:
         ch.send("You can't make them the Emperor.\n")
         return
-    if empire == EMPIRE_SLEADER and mine < EMPIRE_IMM:
+    if empire == _cabals().EMPIRE_SLEADER and mine < _cabals().EMPIRE_IMM:
         ch.send("You can't make them a leader.\n")
         return
-    if empire == EMPIRE_CITIZEN and (mine < EMPIRE_SLEADER or theirs != EMPIRE_BLOOD):
+    if empire == _cabals().EMPIRE_CITIZEN and (mine < _cabals().EMPIRE_SLEADER or theirs != _cabals().EMPIRE_BLOOD):
         ch.send("You can't make them a citizen.\n")
         return
-    if empire == EMPIRE_PBLOOD and (
-        mine < EMPIRE_CITIZEN or theirs > EMPIRE_PBLOOD or (theirs == EMPIRE_ANATH and mine < EMPIRE_IMM)
+    if empire == _cabals().EMPIRE_PBLOOD and (
+        mine < _cabals().EMPIRE_CITIZEN or theirs > _cabals().EMPIRE_PBLOOD or (theirs == _cabals().EMPIRE_ANATH and mine < _cabals().EMPIRE_IMM)
     ):
         ch.send("You can't attempt to bloodoath them.\n")
         return
-    if empire == EMPIRE_BLOOD:
+    if empire == _cabals().EMPIRE_BLOOD:
         ch.send("No such Empire state.\n")
         return
-    if empire == EMPIRE_NONE and not ch.is_immortal():
+    if empire == _cabals().EMPIRE_NONE and not ch.is_immortal():
         ch.send("Anathema them!\n")
         return
     if _state().is_permanent_ghost(victim):
         ch.send(_cabals().GHOST_REFUSAL + "\n")
         return
     held = _state().char(victim)
-    if empire == EMPIRE_ANATH:
+    if empire == _cabals().EMPIRE_ANATH:
         victim.send("You have betrayed your Empire and are now anathema!\n")
         victim.send("You are now anathema to the Empire!\n")
         _cabals().easy_uninduct(victim)
@@ -199,16 +185,16 @@ def do_empire(ctx: api.CommandCtx) -> None:
         held.ethos = _restored(held.oethos, held.ethos)
         _cabals().set_extitle(victim, ", Anathema to the Empire")
         _cabals().add_history(None, victim, "AUTO: Anathamaed by %s.\n" % ch.name)
-    if empire == EMPIRE_CITIZEN:
+    if empire == _cabals().EMPIRE_CITIZEN:
         victim.send("You have become a citizen of the Empire.\n")
         easy_induct(victim, "empire")
         _cabals().add_history(None, victim, "AUTO: Inducted into %s by %s.\n" % (_cabals().of(victim).capitalize(), ch.name))
         _cabals().set_extitle(victim, ", Citizen of the Empire")
-    if empire == EMPIRE_PBLOOD:
+    if empire == _cabals().EMPIRE_PBLOOD:
         victim.send("Speak the words, and you shall be bloodoathed.\n")
-    if empire == EMPIRE_SLEADER:
+    if empire == _cabals().EMPIRE_SLEADER:
         victim.send("You have become a Leader of the Empire.\n")
-    if empire == EMPIRE_EMPEROR:
+    if empire == _cabals().EMPIRE_EMPEROR:
         victim.send("You have become the Emperor of the Empire.\n")
         _cabals().set_extitle(victim, ", Emperor of Thera")
     held.empire = empire
@@ -290,7 +276,7 @@ def is_centurion(ch: Living) -> bool:
 
 def room_centurions(ch: Living) -> int:
     """KBK morecabal.c room_centurions 1041-1057."""
-    return sum(1 for gch in _cabals().in_room(ch.in_room) if is_centurion(gch))
+    return sum(1 for gch in _state().people(ch.in_room) if is_centurion(gch))
 
 
 @api.command("pay", pos=merc.POS_FIGHTING)
@@ -300,12 +286,12 @@ def do_pay(ctx: api.CommandCtx) -> None:
     written over before it is sent: only the price is told."""
     ch = ctx.ch
     arg1 = ctx.word()
-    if ch.is_npc() or room_centurions(ch) == 0 or empire_of(ch) >= EMPIRE_BLOOD:
+    if ch.is_npc() or room_centurions(ch) == 0 or empire_of(ch) >= _cabals().EMPIRE_BLOOD:
         ch.send("You don't need to pay to pass through here.\n")
         return
     last = cast("str", _state().char(ch).last_fight_name)
     imperial = ch.get_char_world(last) if last else None
-    if imperial is not None and empire_of(imperial) >= EMPIRE_BLOOD:
+    if imperial is not None and empire_of(imperial) >= _cabals().EMPIRE_BLOOD:
         ch.send("An Imperial Centurion refuses your pament.\n")
         return
     pay = ch.level * 20
@@ -318,7 +304,7 @@ def do_pay(ctx: api.CommandCtx) -> None:
     if ch.gold < paid:
         ch.send("You can't afford that.\n")
         return
-    if empire_of(ch) == EMPIRE_ANATH:
+    if empire_of(ch) == _cabals().EMPIRE_ANATH:
         ch.send("An Imperial Centurion snorts disdainfully at you.\n")
         return
     if paid < pay:
@@ -333,7 +319,7 @@ def do_pay(ctx: api.CommandCtx) -> None:
 
 def _my_centurions(ch: Living) -> list[Living]:
     return [
-        fch for fch in _cabals().characters()
+        fch for fch in _state().characters()
         if fch.is_npc() and fch.leader == ch.instance_id and _state().mob_vnum(fch) == MOB_VNUM_CENTURION
     ]
 
@@ -395,7 +381,7 @@ def do_centurion_call(ctx: api.CommandCtx) -> None:
         _wait(ch, PULSE * 2)
         return
     ch.mana -= 100
-    most = 2 + (empire_of(ch) >= EMPIRE_SLEADER) + (empire_of(ch) >= EMPIRE_EMPEROR)
+    most = 2 + (empire_of(ch) >= _cabals().EMPIRE_SLEADER) + (empire_of(ch) >= _cabals().EMPIRE_EMPEROR)
     for _count in range(most):
         centurion = object_creator.create_mobile(instance.npc_templates[MOB_VNUM_CENTURION])
         centurion.level = ch.level + 3
@@ -425,7 +411,7 @@ def do_devour(ctx: api.CommandCtx) -> None:
         return
     if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "empire", True):
+    if _cabals().cabal_down(ch, "empire", True):
         return
     number, arg1 = game_utils.number_argument(ctx.arg)
     corpse = None
@@ -484,7 +470,7 @@ def do_shove(ctx: api.CommandCtx) -> None:
             return
     if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "empire", True):
+    if _cabals().cabal_down(ch, "empire", True):
         return
     if ch.fighting is None:
         ch.send("You aren't fighting anymore.\n")
@@ -513,7 +499,7 @@ def do_shove(ctx: api.CommandCtx) -> None:
         _wait(ch, PULSE * 2)
         return
     fight.stop_fighting(ch, False)
-    for fch in _cabals().characters():
+    for fch in state.characters():
         if state.cabal_guard(fch) or (ch.is_npc() and state.mob_vnum(ch) == MOB_VNUM_STALKER):
             continue
         if fch.fighting is ch and fch is not victim:
@@ -548,7 +534,7 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
         return
     if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "empire", True):
+    if _cabals().cabal_down(ch, "empire", True):
         return
     argument = ctx.arg
     if not argument:

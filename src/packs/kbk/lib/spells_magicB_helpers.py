@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, handler_game, merc, nanny, registry, state_checks
+from rom24 import const, game_utils, handler_game, merc, nanny, registry, state_checks
 from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
@@ -24,26 +24,6 @@ HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)
 
 def _state() -> types.ModuleType:
     return registry.module_of("kbk/lib/state.py")
-
-
-def spell_aftype(ch: Living) -> int:
-    """KBK extra.c get_spell_aftype 1240-1251: a communer's spells are
-    communes; everyone else's (a mob's too: its class is 0, a warrior) are
-    spells."""
-    state = _state()
-    guild = ch.guild if ch.is_pc else None
-    return cast("int", state.AFT_COMMUNE if getattr(guild, "ctype", "") == "communer" else state.AFT_SPELL)
-
-
-def is_neutral(ch: Living) -> bool:
-    """KBK merc.h IS_NEUTRAL: neither good nor evil (alignment 0)."""
-    state = _state()
-    return not state.is_good(ch) and not state.is_evil(ch)
-
-
-def room_cabal(room: Room) -> str:
-    """KBK room->cabal: the cabal a room belongs to ("": none)."""
-    return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").of(room))
 
 
 def is_explore(room: Room | None) -> bool:

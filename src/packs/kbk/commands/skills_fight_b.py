@@ -41,7 +41,7 @@ def do_circle_stab(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     arg = ctx.word()
     chance = state.skill(ch, "circle stab")
-    if chance == 0 or ch.is_npc() or ch.level < helpers.skill_level(ch, "circle stab"):
+    if chance == 0 or ch.is_npc() or ch.level < state.skill_level(ch, "circle stab"):
         ch.send("Circling? What's that?\n")
         return
     if not arg:
@@ -106,7 +106,7 @@ def do_lunge(ctx: api.CommandCtx) -> None:
     arg = ctx.word()
     dam = 0
     chance = state.skill(ch, "lunge")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "lunge"):
+    if chance == 0 or ch.level < state.skill_level(ch, "lunge"):
         ch.send("Lunging? What's that?\n")
         return
     victim = helpers.victim_of(ch, arg)
@@ -146,9 +146,9 @@ def do_lunge(ctx: api.CommandCtx) -> None:
         if state.skill(ch, "enhanced damage") > 0 and game_utils.number_percent() <= state.skill(ch, "enhanced damage"):
             state.improve(ch, "enhanced damage", True, 1)
             share = helpers.c_div(game_utils.number_range(60, 100), 100)
-            dam += helpers.c_div(dam * share * api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "enhanced damage"), 100)
+            dam += helpers.c_div(dam * share * state.learned(ch, "enhanced damage"), 100)
         dam += state.damroll(ch)
-        dam *= api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "lunge")
+        dam *= state.learned(ch, "lunge")
         dam = helpers.c_div(dam, 100)
         multiplier = game_utils.number_range(helpers.c_div(levels, 8), helpers.c_div(levels, 4))
         multiplier = helpers.c_div(multiplier, 10) + 1  # KBK: += 6 / 4
@@ -170,15 +170,15 @@ api.register("lunge", do_lunge, pos=merc.POS_FIGHTING, show=1)
 def do_bandage(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_bandage 6577-6690: a rager's battle dressing heals,
     and may cure plague, blindness, poison and poison dust."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
-    if state.skill(ch, "bandage") == 0 or ch.level < helpers.skill_level(ch, "bandage"):
+    if state.skill(ch, "bandage") == 0 or ch.level < state.skill_level(ch, "bandage"):
         ch.send("Huh?\n")
         return
-    if state.cabal_down(ch, "rager", True):
+    if cabals.cabal_down(ch, "rager", True):
         return
     if ch.is_affected("bandage"):
         ch.send("You can't apply more aid yet.\n")
@@ -194,7 +194,7 @@ def do_bandage(ctx: api.CommandCtx) -> None:
             ch.send("They aren't here.\n")
             return
     assert victim is not None
-    if game_utils.number_percent() > api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "bandage"):
+    if game_utils.number_percent() > state.learned(ch, "bandage"):
         handler_game.act("You fail to apply battle dressing to $N's wounds.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n fumbles with $s bandages but fails to use them effectively.", ch, None, None, merc.TO_ROOM)
         ch.mana -= 35
@@ -243,7 +243,7 @@ def do_herb(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
-    if state.skill(ch, "herb") == 0 or ch.level < helpers.skill_level(ch, "herb"):
+    if state.skill(ch, "herb") == 0 or ch.level < state.skill_level(ch, "herb"):
         ch.send("Huh?\n")
         return
     if ch.is_affected("herb"):
@@ -260,7 +260,7 @@ def do_herb(ctx: api.CommandCtx) -> None:
             ch.send("They aren't here.\n")
             return
     assert victim is not None
-    if game_utils.number_percent() > api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "herb"):
+    if game_utils.number_percent() > state.learned(ch, "herb"):
         ch.send("You search for herbs but fail to find any.\n")
         handler_game.act("$n looks about in the bushes but finds nothing.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "herb", False, 4)
@@ -298,7 +298,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "cleave")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "cleave"):
+    if chance == 0 or ch.level < state.skill_level(ch, "cleave"):
         ch.send("You don't know how to cleave.\n")
         return
     arg = ctx.word()
@@ -345,7 +345,7 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     else:
         buf = "Help! %s just tried to cleave me in half!" % state_checks.PERS(ch, victim)
     sn = ch.get_weapon_sn()
-    skill = ch.get_weapon_skill(sn) + api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "cleave") + 10
+    skill = ch.get_weapon_skill(sn) + state.learned(ch, "cleave") + 10
     skill = max(0, min(helpers.c_div(skill, 2), 100))
     if _imp(ch):
         chance += 100
@@ -402,7 +402,7 @@ def do_deathstrike(ctx: api.CommandCtx) -> None:
     arg = ctx.word()
     if ch.is_npc():
         return
-    if state.skill(ch, "deathstrike") == 0 or ch.level < helpers.skill_level(ch, "deathstrike"):
+    if state.skill(ch, "deathstrike") == 0 or ch.level < state.skill_level(ch, "deathstrike"):
         ch.send("Huh?\n")
         return
     if ch.is_affected("deathstrike"):
@@ -476,7 +476,7 @@ def do_crush(ctx: api.CommandCtx) -> None:
     if ch.is_npc() and ch.is_affected(AffectFlag.CHARM):
         return
     chance = state.skill(ch, "crush")
-    if (chance == 0 or ch.level < helpers.skill_level(ch, "crush")) and ch.is_pc:
+    if (chance == 0 or ch.level < state.skill_level(ch, "crush")) and ch.is_pc:
         ch.send("Crushing, how do you do that again?\n")
         return
     victim = ch.fighting
@@ -542,7 +542,7 @@ def do_tail(ctx: api.CommandCtx) -> None:
     if (
         chance == 0
         or (ch.is_npc() and not helpers.off(ch, OffFlag.TAIL))
-        or (ch.is_pc and ch.level < helpers.skill_level(ch, "tail"))
+        or (ch.is_pc and ch.level < state.skill_level(ch, "tail"))
     ):
         ch.send("You don't have a tail to strike with like that.\n")
         return
@@ -582,7 +582,7 @@ def do_spellbane(ctx: api.CommandCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
-    if state.skill(ch, "spellbane") < 10 or ch.level < helpers.skill_level(ch, "spellbane"):
+    if state.skill(ch, "spellbane") < 10 or ch.level < state.skill_level(ch, "spellbane"):
         ch.send("Huh?\n")
         return
     if ch.is_affected("spellbane"):

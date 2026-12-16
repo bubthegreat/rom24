@@ -79,6 +79,7 @@ def sacrifice(ctx: Ctx) -> bool:
 
 @api.on_death(obj=INFINITY)
 def death(ctx: Ctx) -> bool:
+    state = api.pack_module("kbk/lib/state.py")
     ch, sword, room = _who(ctx)
     if not sword.equipped_to or ch.is_npc():
         return False
@@ -91,7 +92,7 @@ def death(ctx: Ctx) -> bool:
         handler_game.act(text, ch, sword, None, to)
     fight.stop_fighting(ch, False)
     room.get(ch)
-    _room(merc.ROOM_VNUM_TEMPLE).put(ch)
+    state.room(merc.ROOM_VNUM_TEMPLE).put(ch)
     ch.hit = ch.max_hit // 3
     sword.extract()
     return True
@@ -99,6 +100,7 @@ def death(ctx: Ctx) -> bool:
 
 @api.on_speech(obj=INFINITY)
 def speech(ctx: Ctx) -> None:
+    state = api.pack_module("kbk/lib/state.py")
     ch, sword, room = _who(ctx)
     if not sword.equipped_to or ctx.arg.lower() != "take me to the home of my ancestors!":
         return
@@ -109,7 +111,7 @@ def speech(ctx: Ctx) -> None:
         "You feel yourself transported to the ancestral home of those who forged Infinity.", ch, sword, None, merc.TO_CHAR
     )
     room.get(ch)
-    _room(ANCESTORS).put(ch)
+    state.room(ANCESTORS).put(ch)
     handler_game.act(
         "Your journey causes you to contemplate on the lives of your ancestors for some time.", ch, None, None, merc.TO_CHAR
     )
@@ -118,10 +120,6 @@ def speech(ctx: Ctx) -> None:
     ch.mana //= 10
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 8)
     ch.do_look("auto")
-
-
-def _room(vnum: int) -> Room:
-    return instance.rooms[instance.instances_by_room[vnum][0]]
 
 
 @api.on_fight(obj=INFINITY)
@@ -171,10 +169,11 @@ def pulse_prog_sword_infinity(ctx: Ctx) -> None:
 @api.on_entry(obj=INFINITY)
 def entry_prog_sword_infinity(ctx: Ctx) -> None:
     """KBK iprog.c 1550-1569: it strikes at evil where its wielder arrives."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, sword, room = _who(ctx)
     if not _kbk().is_worn(sword):
         return
-    for rch in _kbk().people(room):
+    for rch in state.people(room):
         if state_checks.IS_EVIL(rch) and game_utils.number_percent() > 60 and not fight.is_safe(ch, rch):
             act("As you see $N, $p calls out to you to strike a blow against evil!", ch, sword, rch, merc.TO_CHAR)
             act("As $n arrives, $p seems to strike out of its own accord against $N!", ch, sword, rch, merc.TO_NOTVICT)
@@ -199,14 +198,15 @@ KEYS = (
 def _key(here: int, there: int, text: str) -> api.prog_triggers.ProgFunc:
     def get_prog_palace_key(ctx: Ctx) -> None:
         """KBK iprog.c 1040-1158 get_prog_palace_key_one to _six."""
+        state = api.pack_module("kbk/lib/state.py")
         ch, key = cast("Living", ctx.actor), cast("Items", ctx.obj)
         room = cast("Room", ch.in_room)
         if room.vnum == here:
             act(text, ch, None, None, merc.TO_ALL)
-            for victim in _kbk().people(room):
+            for victim in state.people(room):
                 victim.send("You scramble onto the platform, and are sped rapidly to...\n")
                 act("$n scrambles onto the platform.", victim, None, None, merc.TO_ROOM)
-                _kbk().move(victim, _kbk().room(there))
+                state.move(victim, state.room(there))
                 victim.do_look("auto")
         key.extract()
 
@@ -367,11 +367,12 @@ def fight_prog_crystal_talon(ctx: Ctx) -> None:
 @api.on_fight(obj=28016)
 def fight_prog_belt_fire_demon(ctx: Ctx) -> None:
     """KBK iprog.c 1350-1372: its hellfire sears the foe's side."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, obj, victim = _bearer(ctx)
     if not (_kbk().is_worn(obj) and game_utils.number_percent() < 6):
         return
     act("You hear mocking laughter as an inferno roars out of $p!", ch, obj, None, merc.TO_ALL)
-    for vch in _kbk().people(cast("Room", ch.in_room)):
+    for vch in state.people(cast("Room", ch.in_room)):
         if vch.in_room is not ch.in_room:
             continue  # the hellfire killed it already
         if not vch.is_same_group(victim) and vch.fighting is not ch:
@@ -444,6 +445,7 @@ def greet_prog_elthian(ctx: Ctx) -> None:
 def speech_prog_elthian(ctx: Ctx) -> None:
     """KBK mprog.c 467-488: the platform, which ends a short ghost
     (ch->ghost = 0)."""
+    state = api.pack_module("kbk/lib/state.py")
     mob, ch = cast("Npc", ctx.mob), cast("Living", ctx.actor)
     if cast("Room", mob.in_room).vnum != 28008 or ("Yes" not in ctx.arg and "yes" not in ctx.arg) or ch.is_npc():
         return
@@ -455,9 +457,9 @@ def speech_prog_elthian(ctx: Ctx) -> None:
         ch, None, None, merc.TO_CHAR,
     )
     api.pack_module("kbk/lib/state.py").char(ch).ghost_timer = 0
-    _kbk().move(ch, _kbk().room(28009))
+    state.move(ch, state.room(28009))
     ch.do_look("auto")
-    for bel in _kbk().people(cast("Room", ch.in_room)):
+    for bel in state.people(cast("Room", ch.in_room)):
         if not bel.is_npc() or cast("Npc", bel).vnum != 28004:
             continue
         act(
@@ -470,10 +472,11 @@ def speech_prog_elthian(ctx: Ctx) -> None:
 @api.on_death(mob=28011)
 def death_prog_obsidian_prince(ctx: Ctx) -> bool:
     """KBK mprog.c 490-524: he escapes, and leaves his arms to a player there."""
+    state = api.pack_module("kbk/lib/state.py")
     mob = cast("Npc", ctx.mob)
     mob.do_say("I cannot be defeated! I will rise again!")
     room = cast("Room", mob.in_room)
-    rec = next((person for person in _kbk().people(room) if not person.is_npc()), None)
+    rec = next((person for person in state.people(room) if not person.is_npc()), None)
     if rec is None:
         return False
     act("A cloud of crimson mist descends over the room, and when it disperses, $n is gone!", mob, None, None, merc.TO_ALL)
@@ -486,9 +489,9 @@ def death_prog_obsidian_prince(ctx: Ctx) -> bool:
             rec.put(obj)
     mob.extract(True)
     act("Behind the Throne, you find a shimmering portal that seems the only way out.", rec, None, None, merc.TO_ALL)
-    for looper in _kbk().people(cast("Room", rec.in_room)):
+    for looper in state.people(cast("Room", rec.in_room)):
         act("You step through the shimmering portal to find yourself back on your home plane.", looper, None, None, merc.TO_CHAR)
         act("$n passes through the shimmering portal.", looper, None, None, merc.TO_NOTVICT)
-        _kbk().move(looper, _kbk().room(3005))
+        state.move(looper, state.room(3005))
         looper.do_look("auto")
     return True

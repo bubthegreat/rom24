@@ -60,5 +60,5 @@ def ghosts_leave(kind: Literal["area", "mobile", "violence", "tick"]) -> None:
 @api.hook(api.hooks.boot_finished)
 def cabal_items_back(port: int, areas: int, seconds: float) -> None:
     """KBK db.c boot_db 1079: after the first reset of the areas, the cabal
-    items are where they were (lib/progs2_helpers.py load_cabal_items)."""
-    api.pack_module("kbk/lib/progs2_helpers.py").load_cabal_items()
+    items are where they were (lib/cabals_helpers.py load_cabal_items)."""
+    api.pack_module("kbk/lib/cabals_helpers.py").load_cabal_items()

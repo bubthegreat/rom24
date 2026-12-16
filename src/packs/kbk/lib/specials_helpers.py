@@ -19,7 +19,6 @@ from rom24 import api, const, game_utils, instance, merc, special
 if TYPE_CHECKING:
     from rom24.const import SpellFun
     from rom24.handler_npc import Npc
-    from rom24.handler_room import Room
     from rom24.living import Living
 
 
@@ -30,31 +29,15 @@ def _state() -> Any:  # noqa: ANN401 the module lib/state.py
 # --- who is here ------------------------------------------------------------------------------
 
 
-def people(room: Room | None) -> list[Living]:
-    """KBK ``for (vch = room->people; vch; vch = vch->next_in_room)``: who is
-    in the room, the newest arrival first, as the loop starts. One that a blow
-    of the loop has taken out of the game is left out when its turn comes
-    (``present``)."""
-    if room is None:
-        return []
-    return [instance.characters[i] for i in list(room.people) if i in instance.characters]
-
-
 def present(ch: Living) -> bool:
     """``ch`` is still in the game (not extracted by a blow of the loop)."""
     return ch.instance_id in instance.characters and ch.in_room is not None
 
 
-def characters() -> list[Living]:
-    """KBK ``for (vch = char_list; vch; vch = vch->next)``: every character,
-    the newest first (stock update.c's order, as the engine's npc_update)."""
-    return list(reversed(list(instance.characters.values())))
-
-
 def attacker(ch: Living, bits: int = 2) -> Living | None:
     """KBK special.c's usual pick: the first in the room who fights ``ch``
     and wins ``number_bits(bits) == 0``. Only those who fight ``ch`` draw."""
-    for vch in people(ch.in_room):
+    for vch in cast("list[Living]", _state().people(ch.in_room)):
         if vch.fighting is ch and game_utils.number_bits(bits) == 0:
             return vch
     return None
@@ -63,40 +46,20 @@ def attacker(ch: Living, bits: int = 2) -> Living | None:
 def first_attacker(ch: Living) -> Living | None:
     """KBK special.c's other pick: the first in the room who fights ``ch``
     (no draw)."""
-    return next((vch for vch in people(ch.in_room) if vch.fighting is ch), None)
-
-
-def by_id(number: int | None) -> Living | None:
-    """The character of that instance id, if it is still in the game."""
-    return instance.characters.get(number) if number else None
-
-
-def master(ch: Living) -> Living | None:
-    """KBK ch->master."""
-    return by_id(ch.master)
-
-
-def leader(ch: Living) -> Living | None:
-    """KBK ch->leader."""
-    return by_id(ch.leader)
+    return next((vch for vch in _state().people(ch.in_room) if vch.fighting is ch), None)
 
 
 def last_fought(ch: Living) -> Living | None:
     """KBK ch->last_fought (sections.py Char.last_fought, an instance id). KBK
     sets it in violence_update (fight.c 247); a character taken out of the
     game is none."""
-    return by_id(cast("int", _state().char(ch).last_fought))
+    return cast("Living | None", _state().by_id(_state().char(ch).last_fought))
 
 
 def same_cabal(ch: Living, victim: Living) -> bool:
     """KBK ``ch->cabal == victim->cabal`` (0 == 0 for two of no cabal)."""
     state = _state()
     return cast("bool", state.char(ch).cabal == state.char(victim).cabal)
-
-
-def vnum(ch: Living) -> int:
-    """KBK ch->pIndexData->vnum of a mob; 0 for a player."""
-    return cast("int", _state().mob_vnum(ch))
 
 
 def spec(name: str, ch: Living) -> bool:
@@ -161,14 +124,6 @@ def myell(ch: Living, text: str) -> None:
 
 
 # --- moves ------------------------------------------------------------------------------------
-
-
-def move_to(ch: Living, room: Room) -> None:
-    """KBK char_from_room, char_to_room."""
-    here = ch.in_room
-    if here is not None:
-        cast("Any", here).get(ch)
-    room.put(ch)
 
 
 def raw_kill(ch: Living, victim: Living) -> None:

@@ -320,7 +320,7 @@ def do_bearcharge(ctx: api.CommandCtx) -> None:
     if (
         chance == 0
         or (ch.is_npc() and not helpers.off(ch, OffFlag.BASH) and state.mob_vnum(ch) != MOB_VNUM_ENFORCER)
-        or (ch.is_pc and ch.level < helpers.skill_level(ch, "bearcharge"))
+        or (ch.is_pc and ch.level < state.skill_level(ch, "bearcharge"))
     ):
         ch.send("You dont know how to Bear Charge.\n")
         return
@@ -402,7 +402,7 @@ def do_whirl(ctx: api.CommandCtx) -> None:
     helpers = _helpers()
     ch = ctx.ch
     chance = state.skill(ch, "whirl")
-    if chance == 0 or (ch.level < helpers.skill_level(ch, "whirl") and ch.is_pc):
+    if chance == 0 or (ch.level < state.skill_level(ch, "whirl") and ch.is_pc):
         ch.send("Huh??\n")
         return
     victim = ch.fighting
@@ -500,11 +500,10 @@ def do_findwood(ctx: api.CommandCtx) -> None:
     """KBK morefight.c do_findwood 806-869: a ranger finds a log of maple,
     magic wood or oak in a forest."""
     state = _state()
-    helpers = _helpers()
     ch = ctx.ch
     arg = ctx.word()
     chance = state.skill(ch, "fwood")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "fwood"):
+    if chance == 0 or ch.level < state.skill_level(ch, "fwood"):
         ch.send("Huh?\n")
         return
     if _room(ch).sector_type != merc.SECT_FOREST:
@@ -528,12 +527,11 @@ def do_carve(ctx: api.CommandCtx) -> None:
     """KBK morefight.c do_carve 871-977: a ranger carves a staff from a log.
     A failure destroys the wood. (KBK teaches "fwood" by it: as KBK.)"""
     state = _state()
-    helpers = _helpers()
     ch = ctx.ch
     argument = ctx.rest
     arg = ctx.word()
     chance = state.skill(ch, "carve")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "carve"):
+    if chance == 0 or ch.level < state.skill_level(ch, "carve"):
         ch.send("Huh?\n")
         return
     if not arg:

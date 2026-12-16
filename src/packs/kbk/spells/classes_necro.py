@@ -37,11 +37,6 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: a caster stands somewhere
 
 
-def _people(room: Room) -> list[Living]:
-    """Who is in the room, as a list the room may change under."""
-    return [instance.characters[n] for n in room.people[:] if n in instance.characters]
-
-
 def _serve(mob: Npc, ch: Living) -> None:
     """KBK: char_to_room is done; add_follower(mob, ch), mob->leader = ch."""
     handler_ch.add_follower(mob, ch)
@@ -134,12 +129,12 @@ def spell_dark_summons(ctx: api.SpellCtx) -> None:
         if (
             pet.is_npc()
             and pet.is_affected(AffectFlag.CHARM)
-            and (pet.act & ActFlag.UNDEAD or helpers.mob_vnum(pet) in golems)
+            and (pet.act & ActFlag.UNDEAD or state.mob_vnum(pet) in golems)
             and helpers.is_master(pet, ch)
         ):
             fight.stop_fighting(pet, True)
             handler_game.act("$n disappears suddenly.", pet, None, None, merc.TO_ROOM)
-            api.pack_module("kbk/lib/progs_helpers.py").move(pet, _room(ch))
+            state.move(pet, _room(ch))
             handler_game.act("$n arrives suddenly, kneeling before $N outside the circle.", pet, None, ch, merc.TO_ROOM)
             found = True
     if not found:
@@ -203,14 +198,15 @@ def spell_banshee_call(ctx: api.SpellCtx) -> None:
 def _minions(ch: Living, vnums: tuple[int, ...]) -> list[Living]:
     """KBK necro.c 198-206 (each minion spell): the charmed mobs of those
     vnums in ``ch``'s group here that serve ``ch``."""
+    state = api.pack_module("kbk/lib/state.py")
     helpers = _helpers()
     return [
         gch
-        for gch in _people(_room(ch))
+        for gch in state.people(_room(ch))
         if ch.is_same_group(gch)
         and gch.is_npc()
         and gch.is_affected(AffectFlag.CHARM)
-        and helpers.mob_vnum(gch) in vnums
+        and state.mob_vnum(gch) in vnums
         and helpers.is_master(gch, ch)
     ]
 
@@ -285,20 +281,21 @@ def spell_minion_sneak(ctx: api.SpellCtx) -> None:
 def spell_minion_recall(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_minion_recall 284-311: word of recall, and one's
     zombies and golems follow."""
+    state = api.pack_module("kbk/lib/state.py")
     helpers = _helpers()
     ch = ctx.ch
     room = _room(ch)
     _cast("word of recall", ch.level, ch, ch)
     vnums = (helpers.MOB_VNUM_ZOMBIE, helpers.MOB_VNUM_G_GOLEM, helpers.MOB_VNUM_L_GOLEM)
-    for gch in _people(room):
+    for gch in state.people(room):
         if (
             ch.is_same_group(gch)
             and gch.is_npc()
             and gch.is_affected(AffectFlag.CHARM)
-            and helpers.mob_vnum(gch) in vnums
+            and state.mob_vnum(gch) in vnums
             and helpers.is_master(gch, ch)
         ):
-            api.pack_module("kbk/lib/progs_helpers.py").move(gch, _room(ch))
+            api.pack_module("kbk/lib/state.py").move(gch, _room(ch))
             handler_game.act("$n appears in the room.", gch, None, None, merc.TO_ROOM)
     ch.send("Ok.\n")
 
@@ -436,9 +433,10 @@ def spell_preserve(ctx: api.SpellCtx) -> None:
 
 
 def _has_golem(ch: Living, vnum: int) -> bool:
+    state = api.pack_module("kbk/lib/state.py")
     helpers = _helpers()
     return any(
-        check.is_npc() and helpers.is_master(check, ch) and helpers.mob_vnum(check) == vnum
+        check.is_npc() and helpers.is_master(check, ch) and state.mob_vnum(check) == vnum
         for check in list(instance.characters.values())
     )
 

@@ -46,7 +46,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
     arg = ctx.word()
     victim = ch.fighting if not arg else ch.get_char_room(arg)
     chance = state.skill(ch, "shield cleave")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "shield cleave"):
+    if chance == 0 or ch.level < state.skill_level(ch, "shield cleave"):
         ch.send("You don't know the methods to cleave a shield in two.\n")
         return
     using_primary = True
@@ -120,7 +120,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act("You position yourself to minimize the effectiveness of $n's shield-cleave.", ch, None, victim, merc.TO_VICT)
         chance -= 25
     # KBK reads a mob's pcdata here, which it has not: a mob has learned nothing.
-    if victim.is_affected("shield of truth") and api.pack_module("kbk/lib/skills_fight_helpers.py").learned(victim, "shieldbash") > 75:
+    if victim.is_affected("shield of truth") and state.learned(victim, "shieldbash") > 75:
         handler_game.act(
             "Striking preemptively, $N catches you offguard during your shield-cleave attempt and drives at you with $S shield!",
             ch, None, victim, merc.TO_CHAR,
@@ -188,7 +188,7 @@ def do_breath_fire(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     level = helpers.drain(ch) + ch.level
     chance = state.skill(ch, "breath fire")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "breath fire"):
+    if chance == 0 or ch.level < state.skill_level(ch, "breath fire"):
         ch.send("You aren't able to breath fire.\n")
         return
     if ch.is_affected("breath fire"):
@@ -244,7 +244,7 @@ def do_rear_kick(ctx: api.CommandCtx) -> None:
     if ch.race.name != "centaur":
         ch.send("You don't have a centaur's rear legs to kick like that.\n")
         return
-    if ch.is_pc and ch.level < helpers.skill_level(ch, "rear kick"):
+    if ch.is_pc and ch.level < state.skill_level(ch, "rear kick"):
         ch.send("You do not have the ability to rear kick yet.\n")
         return
     if ch.is_npc() and not helpers.off(ch, OffFlag.KICK):
@@ -256,7 +256,7 @@ def do_rear_kick(ctx: api.CommandCtx) -> None:
     helpers.wait_state(ch, 24)
     handler_game.act("$n whips about and kicks out with $s hind legs!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You whip about and kick out with your hind legs!", ch, None, None, merc.TO_CHAR)
-    if ch.is_npc() or game_utils.number_percent() < api.pack_module("kbk/lib/skills_fight_helpers.py").learned(ch, "rear kick"):
+    if ch.is_npc() or game_utils.number_percent() < state.learned(ch, "rear kick"):
         levels = helpers.drain(ch) + ch.level
         dam = game_utils.number_range(helpers.c_div(ch.level, 2), ch.level)
         dam += ch.stat(merc.STAT_STR)
@@ -276,7 +276,7 @@ def do_forage(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "forage")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "forage"):
+    if chance == 0 or ch.level < state.skill_level(ch, "forage"):
         ch.send("You aren't able to decide on which plants are edible.\n")
         return
     if ch.in_room is None or ch.in_room.sector_type != merc.SECT_FOREST:
@@ -305,10 +305,9 @@ def do_defend(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_defend 8677-8726: name the player one defends
     (Char.defending keeps its id). Nothing else in KBK reads it."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
-    if state.skill(ch, "defend") == 0 or ch.level < helpers.skill_level(ch, "defend"):
+    if state.skill(ch, "defend") == 0 or ch.level < state.skill_level(ch, "defend"):
         ch.send("You aren't able to defend other people.\n")
         return
     held = state.char(ch)
@@ -350,7 +349,7 @@ def do_pugil(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     arg = ctx.word()
     chance = state.skill(ch, "pugil")
-    if chance == 0 or ch.is_npc() or ch.level < helpers.skill_level(ch, "pugil"):
+    if chance == 0 or ch.is_npc() or ch.level < state.skill_level(ch, "pugil"):
         ch.send("You're not trained in the art of pugiling.\n")
         return
     if not arg:
@@ -397,10 +396,9 @@ def do_protection_heat_cold(ctx: api.CommandCtx) -> None:
     and cold for a while. What it lessens is the code of the spells that read
     it."""
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "protection heat cold")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "protection heat cold"):
+    if chance == 0 or ch.level < state.skill_level(ch, "protection heat cold"):
         ch.send("You don't know how to protect yourself from the elements.\n")
         return
     if ch.is_affected("protection heat cold"):
@@ -464,7 +462,7 @@ def do_spike(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_FIGHTING:
         ch.send("You can't spike them in the heat of battle.\n")
         return
-    if state.skill(ch, "spike") == 0 or ch.level < helpers.skill_level(ch, "spike"):
+    if state.skill(ch, "spike") == 0 or ch.level < state.skill_level(ch, "spike"):
         ch.send("Huh?\n")
         return
     if not arg:

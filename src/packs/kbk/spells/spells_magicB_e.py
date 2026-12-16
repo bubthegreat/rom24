@@ -246,10 +246,11 @@ def spell_unholy_bless(ctx: api.SpellCtx) -> None:
 def spell_eyes_of_intrigue(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_eyes_of_intrigue 10165-10225: Ancient's spies show
     where someone is."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if state.cabal_down(ch, "ancient", True):
+    if cabals.cabal_down(ch, "ancient", True):
         return
     if ch.is_affected(ctx.sn):
         ch.send("You cannot call upon your spy network again so soon.\n")
@@ -294,6 +295,7 @@ def spell_confuse(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_confuse 10227-10278: the victim attacks the first
     one the caster sees in the room (KBK's count stays 0, so no draw picks
     another), then the caster."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
@@ -301,7 +303,7 @@ def spell_confuse(ctx: api.SpellCtx) -> None:
     if victim.is_affected("confuse"):
         handler_game.act("$N is already thoroughly confused.", ch, None, victim, merc.TO_CHAR)
         return
-    if state.cabal_down(ch, "outlaw", True):
+    if cabals.cabal_down(ch, "outlaw", True):
         return
     if handler_magic.saves_spell(ctx.level, victim, merc.DAM_MENTAL) and game_utils.number_percent() < 90:
         victim.send("You failed.\n")  # KBK tells the victim
@@ -414,9 +416,9 @@ def spell_deafen(ctx: api.SpellCtx) -> None:
 def spell_scrying(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_scrying 9960-9999: Arcana's Orb of Magic shows where
     someone is."""
-    state = api.pack_module("kbk/lib/state.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
-    if state.cabal_down(ch, "arcana", True):
+    if cabals.cabal_down(ch, "arcana", True):
         return
     victim = ch.get_char_world(handler_magic.target_name)
     if victim is None:
@@ -599,12 +601,13 @@ def spell_incinerate(ctx: api.SpellCtx) -> None:
 def spell_beast_call(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_beast_call 2418-2497: Sylvan's power. A beast of
     the wilds comes, follows and attacks."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
-    if state.cabal_down(ch, "sylvan", True) and not state_checks.IS_IMMORTAL(ch):
+    if cabals.cabal_down(ch, "sylvan", True) and not state_checks.IS_IMMORTAL(ch):
         return
     # KBK looks only at the head of char_list, the newest character, then breaks.
     newest = next(reversed(instance.characters.values()), None)
@@ -662,6 +665,7 @@ def spell_beast_call(ctx: api.SpellCtx) -> None:
 def spell_ward_diminution(ctx: api.SpellCtx) -> None:
     """KBK morecabal.c spell_ward_diminution 2587-2625: Arcana's shield of
     mana (what it stops is lib fight.check_ward_diminution's part)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
@@ -671,7 +675,7 @@ def spell_ward_diminution(ctx: api.SpellCtx) -> None:
     if ch.is_affected(WARD_TIMER):
         ch.send("You cannot yet gather the energies to summon another ward of diminution.\n")
         return
-    if state.cabal_down(ch, "arcana", True):
+    if cabals.cabal_down(ch, "arcana", True):
         return
     ch.affect_add(handler.init_affect(ctx.sn, ctx.level, 6, aftype=state.AFT_POWER))
     ch.affect_add(

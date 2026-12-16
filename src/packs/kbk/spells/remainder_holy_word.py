@@ -32,7 +32,6 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
     invisibility is touched. The caster keeps nine tenths of its moves,
     mana and health (stock: no moves and half its health)."""
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    more = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
@@ -51,7 +50,7 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
         if vch.invis_level > merc.LEVEL_HERO:
             continue
         vgood, vevil = state.is_good(vch), state.is_evil(vch)
-        if (good and vgood) or (evil and vevil) or (more.is_neutral(ch) and more.is_neutral(vch) and ch is vch):
+        if (good and vgood) or (evil and vevil) or (state.is_neutral(ch) and state.is_neutral(vch) and ch is vch):
             vch.send("You feel more powerful.\n")
             magic.cast_spell("frenzy", 60, ch, vch)
             magic.cast_spell("bless", 60, ch, vch)
@@ -61,7 +60,7 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
                 magic.cast_spell("curse", level * 2, ch, vch)
                 vch.send("You are struck down!\n")
                 magic.cast_spell(wrath, level * 2, ch, vch)
-        elif more.is_neutral(ch):
+        elif state.is_neutral(ch):
             if not rom_fight.is_safe_spell(ch, vch, True):
                 magic.cast_spell("curse", game_utils.c_div(level, 2), ch, vch)
                 vch.send("You are struck down!\n")

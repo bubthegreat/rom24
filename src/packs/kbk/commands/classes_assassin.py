@@ -316,9 +316,8 @@ def do_bindwounds(ctx: api.CommandCtx) -> None:
     For plague and poison dust see the module's note."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
-    if state.skill(ch, "bindwounds") == 0 or ch.level < helpers.skill_level(ch, "bindwounds"):
+    if state.skill(ch, "bindwounds") == 0 or ch.level < state.skill_level(ch, "bindwounds"):
         ch.send("Huh?\n")
         return
     if ch.is_affected("bindwounds"):
@@ -327,7 +326,7 @@ def do_bindwounds(ctx: api.CommandCtx) -> None:
     if ch.mana < 40:
         ch.send("You don't have the mana.\n")
         return
-    if game_utils.number_percent() > helpers.learned(ch, "bindwounds"):
+    if game_utils.number_percent() > state.learned(ch, "bindwounds"):
         ch.send("You fail to focus on your injuries.\n")
         handler_game.act("$n fails to focus on $s injuries and bind $s wounds.", ch, None, None, merc.TO_ROOM)
         ch.mana -= 12
@@ -401,7 +400,7 @@ def do_vanish(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "vanish")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "vanish"):
+    if chance == 0 or ch.level < state.skill_level(ch, "vanish"):
         ch.send("Huh?\n")
         return
     if ch.is_affected("vanish"):
@@ -464,7 +463,7 @@ def do_endure(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "endure")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "endure"):
+    if chance == 0 or ch.level < state.skill_level(ch, "endure"):
         ch.send("Huh?\n")
         return
     if ch.fighting is not None:
@@ -504,7 +503,7 @@ def do_heightened_awareness(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "heightened awareness")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "heightened awareness"):
+    if chance == 0 or ch.level < state.skill_level(ch, "heightened awareness"):
         ch.send("Huh?\n")
         return
     if ch.fighting is not None:

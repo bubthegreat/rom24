@@ -221,7 +221,7 @@ def spec_bounty_hunter(ch: Npc) -> bool:
     if ch.fighting is None:
         return False
     if game_utils.number_percent() < 7:
-        for vch in h.people(ch.in_room):
+        for vch in _state().people(ch.in_room):
             if vch.is_npc() or _state().char(vch).bounty >= 500 or vch.fighting is None or vch.fighting is not ch:
                 continue
             handler_game.act("$n places a bounty of 500 gold on the head of $N!", ch, None, vch, merc.TO_NOTVICT)
@@ -262,7 +262,7 @@ def spec_destructorrage(ch: Npc) -> bool:
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
-    for victim in h.people(ch.in_room):
+    for victim in _state().people(ch.in_room):
         if not h.present(ch):
             break
         if not h.present(victim) or h.same_cabal(ch, victim) or victim.is_immortal():
@@ -297,7 +297,7 @@ def spec_blitz(ch: Npc) -> bool:
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
-    here = h.people(ch.in_room)
+    here = _state().people(ch.in_room)
     if not here:
         return False
     victim = here[0]
@@ -404,7 +404,7 @@ def spec_destructorcombo(ch: Npc) -> bool:
     h = _h()
     if ch.position != merc.POS_FIGHTING:
         return False
-    here = h.people(ch.in_room)
+    here = _state().people(ch.in_room)
     victim = here[0] if here else None
     if victim is None or victim.fighting is not ch or h.same_cabal(ch, victim) or victim.in_room != ch.in_room:
         return True
@@ -483,7 +483,7 @@ def spec_meph(ch: Npc) -> bool:
     victim = ch.fighting
     if victim is None:
         return False
-    for rmfire in h.people(ch.in_room):
+    for rmfire in _state().people(ch.in_room):
         if rmfire.is_affected("fireshield"):
             rmfire.affect_strip("fireshield")
         if rmfire.is_affected("shield of flames"):
@@ -519,11 +519,10 @@ def spec_baalzebub(ch: Npc) -> bool:
     """KBK special.c 4513-4567: it gouges an eye of one who fights it and
     sees, or stabs."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    h = _h()
     if game_utils.number_percent() > 85 or ch.position != merc.POS_FIGHTING:
         return False
     victim = next(
-        (vch for vch in h.people(ch.in_room) if not vch.is_affected(AffectFlag.BLIND) and vch.fighting is ch), None
+        (vch for vch in _state().people(ch.in_room) if not vch.is_affected(AffectFlag.BLIND) and vch.fighting is ch), None
     )
     if victim is None:
         return False
@@ -574,8 +573,8 @@ def spec_obsidian_prince(ch: Npc) -> bool:
         handler_game.act("The portal opens and a hulking greater ice devil steps out, chittering viciously to itself.", ch, None, None, merc.TO_ALL)
         handler_game.act("Regarding you disdainfully, the devil kneels before the Obsidian Prince.", ch, None, None, merc.TO_ALL)
         handler_game.act("The Obsidian Prince smirks and says 'Kill them all.'", ch, None, None, merc.TO_ALL)
-        for victim in h.people(ch.in_room):
-            if not h.present(victim) or (victim.is_npc() and h.vnum(victim) == ch.vnum):
+        for victim in _state().people(ch.in_room):
+            if not h.present(victim) or (victim.is_npc() and _state().mob_vnum(victim) == ch.vnum):
                 continue
             if victim.is_immortal() and not ch.can_see(victim):
                 handler_game.act("The devil gestures at $n, uttering a word of power.", victim, None, None, merc.TO_NOTVICT)
@@ -657,8 +656,8 @@ def spec_ishmael(ch: Npc) -> bool:
     h = _h()
     if ch.fighting is None:
         return False
-    here = h.people(ch.in_room)
-    if any(vch.is_npc() and h.vnum(vch) == OBSIDIAN_PHANTASMAL for vch in here):
+    here = _state().people(ch.in_room)
+    if any(vch.is_npc() and _state().mob_vnum(vch) == OBSIDIAN_PHANTASMAL for vch in here):
         return True
     handler_game.act("$n grins evilly before raising his hands and speaking a word of unholy power.", ch, None, None, merc.TO_ROOM)
     for victim in here:
@@ -734,7 +733,7 @@ def spec_master_warrior(ch: Npc) -> bool:
     elif action == 2:
         f.one_hit_new(ch, victim, merc.TYPE_UNDEFINED, f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 250, "jaw smash")
     elif action == 3:
-        group = next((g for g in h.characters() if g.is_same_group(victim) and not g.is_npc()), None)
+        group = next((g for g in _state().characters() if g.is_same_group(victim) and not g.is_npc()), None)
         if group is None:
             return False
         fight.stop_fighting(ch, False)
@@ -764,7 +763,7 @@ def spec_marshall(ch: Npc) -> bool:
     h = _h()
     if ch.fighting is None:
         return False
-    if not any(vch.fighting is ch for vch in h.people(ch.in_room)):
+    if not any(vch.fighting is ch for vch in _state().people(ch.in_room)):
         return False
     vch = None
     while vch is None:
@@ -911,7 +910,7 @@ def spec_healer_mercenary(ch: Npc) -> bool:
     only below 60% of the master's life. An immortal master sees the
     spell's name."""
     h = _h()
-    master = h.master(ch)
+    master = _state().by_id(ch.master)
     if master is None or master.in_room != ch.in_room:
         return False
     if game_utils.number_percent() <= 38:

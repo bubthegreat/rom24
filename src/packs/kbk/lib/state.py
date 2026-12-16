@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, cast
 
-from rom24 import api, const, flags, instance, merc
+from rom24 import const, flags, instance, merc, nanny
 
 if TYPE_CHECKING:
     import enum
@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from rom24.handler_item import Items
     from rom24.handler_npc import Npc
     from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
     from rom24.living import Living
 
 # KBK merc.h AFT_*: what kind of thing an affect is (affect.aftype).
@@ -124,6 +125,64 @@ def own_name_back(ch: Living, paf: AFFECT_DATA) -> None:
         char(ch).cloaked = 0
 
 
+# --- who and what is where ---------------------------------------------------------------------
+
+
+def characters() -> list[Living]:
+    """KBK char_list: every character, the newest first."""
+    return list(reversed(list(instance.characters.values())))
+
+
+def playing() -> list[Living]:
+    """KBK descriptor_list, those CON_PLAYING: each one's character."""
+    return [
+        cast("Living", d.character)  # Living: a playing descriptor holds its character
+        for d in list(merc.descriptor_list)
+        if d.is_connected(nanny.con_playing) and d.character is not None
+    ]
+
+
+def room(vnum: int) -> Room | None:
+    """KBK get_room_index: the room of that vnum, if the world has it."""
+    ids = instance.instances_by_room.get(vnum)
+    return instance.rooms[ids[0]] if ids else None
+
+
+def people(where: Room | None) -> list[Living]:
+    """KBK room->people, the newest arrival first, as a list the room may
+    change under (C's vch_next). One that is out of the game is left out."""
+    if where is None:
+        return []
+    return [instance.characters[number] for number in where.people[:] if number in instance.characters]
+
+
+def move(ch: Living, to: Room | None) -> None:
+    """KBK char_from_room, then char_to_room; a room that is not here moves no one."""
+    if to is None:
+        return
+    if ch.in_room is not None:
+        ch.in_room.get(ch)
+    to.put(ch)
+
+
+def carrying(ch: Living) -> list[Items]:
+    """KBK ch->carrying: all one has, worn or not, the newest first
+    (obj_to_char puts it at the head), as a list that may change under."""
+    return [instance.items[number] for number in ch.inventory[:] if number in instance.items]
+
+
+def holder(obj: Items) -> Living | None:
+    """KBK obj->carried_by: the one who holds it itself, not in a bag."""
+    env = obj.environment
+    return cast("Living", env) if env is not None and env.is_living else None
+
+
+def by_id(number: int | None) -> Living | None:
+    """The character of that instance id (ch.master, ch.leader, ...), if it
+    is still in the game."""
+    return instance.characters.get(number) if number else None
+
+
 def by_name(name: str) -> Living | None:
     """KBK lookup.c find_char_by_name: the player (else the mob) of that name."""
     if not name:
@@ -142,6 +201,13 @@ def learned(ch: Living, name: str) -> int:
     """KBK ch->pcdata->learned[sn]: what a player has learned, its level
     aside. A mob has no pcdata (KBK's C would read NULL): it gets its skill."""
     return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else skill(ch, name)
+
+
+def learn(ch: Living, name: str, value: int) -> None:
+    """KBK ch->pcdata->learned[sn] = value. A mob has no pcdata (KBK would
+    crash); a name KBK has no skill of writes nowhere."""
+    if ch.is_pc and name in const.skill_table:
+        cast("Pc", ch).learned[name] = value
 
 
 def _guild(ch: Living) -> const.Guild:
@@ -275,9 +341,3 @@ def cabal_guard(ch: Living) -> bool:
 def cabal_outer_guard(ch: Living) -> bool:
     """KBK merc.h IS_CABAL_OUTER_GUARD: a mob with the outer_guardian flag."""
     return bool(ch.is_npc() and ch.act & flag(flags.ActFlag, "outer_guardian"))
-
-
-def cabal_down(ch: Living, cabal: str, show: bool) -> bool:
-    """KBK act_obj.c cabal_down_new: whether ``ch``'s cabal has lost its
-    power (lib/cabals_helpers.py)."""
-    return cast("bool", api.pack_module("kbk/lib/cabals_helpers.py").cabal_down(ch, cabal, show))

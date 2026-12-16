@@ -31,7 +31,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-EMPIRE_SLEADER = 4  # KBK merc.h 763
 LEVEL_HERO = 51  # KBK merc.h 199
 # KBK merc.h WIZ_CABAL (U): wiznet's cabal news.
 WIZ_CABAL = api.flag(api.WizFlag, "cabal", 1 << 20)
@@ -178,7 +177,7 @@ def pay_bounty(ch: Living, victim: Living) -> None:
     credit = urange(3, bounty // 5000, 10)
     if cabals.number(cabals.of(victim)) > 0:
         credit = int(credit * 1.6)
-    if theirs.induct or theirs.empire > EMPIRE_SLEADER:
+    if theirs.induct or theirs.empire > cabals.EMPIRE_SLEADER:
         credit *= 2
     if bounty > 9999:
         ch.send("Wow, what a kill you bagged!\n")

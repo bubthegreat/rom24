@@ -147,24 +147,14 @@ def _refund(ch: Living, keyword: str) -> bool:
     return False
 
 
-def _carried(ch: Living) -> list[Items]:
-    """KBK ch->carrying: what one carries and wears."""
-    ids = list(ch.inventory) + [number for number in ch.equipped.values() if number]
-    seen: list[Items] = []
-    for number in ids:
-        obj = instance.items.get(number)
-        if obj is not None and obj not in seen:
-            seen.append(obj)
-    return seen
-
-
 def check_already_has(ch: Living, vnum: int, keyword: str) -> bool:
     """KBK queststore.c check_already_has 614-643: one of these that is
     one's own already, and the price back. KBK's channeler necklace asks
     for "channeler set neck", which the table does not have: then nothing
     comes back, and another is made."""
+    state = api.pack_module("kbk/lib/state.py")
     own = api.pack_module("kbk/lib/state.py").original_name(ch)
-    for dup in _carried(ch):
+    for dup in state.carrying(ch):
         if dup.vnum == vnum and dup.owner and dup.owner.lower() == own.lower():
             _to_char(ch, "You can only carry one of those.")
             if _refund(ch, keyword):
@@ -612,7 +602,7 @@ def _set_of(obj: Items) -> int:
 
 
 def _set_steps(ch: Living, steps: tuple[tuple[str, object], ...]) -> None:
-    learn = api.pack_module("kbk/lib/progs2_helpers.py").learn
+    learn = api.pack_module("kbk/lib/state.py").learn
     for kind, what in steps:
         if kind == "say":
             _to_char(ch, cast("str", what))

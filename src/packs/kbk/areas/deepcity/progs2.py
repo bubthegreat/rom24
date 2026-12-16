@@ -22,7 +22,7 @@ def _kbk() -> ModuleType:
 
 
 def _rager(ch: Living) -> bool:
-    return bool(api.pack_module("kbk/lib/progs2_helpers.py").cabal(ch) == "rager")
+    return bool(api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager")
 
 
 @api.on_fight(obj=EMBRACE)

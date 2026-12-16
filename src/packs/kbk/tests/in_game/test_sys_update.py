@@ -388,7 +388,7 @@ def test_a_newbie_is_spared_the_explosive(lib, players, said):
 
 def test_a_cabal_item_waits_for_its_guardian(lib, players):
     ch = players("Updcabal")
-    vnum = api.pack_module("kbk/lib/progs2_helpers.py").CABAL_ITEMS[1]
+    vnum = api.pack_module("kbk/lib/cabals_helpers.py").CABALS[1].item_vnum
     if vnum not in instance.item_templates:
         pytest.skip("the cabal's item is in no area here")
     item = spawn_item(vnum, ch.in_room)

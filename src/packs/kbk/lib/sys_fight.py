@@ -90,17 +90,8 @@ def _held(ch: Living) -> Any:  # noqa: ANN401 sections.py's Player or Mob
     return _state().char(ch)
 
 
-def _master(ch: Living) -> Living | None:
-    return instance.characters.get(ch.master or 0)
-
-
 def _charmed(ch: Living) -> bool:
     return bool(ch.is_affected(AffectFlag.CHARM))
-
-
-def _cabal(ch: Living) -> bool:
-    """KBK handler.c is_cabal 388-391."""
-    return bool(_held(ch).cabal)
 
 
 def _centurion(ch: Living) -> bool:
@@ -171,7 +162,7 @@ def is_safe(ch: Living, victim: Living) -> bool:
         _protected(ch, victim)
         return True
     if _state().ghost_timer(ch) > 0:
-        master = _master(victim)
+        master = _state().by_id(victim.master)
         if victim.is_pc or (_charmed(victim) and master is not None and master.is_pc):
             _protected(ch, victim)
             return True
@@ -187,14 +178,14 @@ def is_safe(ch: Living, victim: Living) -> bool:
         return False
     if victim.is_npc():
         if ch.is_pc:
-            if _charmed(victim) and not handler.can_pk(ch, _master(victim)) and not _centurion(victim):
+            if _charmed(victim) and not handler.can_pk(ch, _state().by_id(victim.master)) and not _centurion(victim):
                 _protected(ch, victim)
                 return True
         elif _charmed(ch) and _charmed(victim) and not _pk_of_masters(ch, victim):
             return True
         return False
     if ch.is_npc():
-        master = _master(ch)
+        master = _state().by_id(ch.master)
         if _charmed(ch) and master is not None and master.fighting is not victim and not _centurion(ch):
             ch.send("Players are your friends!\n")
             return True
@@ -208,14 +199,15 @@ def is_safe(ch: Living, victim: Living) -> bool:
 
 def _pk_of_masters(ch: Living, victim: Living) -> bool:
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    master = _master(ch)
-    return bool(master is not None and handler.can_pk(master, _master(victim)))
+    master = _state().by_id(ch.master)
+    return bool(master is not None and handler.can_pk(master, _state().by_id(victim.master)))
 
 
 def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     """KBK fight.c is_safe_spell 2341-2434: stock's, with a newbie safe from
     players, and a cabal where stock asks for a clan. First a ghost's rules
     (ghosts.py attack_refusal)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     if victim.in_room is None or ch.in_room is None:
         return True
     if victim is ch and area:
@@ -244,17 +236,17 @@ def is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
     if area and victim.is_immortal() and victim.level > merc.LEVEL_IMMORTAL:
         return True
     if ch.is_npc():
-        master = _master(ch)
+        master = _state().by_id(ch.master)
         if _charmed(ch) and master is not None and master.fighting is not victim:
             return True
         if victim.in_room.room_flags & RoomFlag.SAFE:
             return True
         return ch.fighting is not None and not ch.fighting.is_same_group(victim)
-    if not _cabal(ch):
+    if not cabals.is_cabal(ch):
         return True
     if victim.act & (PlrFlag.KILLER | PlrFlag.THIEF):
         return False
-    return not _cabal(victim) or ch.level > victim.level + 8
+    return not cabals.is_cabal(victim) or ch.level > victim.level + 8
 
 
 def check_killer(ch: Living, victim: Living) -> None:
@@ -262,7 +254,8 @@ def check_killer(ch: Living, victim: Living) -> None:
     charmed mob that attacks keeps its master. A player of a cabal who
     attacks a player who is no killer or thief, and not in a fight with it,
     is saved."""
-    while _charmed(victim) and (master := _master(victim)) is not None:
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    while _charmed(victim) and (master := cast("Living | None", _state().by_id(victim.master))) is not None:
         victim = master
     if victim.is_npc() or victim.act & (PlrFlag.KILLER | PlrFlag.THIEF):
         return
@@ -270,7 +263,7 @@ def check_killer(ch: Living, victim: Living) -> None:
         ch.is_npc()
         or ch is victim
         or ch.level >= merc.LEVEL_IMMORTAL
-        or not _cabal(ch)
+        or not cabals.is_cabal(ch)
         or ch.act & PlrFlag.KILLER
         or ch.fighting is victim
     ):
@@ -624,11 +617,11 @@ def death_cry_part(ch: Living, msg: str, vnum: int) -> tuple[str, int]:
 def killer_of(ch: Living) -> Living:
     """KBK fight.c raw_kill_new 4043-4048: a charmed mob kills for its
     master when the master is there; the bard's phantom for its owner."""
-    master = _master(ch)
+    master = cast("Living | None", _state().by_id(ch.master))
     if ch.is_npc() and _charmed(ch) and master is not None and master.in_room is not None and master.in_room is ch.in_room:
         ch = master
     if _state().mob_vnum(ch) == MOB_VNUM_PHANTOM and _held(ch).owner:
-        ch = instance.characters.get(_held(ch).owner) or ch
+        ch = cast("Living | None", _state().by_id(_held(ch).owner)) or ch
     return ch
 
 
@@ -707,7 +700,7 @@ def temp_death_log(killer: Living, dead: Living) -> None:
         return
     if killer.is_npc() and dead.is_pc:
         _held(dead).killed[1] += 1  # MOB_KILLED
-    master = _master(killer)
+    master = cast("Living | None", _state().by_id(killer.master))
     if killer.is_npc() and master is not None:
         killer = master
     if killer.is_npc() or dead.is_npc() or _state().is_newbie(dead) or killer.in_room is None or dead is killer:

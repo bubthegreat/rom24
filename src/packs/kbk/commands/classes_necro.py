@@ -11,7 +11,6 @@ from rom24 import api, const, game_utils, handler_game, instance, merc, object_c
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
 
-CABAL_LEADER = 5  # KBK merc.h 768
 # KBK merc.h 1315-1347: the phylacteries.
 BLACK_SAPPHIRE, FIRE_OPAL, BLACK_OPAL, SOAPSTONE, BLOODSTONE, BLACK_PEARL, DIAMOND = 2969, 2970, 2971, 2972, 2973, 2974, 2975
 PALE_JADE, VIOLET_GARNET, SPHERICAL_MALACHITE, SUNSTONE, ZIRCON, STRIPED_GLASS = 2976, 2977, 2978, 2979, 2980, 2981
@@ -138,7 +137,7 @@ def do_lich(ctx: api.CommandCtx) -> None:
     if ch.is_npc():
         return
     arg1 = ctx.word()
-    if ch.level < 56 and state.char(ch).induct != CABAL_LEADER:
+    if ch.level < 56 and state.char(ch).induct != api.pack_module("kbk/lib/cabals_helpers.py").CABAL_LEADER:
         ch.send("Huh?\n")
         return
     if not arg1:

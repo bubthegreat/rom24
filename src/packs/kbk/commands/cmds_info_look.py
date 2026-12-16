@@ -24,7 +24,6 @@ from rom24 import (
     handler_game,
     instance,
     merc,
-    nanny,
     state_checks,
 )
 from rom24.flags import AffectFlag, CommFlag, ContainerFlag, ExitFlag, ExtraFlag, PlrFlag, RoomFlag
@@ -99,10 +98,6 @@ def _kbk(ch: Living) -> Any:  # noqa: ANN401 KBK's section of a player (sections
 def _room(ch: Living) -> Room:
     """The room one is in. KBK reads it without asking (a NULL crashes)."""
     return cast("Room", ch.in_room)
-
-
-def _people(room: Room) -> list[Living]:
-    return [instance.characters[number] for number in room.people]
 
 
 def _to_room(exit_: Any) -> Room | None:  # noqa: ANN401 the engine's exit (world_classes.EXIT_DATA)
@@ -426,8 +421,9 @@ def show_chars(room: Room, ch: Living) -> None:
     """KBK act_info.c 678-729 show_char_to_char. In a globe of darkness one
     sees only the eyes of those who see in the dark (KBK reads the infrared
     of the one seen)."""
+    state = api.pack_module("kbk/lib/state.py")
     cant_see = _dark_by_globe(ch)
-    for rch in _people(room):
+    for rch in state.people(room):
         if rch is ch or ch.trust < rch.invis_level:
             continue
         if cant_see and rch.is_affected(AffectFlag.INFRARED):
@@ -785,8 +781,9 @@ _DISTANCE = " **** %d %s **** "  # KBK act_info.c 4620-4623 distance
 
 def _scan_list(room: Room, ch: Living, depth: int, door: int) -> None:
     """KBK act_info.c 4691-4717 scan_list."""
+    state = api.pack_module("kbk/lib/state.py")
     ch.send(_DISTANCE % (depth, merc.dir_name[door]) + "\n")
-    for rch in _people(room):
+    for rch in state.people(room):
         if rch is ch or (not rch.is_npc() and rch.invis_level > ch.trust):
             continue
         if ch.can_see(rch):
@@ -843,20 +840,12 @@ def _where_line(ch: Living, victim: Living, name: str) -> str:
     return "%s%s %s\n" % ("(PK) " if handler.can_pk(ch, victim) else "", terminal.as_typed("%-28s" % name), cast("Room", victim.in_room).name)
 
 
-def _playing() -> list[Living]:
-    """Each descriptor's character that is in the game, in their order."""
-    return [
-        cast("Living", d.character)
-        for d in merc.descriptor_list
-        if d.is_connected(nanny.con_playing) and d.character is not None
-    ]
-
-
 @api.command("where", pos=merc.POS_RESTING, override=True)
 def do_where(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 3380-3451 do_where. "(PK)" marks one who may be
     fought; `where pk` lists only those. A name finds one who does not
     sneak (a hidden one too)."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
@@ -866,7 +855,7 @@ def do_where(ctx: api.CommandCtx) -> None:
     if not arg:
         ch.send("Players near you:\n")
         found = False
-        for victim in _playing():
+        for victim in state.playing():
             if not victim.is_npc() and _shown_where(ch, victim) and ch.can_see(victim):
                 found = True
                 ch.send(_where_line(ch, victim, victim.name))
@@ -874,7 +863,7 @@ def do_where(ctx: api.CommandCtx) -> None:
             ch.send("None.\n")
     elif "pk".startswith(arg):
         found = False
-        for victim in _playing():
+        for victim in state.playing():
             if not victim.is_npc() and _shown_where(ch, victim) and handler.can_pk(ch, victim) and ch.can_see(victim):
                 found = True
                 ch.send(_where_line(ch, victim, victim.name))
@@ -998,8 +987,9 @@ def do_compare(ctx: api.CommandCtx) -> None:
 def do_count(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 3196-3235 do_count. The day's most counts those one
     cannot see too, and one is told of the most when one sees fewer."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    on = _playing()
+    on = state.playing()
     count = len([victim for victim in on if ch.can_see(victim)])
     merc.max_on = max(merc.max_on, len(on))
     if count >= merc.max_on:
@@ -1159,7 +1149,7 @@ def do_eye(ctx: api.CommandCtx) -> None:
     if ch.get_skill(sn) == 0 or guild is None or ch.level < guild.level_of(const.skill_table[sn]):
         ch.send("Huh?\n")
         return
-    if api.pack_module("kbk/lib/state.py").cabal_down(ch, "ancient", True):
+    if api.pack_module("kbk/lib/cabals_helpers.py").cabal_down(ch, "ancient", True):
         return
     if ch.is_affected(sn):
         ch.send("You already watch things through predatory eyes.\n")
@@ -1185,6 +1175,7 @@ def do_eye(ctx: api.CommandCtx) -> None:
 def do_xlook(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 4464-4566 do_xlook: where one is, who is there with
     one, whom one fights, and what one has, for an immortal."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if not ctx.arg:
         ch.send("Syntax: xlook <char>\n")
@@ -1201,7 +1192,7 @@ def do_xlook(ctx: api.CommandCtx) -> None:
     )
     ch.send("In room: ")
     found = 0
-    for vch in _people(room):
+    for vch in state.people(room):
         if vch is victim or vch.is_npc() or not ch.can_see(vch):
             continue
         if vch.is_same_group(victim):

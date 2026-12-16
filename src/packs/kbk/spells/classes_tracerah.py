@@ -27,7 +27,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 AC_PER_ONE_PERCENT_DECREASE_DAMAGE = -75.0  # KBK merc.h 1244
-EMPIRE_ANATH = -1  # KBK merc.h 758
 SEQUESTERED = (200, 201, 202)  # KBK tracerah.c 2124: the demons' vnums
 
 
@@ -65,13 +64,14 @@ def spell_true_sight(ctx: api.SpellCtx) -> None:
 )
 def spell_resistance(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_resistance 1220-1243: 20% less damage, as armor."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected("resistance"):
         ch.send("You already resist blows.\n")
         return
-    if state.cabal_down(ch, "rager", True):
+    if cabals.cabal_down(ch, "rager", True):
         return
     ch.affect_add(
         handler.init_affect(
@@ -293,15 +293,16 @@ def spell_sigil_of_pain(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_sigil_pain 2141-2183: negative damage, and one
     time in four a sigil that makes its victim take more and deal less. An
     anathema of the empire takes it as a true strike, and worse."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     fight_lib = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     victim = cast("Living", ctx.target)  # TAR_CHAR_OFFENSIVE: a character
-    if state.cabal_down(ch, "empire", True):
+    if cabals.cabal_down(ch, "empire", True):
         return
     dam = game_utils.dice(ch.level, 10)
-    anathema = victim.is_pc and state.char(victim).empire == EMPIRE_ANATH
+    anathema = victim.is_pc and state.char(victim).empire == cabals.EMPIRE_ANATH
     nsn: int | str = cast("int", fight_lib.TYPE_TRUESTRIKE) if anathema else sn
     if anathema:
         dam = fight_lib.times(dam, 1.5)

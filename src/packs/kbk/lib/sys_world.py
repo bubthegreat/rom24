@@ -57,7 +57,6 @@ MOB_VNUM_BONES = 13725  # KBK merc.h 880
 MOB_VNUM_PIRANHA = 27501  # KBK act_move.c 3492
 BONE_ROOMS = (13868, 13869, 13871, 13872, 13884, 13873)  # KBK act_move.c 3023
 HYDRA_ROOM = 13874  # KBK act_move.c 3116
-EMPIRE_ANATH, EMPIRE_BLOOD = -1, 2  # KBK merc.h 758, 761
 PROTECTED_CITIES = ("midgaard.are", "newthalos.are", "tarvalon.are", "arkham.are")  # KBK tracerah.c is_protected_city
 CAMOUFLAGE_SECTORS = (merc.SECT_FOREST, merc.SECT_MOUNTAIN, merc.SECT_HILLS, merc.SECT_FIELD, merc.SECT_DESERT)
 OPEN_SECTORS = (merc.SECT_CITY, SECT_ROAD, merc.SECT_INSIDE)  # one may stay hidden moving into these
@@ -65,12 +64,6 @@ OPEN_SECTORS = (merc.SECT_CITY, SECT_ROAD, merc.SECT_INSIDE)  # one may stay hid
 
 def _state() -> Any:  # noqa: ANN401 the module lib/state.py
     return api.pack_module("kbk/lib/state.py")
-
-
-def _people(room: Room | None) -> list[Living]:
-    """KBK ``room->people``: the newest arrival first; one taken out of the
-    game by an earlier step is left out."""
-    return [instance.characters[i] for i in list(room.people) if i in instance.characters] if room else []
 
 
 def _room(ch: Living) -> Room:
@@ -85,7 +78,7 @@ def _raffects() -> Any:  # noqa: ANN401 the module lib/room_affects_helpers.py
 def _imm_in_room(fmt: str, ch: Living, arg2: str | None) -> None:
     """KBK comm.c act_new TO_IMMINROOM 56-57: to each immortal in the room
     but ``ch`` who sees ``ch``."""
-    for to in _people(ch.in_room):
+    for to in _state().people(ch.in_room):
         if to is not ch and state_checks.IS_IMMORTAL(to) and to.can_see(ch):
             handler_game.act(fmt.replace("$T", arg2 or ""), ch, None, to, merc.TO_VICT)
 
@@ -325,14 +318,13 @@ def _hurricane(ch: Living, room: Room, times: int) -> bool:
     owner = raffects.owner(raf)
     dam = raf.level * times + game_utils.number_range(1, 5)
     fight_lib.damage_newer(
-        owner if owner is not None else ch, ch, dam, merc.TYPE_UNDEFINED, DAM_WIND, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
+        owner if owner is not None else ch, ch, dam, merc.TYPE_UNDEFINED, fight_lib.DAM_WIND, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
         fight_lib.HIT_NOMULT, "fall", fight_lib.PLURAL, fight_lib.DAM_POSSESSIVE, None, False,
     )
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
     return True
 
 
-DAM_WIND = 22  # KBK merc.h 983
 
 
 def _water(ch: Living, in_room: Room, to_room: Room) -> None:
@@ -366,19 +358,20 @@ def _centurions_block(ch: Living, door: int) -> bool:
     """KBK act_move.c 178-222: each Imperial Centurion in the room asks a
     player for the toll (morecabal.c pay_howmuch: 20 a level). True: the
     way is blocked."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = _state()
-    count = sum(1 for one in _people(ch.in_room) if one.is_npc() and state.mob_vnum(one) == MOB_VNUM_CENTURION)
+    count = sum(1 for one in state.people(ch.in_room) if one.is_npc() and state.mob_vnum(one) == MOB_VNUM_CENTURION)
     if not count or ch.is_immortal() or state.is_newbie(ch) or ch.is_npc():
         return False
     held = state.char(ch)
     if held.ghost_timer > 0:  # KBK 183: no toll of a short ghost
         return False
     for _centurion in range(count):
-        if held.empire == EMPIRE_ANATH:
+        if held.empire == cabals.EMPIRE_ANATH:
             handler_game.act("An Imperial Centurion is infuriated and blocks your path!", ch, None, None, merc.TO_CHAR)
             handler_game.act("An Imperial Centurion is infuriated and blocks $n's path!", ch, None, None, merc.TO_ROOM)
             return True
-        if held.empire >= EMPIRE_BLOOD or held.empire_pay >= ch.level * 20:
+        if held.empire >= cabals.EMPIRE_BLOOD or held.empire_pay >= ch.level * 20:
             handler_game.act("An Imperial Centurion steps aside and allows you to pass.", ch, None, None, merc.TO_CHAR)
             handler_game.act("An Imperial Centurion steps aside and allows $n to pass.", ch, None, None, merc.TO_ROOM)
             break
@@ -526,7 +519,7 @@ def _greet(ch: Living, to_room: Room) -> None:
     """KBK act_move.c 475-500: when a player is in the room (``ch`` counts),
     each mob's greet prog, then the entry progs of what ``ch`` carries. KBK
     has no object greet progs (iprog.c)."""
-    here = _people(to_room)
+    here = _state().people(to_room)
     if not any(not one.is_npc() for one in here):
         return
     for fch in here:
@@ -538,7 +531,7 @@ def _greet(ch: Living, to_room: Room) -> None:
 def _followers(ch: Living, in_room: Room, door: int) -> None:
     """KBK act_move.c 505-531: who follows ``ch`` comes along, unless ``ch``
     drives a mob before it."""
-    for fch in _people(in_room):
+    for fch in _state().people(in_room):
         if fch.master != ch.instance_id:
             continue
         if fch.is_affected(AffectFlag.CHARM) and fch.position < merc.POS_STANDING:
@@ -580,7 +573,7 @@ def murder_entry_trigger(ch: Living) -> None:
     state = _state()
     fight_lib = api.pack_module("kbk/lib/fight.py")
     spam_murder = state.flag(OffFlag, "spam_murder")
-    for rch in _people(ch.in_room):
+    for rch in state.people(ch.in_room):
         if not rch.is_npc() or not cast("Npc", rch).off_flags & spam_murder or rch.fighting is not None:
             continue
         if not rch.can_see(ch) or state.char(rch).last_fought or fight.is_safe(rch, ch):
@@ -625,7 +618,7 @@ _BONE_WORDS = (
 def _one_of_the_group(ch: Living) -> Living:
     """KBK act_move.c 3054-3060: the first of ``ch``'s group in the room
     that wins number_bits(2) == 0; else ``ch``."""
-    for vch in _people(ch.in_room):
+    for vch in cast("list[Living]", _state().people(ch.in_room)):
         if vch.is_same_group(ch) and game_utils.number_bits(2) == 0:
             return vch
     return ch

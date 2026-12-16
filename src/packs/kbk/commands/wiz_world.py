@@ -28,7 +28,6 @@ from rom24 import (
     instance,
     interp,
     merc,
-    nanny,
     object_creator,
     settings,
 )
@@ -100,24 +99,6 @@ def _room_hash() -> list[Room]:
     rooms = list(instance.room_templates.values())
     order = {id(room): place for place, room in enumerate(rooms)}
     return sorted(rooms, key=lambda room: (room.vnum % MAX_KEY_HASH, -order[id(room)]))
-
-
-def _playing() -> list[Living]:
-    """The characters of KBK's descriptors at CON_PLAYING."""
-    return [
-        cast("Living", d.character)
-        for d in list(merc.descriptor_list)
-        if d.is_connected(nanny.con_playing) and d.character is not None
-    ]
-
-
-def _move(ch: Living, room: Room | None) -> None:
-    """KBK char_from_room, then char_to_room."""
-    if room is None:
-        return
-    if ch.in_room is not None:
-        ch.in_room.get(ch)
-    room.put(ch)
 
 
 # --- astrip, rastrip, raffects -------------------------------------------------------------
@@ -549,7 +530,7 @@ def do_arealinks(ctx: api.CommandCtx) -> None:
 
 def arena_echo(text: str) -> None:
     """KBK act_wiz.c do_arena_echo 6088-6105: a line to every player."""
-    for ch in _playing():
+    for ch in _state().playing():
         ch.send("ARENA> %s\n" % text)
 
 
@@ -566,11 +547,11 @@ def do_arena(ctx: api.CommandCtx) -> None:
     if _arena["on"]:
         arena_echo("ARENA MODE STARTING UP...")
         mortals, immortals = ctx.room_at(ARENA_MORTALS), ctx.room_at(ARENA_IMMORTALS)
-        for player in _playing():
+        for player in _state().playing():
             if player.is_npc() or _state().char(player).newbie:
                 continue
             handler_game.act("$n disappears to the Arena.", player, None, None, merc.TO_ROOM)
-            _move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
+            _state().move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
             if player.level <= merc.LEVEL_HERO:
                 _state().char(player).ghost_timer = 2
             handler_game.act("$n arrives suddenly into the Arena.", player, None, None, merc.TO_ROOM)
@@ -589,9 +570,9 @@ def do_arena(ctx: api.CommandCtx) -> None:
     arena_echo("ARENA MODE SHUTTING DOWN...")
     arena_echo("Results for Arena:")
     arena_echo("------------------")
-    for player in _playing():
+    for player in _state().playing():
         handler_game.act("$n disappears out of the Arena.", player, None, None, merc.TO_ROOM)
-        _move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
+        _state().move(player, immortals if player.level > merc.LEVEL_HERO else mortals)
         if player.level <= merc.LEVEL_HERO:
             _state().char(player).ghost_timer = 2
         handler_game.act("$n arrives suddenly from the Arena.", player, None, None, merc.TO_ROOM)

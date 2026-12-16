@@ -56,14 +56,6 @@ def _strangers(ch: Living, victim: Living) -> bool:
     return ch.is_pc and victim.is_pc and (victim.fighting is None or ch.fighting is None)
 
 
-def _here(ch: Living) -> list[Living]:
-    """Who is in ``ch``'s room now."""
-    room = ch.in_room
-    if room is None:
-        return []
-    return [instance.characters[number] for number in list(room.people) if number in instance.characters]
-
-
 # --- cranial ---------------------------------------------------------------------------------
 
 
@@ -223,7 +215,7 @@ def do_legsweep(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     arg = ctx.word()
     chance = state.skill(ch, "legsweep")
-    if chance == 0 or (ch.is_pc and ch.level < helpers.skill_level(ch, "legsweep")):
+    if chance == 0 or (ch.is_pc and ch.level < state.skill_level(ch, "legsweep")):
         ch.send("Huh?\n")
         return
     victim = helpers.victim_of(ch, arg)
@@ -308,7 +300,7 @@ def do_rising_phoenix_kick(ctx: api.CommandCtx) -> None:
         dam += game_utils.number_range(0, game_utils.c_div(levels, 6))
     dam += game_utils.number_range(game_utils.c_div(ch.level, 5), game_utils.c_div(ch.level, 4))
     dam *= 2
-    for victim in _here(ch):
+    for victim in state.people(ch.in_room):
         if victim.in_room is not ch.in_room:
             continue
         if victim.fighting is not ch and ch.fighting is not victim:
@@ -861,9 +853,8 @@ def do_barkskin(ctx: api.CommandCtx) -> None:
     (armor class 10 * -75)."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
-    helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
-    if state.skill(ch, "barkskin") == 0 or ch.level < helpers.skill_level(ch, "barkskin"):
+    if state.skill(ch, "barkskin") == 0 or ch.level < state.skill_level(ch, "barkskin"):
         ch.send("You do not know how to turn your skin to bark.\n")
         return
     if ch.is_affected("barkskin"):

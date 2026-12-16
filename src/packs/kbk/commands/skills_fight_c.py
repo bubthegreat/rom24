@@ -43,7 +43,7 @@ def do_throw(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "throw")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "throw"):
+    if chance == 0 or ch.level < state.skill_level(ch, "throw"):
         ch.send("Throwing? What's that?\n")
         return
     arg = ctx.word()
@@ -101,7 +101,7 @@ def do_palm(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "palm")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "palm"):
+    if chance == 0 or ch.level < state.skill_level(ch, "palm"):
         ch.send("You don't have the ability to use palm striking martial arts.\n")
         return
     if ch.is_affected("palm"):
@@ -138,7 +138,7 @@ def do_nerve(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "nerve")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "nerve"):
+    if chance == 0 or ch.level < state.skill_level(ch, "nerve"):
         ch.send("You don't know how to use nerve pressure tactics.\n")
         return
     arg = ctx.word()
@@ -199,7 +199,7 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
     blind = kind == "blindness"
     cost = 18 if blind else 20
     chance = state.skill(ch, sn)
-    if chance == 0 or ch.level < helpers.skill_level(ch, sn):
+    if chance == 0 or ch.level < state.skill_level(ch, sn):
         ch.send("You don't know how to make %s dust to throw.\n" % kind)
         return
     if ch.mana < cost:
@@ -267,7 +267,7 @@ def do_warcry(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "warcry")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "warcry"):
+    if chance == 0 or ch.level < state.skill_level(ch, "warcry"):
         ch.send("You don't know how to warcry properly.\n")
         return
     if ch.is_affected("warcry"):
@@ -308,7 +308,7 @@ def do_enlist(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "enlist")
-    if chance <= 10 or ch.level < helpers.skill_level(ch, "enlist"):
+    if chance <= 10 or ch.level < state.skill_level(ch, "enlist"):
         ch.send("You do not have the skills required to enlist mercenary aid.\n")
         return
     arg = ctx.word()
@@ -414,7 +414,7 @@ def do_find_water(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = min(state.skill(ch, "find water"), 95)
-    if chance == 0 or ch.level < helpers.skill_level(ch, "find water"):
+    if chance == 0 or ch.level < state.skill_level(ch, "find water"):
         ch.send("You poke the ground with a stick but find no water that way.\n")
         return
     if ch.mana < 15:
@@ -451,7 +451,7 @@ def do_track(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     sn = "reserved"  # gsn_track
     chance = state.skill(ch, sn)
-    if chance == 0 or ch.level < helpers.skill_level(ch, sn):
+    if chance == 0 or ch.level < state.skill_level(ch, sn):
         ch.send("You peer intently at the ground but discern nothing.\n")
         return
     victim = ch.get_char_world(ctx.word())

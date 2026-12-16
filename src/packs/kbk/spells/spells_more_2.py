@@ -449,6 +449,7 @@ def spell_strength(ctx: api.SpellCtx) -> None:
 def spell_group_teleport(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_group_teleport 1435-1463: the caster teleports
     (KBK's teleport), and those of its group not fighting follow."""
+    state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch = ctx.ch
@@ -456,7 +457,7 @@ def spell_group_teleport(ctx: api.SpellCtx) -> None:
     magic.cast_spell("teleport", ctx.level, ch, ch, merc.TARGET_CHAR)
     if ch.in_room is old_room:
         return
-    for group in magic.people(old_room):
+    for group in state.people(old_room):
         if not magic.still_here(group, old_room):
             continue
         if not more.is_same_group(group, ch) or group.fighting is not None or group is ch:
@@ -550,17 +551,17 @@ def spell_fumble(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_fumble 1589-1644: one near the most one may
     carry drops things (each picked by a draw among those not worn), then
     lets go of what it holds, its light and its weapon."""
-    more = api.pack_module("kbk/lib/spells_more_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     level, victim = ctx.level, _victim(ctx)
     fumbled = False
     if not state_checks.IS_AWAKE(victim):
         return
-    carry = len(more.carrying(victim))
+    carry = len(state.carrying(victim))
     drop = carry - victim.can_carry_n() + 5
     for _check in range(drop):
         obj_drop = None
         count = 0
-        for obj in more.carrying(victim):
+        for obj in state.carrying(victim):
             if not obj.equipped_to:
                 if game_utils.number_range(0, count) == 0:
                     obj_drop = obj
@@ -663,13 +664,13 @@ def spell_protection(ctx: api.SpellCtx) -> None:
     never set (const.c gives the row no gsn), so it is 0, the skill
     "reserved": the affect is of that type, as in KBK, and nothing reads
     it."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
     if ch.is_affected("reserved"):
         ch.send("You are already protected.\n")
         return
-    ch.affect_add(handler.init_affect("reserved", ctx.level, 24, location=0, aftype=magic.spell_aftype(ch)))
+    ch.affect_add(handler.init_affect("reserved", ctx.level, 24, location=0, aftype=state.spell_aftype(ch)))
     ch.send("You feel protected.\n")
 
 

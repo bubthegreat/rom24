@@ -22,7 +22,7 @@ def greet_prog_centurion(ctx: Ctx) -> None:
     mob = cast("Npc", ctx.mob)
     if mob.position <= merc.POS_SLEEPING or mob.fighting is not None or mob.in_room is None:
         return
-    anath = api.pack_module("kbk/lib/progs2_helpers.py").EMPIRE_ANATH
+    anath = api.pack_module("kbk/lib/cabals_helpers.py").EMPIRE_ANATH
     for number in mob.in_room.people[:]:
         victim = instance.characters.get(number)
         if victim is None or victim.is_npc() or cast("Pc", victim).packs["kbk"].empire != anath or not mob.can_see(victim):

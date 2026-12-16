@@ -44,8 +44,8 @@ def _int_cut(ch: Living, mana: int) -> int:
 def _mana(ch: Living, sn: skill_type) -> int:
     """KBK commune.c do_commune 241-300: the price by level; under garble
     twice the least; then less by intelligence (not at 2 levels below)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    level = magic.skill_level(ch, sn.name)
+    state = api.pack_module("kbk/lib/state.py")
+    level = state.skill_level(ch, sn.name)
     if ch.level + 2 == level:
         return 50
     least = sn.min_mana * 2 if ch.is_affected("garble") else sn.min_mana
@@ -129,8 +129,7 @@ def _target(ch: Living, sn: skill_type, arg2: str) -> tuple[Living | None, Livin
 def _forsaken(ch: Living) -> bool:
     """KBK commune.c 196-209: who may not commune now, told why."""
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    if magic.class_kind(ch) != "communer" and not ch.is_immortal():
+    if state.class_kind(ch) != "communer" and not ch.is_immortal():
         ch.send("You aren't in touch well enough with the gods to commune prayers.\n")
         return True
     if ch.act & state.flag(PlrFlag, "betrayer"):
@@ -283,12 +282,12 @@ def _level_range(ch: Living, argument: str) -> tuple[int, int] | None:
 def do_supps(ctx: api.CommandCtx) -> None:
     """KBK commune.c do_supps 38-181: a priest's supplications, with their
     mana, of every level (or of the levels asked for)."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if ch.is_npc():
         return
     pc = cast("Pc", ch)  # Pc: the is_npc() test above
-    if magic.class_kind(ch) != "communer" and not ch.is_immortal():
+    if state.class_kind(ch) != "communer" and not ch.is_immortal():
         ch.send("Your class knows no prayers.\n")
         return
     found = _level_range(ch, ctx.arg)
@@ -299,7 +298,7 @@ def do_supps(ctx: api.CommandCtx) -> None:
     lists: dict[int, str] = {}
     columns: dict[int, int] = {}
     for sn, skill in const.skill_table.items():
-        level = magic.skill_level(ch, sn)
+        level = state.skill_level(ch, sn)
         if not (
             level < merc.LEVEL_HERO + 1
             and min_lev <= level <= max_lev

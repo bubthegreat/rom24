@@ -83,8 +83,8 @@ def _counterspell(ch: Living, victim: Living) -> bool:
 def _mana(ch: Living, sn: skill_type) -> int:
     """KBK magic.c do_cast 536-582: the price by level, less by intelligence
     and by a ring of wizardry on each hand."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    level = magic.skill_level(ch, sn.name)
+    state = api.pack_module("kbk/lib/state.py")
+    level = state.skill_level(ch, sn.name)
     if ch.level + 2 == level:
         mana = 50
     else:
@@ -178,8 +178,7 @@ def _kept_from_casting(ch: Living) -> bool:
     """KBK magic.c do_cast 452-500: what stops a cast before its words."""
     state = api.pack_module("kbk/lib/state.py")
     fight_ = api.pack_module("kbk/lib/fight.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    if magic.class_kind(ch) != "caster" and not ch.is_immortal():
+    if state.class_kind(ch) != "caster" and not ch.is_immortal():
         ch.send("You must ask your deity for prayers instead of pulling it from the world.\n")
         return True
     if state.char(ch).cabal == "rager" and not ch.is_immortal():
@@ -288,7 +287,6 @@ def do_cast(ctx: api.CommandCtx) -> None:
     as stock's cast does here."""
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if _kept_from_casting(ch):
         return
     rest, arg1 = game_utils.read_word(ctx.arg)
@@ -301,7 +299,7 @@ def do_cast(ctx: api.CommandCtx) -> None:
     if (
         sn is None
         or not sn.spell_fun
-        or (ch.level < magic.skill_level(ch, sn.name) and not ch.is_immortal())
+        or (ch.level < state.skill_level(ch, sn.name) and not ch.is_immortal())
         or ch.is_npc()
         or cast("Pc", ch).learned.get(sn.name, 0) == 0  # Pc: is_npc() above
     ):
@@ -352,11 +350,10 @@ def do_detect_hidden(ctx: api.CommandCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if ch.is_affected(AffectFlag.DETECT_HIDDEN):
         ch.send("You are already as alert as you can be. \n")
         return
-    if state.skill(ch, "detect hidden") == 0 or ch.level < magic.skill_level(ch, "detect hidden"):
+    if state.skill(ch, "detect hidden") == 0 or ch.level < state.skill_level(ch, "detect hidden"):
         ch.send("Huh?\n")
         return
     if game_utils.number_percent() > state.skill(ch, "detect hidden"):
@@ -393,7 +390,7 @@ def do_laying_hands(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
-    if state.skill(ch, "laying hands") == 0 or ch.level < magic.skill_level(ch, "laying hands"):
+    if state.skill(ch, "laying hands") == 0 or ch.level < state.skill_level(ch, "laying hands"):
         ch.send("You do not have the ability to divinely heal.\n")
         return
     _rest, arg = game_utils.read_word(ctx.arg)

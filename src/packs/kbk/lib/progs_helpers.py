@@ -33,28 +33,6 @@ def is_worn(obj: Items) -> bool:
     return bool(obj.equipped_to)
 
 
-def room(vnum: int) -> Room:
-    """KBK get_room_index."""
-    return instance.rooms[instance.instances_by_room[vnum][0]]
-
-
-def move(ch: Living, to: Room) -> None:
-    """KBK char_from_room, then char_to_room."""
-    if ch.in_room is not None:
-        ch.in_room.get(ch)
-    to.put(ch)
-
-
-def people(where: Room) -> list[Living]:
-    """Who is in a room, as its list is now (KBK walks next_in_room)."""
-    return [person for person in map(instance.characters.get, where.people) if person is not None]
-
-
-def master(ch: Living) -> Living | None:
-    """KBK ch->master."""
-    return instance.characters.get(ch.master) if ch.master is not None else None
-
-
 def find_affect(ch: Living, sn: str) -> handler_game.AFFECT_DATA | None:
     """KBK affect_find: the newest affect of that type."""
     return next((af for af in ch.affected if af.type == sn), None)

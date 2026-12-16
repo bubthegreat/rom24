@@ -770,7 +770,7 @@ def test_ne_minion_recall(players, said, ne_mobs, monkeypatch):
     ch = players("Nerecall")
     zombie = ne_mobs(NE_ZOMBIE, ch.in_room, master=ch)
     temple = instance.rooms[instance.instances_by_room[NE_TEMPLE][0]]
-    move = ne_lib("progs_helpers").move
+    move = ne_lib("state").move
     monkeypatch.setattr(ne_lib("spells_magicA_helpers"), "cast_spell", lambda name, lvl, c, v, t: move(c, temple))
     ne_cast("minion recall", ch, ch)
     assert ch.in_room is temple and zombie.in_room is temple

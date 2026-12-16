@@ -16,7 +16,6 @@ from rom24 import api, const, fight, game_utils, handler_ch, handler_game, insta
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, OffFlag, RoomFlag
 
 if TYPE_CHECKING:
-    from rom24.handler_npc import Npc
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -25,10 +24,6 @@ logger = logging.getLogger(__name__)
 MOB_VNUM_ENFORCER = 4524  # KBK merc.h 864
 MOB_VNUM_CENTURION = 8102  # KBK merc.h 884
 NO_DIR = 10  # KBK do_flee: no direction asked
-
-
-def _vnum(ch: Living) -> int:
-    return cast("Npc", ch).vnum if ch.is_npc() else 0
 
 
 def _beats(name: str) -> int:
@@ -87,7 +82,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
     if (
         chance == 0
         or (ch.is_npc() and not helpers.off(ch, OffFlag.BERSERK))
-        or (ch.is_pc and ch.level < helpers.skill_level(ch, "berserk"))
+        or (ch.is_pc and ch.level < state.skill_level(ch, "berserk"))
     ):
         ch.send("You turn red in the face, but nothing happens.\n")
         return
@@ -154,7 +149,7 @@ def do_bash(ctx: api.CommandCtx) -> None:
     if (
         chance == 0
         or (ch.is_npc() and not helpers.off(ch, OffFlag.BASH))
-        or (ch.is_pc and ch.level < helpers.skill_level(ch, "bash"))
+        or (ch.is_pc and ch.level < state.skill_level(ch, "bash"))
     ):
         ch.send("Bashing? What's that?\n")
         return
@@ -261,8 +256,8 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     chance = state.skill(ch, "dirt kicking")
     if (
         chance == 0
-        or (ch.is_npc() and not helpers.off(ch, OffFlag.DIRT_KICK) and _vnum(ch) != MOB_VNUM_ENFORCER)
-        or (ch.is_pc and ch.level < helpers.skill_level(ch, "dirt kicking"))
+        or (ch.is_npc() and not helpers.off(ch, OffFlag.DIRT_KICK) and state.mob_vnum(ch) != MOB_VNUM_ENFORCER)
+        or (ch.is_pc and ch.level < state.skill_level(ch, "dirt kicking"))
     ):
         ch.send("You get your feet dirty.\n")
         return
@@ -360,8 +355,8 @@ def do_trip(ctx: api.CommandCtx) -> None:
     chance = state.skill(ch, "trip")
     if (
         chance == 0
-        or (ch.is_npc() and not helpers.off(ch, OffFlag.TRIP) and _vnum(ch) != MOB_VNUM_ENFORCER)
-        or (ch.is_pc and ch.level < helpers.skill_level(ch, "trip"))
+        or (ch.is_npc() and not helpers.off(ch, OffFlag.TRIP) and state.mob_vnum(ch) != MOB_VNUM_ENFORCER)
+        or (ch.is_pc and ch.level < state.skill_level(ch, "trip"))
     ):
         ch.send("Tripping?  What's that?\n")
         return
@@ -476,13 +471,14 @@ def do_murder(ctx: api.CommandCtx) -> None:
     """KBK fight.c do_murder 5694-5779: a charmed one or a pet does not
     murder (a centurion does), a set polearm may halt the charge, and the
     victim yells one of KBK's cries."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     arg = ctx.word()
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     if not arg:
         ch.send("Murder whom?\n")
         return
-    if (ch.is_affected(AffectFlag.CHARM) or (ch.is_npc() and ch.act & ActFlag.PET)) and _vnum(ch) != MOB_VNUM_CENTURION:
+    if (ch.is_affected(AffectFlag.CHARM) or (ch.is_npc() and ch.act & ActFlag.PET)) and state.mob_vnum(ch) != MOB_VNUM_CENTURION:
         return
     victim = ch.get_char_room(arg)
     if victim is None:
@@ -531,7 +527,7 @@ def do_backstab(ctx: api.CommandCtx) -> None:
     fight_k = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
-    if (state.skill(ch, "backstab") == 0 or ch.level < helpers.skill_level(ch, "backstab")) and ch.is_pc:
+    if (state.skill(ch, "backstab") == 0 or ch.level < state.skill_level(ch, "backstab")) and ch.is_pc:
         ch.send("You don't know how to backstab.\n")
         return
     if not arg:
@@ -587,7 +583,7 @@ def do_backstab(ctx: api.CommandCtx) -> None:
             _backstab_yell(ch, victim)
         fight_k.damage(ch, victim, 0, "backstab", merc.DAM_NONE, True)
 
-    if ch.level < helpers.skill_level(ch, "dual backstab"):
+    if ch.level < state.skill_level(ch, "dual backstab"):
         return
     if victim.instance_id not in instance.characters or victim.in_room != ch.in_room:
         return  # KBK goes on with the dead victim's freed memory; here it is gone
@@ -679,7 +675,7 @@ def do_kick(ctx: api.CommandCtx) -> None:
     fight_k = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
-    if ch.is_pc and ch.level < helpers.skill_level(ch, "kick"):
+    if ch.is_pc and ch.level < state.skill_level(ch, "kick"):
         ch.send("You better leave the martial arts to fighters.\n")
         return
     if ch.is_npc() and not helpers.off(ch, OffFlag.KICK):

@@ -22,7 +22,6 @@ if TYPE_CHECKING:
 
     from rom24.const import SpellFun
     from rom24.handler_item import Items
-    from rom24.handler_pc import Pc
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -34,13 +33,6 @@ def _state() -> types.ModuleType:
     return api.pack_module("kbk/lib/state.py")
 
 
-def skill_level(ch: Living, sn: str) -> int:
-    """KBK skill_table[sn].skill_level[ch->class]: a mob's class is 0, the
-    first (KBK's warrior)."""
-    guild = const.first_guild() if ch.is_npc() else ch.guild
-    return guild.level_of(const.skill_table[sn])  # ty: ignore[missing-union-attribute] a Pc has a guild once creation chose one
-
-
 def skill_kind(sn: str) -> str:
     """KBK skill_table[sn].ctype: "none", "spell", "commune", "power" or
     "both" (kbk_skills.json, which the converter makes); "none" for a name
@@ -48,28 +40,6 @@ def skill_kind(sn: str) -> str:
     with open(os.path.join(_PACK, "kbk_skills.json"), encoding="utf-8") as fp:
         rows = cast("dict[str, dict[str, str]]", json.load(fp))  # the converter writes it so
     return rows[sn]["ctype"] if sn in rows else "none"
-
-
-def class_kind(ch: Living) -> str:
-    """KBK class_table[ch->class].ctype: "caster", "communer", "sing" or
-    "fighter". A mob's class is 0, KBK's warrior."""
-    guild = const.first_guild() if ch.is_npc() else ch.guild
-    return cast("str", getattr(guild, "ctype", "fighter"))
-
-
-def spell_aftype(ch: Living) -> int:
-    """KBK extra.c get_spell_aftype 1240-1251: a communer's affect is a
-    supplication's (AFT_COMMUNE), anyone else's a spell's."""
-    state = _state()
-    return cast("int", state.AFT_COMMUNE if class_kind(ch) == "communer" else state.AFT_SPELL)
-
-
-def learned(ch: Living, sn: str) -> int:
-    """KBK ch->pcdata->learned[sn]: a player's own percent. A mob has no
-    pcdata (KBK's C would crash): it gets its skill."""
-    if ch.is_npc():
-        return cast("int", _state().skill(ch, sn))
-    return cast("Pc", ch).learned.get(sn, 0)  # Pc: not is_npc() above
 
 
 def cast_spell(name: str, level: int, ch: Living, vo: Living | Items | None, target: int = merc.TARGET_CHAR) -> None:
@@ -89,7 +59,7 @@ def check_spellcraft(ch: Living, sn: str) -> bool:
     if ch.is_npc():
         return False
     chance = state.skill(ch, "spellcraft")
-    if chance == 0 or ch.level < skill_level(ch, "spellcraft"):
+    if chance == 0 or ch.level < state.skill_level(ch, "spellcraft"):
         return False
     chance = game_utils.c_div(chance, 5)
     if sn in ("windwall", "tsunami"):
@@ -223,14 +193,6 @@ def yell_at(ch: Living, victim: Living) -> None:
         buf = "Help! %s is casting a spell on me!" % state_checks.PERS(ch, victim)
     if victim is not ch:
         myell(victim, buf)
-
-
-def people(room: Room | None) -> list[Living]:
-    """The characters in a room, as a list one may change the room under
-    (C's ``vch_next``)."""
-    if room is None:
-        return []
-    return [instance.characters[number] for number in room.people[:] if number in instance.characters]
 
 
 def still_here(vch: Living, room: Room | None) -> bool:

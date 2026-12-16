@@ -45,12 +45,6 @@ def _guild_room(room: Room) -> bool:
     return any(room.vnum in guild.guild_rooms for guild in const.guild_table.values())
 
 
-def _move(ch: Living, room: Room) -> None:
-    """KBK char_from_room, then char_to_room."""
-    cast("Room", ch.in_room).get(ch)
-    room.put(ch)
-
-
 @api.spell(
     "curse weapon",
     skill_level={},
@@ -180,7 +174,6 @@ def spell_bless_weapon(ctx: api.SpellCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_WEAPON or obj.value[0] != "sword":
         ch.send("You can only bless a sword for divine empowerment.\n")
@@ -189,7 +182,7 @@ def spell_bless_weapon(ctx: api.SpellCtx) -> None:
         ch.send("It is already empowered by holy blessing.\n")
         return
     two_hands = bool(obj.weapon_flags & WeaponFlag.TWO_HANDED)
-    fail = 275 - magic.learned(ch, sn) - 3 * ch.level
+    fail = 275 - state.learned(ch, sn) - 3 * ch.level
     if obj.extra_flags & ExtraFlag.EVIL:
         fail += 200
     if obj.extra_flags & ExtraFlag.BLESS:
@@ -454,17 +447,17 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     it leaves and the room it comes to see it go and arrive. A room's guild is
     not kept by the area converter: a class's guild room (guild_rooms) counts
     as one. KBK's cabals are not here, so no cabal is down."""
+    state = api.pack_module("kbk/lib/state.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     ch, level = ctx.ch, ctx.level
-    state = api.pack_module("kbk/lib/state.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     if ch.is_affected("insect swarm"):
         ch.send(
             "You attempt to transport yourself to safety but loose your concentration as you are bitten by yet "
             "another insect.\n"
         )
         return
-    if state.cabal_down(ch, "arcana", True):
+    if cabals.cabal_down(ch, "arcana", True):
         return
     here = cast("Room", ch.in_room)
     victim = ch.get_char_world(handler_magic.target_name)
@@ -478,7 +471,7 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     venue = cast("Room", ctx.room_at(ROOM_VNUM_VENUEPORT))  # Room: KBK's skills area has it
     last_to_venue = ch
     numb = 1
-    for group in magic.people(here):
+    for group in state.people(here):
         if not group.is_same_group(ch) or group.fighting is not None or group is ch:
             continue
         numb += 1
@@ -486,9 +479,9 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
         group.send("You feel space and time rupture around you as everything shifts.\n")
         group.send("With a blinding flash of light you find yourself somewhere else!\n")
         group.send("\n")
-        _move(group, there)
+        state.move(group, there)
         handler_game.act("$n arrives suddenly!", group, None, None, merc.TO_ROOM)
-        _move(group, venue)
+        state.move(group, venue)
         last_to_venue = group
         if group.is_affected("earthfade"):
             group.affect_strip("earthfade")
@@ -496,16 +489,16 @@ def spell_venueport(ctx: api.SpellCtx) -> None:
     ch.send("You feel space and time rupture around you as everything shifts.\n")
     ch.send("With a blinding flash of light you find yourself somewhere else!\n")
     ch.send("\n")
-    _move(ch, there)
+    state.move(ch, there)
     handler_game.act("$n arrives suddenly!", ch, None, None, merc.TO_ROOM)
     world.un_earthfade(ch)
     if last_to_venue is ch:
         ch.do_look("auto")
         return
-    for arrival in magic.people(last_to_venue.in_room):
+    for arrival in state.people(last_to_venue.in_room):
         if arrival is not ch and arrival.is_same_group(ch):
-            _move(arrival, there)
-    for arrival in magic.people(ch.in_room):
+            state.move(arrival, there)
+    for arrival in state.people(ch.in_room):
         arrival.do_look("auto")
         numb -= 1
         if numb == 0:
@@ -549,7 +542,7 @@ def _may_venue(ch: Living, victim: Living | None, level: int) -> bool:
 )
 def spell_summon_fire_elemental(ctx: api.SpellCtx) -> None:
     """KBK magic.c 5709-5781."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_affected(ctx.sn):
         ch.send("You can't call upon a fire elemental yet.\n")
@@ -572,7 +565,7 @@ def spell_summon_fire_elemental(ctx: api.SpellCtx) -> None:
         "restricts the summoning of a fire elemental",
         "$n arrives in a column of searing flames.",
         "$n says, 'How dare you call me!?!",
-        magic.learned(ch, ctx.sn),
+        state.learned(ch, ctx.sn),
     )
 
 
@@ -634,7 +627,7 @@ def spell_summon_earth_elemental(ctx: api.SpellCtx) -> None:
 def spell_summon_air_elemental(ctx: api.SpellCtx) -> None:
     """KBK magic.c 5924-5992. KBK counts the elementals one leads here (the
     others: those one is master of)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected(ctx.sn):
         ch.send("You can't call upon an air elemental yet.\n")
@@ -650,7 +643,7 @@ def spell_summon_air_elemental(ctx: api.SpellCtx) -> None:
         "restricts the summoning of an air elemental",
         "$n forms before you in a violent vortex of wind.",
         "$n says, 'You dare to call upon me!?!",
-        magic.learned(ch, ctx.sn),
+        state.learned(ch, ctx.sn),
     )
 
 
@@ -669,7 +662,7 @@ def spell_summon_air_elemental(ctx: api.SpellCtx) -> None:
 )
 def spell_summon_water_elemental(ctx: api.SpellCtx) -> None:
     """KBK magic.c 5783-5851."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     if ch.is_affected(ctx.sn):
         ch.send("You can't call upon a water elemental yet.\n")
@@ -688,7 +681,7 @@ def spell_summon_water_elemental(ctx: api.SpellCtx) -> None:
         "restricts the summoning of a water elemental",
         "Water surges around you as $n arrives.",
         "You dare to call upon me!?!",
-        magic.learned(ch, ctx.sn),
+        state.learned(ch, ctx.sn),
     )
 
 

@@ -55,19 +55,14 @@ def _random_room(ch: Living) -> Room:
             return room
 
 
-def _room_of(vnum: int) -> Room | None:
-    ids = instance.instances_by_room.get(vnum)
-    return instance.rooms[ids[0]] if ids else None
-
-
 # --- protection -------------------------------------------------------------------------
 
 
 def _protection(ctx: api.SpellCtx, bit: AffectFlag, rejected: bool, refusal: str, msg: str, felt: str, told: str) -> None:
     """KBK magic.c spell_protection_evil 4581-4619 and spell_protection_good
     4621-4659: two affects, one of saves and one that says what it does."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character
     if rejected:
@@ -79,7 +74,7 @@ def _protection(ctx: api.SpellCtx, bit: AffectFlag, rejected: bool, refusal: str
         else:
             handler_game.act("$N is already protected.", ch, None, victim, merc.TO_CHAR)
         return
-    aftype = helpers.spell_aftype(ch)
+    aftype = state.spell_aftype(ch)
     victim.affect_add(
         handler.init_affect(ctx.sn, ctx.level, 24, location=merc.APPLY_SAVING_SPELL, modifier=-1, bitvector=bit, aftype=aftype)
     )
@@ -246,8 +241,8 @@ def spell_remove_curse(ctx: api.SpellCtx) -> None:
 )
 def spell_sanctuary(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_sanctuary 4837-4901."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
@@ -262,7 +257,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
     if ch is not victim and guild in ("zealot", "paladin"):
         ch.send("You can only grant this supplications on yourself.\n")
         return
-    if 50 < state.skill(ch, "shroud") and not state.cabal_down(ch, "empire", True) and state.is_evil(ch):
+    if 50 < state.skill(ch, "shroud") and not cabals.cabal_down(ch, "empire", True) and state.is_evil(ch):
         af = handler.init_affect(
             "shroud", level, level // 6, bitvector=AffectFlag.SANCTUARY, aftype=state.AFT_POWER,
             msg="reduces damage taken by %d%%" % DAM_REDUX_BLACK_SANC,
@@ -273,7 +268,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
         victim.send("You are surrounded by a black aura.\n")
         return
     af = handler.init_affect(
-        ctx.sn, level, level // 6, bitvector=AffectFlag.SANCTUARY, aftype=helpers.spell_aftype(ch),
+        ctx.sn, level, level // 6, bitvector=AffectFlag.SANCTUARY, aftype=state.spell_aftype(ch),
         msg="reduces damage taken by %d%%" % DAM_REDUX_SANC,
     )
     victim.affect_add(af)
@@ -297,8 +292,8 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
 )
 def spell_shield(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_shield 4903-4928."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: as above
     if victim.is_affected(ctx.sn):
@@ -308,7 +303,7 @@ def spell_shield(ctx: api.SpellCtx) -> None:
             handler_game.act("$N is already protected by a shield.", ch, None, victim, merc.TO_CHAR)
         return
     victim.affect_add(
-        handler.init_affect(ctx.sn, ctx.level, 14 + ctx.level, aftype=helpers.spell_aftype(ch), msg="reduces damage taken by 5%")
+        handler.init_affect(ctx.sn, ctx.level, 14 + ctx.level, aftype=state.spell_aftype(ch), msg="reduces damage taken by 5%")
     )
     handler_game.act("$n is surrounded by a force shield.", victim, None, None, merc.TO_ROOM)
     victim.send("You are surrounded by a force shield.\n")
@@ -331,8 +326,8 @@ def spell_shield(ctx: api.SpellCtx) -> None:
 def spell_stone_skin(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_stone_skin 5066-5093. As KBK, the caster's own
     affect is the one that stops it."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: as above
     if ch.is_affected(ctx.sn):
@@ -342,7 +337,7 @@ def spell_stone_skin(ctx: api.SpellCtx) -> None:
             handler_game.act("$N is already as hard as can be.", ch, None, victim, merc.TO_CHAR)
         return
     victim.affect_add(
-        handler.init_affect(ctx.sn, ctx.level, ctx.level, aftype=helpers.spell_aftype(ch), msg="reduces damage taken by 20%")
+        handler.init_affect(ctx.sn, ctx.level, ctx.level, aftype=state.spell_aftype(ch), msg="reduces damage taken by 20%")
     )
     handler_game.act("$n's skin turns to stone.", victim, None, None, merc.TO_ROOM)
     victim.send("Your skin turns to stone.\n")
@@ -506,8 +501,8 @@ def spell_slow(ctx: api.SpellCtx) -> None:
 )
 def spell_weaken(ctx: api.SpellCtx) -> None:
     """KBK magic.c spell_weaken 5267-5290."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     ch, level = ctx.ch, ctx.level
     victim = cast("Living", ctx.target)  # Living: as above
     if victim.is_affected(ctx.sn) or handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
@@ -515,7 +510,7 @@ def spell_weaken(ctx: api.SpellCtx) -> None:
         return
     af = handler.init_affect(
         ctx.sn, level, level // 2, location=merc.APPLY_STR, modifier=-1 * (level // 8), bitvector=AffectFlag.WEAKEN,
-        aftype=helpers.spell_aftype(ch),
+        aftype=state.spell_aftype(ch),
     )
     victim.affect_add(af)
     victim.send("You feel your strength slip away.\n")
@@ -612,7 +607,7 @@ def spell_teleport(ctx: api.SpellCtx) -> None:
         return
     while True:
         destination = _random_room(victim)
-        if not destination.room_flags & RoomFlag.NO_RECALL and not api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(destination) and not api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(destination):
+        if not destination.room_flags & RoomFlag.NO_RECALL and not api.pack_module("kbk/lib/spells_magicB_helpers.py").is_explore(destination) and not api.pack_module("kbk/lib/cabals_helpers.py").of(destination):
             break
     if victim is not ch:
         victim.send("You have been teleported!\n")
@@ -653,9 +648,9 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
         )
         return
     hometown = cast("int", state.char(victim).hometown)
-    location = _room_of(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL[hometown]) if 0 <= hometown < len(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL) else None
+    location = state.room(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL[hometown]) if 0 <= hometown < len(api.pack_module("kbk/lib/spells_magicB_helpers.py").HOMETOWN_RECALL) else None
     if location is None:
-        location = _room_of(api.pack_module("kbk/lib/spells_magicB_helpers.py").ROOM_VNUM_TEMPLE)
+        location = state.room(api.pack_module("kbk/lib/spells_magicB_helpers.py").ROOM_VNUM_TEMPLE)
         if location is None:
             victim.send("You are completely lost.\n")
             return
@@ -668,7 +663,7 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
     ):
         victim.send("Spell failed.\n")
         return
-    if api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(room) and api.pack_module("kbk/lib/spells_magicB_helpers.py").room_cabal(room) != state.char(victim).cabal:
+    if api.pack_module("kbk/lib/cabals_helpers.py").of(room) and api.pack_module("kbk/lib/cabals_helpers.py").of(room) != state.char(victim).cabal:
         victim.send("Spell failed.\n")
         return
     if victim.fighting is not None:

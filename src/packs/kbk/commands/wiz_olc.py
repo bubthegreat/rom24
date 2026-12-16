@@ -27,7 +27,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.world_classes import Area, Reset
 
-CABAL_LEADER = 5  # KBK merc.h 768
 MAX_VNUM = 99999  # KBK merc.h 202
 WEAR_NONE = -1  # KBK merc.h 1931
 # KBK tables.c wear_loc_strings 672-694, by KBK's WEAR_* number.
@@ -328,7 +327,7 @@ def do_cabalstat(ctx: api.CommandCtx) -> None:
                 return
             cabal = own
         else:
-            cabal = api.pack_module("kbk/lib/extra_helpers.py").cabal_lookup(arg)
+            cabal = api.pack_module("kbk/lib/cabals_helpers.py").lookup(arg)
             if not cabal:
                 ch.send("No such cabal.\n")
                 return
@@ -336,7 +335,7 @@ def do_cabalstat(ctx: api.CommandCtx) -> None:
         if not own:
             ch.send("You aren't in a cabal.\n")
             return
-        if state.char(ch).induct != CABAL_LEADER:
+        if not api.pack_module("kbk/lib/cabals_helpers.py").is_leader(ch):
             ch.send("You aren't the leader of your cabal.\n")
             return
         cabal = own

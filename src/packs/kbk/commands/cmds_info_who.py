@@ -37,11 +37,6 @@ def held(ch: Living, field: str, default: object) -> object:
     return default if ch.is_npc() else getattr(kbk(ch), field, default)
 
 
-def cabal(ch: Living) -> str:
-    """KBK ch->cabal (lib/cabals_helpers.py)."""
-    return cast("str", api.pack_module("kbk/lib/cabals_helpers.py").of(ch))
-
-
 def own_name(ch: Living) -> str:
     """KBK's original_name: one's name under a disguise."""
     return ch.true_name
@@ -84,6 +79,7 @@ def line(ch: Living, wch: Living, full: bool, who: bool) -> str:
     """One line of `who` (``who``) or `whois`. ``full`` is the form one sees
     of an immortal, of oneself, or as an immortal (act_info.c 3138-3186,
     2793-2857)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     bounty = cast("int", held(wch, "bounty", 0))
@@ -93,7 +89,7 @@ def line(ch: Living, wch: Living, full: bool, who: bool) -> str:
         "[[C]] " if who and cloaked(wch) else "",
         "(Incog) " if wch.incog_level >= merc.LEVEL_HERO else "",
         "(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else "",
-        terminal.as_typed(api.pack_module("kbk/lib/cabals_helpers.py").row(cabal(wch)).who_name),
+        terminal.as_typed(api.pack_module("kbk/lib/cabals_helpers.py").row(cabals.of(wch)).who_name),
         "[[AFK]] " if wch.comm & CommFlag.AFK else "",
     ]
     if full:
@@ -113,7 +109,7 @@ def line(ch: Living, wch: Living, full: bool, who: bool) -> str:
             "(NEWBIE) " if state.is_newbie(wch) else "",
         ]
         rank = "[[%2d %5s %s]] " % (wch.level, race_name(wch), who_class(wch))
-        name = own_name(wch) if who and cabal(ch) == "ancient" and cloaked(wch) else wch.name if who else own_name(wch)
+        name = own_name(wch) if who and cabals.of(ch) == "ancient" and cloaked(wch) else wch.name if who else own_name(wch)
     return rank + "".join(parts) + mark + name + titles(wch) + "\n"
 
 
@@ -122,6 +118,7 @@ def do_who(ctx: api.CommandCtx) -> None:
     """KBK act_info.c do_who 2869-3194: `who [immortals|pk|newbie|<race>]`,
     and a class for an immortal. One who wears the cloak of Ancient is
     hidden from mortals."""
+    kbk_cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
@@ -171,7 +168,7 @@ def do_who(ctx: api.CommandCtx) -> None:
             if not found:
                 ch.send("That's not a valid race or cabal.\n")
                 return
-            if found != cabal(ch) and not ch.is_immortal():
+            if found != kbk_cabals.of(ch) and not ch.is_immortal():
                 ch.send("You're not a member of that cabal.\n")
                 return
             cabals.add(found)
@@ -180,9 +177,9 @@ def do_who(ctx: api.CommandCtx) -> None:
     prowl = False
     output = game_utils.Buffer()
     for wch in players(ch):
-        if not ch.is_immortal() and cloaked(wch) and ch is not wch and not (cabal(ch) == "ancient" and held(ch, "induct", 0) == 5):
+        if not ch.is_immortal() and cloaked(wch) and ch is not wch and not (kbk_cabals.of(ch) == "ancient" and held(ch, "induct", 0) == 5):
             prowl = prowl or handler.can_pk(ch, wch)
-            if cabal(ch) != "ancient":
+            if kbk_cabals.of(ch) != "ancient":
                 continue
         if (
             (immortal_only and wch.level < merc.LEVEL_IMMORTAL and not wch.act & HEROIMM)
@@ -192,7 +189,7 @@ def do_who(ctx: api.CommandCtx) -> None:
             or criminal_only
             or (builder_only and not wch.comm & BUILDER)
             or (newbie_only and not state.is_newbie(wch))
-            or (cabals and cabal(wch) not in cabals)
+            or (cabals and kbk_cabals.of(wch) not in cabals)
         ):
             continue
         matches += 1
@@ -207,6 +204,7 @@ def do_who(ctx: api.CommandCtx) -> None:
 @api.command("whois", pos=merc.POS_DEAD, override=True)
 def do_whois(ctx: api.CommandCtx) -> None:
     """KBK act_info.c do_whois 2722-2864."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg = ctx.word()
     if not arg:
@@ -216,7 +214,7 @@ def do_whois(ctx: api.CommandCtx) -> None:
     output = game_utils.Buffer()
     for wch in players(ch):
         if wch.name != own_name(wch):
-            if ch.is_immortal() or (cloaked(wch) and cabal(ch) == "ancient"):
+            if ch.is_immortal() or (cloaked(wch) and cabals.of(ch) == "ancient"):
                 named = own_name(wch).lower().startswith(arg)
             else:
                 named = False
@@ -239,6 +237,7 @@ def do_whois(ctx: api.CommandCtx) -> None:
 def do_ratings(ctx: api.CommandCtx) -> None:
     """KBK act_info.c do_ratings 4399-4431: each mortal's player kills, deaths
     by players, hours and quest credits."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -252,7 +251,7 @@ def do_ratings(ctx: api.CommandCtx) -> None:
             or not ch.can_see(one)
             or one.is_immortal()
             or not d.is_connected(nanny.con_playing)
-            or (cloaked(one) and not ch.is_immortal() and cabal(ch) != "ancient")
+            or (cloaked(one) and not ch.is_immortal() and cabals.of(ch) != "ancient")
             or one.is_npc()
         ):
             continue

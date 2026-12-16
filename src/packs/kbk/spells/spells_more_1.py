@@ -324,6 +324,7 @@ def spell_shockwave(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_shockwave 308-357: all but one's group fight the
     caster, and most are knocked down for 1 to 3 rounds. It deals no
     damage."""
+    state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch = ctx.ch
@@ -331,7 +332,7 @@ def spell_shockwave(ctx: api.SpellCtx) -> None:
     handler_game.act("$n stomps $s foot and the ground begins to shake!", ch, None, None, merc.TO_ROOM)
     handler_game.act("You stomp your foot and the ground begins to shake!", ch, None, None, merc.TO_CHAR)
     room = ch.in_room
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room) or more.is_same_group(vch, ch):
             continue
         magic.yell_at(ch, vch)
@@ -420,7 +421,7 @@ def spell_flicker(ctx: api.SpellCtx) -> None:
         if count > 30000:
             ch.send("you fail.\n")
             return
-        room = more.room_of(game_utils.number_range(0, 30000))
+        room = state.room(game_utils.number_range(0, 30000))
         if (
             room is not None
             and room.area == here.area
@@ -646,7 +647,7 @@ def spell_pyrotechnics(ctx: api.SpellCtx) -> None:
     handler_game.act("The air fills with sparks and fire scorching everything in sight!", ch, None, None, merc.TO_ROOM)
     room = ch.in_room
     cabal = state.char(ch).cabal
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room):
             continue
         if more.is_same_group(vch, ch) or fight.is_safe(ch, vch):
@@ -679,6 +680,7 @@ def spell_pyrotechnics(ctx: api.SpellCtx) -> None:
 def spell_ball_lightning(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_ball_lightning 745-790: the foe takes the most,
     each of its group the rest."""
+    state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch, level, victim = ctx.ch, ctx.level, _victim(ctx)
@@ -694,7 +696,7 @@ def spell_ball_lightning(ctx: api.SpellCtx) -> None:
     handler_game.act("$n releases a ball of lightning towards $N!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n releases a ball of lightning towards you!", ch, None, victim, merc.TO_VICT)
     room = victim.in_room
-    for rch in magic.people(room):
+    for rch in state.people(room):
         if not magic.still_here(rch, room):
             continue
         if more.is_same_group(rch, victim) and rch is not victim:

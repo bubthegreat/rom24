@@ -19,7 +19,6 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-DAM_EARTH, DAM_WIND = 21, 22  # KBK merc.h 982-983: damage types the engine lacks
 MOB_VNUM_SHADOW = 2914  # KBK merc.h 849
 ROOM_VNUM_NIGHTWALK = 2900  # KBK merc.h 1760
 AC_PER_ONE_PERCENT = -75.0  # KBK merc.h 1244 AC_PER_ONE_PERCENT_DECREASE_DAMAGE
@@ -41,7 +40,7 @@ def _wind_immune(vch: Living) -> int:
 
 def _disenchant(ctx: api.SpellCtx, kind: str, wrong: str, armor: bool) -> None:
     """KBK magic.c spell_disenchant_weapon 6141-6191 and _armor 6193-6246."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != kind:
@@ -51,7 +50,7 @@ def _disenchant(ctx: api.SpellCtx, kind: str, wrong: str, armor: bool) -> None:
         ch.send("The item must be in your inventory.\n")
         return
     check = game_utils.number_percent()
-    fail = max(5, min(25 + ctx.level * magic.learned(ch, ctx.sn), 95))
+    fail = max(5, min(25 + ctx.level * state.learned(ch, ctx.sn), 95))
     if check > 3 // 2 * fail or check > 94:  # C's 3 / 2 is 1
         handler_game.act("$p shudders and explodes!", ch, obj, None, merc.TO_ROOM)
         handler_game.act("$p shudders and explodes!", ch, obj, None, merc.TO_CHAR)
@@ -87,6 +86,7 @@ def _disenchant(ctx: api.SpellCtx, kind: str, wrong: str, armor: bool) -> None:
 def spell_tsunami(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6033-6063: a wave at all but one's group, on water only.
     KBK checks no is_safe here."""
+    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
@@ -96,7 +96,7 @@ def spell_tsunami(ctx: api.SpellCtx) -> None:
         return
     handler_game.act("$n raises $s arms and causes the waters to rise up in violence.", ch, None, None, merc.TO_ROOM)
     ch.send("You call upon the water around you to surge at your foes.\n")
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room) or vch.is_same_group(ch):
             continue
         dam = game_utils.dice(level, 11)
@@ -147,10 +147,10 @@ def spell_earthmaw(ctx: api.SpellCtx) -> None:
     if save_num == 0:
         handler_game.act("$n cries out as $s is crushed savagely within the rift!", victim, None, None, merc.TO_ROOM)
         victim.send("You fall into the rift and scream in agony as it crushes you!\n")
-        fight.damage(ch, victim, dam, ctx.sn, DAM_EARTH, True)
+        fight.damage(ch, victim, dam, ctx.sn, fight.DAM_EARTH, True)
         return
     dam = game_utils.c_div(dam, save_num * 2)
-    fight.damage(ch, victim, dam, ctx.sn, DAM_EARTH, True)
+    fight.damage(ch, victim, dam, ctx.sn, fight.DAM_EARTH, True)
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
 
 
@@ -184,7 +184,7 @@ def spell_windwall(ctx: api.SpellCtx) -> None:
     ch.send("You raise a violent wall of wind to strike your foes.\n")
     handler_game.act("$n raises a violent wall of wind, sending debri flying!", ch, None, None, merc.TO_ROOM)
     dam = game_utils.dice(level, 6)
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room):
             continue
         if vch.is_same_group(ch) or fight_engine.is_safe(ch, vch):
@@ -201,7 +201,7 @@ def spell_windwall(ctx: api.SpellCtx) -> None:
         ):
             handler_game.act("$n appears blinded by the debris.", vch, None, None, merc.TO_ROOM)
             vch.affect_add(af)
-        fight.damage(ch, vch, dam, ctx.sn, DAM_WIND, True)
+        fight.damage(ch, vch, dam, ctx.sn, fight.DAM_WIND, True)
         thrown = game_utils.number_percent() > 50
         if thrown and magic.still_here(vch, room):
             handler_game.act("$n is thrown wildly to the ground by the air blast!", vch, None, None, merc.TO_ROOM)
@@ -228,7 +228,7 @@ def spell_drain(ctx: api.SpellCtx) -> None:
     KBK, the chance to fail is 95 times the skill (so only one with none
     fails), and one who fails is told both lines and still gains the mana;
     KBK frees the item twice there, here it goes once."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.equipped_to:
@@ -259,7 +259,7 @@ def spell_drain(ctx: api.SpellCtx) -> None:
     drain *= game_utils.dice(3, 3)
     drain *= game_utils.c_div(obj.level, 2)
     drain = min(drain, 200)
-    fail = 95 * magic.learned(ch, ctx.sn)
+    fail = 95 * state.learned(ch, ctx.sn)
     handler_game.act("$p vaporises in a flash of light!", ch, obj, None, merc.TO_ROOM)
     if game_utils.number_percent() > fail:
         handler_game.act(
@@ -326,6 +326,7 @@ def spell_disenchant_weapon(ctx: api.SpellCtx) -> None:
 )
 def spell_cone_of_cold(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6340-6389: all but one's group; no is_safe, as KBK."""
+    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch = ctx.ch
@@ -334,7 +335,7 @@ def spell_cone_of_cold(ctx: api.SpellCtx) -> None:
     ch.send("You draw heat from the room to create a blast of freezing air!\n")
     level = max(0, min(ctx.level, len(CONE_OF_COLD) - 1))
     dam = game_utils.number_range(CONE_OF_COLD[level] // 2, CONE_OF_COLD[level] * 2)
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room) or vch.is_same_group(ch):
             continue
         magic.yell_at(ch, vch)
@@ -359,13 +360,12 @@ def spell_protective_shield(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6391-6414. Bash and the other blows that knock one down
     read it (commands/skills_fight_b.py and others)."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if ch.is_affected(ctx.sn):
         ch.send("You are already protected by a protective shield.\n")
         return
-    aftype = state.AFT_COMMUNE if magic.class_kind(ch) == "communer" else state.AFT_SPELL  # extra.c get_spell_aftype
+    aftype = state.AFT_COMMUNE if state.class_kind(ch) == "communer" else state.AFT_SPELL  # extra.c get_spell_aftype
     af = handler.init_affect(
         ctx.sn, ctx.level, 3 + ctx.level // 9, aftype=aftype, msg="grants immunity to most bashing attempts"
     )
@@ -420,7 +420,7 @@ def spell_timestop(ctx: api.SpellCtx) -> None:
     )
     ch.send("You feel a strange sensation as time flows in all directions around you.\n")
     room = ch.in_room
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if vch is ch or not magic.still_here(vch, room) or fight_engine.is_safe(ch, vch):
             continue
         if vch.is_affected("timestop"):
@@ -451,7 +451,6 @@ def spell_consecrate(ctx: api.SpellCtx) -> None:
     """KBK magic.c 6505-6581: a room without recall gets the consecrated
     flag. As in KBK, nothing takes the flag away again."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
@@ -468,7 +467,7 @@ def spell_consecrate(ctx: api.SpellCtx) -> None:
     if not room.room_flags & RoomFlag.NO_RECALL:
         ch.send("This room is not in need of holy blessing.\n")
         return
-    chance = ch.level + game_utils.c_div(magic.learned(ch, ctx.sn), 2)
+    chance = ch.level + game_utils.c_div(state.learned(ch, ctx.sn), 2)
     count = 0
     for door in range(6):
         pexit = room.exit[door]
@@ -725,7 +724,7 @@ def spell_wrath_of_purity(ctx: api.SpellCtx) -> None:
     ch, level = ctx.ch, ctx.level
     room = ch.in_room
     dam = game_utils.dice(level, 18)
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room) or vch.is_same_group(ch) or not state.is_evil(vch):
             continue
         if not ch.is_npc() and not vch.is_npc() and (ch.fighting is None or vch.fighting is None):

@@ -46,7 +46,6 @@ MOB_VNUM_STALKER = 2925  # KBK merc.h 861
 MOB_VNUM_APRAT = 2949  # KBK merc.h 857
 SECT_UNDERWATER = 12  # KBK merc.h 1866
 IMM_FIRE = 1 << 7  # KBK merc.h 1052, (H): KBK tests it among the off_flags
-EMPIRE_BLOOD = 2  # KBK merc.h 761
 DARKSHOUT_BAAL = 8  # KBK merc.h 1982
 # KBK tables.c 136-146 hometown_table: each hometown's pit (obj->value[4] of a corpse is the index).
 HOMETOWN_PIT = (0, 3010, 9603, 700, 20425, 1200)
@@ -98,11 +97,6 @@ def urange(low: int, value: int, high: int) -> int:
     return low if value < low else high if value > high else value
 
 
-def _learned(ch: Living, name: str) -> int:
-    """KBK ch->pcdata->learned[sn]: a player's own percent; a mob has none."""
-    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else 0
-
-
 def _furniture(ch: Living) -> bool:
     on = instance.items.get(ch.on) if ch.on else None
     return on is not None and on.item_type == merc.ITEM_FURNITURE
@@ -120,7 +114,7 @@ def _dark_dream(ch: Living, multiplier: int, gain: int) -> int:
 
 def _camp(ch: Living, gain: int) -> int:
     """KBK update.c 203-207 (and 340, 418): a camp doubles it, by the skill learned."""
-    if ch.is_affected("camp") and game_utils.number_percent() < _learned(ch, "camp"):
+    if ch.is_affected("camp") and game_utils.number_percent() < _state().learned(ch, "camp"):
         gain *= 2
     return gain
 
@@ -792,6 +786,7 @@ def _player_hour(ch: Living) -> None:
 def character_tick(ch: Living) -> str:
     """KBK update.c char_update 811-1376, for one character. "stop": the
     tick ends here for all (KBK's return); "next": on to the next one."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     held = _state().char(ch)
     if held.pause > 0:
         held.pause -= 1
@@ -816,7 +811,7 @@ def character_tick(ch: Living) -> str:
         return harm
     if ch.is_pc and held.newbie:
         hours = game_utils.c_div(cast("Pc", ch).played + int(merc.current_time - cast("Pc", ch).logon), 3600)
-        if hours > 2 or held.cabal or held.empire >= EMPIRE_BLOOD:
+        if hours > 2 or held.cabal or held.empire >= cabals.EMPIRE_BLOOD:
             held.newbie = False
             ch.send("You are no longer a newbie.\n")
             held.ghost_timer = 0
@@ -860,12 +855,6 @@ def char_update() -> None:
 # --- obj_update ------------------------------------------------------------------------------
 
 
-def _carried_by(obj: Items) -> Living | None:
-    """C's obj->carried_by: the one who holds it itself, not in a bag."""
-    env = obj.environment
-    return cast("Living", env) if env is not None and env.is_living else None
-
-
 def _lies_in(obj: Items) -> Room | None:
     """C's obj->in_room: the room it lies in itself."""
     env = obj.environment
@@ -893,7 +882,7 @@ def _object_affects(obj: Items) -> None:
         elif paf.duration == 0:
             spell = const.skill_table.get(cast("str", paf.type))
             if update._tells_wear_off(affected, i) and spell is not None and spell.msg_obj:
-                holder = _carried_by(obj)
+                holder = _state().holder(obj)
                 if holder is not None:
                     handler_game.act(spell.msg_obj, holder, obj, None, merc.TO_CHAR)
                 room = _lies_in(obj)
@@ -947,14 +936,14 @@ _DECAY = {
 def _cabal_item(obj: Items, message: str) -> bool:
     """KBK update.c obj_update 1536-1556: a cabal's item does not decay; it
     goes back to its guardian. True: done with it."""
-    cabals = api.pack_module("kbk/lib/progs2_helpers.py")
-    if not cabals.is_cabal_item(obj):
+    kbk_cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if not kbk_cabals.is_cabal_item(obj):
         return False
-    holder = _carried_by(obj)
+    holder = _state().holder(obj)
     if holder is not None and holder.is_npc():
         obj.timer = 0
         return True
-    guardian = cabals.cabal_guardian(cabals.object_cabal(obj))
+    guardian = kbk_cabals.guardian(kbk_cabals.of(obj))
     if guardian is None:
         obj.timer = 15
         return True
@@ -1015,7 +1004,7 @@ def _pc_corpse(obj: Items) -> bool:
 def object_tick(obj: Items) -> None:
     """KBK update.c obj_update 1407-1657, for one object."""
     _object_affects(obj)
-    holder = _carried_by(obj)
+    holder = _state().holder(obj)
     if obj.vnum == 77 and holder is not None and holder.fighting is None:
         obj.timer = 0
     if obj.timer <= 0:
@@ -1032,7 +1021,7 @@ def object_tick(obj: Items) -> None:
     message = _DECAY.get(obj.item_type, "$p crumbles into dust.")
     if _cabal_item(obj, message):
         return
-    holder = _carried_by(obj)
+    holder = _state().holder(obj)
     room = _lies_in(obj)
     if holder is not None:
         if holder.is_npc() and cast("Npc", holder).pShop:

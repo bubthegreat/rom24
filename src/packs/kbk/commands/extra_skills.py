@@ -178,6 +178,7 @@ def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
 @api.command("lightwalk", pos=merc.POS_STANDING)
 def do_lightwalk(ctx: api.CommandCtx) -> None:
     """KBK extra.c 2338-2400: the knights' walk to anyone, in a flash."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     state = _state()
     ch = ctx.ch
@@ -185,7 +186,7 @@ def do_lightwalk(ctx: api.CommandCtx) -> None:
     if state.skill(ch, "lightwalk") == 0:
         ch.send("Huh?\n")
         return
-    if state.cabal_down(ch, "knight", True):
+    if cabals.cabal_down(ch, "knight", True):
         return
     if ch.is_affected("insectswarm"):
         ch.send(

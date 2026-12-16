@@ -275,14 +275,14 @@ def _write_down(ch: Living, hours: int, kind: str) -> None:
     are those KBK's temp_death_log counts (Player.kills, killed)."""
     if hours < IS_LOGGED:
         return
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     held = _held(ch)
-    empire = cast("int", held.empire)
     row = (
         kind,
         "[%2d %5s %s]" % (ch.level, const.pc_race_table[ch.race.name].who_name, cast("const.Guild", ch.guild).who_name),
         "%s%s%s%s%s" % (
-            CABAL_WHO.get(cast("str", held.cabal), ""),
-            EMPIRE_WHO[empire + 1] if -1 <= empire < len(EMPIRE_WHO) - 1 else "",
+            cabals.row(cabals.of(ch)).who_name,
+            cabals.empire_who(cast("int", held.empire)),
             api.pack_module("kbk/lib/state.py").original_name(ch),
             cast("Pc", ch).title,
             held.extitle,
@@ -293,14 +293,6 @@ def _write_down(ch: Living, hours: int, kind: str) -> None:
     )
     with open(os.path.join(settings.SYSTEM_DIR, "permanent_deaths.txt"), "a", encoding="utf-8") as fp:
         fp.write("||".join(row) + "\n")
-
-
-# KBK tables.c cabal_table and empire_table: the who entries.
-CABAL_WHO = {
-    "ancient": "[ANCIENT] ", "knight": "[KNIGHT] ", "arcana": "[ARCANA] ", "rager": "[RAGER] ", "outlaw": "[OUTLAW] ",
-    "empire": "[EMPIRE] ", "bounty": "[BOUNTY] ", "sylvan": "[SYLVAN] ", "enforcer": "[ENFORCER] ",
-}
-EMPIRE_WHO = ("[ANATHEMA] ", "", "", "[BLOODOATH] ", "[CITIZEN] ", "[LEADER] ", "[EMPEROR] ", "")
 
 
 @api.command("delete", pos=merc.POS_STANDING, log=merc.LOG_ALWAYS, override=True)

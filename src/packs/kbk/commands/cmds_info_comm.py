@@ -17,7 +17,7 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, game_utils, handler_game, instance, merc, nanny, state_checks
+from rom24 import api, game_utils, handler_game, instance, merc, state_checks
 from rom24.flags import AffectFlag, CommFlag
 from rom24.miniboa import terminal
 
@@ -91,20 +91,6 @@ def names(fmt: str, ch: Living, victim: Living | None = None) -> str:
     """KBK act_new's $f and $F: ``ch``'s and ``victim``'s own names."""
     fmt = fmt.replace("$f", own_name(ch))
     return fmt.replace("$F", own_name(victim)) if victim is not None else fmt
-
-
-def char_list() -> list[Living]:
-    """KBK's char_list, newest first (as get_char_world reads it)."""
-    return list(reversed(list(instance.characters.values())))
-
-
-def playing() -> list[Living]:
-    """Each descriptor's character, of those playing (descriptor_list)."""
-    return [
-        cast("Living", d.character)  # Living: a playing descriptor holds its character
-        for d in list(merc.descriptor_list)
-        if d.is_connected(nanny.con_playing) and d.character is not None
-    ]
 
 
 def original(ch: Living) -> Living:
@@ -312,9 +298,10 @@ def _told(ch: Living, victim: Living, argument: str) -> None:
 def _tell_target(ch: Living, word: str) -> Living | None:
     """KBK act_comm.c 1117-1130: the Nth one in the game of that name whom
     ``ch`` sees, but a decoy. An immortal finds one by its own name."""
+    state = api.pack_module("kbk/lib/state.py")
     number, arg = game_utils.number_argument(word)
     count = 0
-    for victim in char_list():
+    for victim in cast("list[Living]", state.characters()):
         if game_utils.is_name(victim.name, arg) and victim.is_npc() and cast("Npc", victim).vnum == MOB_VNUM_DECOY:  # Npc: is_npc() first
             continue
         if victim.in_room is None or not game_utils.is_name(arg, victim.name) or not ch.can_see(victim):
@@ -416,6 +403,7 @@ def do_reply(ctx: api.CommandCtx) -> None:
 @api.command("yell", pos=merc.POS_RESTING, override=True)
 def do_yell(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 1296-1356: all in the area who are not quiet hear it."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if stopped(ch, TIGERCLAW, SILENCE, GAG):
         return
@@ -430,7 +418,7 @@ def do_yell(ctx: api.CommandCtx) -> None:
         argument = upstring(argument)
     handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
     area = in_room(ch).area
-    for victim in playing():
+    for victim in state.playing():
         if victim is ch or victim.in_room is None or victim.in_room.area != area or victim.comm & CommFlag.QUIET:
             continue
         if state_checks.is_affected(victim, "shock sphere"):
@@ -446,6 +434,7 @@ def _area_channel(ch: Living, argument: str, verb: str, mute: tuple[str, str], o
     and have the channel on and are not quiet. Auction reads where the one
     who plays is (a switched immortal's own body); the others, where its
     character is."""
+    state = api.pack_module("kbk/lib/state.py")
     if ch.comm & CommFlag.QUIET:
         ch.send("You must turn off quiet mode first.\n")
         return
@@ -458,7 +447,7 @@ def _area_channel(ch: Living, argument: str, verb: str, mute: tuple[str, str], o
     ch.comm &= ~off
     ch.send("You %s '%s'\n" % (verb, terminal.as_typed(argument)))
     area = in_room(ch).area
-    for victim in playing():
+    for victim in state.playing():
         listener = original(victim)
         where = listener if verb == "auction" else victim
         if victim is ch or cast("Room", where.in_room).area != area:  # Room: a playing character is in a room (KBK reads it)
@@ -511,6 +500,7 @@ def do_answer(ctx: api.CommandCtx) -> None:
 @api.command("globaltalk", pos=merc.POS_SLEEPING, aliases=("gl",))
 def do_globaltalk(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 183-247."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if not argument:
         if ch.comm & NOGLOBAL:
@@ -528,7 +518,7 @@ def do_globaltalk(ctx: api.CommandCtx) -> None:
     argument = garble(ch, argument)
     ch.comm &= ~NOGLOBAL
     handler_game.act("(GLOBAL) $n: $t", ch, argument, None, merc.TO_CHAR, merc.POS_DEAD)
-    for victim in playing():
+    for victim in state.playing():
         if victim is not ch and not victim.comm & NOGLOBAL:
             if state_checks.IS_IMMORTAL(victim) and ch.name.lower() != ch.true_name.lower():
                 victim.send(
@@ -541,6 +531,7 @@ def do_globaltalk(ctx: api.CommandCtx) -> None:
 @api.command("pray", pos=merc.POS_SLEEPING, log=merc.LOG_ALWAYS)
 def do_pray(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 1024-1063: to the gods of level 53 and up."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if not argument:
         ch.send("Pray what?\n")
@@ -550,7 +541,7 @@ def do_pray(ctx: api.CommandCtx) -> None:
         return
     state_checks.WAIT_STATE(ch, 10)
     ch.send("You pray to the heavens!\n")
-    for victim in playing():
+    for victim in state.playing():
         god = original(victim)
         if victim is ch or god.comm & CommFlag.SHOUTSOFF or god.comm & CommFlag.QUIET or god.level < 53:
             continue
@@ -565,6 +556,7 @@ def do_immtalk(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 620-716. Heroes with KBK's heroimm and those given
     COMM_IMMORTAL hear it too. A first word that is a level from 51 to one's
     trust keeps the line from those below it."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     trust = ch.trust
     if trust < 52 and not ch.comm & IMMORTAL and not _heroimm(ch):
@@ -601,7 +593,7 @@ def do_immtalk(ctx: api.CommandCtx) -> None:
     ch.comm &= ~CommFlag.NOWIZ
     line = "[[IMM]] %s%s\n" % (own_name(ch), tail)
     ch.send(line)
-    for wch in char_list():
+    for wch in state.characters():
         if (wch.is_npc() and wch.desc is None) or wch is ch:
             continue
         switched = wch.is_npc() and wch.desc is not None and wch.desc.original is not None
@@ -625,6 +617,7 @@ def _heroimm(ch: Living) -> bool:
 @api.command("builder", pos=merc.POS_SLEEPING, show=0, aliases=("bd",))
 def do_builder(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 719-751: for those with COMM_BUILDER."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if not ch.comm & BUILDER:
         ch.send("Huh?\n")
@@ -632,7 +625,7 @@ def do_builder(ctx: api.CommandCtx) -> None:
     if not argument:
         return
     handler_game.act("[[BUILDER]] $n: $t", ch, argument, None, merc.TO_CHAR, merc.POS_DEAD)
-    for wch in char_list():
+    for wch in state.characters():
         if not wch.is_npc() and wch.comm & BUILDER:
             handler_game.act("[[BUILDER]] $n: $t", ch, argument, wch, merc.TO_VICT, merc.POS_DEAD)
 
@@ -679,7 +672,7 @@ def do_cb(ctx: api.CommandCtx) -> None:
         ch.send("%s%s: %s\n" % (who, speaker, said))
     else:
         ch.send("%s%s (%s): %s\n" % (who, speaker, timestamp(), said))
-    for other in playing():
+    for other in state.playing():
         if other is ch:
             continue
         hears = cabals.same(ch, other) and not other.comm & nocabal
@@ -744,6 +737,7 @@ def do_channels(ctx: api.CommandCtx) -> None:
 @api.command("gtell", pos=merc.POS_DEAD, aliases=(";",), override=True)
 def do_gtell(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 2393-2440."""
+    state = api.pack_module("kbk/lib/state.py")
     ch, argument = ctx.ch, ctx.arg
     if stopped(ch, SILENCE, GAG):
         return
@@ -756,7 +750,7 @@ def do_gtell(ctx: api.CommandCtx) -> None:
     argument = garble(ch, argument)
     if state_checks.is_affected(ch, "deafen"):
         argument = upstring(argument)
-    for gch in char_list():
+    for gch in state.characters():
         if is_same_group(gch, ch):
             handler_game.act("$n tells the group '$t'", ch, argument, gch, merc.TO_VICT, merc.POS_SLEEPING)
     handler_game.act("You tell the group '$t'", ch, argument, None, merc.TO_CHAR, merc.POS_SLEEPING)
@@ -766,12 +760,13 @@ def do_gtell(ctx: api.CommandCtx) -> None:
 def do_group(ctx: api.CommandCtx) -> None:
     """KBK act_comm.c 2203-2304: the list shows shares of hit points, mana and
     moves. Good and evil do not group, nor a Rager and a caster."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     if not arg:
         leader = instance.characters.get(ch.leader, ch) if ch.leader is not None else ch
         ch.send("%s's group:\n" % terminal.as_typed(state_checks.PERS(leader, ch)))
-        for gch in char_list():
+        for gch in state.characters():
             if not is_same_group(gch, ch):
                 continue
             ch.send(

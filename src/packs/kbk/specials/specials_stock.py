@@ -104,10 +104,11 @@ ADEPT = ("armor", "bless", "cure blindness", "cure light", "cure poison", "refre
 def spec_cast_adept(ch: Npc) -> bool:
     """KBK special.c 615-672: the adept nods at a young player and casts
     (stock's utters a word of each spell)."""
+    state = api.pack_module("kbk/lib/state.py")
     if not ch.is_awake():
         return False
     victim = None
-    for vch in _h().people(ch.in_room):
+    for vch in state.people(ch.in_room):
         if vch is not ch and ch.can_see(vch) and game_utils.number_bits(1) == 0 and not vch.is_npc() and vch.level < 11:
             victim = vch
             break
@@ -181,9 +182,10 @@ def spec_cast_undead(ch: Npc) -> bool:
 
 
 def _criminal_here(ch: Npc) -> Living | None:
+    state = api.pack_module("kbk/lib/state.py")
     criminal = _criminal()
     return next(
-        (vch for vch in _h().people(ch.in_room) if not vch.is_npc() and vch.act & criminal and ch.can_see(vch)), None
+        (vch for vch in state.people(ch.in_room) if not vch.is_npc() and vch.act & criminal and ch.can_see(vch)), None
     )
 
 
@@ -236,9 +238,10 @@ def spec_poison(ch: Npc) -> bool:
 @api.special("spec_thief", override=True)
 def spec_thief(ch: Npc) -> bool:
     """KBK special.c 1196-1229: gold only (stock takes silver too)."""
+    state = api.pack_module("kbk/lib/state.py")
     if ch.position != merc.POS_STANDING:
         return False
-    for victim in _h().people(ch.in_room):
+    for victim in state.people(ch.in_room):
         if victim.is_npc() or victim.level >= merc.LEVEL_IMMORTAL or game_utils.number_bits(5) != 0 or not ch.can_see(victim):
             continue
         if victim.is_awake() and game_utils.number_range(0, ch.level) == 0:

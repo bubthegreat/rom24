@@ -147,7 +147,7 @@ def do_knife(ctx: api.CommandCtx) -> None:
     state, kfight, helpers = _kbk()
     ch = ctx.ch
     arg = ctx.word()
-    if (state.skill(ch, "knife") == 0 or ch.level < helpers.skill_level(ch, "knife")) and not ch.is_npc():
+    if (state.skill(ch, "knife") == 0 or ch.level < state.skill_level(ch, "knife")) and not ch.is_npc():
         ch.send("You don't know how to knife.\n")
         return
     if not arg:
@@ -252,7 +252,7 @@ def do_prep(ctx: api.CommandCtx) -> None:
     state, _kfight, helpers = _kbk()
     ch = ctx.ch
     chance = state.skill(ch, "preparation")
-    if chance == 0 or (not ch.is_npc() and ch.level < helpers.skill_level(ch, "preparation")):
+    if chance == 0 or (not ch.is_npc() and ch.level < state.skill_level(ch, "preparation")):
         ch.send("You don't know how to do that.\n")
         return
     if ch.is_affected("preparation"):
@@ -487,7 +487,7 @@ def do_weaponbreak(ctx: api.CommandCtx) -> None:
     state, kfight, helpers = _kbk()
     ch = ctx.ch
     chance = state.skill(ch, "weaponbreaker")
-    if chance == 0 or (ch.level < helpers.skill_level(ch, "weaponbreaker") and not ch.is_npc()):
+    if chance == 0 or (ch.level < state.skill_level(ch, "weaponbreaker") and not ch.is_npc()):
         ch.send("Huh?\n")
         return
     if not helpers.is_wielded(ch, "axe", helpers.WIELD_ONE):
@@ -736,7 +736,7 @@ def do_siton(ctx: api.CommandCtx) -> None:
     state, kfight, helpers = _kbk()
     ch = ctx.ch
     arg = ctx.word()
-    if (state.skill(ch, "siton") == 0 or ch.level < helpers.skill_level(ch, "siton")) and not ch.is_npc():
+    if (state.skill(ch, "siton") == 0 or ch.level < state.skill_level(ch, "siton")) and not ch.is_npc():
         ch.send("You don't have the skill to sit on people.\n")
         return
     if ch.position == merc.POS_FIGHTING:

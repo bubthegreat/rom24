@@ -21,7 +21,7 @@ def _fight() -> ModuleType:
 
 
 def _cabals() -> ModuleType:
-    return api.pack_module("kbk/lib/progs2_helpers.py")
+    return api.pack_module("kbk/lib/cabals_helpers.py")
 
 
 @api.on_fight(obj=GAUNTLETS)
@@ -30,7 +30,7 @@ def fight_prog_gauntlets_striking(ctx: Ctx) -> None:
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
     numhits = game_utils.number_range(2, 6)
     victim = ch.fighting
-    if victim is None or _cabals().cabal(ch) == "rager":
+    if victim is None or _cabals().of(ch) == "rager":
         return
     if game_utils.number_percent() < 5:
         ch.send("Your hands seem to take on a life of their own unleashing a series of deadly blows!\n")

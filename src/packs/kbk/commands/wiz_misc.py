@@ -25,8 +25,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
     from rom24.miniboa.telnet import TelnetClient
 
-CABAL_LEADER = 5  # KBK merc.h 768: pc_data induct
-EMPIRE_EMPEROR = 5  # KBK merc.h 764: pc_data empire
 PK_KILLS = PK_KILLED = 0  # KBK merc.h 2017, 2022
 # KBK act_wiz.c 250-254 pos_table: a position's word, at its number.
 POS_WORDS = ("dead", "mortal", "incap", "stun", "sleep", "rest", "sit", "fight", "stand")
@@ -75,6 +73,7 @@ def _starts(word: str, text: str) -> bool:
 def do_leader(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 193-248: give a player the power to induct into a
     cabal (pc_data induct CABAL_LEADER), or take it back."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     if ch.level < 54 or ch.is_npc():
         ch.send("Huh?\n")
@@ -92,7 +91,7 @@ def do_leader(ctx: api.CommandCtx) -> None:
         return
     held = _state().char(victim)
     # KBK passes add_history a line that ends in "\n\r" and adds another.
-    if held.induct == CABAL_LEADER:
+    if held.induct == cabals.CABAL_LEADER:
         victim.send("Your power to INDUCT has been taken away!\n")
         ch.send("You have taken away %s's power to induct.\n" % victim.name)
         held.induct = 0
@@ -100,7 +99,7 @@ def do_leader(ctx: api.CommandCtx) -> None:
     else:
         victim.send("You have been given the power to INDUCT!\n")
         ch.send("You have given %s the power to induct.\n" % victim.name)
-        held.induct = CABAL_LEADER
+        held.induct = cabals.CABAL_LEADER
         line = "AUTO: Made cabal leader by %s.\n" % _state().original_name(ch)
     if not victim.is_immortal():
         _wiz().add_history(None, victim, line)
@@ -111,13 +110,14 @@ def do_leaderpeek(ctx: api.CommandCtx) -> None:
     """KBK act_wiz.c 727-807: a cabal's leader (or the emperor, or an
     immortal) sees what one of the cabal in the room knows best, its record
     of kills, its alignment and ethos, and its hours."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     arg1 = ctx.word()
     if ch.is_npc():
         return
     state = _state()
     mine = state.char(ch)
-    if ch.level < 56 and mine.induct != CABAL_LEADER and mine.empire != EMPIRE_EMPEROR:
+    if ch.level < 56 and mine.induct != cabals.CABAL_LEADER and mine.empire != cabals.EMPIRE_EMPEROR:
         ch.send("Huh?\n")
         return
     victim = ch.get_char_room(arg1)

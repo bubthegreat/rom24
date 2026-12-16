@@ -37,12 +37,6 @@ def is_same_group(ach: Living | None, bch: Living | None) -> bool:
     return head(ach) is head(bch)
 
 
-def room_of(vnum: int) -> Room | None:
-    """KBK get_room_index: the room of that vnum, if the world has it."""
-    ids = instance.instances_by_room.get(vnum)
-    return instance.rooms[ids[0]] if ids else None
-
-
 def guild_room(room: Room) -> bool:
     """KBK room->guild != 0: a class's guild room. The area converter keeps
     no room's guild, so a room counts when a class lists it among its
@@ -53,8 +47,3 @@ def guild_room(room: Room) -> bool:
 def is_metal(obj: Items) -> bool:
     """KBK merc.h IS_METAL 3301-3309, by the object's material."""
     return str(obj.material or "").lower() in METALS
-
-
-def carrying(ch: Living) -> list[Items]:
-    """KBK ch->carrying: all one has, worn or not."""
-    return [instance.items[number] for number in ch.inventory if number in instance.items]

@@ -66,13 +66,13 @@ def fight_prog_shredded_wings(ctx: Ctx) -> None:
     if victim is None:
         return
     dam = game_utils.dice(ch.level, 8)
-    if api.pack_module("kbk/lib/progs2_helpers.py").cabal(ch) == "rager":
+    if api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager":
         return
     if _kbk().is_worn(obj) and game_utils.number_percent() < 8 and ch.fighting is not None:
         act("The shredded wings on $n's back begin to beat with a brutal fury!", ch, None, None, merc.TO_ROOM)
         act("The shredded wings on your back begin to beat with a brutal fury!", ch, None, None, merc.TO_CHAR)
         fight = api.pack_module("kbk/lib/fight.py")
-        wind = api.pack_module("kbk/lib/progs2_helpers.py").DAM_WIND
+        wind = api.pack_module("kbk/lib/fight.py").DAM_WIND
         fight.damage_new(
             ch, victim, dam, merc.TYPE_UNDEFINED, wind, True,
             fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "savage buffet",

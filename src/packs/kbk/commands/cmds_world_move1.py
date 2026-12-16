@@ -25,7 +25,6 @@ if TYPE_CHECKING:
 
 SECT_ROAD = 11  # KBK merc.h 1865
 OBJ_VNUM_EMPERORTHRONE = 8102  # KBK merc.h 1451
-EMPIRE_EMPEROR = 5  # KBK merc.h 764
 GRAELIK_CHAIR = 27  # KBK act_move.c 1782: only Graelik may sit on it
 # KBK tables.c 136-146 hometown_table: each hometown's recall room.
 HOMETOWN_RECALL = (0, 3054, 9609, 768, 20463, 1213)
@@ -51,11 +50,6 @@ def _room_affected(room: Room | None, name: str) -> bool:
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     bits = {"ice slick": raffects.AFF_ROOM_ICE_SLICK, "wall of thorns": raffects.AFF_ROOM_WALL_THORNS}
     return bool(raffects.room_affected(room, bits[name]))
-
-
-def _improve(ch: Living, name: str, success: bool, mult: int) -> None:
-    if ch.is_pc:
-        cast("Pc", ch).check_improve(name, success, mult)  # Pc: is_pc above
 
 
 def _on(ch: Living) -> Items | None:
@@ -90,7 +84,8 @@ def _break_camp(ch: Living) -> None:
 
 def _rejected_by_throne(ch: Living, obj: Items) -> bool:
     """The emperor's throne (KBK act_move.c 1604-1612): it burns any other."""
-    if ch.is_npc() or obj.vnum != OBJ_VNUM_EMPERORTHRONE or _kbk_field(ch, "empire", 0) == EMPIRE_EMPEROR:
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    if ch.is_npc() or obj.vnum != OBJ_VNUM_EMPERORTHRONE or _kbk_field(ch, "empire", 0) == cabals.EMPIRE_EMPEROR:
         return False
     handler_game.act("$n is rejected by $p!", ch, obj, None, merc.TO_ROOM)
     fight.damage(ch, ch, ch.level * 200, merc.TYPE_HIT, merc.DAM_OTHER, True)
@@ -650,6 +645,8 @@ def _revealed(ch: Living) -> bool:
 
 def do_sneak(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_sneak 2020."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if _revealed(ch):
         ch.send("You can't hide while glowing.\n")
@@ -658,26 +655,18 @@ def do_sneak(ctx: api.CommandCtx) -> None:
     if ch.is_affected(AffectFlag.SNEAK):
         return
     if game_utils.number_percent() < ch.get_skill("sneak"):
-        _improve(ch, "sneak", True, 3)
-        af = handler_game.AFFECT_DATA()
-        af.where = merc.TO_AFFECTS
-        af.type = "sneak"
-        af.level = ch.level
-        af.duration = ch.level
-        af.location = merc.APPLY_NONE
-        af.modifier = 0
-        af.bitvector = AffectFlag.SNEAK
-        state = api.pack_module("kbk/lib/state.py")
-        state.affect(af).aftype = state.AFT_SKILL
-        state.affect(af).affect_list_msg = "grants quiet movement"
-        ch.affect_add(af)
+        state.improve(ch, "sneak", True, 3)
+        ch.affect_add(handler.init_affect(
+            "sneak", ch.level, ch.level, bitvector=AffectFlag.SNEAK, aftype=state.AFT_SKILL, msg="grants quiet movement",
+        ))
         ch.send("You begin sneaking.\n")
     else:
-        _improve(ch, "sneak", False, 3)
+        state.improve(ch, "sneak", False, 3)
 
 
 def do_hide(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_hide 2260."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     if _revealed(ch):
         ch.send("You can't hide while revealed.\n")
@@ -688,7 +677,7 @@ def do_hide(ctx: api.CommandCtx) -> None:
     ch.send("You attempt to hide.\n")
     if game_utils.number_percent() < ch.get_skill("hide"):
         ch.affected_by |= AffectFlag.HIDE
-    _improve(ch, "hide", True, 5)
+    state.improve(ch, "hide", True, 5)
 
 
 def do_visible(ctx: api.CommandCtx) -> None:
@@ -706,8 +695,9 @@ api.register("visible", do_visible, pos=merc.POS_SLEEPING, show=1, override=True
 
 def _rager_recall(ch: Living) -> None:
     """KBK act_move.c do_recall 2408-2453: a Rager's prayer to its Immortal."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     state = api.pack_module("kbk/lib/state.py")
-    if state.cabal_down(ch, "rager", True):
+    if cabals.cabal_down(ch, "rager", True):
         return
     if ch.is_affected("recall"):
         ch.send("You have already been granted recall by your Immortal recently.\n")
@@ -766,11 +756,11 @@ def do_recall(ctx: api.CommandCtx) -> None:
     if ch.fighting is not None:
         skill = ch.get_skill("recall")
         if game_utils.number_percent() < game_utils.c_div(80 * skill, 100):
-            _improve(ch, "recall", False, 6)
+            state.improve(ch, "recall", False, 6)
             state_checks.WAIT_STATE(ch, 4)
             ch.send("You failed!\n")
             return
-        _improve(ch, "recall", True, 4)
+        state.improve(ch, "recall", True, 4)
         ch.send("You recall from combat! Pussy!\n")
         fight.stop_fighting(ch, True)
     ch.move = game_utils.c_div(ch.move, 2)

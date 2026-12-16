@@ -47,7 +47,7 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
     helpers = api.pack_module("kbk/lib/skills_fight_helpers.py")
     ch = ctx.ch
     chance = state.skill(ch, "serpent strike")
-    if chance == 0 or ch.level < helpers.skill_level(ch, "serpent strike"):
+    if chance == 0 or ch.level < state.skill_level(ch, "serpent strike"):
         ch.send("You don't know how to move with the speed of a serpent.\n")
         return
     victim = ch.fighting

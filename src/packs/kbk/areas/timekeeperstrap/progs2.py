@@ -31,10 +31,6 @@ def _say(mob: Npc, text: str) -> None:
     _kbk().command(mob, "say", text)
 
 
-def _carried(ch: Living) -> list[Items]:
-    return [instance.items[number] for number in ch.inventory[:] if number in instance.items]
-
-
 @api.on_fight(obj=CLOCK)
 @api.on_fight(obj=TWINNED_CLOCK)
 def fight_prog_clock_tattoo(ctx: Ctx) -> None:
@@ -129,6 +125,7 @@ def _younger(ch: Living, hours: int) -> None:
 def give_prog_midian_end(ctx: Ctx) -> None:
     """KBK mprog.c 1171-1275: Elia's box with the seven pieces ends Midian's
     flight; with Toller's watch too, the true ending."""
+    state = api.pack_module("kbk/lib/state.py")
     mob, ch, obj = cast("Npc", ctx.mob), cast("Living", ctx.actor), cast("Items", ctx.obj)
     if ch.is_npc():
         return
@@ -146,7 +143,7 @@ def give_prog_midian_end(ctx: Ctx) -> None:
         mob.get(obj)
         ch.put(obj)
         return
-    has_watch = any(item.vnum == WATCH for item in _carried(ch))
+    has_watch = any(item.vnum == WATCH for item in state.carrying(ch))
     obj.extract()
     if has_watch:
         act(
@@ -157,7 +154,7 @@ def give_prog_midian_end(ctx: Ctx) -> None:
         _say(mob, "Toller.  It was Toller, all along.  Oh, my friend -- and you carried what he gave.")
         _say(mob, "Then it can be mended without unmaking me.  Elia lives.  I live.  All of it holds -- all but the one who paid.")
         act("A vast, gentle unwinding passes through the dark, and the trap comes undone around you both.", mob, None, ch, merc.TO_VICT)
-        watch = next(item for item in _carried(ch) if item.vnum == WATCH)
+        watch = next(item for item in state.carrying(ch) if item.vnum == WATCH)
         watch.extract()
         _younger(ch, 100)
         ch.perm_stat[merc.STAT_CON] = min(ch.perm_stat[merc.STAT_CON] + 2, ch.get_max_train(merc.STAT_CON))

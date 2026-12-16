@@ -14,7 +14,6 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 ROOM_VNUM_VENUEPORT = 9302  # KBK merc.h 1766
-DAM_WIND = 22  # KBK merc.h 983: a damage type the engine lacks
 DIRECTIONS = ("north", "east", "south", "west", "up", "down")  # KBK merc.h DIR_*
 HURRICANE_TRIES = 1000  # see spell_hurricane
 
@@ -27,11 +26,6 @@ def _victim(ctx: api.SpellCtx) -> Living:
 def _room(ch: Living) -> Room:
     """A caster stands somewhere."""
     return cast("Room", ch.in_room)
-
-
-def _class_name(ch: Living) -> str:
-    """KBK class_table[ch->class].name: a mob's class is 0, the warrior."""
-    return ch.guild.name if ch.is_pc and ch.guild is not None else "warrior"
 
 
 # --- the holy shields --------------------------------------------------------------------
@@ -174,7 +168,7 @@ def spell_water_breathing(ctx: api.SpellCtx) -> None:
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
-    guild = _class_name(ch)
+    guild = state.class_name(ch)
     if ch.is_affected("water breathing"):
         ch.send("You can already breathe underwater.\n")
         return
@@ -348,11 +342,12 @@ def spell_doublecast(ctx: api.SpellCtx) -> None:
 def spell_group_sanctuary(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_group_sanctuary 2391-2405: sanctuary on each of
     one's group here (players for a player, mobs for a mob) who has none."""
+    state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch = ctx.ch
     room = ch.in_room
-    for gch in magic.people(room):
+    for gch in state.people(room):
         if not magic.still_here(gch, room):
             continue
         if (
@@ -381,11 +376,12 @@ def spell_group_recall(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c spell_group_recall 2407-2421: word of recall on each
     of one's group here, then on oneself. KBK walks the room's list while
     recall moves people out of it; this takes them all as they stood."""
+    state = api.pack_module("kbk/lib/state.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     ch = ctx.ch
     room = ch.in_room
-    for gch in magic.people(room):
+    for gch in state.people(room):
         if magic.still_here(gch, room) and more.is_same_group(ch, gch) and gch is not ch:
             magic.cast_spell("word of recall", ctx.level, ch, gch, merc.TARGET_CHAR)
     magic.cast_spell("word of recall", ctx.level, ch, ch, merc.TARGET_CHAR)
@@ -394,14 +390,14 @@ def spell_group_recall(ctx: api.SpellCtx) -> None:
 def _gate_fails(ch: Living, victim: Living | None, level: int) -> bool:
     """KBK moremagic.c spell_group_gate 2441: where a group gate cannot go,
     in KBK's order (the save draws only when all before it pass)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    helpers = api.pack_module("kbk/lib/spells_magicB_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
     here = _room(ch)
     if victim is None or victim is ch or victim.in_room is None:
         return True
     there = victim.in_room
-    cabal = helpers.room_cabal(there)
+    cabal = cabals.of(there)
     return bool(
         here.room_flags & RoomFlag.NO_RECALL
         or not ch.can_see_room(there)
@@ -437,6 +433,7 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
     here (not fighting) step through to one anywhere. Each of the group
     arrives there, waits in the venueport (room 9302) and joins the
     caster when it has come."""
+    state = api.pack_module("kbk/lib/state.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     more = api.pack_module("kbk/lib/spells_more_helpers.py")
@@ -457,9 +454,9 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
     if there is here:
         ch.send("You are already there.\n")
         return
-    venueport = more.room_of(ROOM_VNUM_VENUEPORT)
+    venueport = state.room(ROOM_VNUM_VENUEPORT)
     numb = 1
-    for group in magic.people(here):
+    for group in state.people(here):
         if not magic.still_here(group, here):
             continue
         if not more.is_same_group(group, ch) or group.fighting is not None or group is ch:
@@ -491,13 +488,13 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
         ch.do_look("auto")
         return
     waiting = last_to_venue.in_room
-    for arrival in magic.people(waiting):
+    for arrival in state.people(waiting):
         if arrival is ch or not magic.still_here(arrival, waiting):
             continue
         if more.is_same_group(arrival, ch):
             cast("Room", waiting).get(arrival)
             there.put(arrival)
-    for arrival in magic.people(there):
+    for arrival in state.people(there):
         arrival.do_look("auto")
         numb -= 1
         if numb == 0:
@@ -953,7 +950,7 @@ def spell_ward_of_magnetism(ctx: api.SpellCtx) -> None:
     if ch.is_affected(ctx.sn):
         ch.send("You are already surrounded by a field of electromagnetic energy.\n")
         return
-    metal = [obj for obj in more.carrying(ch) if more.is_metal(obj)]
+    metal = [obj for obj in state.carrying(ch) if more.is_metal(obj)]
     if len(metal) > 5 or sum(obj.weight for obj in metal) > 20:
         ch.send("It would be dangerous to cast this spell while handling so many metal objects.\n")
         return

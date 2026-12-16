@@ -48,10 +48,6 @@ def _kbk() -> ModuleType:
     return api.pack_module("kbk/lib/progs_helpers.py")
 
 
-def _learn(ch: Living, name: str, value: int) -> None:
-    api.pack_module("kbk/lib/progs2_helpers.py").learn(ch, name, value)
-
-
 def _who(ctx: Ctx) -> tuple[Living, Items]:
     return cast("Living", ctx.actor), cast("Items", ctx.obj)
 
@@ -63,12 +59,12 @@ def _teacher(skill: str, worn: str, taken_off: str) -> tuple[Callable[[Ctx], Non
     def wear(ctx: Ctx) -> None:
         ch = cast("Living", ctx.actor)
         act(worn, ch, None, None, merc.TO_CHAR)
-        _learn(ch, skill, 100)
+        api.pack_module("kbk/lib/state.py").learn(ch, skill, 100)
 
     def remove(ctx: Ctx) -> None:
         ch = cast("Living", ctx.actor)
         act(taken_off, ch, None, None, merc.TO_CHAR)
-        _learn(ch, skill, -2)
+        api.pack_module("kbk/lib/state.py").learn(ch, skill, -2)
 
     return wear, remove
 
@@ -144,7 +140,7 @@ def invoke_prog_quest_reward_healer_statue(ctx: Ctx) -> None:
     act("$n is struck by a bolt of lightning and disappears in a puff of smoke!", ch, obj, None, merc.TO_ROOM)
     if ch.fighting is not None:
         fight.stop_fighting(ch, True)
-    _kbk().move(ch, _kbk().room(ROOM_VNUM_STATUE_SACRIFICE))
+    state.move(ch, state.room(ROOM_VNUM_STATUE_SACRIFICE))
     act("Your sacrifice delivers you into the sanctum of the gods, but has taken its toll.", ch, None, None, merc.TO_CHAR)
     act("$n arrives and collapses in shock.", ch, None, None, merc.TO_ROOM)
     ch.affect_add(
@@ -265,7 +261,7 @@ def pulse_prog_sequestered(ctx: Ctx) -> None:
         fight.stop_fighting(mob, True)
     if victim.in_room.vnum != mob.in_room.vnum:
         act("$n disappears in a flash of black light.", mob, None, None, merc.TO_ALL)
-        _kbk().move(mob, victim.in_room)
+        state.move(mob, victim.in_room)
         act("$n appears in a flash of black light.", mob, None, None, merc.TO_ALL)
     fight.multi_hit(mob, victim, merc.TYPE_UNDEFINED)
 

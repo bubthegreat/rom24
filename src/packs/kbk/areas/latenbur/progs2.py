@@ -24,7 +24,7 @@ def _kbk() -> ModuleType:
 
 
 def _cabals() -> ModuleType:
-    return api.pack_module("kbk/lib/progs2_helpers.py")
+    return api.pack_module("kbk/lib/cabals_helpers.py")
 
 
 def _who(ctx: Ctx) -> tuple[Living, Items]:
@@ -81,7 +81,7 @@ def wear_prog_stone_skin(ctx: Ctx) -> None:
     is another (armor, not 20% less damage), so its body is here."""
     handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, obj = _who(ctx)
-    if _cabals().cabal(ch) == "rager":
+    if _cabals().of(ch) == "rager":
         ch.send("The stench of this magical relic disgusts you and you ignore its effects.\n")
         return
     act("As you hold $p, you feel your skin harden into pure stone.", ch, obj, None, merc.TO_CHAR)
@@ -89,7 +89,7 @@ def wear_prog_stone_skin(ctx: Ctx) -> None:
         ch.send("Your skin is already as hard as a rock.\n")
         return
     ch.affect_add(
-        handler.init_affect("stone skin", -1, -1, aftype=_cabals().spell_aftype(ch), msg="reduces damage taken by 20%")
+        handler.init_affect("stone skin", -1, -1, aftype=api.pack_module("kbk/lib/state.py").spell_aftype(ch), msg="reduces damage taken by 20%")
     )
     act("$n's skin turns to stone.", ch, None, None, merc.TO_ROOM)
     ch.send("Your skin turns to stone.\n")

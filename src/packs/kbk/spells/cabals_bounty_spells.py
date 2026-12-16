@@ -48,7 +48,7 @@ def spell_hire_mercenary(ctx: api.SpellCtx) -> None:
     ch, level = ctx.ch, ctx.level
     if cabals.ghost_refused(ch):
         return
-    if state.cabal_down(ch, "bounty", True) or ch.is_npc():
+    if cabals.cabal_down(ch, "bounty", True) or ch.is_npc():
         return
     if ch.is_affected(ctx.sn):
         ch.send("You cannot hire another mercenary yet.\n")
@@ -209,7 +209,7 @@ def spell_informant(ctx: api.SpellCtx) -> None:
     ch, level = ctx.ch, ctx.level
     if cabals.ghost_refused(ch):
         return
-    if state.cabal_down(ch, "bounty", True):
+    if cabals.cabal_down(ch, "bounty", True):
         return
     target_name = handler_magic.target_name
     victim = ch.get_char_world(target_name) if target_name else None

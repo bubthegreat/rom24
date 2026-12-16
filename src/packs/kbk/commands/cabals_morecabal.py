@@ -79,21 +79,6 @@ def _room(ch: Living) -> Room:
     return cast("Room", ch.in_room)  # Room: one who types a command is somewhere
 
 
-def _move(ch: Living, to: Room) -> None:
-    """KBK char_from_room, char_to_room."""
-    _room(ch).get(ch)
-    to.put(ch)
-
-
-def _room_at(vnum: int) -> Room | None:
-    ids = instance.instances_by_room.get(vnum)
-    return instance.rooms[ids[0]] if ids else None
-
-
-def _people(room: Room) -> list[Living]:
-    return cast("list[Living]", _cabals().in_room(room))
-
-
 # --- the Enforcers ---------------------------------------------------------------------
 
 
@@ -156,7 +141,7 @@ def do_shackles(ctx: api.CommandCtx) -> None:
         return
     if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "enforcer", True):
+    if _cabals().cabal_down(ch, "enforcer", True):
         return
     arg = ctx.word()
     if not arg:
@@ -253,7 +238,7 @@ def do_disperse(ctx: api.CommandCtx) -> None:
         return
     if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "outlaw", True):
+    if _cabals().cabal_down(ch, "outlaw", True):
         return
     if ch.is_affected("disperse"):
         ch.send("This power was used too recently.\n")
@@ -271,7 +256,7 @@ def do_disperse(ctx: api.CommandCtx) -> None:
         ch.send("You failed.\n")
         return
     progs = api.pack_module("kbk/lib/progs_helpers.py")
-    for vch in _people(room):
+    for vch in state.people(room):
         if vch.is_npc():
             continue
         while True:
@@ -280,7 +265,7 @@ def do_disperse(ctx: api.CommandCtx) -> None:
                 break
         vch.send("The world spins around you and you find yourself somewhere else!\n")
         handler_game.act("$n disappears!", vch, None, None, merc.TO_ROOM)
-        _move(vch, to)
+        state.move(vch, to)
         handler_game.act("$n appears!", vch, None, None, merc.TO_ROOM)
         vch.do_look("auto")
     ch.mana -= ch.level * 2
@@ -328,7 +313,7 @@ def do_insectswarm(ctx: api.CommandCtx) -> None:
     state = _state()
     arg = ctx.word()
     chance = state.skill(ch, "insectswarm")
-    if chance == 0 or (not ch.is_npc() and ch.level < _helpers().skill_level(ch, "insectswarm")):
+    if chance == 0 or (not ch.is_npc() and ch.level < state.skill_level(ch, "insectswarm")):
         ch.send("You don't know how to do that.\n")
         return
     if _cabals().ghost_refused(ch):
@@ -491,7 +476,7 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
         return
     if _cabals().ghost_refused(ch):
         return
-    if state.cabal_down(ch, "knight", True):
+    if _cabals().cabal_down(ch, "knight", True):
         return
     if ch.is_affected("honorable combat"):
         ch.send("You don't feel up to challenging someone to honorable combat yet.\n")
@@ -510,8 +495,8 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
     if victim.is_affected("honorable combat"):
         ch.send("They cannot yet be called away again to honorable combat.\n")
         return
-    arena = cast("Room", _room_at(ROOM_FORCE_DUEL))  # Room: knightcastle's dueling room is in the pack
-    if any(not vch.is_npc() and not vch.is_immortal() for vch in _people(arena)):
+    arena = cast("Room", state.room(ROOM_FORCE_DUEL))  # Room: knightcastle's dueling room is in the pack
+    if any(not vch.is_npc() and not vch.is_immortal() for vch in state.people(arena)):
         ch.send("The arena is in use!\n")
         return
     if game_utils.number_percent() > state.skill(ch, "honorable combat") * 0.75:
@@ -537,12 +522,12 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
         state.char(ch).old_room = here.vnum
     state.char(victim).old_room = here.vnum
     zombies = 0
-    for zombie in _people(_room(victim)):
+    for zombie in state.people(_room(victim)):
         if zombie.is_npc() and zombie.affected_by & AffectFlag.CHARM and state.mob_vnum(zombie) == MOB_VNUM_ZOMBIE and zombies < 3:
-            _move(zombie, arena)
+            state.move(zombie, arena)
             zombies += 1
-    _move(ch, arena)
-    _move(victim, arena)
+    state.move(ch, arena)
+    state.move(victim, arena)
     ch.mana -= 200
     victim.hit = victim.max_hit
     victim.do_look("auto")

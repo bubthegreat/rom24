@@ -49,11 +49,6 @@ QUIT_TAKES = 1231  # KBK act_comm.c 1876: this object never leaves with a player
 NEWBIE_HEALER = 2002  # healer.c 211: the training grounds' healer asks a quarter
 
 
-def _cabal(thing: Npc | Room) -> str:
-    """The cabal a mob or a room is of (KBK's section, sections.py); "": none."""
-    return cast("str", thing.packs["kbk"].cabal)
-
-
 # --- switches ------------------------------------------------------------------------------
 
 
@@ -95,6 +90,7 @@ def do_quit_new(ctx: api.CommandCtx) -> None:
     behind. Its name is not do_quit: the game's own quits (delete, a ghost's
     light) call ``ch.do_quit``, which stays the engine's, as KBK's call
     do_quit_new with autoq, which asks nothing."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     ch = ctx.ch
     if ch.is_npc():
         return
@@ -114,11 +110,10 @@ def do_quit_new(ctx: api.CommandCtx) -> None:
     for name in ("channel", "fortitude"):
         if state_checks.is_affected(ch, name):
             ch.affect_strip(name)
-    cabal = _cabal(room)
+    cabal = cabals.of(room)
     if not room.room_flags & RoomFlag.LAW and not cabal and not state_checks.IS_IMMORTAL(ch):
         ch.send("You don't feel safe enough to quit here.\n")
         return
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     if cabal and not state_checks.IS_IMMORTAL(ch) and cabal != cabals.of(ch):
         ch.send("You can't quit out in an enemy Cabal!\n")
         return
@@ -207,6 +202,7 @@ BLESSINGS = (
 def do_heal(ctx: api.CommandCtx) -> None:
     """KBK healer.c 38-243: prices in gold, and restoration. One may name
     the object that remove curse is for."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     ch = ctx.ch
     room = cast("Room", ch.in_room)  # Room: KBK reads ch->in_room
@@ -221,7 +217,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
         ch.send("The healer must be awake to heal you.\n")
         return
     argument, arg = game_utils.read_word(ctx.arg)
-    own = _cabal(cast("Npc", mob))  # Npc: a healer is a mob (is_npc() above)
+    own = cabals.of(cast("Npc", mob))  # Npc: a healer is a mob (is_npc() above)
     friend = bool(own) and own == api.pack_module("kbk/lib/cabals_helpers.py").of(ch)
     if own and not friend:
         mob.do_say("I do not heal intruders in my cabal!")

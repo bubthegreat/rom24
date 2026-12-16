@@ -661,11 +661,12 @@ def invoke_prog_tauroidal_beryl(ch: Living, obj: Items, argument: str) -> bool |
 @phylactery(2991)
 def invoke_prog_something_oily(ch: Living, obj: Items, argument: str) -> None:
     """KBK iprog.c 3024-3055: a black mist takes the lich somewhere else."""
+    state = api.pack_module("kbk/lib/state.py")
     _raise(ch, obj)
     ch.send("Your dark magic surrounds you, blocking out all light.\n")
     act("A swirling black mist consumes $n and when it fades, $e is gone!", ch, None, None, merc.TO_ROOM)
     ch.send("As it fades, you find yourself somewhere else!\n")
-    _kbk().move(ch, _kbk().random_room(ch))
+    state.move(ch, _kbk().random_room(ch))
     ch.do_look("auto")
     act("A swirling black mist blasts into the room and disappears, leaving $n in its wake.", ch, None, None, merc.TO_ROOM)
 
@@ -735,12 +736,13 @@ def invoke_prog_cats_eye_agate(ch: Living, obj: Items, argument: str) -> None:
 @phylactery(2996)
 def invoke_prog_faceted_jasper(ch: Living, obj: Items, argument: str) -> bool | None:
     """KBK iprog.c 3212-3250: the lich's undead and golems come to it."""
+    state = api.pack_module("kbk/lib/state.py")
     _raise(ch, obj)
     found = False
     for pet in _servants(ch, lambda pet: bool(pet.act & api.ActFlag.UNDEAD) or pet.vnum in (L_GOLEM, G_GOLEM)):
         fight.stop_fighting(pet, True)
         act("$n disappears suddenly.", pet, None, None, merc.TO_ROOM)
-        _kbk().move(pet, cast("Room", ch.in_room))
+        state.move(pet, cast("Room", ch.in_room))
         act("$n arrives suddenly, kneeling before $N.", pet, None, ch, merc.TO_ROOM)
         found = True
     if not found:
@@ -814,14 +816,15 @@ def invoke_prog_black_diamond(ch: Living, obj: Items, argument: str) -> None:
 @api.on_fight(mob=2917)
 def fight_prog_animate_armor(ctx: Ctx) -> None:
     """KBK mprog.c 526-571: it rescues its master."""
+    state = api.pack_module("kbk/lib/state.py")
     ch = cast("Npc", ctx.mob)
-    master = _kbk().master(ch)
+    master = state.by_id(ch.master)
     if master is None:
         return
     if master.in_room is not ch.in_room:
         return
     if game_utils.number_percent() < 50 and not ch.is_affected(api.AffectFlag.BLIND):
-        for rch in _kbk().people(cast("Room", ch.in_room)):
+        for rch in state.people(cast("Room", ch.in_room)):
             if rch.fighting is not None and rch.fighting is master:
                 rescue = game_utils.number_range(0, 4)
                 ch.do_say(
@@ -839,8 +842,9 @@ def fight_prog_animate_armor(ctx: Ctx) -> None:
 
 def _wound(ch: Npc, victim: Living, name: str, level: int, duration: int = 4) -> None:
     """KBK's bleeding: a critical strike that its master owns."""
+    state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    owner = _kbk().master(ch)
+    owner = state.by_id(ch.master)
     victim.affect_add(
         handler.init_affect(
             "critical strike", level, duration, name=name, owner=owner.name if owner is not None else "",

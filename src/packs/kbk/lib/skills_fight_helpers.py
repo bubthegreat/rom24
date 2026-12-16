@@ -50,15 +50,6 @@ def off(ch: Living, flag: OffFlag) -> bool:
     return bool(ch.is_npc() and cast("Npc", ch).off_flags & flag)
 
 
-def skill_level(ch: Living, name: str) -> int:
-    """KBK skill_table[sn].skill_level[ch->class]: a mob's class is 0, the
-    warrior."""
-    row = const.skill_table[name]
-    if ch.is_npc() or ch.guild is None:
-        return row.skill_level.get("warrior", merc.LEVEL_IMMORTAL + 1)
-    return ch.guild.level_of(row)
-
-
 def drain(ch: Living) -> int:
     """KBK ch->drain_level: levels drained, counted in many checks."""
     return cast("int", _state().char(ch).drain_level)
@@ -201,7 +192,7 @@ def check_ground_control(ch: Living, victim: Living, chance: int, dam: int) -> N
     chance = c_div(chance, 3)
     chance -= game_utils.number_range(5, 15)
     chance = max(5, min(chance, 60))
-    if ch.level < skill_level(ch, "ground control"):
+    if ch.level < state.skill_level(ch, "ground control"):
         return
     if game_utils.number_percent() > chance:
         state.improve(ch, "ground control", False, 3)
@@ -219,7 +210,7 @@ def check_follow_through(ch: Living, victim: Living, dam: int) -> None:
     """KBK fight.c check_follow_through 7664-7693: a kick that follows."""
     state = _state()
     chance = state.skill(ch, "follow through")
-    if ch.level < skill_level(ch, "follow through"):
+    if ch.level < state.skill_level(ch, "follow through"):
         return
     chance = c_div(chance, 2)
     chance -= game_utils.number_range(0, 15)
@@ -240,7 +231,7 @@ def check_roll(ch: Living, victim: Living, dt: int | str) -> bool:
     """KBK fight.c check_roll 7836-7855: ``victim`` rolls out of a fall."""
     state = _state()
     chance = state.skill(victim, "roll")
-    if chance == 0 or victim.level < skill_level(victim, "roll"):
+    if chance == 0 or victim.level < state.skill_level(victim, "roll"):
         return False
     chance = c_div(chance * 4, 5)
     chance += victim.stat(merc.STAT_DEX)
@@ -257,7 +248,7 @@ def check_downstrike(ch: Living, victim: Living) -> None:
     at one who is down."""
     state = _state()
     chance = state.skill(ch, "downstrike")
-    if chance <= 10 or ch.level < skill_level(ch, "downstrike"):
+    if chance <= 10 or ch.level < state.skill_level(ch, "downstrike"):
         return
     chance = int(chance / 4.5)
     chance += drain(ch) + ch.level - victim.level - drain(victim)
@@ -441,12 +432,6 @@ def str_todam(ch: Living) -> int:
     return STR_TODAM[max(0, min(ch.stat(merc.STAT_STR), len(STR_TODAM) - 1))]
 
 
-def learned(ch: Living, name: str) -> int:
-    """KBK ch->pcdata->learned[sn]: what a player has learned, its level
-    aside; a mob, 0 (KBK would read a mob's missing pcdata)."""
-    return cast("Pc", ch).learned.get(name, 0) if ch.is_pc else 0
-
-
 def check_chargeset(ch: Living, victim: Living) -> bool:
     """KBK extra.c check_chargeset 3628-3666: ``victim`` stops a charge on the
     tip of its polearm and strikes at 350%. As KBK, the level that counts is
@@ -454,7 +439,7 @@ def check_chargeset(ch: Living, victim: Living) -> bool:
     fight = _fight()
     state = _state()
     chance = state.skill(victim, "charge set")
-    if chance == 0 or victim.level < skill_level(ch, "charge set"):
+    if chance == 0 or victim.level < state.skill_level(ch, "charge set"):
         return False
     weapon = victim.get_eq("main_hand")
     if weapon is None or weapon.value[0] != "polearm":

@@ -188,6 +188,7 @@ def spell_deathspell(ctx: api.SpellCtx) -> None:
     rolls its saves and may take the damage (the test only sets the bonus),
     and the bonus stays from the one before. KBK's raw_kill is the engine's
     (fight.raw_kill): a death with no experience, as KBK's."""
+    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
@@ -199,7 +200,7 @@ def spell_deathspell(ctx: api.SpellCtx) -> None:
     bonus = 0
     dam = game_utils.dice(klevel, 4)
     room = ch.in_room
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room) or rom_fight.is_safe(ch, vch):
             continue
         magic.yell_at(ch, vch)
@@ -240,7 +241,7 @@ def spell_animate_object(ctx: api.SpellCtx) -> None:
     """KBK magic.c 8099-8271. KBK reckons an armor class for the object
     (ac, acm) and never uses it: left out. The object's limit is KBK's
     limtotal (the pack's object section, ``limit``)."""
-    magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
     obj = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if any(
@@ -264,7 +265,7 @@ def spell_animate_object(ctx: api.SpellCtx) -> None:
     if kind == merc.ITEM_ARMOR and not obj.wear_flags & (WearFlag.BODY | WearFlag.HANDS | WearFlag.SHIELD):
         ch.send("You can only animate armor that is body, hands, or shields.\n")
         return
-    chance = max(2, min(magic.learned(ch, ctx.sn) + (level - ilevel) * 3, 95))
+    chance = max(2, min(state.learned(ch, ctx.sn) + (level - ilevel) * 3, 95))
     if game_utils.number_percent() > chance:
         handler_game.act("$p shudders for a moment then flares up and vaporises!", ch, obj, None, merc.TO_ROOM)
         handler_game.act("$p shudders for a moment then flares up and vaporises!", ch, obj, None, merc.TO_CHAR)
@@ -329,13 +330,14 @@ def spell_lifebane(ctx: api.SpellCtx) -> None:
     (tmp_dam) and never uses it: each takes the full ``dam``, or half on a
     save. Poison, weaken and curse are the spells of those names that are
     in the game (KBK's where ported)."""
+    state = api.pack_module("kbk/lib/state.py")
     fight = api.pack_module("kbk/lib/fight.py")
     magic = api.pack_module("kbk/lib/spells_magicA_helpers.py")
     ch, level = ctx.ch, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
     inside = bool(room.room_flags & RoomFlag.INDOORS) or room.sector_type == merc.SECT_INSIDE
     dam = game_utils.dice(level, 4)
-    for vch in magic.people(room):
+    for vch in state.people(room):
         if not magic.still_here(vch, room) or rom_fight.is_safe(ch, vch):
             continue
         if not inside and ch.is_same_group(vch):
@@ -366,10 +368,11 @@ def spell_lifebane(ctx: api.SpellCtx) -> None:
 def spell_call_slaves(ctx: api.SpellCtx) -> None:
     """KBK magic.c 9703-9758. The outlaws' power may be down (lib/state.py
     cabal_down)."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    if state.cabal_down(ch, "outlaw", True):
+    if cabals.cabal_down(ch, "outlaw", True):
         return
     if ch.gold < 500:
         ch.send("You can't afford to buy slaves!\n")
@@ -761,7 +764,7 @@ def spell_turn_undead(ctx: api.SpellCtx) -> None:
         ch.send("You turn your unholy influence upon those in the room.\n")
     if not state.is_evil(ch):
         dam = 0
-        for victim in magic.people(room):
+        for victim in state.people(room):
             if not magic.still_here(victim, room) or victim.is_same_group(ch) or not _undead(victim):
                 continue
             value = max(1, level - victim.level + 10)
@@ -788,7 +791,7 @@ def spell_turn_undead(ctx: api.SpellCtx) -> None:
         if follower.master == ch.instance_id and _undead(follower) and follower is not ch:
             num += 1
             count += follower.level
-    for victim in magic.people(room):
+    for victim in state.people(room):
         if not magic.still_here(victim, room) or victim.is_same_group(ch) or not _undead(victim):
             continue
         if victim.is_affected(AffectFlag.CHARM):
