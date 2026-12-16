@@ -6,6 +6,14 @@ from rom24.flags import AffectFlag, ExitFlag, ImmFlag
 
 CAMOUFLAGE = AffectFlag(1 << 30)
 LION = 2909
+AFT_SKILL = 1  # KBK merc.h
+
+
+def kept(ch, sn):
+    """KBK's own fields of ch's affect of sn: its aftype (merc.h AFT_*) and
+    the line `affects` shows (affect_list_msg)."""
+    [held] = [af.packs["kbk"] for af in ch.affected if af.type == sn]
+    return held.aftype, held.affect_list_msg
 
 
 def ranger(players, name, level=50, **skills):
@@ -32,7 +40,7 @@ def test_awareness(players, said, monkeypatch):
     low_rolls(monkeypatch)
     run(ch, "awareness")
     assert "You start watching your surroundings more carefully." in said(ch)
-    assert ch.is_affected("awareness") and ch.mana == 990
+    assert kept(ch, "awareness") == (AFT_SKILL, "grants the ability to detect camouflaged") and ch.mana == 990
     run(ch, "awareness")
     assert "You are already alert to the forests." in said(ch)
 
@@ -53,7 +61,7 @@ def test_blending_needs_a_forest(players, said, monkeypatch):
     low_rolls(monkeypatch)
     run(ch, "blending")
     assert "You attempt to blend in with the forests." in said(ch)
-    assert ch.is_affected("forest blending") and ch.wait == 6
+    assert kept(ch, "forest blending") == (AFT_SKILL, "camouflaged in your surroundings") and ch.wait == 6
 
 
 def test_animalcall_brings_a_charmed_lion(players, said, monkeypatch):
@@ -66,7 +74,7 @@ def test_animalcall_brings_a_charmed_lion(players, said, monkeypatch):
     try:
         assert lion.in_room is ch.in_room and lion.affected_by & AffectFlag.CHARM
         assert (lion.max_hit, lion.level, lion.damroll) == (ch.max_hit, 50, 50)
-        assert ch.mana == 950 and ch.is_affected("animal call")
+        assert ch.mana == 950 and kept(ch, "animal call") == (AFT_SKILL, "unable to call upon the wilds")
         ch.affect_strip("animal call")
         run(ch, "animalcall wolf")
         assert "You already have an animal you should care for." in said(ch)
@@ -118,7 +126,7 @@ def test_acute_vision(players, said, monkeypatch):
     low_rolls(monkeypatch)
     run(ch, "acute")
     assert "Your vision sharpens." in said(ch)
-    assert ch.is_affected("acute vision") and ch.mana == 975
+    assert kept(ch, "acute vision") == (AFT_SKILL, "grants the ability to detect camouflaged") and ch.mana == 975
 
 
 def test_shadowgate_steps_to_a_mob(players, said, monkeypatch):
@@ -169,7 +177,7 @@ def test_camp_puts_one_to_sleep(players, said, monkeypatch):
     wild(monkeypatch, ch, merc.SECT_HILLS)
     run(ch, "camp")
     assert "You settle down and set up camp." in said(ch)
-    assert ch.is_affected("camp") and ch.position == merc.POS_SLEEPING
+    assert kept(ch, "camp") == (AFT_SKILL, "increased regeneration") and ch.position == merc.POS_SLEEPING
 
 
 def test_hometown_is_only_in_its_room(players, said):

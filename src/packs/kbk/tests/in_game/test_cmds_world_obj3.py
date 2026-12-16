@@ -1,7 +1,7 @@
 """KBK's own object commands (commands/cmds_world_obj3.py)."""
 from helpers import pin_range, run, spawn_item, spawn_mob
 
-from rom24 import api, instance, merc, object_creator, state_checks
+from rom24 import api, instance, merc, object_creator
 
 CITYGUARD, SWORD, HEAD = 3060, 3022, 12
 
@@ -188,7 +188,8 @@ def test_skin_makes_a_sack_once_a_day(players, monkeypatch):
     assert "You skin the corpse of the cityguard and make a new rangers sack!" in run(ch, "skin corpse")
     sack = instance.items[ch.items[0]]
     assert sack.short_descr == "a sack made from the skin of the cityguard"
-    assert ch.mana == 975 and state_checks.is_affected(ch, "skin")
+    assert ch.mana == 975
+    assert [af.packs["kbk"].aftype for af in ch.affected if af.type == "skin"] == [1]  # KBK act_obj.c 966 AFT_SKILL
     assert body.instance_id not in instance.items
     corpse(ch)
     assert run(ch, "skin corpse") == "You do not feel up to fashioning a new skin yet.\n"
@@ -204,7 +205,7 @@ def test_trophy_makes_a_poncho(players, monkeypatch):
     poncho = instance.items[ch.items[0]]
     assert poncho.short_descr == "a poncho from the carcass of the cityguard"
     assert (poncho.timer, poncho.level, ch.mana) == (58, 50, 970)
-    assert state_checks.is_affected(ch, "trophy")
+    assert [af.packs["kbk"].aftype for af in ch.affected if af.type == "trophy"] == [2]  # KBK act_obj.c 3441 AFT_POWER
     spawn_item(SWORD, ch)
     assert run(ch, "trophy sword") == "You don't feel up to making a new trophy yet.\n"
 
@@ -219,6 +220,7 @@ def test_ranger_staff(players, monkeypatch):
     staff = instance.items[ch.items[0]]
     assert (staff.value[1], staff.value[2], staff.level) == (6, 9, 53)
     assert sorted((af.location, af.modifier) for af in staff.affected) == sorted([(merc.APPLY_HITROLL, 13), (merc.APPLY_DAMROLL, 13)])
+    assert {af.packs["kbk"].aftype for af in staff.affected} == {1}  # KBK act_obj.c 4175 AFT_SKILL
 
 
 def test_a_mob_wears_its_second_weapon_from_its_reset(booted_world):

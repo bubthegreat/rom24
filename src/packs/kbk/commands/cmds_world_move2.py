@@ -59,18 +59,6 @@ def _skill_level(ch: Living, name: str) -> int:
     return guild.level_of(const.skill_table[name])
 
 
-def _affect(ch: Living, sn: str, duration: int, bitvector: int = 0) -> None:
-    af = handler_game.AFFECT_DATA()
-    af.where = merc.TO_AFFECTS
-    af.type = sn
-    af.level = ch.level
-    af.duration = duration
-    af.location = merc.APPLY_NONE
-    af.modifier = 0
-    af.bitvector = AffectFlag(bitvector)
-    ch.affect_add(af)
-
-
 def _do(ch: Living, command: str, argument: str) -> None:
     """ch.do_<name>(argument): whichever pack's command has that function now
     (living.py declares only some of them for the type checker)."""
@@ -160,6 +148,8 @@ def cabal_down(ch: Living, cabal: str = "ancient") -> bool:
 @api.command("awareness", pos=merc.POS_RESTING)
 def do_awareness(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2789."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.is_affected("awareness"):
         ch.send("You are already alert to the forests.\n")
@@ -179,12 +169,16 @@ def do_awareness(ctx: api.CommandCtx) -> None:
     ch.send("You start watching your surroundings more carefully.\n")
     _improve(ch, "awareness", True, 1)
     ch.mana -= 10
-    _affect(ch, "awareness", ch.level)
+    ch.affect_add(handler.init_affect(
+        "awareness", ch.level, ch.level, aftype=state.AFT_SKILL, msg="grants the ability to detect camouflaged",
+    ))
 
 
 @api.command("blending", pos=merc.POS_STANDING)
 def do_forest_blending(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 3333."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     chance = ch.get_skill("forest blending")
     if chance < 5 or ch.level < _skill_level(ch, "forest blending"):
@@ -199,7 +193,9 @@ def do_forest_blending(ctx: api.CommandCtx) -> None:
     ch.send("You attempt to blend in with the forests.\n")
     if game_utils.number_percent() < chance:
         _improve(ch, "forest blending", True, 1)
-        _affect(ch, "forest blending", 5)
+        ch.affect_add(handler.init_affect(
+            "forest blending", ch.level, 5, aftype=state.AFT_SKILL, msg="camouflaged in your surroundings",
+        ))
     else:
         _improve(ch, "forest blending", False, 1)
         ch.affect_strip("forest blending")
@@ -212,6 +208,8 @@ ANIMALS = {"falcon": MOB_VNUM_FALCON, "wolf": MOB_VNUM_WOLF, "bear": MOB_VNUM_BE
 @api.command("animalcall", pos=merc.POS_STANDING)
 def do_animal_call(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 3168."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word().lower()
     chance = ch.get_skill("animal call")
@@ -274,12 +272,16 @@ def do_animal_call(ctx: api.CommandCtx) -> None:
     animal.affected_by |= AffectFlag.CHARM
     animal.leader = animal.master = ch.instance_id
     api.pack_module("kbk/lib/cabals_helpers.py").set_cabal(animal, api.pack_module("kbk/lib/cabals_helpers.py").of(ch))  # KBK 3318
-    _affect(ch, "animal call", 12)
+    ch.affect_add(handler.init_affect(
+        "animal call", ch.level, 12, aftype=state.AFT_SKILL, msg="unable to call upon the wilds",
+    ))
 
 
 @api.command("door", pos=merc.POS_FIGHTING)
 def do_door_bash(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2836."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     arg = ctx.word()
     if not arg:
@@ -327,7 +329,7 @@ def do_door_bash(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < ch.stat(merc.STAT_DEX):
         return
     # KBK: the affect tells its move_char to show the crash; then it goes.
-    _affect(ch, "door bash", -1)
+    ch.affect_add(handler.init_affect("door bash", ch.level, -1, aftype=state.AFT_SKILL))
     handler_ch.move_char(ch, door, False)
     ch.affect_strip("door bash")
 
@@ -338,6 +340,8 @@ CREEP = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "wes
 @api.command("creep", pos=merc.POS_STANDING)
 def do_creep(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2191."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     chance = ch.get_skill("creep")
     if chance == 0:
@@ -353,10 +357,7 @@ def do_creep(ctx: api.CommandCtx) -> None:
     if direction is None:
         ch.send("You can't creep there.\n")
         direction = 0  # KBK 2231 goes on, to the north
-    af = handler_game.AFFECT_DATA()
-    af.where, af.type, af.level, af.duration = merc.TO_AFFECTS, "creep", ch.level, 1
-    af.location, af.modifier, af.bitvector = merc.APPLY_NONE, 0, AffectFlag(0)
-    ch.affect_join(af)
+    ch.affect_join(handler.init_affect("creep", ch.level, 1, aftype=state.AFT_SKILL))
     handler_ch.move_char(ch, direction, False)
     ch.affect_strip("creep")
     _improve(ch, "creep", True, 2)
@@ -367,6 +368,8 @@ def do_creep(ctx: api.CommandCtx) -> None:
 def do_acute_vision(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2060. Its check_improve on success comes after the
     return, so it never improves there."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.get_skill("acute vision") == 0 or ch.level < _skill_level(ch, "acute vision"):
         ch.send("You don't know which bushes to look at.\n")
@@ -382,7 +385,9 @@ def do_acute_vision(ctx: api.CommandCtx) -> None:
         _improve(ch, "acute vision", False, 1)
         ch.mana -= 12
         return
-    _affect(ch, "acute vision", ch.level)
+    ch.affect_add(handler.init_affect(
+        "acute vision", ch.level, ch.level, aftype=state.AFT_SKILL, msg="grants the ability to detect camouflaged",
+    ))
     ch.mana -= 25
     ch.send("Your vision sharpens.\n")
 
@@ -475,6 +480,8 @@ def do_camouflage(ctx: api.CommandCtx) -> None:
 @api.command("camp", pos=merc.POS_RESTING)
 def do_camp(ctx: api.CommandCtx) -> None:
     """KBK act_move.c 2108."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.get_skill("camp") == 0 or ch.level < _skill_level(ch, "camp"):
         ch.send("You don't know how to effectively camp.\n")
@@ -488,7 +495,7 @@ def do_camp(ctx: api.CommandCtx) -> None:
     if not is_in_wilderness(ch):
         ch.send("This land is not wild enough for you to camp out in.\n")
         return
-    _affect(ch, "camp", -1)
+    ch.affect_add(handler.init_affect("camp", ch.level, -1, aftype=state.AFT_SKILL, msg="increased regeneration"))
     handler_game.act("$n settles down and sets up camp.", ch, None, None, merc.TO_ROOM)
     ch.send("You settle down and set up camp.\n")
     _do(ch, "do_sleep", "")

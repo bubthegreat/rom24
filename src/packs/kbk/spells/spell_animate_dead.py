@@ -44,6 +44,7 @@ def _may_control(level: int) -> int:
 )
 def spell_animate_dead(ctx: api.SpellCtx) -> None:
     """KBK necro.c 965-1105."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch, sn, level = ctx.ch, ctx.sn, ctx.level
     room = cast("Room", ch.in_room)  # Room: a caster stands somewhere
     if state_checks.is_affected(ch, sn) and level < 70:
@@ -73,7 +74,7 @@ def spell_animate_dead(ctx: api.SpellCtx) -> None:
         corpse.get(item)
         room.put(item)
     if level < 70:
-        ch.affect_add(handler_game.AFFECT_DATA(type=sn, level=level, duration=12, location=merc.APPLY_NONE, bitvector=0))
+        ch.affect_add(handler.init_affect(sn, level, 12, msg="unable to attempt animating the dead"))
     chance = ch.get_skill(sn)
     if ch.level < corpse.level:
         chance -= 3 * (corpse.level - ch.level)

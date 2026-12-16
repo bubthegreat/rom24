@@ -296,6 +296,10 @@ def test_eye_of_the_predator(players, monkeypatch):
     )
     assert ch.is_affected(AffectFlag.DETECT_INVIS) and ch.is_affected(AffectFlag.DETECT_HIDDEN)
     assert ch.mana == 60
+    assert [(af.packs["kbk"].aftype, af.packs["kbk"].affect_list_msg) for af in ch.affected] == [  # KBK act_info.c 4179-4192
+        (2, "grants the ability to detect the hidden"),
+        (2, "grants the ability to detect the invisible"),
+    ]
     assert run(ch, "eye") == "You already watch things through predatory eyes.\n"
 
 

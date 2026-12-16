@@ -1151,6 +1151,8 @@ def do_eye(ctx: api.CommandCtx) -> None:
     """KBK act_info.c 4143-4197 do_eye_of_the_predator: to see the
     invisible and the hidden, for a level in four, while the Ancient's
     cabal has its power."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     sn = "eye of the predator"
     guild = ch.guild
@@ -1171,16 +1173,10 @@ def do_eye(ctx: api.CommandCtx) -> None:
         ch.mana -= 20
         return
     ch.send("You begin watching things through the eyes of a hunter.\nThe shadows are revealed to you.\n")
-    for bit in (AffectFlag.DETECT_INVIS, AffectFlag.DETECT_HIDDEN):
-        af = handler_game.AFFECT_DATA()
-        af.where = merc.TO_AFFECTS
-        af.type = sn
-        af.level = ch.level
-        af.modifier = 0
-        af.location = merc.APPLY_NONE
-        af.duration = ch.level // 4
-        af.bitvector = bit
-        ch.affect_add(af)
+    for bit, seen in ((AffectFlag.DETECT_INVIS, "invisible"), (AffectFlag.DETECT_HIDDEN, "hidden")):
+        ch.affect_add(handler.init_affect(
+            sn, ch.level, ch.level // 4, bitvector=bit, aftype=state.AFT_POWER, msg="grants the ability to detect the %s" % seen,
+        ))
     ch.mana -= 40
     ctx.improve(sn, True, 1)
 

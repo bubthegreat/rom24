@@ -76,20 +76,6 @@ def _after_three_words(text: str) -> str:
     return text
 
 
-def _affect(ch: Living, name: str, duration: int) -> None:
-    """KBK's skill timer: an affect of the skill's type that does nothing
-    else. KBK's aftype is not kept here."""
-    af = handler_game.AFFECT_DATA()
-    af.where = merc.TO_AFFECTS
-    af.type = name
-    af.level = ch.level
-    af.duration = duration
-    af.location = merc.APPLY_NONE
-    af.modifier = 0
-    af.bitvector = 0
-    ch.affect_add(af)
-
-
 def _myell(ch: Living, argument: str) -> None:
     """KBK act_comm.c do_myell 1358-1413: a yell that the game makes, heard
     in the area; an enforcer hears it "in panic" (lib/extra_helpers.py, the
@@ -400,6 +386,8 @@ def do_butcher(ctx: api.CommandCtx) -> None:
 @api.command("skin", pos=merc.POS_STANDING, show=0)
 def do_skin(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 869 do_skin: a carried corpse becomes a ranger's sack."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.get_skill("skin") == 0 or _below_level(ch, "skin"):
         ch.send("But you don't know how to skin a corpse.\n")
@@ -434,12 +422,14 @@ def do_skin(ctx: api.CommandCtx) -> None:
     ch.put(sack)
     corpse.extract()
     ch.mana -= 25
-    _affect(ch, "skin", 24)
+    ch.affect_add(handler.init_affect("skin", ch.level, 24, aftype=state.AFT_SKILL))
 
 
 @api.command("trophy", pos=merc.POS_RESTING)
 def do_trophy(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 3360 do_trophy: a body part becomes a poncho."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     chance = ch.get_skill("trophy")
@@ -477,7 +467,7 @@ def do_trophy(ctx: api.CommandCtx) -> None:
     poncho.timer = 58
     ch.put(poncho)
     obj.extract()
-    _affect(ch, "trophy", 60)
+    ch.affect_add(handler.init_affect("trophy", ch.level, 60, aftype=state.AFT_POWER))
     _improve(ch, "trophy", True, 1)
 
 
@@ -493,6 +483,8 @@ _STAFF = (
 @api.command("ranger staff", pos=merc.POS_STANDING)
 def do_ranger_staff(ctx: api.CommandCtx) -> None:
     """KBK act_obj.c 4084 do_ranger_staff: a ranger fashions a staff."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.get_skill("ranger staff") == 0:
         ch.send("Huh?\n")
@@ -506,15 +498,9 @@ def do_ranger_staff(ctx: api.CommandCtx) -> None:
     number, dice = next(((n, d) for below, n, d in _STAFF if ch_level < below), (6, 9))
     bonus = game_utils.c_div(ch.level, 4)
     for location in (merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
-        af = handler_game.AFFECT_DATA()
-        af.where = merc.TO_OBJECT
-        af.type = "ranger staff"
-        af.level = ch.level
-        af.duration = -1
-        af.location = location
-        af.modifier = bonus
-        af.bitvector = 0
-        staff.affect_add(af)
+        staff.affect_add(handler.init_affect(
+            "ranger staff", ch.level, -1, location, bonus, where=merc.TO_OBJECT, aftype=state.AFT_SKILL,
+        ))
     staff.level = ch.level
     staff.value[1] = number
     staff.value[2] = dice

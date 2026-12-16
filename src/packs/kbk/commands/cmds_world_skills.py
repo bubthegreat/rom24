@@ -422,6 +422,8 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
     things. The explosion itself is KBK update.c obj_update 1459-1505
     (hooks/room_affects.py item_expired), when its timer ends.
     A newbie or a short ghost (isNewbie, ch->ghost) is refused (1263)."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     if ch.get_skill("plant explosive") <= 0:
         ch.send("You don't know how to plant explosives.\n")
@@ -458,8 +460,8 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
         ch.send("You can't set a timer that is less than at least an hour!\n")
         return
     chance = game_utils.number_percent()
-    af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="plant explosive", level=60, duration=duration, location=merc.APPLY_NONE, bitvector=0
+    af = handler.init_affect(
+        "plant explosive", 60, duration, aftype=state.AFT_POWER, msg="prevents planting of explosives",
     )
     if chance <= 80:
         explosive = object_creator.create_item(instance.item_templates[OBJ_VNUM_THIEF_PLANT_EXPLOSIVE], 55)
@@ -554,6 +556,8 @@ api.register("undisguise", do_undisguise, pos=merc.POS_STANDING, show=0)
 def do_gag(ctx: api.CommandCtx) -> None:
     """KBK skills.c 915-994: gag one who sleeps, so it cannot speak (KBK's
     speech commands test the affect)."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
     ch = ctx.ch
     _rest, arg = game_utils.read_word(ctx.arg)
     chance = ch.get_skill("gag")
@@ -594,10 +598,7 @@ def do_gag(ctx: api.CommandCtx) -> None:
             victim.do_wake("")
         if victim.is_npc() and state_checks.IS_AWAKE(victim):
             fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
-        af = handler_game.AFFECT_DATA(
-            type="gag", level=ch.level, duration=game_utils.number_range(0, 1), location=merc.APPLY_NONE, modifier=0, bitvector=0
-        )
-        victim.affect_add(af)
+        victim.affect_add(handler.init_affect("gag", ch.level, game_utils.number_range(0, 1), aftype=state.AFT_SKILL))
         if ch.is_pc:
             cast("Pc", ch).check_improve("gag", True, 1)  # Pc: is_pc
         handler_game.act("You deftly slide a gag into $N's mouth.", ch, None, victim, merc.TO_CHAR)
