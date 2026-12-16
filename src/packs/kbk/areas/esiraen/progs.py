@@ -21,4 +21,4 @@ def rprog_entry_esiraen_fall(ctx: Ctx) -> None:
         return
     ch.send("You scream in absolute terror as you realize that you've fallen from impossible heights.\n")
     ch.send("The last thing you hear is the sound of your body being slammed against the icy water.\n")
-    api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
+    api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch, look=False)  # the walk looks

@@ -852,7 +852,7 @@ def _wound(ch: Npc, victim: Living, name: str, level: int, duration: int = 4) ->
     owner = state.by_id(ch.master)
     victim.affect_add(
         handler.init_affect(
-            "critical strike", level, duration, name=name, owner=owner.name if owner is not None else "",
+            "critical strike", level, duration, name=name, owner=owner.true_name if owner is not None else "",
             msg="bleeding uncontrollably",
         )
     )

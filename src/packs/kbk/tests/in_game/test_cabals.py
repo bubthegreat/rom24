@@ -304,3 +304,16 @@ def test_an_ancient_sees_who_speaks_in_a_cloak(players, said):
     speaker.affect_add(handler_game.AFFECT_DATA(type="cloak", level=50, duration=5))
     run(speaker, "say hush")
     assert said(ancient) == "A Cloakspeak [[Cloakspeak]] says 'hush'\n"
+
+
+def test_a_cabals_item_is_the_newest(players):
+    """KBK walks object_list, whose first is the newest (db.c create_object)."""
+    from helpers import spawn_item
+
+    ch = players("Cabtwoitems")
+    vnum = cabals().row("ancient").item_vnum
+    old, new = spawn_item(vnum, ch), spawn_item(vnum, ch)
+    assert cabals().item("ancient") is new
+    new.extract()
+    assert cabals().item("ancient") is old
+    old.extract()

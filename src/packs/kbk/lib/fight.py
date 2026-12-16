@@ -40,8 +40,9 @@ from rom24 import (
     merc,
     state_checks,
 )
-from rom24.flags import ActFlag, AffectFlag, ImmFlag, OffFlag, WeaponFlag
+from rom24.flags import ActFlag, AffectFlag, ImmFlag, OffFlag, WeaponFlag, WizFlag
 from rom24.game_utils import c_div
+from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
     import types
@@ -427,10 +428,11 @@ def after(ch: Living, victim: Living, dam: int, dt: int | str, owner: Living | N
     return True
 
 
-def raw_kill(ch: Living, victim: Living, cry: bool = True) -> None:
+def raw_kill(ch: Living, victim: Living, cry: bool = True, look: bool = True) -> None:
     """KBK fight.c raw_kill 4362-4365, and raw_kill_new 3964-4360 with its
-    deathCry (``cry``): ``victim`` dies at once by ``ch``'s deed and looks
-    about where it wakes. No experience: KBK gives that in damage. The
+    deathCry (``cry``) and fLook (``look``): ``victim`` dies at once by
+    ``ch``'s deed and looks about where it wakes. The immortals are told
+    (4139-4150). No experience: KBK gives that in damage. The
     engine's death, with the pack's answers to it (hooks/skills_fight_death.py,
     ghosts.py): what may stop it, the death's events, the corpse, and what
     comes after. Every death in the pack that KBK's C gives to raw_kill comes
@@ -440,8 +442,19 @@ def raw_kill(ch: Living, victim: Living, cry: bool = True) -> None:
     api.hooks.character_died(victim, ch)
     if victim.in_room is None:
         return  # a handler took it out of the game
+    killer = api.pack_module("kbk/lib/sys_fight.py").killer_of(ch)
+    names = [terminal.as_typed(one.short_descr if one.is_npc() else one.true_name) for one in (victim, killer)]
+    handler_game.wiznet(
+        "%s died to %s at %s [[room %d]]" % (*names, victim.in_room.name, victim.in_room.vnum),
+        None, None, WizFlag.MOBDEATHS if victim.is_npc() else WizFlag.DEATHS, 0, 0,
+    )
+    held = None if victim.is_npc() else _state().char(victim)
+    if held is not None:
+        held.look_at_recall = look
     fight.raw_kill(victim, cry=cry, killer=ch)
     api.hooks.character_dead(victim, ch)
+    if held is not None:
+        held.look_at_recall = True
 
 
 def damage_calculate(

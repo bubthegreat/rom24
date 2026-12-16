@@ -119,7 +119,7 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act("$N positions $Mself to minimize the effectiveness of $n's shield-cleave.", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("You position yourself to minimize the effectiveness of $n's shield-cleave.", ch, None, victim, merc.TO_VICT)
         chance -= 25
-    # KBK reads a mob's pcdata here, which it has not: a mob has learned nothing.
+    # KBK reads a mob's pcdata here, which it has not: here a mob has its skill (state.learned).
     if victim.is_affected("shield of truth") and state.learned(victim, "shieldbash") > 75:
         handler_game.act(
             "Striking preemptively, $N catches you offguard during your shield-cleave attempt and drives at you with $S shield!",

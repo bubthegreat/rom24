@@ -146,6 +146,9 @@ class Player(Char):
     # A character made at this connection: its first login is no login of
     # the log (KBK logs it as new, comm.c 2090). Never saved.
     new_here: bool = Field(False, exclude=True)
+    # False: one who dies now does not look about at its recall (KBK
+    # raw_kill_new's fLook; lib/fight.py raw_kill). Never saved.
+    look_at_recall: bool = Field(True, exclude=True)
     # One quits by hand: the log of logins has it, not as an automatic quit.
     quit_by_hand: bool = Field(False, exclude=True)
     sitetrack: str = ""

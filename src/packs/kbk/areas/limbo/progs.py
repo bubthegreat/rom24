@@ -99,21 +99,21 @@ def fight_prog_tattoo_kat(ctx: Ctx) -> None:
             victim.affect_add(
                 handler.init_affect(
                     "plague", ch.level, ch.level // 4, location=merc.APPLY_STR, modifier=-7,
-                    bitvector=api.AffectFlag.PLAGUE, owner=ch.name,
+                    bitvector=api.AffectFlag.PLAGUE, owner=ch.true_name,
                 )
             )
         if not victim.is_affected("poison"):
             victim.affect_add(
                 handler.init_affect(
                     "poison", ch.level, ch.level // 4, location=merc.APPLY_STR, modifier=-5,
-                    bitvector=api.AffectFlag.POISON, owner=ch.name,
+                    bitvector=api.AffectFlag.POISON, owner=ch.true_name,
                 )
             )
         if not victim.is_affected("haunting"):
             victim.affect_add(
                 handler.init_affect(
                     "haunting", ch.level, ch.level // 4, location=merc.APPLY_SAVES, modifier=ch.level // 2,
-                    bitvector=api.AffectFlag.CURSE, owner=ch.name,
+                    bitvector=api.AffectFlag.CURSE, owner=ch.true_name,
                 )
             )
         victim.send("You lurch forward and feel very sick.\n")
@@ -167,7 +167,7 @@ def fight_prog_tattoo_daed(ctx: Ctx) -> None:
     victim.affect_add(
         handler.init_affect(
             "blindness", duration=ch.level // 7, location=merc.APPLY_HITROLL, modifier=-10,
-            bitvector=api.AffectFlag.BLIND, aftype=state.AFT_MALADY, owner=ch.name,
+            bitvector=api.AffectFlag.BLIND, aftype=state.AFT_MALADY, owner=ch.true_name,
         )
     )
 

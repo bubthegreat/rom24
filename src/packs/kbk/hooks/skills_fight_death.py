@@ -144,4 +144,5 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     held.last_fight_name = ""
     api.pack_module("kbk/lib/sys_fight.py").duel_won(killer, pc)
     held.last_fight_time = 0
-    pc.do_look("auto")
+    if held.look_at_recall:
+        pc.do_look("auto")

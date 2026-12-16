@@ -595,6 +595,55 @@ def test_the_falls_of_esiraen(ch):
     assert text(ch) == "" and ch.in_room is room
 
 
+def test_who_falls_looks_once(ch):
+    """KBK rprog.c 100: raw_kill_new's fLook is FALSE here, because the walk
+    that led under the falls looks about by itself."""
+    ch.packs["kbk"].newbie = False
+    ch.affected_by |= AffectFlag.FLYING
+    _walk_into(ch, 27515)
+    text(ch)
+    run(ch, "down")
+    assert ch.in_room is _room(3054)
+    assert text(ch).count(_room(3054).name) == 1
+    corpse_in_room(_room(27517)).extract()
+
+
+def test_a_death_by_raw_kill_is_told_to_the_immortals(ch, foe, monkeypatch):
+    """KBK fight.c raw_kill_new 4139-4150: "X died to Y at Z [room N]", for a
+    mob and for a player, by one's true name."""
+    from rom24 import api
+    from rom24.flags import WizFlag
+
+    heard = []
+    monkeypatch.setattr(handler_game, "wiznet", lambda line, *rest: heard.append((line, rest[2])))
+    raw_kill = api.pack_module("kbk/lib/fight.py").raw_kill
+    room = ch.in_room
+    where = "at %s [[room %d]]" % (room.name, room.vnum)
+    raw_kill(ch, foe)
+    assert ("%s died to Kbkprogs %s" % (foe.short_descr, where), WizFlag.MOBDEATHS) in heard
+    corpse_in_room(room).extract()
+    heard.clear()
+    ch.true_name, ch.name = ch.name, "cloaked figure"
+    raw_kill(ch, ch)
+    assert ("Kbkprogs died to Kbkprogs %s" % where, WizFlag.DEATHS) in heard
+    corpse_in_room(room).extract()
+
+
+def test_a_prog_affect_is_owned_by_ones_true_name(ch, foe, item, monkeypatch):
+    """KBK iprog.c 1007-1026: ch->original_name, so the owner is found while
+    cloaked too."""
+    from rom24 import api
+
+    ch.true_name, ch.name = ch.name, "cloaked figure"
+    obj = item(52, "float")
+    ch.fighting, foe.fighting = foe, ch
+    monkeypatch.setattr("rom24.game_utils.number_percent", lambda: 97)
+    prog_triggers.fire_object("fight", obj, ch)
+    owned = {af.type: af.packs["kbk"].owner_name for af in foe.affected if af.type in ("plague", "poison", "haunting")}
+    assert owned == dict.fromkeys(("plague", "poison", "haunting"), "Kbkprogs")
+    ch.fighting = foe.fighting = None
+
+
 def test_a_prog_affect_keeps_kbks_fields_in_its_section(players):
     """lib/sys_handler.init_affect: KBK's fields go where `affects` and the
     player file read them, the affect's KBK section (sections.py Affect)."""

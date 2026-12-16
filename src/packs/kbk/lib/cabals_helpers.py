@@ -210,10 +210,10 @@ def is_cabal_item(obj: Items) -> bool:
 
 
 def item(cabal: str) -> Items | None:
-    """The first object of the game that is ``cabal``'s item (KBK walks
-    object_list from its start)."""
+    """The newest object of the game that is ``cabal``'s item (KBK walks
+    object_list from its start, where a new one goes)."""
     vnum = row(cabal).item_vnum
-    return next((obj for obj in instance.items.values() if obj.vnum == vnum), None)
+    return next((obj for obj in reversed(list(instance.items.values())) if obj.vnum == vnum), None)
 
 
 def cabal_down(ch: Living, cabal: str, show: bool) -> bool:
