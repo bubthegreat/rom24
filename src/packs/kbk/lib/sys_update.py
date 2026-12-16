@@ -390,17 +390,11 @@ def resurrect(ch: Living, paf: AFFECT_DATA) -> None:
 # --- the harm an affect does each tick ------------------------------------------------------
 
 
-def _owner(paf: AFFECT_DATA | None) -> Living | None:
-    if paf is None:
-        return None
-    return cast("Living | None", _state().by_name(_state().affect(paf).owner_name))  # state.by_name's answer
-
-
 def _hurt(ch: Living, paf: AFFECT_DATA | None, dam: int, dt: int | str, dam_type: int, noun: str, plural: bool, possessive: bool) -> None:
     """KBK's way of each tick's harm: by the affect's owner when it is in the
     game (a kill counts for it), else by the bearer itself."""
     fight_lib = _fight()
-    owner = _owner(paf)
+    owner = _state().owner(paf)
     by, affect = (owner, paf) if owner is not None else (ch, None)
     fight_lib.damage_newer(
         by, ch, dam, dt, dam_type, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD, fight_lib.HIT_NOMULT,
@@ -571,7 +565,7 @@ def tick_harms(ch: Living) -> str:
         if ch.stat(merc.STAT_CON) <= 3:
             _act("$n's decomposing body gives out on $m.", ch, merc.TO_ROOM)
             ch.send("Your decomposing body gives out on you.\n")
-            fight_lib.raw_kill(_owner(rot) or ch, ch)
+            fight_lib.raw_kill(state.owner(rot) or ch, ch)
             return "next"
     swarm = state_checks.affect_find(ch.affected, "insectswarm")
     if swarm is not None:

@@ -117,6 +117,20 @@ def test_an_affect_hurts_each_tick(lib, players, said, monkeypatch, name, line):
         assert ch.mana == 950
 
 
+def test_an_affects_owner_is_a_player_of_just_that_name(players):
+    """KBK lookup.c find_char_by_name 51-74: it passes over every mob, and
+    compares with strcmp: the case counts. A cloaked one is found."""
+    state = api.pack_module("kbk/lib/state.py")
+    ch = players("Updowner")
+    guard = spawn_mob(CITYGUARD, ch.in_room)
+    assert state.by_name("Updowner") is ch and state.by_name("updowner") is None and state.by_name("") is None
+    assert state.by_name("UPDOWNER", case=False) is ch  # tracerah.c blizzard_update: str_cmp
+    assert state.by_name(state.original_name(guard)) is None
+    state.cloak(ch)
+    assert state.by_name("Updowner") is ch
+    guard.extract(True)
+
+
 def test_a_tick_hurts_for_the_affects_owner(lib, players, said, monkeypatch):
     ch, owner = players("Updvictim"), players("Updowner")
     ch.affect_add(affect("hellfire", owner="Updowner"))

@@ -227,12 +227,21 @@ def by_id(number: int | None) -> Living | None:
     return instance.characters.get(number) if number else None
 
 
-def by_name(name: str) -> Living | None:
-    """KBK lookup.c find_char_by_name: the player (else the mob) of that name."""
-    if not name:
-        return None
-    found = [ch for ch in instance.characters.values() if original_name(ch).lower() == name.lower()]
-    return next((ch for ch in found if ch.is_pc), found[0] if found else None)
+def by_name(name: str, case: bool = True) -> Living | None:
+    """KBK lookup.c find_char_by_name 51-74: the player (never a mob) whose
+    own name is ``name``, in the same case (strcmp). ``case`` False: KBK's
+    str_cmp, which reads no case (tracerah.c blizzard_update 2027)."""
+    for ch in instance.characters.values():
+        own = original_name(ch) if ch.is_pc else ""
+        if own and (own == name if case else own.lower() == name.lower()):
+            return ch
+    return None
+
+
+def owner(paf: AFFECT_DATA | None) -> Living | None:
+    """KBK find_char_by_name(paf->owner_name), of a character's affect or a
+    room's: the player who gave it; None for no affect or no owner."""
+    return by_name(cast("str", affect(paf).owner_name)) if paf is not None else None
 
 
 def skill(ch: Living, name: str) -> int:

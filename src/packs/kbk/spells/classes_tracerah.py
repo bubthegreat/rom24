@@ -187,9 +187,10 @@ def blizzard_update(room: Room, raf: handler_game.AFFECT_DATA) -> None:
     the room whom its maker may harm. A blizzard whose maker has left the
     game goes. KBK's blizzard_end ("The blizzard disappates.") never runs:
     affect_to_room clears the end_fun (handler.c 3996)."""
+    state = api.pack_module("kbk/lib/state.py")
     raffects = api.pack_module("kbk/lib/room_affects_helpers.py")
     kbk_fight = api.pack_module("kbk/lib/fight.py")
-    owner = raffects.player_named(raffects.owner_name(raf), case=False)
+    owner = state.by_name(raffects.owner_name(raf), case=False)
     if owner is None:
         room.affect_remove(raf)
         return

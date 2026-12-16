@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, handler_game, handler_room, instance, merc
+from rom24 import api, handler_game, handler_room, merc
 
 if TYPE_CHECKING:
     import types
@@ -112,25 +112,6 @@ def aftype(raf: handler_game.AFFECT_DATA) -> int:
     return cast("int", _state().affect(raf).aftype)
 
 
-def player_named(name: str | None, case: bool = True) -> Living | None:
-    """KBK lookup.c find_char_by_name 51-74: the player (never a mob) whose
-    original name is ``name``; None for none or NULL. ``case`` False: KBK's
-    str_cmp, which reads no case (tracerah.c blizzard_update)."""
-    if not name:
-        return None
-    state = _state()
-    for ch in instance.characters.values():
-        own = state.original_name(ch) if ch.is_pc else None
-        if own is not None and (own == name if case else own.lower() == name.lower()):
-            return ch
-    return None
-
-
-def owner(raf: handler_game.AFFECT_DATA) -> Living | None:
-    """KBK find_char_by_name(raf->owner_name)."""
-    return player_named(owner_name(raf))
-
-
 def raffect_loc_name(location: int) -> str:
     """KBK handler.c raffect_loc_name 4194-4210."""
     return {
@@ -165,5 +146,5 @@ def strip_owned(ch: Living) -> None:
     made go when it leaves the game."""
     for room in handler_room.affected_rooms[:]:
         for raf in room.affected[:]:
-            if raf in room.affected and owner(raf) is ch:
+            if raf in room.affected and _state().owner(raf) is ch:
                 room.affect_remove(raf)

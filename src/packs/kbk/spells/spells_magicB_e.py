@@ -212,7 +212,7 @@ def spell_unholy_bless(ctx: api.SpellCtx) -> None:
         blessing = next((paf for paf in other.affected if paf.type == "unholy bless"), None)
         if blessing is None:
             continue
-        owner = state.by_name(state.affect(blessing).owner_name)
+        owner = state.owner(blessing)
         if owner is not None and state.original_name(owner).lower() == state.original_name(ch).lower():
             ch.send("You already have an unholy weapon somewhere in Thera.\n")
             return

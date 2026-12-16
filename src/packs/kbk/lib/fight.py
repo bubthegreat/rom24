@@ -211,7 +211,7 @@ def damage_newer(
 
     owner = None
     if by_affect:
-        owner = state.by_name(state.affect(by_affect).owner_name)
+        owner = state.owner(by_affect)
         ch = victim
     if victim.position == merc.POS_DEAD:
         return False
@@ -346,7 +346,7 @@ def transferred(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: i
     paf = state_checks.affect_find(victim.affected, "divine transferrer")
     if not paf:
         return dam
-    other = state.by_name(state.affect(paf).owner_name)
+    other = state.owner(paf)
     if other and other.in_room == ch.in_room and other.is_affected("divine transferree"):
         damage_newer(
             ch,

@@ -148,7 +148,7 @@ def raffects(ch: Living) -> None:
     ch.send("The room is affected by:\n")
     buf = ""
     for paf in room.affected:
-        owner = raffects.owner(paf)
+        owner = _state().owner(paf)
         kind = raffects.aftype(paf)
         if kind != AFT_MALADY:
             buf = "%s: '%s' " % (AFTYPE_WORDS.get(kind, "Spell"), paf.type)

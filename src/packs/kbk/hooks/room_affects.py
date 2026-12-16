@@ -90,7 +90,7 @@ def leaving_room(ch: Living, room: Room) -> None:
     if ch.is_npc() or not raffects.room_affected(room, "tripwire"):
         return
     for raf in room.affected[:]:
-        if raf in room.affected and raf.type == "tripwire" and raffects.owner(raf) is ch:
+        if raf in room.affected and raf.type == "tripwire" and _state().owner(raf) is ch:
             ch.affect_strip("tripwire")
             ch.send("You lost your trip wire.\n")
             raffects.affect_strip_room(room, "tripwire")
@@ -123,7 +123,7 @@ def entered_room(ch: Living, room: Room) -> None:
     if state.is_ghost(ch):
         return
     for raf in room.affected[:]:
-        owner = raffects.owner(raf)
+        owner = state.owner(raf)
         if owner is None or raf not in room.affected or raf.type != "tripwire":
             continue
         if state.char(ch).cabal == state.char(owner).cabal or ch.is_same_group(owner) or ch.is_npc() or ch is owner:
@@ -185,7 +185,7 @@ def item_expired(item: Items) -> None:
         carrier.send("Everything goes silent as the loud explosion consumes your hearing.\n")
     dam = (item.level * game_utils.c_div(item.level, 2) + 3) * 19
     kbk_fight = _kbk_fight()
-    af_owner = _raffects().player_named(item.owner)
+    af_owner = _state().by_name(item.owner)
     kbk_fight.damage_newer(
         af_owner if af_owner is not None else carrier, carrier, dam, merc.TYPE_UNDEFINED, merc.DAM_NONE, True,
         kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "A sudden explosion", kbk_fight.PLURAL,

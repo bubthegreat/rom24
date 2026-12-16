@@ -365,7 +365,7 @@ def _hurricane(ch: Living, room: Room, times: int) -> bool:
     fight_lib = api.pack_module("kbk/lib/fight.py")
     handler_game.act("A billowing wind knocks you down, preventing you from heading that way!", ch, None, None, merc.TO_CHAR)
     handler_game.act("A billowing wind knocks $n down!", ch, None, None, merc.TO_ROOM)
-    owner = raffects.owner(raf)
+    owner = _state().owner(raf)
     dam = raf.level * times + game_utils.number_range(1, 5)
     fight_lib.damage_newer(
         owner if owner is not None else ch, ch, dam, merc.TYPE_UNDEFINED, fight_lib.DAM_WIND, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
@@ -519,7 +519,7 @@ def _snare(ch: Living, to_room: Room, state: Any) -> bool:  # noqa: ANN401 the m
     raffects = _raffects()
     if not raffects.room_affected(to_room, "snare") or ch.is_npc():
         return False
-    maker = raffects.owner(raffects.room_affect_find(to_room, "snare"))
+    maker = _state().owner(raffects.room_affect_find(to_room, "snare"))
     if (
         maker is None
         or maker is ch
@@ -547,7 +547,7 @@ def _dragsnare(ch: Living, in_room: Room, to_room: Room) -> bool:
     raffects = _raffects()
     if not raffects.room_affected(to_room, "drag snare") or ch.is_npc():
         return False
-    owner = raffects.owner(raffects.room_affect_find(to_room, "drag snare"))
+    owner = _state().owner(raffects.room_affect_find(to_room, "drag snare"))
     # KBK's C reads a maker not in the game (NULL) and would crash: nobody is pulled.
     if owner is None or not owner.is_affected("drag snare") or ch.is_affected(AffectFlag.FLYING) or owner.in_room is None:
         return False
