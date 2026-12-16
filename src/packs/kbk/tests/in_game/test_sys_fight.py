@@ -251,6 +251,24 @@ def test_a_short_ghost_after_a_death(two, mobs, said):
     corpse_in_room(guard.in_room).extract()
 
 
+def test_quest_credits_are_saved_at_once(two, mobs, monkeypatch):
+    """KBK update.c gain_quest_credits 79-90 ends in save_char_obj, for a
+    mob's credits (fight.c 4445) and for a player's death (4265)."""
+    a, b = two
+    saved = []
+    monkeypatch.setattr(a, "save", lambda logout=False, force=False: saved.append(kbk(a).quest_credits))
+    guard = mobs()
+    kbk(guard).quest_credits = 7
+    kill(a, guard)
+    assert saved and saved[-1] == kbk(a).quest_credits > 0
+    had = kbk(a).quest_credits
+    saved.clear()
+    kill(a, b)
+    assert saved[-1] == kbk(a).quest_credits == had + 5
+    for _ in range(2):
+        corpse_in_room(a.in_room).extract()
+
+
 def _cast(sn, ch, victim, kind=merc.TARGET_CHAR):
     from rom24 import const
 

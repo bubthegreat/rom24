@@ -133,8 +133,7 @@ def back_at_recall(victim: Living, killer: Living) -> None:
         handler_game.act(
             "As $N collapses, you find yourself holding %d quest credits!" % QUEST_CREDITS_PER_PK, killer, None, pc, merc.TO_CHAR
         )
-        mine = state.char(killer)
-        mine.quest_credits = max(0, mine.quest_credits + QUEST_CREDITS_PER_PK)
+        api.pack_module("kbk/lib/sys_update.py").gain_quest_credits(killer, QUEST_CREDITS_PER_PK)
         guard = handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="quest guard", duration=30, location=0, modifier=0, level=pc.level)
         state.affect(guard).aftype = state.AFT_SKILL
         state.affect(guard).name = "quest guard"

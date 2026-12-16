@@ -403,11 +403,6 @@ def quest_credit_compute(ch: Living, victim: Living, group_amount: int) -> int:
     return game_utils.c_div(share, group_amount - 2) if group_amount > 3 else 0
 
 
-def gain_quest_credits(ch: Living, amount: int) -> None:
-    """KBK gain_quest_credits: never below none."""
-    _held(ch).quest_credits = max(0, _held(ch).quest_credits + amount)
-
-
 def group_gain(ch: Living, victim: Living) -> None:
     """KBK fight.c group_gain 4367-4474. One more than 8 levels from the
     group's leader gets nothing. A kill of a mob is told, with the mob's quest
@@ -415,6 +410,7 @@ def group_gain(ch: Living, victim: Living) -> None:
     gear zaps it, once for each player in the group (as KBK: ``ch``'s, not
     the member's), by alignment, by ethos, and an unholy weapon that is not
     its own. The experience is exp_for_kill's (hooks/experience.py)."""
+    update_lib = api.pack_module("kbk/lib/sys_update.py")
     if victim is ch or ch.in_room is None:
         return
     room = ch.in_room
@@ -446,7 +442,7 @@ def group_gain(ch: Living, victim: Living) -> None:
                     % victim.short_descr
                 )
                 gch.send("You find an extra %d quest credits in your possession!\n" % credits)
-                gain_quest_credits(gch, credits)
+                update_lib.gain_quest_credits(gch, credits)
         update.gain_exp(gch, xp)
         _zapped(ch)
 
@@ -569,6 +565,7 @@ def _by_a_ghost(mob: Living, killer: Living) -> bool:
 def _into_corpse(ch: Living, item: Items, corpse: Items) -> None:
     """KBK fight.c make_corpse 3769-3837: one thing of the dead. A brand
     stays on it (3778, 3816)."""
+    update_lib = api.pack_module("kbk/lib/sys_update.py")
     state = _state()
     own = bool(item.owner) and item.owner.lower() == state.original_name(ch).lower()
     brand = item.equipped_to == "brand"
@@ -595,7 +592,7 @@ def _into_corpse(ch: Living, item: Items, corpse: Items) -> None:
             "$p flashes brightly and vaporizes, and you find yourself with a quest credit as compensation.",
             ch, item, None, merc.TO_CHAR,
         )
-        gain_quest_credits(ch, 1)
+        update_lib.gain_quest_credits(ch, 1)
         if own or brand:
             ch.get(item)
         item.extract()
