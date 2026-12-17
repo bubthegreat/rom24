@@ -13,7 +13,7 @@ format:
 # One image for each game: stock ROM, and KBK. VERSION is the tag the
 # overlays in k8s/ name; ArgoCD's image updater rolls pyrom-dev and pyrom-prod
 # as soon as a higher pyrom tag is pushed.
-VERSION ?= 0.0.1-alpha4
+VERSION ?= 0.0.1-alpha5
 
 build: check
 	docker build --build-arg PACKS=core -t bubthegreat/pyrom:$(VERSION) -t bubthegreat/pyrom:latest .
