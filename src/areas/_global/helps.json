@@ -747,12 +747,12 @@
  {
   "keyword": "GREETING",
   "level": -1,
-  "text": ".\nTHIS IS A MUD BASED ON.....\n\n                                ROM Version 2.4 beta\n\n               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n               Tom Madsen, Michael Seifert, and Sebastian Hammer\n               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\nBy what name do you wish to be known? "
+  "text": ".\nTHIS IS A MUD BASED ON.....\n\n                                ROM Version 2.4 beta\n\n               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n               Tom Madsen, Michael Seifert, and Sebastian Hammer\n               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\n         Now running in Python, ported from the original C code\n\nBy what name do you wish to be known? "
  },
  {
   "keyword": "MOTD",
   "level": -1,
-  "text": "* You are responsible for knowing the rules (type 'rules').  Ignorance of \n  the rules is no excuse.\n* Important commands: help, commands, news, notes\n* Use the delete command to erase unwanted characters\n  \n[[Hit Return to continue]]\n"
+  "text": "* You are responsible for knowing the rules (type 'rules').  Ignorance of \n  the rules is no excuse.\n* Important commands: help, commands, news, notes\n* Use the delete command to erase unwanted characters\n* Now running in Python, ported from the original C code.\n  \n[[Hit Return to continue]]\n"
  },
  {
   "keyword": "IMOTD",

@@ -366,6 +366,10 @@ def test_the_json_areas_hold_what_the_stock_loader_holds():
     # conspire's others_auto (blanked, 2 fields) and conspire's char_auto
     # and char_not_found (its self-target lines moved to the fields
     # check_social actually reads). See test_social_strings_are_as_the_owner_ruled.
+    # Owner's order, 2026-12-17: the login screen and the MOTD say that the
+    # game runs in Python; test_the_login_screen_and_the_motd_say_the_game_runs_in_python.
+    for cls in ("help-text", "help-text-colour-codes"):
+        assert sorted(row[0] for row in report.classes.pop(cls)) == ["help 'GREETING'", "help 'MOTD'"]
     assert {cls: len(rows) for cls, rows in report.classes.items()} == {
         "help-port-only": 3,
         "social-others_auto": 2,

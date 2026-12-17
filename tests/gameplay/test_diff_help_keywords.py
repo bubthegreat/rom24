@@ -91,11 +91,14 @@ def test_the_help_audit_reads_help_text_with_colour_codes_on_too(booted_world, m
     stock.load_all()
     clean = audit_areas.Report()
     audit_areas.compare(stock, clean)
-    assert "help-text" not in clean.classes and "help-text-colour-codes" not in clean.classes
+    # Owner's order, 2026-12-17: these two say that the game runs in Python.
+    ordered = ["help 'GREETING'", "help 'MOTD'"]
+    for cls in ("help-text", "help-text-colour-codes"):
+        assert sorted(row[0] for row in clean.classes[cls]) == ordered
 
     diku = next(h for h in merc.help_list if h.keyword == "DIKU")
     monkeypatch.setattr(diku, "text", diku.text.replace("[[God]]", "[God]"))
     flagged = audit_areas.Report()
     audit_areas.compare(stock, flagged)
-    assert "help-text" not in flagged.classes  # colour codes off: "[God]" prints as written
-    assert [row[0] for row in flagged.classes.get("help-text-colour-codes", [])] == ["help 'DIKU'"]
+    assert sorted(row[0] for row in flagged.classes["help-text"]) == ordered  # off: "[God]" prints as written
+    assert sorted(row[0] for row in flagged.classes["help-text-colour-codes"]) == ["help 'DIKU'", *ordered]

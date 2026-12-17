@@ -120,16 +120,17 @@ def line(ch: Living, wch: Living, full: bool, who: bool) -> str:
 
 @api.command("who", pos=merc.POS_DEAD, override=True)
 def do_who(ctx: api.CommandCtx) -> None:
-    """KBK act_info.c do_who 2869-3194: `who [immortals|pk|newbie|<race>]`,
+    """KBK act_info.c do_who 2869-3194: `who [immortals|group|pk|newbie|<race>]`,
     and a class for an immortal. One who wears the cloak of Ancient is
-    hidden from mortals."""
+    hidden from mortals. KBK's `who group` was switched off; here it shows
+    whom one may group with and share a kill's experience."""
     kbk_cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     world = api.pack_module("kbk/lib/sys_world.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
     argument = ctx.arg
-    immortal_only = pk_only = newbie_only = builder_only = criminal_only = False
+    immortal_only = group_only = pk_only = newbie_only = builder_only = criminal_only = False
     races: set[str] = set()
     guilds: set[str] = set()
     cabals: set[str] = set()
@@ -147,8 +148,7 @@ def do_who(ctx: api.CommandCtx) -> None:
             ch.send("You.\n")
             return
         elif arg == "group":
-            ch.send("Who group disabled.\n")
-            return
+            group_only = True
         elif "pk".startswith(arg):
             pk_only = True
         elif "wanted".startswith(arg) or "criminal".startswith(arg):
@@ -194,6 +194,7 @@ def do_who(ctx: api.CommandCtx) -> None:
         if (
             (immortal_only and wch.level < merc.LEVEL_IMMORTAL and not wch.act & HEROIMM)
             or (pk_only and not handler.can_pk(ch, wch))
+            or (group_only and (abs(wch.level - ch.level) > handler.GROUP_RANGE or handler.group_bar(ch, wch)))
             or (guilds and (not wch.guild or wch.guild.name not in guilds))
             or (races and wch.race.name not in races)
             or criminal_only

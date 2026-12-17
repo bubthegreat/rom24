@@ -360,6 +360,25 @@ def find(scenario: str, hunk: Hunk, allows: Iterable[Rule] | None = None, step: 
 
 
 ALLOWS: list[Rule] = [
+    # Owner's order, 2026-12-17: the port's MOTD says it runs in Python.
+    # Every login shows the MOTD, so the one line is allowed in every
+    # scenario, and only as a line by itself.
+    Allow(
+        "*",
+        [r"\* Now running in Python, ported from the original C code\."],
+        [],
+        "PORT-DESIGN. Port extras kept: the MOTD line “Now running in Python, ported from the original C code.”",
+        kind="port only",
+    ),
+    # The login screen has the line too. `help greeting` shows that screen.
+    Allow(
+        "help_keywords",
+        [r" {9}Now running in Python, ported from the original C code", r""],
+        [],
+        'PORT-DESIGN. Port extras kept: "The connection greeting art."',
+        kind="port only",
+        step="*: help GREETING",
+    ),
     # The "Line ends" ruling, for every scenario (controller ruling, Task 9
     # fix round 2): a hunk whose only difference is stock's bare \n, for
     # example do_ostat's "Adds <bit> affect." (act_wiz.c 1448-1460 and

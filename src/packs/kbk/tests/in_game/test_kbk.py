@@ -52,13 +52,14 @@ def text(ch):
 
 def test_the_world_is_kbks(booted_world):
     # All of KBK's areas (its area.lst but helps and socials, and the ten that
-    # tools/area_fixes.json adds), as convert_areas.py --check counts them.
-    assert len(instance.area_templates) == 97
+    # tools/area_fixes.json adds), as convert_areas.py --check counts them,
+    # and the pack's own proving grounds (areas/proving: 14 rooms, 12 mobs).
+    assert len(instance.area_templates) == 97 + 1
     assert {"limbo.are", "midgaard.are", "obsidian.are", "school.are", "skills.are", "air.are", "moria.are"} <= {
         area.file_name for area in instance.area_templates.values()
     }
-    assert len(instance.room_templates) == 8500
-    assert len(instance.npc_templates) == 2050 and len(instance.item_templates) == 3268
+    assert len(instance.room_templates) == 8500 + 14
+    assert len(instance.npc_templates) == 2050 + 12 and len(instance.item_templates) == 3268
     assert instance.area_templates["In the Air"].min_vnum == 1000 and 1017 in instance.room_templates
     assert loading.report.failed == {}
     prince = instance.npc_templates[28011]
@@ -125,11 +126,11 @@ def test_a_new_necromancer(new_player):
         type_in(line)
     ch = d.character
     assert (
-        ch.guild.name == "necromancer" and ch.level == 51 and ch.in_room.vnum == 3058
-    )  # KBK's start (hooks/creation.py)
+        ch.guild.name == "necromancer" and ch.level == 1 and ch.in_room.vnum == merc.ROOM_VNUM_SCHOOL
+    )  # stock's start (hooks/creation.py)
     assert ch.alignment == -1000
     assert {"chill touch", "animate dead", "vampiric touch"} <= set(ch.learned)
-    assert ch.title.strip() == "the Hero of the Undead"
+    assert ch.title.strip() == "the %s" % ch.guild.titles[1][0]
     for spell, level in (
         ("chill touch", 3),
         ("plague", 25),

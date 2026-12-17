@@ -108,12 +108,12 @@ def _state() -> types.ModuleType:
 
 def _barred(ch: Living, room: Room) -> str | None:
     """KBK can_see_room's own rules; stock's (the level of 5 for a newbies'
-    room) the engine has asked first."""
+    room) the engine has asked first. Left out: KBK let only one under newbie
+    protection into a newbies' room. A cabal ends that at the first tick, and
+    shut a level 1 character in the mud school."""
     state = _state()
     flags = room.room_flags
     newbie = bool(ch.is_pc and state.char(ch).newbie)
-    if flags & api.RoomFlag.NEWBIES_ONLY and ch.is_pc and not newbie and not ch.is_immortal():
-        return "That place is for newbies."
     here = ch.in_room
     low = state.flag(api.RoomFlag, "low_only")
     if flags & low and ch.level > 10 and not (here is not None and here.room_flags & low):

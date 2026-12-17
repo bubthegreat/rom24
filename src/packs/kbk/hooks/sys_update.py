@@ -1,6 +1,6 @@
 """KBK's update.c on the engine's decisions: its tick of 30 seconds, its
-characters', objects' and mobs' updates, its aggression, its weather, and
-what a level brings. The code is lib/sys_update.py."""
+characters', objects' and mobs' updates, its aggression and its weather. The
+code is lib/sys_update.py. What a level brings is stock's."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Literal
 from rom24 import api, merc
 
 if TYPE_CHECKING:
-    from rom24.handler_pc import Pc
+    pass
 
 # KBK merc.h 213 and 215: a tick is 30 seconds, and the mobs track each 20.
 PULSE_TICK = 30 * merc.PULSE_PER_SECOND
@@ -25,13 +25,6 @@ def _lib() -> types.ModuleType:
 def pulse_length(kind: Literal["area", "mobile", "violence", "tick"]) -> int | None:
     """KBK merc.h 210-214: the tick is half of stock's; the rest are stock's."""
     return PULSE_TICK if kind == "tick" else None
-
-
-@api.hook(api.hooks.level_gained)
-def level_gained(ch: Pc, hide: bool) -> bool:
-    """KBK update.c advance_level 66-77: a title, and nothing more."""
-    _lib().advance_level(ch, hide)
-    return True
 
 
 @api.hook(api.hooks.update_characters)

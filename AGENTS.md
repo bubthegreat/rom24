@@ -133,6 +133,8 @@ Tests passing is not enough. Before you say work is done, show it plays:
 - `tools/play_check.py`: boots each game, plays it over telnet. Run it
   (`uv run --no-sync python tools/play_check.py`) for stock, KBK and a new pack.
 - `tools/exercise.py`: every command, spell, room, mob and object, as immortals.
+- `src/packs/kbk/tools/balance.py`: KBK's classes against its mobs and each
+  other, by level. Run it when you change a class, a level or a fight rule.
 - `tools/soak.py`: many random players for a long time, with fast ticks.
 - `tests/test_new_pack_play.py`: a newcomer's pack, made and played as
   `docs/building-a-mud.md` says.

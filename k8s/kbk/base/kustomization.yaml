@@ -28,4 +28,4 @@ patches:
 images:
   - name: bubthegreat/pyrom
     newName: bubthegreat/pyrom-kbk
-    newTag: 0.0.1-alpha4
+    newTag: 0.0.1-alpha5

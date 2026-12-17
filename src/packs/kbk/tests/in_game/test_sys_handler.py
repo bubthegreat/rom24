@@ -4,7 +4,7 @@ hooks/sys_handler.py): every caller of the engine's gets KBK's."""
 import pytest
 from helpers import _room, run, spawn_mob
 
-from rom24 import api, fight, game_utils, handler_game, handler_magic, merc
+from rom24 import api, fight, game_utils, handler_game, handler_magic, hooks, instance, merc
 from rom24.flags import ActFlag, AffectFlag, ImmFlag, OffFlag
 
 VAGABOND = 3063  # Midgaard: no special, no shop, not aggressive
@@ -372,3 +372,15 @@ def test_timestop_and_power_word_stun(players):
     assert run(stunned, "north") == "You are far too stunned by the power word to move.\n"
     assert run(stunned, "smile") == "You are far too stunned by the power word to move.\n"
     assert "far too stunned" not in run(stunned, "score")
+
+
+def test_the_mud_school_takes_any_low_level_player(players):
+    """Stock's rule alone (Living.can_see_room: level 5 and under). KBK let
+    only a newbie in, and a cabal ends one's newbie days at the first tick:
+    such a level 1 character was locked in the room of the school it was in."""
+    school = instance.rooms[instance.instances_by_room[3757][0]]
+    low, high = players("Schoollow", level=5), players("Schoolhigh", level=6)
+    low.packs["kbk"].newbie = False
+    high.packs["kbk"].newbie = True
+    assert low.can_see_room(school) and not hooks.refusal(low, "enter", school)
+    assert not high.can_see_room(school)

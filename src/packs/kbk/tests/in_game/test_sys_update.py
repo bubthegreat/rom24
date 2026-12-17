@@ -38,14 +38,19 @@ def test_a_tick_is_thirty_seconds(booted_world):
     assert hooks.pulse_length("area") == merc.PULSE_AREA
 
 
-def test_a_level_gives_a_title_and_nothing_more(players):
-    ch = players("Updlevel", level=10)
-    before = (ch.max_hit, ch.max_mana, ch.max_move, ch.practice, ch.train)
-    ch.level = 11
-    update.advance_level(ch, False)
-    assert (ch.max_hit, ch.max_mana, ch.max_move, ch.practice, ch.train) == before
-    assert ch.title.endswith("the %s" % ch.guild.titles[11][0])
-    assert ch.captured == []
+def test_a_level_gives_what_stock_gives(players):
+    """Owner's order, 2026-12-17: KBK's advance_level (update.c 66-77) gave a
+    title and nothing more. Now hit points by the class's own hp_min and
+    hp_max, mana, moves, practices and a train, as in stock."""
+    for name in const.guild_table:
+        ch = players("Updlevel", level=10, guild=name)
+        before = [ch.max_hit, ch.max_mana, ch.max_move, ch.practice, ch.train]
+        ch.exp = hooks.exp_for_level(ch, 11) - 1
+        update.gain_exp(ch, 1)
+        assert ch.level == 11 and ch.title.endswith("the %s" % ch.guild.titles[11][0])
+        after = [ch.max_hit, ch.max_mana, ch.max_move, ch.practice, ch.train]
+        assert all(new > old for new, old in zip(after, before)), name
+        assert "You raise a level!!" in "".join(ch.captured)
 
 
 # --- regeneration -----------------------------------------------------------------------------

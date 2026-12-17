@@ -20,15 +20,12 @@ from rom24 import (
     handler_ch,
     handler_game,
     handler_pc,
-    instance,
     merc,
     nanny,
-    object_creator,
     settings,
     state_checks,
-    update,
 )
-from rom24.flags import AffectFlag, CommFlag, WeaponFlag, WizFlag
+from rom24.flags import CommFlag, WeaponFlag, WizFlag
 
 if TYPE_CHECKING:
     import enum
@@ -36,7 +33,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from rom24.handler_item import Items
-    from rom24.handler_pc import Pc
     from rom24.living import Living
     from rom24.miniboa.telnet import TelnetClient
 
@@ -117,128 +113,6 @@ def do_sockets(ctx: api.CommandCtx) -> None:
         return
     lines.append("Total of %d user%s online.\n" % (count, "" if count == 1 else "s"))
     comm.page_to_char("".join(lines), ch)
-
-
-# --- outfit ----------------------------------------------------------------------------------
-
-# KBK act_wiz.c 928-1028: each empty slot and the newbie thing for it.
-_OUTFIT = (
-    ("body", 1210),
-    ("left_finger", 1214),
-    ("right_finger", 1214),
-    ("neck", 1213),
-    ("collar", 1213),
-    ("legs", 1217),
-    ("feet", 1218),
-    ("hands", 1212),
-    ("arms", 1211),
-    ("about", 1221),
-    ("waist", 1216),
-    ("left_wrist", 1215),
-    ("right_wrist", 1215),
-)
-NEWBIE_SHIELD, NEWBIE_MAP, NEWBIE_GUIDE = 1220, 1222, 1205
-
-
-def _newbie_thing(ch: Living, vnum: int, wear: bool) -> None:
-    item = object_creator.create_item(instance.item_templates[vnum], 0)
-    if wear:
-        item.cost = 0
-    ch.put(item)
-    if wear:
-        api.pack_module("kbk/lib/remainder_helpers.py").wear_obj(ch, item, False)
-
-
-@api.command("outfit", pos=merc.POS_RESTING, override=True)
-def do_outfit(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c do_outfit 916-1057: any level may ask; every empty slot
-    gets KBK's newbie armor (worn as `wear` does, by KBK's wear_obj, with
-    no level gate), a map and a guide too, and the "outfit" affect keeps
-    one from asking again for 80 hours. Stock gives the school's things to
-    level 5 and under."""
-    handler = api.pack_module("kbk/lib/sys_handler.py")
-    ch = ctx.ch
-    if ch.is_affected("outfit"):
-        ch.send("You cannot yet reequip yourself.\n")
-        return
-    for slot, vnum in _OUTFIT:
-        if ch.get_eq(slot) is None:
-            _newbie_thing(ch, vnum, True)
-    wield = ch.get_eq("main_hand")
-    if (
-        (wield is None or not wield.weapon_flags & WeaponFlag.TWO_HANDED)
-        and ch.get_eq("light") is None
-        and ch.get_eq("off_hand") is None
-    ):
-        _newbie_thing(ch, NEWBIE_SHIELD, True)
-    _newbie_thing(ch, NEWBIE_MAP, False)
-    _newbie_thing(ch, NEWBIE_GUIDE, False)
-    ch.send("You have been equipped by the gods.\n")
-    ch.send("You may buy weapons and instruments one south and one up from the recall pit in Midgaard.\n")
-    ch.affect_add(
-        handler.init_affect(
-            "outfit", ch.level, 80, bitvector=AffectFlag.INFRARED, aftype=_state().AFT_SKILL, msg="grants newbie gear"
-        )
-    )
-
-
-# --- advance ---------------------------------------------------------------------------------
-
-
-def _exp_per_level(victim: Pc) -> int:
-    """KBK skills.c exp_per_level 411-421, at the victim's level now."""
-    guild = victim.guild.name if victim.guild else ""
-    return cast("int", api.pack_module("kbk/hooks/experience.py").per_level(victim.race.name, guild, victim.level))
-
-
-@api.command("advance", pos=merc.POS_DEAD, level=merc.ML, log=merc.LOG_ALWAYS, override=True)
-def do_advance(ctx: api.CommandCtx) -> None:
-    """KBK act_wiz.c do_advance 3717-3802. Not stock's: its own words; one
-    brought down starts again with 10 health, 100 mana and moves for good
-    (perm_*), no practices nor trains, and a total of 1 experience; trust
-    stays. Experience is KBK's exp_per_level(victim) times the level: the
-    first point of the next level."""
-    ch = ctx.ch
-    arg1, arg2 = ctx.word(), ctx.word()
-    if not arg1 or not arg2 or not game_utils.is_number(arg2):
-        ch.send("Syntax: advance <char> <level>.\n")
-        return
-    found = ch.get_char_world(arg1)
-    if found is None:
-        ch.send("That player is not here.\n")
-        return
-    if found.is_npc():
-        ch.send("Not on NPC's.\n")
-        return
-    victim = cast("Pc", found)  # Pc: is_npc() above
-    level = game_utils.atoi(arg2)
-    if level < 1 or level > 60:
-        ch.send("Level must be 1 to 60.\n")
-        return
-    if level > ch.trust:
-        ch.send("Limited to your trust level.\n")
-        return
-    if level <= victim.level:
-        ch.send("You lower their level!\n")
-        victim.send("**** OOOOHHHHHHHHHH  NNNNOOOO ****\n")
-        victim.level = 1
-        _state().char(victim).exp_total = 1
-        victim.exp = _exp_per_level(victim)
-        victim.max_hit = victim.perm_hit = 10
-        victim.max_mana = victim.perm_mana = 100
-        victim.max_move = victim.perm_move = 100
-        victim.practice = victim.train = 0
-        victim.hit, victim.mana, victim.move = victim.max_hit, victim.max_mana, victim.max_move
-        update.advance_level(victim, True)
-    else:
-        ch.send("You raise their level!\n")
-        victim.send("**** OOOOHHHHHHHHHH  YYYYEEEESSS ****\n")
-    for _level in range(victim.level, level):
-        victim.level += 1
-        update.advance_level(victim, True)
-    victim.send("You are now level %d.\n" % victim.level)
-    victim.exp = _exp_per_level(victim) * max(1, victim.level)
-    victim.save(force=True)
 
 
 # --- afk -------------------------------------------------------------------------------------

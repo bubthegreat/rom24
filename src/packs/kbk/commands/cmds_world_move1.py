@@ -445,9 +445,13 @@ def _rager_recall(ch: Living) -> None:
     ch.affect_add(af)
 
 
+LOW_LEVEL = 10  # one of this level and under may recall
+
+
 def do_recall(ctx: api.CommandCtx) -> None:
     """KBK act_move.c do_recall 2389. Only a newbie recalls, to its hometown's
-    temple. A Rager past level 10 prays to its Immortal instead (2408-2453),
+    temple, and (the pack's own rule, since one starts at level 1) anyone of
+    level 10 and under. A Rager past level 10 prays to its Immortal instead (2408-2453),
     once a day and never from a fight. Fleeing a fight this way costs no
     experience."""
     state = api.pack_module("kbk/lib/state.py")
@@ -455,10 +459,11 @@ def do_recall(ctx: api.CommandCtx) -> None:
     if ch.is_npc() and not ch.act & ActFlag.PET:
         ch.send("Only players can recall.\n")
         return
-    if not state.is_newbie(ch) and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) != "rager":
+    rager = api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager"
+    if not state.is_newbie(ch) and not rager and ch.level > LOW_LEVEL:
         ch.send("Those who are not a NEWBIE cannot recall.\n")
         return
-    if ch.level > 10 and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "rager":
+    if ch.level > LOW_LEVEL and rager:
         _rager_recall(ch)
         return
     handler_game.act("$n prays for transportation!", ch, None, None, merc.TO_ROOM)
