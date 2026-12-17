@@ -458,17 +458,9 @@ def do_group(ctx: api.CommandCtx) -> None:
         handler_game.act("$n removes you from $s group.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
         handler_game.act("You remove $N from your group.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING)
         return
-    if victim.is_good() and ch.is_evil():
-        ch.send("That person is too pure to group with you.\n")
-        return
-    if victim.is_evil() and ch.is_good():
-        ch.send("That person is too evil to group with you.\n")
-        return
-    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
-    if (cabals.of(ch) == "rager" and getattr(victim.guild, "ctype", None) == "caster") or (
-        cabals.of(victim) == "rager" and getattr(ch.guild, "ctype", None) == "caster"
-    ):
-        ch.send("Ragers and mages are incompatible as groupmates.\n")
+    bar = cast("str", api.pack_module("kbk/lib/sys_handler.py").group_bar(ch, victim))
+    if bar:
+        ch.send(bar)
         return
     victim.leader = ch.instance_id
     handler_game.act("$N joins $n's group.", ch, None, victim, merc.TO_NOTVICT, merc.POS_RESTING)

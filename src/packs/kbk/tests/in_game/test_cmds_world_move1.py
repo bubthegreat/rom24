@@ -244,6 +244,18 @@ def test_recall_goes_to_the_hometown_temple(players, said):
     assert ch.in_room.vnum == TEMPLE and ch.move == 50
 
 
+def test_anyone_of_a_low_level_recalls(players):
+    """Not KBK's rule, whose players all began at 51. Past level 5 the mud
+    school's rooms are closed (Living.can_see_room) and one quits only in a
+    town: one with a cabal, no newbie, could never leave the school."""
+    low, high = players("Mvlow", level=10), players("Mvhigh", level=11)
+    for ch in (low, high):
+        ch.packs["kbk"].newbie = False
+    run(low, "recall")
+    assert low.in_room.vnum == TEMPLE
+    assert run(high, "recall") == "Those who are not a NEWBIE cannot recall.\n"
+
+
 def test_slash_recalls_too(players):
     ch = players("Mvslash")
     run(ch, "/")

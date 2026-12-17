@@ -28,8 +28,6 @@ from rom24 import (
 from rom24.flags import CommFlag, PlrFlag
 from rom24.miniboa.asyncio import TelnetServer
 
-TEMPLE_NEWBIE = 3058
-
 
 def _columns(names):
     """KBK comm.c 1883-1902: "     %-15s", two to a line."""
@@ -283,8 +281,10 @@ def test_an_evil_one_may_live_in_arkham(typed):
 # --- the first login ---------------------------------------------------------------------------
 
 
-def test_a_new_character_enters_at_51(typed):
-    """comm.c 2416-2590: KBK's welcome, level 51, the newbie temple, no gear."""
+def test_a_new_character_starts_at_level_1_in_the_mud_school(typed):
+    """Owner's order, 2026-12-17: one starts as in stock (nanny.stock_first_login),
+    not at KBK's level 51 (comm.c 2526) with its 2750 hit points. KBK's own
+    words, flags and newbie days stay."""
     d, more, _told = typed(*_to_ethos("Kbkenter", race="dwarf"), "l", "none", "midgaard")
     told = more("")  # the rest of the motd
     told = more("")
@@ -293,19 +293,31 @@ def test_a_new_character_enters_at_51(typed):
         "Autoassist, autoexit and autogold have been set.\nType 'newbie off' to remove your NEWBIE PROTECTION.\n"
         in told
     )
-    assert "ROM 2.4" not in told and "newbie info" not in told
+    assert "ROM 2.4" not in told and "No help on that word" not in told
+    assert "You start at level 1" in told  # the help "newbie info"
     ch = d.character
     held = ch.packs["kbk"]
-    assert ch.level == 51 and ch.in_room.vnum == TEMPLE_NEWBIE and d.is_connected(nanny.con_playing)
+    assert ch.level == 1 and ch.in_room.vnum == merc.ROOM_VNUM_SCHOOL and d.is_connected(nanny.con_playing)
     assert ch.perm_stat == [22, 18, 22, 16, 25]  # the dwarf's most: no 3 more in the class's attribute
-    assert (ch.max_hit, ch.hit, ch.perm_hit) == (2750, 2750, 2750)
-    assert (ch.max_mana, ch.perm_mana, ch.max_move) == (1150, 1150, 950)
-    assert (ch.train, ch.practice, ch.exp, ch.gold) == (30, 150, 550000, 5000)
+    assert (ch.hit, ch.perm_hit, ch.perm_mana, ch.perm_move) == (20, 20, 100, 100)
+    assert (ch.train, ch.practice, ch.exp, ch.gold) == (3, 5, 1000, 0)
     assert held.newbie and ch.true_name == "Kbkenter" and held.special == 2 and held.shifted == -1
     assert held.ghost_timer == 24  # KBK comm.c 2539: ch->ghost = 24, a new character's short ghost
-    assert ch.title == " the Knight Hero" and ch.inventory == []
+    assert ch.title == " the %s" % ch.guild.titles[1][0]
+    assert ch.get_eq("main_hand").vnum == merc.OBJ_VNUM_SCHOOL_SWORD and ch.get_eq("body").level <= 1
     assert ch.act & PlrFlag.AUTOASSIST and ch.act & PlrFlag.AUTOGOLD and ch.comm & CommFlag.TELNET_GA
     assert ch.learned["berserk"] == 100
+
+
+@pytest.mark.parametrize("guild", ["bard", "healer"])
+def test_a_class_with_no_prime_attribute_keeps_its_stats(players, guild):
+    """guild_table.json: attr_prime -1. Stock's 3 more would go to the last
+    attribute, constitution."""
+    ch = players("Kbknoprime", guild=guild, level=0)
+    before = list(ch.perm_stat)
+    ch.in_room.get(ch)  # a new character is in no room yet
+    hooks.first_login(ch)
+    assert ch.level == 1 and ch.perm_stat == before
 
 
 # --- a login ------------------------------------------------------------------------------------
@@ -396,11 +408,11 @@ def test_a_whole_creation_over_telnet(booted_world, monkeypatch):
         ("", "You must be of good alignment.\n\nYou may be lawful, neutral, or chaotic.\nWhich ethos (L/N/C)? "),
         ("n", "Which cabal do you wish to join? "),
         ("sylvan", "You have been inducted into the Sylvan Warders of the Glades."),
-        ("naiadia", "Welcome to KBK!"),
+        ("naiadia", "Welcome to KBK!\n\nKBK now runs in Python, ported from the original C code.\n"),
         ("", "Remember to use the BUG and TYPO commands!"),  # the motd's second page
         ("", "Let the bloodshed begin!"),
         ("score", "Kbktelnet"),
-        ("south", "The Room of Passage"),  # the newbie temple is no law room: no quitting there
+        ("down", "The Temple Of Mota"),  # one quits only in a town (do_quit): the school is none
         ("quit", "Alas, all good things must come to an end."),
     ]
     try:
@@ -412,7 +424,7 @@ def test_a_whole_creation_over_telnet(booted_world, monkeypatch):
         assert ch is None  # quit: out of the game
         with open(os.path.join(handler_pc.pfile_dir("Kbktelnet"), "player.json")) as fp:
             held = json.load(fp)
-        assert (held["level"], held["race"], held["guild"]) == (51, "elf", "ranger")
+        assert (held["level"], held["race"], held["guild"]) == (1, "elf", "ranger")
         assert held["packs"]["kbk"]["cabal"] == "sylvan" and held["packs"]["kbk"]["hometown"] == 4
     finally:
         for d in list(merc.descriptor_list):

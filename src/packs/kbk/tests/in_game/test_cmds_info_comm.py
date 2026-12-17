@@ -278,6 +278,29 @@ def test_group_list_join_and_alignment(players, said):
     assert said(leader) == "That person is too pure to group with you.\n"
 
 
+def test_who_group_shows_whom_one_may_group_with(players, monkeypatch):
+    """KBK switched it off ("Who group disabled."). It shows those that
+    `group` would take (alignment; a Rager and a caster) and that are within
+    the 8 levels at which a group shares its experience."""
+    who = players("Grpwho", level=20)
+    there = [who, players("Grpnear", level=28), players("Grpfar", level=29), players("Grpevil", level=20)]
+    there.append(players("Grpmage", level=20, guild="necromancer"))
+    who.alignment, there[3].alignment, there[4].alignment = 1000, -1000, 0
+    who.packs["kbk"].cabal = "rager"
+
+    class Link:
+        def __init__(self, ch):
+            self.character, self.original = ch, None
+
+        def is_connected(self, state):
+            return True
+
+    monkeypatch.setattr(merc, "descriptor_list", [Link(ch) for ch in there])
+    told = run(who, "who group")
+    assert "Grpwho" in told and "Grpnear" in told and "Players found: 2\n" in told
+    assert not any(name in told for name in ("Grpfar", "Grpevil", "Grpmage"))
+
+
 def test_gtell_reaches_the_group(players, said):
     leader, member, other = players("Gleader"), players("Gmember"), players("Gother")
     member.leader = leader.instance_id

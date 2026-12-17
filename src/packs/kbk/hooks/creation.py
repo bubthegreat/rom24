@@ -5,8 +5,8 @@ rules for a name and a password are the decisions legal_name and
 password_too_short. Then KBK asks its own questions (creation_begins): the
 race, the sex, the class, a Return for the stats (each the race's most), the
 alignment, the ethos, the cabal and the hometown. There is no
-customization and no weapon to pick. A new character starts at level 51 by
-the newbie temple, with 5000 gold and no gear, as a newbie (first_login).
+customization and no weapon to pick. A new character starts as in stock, at
+level 1 in the mud school, and as KBK's newbie (first_login).
 At every login KBK sees to its skills and to what one may not bring in
 (logged_in).
 
@@ -498,30 +498,20 @@ def welcome(ch: Pc) -> str:
 
 @api.hook(api.hooks.first_login)
 def first_login(ch: Pc) -> bool:
-    """KBK comm.c 2540-2590: no 3 more in the class's attribute, no gear."""
+    """KBK comm.c 2540-2590: its flags and words, the newbie days and the
+    short ghost. The rest is stock's (owner's order, 2026-12-17): level 1 in
+    the mud school, with its gear, where KBK began at level 51 with 2000 hit
+    points and more. Stock's 3 more in the class's attribute are left out:
+    KBK gives each attribute the race's most."""
     ch.act |= api.PlrFlag.AUTOASSIST | api.PlrFlag.AUTOEXIT | api.PlrFlag.AUTOGOLD | _tables().flag_color()
     ch.comm |= api.CommFlag.TELNET_GA
     ch.send("Autoassist, autoexit and autogold have been set.\n")
     ch.send("Type 'newbie off' to remove your NEWBIE PROTECTION.\n")
-    ch.level = 51
-    ch.exp = 0
-    ch.max_hit = ch.perm_stat[merc.STAT_CON] * 100 + 250
-    ch.hit = ch.max_hit
-    ch.perm_hit = ch.max_hit
-    ch.max_mana = ch.perm_stat[merc.STAT_INT] * 50 + 250
-    ch.perm_mana = ch.max_mana
-    ch.max_move = ch.perm_stat[merc.STAT_DEX] * 50 + 150
-    ch.mana = ch.max_mana
-    ch.move = ch.max_move
-    ch.train = 30
-    ch.practice = 150
-    ch.exp = 550000
     held = _held(ch)
     held.ghost_timer = 24  # KBK 2539: ch->ghost, a new character's short ghost
     held.shifted = -1
     held.newbie = True
     held.roll_time = merc.current_time
-    ch.gold = 5000
     held.base_enhanced_dam_mod = 100
     held.base_regen = 0
     held.regen_rate = 0
@@ -531,10 +521,9 @@ def first_login(ch: Pc) -> bool:
     held.dam_mod = 100
     held.dedication = 0
     held.special = 2 if cast("const.Guild", ch.guild).name == "warrior" else 0
-    ch.title = "the %s" % cast("const.Guild", ch.guild).titles[ch.level][1 if ch.sex == merc.SEX_FEMALE else 0]
-    rooms = instance.instances_by_room[_tables().TEMPLE_NEWBIE]
-    instance.rooms[rooms[0]].put(ch)
-    ch.send("\n")
+    stats = list(ch.perm_stat)
+    nanny.stock_first_login(ch)
+    ch.perm_stat[:] = stats
     return True
 
 

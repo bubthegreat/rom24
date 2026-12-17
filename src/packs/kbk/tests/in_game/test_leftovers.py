@@ -197,7 +197,7 @@ def test_a_login_tells_the_immortals_kbks_words(made, new_player, heard):
     sites = [line for line in heard if line[2] == api.WizFlag.SITES]
     assert len(sites) == 1
     text, who, _flag, skip, level = sites[0]
-    assert re.fullmatch(TIME + r" Kbkwords@127\.0\.0\.1 has connected\. Room: 3058 ", text), text
+    assert re.fullmatch(TIME + r" Kbkwords@127\.0\.0\.1 has connected\. Room: 3700 ", text), text
     assert (who, skip, level) == (None, 0, d.character.trust)
 
 
@@ -213,7 +213,7 @@ def test_a_second_character_of_a_site_is_a_multi_character(made, new_player, hea
     heard.clear()
     _login(new_player, "Kbkmultib")
     text = [line[0] for line in heard if line[2] == api.WizFlag.SITES][0]
-    assert re.fullmatch(TIME + r" Kbkmultib@127\.0\.0\.1 has connected\. Room: 3058  \(MULTI-CHAR\?\)", text), text
+    assert re.fullmatch(TIME + r" Kbkmultib@127\.0\.0\.1 has connected\. Room: 3700  \(MULTI-CHAR\?\)", text), text
 
 
 def test_a_reconnect_tells_the_immortals_kbks_words(made, new_player, heard):
@@ -368,6 +368,7 @@ def test_a_wrong_password_keeps_the_count_of_a_limited_thing(made, new_player, l
     away."""
     d, _type = made("Kbklimwrong")
     ch = d.character
+    ch.level = 51  # under 10 a login takes a limited thing away (hooks/creation.py logged_in)
     start = limited()
     spawn_item(SWORD, ch)
     comm.close_socket(d)
@@ -406,7 +407,7 @@ def test_a_login_is_told_its_notes_and_its_cloak_before_the_room(made, new_playe
     d.character.packs["kbk"].cloaked = 1
     _leave(d)
     d, _type, told = _login(new_player, "Kbkcloaked")
-    room = instance.rooms[instance.instances_by_room[3058][0]].name
+    room = instance.rooms[instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]].name
     assert "You have no unread notes.\n" in told and "You cloak your presence.\n" in told
     assert told.index("You have no unread notes.\n") < told.index("You cloak your presence.\n") < told.index(room)
     assert told.count("You have no unread notes.\n") == 1

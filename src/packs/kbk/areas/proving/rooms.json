@@ -1,0 +1,292 @@
+[
+ {
+  "vnum": 29000,
+  "name": "The Proving Grounds",
+  "description": "This is a plain hall of grey stone. An immortal brings the fighters here, to see\nwhat each class can do. The master by the wall trains all who ask. The rings\nbegin to the east, with the weakest opponent first and five levels more in\neach after it. The dueling ring is south, and the infirmary is north.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "north": {
+    "to": 29061
+   },
+   "east": {
+    "to": 29001
+   },
+   "south": {
+    "to": 29060
+   }
+  }
+ },
+ {
+  "vnum": 29001,
+  "name": "The Ring of Level 1",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 1.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29000
+   },
+   "east": {
+    "to": 29005
+   }
+  }
+ },
+ {
+  "vnum": 29005,
+  "name": "The Ring of Level 5",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 5.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29001
+   },
+   "east": {
+    "to": 29010
+   }
+  }
+ },
+ {
+  "vnum": 29010,
+  "name": "The Ring of Level 10",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 10.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29005
+   },
+   "east": {
+    "to": 29015
+   }
+  }
+ },
+ {
+  "vnum": 29015,
+  "name": "The Ring of Level 15",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 15.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29010
+   },
+   "east": {
+    "to": 29020
+   }
+  }
+ },
+ {
+  "vnum": 29020,
+  "name": "The Ring of Level 20",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 20.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29015
+   },
+   "east": {
+    "to": 29025
+   }
+  }
+ },
+ {
+  "vnum": 29025,
+  "name": "The Ring of Level 25",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 25.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29020
+   },
+   "east": {
+    "to": 29030
+   }
+  }
+ },
+ {
+  "vnum": 29030,
+  "name": "The Ring of Level 30",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 30.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29025
+   },
+   "east": {
+    "to": 29035
+   }
+  }
+ },
+ {
+  "vnum": 29035,
+  "name": "The Ring of Level 35",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 35.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29030
+   },
+   "east": {
+    "to": 29040
+   }
+  }
+ },
+ {
+  "vnum": 29040,
+  "name": "The Ring of Level 40",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 40.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29035
+   },
+   "east": {
+    "to": 29045
+   }
+  }
+ },
+ {
+  "vnum": 29045,
+  "name": "The Ring of Level 45",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 45.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29040
+   },
+   "east": {
+    "to": 29050
+   }
+  }
+ },
+ {
+  "vnum": 29050,
+  "name": "The Ring of Level 50",
+  "description": "Sand covers the floor of this ring. A number is cut in the wall: 50.\nThe sparring partner here is as strong as a common creature of that level.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "west": {
+    "to": 29045
+   }
+  }
+ },
+ {
+  "vnum": 29060,
+  "name": "The Dueling Ring",
+  "description": "A low rope runs around this wide ring. Here two fighters of one level find out\nwhich of them is better.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "exits": {
+   "north": {
+    "to": 29000
+   }
+  }
+ },
+ {
+  "vnum": 29061,
+  "name": "The Infirmary",
+  "description": "Clean beds stand along the walls, and wounds close quickly here.\n",
+  "sector_type": 0,
+  "room_flags": [
+   "no_mob",
+   "indoors",
+   "gods_only",
+   "no_gate",
+   "no_summon"
+  ],
+  "heal_rate": 1000,
+  "mana_rate": 1000,
+  "exits": {
+   "south": {
+    "to": 29000
+   }
+  }
+ }
+]

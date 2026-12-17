@@ -6,7 +6,7 @@ import os
 import pytest
 from helpers import _room, run, spawn_item, spawn_mob
 
-from rom24 import api, comm, const, handler_game, handler_pc, instance, interp, merc, nanny, settings
+from rom24 import api, comm, const, handler_game, handler_pc, hooks, instance, interp, merc, nanny, settings
 from rom24.flags import ActFlag, AffectFlag, CommFlag, OffFlag, PlrFlag, WizFlag
 
 SWORD, CITYGUARD, TROPHY = 3022, 3060, 26010
@@ -510,44 +510,25 @@ def test_sockets_line_at_level_60(players, said, monkeypatch):
     assert run(imm, "sockets nobody") == "No one by that name is connected.\n"
 
 
-def test_outfit_dresses_any_level_and_waits_80_hours(players, said):
-    ch = players("Outfitter", level=45)  # the engine's wear asks for the newbie armor's level (see do_outfit)
+def test_outfit_is_stocks(players, said):
+    """KBK's newbie gear is of level 45: some 17 more damage to a blow of a
+    level 1 character. Those start here now, so they get the school's gear."""
+    ch = players("Outfitter", level=1)
     run(ch, "outfit")
-    out = said(ch)
-    assert out.startswith("You wear a rusted newbie breastplate on your torso.\n")
-    assert out.endswith(
-        "You have been equipped by the gods.\n"
-        "You may buy weapons and instruments one south and one up from the recall pit in Midgaard.\n"
-    )
-    assert ch.get_eq("body").vnum == 1210
-    assert ch.get_eq("collar").vnum == 1213
-    assert ch.get_eq("off_hand").vnum == 1220
-    carried = sorted(instance.items[i].vnum for i in ch.inventory if instance.items[i].equipped_to is None)
-    assert carried == [1205, 1222]
-    paf = next(paf for paf in ch.affected if paf.type == "outfit")
-    assert paf.duration == 80 and paf.bitvector == AffectFlag.INFRARED
-    assert kstate().affect(paf).affect_list_msg == "grants newbie gear"
-    assert kstate().affect(paf).aftype == kstate().AFT_SKILL
-    assert run(ch, "outfit") == "You cannot yet reequip yourself.\n"
+    assert said(ch).endswith("You have been equipped by Mota.\n")
+    worn = [instance.items[i] for i in ch.inventory if instance.items[i].equipped_to]
+    assert len(worn) == 4 and all(item.level <= 1 for item in worn)
+    old = players("Outfitold", level=6)
+    assert run(old, "outfit") == "Find it yourself!\n"
 
 
-def test_advance_down_starts_again_with_kbks_numbers(players, said):
-    imm = players("Advimm", level=60)
-    bob = players("Advbob", level=20)
-    bob.practice = bob.train = 7
-    bob.trust = 0
-    run(imm, "advance Advbob 5")
-    assert said(imm) == "You lower their level!\n"
-    told = said(bob)
-    assert told.startswith("**** OOOOHHHHHHHHHH  NNNNOOOO ****\n") and told.endswith("You are now level 5.\n")
-    assert bob.level == 5 and bob.perm_hit >= 10
-    assert kstate().char(bob).exp_total == 1
-    per_level = api.pack_module("kbk/hooks/experience.py").per_level("human", "warrior", 5)
-    assert bob.exp == per_level * 5
-    run(imm, "advance Advbob 7")
-    assert said(imm) == "You raise their level!\n"
-    assert said(bob).startswith("**** OOOOHHHHHHHHHH  YYYYEEEESSS ****\n")
-    assert run(imm, "advance Advbob 61") == "Level must be 1 to 60.\n"
+def test_advance_gives_each_level_its_gains(players, said):
+    """Stock's command: KBK's gave a title for each level and nothing more."""
+    imm, bob = players("Advimm", level=60), players("Advbob", level=1)
+    bob.max_hit, bob.practice, bob.train = 20, 5, 3
+    run(imm, "advance Advbob 11")
+    assert bob.level == 11 and bob.exp == hooks.exp_for_level(bob, 11)
+    assert bob.max_hit >= 20 + 10 * 7 and bob.practice > 5 and bob.train == 13
 
 
 def test_afk_is_for_immortals_and_tells_wiznet(players, said):

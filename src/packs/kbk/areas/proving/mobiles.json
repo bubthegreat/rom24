@@ -1,0 +1,903 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29000,
+  "name": "master proving",
+  "short_descr": "the proving master",
+  "long_descr": "The proving master waits by the wall for someone to train.\n",
+  "description": "The master has seen every class win, and every class lose.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 60,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign",
+   "train",
+   "practice",
+   "gain",
+   "nopurge"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   8999
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   4,
+   10,
+   40
+  ],
+  "dam_type": 7,
+  "armor": [
+   -300,
+   -300,
+   -300,
+   -300
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none",
+  "imm_flags": [
+   "summon",
+   "charm",
+   "magic",
+   "weapon"
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29001,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 1 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 1,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   16
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   1,
+   4,
+   0
+  ],
+  "dam_type": 7,
+  "armor": [
+   80,
+   80,
+   80,
+   100
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29005,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 5 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 5,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   66
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   1,
+   6,
+   1
+  ],
+  "dam_type": 7,
+  "armor": [
+   50,
+   50,
+   50,
+   90
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29010,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 10 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 10,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   128
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   2,
+   4,
+   2
+  ],
+  "dam_type": 7,
+  "armor": [
+   10,
+   10,
+   10,
+   80
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29015,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 15 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 15,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   222
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   2,
+   6,
+   4
+  ],
+  "dam_type": 7,
+  "armor": [
+   -20,
+   -20,
+   -20,
+   60
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29020,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 20 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 20,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   347
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   2,
+   7,
+   6
+  ],
+  "dam_type": 7,
+  "armor": [
+   -40,
+   -40,
+   -40,
+   50
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29025,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 25 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 25,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge",
+   "parry"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   576
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   3,
+   6,
+   8
+  ],
+  "dam_type": 7,
+  "armor": [
+   -60,
+   -60,
+   -60,
+   25
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29030,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 30 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 30,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge",
+   "parry"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   891
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   3,
+   8,
+   10
+  ],
+  "dam_type": 7,
+  "armor": [
+   -90,
+   -90,
+   -90,
+   -45
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29035,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 35 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 35,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge",
+   "parry"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   1354
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   3,
+   9,
+   13
+  ],
+  "dam_type": 7,
+  "armor": [
+   -110,
+   -110,
+   -110,
+   -60
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29040,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 40 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 40,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge",
+   "parry"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   1931
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   4,
+   8,
+   14
+  ],
+  "dam_type": 7,
+  "armor": [
+   -130,
+   -130,
+   -130,
+   -100
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29045,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 45 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 45,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge",
+   "parry"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   3136
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   4,
+   9,
+   17
+  ],
+  "dam_type": 7,
+  "armor": [
+   -150,
+   -150,
+   -150,
+   -100
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29050,
+  "name": "partner sparring",
+  "short_descr": "a sparring partner",
+  "long_descr": "A sparring partner of level 50 stands ready in the ring.\n",
+  "description": "The sparring partner has no tricks, only the strength of its level.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 50,
+  "act": [
+   "npc",
+   "sentinel",
+   "stay_area",
+   "noalign"
+  ],
+  "off_flags": [
+   "dodge",
+   "parry"
+  ],
+  "form": [
+   "edible",
+   "sentient",
+   "biped",
+   "mammal"
+  ],
+  "parts": [
+   "head",
+   "arms",
+   "legs",
+   "heart",
+   "brains",
+   "guts",
+   "hands",
+   "feet",
+   "fingers",
+   "ear",
+   "eye"
+  ],
+  "hit_dice": [
+   1,
+   1,
+   4774
+  ],
+  "mana_dice": [
+   1,
+   1,
+   99
+  ],
+  "dam_dice": [
+   4,
+   10,
+   22
+  ],
+  "dam_type": 7,
+  "armor": [
+   -200,
+   -200,
+   -200,
+   -160
+  ],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ }
+]

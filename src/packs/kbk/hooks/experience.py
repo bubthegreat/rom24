@@ -1,10 +1,14 @@
-"""What a kill gives, a death takes and a level costs in KBK (fight.c, skills.c)."""
+"""What a kill gives and a death takes in KBK (fight.c).
+
+What a level costs and gives is stock's (owner's order, 2026-12-17). In KBK
+everyone began at level 51, so its own price (skills.c exp_per_level) was
+never paid, and its advance_level gave a title and nothing more."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from rom24 import api, const, game_utils, instance
+from rom24 import api, game_utils, instance
 
 if TYPE_CHECKING:
     from rom24.handler_pc import Pc
@@ -53,25 +57,3 @@ def exp_for_kill(ch: Pc, victim: Living, group_levels: int, members: int) -> int
 def exp_change_at_death(victim: Pc) -> int:
     """A death takes no experience in KBK."""
     return 0
-
-
-def per_level(race: str, guild: str, level: int) -> int:
-    """KBK skills.c exp_per_level 411-421: 1500 and the race's and the
-    class's xpadd (race_table.json, guild_table.json), 8% more for each level
-    past the first (C's double). A race or class that is not KBK's adds none."""
-    epl = getattr(const.race_table.get(race), "xpadd", 0) + getattr(const.guild_table.get(guild), "xpadd", 0) + 1500
-    return int(epl + (level - 1) * epl * 0.08)
-
-
-@api.hook(api.hooks.exp_for_level)
-def exp_for_level(ch: Pc, level: int) -> int:
-    """KBK update.c gain_exp 105-106: one at level L goes up at
-    exp_per_level(L) * L."""
-    guild = ch.guild.name if ch.guild else ""
-    return per_level(ch.race.name, guild, level - 1) * (level - 1)
-
-
-@api.hook(api.hooks.lowest_exp)
-def lowest_exp(ch: Pc) -> int:
-    """KBK update.c gain_exp 92-119 has no floor: as low as a C int goes."""
-    return -(2**31)

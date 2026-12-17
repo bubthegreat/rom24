@@ -275,15 +275,6 @@ def gain_quest_credits(ch: Living, gain: int) -> None:
     cast("Pc", ch).save(force=True)
 
 
-def advance_level(ch: Pc, hide: bool) -> None:
-    """KBK update.c advance_level 66-77: the hour of the level and the title
-    of the class. A level gives no hit points, mana, moves, practices or
-    trains in KBK."""
-    ch.last_level = game_utils.c_div(ch.played + int(merc.current_time - ch.logon), 3600)
-    titles = ch.guild.titles  # ty: ignore[missing-union-attribute] a player has a class, as in update.advance_level
-    game_utils.set_title(ch, "the %s" % titles[ch.level][1 if ch.sex == merc.SEX_FEMALE else 0])
-
-
 def update_race_aff(ch: Living) -> None:
     """KBK update.c updateRaceAff 2410-2432: what a race always has, set
     again each tick."""

@@ -82,6 +82,7 @@
     - The immortal tools `apickle`, `debug`, `freset`, `mfind`, `mload`, `mset`, `mstat`, `ofind`, `oload`, `omni` (with PLR_OMNI; item 7), `oset`, `ostat`, `reload`, `rstat`, `slookup`, `sset`, `tabledump` and `tableload`.
     - The mortal commands `scan` (stock ships do_scan but left it out of cmd_table), `term` and `authenticator`.
     - The connection greeting art.
+    - The MOTD line "Now running in Python, ported from the original C code." (owner's order, 2026-12-17). Every other MOTD line is stock's.
   - *Area progs:* the demo progs on the stock Midgaard wizard (3000) are removed. The prog hooks stay as extension points, and they draw no random number while no prog is registered (item 4).
   - *Telnet GA:* sent as stock does it: after the prompt in process_output, only for COMM_TELNET_GA (item 26).
   - *Hosts are IP addresses:* the port shows a connection's host as the client's IP address and does no reverse DNS lookup (stock new_descriptor's blocking gethostbyaddr would stall the game loop), so sites, wiznet and users lines name the IP (ruled 2026-10-13, Task 11).

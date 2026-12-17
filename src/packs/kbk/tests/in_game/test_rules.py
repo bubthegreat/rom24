@@ -5,7 +5,7 @@ import sys
 import pytest
 from helpers import run, spawn_item, spawn_mob
 
-from rom24 import fight, hooks, merc
+from rom24 import api, fight, hooks, merc
 
 CITYGUARD, SWORD = 3060, 3022
 
@@ -62,19 +62,13 @@ def test_rings_count_once(booted_world):
     assert [hooks.armor_times(slot) for slot in ("left_finger", "right_finger", "body", "main_hand")] == [1, 1, 3, 0]
 
 
-def test_what_a_level_costs(booted_world):
-    experience = pack_module("experience")
-    assert experience.per_level("dwarf", "necromancer", 1) == 1850
-    assert experience.per_level("human", "warrior", 51) == 7500
-    assert experience.per_level("elf", "paladin", 10) == int(2400 + 9 * 2400 * 0.08)
-    assert experience.per_level("giant", "mage", 1) == 1500  # neither is KBK's: no more
-
-
-def test_the_experience_of_each_level(players):
-    experience = pack_module("experience")
+def test_a_level_costs_what_it_costs_in_stock(players):
+    """Owner's order, 2026-12-17. KBK's price (skills.c exp_per_level: 1500,
+    the race's and the class's, 8% more a level, times the level) was never
+    paid: everyone began at 51. It asks some 6000 kills of one's own level."""
     ch = players("Rulelevel", race="dwarf", guild="necromancer", level=10)
-    assert hooks.exp_for_level(ch, 1) == 0
-    assert hooks.exp_for_level(ch, 11) == experience.per_level("dwarf", "necromancer", 10) * 10
+    assert [hooks.exp_for_level(ch, level) for level in (1, 2, 11, 51)] == [1000, 2000, 11000, 51000]
+    assert hooks.lowest_exp(ch) == 1000
     ch.exp = hooks.exp_for_level(ch, 11) - 1
     assert "(1 exp to level)" in run(ch, "worth")
 
@@ -100,6 +94,30 @@ def test_damage_takes_the_cut(players):
     fight.damage(ch, mob, 30, merc.TYPE_HIT, merc.DAM_SLASH, False)
     # 30 less a tenth is 27; KBK's dam_mod of 100 then takes 27 * 100 / 100.01.
     assert mob.hit == 5000 - 26
+    mob.extract(True)
+
+
+def test_the_weakest_blow_hurts(players, monkeypatch):
+    """Not KBK's: each of its cuts drops a fraction, and a blow of 1 to 3 came
+    to nothing. A level 1 thief's dagger could not kill a level 1 mob, whose
+    blows did nothing too. What the victim is immune to still does nothing."""
+    from rom24.flags import ImmFlag
+
+    lib = api.pack_module("kbk/lib/fight.py")
+    monkeypatch.setattr(lib, "defended", lambda *blow: False)
+    ch = players("Ruleweak", level=1)
+    mob = spawn_mob(CITYGUARD, ch.in_room)
+    for giver, taker in ((ch, mob), (mob, ch)):
+        taker.hit = taker.max_hit = 1000
+        for meant in (1, 2, 3):
+            before = taker.hit
+            fight.damage(giver, taker, meant, merc.TYPE_HIT, merc.DAM_SLASH, False)
+            assert before - taker.hit == max(1, meant - 2), meant
+    before = mob.hit
+    fight.damage(ch, mob, 0, merc.TYPE_HIT, merc.DAM_SLASH, False)
+    mob.imm_flags |= ImmFlag.WEAPON
+    fight.damage(ch, mob, 3, merc.TYPE_HIT, merc.DAM_SLASH, False)
+    assert mob.hit == before
     mob.extract(True)
 
 
@@ -134,10 +152,11 @@ def test_a_weapon_that_cannot_be_disarmed_stays(players):
     assert ch.slots.main_hand is sword
 
 
-def test_experience_has_no_floor(players):
+def test_experience_has_stocks_floor(players):
+    """Stock update.c gain_exp: never under the start of level 1."""
     from rom24 import update
 
     ch = players("Rulefloor", level=10)
     ch.exp = 100
     update.gain_exp(ch, -1000)
-    assert ch.exp == -900
+    assert ch.exp == 1000

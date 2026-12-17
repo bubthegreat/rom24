@@ -122,7 +122,6 @@ WEAPONS = (
     ("staff", 3718, "staff"),
     ("hand to hand", 3702, "sword"),
 )
-TEMPLE_NEWBIE = 3058  # KBK merc.h 1775: where a new character starts
 
 
 # KBK comm.c 2682 check_parse_name: names a player may not take (is_name).

@@ -52,7 +52,7 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 
 | Part | From KBK |
 | --- | --- |
-| `areas/` | All 97 of KBK's areas: the 87 of its area.lst, and the ten `.are` files it leaves out (air, astral, catacomb, drow, marsh, moria, newcity, nirvana, pyramid, sewer), with its helps and socials. `social2.are` is not converted: it is a copy of `social.are`. Newcity is one room with no name and no exits, so only an immortal's `goto` reaches it. Made by the converter: do not edit by hand while KBK's `.are` file is the source. |
+| `areas/` | All 97 of KBK's areas: the 87 of its area.lst, and the ten `.are` files it leaves out (air, astral, catacomb, drow, marsh, moria, newcity, nirvana, pyramid, sewer), with its helps and socials. `social2.are` is not converted: it is a copy of `social.are`. Newcity is one room with no name and no exits, so only an immortal's `goto` reaches it. Made by the converter: do not edit by hand while KBK's `.are` file is the source. `proving/` is the pack's own, not KBK's. |
 | `tools/area_fixes.json` | What the pack takes beyond KBK's files: the ten areas it adds, the exits that join them to the world, and the exits it mends, each with the evidence. Where KBK's side of a joint is free it is stock's: air up from Temple Square (3005, flying), astral up from air (1036), the sewers under the Dump (3030) and the guilds' wells, the trail around Midgaard (3052, 3053), the pyramid east of the nomads' tent (5057), the catacombs under the dwarves (6524, 6527). The pack chose three: marsh south of Sywilm's muddy path (26128), Nirvana up from the Astral Plane (7747), and Moria's hills, which lead on to the dwarven kingdom, up from the plains (3500). The converter applies it. |
 | `lib/` | The pack's shared code: each rule of KBK's C that more than one file needs, once. "Where a rule is" below names the files. |
 | `flags/`, `sections/` | The flags only KBK has, and what KBK keeps on a thing that stock does not (`thing.packs["kbk"]`): every field of KBK's `char_data` and `pc_data` that stock lacks, and of its `affect_data` (aftype, name, owner, message). A flag or a field that KBK's own code never reads is only kept and shown: the flags attack_evil, attack_good (a mob's) and current (an exit's), and the fields style, styles and forms. |
@@ -62,7 +62,7 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | `races/races.py` | What a KBK race and class hold that stock's do not (alignment, xpadd, the classes a race may take, ctype); the stat limits; the lich. In creation a race offers only its classes, and the alignment follows KBK (comm.c). |
 | `hooks/combat.py` | All damage is KBK's `damage_newer`, every round KBK's `multi_hit` or `mob_hit` (the engine's decisions `deal_damage` and `round_of_blows`); KBK's affect locations 27-31 (of a spell, or of a worn thing: the converter keeps them among an object's affects); regeneration at each round. |
 | `hooks/info.py` | KBK's `score` and `affects`. |
-| `hooks/creation.py`, `lib/creation_helpers.py` | KBK's creation and login (comm.c nanny): its rules for a name (3 to 12 letters, made small after the first, the "Double newbie alert") and a password (4 letters), then the race, sex, class, stats (the race's most), alignment, ethos, cabal and hometown; no customization and no weapon to pick. A new character is a newbie at level 51 in the newbie temple (3058), with 5000 gold and no gear. Each login gives the class's basics and the race's skills, takes cabal items (and limited ones under level 10), cloaks one who was cloaked, and the cabal's guardian greets one of its own. KBK's log of logins (`traffic.sqlite3` in the system folder, which `ltrack` searches) has each new character, login and quit; a player's last five sites are its `sitetrack`. On the engine's decisions `legal_name`, `password_too_short`, `creation_begins`, `welcome` and `first_login`, and the events `wrong_password`, `logged_in` and `logged_out`. The log and the immortals hear KBK's words at a login and a reconnect, with its multi-character check (`tell_login`, `tell_reconnect`); a reconnect turns the telnet go-ahead on again. A lost link saves the player and tells only the immortals of its trust when it last fought another player; its room hears nothing (`tell_link_lost`); one's unread notes and its cloak come before its room (`unread_before_room`, `entering`); a dead one's name is denied access (`name_denied`, `hooks/ghosts.py`). |
+| `hooks/creation.py`, `lib/creation_helpers.py` | KBK's creation and login (comm.c nanny): its rules for a name (3 to 12 letters, made small after the first, the "Double newbie alert") and a password (4 letters), then the race, sex, class, stats (the race's most), alignment, ethos, cabal and hometown; no customization and no weapon to pick. A new character is a newbie and starts as in stock: level 1 in the mud school, with its gear (KBK: level 51, with 2000 hit points and 5000 gold). Each login gives the class's basics and the race's skills, takes cabal items (and limited ones under level 10), cloaks one who was cloaked, and the cabal's guardian greets one of its own. KBK's log of logins (`traffic.sqlite3` in the system folder, which `ltrack` searches) has each new character, login and quit; a player's last five sites are its `sitetrack`. On the engine's decisions `legal_name`, `password_too_short`, `creation_begins`, `welcome` and `first_login`, and the events `wrong_password`, `logged_in` and `logged_out`. The log and the immortals hear KBK's words at a login and a reconnect, with its multi-character check (`tell_login`, `tell_reconnect`); a reconnect turns the telnet go-ahead on again. A lost link saves the player and tells only the immortals of its trust when it last fought another player; its room hears nothing (`tell_link_lost`); one's unread notes and its cloak come before its room (`unread_before_room`, `entering`); a dead one's name is denied access (`name_denied`, `hooks/ghosts.py`). |
 | `hooks/looks.py` | How KBK shows a thing, a character and a room (act_info.c): its marks, lines, words of health and of two worn places, and what a cloak, a disguise or a globe of darkness hides. With these answers `look`, `read`, `inventory` and `equipment` are stock's commands, and every stock list has KBK's marks. `name_seen` is KBK's PERS: "a cloaked figure", "An Immortal". |
 | `hooks/speech.py` | KBK's talk (act_comm.c): what stops one's mouth (`lib/extra_helpers.py` `mouth_stopped`), garble, the deafened, who cannot hear, and who is told the name behind a cloak. With these answers `say`, `reply`, `yell`, `emote`, `pmote` and `gtell` are stock's commands. `auction`, `question` and `answer` are rows of `api.channel`, heard in the area only (`commands/cmds_info_comm.py`). |
 | `commands/` | KBK's commands: `cmds_info_*` (glance, who, tell, the channels, settings, bank, healer...) and `cmds_world_*` (objects, movement, skills lists...). |
@@ -70,7 +70,7 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | `spells/` | The spells that only KBK has, and those that do something else than stock's. |
 | `commands/skills_fight_*.py`, `hooks/skills_fight_death.py` | KBK's fight skills of fight.c and morefight.c (bash, trip, murder, kick, berserk, rescue, disarm, flee, backstab, lunge, cleave, blitz, swordplay, ...), and KBK's death (raw_kill_new) on the engine's: what may stop it, the followers that go with the dead, the return at recall, quest credits. Their small shared parts are `lib/skills_fight_helpers.py`. |
 | `hooks/sys_fight.py`, `lib/sys_fight.py` | KBK's rules of a fight and a death (fight.c): who may attack whom (is_safe, is_safe_spell), who joins (check_assist), set_fighting, check_killer, group_gain (8 levels from the leader, a mob's quest credits), KBK's corpse (which keeps whom it was, and leaves a brand on the dead) and death cry, the arena's death, what is strapped on the dead (do_strap), the winner of a duel sent home, the short ghost of 8 ticks after a death (`Player.ghost_timer`), the log of player kills (`pktrack`), the unholy bless and the lich's elixir. |
-| `hooks/experience.py` | What a kill gives, and what a level costs: 1500 and the race's and the class's xpadd, 8% more each level. A death takes no experience, and experience has no floor. |
+| `hooks/experience.py` | What a kill gives. A death takes no experience. What a level costs and gives is stock's (see "Leveling and balance"). |
 | `hooks/armor.py` | Armor cuts damage, 1% for each 75 points and toward 100% past 75%; as in KBK's C, only the armor against magic counts. A blow does not miss by a roll; a ring counts once. |
 | `hooks/weight.py` | What one may carry and the heaviest weapon one may wield, by KBK's tables; a weapon grown too heavy goes back among what one carries. |
 | `hooks/liveplay_weight.py` | What coins weigh, as in KBK: a pound for each 300 gold, in a purse, on the ground and in a corpse (the engine's `carried_weight` and `money_weight`). |
@@ -84,6 +84,34 @@ uv run --no-sync python tools/play_check.py kbk --keep --verbose # keep the tran
 | `hooks/sys_handler.py` (`command_refusal`) | What an affect keeps one from typing (interp.c): timestop, the power word's stun, hold person, resurrect, a snare, and forget three times in four. Asked before `hooks/commands.py`. |
 | `lib/cabals_helpers.py`, `*/cabals*.py` | KBK's cabals: the tables (tables.c), the one lookup of a cabal (`of`), a cabal's lost power (`cabal_down`), `induct`, the cabal channel `cb`, the powers and spells of morecabal.c, the bounties (bounty.c) and the quest store (queststore.c) with its sets' bonuses (on the engine's `put_on` and `taken_off`). Where the cabal items are is saved (`citems.txt` in the system folder) and the boot puts them back. A ghost leaves its cabal and has no part in one (`hooks/cabals.py`). |
 | `hooks/progs_named.py` | Tells the load report which progs KBK names and nobody has written here. |
+
+## Leveling and balance
+
+Everyone in KBK began at level 51, so its rules for lower levels were never
+used. Here one starts at level 1. The pack leaves these to stock: the first
+login, what a level costs and gives, `outfit`, `advance`, and who may enter the
+mud school. It keeps KBK's fast learning (`check_improve`, some nine times
+stock's) and its `practice`, which needs no teacher and has `practice all`.
+Anyone of level 10 and under may `recall`. `who group` shows whom one may
+group with.
+
+`areas/proving` is for measuring. It has a ring for each of 11 levels, with one
+plain mob that is as strong as KBK's mobs of that level, a dueling ring, a
+trainer and an infirmary. No exit leads there: an immortal comes with
+`goto 29000`, and brings players with `transfer`.
+
+`tools/balance.py` makes each class, levels it up, dresses it in plain gear, and
+fights in those rings. It tells which class cannot survive, level up or compete
+at which level. The limits are at the top of the file.
+
+```
+uv run --no-sync python src/packs/kbk/tools/balance.py                             # all classes and levels
+uv run --no-sync python src/packs/kbk/tools/balance.py --levels 10,20 --duels 0    # quicker: no duels
+uv run --no-sync python src/packs/kbk/tools/balance.py --json numbers.json         # every number, to compare
+```
+
+Run it before and after a change to a class. Its docstring says what it does not
+measure (blindness, curses, pets, wits).
 
 ## Shared code (`lib/`)
 
