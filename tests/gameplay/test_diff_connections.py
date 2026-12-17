@@ -16,6 +16,7 @@ nanny.CharDummy there, and do_sockets skipped can_see for it. The sweep
 showed it: the port listed such a connection in a dark room, and drew no
 sneak roll (an RNG TRACE hunk).
 """
+
 import gc
 import json
 import os

@@ -15,22 +15,80 @@ DAM_MOD, SIZE = 28, 31  # KBK APPLY_DAM_MOD, APPLY_SIZE
 AFT_SPELL, AFT_MALADY, AFT_COMMUNE, AFT_INVIS = 0, 3, 4, 5
 FILES = {
     "spells_more_1.py": (
-        "self immolation", "shield of bubbles", "shield of flames", "shield of frost", "shield of lightning",
-        "shield of wind", "shield of dust", "hydrolic ram", "spontanious combustion", "shockwave", "static charge",
-        "flicker", "smoke", "nullify sound", "displacement", "detect illusion",
-        "hellfire", "pyrotechnics", "ball lightning", "fatigue", "rot", "psionic blast", "haunting",
+        "self immolation",
+        "shield of bubbles",
+        "shield of flames",
+        "shield of frost",
+        "shield of lightning",
+        "shield of wind",
+        "shield of dust",
+        "hydrolic ram",
+        "spontanious combustion",
+        "shockwave",
+        "static charge",
+        "flicker",
+        "smoke",
+        "nullify sound",
+        "displacement",
+        "detect illusion",
+        "hellfire",
+        "pyrotechnics",
+        "ball lightning",
+        "fatigue",
+        "rot",
+        "psionic blast",
+        "haunting",
     ),
     "spells_more_2.py": (
-        "cleanse", "cure deafness", "remove paralysis", "awaken", "resist heat", "resist cold", "resist lightning",
-        "resist mental", "resist acid", "resist negative", "resist paralysis", "resist weapon", "strength of faith",
-        "group teleport", "duo dimension", "fumble", "knock", "protection", "prismatic spray", "spire of flames",
-        "worldbind", "icy shards", "sunray", "conjure fire elemental", "enlarge", "reduce", "soften",
+        "cleanse",
+        "cure deafness",
+        "remove paralysis",
+        "awaken",
+        "resist heat",
+        "resist cold",
+        "resist lightning",
+        "resist mental",
+        "resist acid",
+        "resist negative",
+        "resist paralysis",
+        "resist weapon",
+        "strength of faith",
+        "group teleport",
+        "duo dimension",
+        "fumble",
+        "knock",
+        "protection",
+        "prismatic spray",
+        "spire of flames",
+        "worldbind",
+        "icy shards",
+        "sunray",
+        "conjure fire elemental",
+        "enlarge",
+        "reduce",
+        "soften",
     ),
     "spells_more_3.py": (
-        "shield of purity", "shield of redemption", "shield of justice", "shield of truth", "water breathing",
-        "mana disruption", "mana shield", "doublecast", "group sanctuary", "group recall", "group gate",
-        "coalesce resistance", "bulwark of blades", "resurrect", "divine transferrance", "bastion of elements",
-        "maelstrom", "shatter armor", "vorpal bolt", "ward of magnetism",
+        "shield of purity",
+        "shield of redemption",
+        "shield of justice",
+        "shield of truth",
+        "water breathing",
+        "mana disruption",
+        "mana shield",
+        "doublecast",
+        "group sanctuary",
+        "group recall",
+        "group gate",
+        "coalesce resistance",
+        "bulwark of blades",
+        "resurrect",
+        "divine transferrance",
+        "bastion of elements",
+        "maelstrom",
+        "shatter armor",
+        "vorpal bolt",
+        "ward of magnetism",
     ),
     "spells_more_commune.py": ("healing sleep", "righteousness", "blade barrier"),
 }
@@ -51,8 +109,12 @@ def blows(monkeypatch):
     kbk_fight = registry.module_of("kbk/lib/fight.py")
     seen = []
     monkeypatch.setattr(kbk_fight, "damage", lambda c, v, dam, dt, kind, show=True: seen.append((v, dam, dt, kind)))
-    monkeypatch.setattr(kbk_fight, "damage_new", lambda c, v, dam, dt, kind, *rest: seen.append((v, dam, rest[-1], kind)))
-    monkeypatch.setattr(kbk_fight, "damage_newer", lambda c, v, dam, dt, kind, *rest: seen.append((v, dam, rest[4], kind)))
+    monkeypatch.setattr(
+        kbk_fight, "damage_new", lambda c, v, dam, dt, kind, *rest: seen.append((v, dam, rest[-1], kind))
+    )
+    monkeypatch.setattr(
+        kbk_fight, "damage_newer", lambda c, v, dam, dt, kind, *rest: seen.append((v, dam, rest[4], kind))
+    )
     return seen
 
 
@@ -189,9 +251,14 @@ def test_flicker_to_a_room_of_the_same_area(players, monkeypatch, said):
     here = ch.in_room
     unwelcome = RoomFlag.PRIVATE | RoomFlag.NO_RECALL | RoomFlag.SOLITARY
     there = next(
-        room for room in instance.rooms.values()
-        if room.area == here.area and room is not here and not room.room_flags & unwelcome and room.vnum != 1212
-        and ch.can_see_room(room) and room.vnum not in guild_rooms()
+        room
+        for room in instance.rooms.values()
+        if room.area == here.area
+        and room is not here
+        and not room.room_flags & unwelcome
+        and room.vnum != 1212
+        and ch.can_see_room(room)
+        and room.vnum not in guild_rooms()
     )
     pin_range(monkeypatch, lambda low, high: 1 if (low, high) == (1, 100) else there.vnum)
     cast_on("flicker", ch, ch)
@@ -449,7 +516,10 @@ def test_cleanse_cures_poison(players, monkeypatch, said):
 
 @pytest.mark.parametrize(
     "name, malady, back",
-    [("cure deafness", "deafen", "Your hearing returns!"), ("remove paralysis", "hold person", "The feeling in your body returns!")],
+    [
+        ("cure deafness", "deafen", "Your hearing returns!"),
+        ("remove paralysis", "hold person", "The feeling in your body returns!"),
+    ],
 )
 def test_dispelling_cures(players, monkeypatch, said, name, malady, back):
     ch = players("Smcure", guild="healer")
@@ -756,7 +826,8 @@ def test_group_gate(players, monkeypatch, said):
     far.act &= ~PlrFlag.NOSUMMON
     here = ch.in_room
     temple = next(
-        room for room in instance.rooms.values()
+        room
+        for room in instance.rooms.values()
         if room is not here and not room.room_flags and not room.packs["kbk"].cabal and room.vnum not in guild_rooms()
     )
     far.in_room.get(far)
@@ -788,7 +859,11 @@ def test_divine_transferrance(players, said):
     other = players("Smbonded")
     cast_on("divine transferrance", ch, other)
     (given,) = mine(other, "divine transferrer")
-    assert (given.duration, given.packs["kbk"].owner_name, given.packs["kbk"].name) == (5, "Smbond", "divine transferrance")
+    assert (given.duration, given.packs["kbk"].owner_name, given.packs["kbk"].name) == (
+        5,
+        "Smbond",
+        "divine transferrance",
+    )
     assert mine(ch, "divine transferree")[0].packs["kbk"].owner_name == "Smbonded"
     assert mine(ch, "divine transferrance timer")[0].duration == 10
     cast_on("divine transferrance", ch, other)
@@ -836,7 +911,8 @@ def test_hurricane_blows_out_the_others(players, monkeypatch, said):
     seen = blows(monkeypatch)
     here = ch.in_room
     door = next(
-        door for door, ex in enumerate(here.exit)
+        door
+        for door, ex in enumerate(here.exit)
         if ex is not None and ex.to_room and not ex.exit_info & ExitFlag.CLOSED and other.can_see_room(ex.to_room)
     )
     pin_range(monkeypatch, lambda low, high: door if (low, high) == (0, 5) else low)

@@ -6,6 +6,7 @@ night stayed frozen and shop opening hours stuck at whatever the boot hour
 was. These tests drive ``weather_update`` directly to pin its behavior
 against stock ``update.c``.
 """
+
 import pytest
 from helpers import _room, make_pc, run, spawn_mob
 

@@ -6,6 +6,7 @@ Each test below pins one backlog item from
 docs/superpowers/plans/2026-10-09-parity-wave-4-backlog.md: 1, 4, 6, 10, 15,
 19 and 24.
 """
+
 from helpers import _room, corpse_in_room, make_pc, run, spawn_item, spawn_mob
 
 from rom24 import instance, merc, prog_triggers, settings
@@ -113,9 +114,7 @@ def test_bare_look_at_a_container_shows_its_description_by_default(booted_world,
         _gone(pc)
 
 
-def test_bare_look_at_a_container_lists_contents_when_the_toggle_is_on(
-    booted_world, discord, monkeypatch
-):
+def test_bare_look_at_a_container_lists_contents_when_the_toggle_is_on(booted_world, discord, monkeypatch):
     monkeypatch.setattr(settings, "LOOK_CONTAINER_SHOWS_CONTENTS", True)
     pc = make_pc(name="Lookon", level=merc.MAX_LEVEL, room_vnum=ROOM)
     room = pc.in_room
@@ -151,9 +150,7 @@ def test_remove_all_is_not_a_keyword_by_default(booted_world, discord):
         _gone(vest, pc)
 
 
-def test_remove_all_takes_everything_off_when_the_toggle_is_on(
-    booted_world, discord, monkeypatch
-):
+def test_remove_all_takes_everything_off_when_the_toggle_is_on(booted_world, discord, monkeypatch):
     monkeypatch.setattr(settings, "REMOVE_ALL", True)
     pc = make_pc(name="Removeon", room_vnum=ROOM)
     vest = spawn_item(VEST, pc)
@@ -204,10 +201,7 @@ def test_stroke_and_conspire_have_corrected_strings(booted_world):
     conspire = socials["conspire"]
     assert conspire.char_not_found == ""
     assert conspire.char_auto == "Even you conspire against yourself."
-    assert (
-        conspire.others_auto
-        == "$n is paranoid enough to distrust even $mself."
-    )
+    assert conspire.others_auto == "$n is paranoid enough to distrust even $mself."
 
 
 # --- Backlog item 4: the Midgaard wizard's demo progs are removed ----------

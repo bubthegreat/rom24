@@ -229,21 +229,41 @@ def spell_mana_disruption(ctx: api.SpellCtx) -> None:
     handler_game.act("$n channels $s mana through you, disrupting your mind!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n channels $s mana through $N, disrupting $S mind!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(
-        "You lose control of your mental faculties and the mana runs rampant through your body!", ch, None, victim, merc.TO_VICT
+        "You lose control of your mental faculties and the mana runs rampant through your body!",
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
     )
     handler_game.act(
-        "$N loses control of $S mental faculties and the mana runs rampant through $S body!", ch, None, victim, merc.TO_CHAR
+        "$N loses control of $S mental faculties and the mana runs rampant through $S body!",
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
     )
     handler_game.act(
-        "$N loses control of $S mental faculties and the mana runs rampant through $S body!", ch, None, victim, merc.TO_NOTVICT
+        "$N loses control of $S mental faculties and the mana runs rampant through $S body!",
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
     )
     victim.mana -= game_utils.c_div(channel * 3, 4)
     ch.mana -= channel
     ch.mana = max(ch.mana, 0)
     victim.mana = max(victim.mana, 0)
     kbk_fight.damage_new(
-        ch, victim, game_utils.c_div(channel * 3, 4), merc.TYPE_UNDEFINED, kbk_fight.DAM_TRUESTRIKE, True,
-        kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "mana disruption",
+        ch,
+        victim,
+        game_utils.c_div(channel * 3, 4),
+        merc.TYPE_UNDEFINED,
+        kbk_fight.DAM_TRUESTRIKE,
+        True,
+        kbk_fight.HIT_UNBLOCKABLE,
+        kbk_fight.HIT_NOADD,
+        kbk_fight.HIT_NOMULT,
+        "mana disruption",
     )
 
 
@@ -273,7 +293,10 @@ def spell_mana_shield(ctx: api.SpellCtx) -> None:
         ch.send("Your mind is not yet ready to conjure another mana shield.\n")
         return
     af = handler.init_affect(
-        "mana shield", ch.level, game_utils.c_div(ch.level, 5), aftype=state.AFT_SPELL,
+        "mana shield",
+        ch.level,
+        game_utils.c_div(ch.level, 5),
+        aftype=state.AFT_SPELL,
         msg="substitutes mana damage for hp damage",
     )
     ch.affect_add(af)
@@ -304,8 +327,12 @@ def spell_doublecast(ctx: api.SpellCtx) -> None:
     rest, target1 = game_utils.read_word(rest)
     rest, spell2 = game_utils.read_word(rest)
     _rest, target2 = game_utils.read_word(rest)
-    handler_game.act("Drawing an arcane rune in the air, you channel your mana to cast two spells!", ch, None, None, merc.TO_CHAR)
-    handler_game.act("Drawing an arcane rune in the air, $n channels $s mana to cast two spells!", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "Drawing an arcane rune in the air, you channel your mana to cast two spells!", ch, None, None, merc.TO_CHAR
+    )
+    handler_game.act(
+        "Drawing an arcane rune in the air, $n channels $s mana to cast two spells!", ch, None, None, merc.TO_ROOM
+    )
     if not spell1:
         ch.send("You need to specify a first spell to doublecast.\n")
         return
@@ -473,7 +500,13 @@ def spell_group_gate(ctx: api.SpellCtx) -> None:
         last_to_venue = group
         if group.is_affected("earthfade"):
             group.affect_strip("earthfade")
-    handler_game.act("$n closes his eyes and a massive tear in space explodes into the room and consumes $m!", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n closes his eyes and a massive tear in space explodes into the room and consumes $m!",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
+    )
     ch.send("You close your eyes momentarily and a massive tear in space explodes into the room and consumes you!\n")
     ch.send("Your stomach lurches as the gate disappears, leaving you somewhere else.\n")
     here.get(ch)
@@ -542,10 +575,14 @@ def spell_coalesce_resistance(ctx: api.SpellCtx) -> None:
         af.bitvector = bits
         victim.affect_add(af)
     if ch is not victim:
-        handler_game.act("You feel much more resistant as $n's god grants you their favor.", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "You feel much more resistant as $n's god grants you their favor.", ch, None, victim, merc.TO_VICT
+        )
         handler_game.act("Your god smiles upon $N and grants $M their favor.", ch, None, victim, merc.TO_CHAR)
     else:
-        handler_game.act("You feel much more resistant as your god grants you their favor.", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "You feel much more resistant as your god grants you their favor.", ch, None, victim, merc.TO_CHAR
+        )
     handler_game.act("$N looks much more resistant to damage.", ch, None, victim, merc.TO_ROOM)
 
 
@@ -575,11 +612,16 @@ def spell_bulwark_of_blades(ctx: api.SpellCtx) -> None:
         ch.send("You are already surrounding by a blade barrier.\n")
         return
     af = handler.init_affect(
-        "bulwark of blades", 0, game_utils.c_div(ch.level, 8), aftype=state.AFT_COMMUNE,
+        "bulwark of blades",
+        0,
+        game_utils.c_div(ch.level, 8),
+        aftype=state.AFT_COMMUNE,
         msg="causes considerable harm to close-range attackers",
     )
     ch.affect_add(af)
-    handler_game.act("Blades fade into existence and form a protective barrier around you.", ch, None, None, merc.TO_CHAR)
+    handler_game.act(
+        "Blades fade into existence and form a protective barrier around you.", ch, None, None, merc.TO_CHAR
+    )
     handler_game.act("A barrier of blades fades into existence around $n.", ch, None, None, merc.TO_ROOM)
 
 
@@ -635,9 +677,15 @@ def spell_resurrect(ctx: api.SpellCtx) -> None:
         handler_game.act("You begin a ritual to bring $N back from the dead.", ch, None, search, merc.TO_CHAR)
         handler_game.act("$n begins a ritual to bring $N back from the dead.", ch, None, search, merc.TO_ROOM)
         name = state.original_name(search)
-        ch.affect_add(handler.init_affect("resurrect", ch.level, 1, aftype=state.AFT_COMMUNE, msg="resurrecting %s" % name, owner=name))
         ch.affect_add(
-            handler.init_affect("resurrect timer", ch.level, 60, aftype=state.AFT_COMMUNE, msg="prevents usage of resurrect", owner=name)
+            handler.init_affect(
+                "resurrect", ch.level, 1, aftype=state.AFT_COMMUNE, msg="resurrecting %s" % name, owner=name
+            )
+        )
+        ch.affect_add(
+            handler.init_affect(
+                "resurrect timer", ch.level, 60, aftype=state.AFT_COMMUNE, msg="prevents usage of resurrect", owner=name
+            )
         )
         return
     ch.send("They don't seem to exist.\n")
@@ -694,9 +742,13 @@ def spell_divine_transferrance(ctx: api.SpellCtx) -> None:
     kbk.affect_list_msg = "prevents usage of divine transferrance"
     af.duration = game_utils.c_div(ch.level, 5)
     ch.affect_add(af)
-    handler_game.act("Using your faith, you produce a bond between yourself and $N to share pain!", ch, None, victim, merc.TO_CHAR)
+    handler_game.act(
+        "Using your faith, you produce a bond between yourself and $N to share pain!", ch, None, victim, merc.TO_CHAR
+    )
     handler_game.act("Using $s faith, $n produces a bond between you to share pain!", ch, None, victim, merc.TO_VICT)
-    handler_game.act("Using $s faith, $n produces a bond between $mself and $N to share pain!", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act(
+        "Using $s faith, $n produces a bond between $mself and $N to share pain!", ch, None, victim, merc.TO_NOTVICT
+    )
 
 
 # --- the elements ---------------------------------------------------------------------------
@@ -789,16 +841,31 @@ def spell_maelstrom(ctx: api.SpellCtx) -> None:
         ch.send("They resisted the effects of your maelstrom.\n")
         return
     handler_game.act(
-        "You unleash an elemental maelstrom upon $N, leaving $M defenseless to the elements!", ch, None, victim, merc.TO_CHAR
+        "You unleash an elemental maelstrom upon $N, leaving $M defenseless to the elements!",
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
     )
     handler_game.act(
-        "$n unleashes an elemental maelstrom upon $N, leaving $M defenseless to the elements!", ch, None, victim, merc.TO_NOTVICT
+        "$n unleashes an elemental maelstrom upon $N, leaving $M defenseless to the elements!",
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
     )
     handler_game.act(
-        "$n unleashes an elemental maelstrom upon you, leaving you defenseless to the elements!", ch, None, victim, merc.TO_VICT
+        "$n unleashes an elemental maelstrom upon you, leaving you defenseless to the elements!",
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
     )
     af = handler.init_affect(
-        "maelstrom", 0, 10, aftype=state.AFT_MALADY,
+        "maelstrom",
+        0,
+        10,
+        aftype=state.AFT_MALADY,
         msg="afflicted with a vulnerability to all elemental damage, bypassing immunities and resistances",
     )
     victim.affect_add(af)
@@ -836,15 +903,30 @@ def spell_shatter_armor(ctx: api.SpellCtx) -> None:
     modifier = abs(game_utils.c_div(-9 * state_checks.GET_AC(victim, merc.AC_EXOTIC), 10))
     if not saved:
         victim.affect_add(handler.init_affect("shatter armor", 0, 5, merc.APPLY_AC, modifier))
-    handler_game.act("You clench your hand into a fist and will $N's armor to shatter around $M!", ch, None, victim, merc.TO_CHAR)
-    handler_game.act("$n clenches $s hand into a fist and wills your armor to shatter around you!", ch, None, victim, merc.TO_VICT)
+    handler_game.act(
+        "You clench your hand into a fist and will $N's armor to shatter around $M!", ch, None, victim, merc.TO_CHAR
+    )
+    handler_game.act(
+        "$n clenches $s hand into a fist and wills your armor to shatter around you!", ch, None, victim, merc.TO_VICT
+    )
     handler_game.act(
         "$n clenches $s hand into a fist and wills $N's armor to shatter around $M!", ch, None, victim, merc.TO_NOTVICT
     )
     kbk_fight.damage_newer(
-        ch, victim, game_utils.c_div(modifier, 4), merc.TYPE_UNDEFINED, merc.DAM_PIERCE, True, kbk_fight.HIT_UNBLOCKABLE,
-        kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "the shattered armor fragments", kbk_fight.SINGULAR,
-        kbk_fight.DAM_NOT_POSSESSIVE, None, False,
+        ch,
+        victim,
+        game_utils.c_div(modifier, 4),
+        merc.TYPE_UNDEFINED,
+        merc.DAM_PIERCE,
+        True,
+        kbk_fight.HIT_UNBLOCKABLE,
+        kbk_fight.HIT_NOADD,
+        kbk_fight.HIT_NOMULT,
+        "the shattered armor fragments",
+        kbk_fight.SINGULAR,
+        kbk_fight.DAM_NOT_POSSESSIVE,
+        None,
+        False,
     )
 
 
@@ -877,21 +959,47 @@ def spell_vorpal_bolt(ctx: api.SpellCtx) -> None:
     state = api.pack_module("kbk/lib/state.py")
     ch, victim = ctx.ch, _victim(ctx)
     kind = game_utils.number_range(0, 3)
-    handler_game.act("$n brings $s arms together and thrusts them powerfully towards $N!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(
-        "In a flash of light, a bolt of black lightning streaks out of $n's hands and passes through $N!", ch, None, victim, merc.TO_NOTVICT
+        "$n brings $s arms together and thrusts them powerfully towards $N!", ch, None, victim, merc.TO_NOTVICT
     )
-    handler_game.act("$n brings $s arms together and thrusts them powerfully towards you!", ch, None, victim, merc.TO_VICT)
     handler_game.act(
-        "In a flash of light, a bolt of black lightning streaks out of $n's hands and passes through you!", ch, None, victim, merc.TO_VICT
+        "In a flash of light, a bolt of black lightning streaks out of $n's hands and passes through $N!",
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
     )
-    handler_game.act("You bring your arms together and thrust them powerfully towards $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act(
-        "In a flash of light, a bolt of black lightning streaks out of your hands and passes through $N!", ch, None, victim, merc.TO_CHAR
+        "$n brings $s arms together and thrusts them powerfully towards you!", ch, None, victim, merc.TO_VICT
+    )
+    handler_game.act(
+        "In a flash of light, a bolt of black lightning streaks out of $n's hands and passes through you!",
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
+    )
+    handler_game.act(
+        "You bring your arms together and thrust them powerfully towards $N!", ch, None, victim, merc.TO_CHAR
+    )
+    handler_game.act(
+        "In a flash of light, a bolt of black lightning streaks out of your hands and passes through $N!",
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
     )
     kbk_fight.damage_new(
-        ch, victim, ch.level * game_utils.number_range(4, 6), merc.TYPE_UNDEFINED, merc.DAM_LIGHTNING, True,
-        kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "vorpal bolt",
+        ch,
+        victim,
+        ch.level * game_utils.number_range(4, 6),
+        merc.TYPE_UNDEFINED,
+        merc.DAM_LIGHTNING,
+        True,
+        kbk_fight.HIT_UNBLOCKABLE,
+        kbk_fight.HIT_NOADD,
+        kbk_fight.HIT_NOMULT,
+        "vorpal bolt",
     )
     sn = VORPAL_SN[kind]
     if victim.is_affected(sn):
@@ -899,7 +1007,9 @@ def spell_vorpal_bolt(ctx: api.SpellCtx) -> None:
     buf = "$N yells out in agony as the bolt penetrates through $S %s!" % VORPAL[kind]
     handler_game.act(buf, ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(buf, ch, None, victim, merc.TO_CHAR)
-    handler_game.act("You yell out in agony as the bolt penetrates through your %s!" % VORPAL[kind], ch, None, victim, merc.TO_VICT)
+    handler_game.act(
+        "You yell out in agony as the bolt penetrates through your %s!" % VORPAL[kind], ch, None, victim, merc.TO_VICT
+    )
     af = handler.init_affect(sn, 0, 5)
     if sn == "vorpal bolt arm":
         af.location, af.modifier = merc.APPLY_HITROLL, -state.hitroll(victim)
@@ -950,10 +1060,18 @@ def spell_ward_of_magnetism(ctx: api.SpellCtx) -> None:
         ch.send("It would be dangerous to cast this spell while handling so many metal objects.\n")
         return
     af = handler.init_affect(
-        ctx.sn, ctx.level, game_utils.c_div(ctx.level, 5), location=0, aftype=state.AFT_SPELL,
+        ctx.sn,
+        ctx.level,
+        game_utils.c_div(ctx.level, 5),
+        location=0,
+        aftype=state.AFT_SPELL,
         msg="provides a ward of magnetism",
     )
     victim.affect_add(af)
     handler_game.act(
-        "You feel a strange pull as an invisible field of electromagnetic energy forms around you.", ch, None, victim, merc.TO_CHAR
+        "You feel a strange pull as an invisible field of electromagnetic energy forms around you.",
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
     )

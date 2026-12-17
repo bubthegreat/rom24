@@ -1,4 +1,5 @@
 """The game's tables as typed rows (races, skills, groups, guilds, stat bonuses and others), and how they are read."""
+
 from __future__ import annotations
 
 from collections import OrderedDict
@@ -26,7 +27,6 @@ class Row(BaseModel):
     or unknown, and a row never changes."""
 
     model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
-
 
 
 class Race(Row):
@@ -159,6 +159,7 @@ def _write_spell_fun(value: object) -> str | None:
 class skill_type(Row):
     """One row of skill_table: a skill or spell, with each guild's level and rating, its target,
     the least position, mana, beats (lag) and the words it shows."""
+
     name: str
     skill_level: dict[str, int]  # each guild's name to its level
     rating: dict[str, int]  # each guild's name to its rating
@@ -230,6 +231,7 @@ def sort_skill_table() -> None:
 
 class group_type(Row):
     """One row of group_table: a group of skills, with each guild's cost to take it and the skills in it."""
+
     name: str
     rating: dict[str, int]  # each guild's name to its cost
     spells: list[str]
@@ -303,6 +305,7 @@ GUILDS: registry.Kind[str, type[Guild]] = registry.Kind("class", {})
 
 class weapon_type(Row):
     """One row of weapon_table: a weapon type, its object vnum and the skill (gsn) that it uses."""
+
     name: str
     vnum: int
     type: int
@@ -313,9 +316,11 @@ weapon_table: OrderedDict[str, weapon_type] = OrderedDict()
 
 # * Attribute bonus structures.
 
+
 class str_app_type(Row):
     """One row of str_app, by strength: the bonus to hit and to damage, the weight carried
     and the weight that can be wielded."""
+
     tohit: int
     todam: int
     carry: int
@@ -327,6 +332,7 @@ str_app: OrderedDict[int, str_app_type] = OrderedDict()
 
 class int_app_type(Row):
     """One row of int_app, by intelligence: the percent a player learns when practicing."""
+
     learn: int
 
 
@@ -335,6 +341,7 @@ int_app: OrderedDict[int, int_app_type] = OrderedDict()
 
 class wis_app_type(Row):
     """One row of wis_app, by wisdom: how many practices a player gains at a level."""
+
     practice: int
 
 
@@ -343,6 +350,7 @@ wis_app: OrderedDict[int, wis_app_type] = OrderedDict()
 
 class dex_app_type(Row):
     """One row of dex_app, by dexterity: the armor bonus (defensive)."""
+
     defensive: int
 
 
@@ -351,6 +359,7 @@ dex_app: OrderedDict[int, dex_app_type] = OrderedDict()
 
 class con_app_type(Row):
     """One row of con_app, by constitution: the hit points gained at a level and the shock (survival) chance."""
+
     hitp: int
     shock: int
 
@@ -360,8 +369,10 @@ con_app: OrderedDict[int, con_app_type] = OrderedDict()
 
 # /* attack table  -- not very organized :( */
 
+
 class attack_type(Row):
     """One row of attack_table: an attack's name, the noun it shows, and its damage type."""
+
     name: str
     noun: str
     damage: int
@@ -372,6 +383,7 @@ attack_table: OrderedDict[int, attack_type] = OrderedDict()
 
 class wiznet_type(Row):
     """One row of wiznet_table: a wiznet channel's name, its bit, and the level that may listen."""
+
     name: str
     bit: Annotated[WizFlag, flags.Names(WizFlag, one=True)]
     level: int
@@ -383,6 +395,7 @@ wiznet_table: OrderedDict[str, wiznet_type] = OrderedDict()
 class liq_type(Row):
     """One row of liq_table: a liquid's name and color, its proof, and what a drink
     fills (full, thirst, food) and its size (ssize)."""
+
     name: str
     color: str
     proof: int

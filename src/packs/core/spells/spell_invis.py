@@ -49,7 +49,9 @@ def spell_invis(ctx: api.SpellCtx) -> None:
         handler_game.act("$p fades out of sight.", ch, obj, None, merc.TO_ALL)
         return
     # character invisibility */
-    if cast("Living", victim).is_affected(AffectFlag.INVISIBLE):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
+    if cast("Living", victim).is_affected(
+        AffectFlag.INVISIBLE
+    ):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         return
 
     handler_game.act("$n fades out of existence.", cast("Living", victim), None, None, merc.TO_ROOM)  # Living: as above

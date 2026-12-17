@@ -22,14 +22,22 @@ def do_list(ctx: api.CommandCtx) -> None:
     if ch.in_room.room_flags & RoomFlag.PET_SHOP:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_list (act_obj.c 2746) reads the NULL in_room's room_flags
         # hack to make new thalos pets work
         pRoomIndexNext = None
-        if cast("Room", ch.in_room).vnum == 9621:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
+        if (
+            cast("Room", ch.in_room).vnum == 9621
+        ):  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
             if 9706 in instance.room_templates:
                 pRoomIndexNext = handler_room.get_room_by_vnum(9706)
         else:
-            if cast("Room", ch.in_room).vnum + 1 in instance.room_templates:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
-                pRoomIndexNext = handler_room.get_room_by_vnum(cast("Room", ch.in_room).vnum + 1)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
+            if (
+                cast("Room", ch.in_room).vnum + 1 in instance.room_templates
+            ):  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
+                pRoomIndexNext = handler_room.get_room_by_vnum(
+                    cast("Room", ch.in_room).vnum + 1
+                )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
         if not pRoomIndexNext:
-            logger.warning("BUG: Do_list: bad pet shop at vnum %d.", cast("Room", ch.in_room).vnum)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
+            logger.warning(
+                "BUG: Do_list: bad pet shop at vnum %d.", cast("Room", ch.in_room).vnum
+            )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
             ch.send("You can't do that here.\n")
             return
         found = False
@@ -41,8 +49,7 @@ def do_list(ctx: api.CommandCtx) -> None:
                     ch.send("Pets for sale:\n")
                 ch.send(
                     # Stock act_obj.c 2775-2776: the short description as typed.
-                    "[[%2d]] %8d - %s\n"
-                    % (pet.level, 10 * pet.level * pet.level, terminal.as_typed(pet.short_descr))
+                    "[[%2d]] %8d - %s\n" % (pet.level, 10 * pet.level * pet.level, terminal.as_typed(pet.short_descr))
                 )
         if not found:
             ch.send("Sorry, we're out of pets right now.\n")
@@ -79,9 +86,7 @@ def do_list(ctx: api.CommandCtx) -> None:
                 count = "--"
             else:
                 count = 1
-                while index < len(carrying) and shop_utils.is_twin(
-                    item, instance.items[carrying[index]]
-                ):
+                while index < len(carrying) and shop_utils.is_twin(item, instance.items[carrying[index]]):
                     item = instance.items[carrying[index]]
                     index += 1
                     count += 1

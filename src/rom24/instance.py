@@ -57,15 +57,14 @@ MAX_PFILE_ID = 10**18 - 1
 class InstanceIdCeilingError(RuntimeError):
     """instancer() has no id left at or below MAX_PFILE_ID."""
 
+
 # The templates (stock's index data): an area's by its name, the rest by vnum.
 area_templates: dict[str, Area] = {}
 item_templates: dict[int, Items] = {}
 room_templates: dict[int, Room] = {}
 npc_templates: dict[int, Npc] = {}
 
-global_instances: dict[
-    int, GameObject
-] = {}  # This is the global instance list, the heart of the game data set
+global_instances: dict[int, GameObject] = {}  # This is the global instance list, the heart of the game data set
 
 # The live instances, by instance id.
 areas: dict[int, Area] = {}
@@ -112,6 +111,7 @@ def save() -> None:
 
 class Instancer:
     """The mixin that gives an object a world-wide instance id."""
+
     instance_id: int | None
 
     def __init__(self) -> None:
@@ -151,7 +151,5 @@ class Instancer:
             )
         max_instance_id += 1
         if global_instances.get(max_instance_id, None):
-            raise ValueError(
-                "houston we have a problem - instance number already in global instances"
-            )
+            raise ValueError("houston we have a problem - instance number already in global instances")
         self.instance_id = max_instance_id

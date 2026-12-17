@@ -8,6 +8,7 @@ Bug 2: a successful cast by an fMana (spellcasting) class -- mage or cleric --
 never called check_improve, because the call lived inside the wrong else
 branch (the non-fMana, 3/4-level branch).
 """
+
 from helpers import make_pc, pin_range, run, spawn_item
 
 
@@ -22,9 +23,7 @@ def test_cast_bless_other_player_blesses_target(booted_world, monkeypatch, disco
     out = run(caster, "cast bless Blessee")
 
     assert "favor" in out.lower(), "bless cast on another player did not land: %r" % out
-    assert any(af.type == "bless" for af in target.affected), (
-        "target was not affected by bless: %r" % target.affected
-    )
+    assert any(af.type == "bless" for af in target.affected), "target was not affected by bless: %r" % target.affected
     assert discord.drain() == []
 
 
@@ -48,9 +47,7 @@ def test_cast_remove_curse_item_in_inventory_resolves_to_the_item(booted_world, 
 
     out = run(pc, "cast 'remove curse' bag")
 
-    assert "doesn't seem to be a curse" in out.lower(), (
-        "cast did not resolve to the carried item: %r" % out
-    )
+    assert "doesn't seem to be a curse" in out.lower(), "cast did not resolve to the carried item: %r" % out
     assert discord.drain() == []
 
 

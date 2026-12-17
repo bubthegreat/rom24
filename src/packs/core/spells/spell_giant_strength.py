@@ -28,14 +28,14 @@ def spell_giant_strength(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if state_checks.is_affected(victim, sn):
         if victim == ch:
             ch.send("You are already as strong as you can get!\n")
         else:
-            handler_game.act(
-                "$N can't get any stronger.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N can't get any stronger.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
@@ -47,6 +47,4 @@ def spell_giant_strength(ctx: api.SpellCtx) -> None:
     af.bitvector = 0
     ctx.put_affect(victim, af)
     victim.send("Your muscles surge with heightened power!\n")
-    handler_game.act(
-        "$n's muscles surge with heightened power.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n's muscles surge with heightened power.", victim, None, None, merc.TO_ROOM)

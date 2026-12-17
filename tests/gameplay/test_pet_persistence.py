@@ -11,6 +11,7 @@ room.
 The port keeps the block in player.json under "pet". Pc.__init__ holds it
 in ch._pet_save, and nanny.con_read_motd rebuilds the pet (pet_persist).
 """
+
 import json
 import logging
 import os
@@ -57,9 +58,7 @@ def _login(name, monkeypatch):
 
 
 def _player_path(name):
-    return os.path.join(
-        settings.PLAYER_DIR, name[0].lower(), name.capitalize(), "player.json"
-    )
+    return os.path.join(settings.PLAYER_DIR, name[0].lower(), name.capitalize(), "player.json")
 
 
 def _player_json(name):

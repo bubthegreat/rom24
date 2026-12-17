@@ -55,4 +55,5 @@ def do_description(ctx: api.CommandCtx) -> None:
     ch.send(terminal.as_typed(desc))
     return
 
+
 api.register("description", do_description, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

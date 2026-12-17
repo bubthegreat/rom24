@@ -9,6 +9,7 @@ RNG is pinned by monkeypatching handler_magic.saves_spell / saves_dispel
 or game_utils.number_range and number_percent (the stock functions of the
 same names).
 """
+
 import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
@@ -247,9 +248,7 @@ def test_control_weather_reads_target_name(monkeypatch, discord, booted_world, w
         _gone(pc)
 
 
-def test_create_water_fills_a_container_already_holding_water(
-    discord, booted_world, monkeypatch
-):
+def test_create_water_fills_a_container_already_holding_water(discord, booted_world, monkeypatch):
     """magic.c spell_create_water (1517-1555, 1528): it refuses only when
     `value[2] != LIQ_WATER && value[1] != 0`. The port stores the liquid by
     name ("water"), but compared value[2] with 0, so a part-full water
@@ -641,8 +640,9 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
     affects first, never printed durations, and *_bit_name (affect, weapon,
     imm) returned a leading space (stock handler.c returns buf+1)."""
     pc = _caster("Weaponidentifier")
-    staff = _ident_item(pc, SWORD, merc.ITEM_WEAPON, "staff test", ["staff", 2, 5, "slash", 0],
-                        weight=50, cost=10, level=1)
+    staff = _ident_item(
+        pc, SWORD, merc.ITEM_WEAPON, "staff test", ["staff", 2, 5, "slash", 0], weight=50, cost=10, level=1
+    )
     staff.new_format = True
     staff.weapon_flags = WeaponFlag.FLAMING | WeaponFlag.TWO_HANDED
     staff.enchanted = False
@@ -651,12 +651,8 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
         "affected",
         [_affect(merc.TO_AFFECTS, merc.APPLY_STR, 2, bitvector=AffectFlag.SANCTUARY)],
     )
-    staff.affected.append(
-        _affect(merc.TO_WEAPON, merc.APPLY_HITROLL, 3, duration=5, bitvector=WeaponFlag.SHARP)
-    )
-    staff.affected.append(
-        _affect(merc.TO_IMMUNE, merc.APPLY_DAMROLL, 1, bitvector=ImmFlag.FIRE | ImmFlag.COLD)
-    )
+    staff.affected.append(_affect(merc.TO_WEAPON, merc.APPLY_HITROLL, 3, duration=5, bitvector=WeaponFlag.SHARP))
+    staff.affected.append(_affect(merc.TO_IMMUNE, merc.APPLY_DAMROLL, 1, bitvector=ImmFlag.FIRE | ImmFlag.COLD))
     try:
         pc.captured.clear()
         _cast("identify", 30, pc, staff, merc.TARGET_ITEM)
@@ -681,16 +677,15 @@ def test_identify_weapon_and_affects(monkeypatch, discord, booted_world):
 @pytest.mark.parametrize(
     "item_type, value, expected",
     [
-        (merc.ITEM_WAND, [4, 10, 7, "magic missile", 0],
-         "Has 7 charges of level 4 'magic missile'.\n"),
-        (merc.ITEM_DRINK_CON, [10, 5, "water", 0, 0],
-         "It holds clear-colored water.\n"),
+        (merc.ITEM_WAND, [4, 10, 7, "magic missile", 0], "Has 7 charges of level 4 'magic missile'.\n"),
+        (merc.ITEM_DRINK_CON, [10, 5, "water", 0, 0], "It holds clear-colored water.\n"),
         # cont_bit_name spells CONT_CLOSEABLE "closable" (handler.c 2872).
-        (merc.ITEM_CONTAINER, [100, ContainerFlag.CLOSEABLE | ContainerFlag.CLOSED, 0, 10, 50],
-         "Capacity: 100#  Maximum weight: 10#  flags: closable closed\n"
-         "Weight multiplier: 50%\n"),
-        (merc.ITEM_ARMOR, [1, 2, 3, 4, 0],
-         "Armor class is 1 pierce, 2 bash, 3 slash, and 4 vs. magic.\n"),
+        (
+            merc.ITEM_CONTAINER,
+            [100, ContainerFlag.CLOSEABLE | ContainerFlag.CLOSED, 0, 10, 50],
+            "Capacity: 100#  Maximum weight: 10#  flags: closable closed\nWeight multiplier: 50%\n",
+        ),
+        (merc.ITEM_ARMOR, [1, 2, 3, 4, 0], "Armor class is 1 pierce, 2 bash, 3 slash, and 4 vs. magic.\n"),
     ],
 )
 def test_identify_type_lines(discord, booted_world, item_type, value, expected):
@@ -705,10 +700,11 @@ def test_identify_type_lines(discord, booted_world, item_type, value, expected):
         pc.captured.clear()
         _cast("identify", 30, pc, item, merc.TARGET_ITEM)
         out = "".join(pc.captured)
-        assert out == (
-            "Object 'thing' is type %s, extra flags none.\n"
-            "Weight is 2, value is 100, level is 5.\n" % item_type
-        ) + expected
+        assert (
+            out
+            == ("Object 'thing' is type %s, extra flags none.\nWeight is 2, value is 100, level is 5.\n" % item_type)
+            + expected
+        )
         assert discord.drain() == []
     finally:
         _gone(item, pc)
@@ -763,8 +759,7 @@ def _msg_chain_lightning_npc(monkeypatch):
     _clear(v, p)
     _cast("chain lightning", 12, m, v)
     return [m, v, p], {
-        v: ["A lightning bolt leaps from the cityguard's hand and hits you!\n",
-            "The bolt arcs to Mbystander!\n"],
+        v: ["A lightning bolt leaps from the cityguard's hand and hits you!\n", "The bolt arcs to Mbystander!\n"],
         p: ["The bolt hits you!\n"],
     }
 
@@ -870,8 +865,7 @@ def _msg_giant_strength(monkeypatch):
     _clear(c)
     _cast("giant strength", 20, c, c)
     _cast("giant strength", 20, c, c)
-    return [c], {c: ["Your muscles surge with heightened power!\n",
-                     "You are already as strong as you can get!\n"]}
+    return [c], {c: ["Your muscles surge with heightened power!\n", "You are already as strong as you can get!\n"]}
 
 
 def _msg_haste(monkeypatch):
@@ -895,7 +889,9 @@ def _heat_metal_site(vnum, worn_slot, no_drop, no_remove, who, line):
         item.extra_flags &= ~ExtraFlag.NON_METAL
         item.extra_flags &= ~ExtraFlag.BURN_PROOF
         item.extra_flags = item.extra_flags | ExtraFlag.NO_DROP if no_drop else item.extra_flags & ~ExtraFlag.NO_DROP
-        item.extra_flags = item.extra_flags | ExtraFlag.NO_REMOVE if no_remove else item.extra_flags & ~ExtraFlag.NO_REMOVE
+        item.extra_flags = (
+            item.extra_flags | ExtraFlag.NO_REMOVE if no_remove else item.extra_flags & ~ExtraFlag.NO_REMOVE
+        )
         item.weapon_flags = 0
         if worn_slot:
             v.raw_equip(item, worn_slot)
@@ -954,50 +950,66 @@ MESSAGE_CASES = {
     "demonfire evil caster": _msg_demonfire_evil,
     "earthquake": _msg_earthquake,
     "enchant armor destroyed": _enchant_case(
-        "enchant armor", VEST, 1, 1,
+        "enchant armor",
+        VEST,
+        1,
+        1,
         "A sub issue vest flares blindingly... and evaporates!\n",
-        "A sub issue vest flares blindingly... and evaporates!\n"),
+        "A sub issue vest flares blindingly... and evaporates!\n",
+    ),
     "enchant armor exceptional": _enchant_case(
-        "enchant armor", VEST, 1, 100,
+        "enchant armor",
+        VEST,
+        1,
+        100,
         "A sub issue vest glows a brillant gold!\n",
-        "A sub issue vest glows a brillant gold!\n"),
+        "A sub issue vest glows a brillant gold!\n",
+    ),
     "enchant weapon destroyed": _enchant_case(
-        "enchant weapon", SWORD, 10, 1,
+        "enchant weapon",
+        SWORD,
+        10,
+        1,
         "A sub issue sword shivers violently and explodes!\n",
-        "A sub issue sword shivers violently and explodeds!\n"),
+        "A sub issue sword shivers violently and explodeds!\n",
+    ),
     "enchant weapon exceptional": _enchant_case(
-        "enchant weapon", SWORD, 10, 100,
+        "enchant weapon",
+        SWORD,
+        10,
+        100,
         "A sub issue sword glows a brillant blue!\n",
-        "A sub issue sword glows a brillant blue!\n"),
+        "A sub issue sword glows a brillant blue!\n",
+    ),
     "energy drain": _msg_energy_drain,
     "faerie fog": _msg_faerie_fog,
     "frenzy": _msg_frenzy,
     "giant strength": _msg_giant_strength,
     "haste": _msg_haste,
     "heat metal 3065 worn armor dropped": _heat_metal_site(
-        VEST, "body", False, False, "observer",
-        "Mvictim yelps and throws a sub issue vest to the ground!\n"),
+        VEST, "body", False, False, "observer", "Mvictim yelps and throws a sub issue vest to the ground!\n"
+    ),
     "heat metal 3076 worn armor stuck": _heat_metal_site(
-        VEST, "body", False, True, "victim",
-        "Your skin is seared by a sub issue vest!\n"),
+        VEST, "body", False, True, "victim", "Your skin is seared by a sub issue vest!\n"
+    ),
     "heat metal 3087 carried armor dropped": _heat_metal_site(
-        VEST, None, False, False, "observer",
-        "Mvictim yelps and throws a sub issue vest to the ground!\n"),
+        VEST, None, False, False, "observer", "Mvictim yelps and throws a sub issue vest to the ground!\n"
+    ),
     "heat metal 3098 carried armor stuck": _heat_metal_site(
-        VEST, None, True, False, "victim",
-        "Your skin is seared by a sub issue vest!\n"),
+        VEST, None, True, False, "victim", "Your skin is seared by a sub issue vest!\n"
+    ),
     "heat metal 3117 worn weapon dropped": _heat_metal_site(
-        SWORD, "main_hand", False, False, "victim",
-        "You throw your red-hot weapon to the ground!\n"),
+        SWORD, "main_hand", False, False, "victim", "You throw your red-hot weapon to the ground!\n"
+    ),
     "heat metal 3126 worn weapon stuck": _heat_metal_site(
-        SWORD, "main_hand", False, True, "victim",
-        "Your weapon sears your flesh!\n"),
+        SWORD, "main_hand", False, True, "victim", "Your weapon sears your flesh!\n"
+    ),
     "heat metal 3136 carried weapon dropped": _heat_metal_site(
-        SWORD, None, False, False, "observer",
-        "Mvictim throws a burning hot a sub issue sword to the ground!\n"),
+        SWORD, None, False, False, "observer", "Mvictim throws a burning hot a sub issue sword to the ground!\n"
+    ),
     "heat metal 3147 carried weapon stuck": _heat_metal_site(
-        SWORD, None, True, False, "victim",
-        "Your skin is seared by a sub issue sword!\n"),
+        SWORD, None, True, False, "victim", "Your skin is seared by a sub issue sword!\n"
+    ),
     "holy word": _msg_holy_word,
     "holy word neutral caster": _msg_holy_word_neutral,
     "know alignment": _msg_know_alignment,

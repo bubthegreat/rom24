@@ -5,6 +5,7 @@ substitute_alias), magic.c (do_cast / spell_ventriloquate), act_wiz.c
 (do_ofind / do_mwhere / do_switch / do_return / do_disconnect / do_outfit),
 handler.c (wiznet).
 """
+
 import re
 from types import MethodType
 
@@ -147,9 +148,7 @@ def test_substitute_alias_truncates_long_expansion(booted_world, discord):
 # --- Item 4: do_cast target_name / spell_ventriloquate ----------------------
 
 
-def test_spell_ventriloquate_reads_target_name_not_ctx_target(
-    booted_world, monkeypatch, discord
-):
+def test_spell_ventriloquate_reads_target_name_not_ctx_target(booted_world, monkeypatch, discord):
     """spell_ventriloquate must read the multi-word speaker+message from
     handler_magic.target_name, not ctx.target/ctx.target_type -- the real
     fields do_cast leaves it (None / TARGET_NONE) for a TAR_IGNORE spell
@@ -193,9 +192,19 @@ def test_cast_sets_target_name_to_whole_remainder(booted_world, monkeypatch, dis
         seen["target_name"] = handler_magic.target_name
 
     fake_sn = const.skill_type(
-        name="fakespell", skill_level={"mage": 1}, rating={"mage": 1}, spell_fun=_fake_spell_fun,
-        target=merc.TAR_IGNORE, minimum_position=merc.POS_STANDING, pgsn=None, slot=1, min_mana=0, beats=0,
-        noun_damage="", msg_off="", msg_obj="",
+        name="fakespell",
+        skill_level={"mage": 1},
+        rating={"mage": 1},
+        spell_fun=_fake_spell_fun,
+        target=merc.TAR_IGNORE,
+        minimum_position=merc.POS_STANDING,
+        pgsn=None,
+        slot=1,
+        min_mana=0,
+        beats=0,
+        noun_damage="",
+        msg_off="",
+        msg_obj="",
     )
     # get_skill() (do_cast's concentration roll) reads const.skill_table
     # directly, not handler_magic.find_spell's result, so the fake spell
@@ -235,9 +244,7 @@ def test_ofind_finds_matching_items(booted_world, discord):
 # argument-case tests it replaced)
 
 
-def test_outfit_equips_directly_bypassing_can_equip_refusals(
-    booted_world, discord, monkeypatch
-):
+def test_outfit_equips_directly_bypassing_can_equip_refusals(booted_world, discord, monkeypatch):
     """Item 12: do_outfit must equip the way stock equip_char does -- directly,
     with none of wear_obj's weight/two-hand/level refusal checks."""
     pc = make_pc(name="OutfitDirect", level=1)
@@ -380,9 +387,7 @@ class _SocketedDesc:
         return self.connected == MethodType(state, self)
 
 
-def test_sockets_prints_descriptor_number_matching_disconnect(
-    booted_world, discord, monkeypatch
-):
+def test_sockets_prints_descriptor_number_matching_disconnect(booted_world, discord, monkeypatch):
     """The number `sockets` prints for a connection must be the same number
     `disconnect <n>` compares against (d.fileno)."""
     imm = make_pc(name="SocketsLister", level=merc.MAX_LEVEL)
@@ -407,9 +412,7 @@ def test_sockets_prints_descriptor_number_matching_disconnect(
 # --- Fix round 2, item 1: do_sockets visibility + d.original name ----------
 
 
-def test_sockets_hides_invisible_connection_even_when_original_name_matches(
-    booted_world, discord, monkeypatch
-):
+def test_sockets_hides_invisible_connection_even_when_original_name_matches(booted_world, discord, monkeypatch):
     """Visibility must gate the WHOLE entry, including the d.original
     name-match branch -- stock is one chain, `A and B and (C or D or E)`,
     not `(A and B and C) or E`, which would let a name match on the
@@ -438,9 +441,7 @@ def test_sockets_hides_invisible_connection_even_when_original_name_matches(
         _gone(mob)
 
 
-def test_sockets_switched_connection_shows_original_name(
-    booted_world, discord, monkeypatch
-):
+def test_sockets_switched_connection_shows_original_name(booted_world, discord, monkeypatch):
     """Stock act_wiz.c do_sockets: d->original ? d->original->name :
     d->character->name -- a switched connection lists the ORIGINAL's name,
     not the mob's."""
@@ -588,9 +589,7 @@ def test_pmote_plain_act_when_name_not_present(booted_world, discord):
     assert discord.drain() == []
 
 
-def test_clantalk_does_not_crash_with_another_clan_member_online(
-    booted_world, discord, monkeypatch
-):
+def test_clantalk_does_not_crash_with_another_clan_member_online(booted_world, discord, monkeypatch):
     """do_clantalk called merc.act, which does not exist -- AttributeError
     whenever another clan member was online to receive the message."""
     sender = make_pc(name="ClanTalkerA", level=10)
@@ -607,9 +606,7 @@ def test_clantalk_does_not_crash_with_another_clan_member_online(
     assert discord.drain() == []
 
 
-def test_transfer_all_does_not_crash_and_moves_everyone(
-    booted_world, discord, monkeypatch
-):
+def test_transfer_all_does_not_crash_and_moves_everyone(booted_world, discord, monkeypatch):
     """`transfer all` built a 1-tuple against a 2-placeholder format string
     (TypeError) and, separately, called the recursive do_transfer with two
     positional arguments instead of the one combined string stock builds."""

@@ -37,7 +37,11 @@ def _guide_code(pack: Path) -> None:
 
     core = json.loads((ROOT / "src" / "packs" / "core" / "skill_table.json").read_text(encoding="utf-8"))
     row = {**core["mace"], "name": "fishing", "skill_level": {"druid": 1}, "rating": {"druid": 2}, "beats": 12}
-    blast = next(json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S) if "acid blast" in block)
+    blast = next(
+        json.loads(block)
+        for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S)
+        if "acid blast" in block
+    )
     (pack / "skill_table.json").write_text(json.dumps({"fishing": row, **blast}, indent=4), encoding="utf-8")
     guilds = json.loads((pack / "guild_table.json").read_text(encoding="utf-8"))
     guilds["druid"]["skills"]["fishing"] = [1, 2]
@@ -52,7 +56,9 @@ def _guide_portal(pack: Path) -> None:
     """The guide's portal into the glade from stock's temple: a row of the
     glade's objects.json and one of its resets.json ("Getting into a new
     area"); and its long sword in the place of stock's."""
-    portal, reset, sword, _blast = (json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S))
+    portal, reset, sword, _blast = (
+        json.loads(block) for block in re.findall(r"```json\n(.*?)```", GUIDE.read_text(encoding="utf-8"), re.S)
+    )
     glade = pack / "areas" / "glade"
     for name, row in (("objects.json", portal), ("resets.json", reset), ("objects.json", sword)):
         rows = json.loads((glade / name).read_text(encoding="utf-8"))
@@ -80,8 +86,18 @@ def _create(p: Player, school: str) -> None:
 def test_a_new_pack_is_played_over_telnet(tmp_path: Path, world: bool) -> None:
     into = tmp_path / "packs"
     made = subprocess.run(
-        [sys.executable, str(ROOT / "tools" / "new_pack.py"), "mygame", *(["--world"] if world else []), "--into", str(into)],
-        cwd=ROOT, capture_output=True, text=True, check=False,
+        [
+            sys.executable,
+            str(ROOT / "tools" / "new_pack.py"),
+            "mygame",
+            *(["--world"] if world else []),
+            "--into",
+            str(into),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
         env={k: v for k, v in os.environ.items() if not k.startswith("PYROM_")} | {"HOME": str(tmp_path / "home")},
     )
     assert made.returncode == 0, made.stdout + made.stderr
@@ -117,7 +133,9 @@ def test_a_new_pack_is_played_over_telnet(tmp_path: Path, world: bool) -> None:
         p.cmd("north", expect=r"A glade sprite says 'Welcome to the glade, Zorbo\.'")  # the prog
         p.cmd("look", expect=r"\(Sprite\) A glade sprite hovers here")  # the hook answer, and the mob's reset
         p.wait_for(r"A glade sprite snaps at a fish\.", timeout=30, what="the guide's special")
-        p.cmd("reload", expect=r"mygame: .*section 1.*special procedure 1.*'acid blast': mygame over core/spells")  # the guide's section, special and row loaded
+        p.cmd(
+            "reload", expect=r"mygame: .*section 1.*special procedure 1.*'acid blast': mygame over core/spells"
+        )  # the guide's section, special and row loaded
 
         # Live reload: new words in the command's file, then `reload mygame`.
         hello = pack / "commands" / "do_hello.py"
@@ -125,7 +143,9 @@ def test_a_new_pack_is_played_over_telnet(tmp_path: Path, world: bool) -> None:
         p.cmd("reload mygame", expect=r"Reloaded mygame")
         p.cmd("hello", expect=r"Good day, everyone! This is the mygame pack\.")
         rooms = pack / "areas" / "glade" / "rooms.json"
-        rooms.write_text(rooms.read_text(encoding="utf-8").replace("Beside a Still Pool", "Beside a Clear Pool"), encoding="utf-8")
+        rooms.write_text(
+            rooms.read_text(encoding="utf-8").replace("Beside a Still Pool", "Beside a Clear Pool"), encoding="utf-8"
+        )
         p.cmd("reload mygame/glade", expect=r"Reloaded mygame/glade: room 2")
         p.cmd("look", expect=r"Beside a Clear Pool")
         p.send("quit")

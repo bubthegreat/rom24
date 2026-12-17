@@ -28,13 +28,13 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     fail = True
     dam = 0
 
-    if not handler_magic.saves_spell(
-        level + 2, victim, merc.DAM_FIRE
-    ) and not victim.imm_flags & ImmFlag.FIRE:
+    if not handler_magic.saves_spell(level + 2, victim, merc.DAM_FIRE) and not victim.imm_flags & ImmFlag.FIRE:
         # Stock iterates victim->carrying: one list holding both worn and
         # carried objects. This port's equivalent is ch.inventory (a worn
         # item lives there too; see Task 20's equipment model).
@@ -121,9 +121,7 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
                     if item.equipped_to:  # try to drop it */
                         if item.weapon_flags & WeaponFlag.FLAMING:
                             continue
-                        if victim.can_drop_item(item) and victim.unequip(
-                            item.equipped_to, True
-                        ):
+                        if victim.can_drop_item(item) and victim.unequip(item.equipped_to, True):
                             handler_game.act(
                                 "$n is burned by $p, and throws it to the ground.",
                                 victim,
@@ -131,9 +129,7 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
                                 None,
                                 merc.TO_ROOM,
                             )
-                            victim.send(
-                                "You throw your red-hot weapon to the ground!\n"
-                            )
+                            victim.send("You throw your red-hot weapon to the ground!\n")
                             dam += 1
                             victim.get(item)
                             victim.in_room.put(item)  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_heat_metal (magic.c 3121) passes the NULL in_room to obj_to_room, which reads it

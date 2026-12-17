@@ -1,4 +1,5 @@
 """rom24.registry: what pack and area code registers, and from which file."""
+
 import json
 import sys
 import textwrap

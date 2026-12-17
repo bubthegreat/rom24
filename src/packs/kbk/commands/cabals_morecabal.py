@@ -164,14 +164,22 @@ def do_shackles(ctx: api.CommandCtx) -> None:
     ):
         victim.affect_add(
             handler.init_affect(
-                "bloody shackles", ch.level, 6, location=location, modifier=modifier, aftype=_state().AFT_POWER,
+                "bloody shackles",
+                ch.level,
+                6,
+                location=location,
+                modifier=modifier,
+                aftype=_state().AFT_POWER,
             )
         )
     handler_game.act("You clasp barbed shackles onto $N wrists.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n clasps barbed shackles onto $N wrists.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(
         "Your hands involuntarily flinch from the stabbing pain as $n clasps barbed shackles onto your wrists.",
-        ch, None, victim, merc.TO_VICT,
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
     )
     _fight().damage(ch, victim, game_utils.number_range(20, 30), "bloody shackles", merc.DAM_NONE, True)
 
@@ -337,7 +345,12 @@ def do_insectswarm(ctx: api.CommandCtx) -> None:
         ch.mana -= 50
         victim.affect_add(
             handler.init_affect(
-                "insectswarm", ch.level, ch.level // 6, location=merc.APPLY_DEX, modifier=-3, aftype=_state().AFT_POWER,
+                "insectswarm",
+                ch.level,
+                ch.level // 6,
+                location=merc.APPLY_DEX,
+                modifier=-3,
+                aftype=_state().AFT_POWER,
                 owner=state.original_name(ch),
             )
         )
@@ -444,7 +457,9 @@ def do_dragonarmor(ctx: api.CommandCtx) -> None:
     obj.level = level
     obj.timer = 24
     for location, modifier in ((merc.APPLY_HITROLL, 5), (merc.APPLY_DAMROLL, 5), (merc.APPLY_AC, -(level // 8))):
-        paf = handler_game.AFFECT_DATA(type="dragonarmor", level=level, duration=-1, location=location, modifier=modifier)
+        paf = handler_game.AFFECT_DATA(
+            type="dragonarmor", level=level, duration=-1, location=location, modifier=modifier
+        )
         obj.affected.insert(0, paf)  # KBK prepends each (paf->next = obj->affected)
     ch.put(obj)
     handler_game.act("You forge $p from gleaming dragonscales!", ch, obj, None, merc.TO_CHAR)
@@ -493,9 +508,21 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
         ch.send("The arena is in use!\n")
         return
     if game_utils.number_percent() > state.skill(ch, "honorable combat") * 0.75:
-        handler_game.act("$n tries to call upon the Light to take $N away to fight to the death, but fails!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n tries to call upon the Light to take $N away to fight to the death, but fails!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         handler_game.act("You failed to call $N away to honorable combat.\n", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$n tries to call upon the Light to take you away to fight to the death, but fails!\n", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "$n tries to call upon the Light to take you away to fight to the death, but fails!\n",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
         ch.mana -= 200
         state_checks.WAIT_STATE(ch, PULSE * 3)
         _fight().multi_hit(victim, ch, merc.TYPE_UNDEFINED)
@@ -516,7 +543,12 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
     state.char(victim).old_room = here.vnum
     zombies = 0
     for zombie in state.people(_room(victim)):
-        if zombie.is_npc() and zombie.affected_by & AffectFlag.CHARM and state.mob_vnum(zombie) == MOB_VNUM_ZOMBIE and zombies < 3:
+        if (
+            zombie.is_npc()
+            and zombie.affected_by & AffectFlag.CHARM
+            and state.mob_vnum(zombie) == MOB_VNUM_ZOMBIE
+            and zombies < 3
+        ):
             state.move(zombie, arena)
             zombies += 1
     state.move(ch, arena)
@@ -529,6 +561,10 @@ def do_honorable_combat(ctx: api.CommandCtx) -> None:
     state_checks.WAIT_STATE(ch, PULSE)
     ch.affect_add(
         handler.init_affect(
-            "honorable combat", ch.level, 24, aftype=_state().AFT_POWER, msg="prevents usage of honorable combat",
+            "honorable combat",
+            ch.level,
+            24,
+            aftype=_state().AFT_POWER,
+            msg="prevents usage of honorable combat",
         )
     )

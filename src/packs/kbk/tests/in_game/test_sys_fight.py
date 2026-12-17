@@ -194,7 +194,9 @@ def test_a_mobs_corpse_holds_kbks_coins(two, mobs, monkeypatch):
     pin_range(monkeypatch, lambda low, high: high)
     lib().make_corpse(guard, a)
     corpse = corpse_in_room(room)
-    coins = [instance.items[number] for number in corpse.inventory if instance.items[number].item_type == merc.ITEM_MONEY]
+    coins = [
+        instance.items[number] for number in corpse.inventory if instance.items[number].item_type == merc.ITEM_MONEY
+    ]
     assert [coin.value[1] for coin in coins] == [10 * 20 + 10] and corpse.timer == 8
     corpse.extract()
 
@@ -221,7 +223,11 @@ def test_a_beheaded_ones_head_falls(two, said, monkeypatch):
     pin_bits(monkeypatch, lambda width: 0)
     fight.death_cry(b)
     assert "Sysb's severed head plops on the ground." in said(a)
-    head = next(instance.items[number] for number in a.in_room.items if instance.items[number].vnum == merc.OBJ_VNUM_SEVERED_HEAD)
+    head = next(
+        instance.items[number]
+        for number in a.in_room.items
+        if instance.items[number].vnum == merc.OBJ_VNUM_SEVERED_HEAD
+    )
     head.extract()
 
 
@@ -352,8 +358,15 @@ def test_an_unholy_weapon_steals_a_soul(two, said):
     handler = api.pack_module("kbk/lib/sys_handler.py")
     a, b = two
     sword = spawn_item(SWORD, a)
-    for location, modifier in ((merc.APPLY_HITROLL, 1), (merc.APPLY_DAMROLL, 1), (merc.APPLY_HIT, 50), (merc.APPLY_MANA, 50)):
-        sword.affect_add(handler.init_affect("unholy bless", 50, -1, location=location, modifier=modifier, where=merc.TO_OBJECT))
+    for location, modifier in (
+        (merc.APPLY_HITROLL, 1),
+        (merc.APPLY_DAMROLL, 1),
+        (merc.APPLY_HIT, 50),
+        (merc.APPLY_MANA, 50),
+    ):
+        sword.affect_add(
+            handler.init_affect("unholy bless", 50, -1, location=location, modifier=modifier, where=merc.TO_OBJECT)
+        )
     a.equip(sword, True, False, False, "main_hand")
     hit = a.max_hit
     kill(a, b)

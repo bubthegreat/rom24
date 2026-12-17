@@ -155,10 +155,7 @@ def own_extra_descr(entries: list[Old], index: Items) -> list[Old] | None:
     head, tail = entries[:-count], entries[-count:]
     copied = [one["keyword"] for one in tail] == [one.keyword for one in index.extra_descr] and (
         not head
-        or all(
-            one["description"].rstrip() == known.description.rstrip()
-            for one, known in zip(tail, index.extra_descr)
-        )
+        or all(one["description"].rstrip() == known.description.rstrip() for one, known in zip(tail, index.extra_descr))
     )
     return head if copied else None
 
@@ -283,7 +280,10 @@ def convert_player(old: Old, path: str) -> player_files.PlayerFile:
         raise CannotConvert("version %s; every build wrote 5" % old["version"])
     fields = {name: old[name] for name in _SAME_NAME if name in old}
     for name, family in (
-        ("act", F.PlrFlag), ("affected_by", F.AffectFlag), ("comm", F.CommFlag), ("wiznet", F.WizFlag),
+        ("act", F.PlrFlag),
+        ("affected_by", F.AffectFlag),
+        ("comm", F.CommFlag),
+        ("wiznet", F.WizFlag),
     ):
         if fields.get(name) is not None:
             fields[name] = family(fields[name])
@@ -418,9 +418,7 @@ def convert_character(old_dir: str, new_dir: str) -> list[str]:
         path = found.pop(number)
         with _naming(path):
             one = _read(path)
-            row = convert_object(
-                one, os.path.join(new_dir, "inventory", "%d-item.json" % number), oldest_first, notes
-            )
+            row = convert_object(one, os.path.join(new_dir, "inventory", "%d-item.json" % number), oldest_first, notes)
         if row is None:
             notes.append("object %d: no area has vnum %s; the game drops it" % (number, one["vnum"]))
             continue

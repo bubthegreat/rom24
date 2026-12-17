@@ -1,4 +1,5 @@
 """ctx-style pilot: the kick command (skill-gated combat)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
@@ -17,7 +18,9 @@ def do_kick(ctx: api.CommandCtx) -> None:
     if not ch.is_npc() and ch.level < ctx.skill_level("kick"):
         ctx.send("You better leave the martial arts to fighters.")
         return
-    if ch.is_npc() and not cast("Npc", ch).off_flags & api.OffFlag.KICK:  # Npc: is_npc() on the line (see Living.is_npc)
+    if (
+        ch.is_npc() and not cast("Npc", ch).off_flags & api.OffFlag.KICK
+    ):  # Npc: is_npc() on the line (see Living.is_npc)
         return
 
     victim = ctx.fighting

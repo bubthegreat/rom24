@@ -54,17 +54,11 @@ def do_order(ctx: api.CommandCtx) -> None:
         och = instance.characters.get(och_id)
         if och is None:
             continue  # an earlier order's command extracted it
-        if (
-            och.affected_by & AffectFlag.CHARM
-            and och.master == ch.instance_id
-            and (fAll or och == victim)
-        ):
+        if och.affected_by & AffectFlag.CHARM and och.master == ch.instance_id and (fAll or och == victim):
             found = True
             # Stock act_comm.c 1678 puts the line into act's format: its
             # "$" codes still work there, and its brackets print as typed.
-            handler_game.act(
-                "$n orders you to '%s'." % terminal.as_typed(argument), ch, None, och, merc.TO_VICT
-            )
+            handler_game.act("$n orders you to '%s'." % terminal.as_typed(argument), ch, None, och, merc.TO_VICT)
             och.interpret(argument)
 
     if found:

@@ -1,4 +1,5 @@
 """tools/convert_tables.py reads KBK's C tables as a C compiler would."""
+
 import importlib
 import json
 import os
@@ -146,7 +147,10 @@ const struct hometown_type hometown_table[MAX_HOMETOWN] =
 
 def _titles():
     levels = ",\n".join('{"%s %d", "%s %d"}' % (who, level, who, level) for level in range(61) for who in ("Man",))
-    return "char *const title_table[MAX_CLASS][MAX_LEVEL + 1][2] =\n{\n{%s},\n{%s}};\n" % (levels, levels.replace("Man", "Nec"))
+    return "char *const title_table[MAX_CLASS][MAX_LEVEL + 1][2] =\n{\n{%s},\n{%s}};\n" % (
+        levels,
+        levels.replace("Man", "Nec"),
+    )
 
 
 @pytest.fixture(scope="module")
@@ -166,7 +170,11 @@ def tool():
 @pytest.fixture
 def src(tmp_path):
     for name, text in (
-        ("merc.h", MERC_H), ("const.c", CONST_C), ("act_comm.c", POSES), ("tables.c", HOMETOWNS), ("titles.c", _titles())
+        ("merc.h", MERC_H),
+        ("const.c", CONST_C),
+        ("act_comm.c", POSES),
+        ("tables.c", HOMETOWNS),
+        ("titles.c", _titles()),
     ):
         (tmp_path / name).write_text(text, encoding="latin-1")
     return tmp_path
@@ -179,18 +187,46 @@ def tables(tool, src):
 
 def test_the_races(tables):
     races = tables["race_table.json"]
-    assert list(races) == ["human", "dwarf", "bat", "null"]  # a mob may be "null" (race 0): last, so no prefix finds it first
-    assert races["null"] == {"name": "null", **{field: [] for field in ("act", "aff", "off", "imm", "res", "vuln", "form", "parts")}}
+    assert list(races) == [
+        "human",
+        "dwarf",
+        "bat",
+        "null",
+    ]  # a mob may be "null" (race 0): last, so no prefix finds it first
+    assert races["null"] == {
+        "name": "null",
+        **{field: [] for field in ("act", "aff", "off", "imm", "res", "vuln", "form", "parts")},
+    }
     assert races["bat"] == {
-        "name": "bat", "act": [], "aff": ["flying"], "off": [], "imm": [], "res": [], "vuln": [], "form": ["edible"],
+        "name": "bat",
+        "act": [],
+        "aff": ["flying"],
+        "off": [],
+        "imm": [],
+        "res": [],
+        "vuln": [],
+        "form": ["edible"],
         "parts": ["head", "eye"],
     }
     dwarf = races["dwarf"]
-    assert (dwarf["aff"], dwarf["res"], dwarf["vuln"], dwarf["parts"]) == (["infrared"], ["poison"], ["drowning"], ["head", "arms"])
+    assert (dwarf["aff"], dwarf["res"], dwarf["vuln"], dwarf["parts"]) == (
+        ["infrared"],
+        ["poison"],
+        ["drowning"],
+        ["head", "arms"],
+    )
     assert dwarf["form"] == ["edible", "sentient", "biped", "mammal"]
-    assert {key: dwarf[key] for key in ("who_name", "points", "class_mult", "skills", "size", "align", "xpadd", "classes")} == {
-        "who_name": "Dwarf", "points": 0, "class_mult": {}, "skills": ["berserk", "lore"], "size": 2, "align": "gn",
-        "xpadd": 250, "classes": ["warrior"],
+    assert {
+        key: dwarf[key] for key in ("who_name", "points", "class_mult", "skills", "size", "align", "xpadd", "classes")
+    } == {
+        "who_name": "Dwarf",
+        "points": 0,
+        "class_mult": {},
+        "skills": ["berserk", "lore"],
+        "size": 2,
+        "align": "gn",
+        "xpadd": 250,
+        "classes": ["warrior"],
     }
     assert dwarf["stats"] == dwarf["max_stats"] == [22, 18, 22, 16, 25]  # comm.c 2099: the most, at creation
     assert not dwarf["new_characters"] and races["human"]["new_characters"]  # set_race
@@ -200,14 +236,35 @@ def test_the_races(tables):
 def test_the_classes(tables):
     warrior, necromancer = tables["guild_table.json"].values()
     assert {key: warrior[key] for key in warrior if key not in ("titles", "poses", "skills")} == {
-        "name": "warrior", "who_name": "War", "attr_prime": 0, "weapon": 3702, "guild_rooms": [3022, 8818, 20408],
-        "skill_adept": 75, "thac0_00": 20, "thac0_32": -10, "hp_min": 8, "hp_max": 19, "fMana": False,
-        "base_group": "class basics", "default_group": "class default", "align": "any", "xpadd": 0, "ctype": "fighter",
+        "name": "warrior",
+        "who_name": "War",
+        "attr_prime": 0,
+        "weapon": 3702,
+        "guild_rooms": [3022, 8818, 20408],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": -10,
+        "hp_min": 8,
+        "hp_max": 19,
+        "fMana": False,
+        "base_group": "class basics",
+        "default_group": "class default",
+        "align": "any",
+        "xpadd": 0,
+        "ctype": "fighter",
     }
-    assert warrior["poses"] == [["You sizzle with energy.", "$n sizzles with energy."], ["Blue sparks fly from your fingers.", "Blue sparks fly from $n's fingers."]]
+    assert warrior["poses"] == [
+        ["You sizzle with energy.", "$n sizzles with energy."],
+        ["Blue sparks fly from your fingers.", "Blue sparks fly from $n's fingers."],
+    ]
     assert necromancer["poses"] == []  # past the columns of pose_table
     assert necromancer["base_group"] == "class basics" and necromancer["attr_prime"] == 1
-    assert (necromancer["align"], necromancer["xpadd"], necromancer["ctype"], necromancer["fMana"]) == ("e", 100, "caster", True)
+    assert (necromancer["align"], necromancer["xpadd"], necromancer["ctype"], necromancer["fMana"]) == (
+        "e",
+        100,
+        "caster",
+        True,
+    )
     assert len(necromancer["titles"]) == 61 and necromancer["titles"][5] == ["Nec 5", "Nec 5"]
     # A spell that code registers has its levels in each class's row.
     assert (warrior["skills"], necromancer["skills"]) == ({"fireball": [53, 1]}, {"fireball": [27, 2]})
@@ -218,13 +275,30 @@ def test_the_skills(tables):
     assert tables["skill_order.json"] == ["reserved", "absorb", "fireball", "haggle", "awareness"]
     assert list(skills) == ["reserved", "absorb", "fireball", "haggle", "awareness"]
     assert skills["fireball"] == {  # core's code, KBK's numbers
-        "__override__": True, "target": 0, "minimum_position": 8, "slot": 26, "min_mana": 15, "beats": 12,
-        "noun_damage": "fireball", "msg_off": "!Fireball!", "msg_obj": "",
+        "__override__": True,
+        "target": 0,
+        "minimum_position": 8,
+        "slot": 26,
+        "min_mana": 15,
+        "beats": 12,
+        "noun_damage": "fireball",
+        "msg_off": "!Fireball!",
+        "msg_obj": "",
     }
     assert skills["absorb"] == {
-        "name": "absorb", "skill_level": {"warrior": 53, "necromancer": 33}, "rating": {"warrior": 1, "necromancer": 1},
-        "spell_fun": "NULL", "target": 3, "minimum_position": 8, "pgsn": None, "slot": 551, "min_mana": 100,
-        "beats": 12, "noun_damage": "", "msg_off": "The shimmering fields fade.", "msg_obj": "$p's field fades.",
+        "name": "absorb",
+        "skill_level": {"warrior": 53, "necromancer": 33},
+        "rating": {"warrior": 1, "necromancer": 1},
+        "spell_fun": "NULL",
+        "target": 3,
+        "minimum_position": 8,
+        "pgsn": None,
+        "slot": 551,
+        "min_mana": 100,
+        "beats": 12,
+        "noun_damage": "",
+        "msg_off": "The shimmering fields fade.",
+        "msg_obj": "$p's field fades.",
     }  # the second "absorb" row is not read: skill_lookup finds the first
     assert skills["reserved"]["spell_fun"] == "NULL" and skills["haggle"]["spell_fun"] is None
     assert skills["haggle"]["skill_level"] == {"warrior": 14, "necromancer": 0}  # C fills the short list with 0
@@ -236,15 +310,29 @@ def test_the_skills(tables):
 
 def test_the_groups(tables):
     groups = tables["group_table.json"]
-    assert groups["class basics"] == {"name": "class basics", "rating": {"warrior": 0, "necromancer": 0}, "spells": ["fireball", "haggle"]}
+    assert groups["class basics"] == {
+        "name": "class basics",
+        "rating": {"warrior": 0, "necromancer": 0},
+        "spells": ["fireball", "haggle"],
+    }
     assert groups["class default"]["spells"] == [] and groups["lich"]["rating"] == {"warrior": 0, "necromancer": 0}
 
 
 def test_the_count_of_the_source_is_the_same(tool, src):
     tables = tool.convert(tool.read_kbk(str(src)), {}, set())
-    assert tool.count_source(str(src)) == tool.counts(tables) == {
-        "races": 4, "pc races": 2, "classes": 2, "titles": 122, "skills": 5, "groups": 3, "hometowns": 1,
-    }
+    assert (
+        tool.count_source(str(src))
+        == tool.counts(tables)
+        == {
+            "races": 4,
+            "pc races": 2,
+            "classes": 2,
+            "titles": 122,
+            "skills": 5,
+            "groups": 3,
+            "hometowns": 1,
+        }
+    )
     assert tool.main(["--check", str(src)]) == 0
 
 
@@ -260,7 +348,11 @@ def test_the_c_reader(tool):
 
 def test_the_code_that_has_spells(tool):
     found = tool.registered_spells()
-    assert (found["cure light"], found["vampiric touch"], found["fireball"]) == ("core", "kbk", "kbk")  # KBK's fireball differs
+    assert (found["cure light"], found["vampiric touch"], found["fireball"]) == (
+        "core",
+        "kbk",
+        "kbk",
+    )  # KBK's fireball differs
     assert {"fireball", "backstab"} <= tool.stock_skills()
 
 

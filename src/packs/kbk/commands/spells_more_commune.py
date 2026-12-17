@@ -127,7 +127,9 @@ def do_commune(ctx: api.CommandCtx) -> None:
         ch.mana -= game_utils.c_div(mana, 2)
     else:
         ch.mana -= mana
-        if sn.target == merc.TAR_CHAR_OFFENSIVE and fight.is_safe(ch, cast("Living", victim)):  # Living: an offensive one has its victim
+        if sn.target == merc.TAR_CHAR_OFFENSIVE and fight.is_safe(
+            ch, cast("Living", victim)
+        ):  # Living: an offensive one has its victim
             return
         if sn.target == merc.TAR_CHAR_OFFENSIVE:
             hurt = cast("Living", victim)  # Living: as above
@@ -140,7 +142,9 @@ def do_commune(ctx: api.CommandCtx) -> None:
                     extra.myell(hurt, buf)
         _seen(ch, sn, victim)
         level = ch.level + game_utils.c_div(state.hitroll(ch), 20)
-        cast("SpellFun", sn.spell_fun)(sn.name, level, ch, vo, target)  # SpellFun: neither None nor SPELL_FUN_NULL (above)
+        cast("SpellFun", sn.spell_fun)(
+            sn.name, level, ch, vo, target
+        )  # SpellFun: neither None nor SPELL_FUN_NULL (above)
         state.improve(ch, sn.name, True, 1)
     if (
         (sn.target == merc.TAR_CHAR_OFFENSIVE or (sn.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR))

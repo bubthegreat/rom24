@@ -88,17 +88,20 @@ def do_ostat(ctx: api.CommandCtx) -> None:
         "Number: %d/%d  Weight: %d/%d/%d (10th pounds)\n"
         % (1, obj.get_number(), obj.weight, obj.get_weight(), obj.true_weight())
     )
-    ch.send(
-        "Level: %d  Cost: %d  Condition: %d  Timer: %d\n"
-        % (obj.level, obj.cost, obj.condition, obj.timer)
-    )
+    ch.send("Level: %d  Cost: %d  Condition: %d  Timer: %d\n" % (obj.level, obj.cost, obj.condition, obj.timer))
 
     # Stock obj->in_room, obj->in_obj and obj->carried_by are the object's
     # own holder: NULL unless it holds the object directly.
     holder = obj.environment
-    in_room = cast("Room", holder) if holder is not None and holder.is_room else None  # Room: only a Room sets is_room (the test on the line)
-    in_obj = cast("Items", holder) if holder is not None and holder.is_item else None  # Items: only an Items sets is_item (the test on the line)
-    carried_by = cast("Living", holder) if holder is not None and holder.is_living else None  # Living: only a Living sets is_living (the test on the line)
+    in_room = (
+        cast("Room", holder) if holder is not None and holder.is_room else None
+    )  # Room: only a Room sets is_room (the test on the line)
+    in_obj = (
+        cast("Items", holder) if holder is not None and holder.is_item else None
+    )  # Items: only an Items sets is_item (the test on the line)
+    carried_by = (
+        cast("Living", holder) if holder is not None and holder.is_living else None
+    )  # Living: only a Living sets is_living (the test on the line)
     wear_loc = merc.WEAR_NONE
     if carried_by is not None:
         slot = obj.equipped_to
@@ -118,10 +121,7 @@ def do_ostat(ctx: api.CommandCtx) -> None:
             wear_loc,
         )
     )
-    ch.send(
-        "Values: %d %d %d %d %d\n"
-        % tuple(handler_item.stock_value(obj, i) for i in range(5))
-    )
+    ch.send("Values: %d %d %d %d %d\n" % tuple(handler_item.stock_value(obj, i) for i in range(5)))
 
     # now give out vital statistics as per identify
     if obj.item_type in (merc.ITEM_SCROLL, merc.ITEM_POTION, merc.ITEM_PILL):
@@ -132,10 +132,7 @@ def do_ostat(ctx: api.CommandCtx) -> None:
                 ch.send(" '%s'" % name)
         ch.send(".\n")
     elif obj.item_type in (merc.ITEM_WAND, merc.ITEM_STAFF):
-        ch.send(
-            "Has %d(%d) charges of level %d"
-            % (obj.value[1], obj.value[2], obj.value[0])
-        )
+        ch.send("Has %d(%d) charges of level %d" % (obj.value[1], obj.value[2], obj.value[0]))
         name = _spell_name(obj.value[3])
         if name is not None:
             ch.send(" '%s'" % name)
@@ -150,18 +147,30 @@ def do_ostat(ctx: api.CommandCtx) -> None:
         if obj.new_format:
             ch.send(
                 "Damage is %dd%d (average %d)\n"
-                % (obj.value[1], obj.value[2], game_utils.c_div((1 + cast("int", obj.value[2])) * cast("int", obj.value[1]), 2))  # a new-format weapon (item type tested above): value[1] is its dice number, value[2] its dice size, numbers
+                % (
+                    obj.value[1],
+                    obj.value[2],
+                    game_utils.c_div((1 + cast("int", obj.value[2])) * cast("int", obj.value[1]), 2),
+                )  # a new-format weapon (item type tested above): value[1] is its dice number, value[2] its dice size, numbers
             )
         else:
             ch.send(
                 "Damage is %d to %d (average %d)\n"
-                % (obj.value[1], obj.value[2], game_utils.c_div(cast("int", obj.value[1]) + cast("int", obj.value[2]), 2))  # an old-format weapon (item type tested above): value[1] and value[2] are its damage range, numbers
+                % (
+                    obj.value[1],
+                    obj.value[2],
+                    game_utils.c_div(cast("int", obj.value[1]) + cast("int", obj.value[2]), 2),
+                )  # an old-format weapon (item type tested above): value[1] and value[2] are its damage range, numbers
             )
         ch.send(
             "Damage noun is %s.\n"
             % (
-                const.attack_table[cast("int", obj.value[3])].noun  # a weapon (item type tested above): value[3] is its attack type, a number
-                if 0 < cast("int", obj.value[3]) < len(const.attack_table)  # a weapon (item type tested above): value[3] is its attack type, a number
+                const.attack_table[
+                    cast("int", obj.value[3])
+                ].noun  # a weapon (item type tested above): value[3] is its attack type, a number
+                if 0
+                < cast("int", obj.value[3])
+                < len(const.attack_table)  # a weapon (item type tested above): value[3] is its attack type, a number
                 else "undefined"
             )
         )
@@ -175,7 +184,11 @@ def do_ostat(ctx: api.CommandCtx) -> None:
     elif obj.item_type == merc.ITEM_CONTAINER:
         ch.send(
             "Capacity: %d#  Maximum weight: %d#  flags: %s\n"
-            % (obj.value[0], obj.value[3], flags.text(flags.ContainerFlag(cast("int", obj.value[1]))))  # a container (item type tested above): value[1] is its flags, a number
+            % (
+                obj.value[0],
+                obj.value[3],
+                flags.text(flags.ContainerFlag(cast("int", obj.value[1]))),
+            )  # a container (item type tested above): value[1] is its flags, a number
         )
         if obj.value[4] != 100:
             ch.send("Weight multiplier: %d%%\n" % obj.value[4])
@@ -201,10 +214,7 @@ def do_ostat(ctx: api.CommandCtx) -> None:
     if not obj.enchanted:
         index_affects = list(getattr(_template(obj), "affected", []))
     for paf in own_affects:
-        ch.send(
-            "Affects %s by %d, level %d"
-            % (merc.affect_loc_name(paf.location), paf.modifier, paf.level)
-        )
+        ch.send("Affects %s by %d, level %d" % (merc.affect_loc_name(paf.location), paf.modifier, paf.level))
         if paf.duration > -1:
             ch.send(", %d hours.\n" % paf.duration)
         else:
@@ -212,10 +222,7 @@ def do_ostat(ctx: api.CommandCtx) -> None:
         if paf.bitvector:
             ch.send(handler_game.bit_line(paf))
     for paf in index_affects:
-        ch.send(
-            "Affects %s by %d, level %d.\n"
-            % (merc.affect_loc_name(paf.location), paf.modifier, paf.level)
-        )
+        ch.send("Affects %s by %d, level %d.\n" % (merc.affect_loc_name(paf.location), paf.modifier, paf.level))
         if paf.bitvector:
             ch.send(handler_game.bit_line(paf, weapon_case=False))
 

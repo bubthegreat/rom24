@@ -20,7 +20,10 @@ def do_count(ctx: api.CommandCtx) -> None:
         [
             d
             for d in merc.descriptor_list
-            if d.is_connected(nanny.con_playing) and ch.can_see(cast("Living", d.character))  # Living: con_playing is tested first (a playing descriptor holds its character)
+            if d.is_connected(nanny.con_playing)
+            and ch.can_see(
+                cast("Living", d.character)
+            )  # Living: con_playing is tested first (a playing descriptor holds its character)
         ]
     )
     merc.max_on = max(count, merc.max_on)
@@ -28,9 +31,7 @@ def do_count(ctx: api.CommandCtx) -> None:
     if merc.max_on == count:
         ch.send("There are %d characters on, the most so far today.\n" % count)
     else:
-        ch.send(
-            "There are %d characters on, the most on today was %d.\n" % (count, merc.max_on)
-        )
+        ch.send("There are %d characters on, the most on today was %d.\n" % (count, merc.max_on))
 
 
 api.register("count", do_count, pos=merc.POS_SLEEPING, level=0, log=merc.LOG_NORMAL, show=1)

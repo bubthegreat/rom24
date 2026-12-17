@@ -201,6 +201,7 @@ class Problem:
     """One thing that went wrong: its kind (log, drop, prompt or repo), the worker, the command, the detail, and the
     end of what the player saw.
     """
+
     kind: str  # log, drop, prompt, repo
     worker: str
     command: str
@@ -213,6 +214,7 @@ class Tally:
     """Counts of what was exercised (commands, runs, spells, casts, rooms, mobs, objects), the commands skipped
     with the reason, the ones that answered Huh?, and the spells nobody could cast.
     """
+
     commands: int = 0
     command_runs: int = 0
     spells: int = 0
@@ -227,11 +229,13 @@ class Tally:
 
 class DroppedError(Exception):
     """The connection closed while a command ran."""
+
     pass
 
 
 class NoPromptError(Exception):
     """No prompt came back in time after a command."""
+
     pass
 
 
@@ -321,6 +325,7 @@ class Game:
     """A run of one game (stock or kbk): its server, the catalog of what to exercise, the problems found and the
     counts.
     """
+
     def __init__(self, name: str, work: Path, workers: int, parts: set[str], limit: int, verbose: bool) -> None:
         self.name = name
         self.work = work
@@ -391,7 +396,11 @@ class Game:
         p.answer(name, r"Password:")
         p.send(PASSWORD)
         # The old connection may not be closed yet at the server's end.
-        if p.wait_for(r"Do you wish to connect anyway|%s" % PROMPT_ANY_RE.pattern, what="the first prompt").group(0).startswith("Do"):
+        if (
+            p.wait_for(r"Do you wish to connect anyway|%s" % PROMPT_ANY_RE.pattern, what="the first prompt")
+            .group(0)
+            .startswith("Do")
+        ):
             p.answer("y", PROMPT_ANY_RE.pattern)
         p.settle(0.3)
         return p
@@ -426,7 +435,10 @@ class Game:
         """Record a problem, and print its first line."""
         with self.lock:
             self.problems.append(Problem(kind, p.label, command, detail, p.text[-1500:]))
-        print("  %s: %s %s: %r: %s" % (self.name, kind, p.label, command, detail.splitlines()[0] if detail else ""), flush=True)
+        print(
+            "  %s: %s %s: %r: %s" % (self.name, kind, p.label, command, detail.splitlines()[0] if detail else ""),
+            flush=True,
+        )
 
     def check(self, p: ExPlayer, command: str) -> None:
         """Record each new bad line of the server log as a problem of the command that was just run."""
@@ -544,6 +556,7 @@ class Exercise:
     """The jobs to run: picks a mob and objects from the catalog, and gives each worker its own sandbox room. Raises
     PlayError if there are fewer empty rooms than workers.
     """
+
     def __init__(self, game: Game, players: list[ExPlayer]) -> None:
         self.game = game
         cat = game.cat
@@ -564,7 +577,9 @@ class Exercise:
         kbk_skills = ROOT / "src" / "packs" / "kbk" / "kbk_skills.json"
         if game.name == "kbk" and kbk_skills.exists():
             kinds = {name: row["ctype"] for name, row in json.loads(kbk_skills.read_text()).items()}
-        self.verb = {name: {"commune": "commune", "power": "call"}.get(kinds.get(name, ""), "cast") for name, _ in cat["spells"]}
+        self.verb = {
+            name: {"commune": "commune", "power": "call"}.get(kinds.get(name, ""), "cast") for name, _ in cat["spells"]
+        }
 
     def obj_for(self, what: str) -> list[Any]:
         """The objects to use for a command or spell: those of the kind it needs, else the weapons."""
@@ -575,6 +590,7 @@ class Exercise:
 
     def command_job(self, name: str) -> Callable[[Worker], None]:
         """A job that runs the command with each of its typical arguments, in a fresh sandbox."""
+
         def job(w: Worker) -> None:
             obj = self.obj_for(name)
             w.reset(self.mob[0], obj[0])
@@ -596,6 +612,7 @@ class Exercise:
 
     def spell_job(self, name: str, target: int) -> Callable[[Worker], None]:
         """A job that casts the spell at a mob, at self, with no target, and at an object if it takes one."""
+
         def job(w: Worker) -> None:
             obj = self.obj_for(name)
             w.reset(self.mob[0], obj[0])
@@ -620,6 +637,7 @@ class Exercise:
 
     def rooms_job(self, vnums: list[int]) -> Callable[[Worker], None]:
         """A job that goes to each room and looks, then goes back to the sandbox."""
+
         def job(w: Worker) -> None:
             for i, vnum in enumerate(vnums):
                 if i % 20 == 0:
@@ -632,6 +650,7 @@ class Exercise:
 
     def mobs_job(self, rows: list[Any]) -> Callable[[Worker], None]:
         """A job that loads each mob in the sandbox, looks at it, and purges it."""
+
         def job(w: Worker) -> None:
             for i, (vnum, word, *_) in enumerate(rows):
                 if i % 10 == 0:
@@ -646,6 +665,7 @@ class Exercise:
 
     def objs_job(self, rows: list[Any]) -> Callable[[Worker], None]:
         """A job that loads each object in the sandbox, looks at it, drops it and purges it."""
+
         def job(w: Worker) -> None:
             for i, (vnum, word, *_) in enumerate(rows):
                 if i % 10 == 0:
@@ -722,7 +742,10 @@ class Exercise:
                         return
                 left = work.qsize()
                 if left % 25 == 0:
-                    print("  %s: %d of %d jobs left (%.0f s)" % (self.game.name, left, total, time.monotonic() - started), flush=True)
+                    print(
+                        "  %s: %d of %d jobs left (%.0f s)" % (self.game.name, left, total, time.monotonic() - started),
+                        flush=True,
+                    )
 
         threads = [threading.Thread(target=loop, args=(w,), daemon=True) for w in self.workers]
         for t in threads:
@@ -837,11 +860,23 @@ def run_game(name: str, args: argparse.Namespace) -> Game:
     try:
         game.server = ExServer(name, PACKS[name], work)
         if child.wait(timeout=600):
-            raise PlayError("%s: the catalog failed:\n%s" % (name, (work / "catalog" / "catalog.err").read_text()[-3000:]))
+            raise PlayError(
+                "%s: the catalog failed:\n%s" % (name, (work / "catalog" / "catalog.err").read_text()[-3000:])
+            )
         game.cat = json.loads(game.cat_path.read_text())
-        print("%s: booted in %.1f s; %d commands, %d spells, %d rooms, %d mobs, %d objects" % (
-            name, game.server.boot_seconds, len(game.cat["commands"]), len(game.cat["spells"]),
-            len(game.cat["rooms"]), len(game.cat["mobs"]), len(game.cat["objs"])), flush=True)
+        print(
+            "%s: booted in %.1f s; %d commands, %d spells, %d rooms, %d mobs, %d objects"
+            % (
+                name,
+                game.server.boot_seconds,
+                len(game.cat["commands"]),
+                len(game.cat["spells"]),
+                len(game.cat["rooms"]),
+                len(game.cat["mobs"]),
+                len(game.cat["objs"]),
+            ),
+            flush=True,
+        )
         players = game.immortals()
         exercise = Exercise(game, players)
         exercise.run()
@@ -884,7 +919,8 @@ def report(game: Game) -> str:
     """The text report of a game: pass or fail, the counts, the skipped and the problems."""
     t = game.tally
     out = [
-        "== %s: %s in %.0f s" % (game.name, "PASS" if not game.problems else "FAIL (%d problems)" % len(game.problems), game.seconds),
+        "== %s: %s in %.0f s"
+        % (game.name, "PASS" if not game.problems else "FAIL (%d problems)" % len(game.problems), game.seconds),
         "   commands: %d (%d runs), spells: %d (%d casts), rooms: %d, mobs: %d, objects: %d"
         % (t.commands, t.command_runs, t.spells, t.casts, t.rooms, t.mobs, t.objects),
     ]
@@ -902,7 +938,10 @@ def report(game: Game) -> str:
         if sig in seen:
             continue
         seen.add(sig)
-        out.append("-- %s by %s after %r\n%s\n--- what it saw last ---\n%s" % (problem.kind, problem.worker, problem.command, problem.detail, problem.seen[-800:]))
+        out.append(
+            "-- %s by %s after %r\n%s\n--- what it saw last ---\n%s"
+            % (problem.kind, problem.worker, problem.command, problem.detail, problem.seen[-800:])
+        )
     return "\n".join(out)
 
 

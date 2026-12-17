@@ -16,6 +16,7 @@ bits, an 'R' reset shuffles them) and each container's lock value (a 'P'
 reset copies its index's). The root conftest extracts the mobs and
 objects the passes made.
 """
+
 import collections
 
 import pytest
@@ -48,9 +49,7 @@ def _room(vnum):
 
 def _expected_mob_counts():
     """Replay stock's 'M' rules over PASSES passes, from today's counts."""
-    total = collections.Counter(
-        {vnum: len(ids) for vnum, ids in instance.instances_by_npc.items()}
-    )
+    total = collections.Counter({vnum: len(ids) for vnum, ids in instance.instances_by_npc.items()})
     in_room = collections.Counter()
     for room in instance.rooms.values():
         for ch_id in room.people:
@@ -79,9 +78,7 @@ def test_reset_area_three_times_over_every_area(discord, booted_world):
         for room in instance.rooms.values()
     }
     saved_locks = {
-        item.instance_id: item.value[1]
-        for item in instance.items.values()
-        if item.item_type == merc.ITEM_CONTAINER
+        item.instance_id: item.value[1] for item in instance.items.values() if item.item_type == merc.ITEM_CONTAINER
     }
     expected = _expected_mob_counts()
     before = sum(len(ids) for ids in instance.instances_by_npc.values())
@@ -103,9 +100,11 @@ def test_reset_area_three_times_over_every_area(discord, booted_world):
             for reset in area.reset_list:
                 if reset.command == "O" and reset.arg1 in instance.item_templates:
                     room = _room(reset.arg3)
-                    assert any(
-                        instance.items[i].vnum == reset.arg1 for i in room.items if i in instance.items
-                    ), (area.name, reset.arg1, reset.arg3)
+                    assert any(instance.items[i].vnum == reset.arg1 for i in room.items if i in instance.items), (
+                        area.name,
+                        reset.arg1,
+                        reset.arg3,
+                    )
     finally:
         for room_id, exits in saved_exits.items():
             room = instance.rooms[room_id]

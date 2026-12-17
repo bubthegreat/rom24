@@ -26,14 +26,14 @@ def spell_shield(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if state_checks.is_affected(victim, sn):
         if victim == ch:
             ch.send("You are already shielded from harm.\n")
         else:
-            handler_game.act(
-                "$N is already protected by a shield.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N is already protected by a shield.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
@@ -44,8 +44,6 @@ def spell_shield(ctx: api.SpellCtx) -> None:
     af.modifier = -20
     af.bitvector = 0
     ctx.put_affect(victim, af)
-    handler_game.act(
-        "$n is surrounded by a force shield.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n is surrounded by a force shield.", victim, None, None, merc.TO_ROOM)
     victim.send("You are surrounded by a force shield.\n")
     return

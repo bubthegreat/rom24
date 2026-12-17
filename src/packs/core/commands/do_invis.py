@@ -6,6 +6,7 @@ from rom24 import api, game_utils, handler_game, merc
 
 logger = logging.getLogger(__name__)
 
+
 # New routines by Dionysos.
 def do_invis(ctx: api.CommandCtx) -> None:
     """Stock act_wiz.c do_invis: toggle wizinvis, or set it to a level from 2 up to your trust. Others see
@@ -19,15 +20,11 @@ def do_invis(ctx: api.CommandCtx) -> None:
         # take the default path
         if ch.invis_level:
             ch.invis_level = 0
-            handler_game.act(
-                "$n slowly fades into existence.", ch, None, None, merc.TO_ROOM
-            )
+            handler_game.act("$n slowly fades into existence.", ch, None, None, merc.TO_ROOM)
             ch.send("You slowly fade back into existence.\n")
         else:
             ch.invis_level = ch.trust
-            handler_game.act(
-                "$n slowly fades into thin air.", ch, None, None, merc.TO_ROOM
-            )
+            handler_game.act("$n slowly fades into thin air.", ch, None, None, merc.TO_ROOM)
             ch.send("You slowly vanish into thin air.\n")
     else:
         # do the level thing
@@ -39,9 +36,7 @@ def do_invis(ctx: api.CommandCtx) -> None:
         else:
             ch.reply = None
             ch.invis_level = level
-            handler_game.act(
-                "$n slowly fades into thin air.", ch, None, None, merc.TO_ROOM
-            )
+            handler_game.act("$n slowly fades into thin air.", ch, None, None, merc.TO_ROOM)
             ch.send("You slowly vanish into thin air.\n")
             return
 

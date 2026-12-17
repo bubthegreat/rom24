@@ -271,8 +271,9 @@ def test_one_immune_to_sleep_is_unaffected(players, said):
     ch, other = players("Sleepless", level=30), players("Watcher", level=30)
     ch.imm_flags |= ImmFlag(1 << 26)
     said(other)
-    ch.affect_add(handler_game.AFFECT_DATA(type="sleep", level=30, duration=5, where=merc.TO_AFFECTS,
-                                           bitvector=AffectFlag.SLEEP))
+    ch.affect_add(
+        handler_game.AFFECT_DATA(type="sleep", level=30, duration=5, where=merc.TO_AFFECTS, bitvector=AffectFlag.SLEEP)
+    )
     assert ch.affected == [] and "You are unaffected." in said(ch)
     assert "Sleepless is unaffected." in said(other)
 

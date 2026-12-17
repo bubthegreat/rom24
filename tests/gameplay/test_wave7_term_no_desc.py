@@ -11,6 +11,7 @@ once when ch->desc is NULL (do_switch, act_wiz.c 2191-2192; do_return,
 act_wiz.c 2253-2254). So `term` does the same: a character with no
 connection gets nothing, and nothing changes.
 """
+
 from rom24 import handler_ch, instance
 from rom24.flags import AffectFlag
 from tests.gameplay.helpers import make_pc, run, spawn_mob

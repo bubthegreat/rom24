@@ -34,9 +34,7 @@ from tests.gameplay.wire import on_the_wire, wire_text
         ("help imotd", " [Hit Return to continue]"),
     ],
 )
-def test_help_text_reaches_the_client_as_stock_wrote_it(
-    booted_world, monkeypatch, colour_codes, command, stock_line
-):
+def test_help_text_reaches_the_client_as_stock_wrote_it(booted_world, monkeypatch, colour_codes, command, stock_line):
     """Stock prints help text as it is (act_info.c do_help 1787-1793 adds it
     to a buffer; page_to_char sends it). In either colour setting the port
     must send the same line, with no escape code in it."""

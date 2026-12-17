@@ -200,7 +200,9 @@ def test_one_who_flies_is_not_dragged(pc):
     door, ahead = ways(ch.in_room)[0]
     mark(ranger, "drag snare")
     lay(ahead, "drag snare", level=0, owner="Mvdragger2")
-    ch.affect_add(handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="fly", duration=5, bitvector=api.AffectFlag.FLYING))
+    ch.affect_add(
+        handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="fly", duration=5, bitvector=api.AffectFlag.FLYING)
+    )
     run(ch, DIRS[door])
     assert ch.in_room is ahead and ranger.is_affected("drag snare")
 
@@ -388,9 +390,12 @@ def test_a_pathfinder_walks_in_the_wild(players):
         room
         for room in sorted(instance.rooms.values(), key=lambda room: room.vnum)
         if room.sector_type == merc.SECT_FOREST
-        and (way := room.exit[merc.DIR_NORTH]) and way.to_room and not way.exit_info
+        and (way := room.exit[merc.DIR_NORTH])
+        and way.to_room
+        and not way.exit_info
         and instance.rooms[way.to_room].sector_type == merc.SECT_FOREST
-        and not room.room_flags and not instance.rooms[way.to_room].room_flags
+        and not room.room_flags
+        and not instance.rooms[way.to_room].room_flags
         and not kbk(room.in_area).explore
     )
     there = instance.rooms[start.exit[merc.DIR_NORTH].to_room]

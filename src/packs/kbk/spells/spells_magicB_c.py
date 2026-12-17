@@ -140,8 +140,14 @@ def spell_haste(ctx: api.SpellCtx) -> None:
     modifier = 1 + (level >= 18) + (level >= 25) + (level >= 32)
     victim.affect_add(
         handler.init_affect(
-            sn, level, level // 2, location=merc.APPLY_DEX, modifier=modifier, bitvector=AffectFlag.HASTE,
-            aftype=state.AFT_SPELL, msg="increases likelihood of attacks and dexterity by %d" % modifier,
+            sn,
+            level,
+            level // 2,
+            location=merc.APPLY_DEX,
+            modifier=modifier,
+            bitvector=AffectFlag.HASTE,
+            aftype=state.AFT_SPELL,
+            msg="increases likelihood of attacks and dexterity by %d" % modifier,
         )
     )
     victim.send("You feel yourself moving more quickly.\n")
@@ -173,8 +179,16 @@ def spell_heat_metal(ctx: api.SpellCtx) -> None:
 
 # KBK magic.c spell_identify 3878-3912: each weapon class's words.
 _WEAPON_TYPES = {
-    "exotic": "exotic", "sword": "sword", "dagger": "dagger", "spear": "spear/staff", "mace": "mace/club",
-    "axe": "axe", "flail": "flail", "whip": "whip", "polearm": "polearm", "staff": "staff",
+    "exotic": "exotic",
+    "sword": "sword",
+    "dagger": "dagger",
+    "spear": "spear/staff",
+    "mace": "mace/club",
+    "axe": "axe",
+    "flail": "flail",
+    "whip": "whip",
+    "polearm": "polearm",
+    "staff": "staff",
 }
 
 
@@ -210,11 +224,18 @@ def spell_identify(ctx: api.SpellCtx) -> None:
     item = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object
     index = instance.item_templates[item.vnum]
     buf = "Object '%s' is type %s, extra flags %s.\nWeight is %d, value is %d, level is %d.\nMaterial is %s.\n" % (
-        terminal.as_typed(item.name), item.item_type, flags.text(item.extra_flags),
-        item.weight, item.cost, item.level, item.material,
+        terminal.as_typed(item.name),
+        item.item_type,
+        flags.text(item.extra_flags),
+        item.weight,
+        item.cost,
+        item.level,
+        item.material,
     )
     ch.send(buf)
-    buf = "restrict flags %s.\n" % api.pack_module("kbk/lib/remainder_helpers.py").restrict_bit_name(index.packs["kbk"].restrict)
+    buf = "restrict flags %s.\n" % api.pack_module("kbk/lib/remainder_helpers.py").restrict_bit_name(
+        index.packs["kbk"].restrict
+    )
     ch.send(buf)
     if item.item_type in (merc.ITEM_SCROLL, merc.ITEM_POTION, merc.ITEM_PILL):
         buf = "Level %d spells of:" % item.value[0]
@@ -238,7 +259,9 @@ def spell_identify(ctx: api.SpellCtx) -> None:
             ch.send(buf)
     elif item.item_type == merc.ITEM_CONTAINER:
         buf = "Capacity: %d#  Maximum weight: %d#  flags: %s\n" % (
-            item.value[0], item.value[3], flags.text(ContainerFlag(cast("int", item.value[1]))),  # a container: value[1] is its flags
+            item.value[0],
+            item.value[3],
+            flags.text(ContainerFlag(cast("int", item.value[1]))),  # a container: value[1] is its flags
         )
         ch.send(buf)
     elif item.item_type == merc.ITEM_WEAPON:
@@ -254,7 +277,10 @@ def spell_identify(ctx: api.SpellCtx) -> None:
             ch.send(buf)
     elif item.item_type == merc.ITEM_ARMOR:
         buf = "Armor class is %d pierce, %d bash, %d slash, and %d vs. magic.\n" % (
-            item.value[0], item.value[1], item.value[2], item.value[3],
+            item.value[0],
+            item.value[1],
+            item.value[2],
+            item.value[3],
         )
         ch.send(buf)
 
@@ -393,7 +419,9 @@ def spell_locate_object(ctx: api.SpellCtx) -> None:
         carrier = in_item.in_living
         if carrier is None or not carrier.is_affected("cloak"):
             holder = in_item.environment
-            room = cast("Room | None", holder if holder is not None and holder.is_room else None)  # Room: only a Room sets is_room
+            room = cast(
+                "Room | None", holder if holder is not None and holder.is_room else None
+            )  # Room: only a Room sets is_room
             if carrier is not None and ch.can_see(carrier):
                 buf = "%s is carried by %s\n" % (item.short_descr, terminal.as_typed(state_checks.PERS(carrier, ch)))
             elif ch.is_immortal() and room is not None:
@@ -489,7 +517,11 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
         gch.send("You slowly fade out of existence.\n")
         gch.affect_add(
             handler.init_affect(
-                ctx.sn, level // 2, 24, bitvector=AffectFlag.INVISIBLE, aftype=state.spell_aftype(ch),
+                ctx.sn,
+                level // 2,
+                24,
+                bitvector=AffectFlag.INVISIBLE,
+                aftype=state.spell_aftype(ch),
                 msg="grants invisibility",
             )
         )
@@ -530,8 +562,14 @@ def spell_plague(ctx: api.SpellCtx) -> None:
         return
     victim.affect_join(
         handler.init_affect(
-            ctx.sn, level * 3 // 4, 12, location=merc.APPLY_STR, modifier=-2, bitvector=AffectFlag.PLAGUE,
-            aftype=state.AFT_MALADY, owner=state.original_name(ch),
+            ctx.sn,
+            level * 3 // 4,
+            12,
+            location=merc.APPLY_STR,
+            modifier=-2,
+            bitvector=AffectFlag.PLAGUE,
+            aftype=state.AFT_MALADY,
+            owner=state.original_name(ch),
         )
     )
     victim.send("You scream in agony as plague sores erupt from your skin.\n")
@@ -570,7 +608,11 @@ def spell_poison(ctx: api.SpellCtx) -> None:
             return
         if obj.item_type == merc.ITEM_WEAPON:
             if obj.weapon_flags & (
-                WeaponFlag.FLAMING | WeaponFlag.FROST | WeaponFlag.VAMPIRIC | WeaponFlag.SHARP | WeaponFlag.VORPAL
+                WeaponFlag.FLAMING
+                | WeaponFlag.FROST
+                | WeaponFlag.VAMPIRIC
+                | WeaponFlag.SHARP
+                | WeaponFlag.VORPAL
                 | WeaponFlag.SHOCKING
             ) or obj.extra_flags & (ExtraFlag.BLESS | ExtraFlag.BURN_PROOF):
                 handler_game.act("You can't seem to envenom $p.", ch, obj, None, merc.TO_CHAR)
@@ -580,7 +622,11 @@ def spell_poison(ctx: api.SpellCtx) -> None:
                 return
             obj.affect_add(
                 handler.init_affect(
-                    sn, level // 2, level // 8, bitvector=WeaponFlag.POISON, where=merc.TO_WEAPON,
+                    sn,
+                    level // 2,
+                    level // 8,
+                    bitvector=WeaponFlag.POISON,
+                    where=merc.TO_WEAPON,
                     aftype=state.spell_aftype(ch),
                 )
             )
@@ -602,8 +648,14 @@ def spell_poison(ctx: api.SpellCtx) -> None:
     # KBK sets af.type to the aftype, then to sn: the aftype stays 0, a spell's.
     victim.affect_join(
         handler.init_affect(
-            sn, level, level // 8, location=merc.APPLY_STR, modifier=-2, bitvector=AffectFlag.POISON,
-            aftype=state.AFT_SPELL, owner=state.original_name(ch),
+            sn,
+            level,
+            level // 8,
+            location=merc.APPLY_STR,
+            modifier=-2,
+            bitvector=AffectFlag.POISON,
+            aftype=state.AFT_SPELL,
+            owner=state.original_name(ch),
         )
     )
     victim.send("You feel very sick.\n")

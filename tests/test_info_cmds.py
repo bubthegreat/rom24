@@ -33,7 +33,7 @@ class StubChar:
 def test_do_time_shows_clock_and_startup(booted_world, command):
 
     ch = StubChar()
-    command('time')(ch, "")
+    command("time")(ch, "")
     out = ch.output
     assert "o'clock" in out
     assert "Month of" in out
@@ -42,14 +42,14 @@ def test_do_time_shows_clock_and_startup(booted_world, command):
 
 
 def test_do_time_todo_removed(command_source):
-    assert "Known broken" not in command_source('time')
+    assert "Known broken" not in command_source("time")
 
 
 # --- do_scroll ---------------------------------------------------------------
 def test_do_scroll_sets_lines(booted_world, command):
 
     ch = StubChar()
-    command('scroll')(ch, "50")
+    command("scroll")(ch, "50")
     # stock ROM stores lines - 2
     assert ch.lines == 48
     assert "Scroll set to 50 lines." in ch.output
@@ -59,35 +59,35 @@ def test_do_scroll_disable_and_reject(booted_world, command):
 
     ch = StubChar()
     ch.lines = 20
-    command('scroll')(ch, "0")
+    command("scroll")(ch, "0")
     assert ch.lines == 0
     assert "Paging disabled." in ch.output
 
     ch2 = StubChar()
-    command('scroll')(ch2, "5")  # below the reasonable range
+    command("scroll")(ch2, "5")  # below the reasonable range
     assert "reasonable number" in ch2.output
 
     ch3 = StubChar()
-    command('scroll')(ch3, "notanumber")
+    command("scroll")(ch3, "notanumber")
     assert "must provide a number" in ch3.output
 
 
 def test_do_scroll_todo_removed(command_source):
-    assert "Known broken" not in command_source('scroll')
+    assert "Known broken" not in command_source("scroll")
 
 
 # --- do_count ----------------------------------------------------------------
 def test_do_count_reports(booted_world, command):
 
     ch = StubChar()
-    command('count')(ch, "")
+    command("count")(ch, "")
     out = ch.output
     assert "characters on" in out
     assert "most so far today" in out
 
 
 def test_do_count_todo_removed(command_source):
-    assert "Known broken" not in command_source('count')
+    assert "Known broken" not in command_source("count")
 
 
 # --- do_rstat ----------------------------------------------------------------
@@ -107,7 +107,7 @@ def test_do_rstat_lists_exits(booted_world, command):
 
     ch = StubChar()
     ch.in_room = room  # in_room == location skips the private-room check
-    command('rstat')(ch, "")
+    command("rstat")(ch, "")
     out = ch.output
     assert "Name:" in out
     assert "Vnum:" in out
@@ -117,7 +117,7 @@ def test_do_rstat_lists_exits(booted_world, command):
 
 
 def test_do_rstat_todo_removed(command_source):
-    assert "Known broken" not in command_source('rstat')
+    assert "Known broken" not in command_source("rstat")
 
 
 # --- do_return ---------------------------------------------------------------
@@ -130,9 +130,9 @@ def test_do_return_not_switched(booted_world, command):
 
     ch = StubChar()
     ch.desc = _Desc(original=None)
-    command('return')(ch, "")
+    command("return")(ch, "")
     assert "You aren't switched." in ch.output
 
 
 def test_do_return_todo_removed(command_source):
-    assert "Known broken" not in command_source('return')
+    assert "Known broken" not in command_source("return")

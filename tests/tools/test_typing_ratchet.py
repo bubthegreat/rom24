@@ -117,7 +117,11 @@ def test_the_build_runs_the_checks():
     makefile = (REPO / "Makefile").read_text()
     gate = makefile.split("\ncheck:\n")[1].split("\n\n")[0]
     # A warning fails the build too, as it fails test_every_file_is_strict here.
-    assert gate.split("\n\t") == ["\tuv run ruff check .", "uv run ty check src tools --error-on-warning"]
+    assert gate.split("\n\t") == [
+        "\tuv run ruff format --check .",
+        "uv run ruff check .",
+        "uv run ty check src tools --error-on-warning",
+    ]
     assert "\nbuild: check\n" in makefile
     workflows = REPO / ".github" / "workflows"
     assert "run: make check" in (workflows / "check.yml").read_text()
@@ -128,7 +132,13 @@ def test_the_build_runs_the_checks():
 
 def test_ruff_is_clean():
     """Lint, sorted imports, annotations and docstrings, in every file."""
-    ruff = subprocess.run([typing_ratchet._executable("ruff"), "check", "--output-format", "concise", "."], cwd=REPO, capture_output=True, text=True, check=False)
+    ruff = subprocess.run(
+        [typing_ratchet._executable("ruff"), "check", "--output-format", "concise", "."],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
     assert ruff.returncode == 0, ruff.stdout[-3000:]
 
 
@@ -144,7 +154,14 @@ def test_every_file_is_strict():
 
 
 def test_candidates_include_untracked_files(tmp_path, monkeypatch):
-    for path in ("src/kept.py", "src/new.py", "tools/new_tool.py", "src/areas/a/tests/test_x.py", "src/packs/p/tests/test_x.py", "src/ignored.py"):
+    for path in (
+        "src/kept.py",
+        "src/new.py",
+        "tools/new_tool.py",
+        "src/areas/a/tests/test_x.py",
+        "src/packs/p/tests/test_x.py",
+        "src/ignored.py",
+    ):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / path).write_text("")
     (tmp_path / ".gitignore").write_text("src/ignored.py\n")
@@ -168,6 +185,18 @@ def test_pinned_ty_rules():
 
 def test_pinned_ty_src_exclude():
     assert _pyproject()["tool"]["ty"]["src"]["exclude"] == ["src/areas/*/tests/", "src/packs/*/tests/"]
+
+
+def test_every_file_is_formatted():
+    """`make format` writes a file as the gate wants it."""
+    ruff = subprocess.run(
+        [typing_ratchet._executable("ruff"), "format", "--check", "."],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert ruff.returncode == 0, ruff.stdout[-3000:]
 
 
 def test_pinned_ruff_rules():

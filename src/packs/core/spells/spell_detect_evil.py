@@ -32,9 +32,7 @@ def spell_detect_evil(ctx: api.SpellCtx) -> None:
         if victim == ch:
             ch.send("You can already sense evil.\n")
         else:
-            handler_game.act(
-                "$N can already detect evil.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N can already detect evil.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS

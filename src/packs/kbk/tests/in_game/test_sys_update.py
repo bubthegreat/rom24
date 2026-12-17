@@ -1,5 +1,6 @@
 """KBK's update.c: the tick, the objects, the mobs, aggression and the weather
 (lib/sys_update.py, hooks/sys_update.py)."""
+
 import pytest
 from helpers import corpse_in_room, pin_bits, pin_range, spawn_item, spawn_mob
 

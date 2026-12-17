@@ -17,6 +17,7 @@ Stock switches on number_bits(4) (0..15, fight.c:1552). Values 8..15 hit no
 case, so stock keeps the plain death-cry message and drops no body part half
 the time; the port dropped a part on every death.
 """
+
 from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_mob
 
 from rom24 import fight, handler_game, handler_magic, instance, merc, update
@@ -40,9 +41,7 @@ def _gone(ch):
         ch.extract(True)
 
 
-def test_level_zero_plague_spreads_on_room_entry_without_crashing(
-    monkeypatch, discord, booted_world
-):
+def test_level_zero_plague_spreads_on_room_entry_without_crashing(monkeypatch, discord, booted_world):
     """Room.put runs spread_plague for every plague carrier that enters a
     room, so a level-0 plague affect crashed plain movement. Stock:
     plague.level = 0 - 1 = -1, and number_range(1, 2 * -1) returns its low
@@ -68,9 +67,7 @@ def test_level_zero_plague_spreads_on_room_entry_without_crashing(
         _gone(victim)
 
 
-def test_level_zero_plague_spreads_on_char_update_without_crashing(
-    monkeypatch, discord, booted_world
-):
+def test_level_zero_plague_spreads_on_char_update_without_crashing(monkeypatch, discord, booted_world):
     """char_update's plague block rolls the same duration as Room.put. A
     crash there is swallowed by boundary.guard and reported to discord."""
     host = make_pc(name="Plaguehost4", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)

@@ -29,14 +29,14 @@ def spell_infravision(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if victim.is_affected(AffectFlag.INFRARED):
         if victim == ch:
             ch.send("You can already see in the dark.\n")
         else:
-            handler_game.act(
-                "$N already has infravision.\n", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N already has infravision.\n", ch, None, victim, merc.TO_CHAR)
         return
 
     handler_game.act("$n's eyes glow red.\n", ch, None, None, merc.TO_ROOM)

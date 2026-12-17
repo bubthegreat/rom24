@@ -1,4 +1,5 @@
 """KBK's slice in a running game."""
+
 import json
 import os
 import re
@@ -74,7 +75,14 @@ def test_the_report_tells_what_is_not_written_yet(booted_world):
 def test_every_race_of_the_mobs_is_there(booted_world):
     told = [line for lines in loading.report.missing.values() for line in lines]
     assert not any("has race" in line for line in told)
-    assert {mob.race.name for mob in instance.npc_templates.values()} >= {"cloud", "storm", "lich", "fire", "fish", "nymph"}
+    assert {mob.race.name for mob in instance.npc_templates.values()} >= {
+        "cloud",
+        "storm",
+        "lich",
+        "fire",
+        "fish",
+        "nymph",
+    }
 
 
 def test_the_spells_of_objects_that_are_not_written_yet(booted_world):
@@ -116,11 +124,19 @@ def test_a_new_necromancer(new_player):
     for line in ("n", "none", "midgaard", "", ""):  # the ethos, the cabal, the hometown, the motd's two pages
         type_in(line)
     ch = d.character
-    assert ch.guild.name == "necromancer" and ch.level == 51 and ch.in_room.vnum == 3058  # KBK's start (hooks/creation.py)
+    assert (
+        ch.guild.name == "necromancer" and ch.level == 51 and ch.in_room.vnum == 3058
+    )  # KBK's start (hooks/creation.py)
     assert ch.alignment == -1000
     assert {"chill touch", "animate dead", "vampiric touch"} <= set(ch.learned)
     assert ch.title.strip() == "the Hero of the Undead"
-    for spell, level in (("chill touch", 3), ("plague", 25), ("vampiric touch", 35), ("animate dead", 45), ("fireball", 53)):
+    for spell, level in (
+        ("chill touch", 3),
+        ("plague", 25),
+        ("vampiric touch", 35),
+        ("animate dead", 45),
+        ("fireball", 53),
+    ):
         assert ch.guild.level_of(const.skill_table[spell]) == level
     ch.extract(True)
 
@@ -358,6 +374,13 @@ def test_infinity_hears_its_word(ch, infinity):
 
 def test_infinitys_progs_are_all_there(booted_world):
     assert {trigger for trigger, vnum in prog_triggers.PROGS.table if vnum == INFINITY} == {
-        "object wear", "object remove", "object get", "object sacrifice", "object death", "object speech",
-        "object fight", "object pulse", "object entry",
+        "object wear",
+        "object remove",
+        "object get",
+        "object sacrifice",
+        "object death",
+        "object speech",
+        "object fight",
+        "object pulse",
+        "object entry",
     }

@@ -115,8 +115,12 @@ def get_obj(ch: Living, item: Items, container: Items | None) -> None:
         ch.send("You can't take that.\n")
         return
     if (item.owner or "").lower() != ch.name.lower() and _is_leader_weapon(item) and not state_checks.IS_IMMORTAL(ch):
-        handler_game.act("As $p comes into contact with $n's hands, it zaps $m and $e drops it.", ch, item, None, merc.TO_ROOM)
-        handler_game.act("As $p comes into contact with your hands, it zaps you and you drop it.", ch, item, None, merc.TO_CHAR)
+        handler_game.act(
+            "As $p comes into contact with $n's hands, it zaps $m and $e drops it.", ch, item, None, merc.TO_ROOM
+        )
+        handler_game.act(
+            "As $p comes into contact with your hands, it zaps you and you drop it.", ch, item, None, merc.TO_CHAR
+        )
         return
     if ch.carry_number + item.get_number() > ch.can_carry_n():
         handler_game.act("$d: you can't carry that many items.", ch, None, item.name, merc.TO_CHAR)
@@ -145,8 +149,20 @@ def get_obj(ch: Living, item: Items, container: Items | None) -> None:
         ):
             kbk_fight = api.pack_module("kbk/lib/fight.py")
             kbk_fight.damage_newer(
-                ch, ch, 50, merc.TYPE_UNDEFINED, merc.DAM_POISON, True, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD,
-                kbk_fight.HIT_NOMULT, "The poisonous corpse", kbk_fight.PLURAL, kbk_fight.DAM_NOT_POSSESSIVE, None, False,
+                ch,
+                ch,
+                50,
+                merc.TYPE_UNDEFINED,
+                merc.DAM_POISON,
+                True,
+                kbk_fight.HIT_UNBLOCKABLE,
+                kbk_fight.HIT_NOADD,
+                kbk_fight.HIT_NOMULT,
+                "The poisonous corpse",
+                kbk_fight.PLURAL,
+                kbk_fight.DAM_NOT_POSSESSIVE,
+                None,
+                False,
             )
         if (
             container.vnum == merc.OBJ_VNUM_PIT
@@ -395,7 +411,9 @@ def do_give(ctx: api.CommandCtx) -> None:
     handler_game.act("You give $N %d gold." % amount, ch, None, victim, merc.TO_CHAR)
     if amount > 999 and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "bounty":
         true_name = api.pack_module("kbk/lib/state.py").original_name(victim)
-        api.pack_module("kbk/hooks/cabals_bounty.py").bounty_log("%s gives %d gold to %s." % (ch.name, amount, true_name))
+        api.pack_module("kbk/hooks/cabals_bounty.py").bounty_log(
+            "%s gives %d gold to %s." % (ch.name, amount, true_name)
+        )
 
 
 # --- sacrifice and junk ------------------------------------------------------------------
@@ -485,7 +503,11 @@ def do_value(ctx: api.CommandCtx) -> None:
         handler_game.act("$n looks uninterested in $p.", keeper, item, ch, merc.TO_VICT)
         return
     handler_game.act(
-        "$n tells you 'I'll give you %d gold coins for $p.'" % game_utils.c_div(cost, 100), keeper, item, ch, merc.TO_VICT
+        "$n tells you 'I'll give you %d gold coins for $p.'" % game_utils.c_div(cost, 100),
+        keeper,
+        item,
+        ch,
+        merc.TO_VICT,
     )
     ch.reply = keeper
 
@@ -504,7 +526,8 @@ def _check_eagle_eyes(ch: Living, victim: Living) -> None:
             continue
         if game_utils.number_percent() < chance:
             gch.send(
-                "You notice %s slipping into %s's inventory.\n" % (state_checks.PERS(ch, gch), state_checks.PERS(victim, gch))
+                "You notice %s slipping into %s's inventory.\n"
+                % (state_checks.PERS(ch, gch), state_checks.PERS(victim, gch))
             )
             state.improve(gch, "eagle eyes", True, 1)
 
@@ -538,9 +561,15 @@ def _intercepted(ch: Living, victim: Living, item: Items) -> bool:
             continue
         if one.get_skill("intercept") - 25 > game_utils.number_percent():
             handler_game.act(
-                "As you attempt to carefully pry away $p, $n deftly snatches it from your hands!\n", one, item, ch, merc.TO_VICT
+                "As you attempt to carefully pry away $p, $n deftly snatches it from your hands!\n",
+                one,
+                item,
+                ch,
+                merc.TO_VICT,
             )
-            handler_game.act("As $N attempts to steal $p, you deftly snatches it from $S hands!\n", one, item, ch, merc.TO_CHAR)
+            handler_game.act(
+                "As $N attempts to steal $p, you deftly snatches it from $S hands!\n", one, item, ch, merc.TO_CHAR
+            )
             victim.get(item)
             one.put(item)
             state.improve(one, "intercept", True, 5)

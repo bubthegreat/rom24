@@ -3,6 +3,7 @@
 Boots the full world once, then verifies do_memory reports non-empty world
 counts to the character and do_dump runs without raising.
 """
+
 import os
 
 
@@ -22,7 +23,7 @@ def test_do_memory_reports_counts(booted_world, command):
     captured = []
     ch = _make_char(captured)
 
-    command('memory')(ch, "")
+    command("memory")(ch, "")
 
     output = "".join(captured)
     assert output, "do_memory sent no output"
@@ -46,7 +47,7 @@ def test_do_dump_runs(booted_world, tmp_path, monkeypatch, command):
     ch = _make_char(captured)
 
     # Must not raise.
-    command('dump')(ch, "")
+    command("dump")(ch, "")
 
     # Stock db.c do_dump says nothing (Task 16).
     assert "".join(captured) == ""

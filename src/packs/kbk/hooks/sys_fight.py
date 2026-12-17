@@ -161,6 +161,9 @@ def do_pktrack(ctx: api.CommandCtx) -> None:
         ch.send("No results found.\n")
         return
     comm.page_to_char(
-        "".join("%3d) %s killed %s at %s on %s\n" % (n, killer, dead, room, when) for n, (dead, killer, room, when) in enumerate(rows, 1)),
+        "".join(
+            "%3d) %s killed %s at %s on %s\n" % (n, killer, dead, room, when)
+            for n, (dead, killer, room, when) in enumerate(rows, 1)
+        ),
         ch,
     )

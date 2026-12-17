@@ -21,13 +21,18 @@ def do_bamfin(ctx: api.CommandCtx) -> None:
         argument = game_utils.smash_tilde(argument)
         # Stock act_wiz.c 446 and 460 show the text as typed.
         if not argument:
-            ch.send("Your poofin is %s\n" % terminal.as_typed(cast("Pc", ch).bamfin))  # Pc: the not is_npc() test above (see Living.is_npc)
+            ch.send(
+                "Your poofin is %s\n" % terminal.as_typed(cast("Pc", ch).bamfin)
+            )  # Pc: the not is_npc() test above (see Living.is_npc)
             return
         if ch.name not in argument:
             ch.send("You must include your name.\n")
             return
         cast("Pc", ch).bamfin = argument  # Pc: the not is_npc() test above (see Living.is_npc)
-        ch.send("Your poofin is now %s\n" % terminal.as_typed(cast("Pc", ch).bamfin))  # Pc: the not is_npc() test above (see Living.is_npc)
+        ch.send(
+            "Your poofin is now %s\n" % terminal.as_typed(cast("Pc", ch).bamfin)
+        )  # Pc: the not is_npc() test above (see Living.is_npc)
     return
+
 
 api.register("poofin", do_bamfin, pos=merc.POS_DEAD, level=merc.L8, log=merc.LOG_NORMAL, show=1)

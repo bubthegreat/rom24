@@ -1,4 +1,5 @@
 """Combat + death behavior."""
+
 from helpers import corpse_in_room, make_pc, run, spawn_mob
 
 from rom24 import fight, merc

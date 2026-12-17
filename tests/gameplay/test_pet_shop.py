@@ -13,6 +13,7 @@ Also covers the controller-ruling fix for stock do_list's item counter: a
 shop with two items sharing (vnum, short_descr) used to crash on
 ``items[k][1] += 1`` because the dict stored a tuple (immutable).
 """
+
 import pytest
 from helpers import make_pc, run, spawn_item
 

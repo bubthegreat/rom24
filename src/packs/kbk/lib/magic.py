@@ -69,7 +69,9 @@ def mana_cost(ch: Living, sn: skill_type) -> int:
 # What do_cast and do_commune say: who is missing, one's own only, what is missing.
 CAST_WORDS = ("Cast the spell on whom", "You cannot cast this spell on another.", "What should the spell be cast upon?")
 COMMUNE_WORDS = (
-    "Commune the prayer on whom", "You cannot commune this prayer on another.", "What should the prayer be communed upon?",
+    "Commune the prayer on whom",
+    "You cannot commune this prayer on another.",
+    "What should the prayer be communed upon?",
 )
 
 
@@ -212,7 +214,9 @@ def cast_spell(
     is told, where KBK's C passes another spell's (spec_beholder, spec_hydra)."""
     skill = const.skill_table.get(name)
     if skill is not None and skill.spell_fun:
-        cast("SpellFun", skill.spell_fun)(as_sn or name, level, ch, vo, target)  # SpellFun: a truthy spell_fun is a spell
+        cast("SpellFun", skill.spell_fun)(
+            as_sn or name, level, ch, vo, target
+        )  # SpellFun: a truthy spell_fun is a spell
 
 
 def check_spellcraft(ch: Living, sn: str) -> bool:

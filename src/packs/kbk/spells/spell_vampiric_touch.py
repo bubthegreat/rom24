@@ -26,7 +26,9 @@ if TYPE_CHECKING:
 def spell_vampiric_touch(ctx: api.SpellCtx) -> None:
     """KBK moremagic.c 2044-2075."""
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if victim is ch:
         return
     dam = game_utils.number_range(ctx.level * 3, ctx.level * 6)

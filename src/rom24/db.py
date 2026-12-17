@@ -114,9 +114,7 @@ def init_instance() -> None:
     # First lets add the bad terms we dont want to pass during instancing, while copying attributes
     instance.not_to_instance.append("instance_id")
     instance.not_to_instance.append("act")
-    fp = open(
-        settings.INSTANCE_NUM_FILE, "a"
-    )  # in case the file doesnt exist open in append mode to not wipe
+    fp = open(settings.INSTANCE_NUM_FILE, "a")  # in case the file doesnt exist open in append mode to not wipe
     fp.close()
     fp = open(settings.INSTANCE_NUM_FILE, "r")
     instance.max_instance_id = game_utils.read_int(fp.read())[1] or 0
@@ -125,9 +123,7 @@ def init_instance() -> None:
         logger.info("First run, or problem with instance, setting 0")
         instance.max_instance_id = 0
     else:
-        logger.info(
-            "Global Instance Tracker, instances thus far: %d", instance.max_instance_id
-        )
+        logger.info("Global Instance Tracker, instances thus far: %d", instance.max_instance_id)
     # The tracker is written only on area pulses (update.instance_number_save),
     # so a player made, or an object carried, since the last one was saved
     # with an id above it. This boot's world would take that id again, and
@@ -298,9 +294,7 @@ def _update_area(area: Area) -> None:
     # */
     if hooks.area_due(area):  # stock: emptied, or 15, or 31
         reset_area(area)
-        handler_game.wiznet(
-            "%s has just been reset." % area.name, None, None, WizFlag.RESETS, 0, 0
-        )
+        handler_game.wiznet("%s has just been reset." % area.name, None, None, WizFlag.RESETS, 0, 0)
 
         area.age = game_utils.number_range(0, 3)
         if hooks.quick_reset(area):  # stock: the mud school's
@@ -350,7 +344,9 @@ def m_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
     npc = None
     for occupant_id in roomInstance.people[:]:
         occupant = cast("Living", instance.global_instances[occupant_id])  # a room's people are character ids
-        if occupant.is_npc() and cast("Npc", occupant).vnum == npcTemplate.vnum:  # is_npc() first: ACT_IS_NPC set means an Npc (Living.is_npc)
+        if (
+            occupant.is_npc() and cast("Npc", occupant).vnum == npcTemplate.vnum
+        ):  # is_npc() first: ACT_IS_NPC set means an Npc (Living.is_npc)
             count += 1
             if count >= pReset.arg4:
                 last = False
@@ -368,7 +364,9 @@ def m_reset(pReset: Reset, last: bool, level: int, npc: Npc | None) -> tuple[boo
 
     if roomInstance.vnum - 1 in instance.room_templates.keys():
         prevRoomInstance_id = instance.instances_by_room[roomInstance.vnum - 1][0]
-        prevRoomInstance = cast("Room", instance.global_instances[prevRoomInstance_id])  # instances_by_room holds room ids
+        prevRoomInstance = cast(
+            "Room", instance.global_instances[prevRoomInstance_id]
+        )  # instances_by_room holds room ids
         if prevRoomInstance.room_flags & RoomFlag.PET_SHOP:
             npc.act |= ActFlag.PET
 
@@ -399,10 +397,7 @@ def o_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None)
         roomInstance_id = instance.instances_by_room[pReset.arg3][0]
         roomInstance = cast("Room", instance.global_instances[roomInstance_id])  # instances_by_room holds room ids
 
-    if (
-        pArea.player_count > 0
-        or handler_item.count_obj_list(itemTemplate, roomInstance.items) > 0
-    ):
+    if pArea.player_count > 0 or handler_item.count_obj_list(itemTemplate, roomInstance.items) > 0:
         last = False
         return last, level, npc
     if not hooks.may_reset(itemTemplate):
@@ -447,7 +442,9 @@ def p_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None)
     item_to = None
     item_to_list = instance.instances_by_item.get(item_toTemplate.vnum, None)
     if item_to_list:
-        item_to = cast("handler_item.Items", instance.global_instances[item_to_list[-1]])  # instances_by_item holds object ids
+        item_to = cast(
+            "handler_item.Items", instance.global_instances[item_to_list[-1]]
+        )  # instances_by_item holds object ids
 
     # Stock obj_to->in_room (db.c 1344) is set only for an object lying in
     # a room (obj_to_room, handler.c 1773-1781); a carried or contained
@@ -464,9 +461,7 @@ def p_reset(pArea: Area, pReset: Reset, last: bool, level: int, npc: Npc | None)
         return last, level, npc
     count = handler_item.count_obj_list(itemTemplate, item_to.inventory)
     while count < pReset.arg4 and hooks.may_reset(itemTemplate):
-        item = object_creator.create_item(
-            itemTemplate, game_utils.number_fuzzy(item_to.level)
-        )
+        item = object_creator.create_item(itemTemplate, game_utils.number_fuzzy(item_to.level))
         item_to.put(item)
         item = None
         count += 1
@@ -677,9 +672,7 @@ def init_time() -> None:
     # Stock boot_db 262-263 reads current_time, the clock main() stamped
     # before boot (the virtual epoch under the harness clock), not a
     # fresh wall-clock read.
-    lhour = game_utils.c_div(
-        merc.current_time - 650336715, merc.PULSE_TICK // merc.PULSE_PER_SECOND
-    )
+    lhour = game_utils.c_div(merc.current_time - 650336715, merc.PULSE_TICK // merc.PULSE_PER_SECOND)
     handler_game.time_info.hour = lhour % 24
     lday = lhour // 24
     handler_game.time_info.day = int(lday % 35)

@@ -12,6 +12,7 @@ sweeps reach first: do_cast (magic.c 539), can_see's sneak roll
 (handler.c 2478), saves_spell (magic.c 234), check_improve (skills.c
 937 and 950), and the hide and sneak skills (act_move.c 1345, 1372).
 """
+
 import ast
 import io
 import pathlib

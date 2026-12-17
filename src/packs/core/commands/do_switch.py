@@ -42,7 +42,9 @@ def do_switch(ctx: api.CommandCtx) -> None:
         ch.send("You can only switch into mobiles.\n")
         return
     if (
-        not ch.is_room_owner(cast("Room", victim.in_room))  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room)
+        not ch.is_room_owner(
+            cast("Room", victim.in_room)
+        )  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room)
         and ch.in_room != victim.in_room
         and cast("Room", victim.in_room).is_private()  # Room: as above
         and not state_checks.IS_TRUSTED(ch, merc.MAX_LEVEL)
@@ -75,8 +77,12 @@ def do_switch(ctx: api.CommandCtx) -> None:
     vars(ch).pop("send", None)
     victim.send = d.send  # ty: ignore[invalid-assignment] the switched mob takes its connection's output (do_return and comm.check_reconnect do the same); the two send methods differ only in their parameter's name
     # change communications to match
-    if cast("Pc | Npc", ch).prompt:  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
-        cast("Npc", victim).prompt = cast("Pc | Npc", ch).prompt  # Npc: the is_npc() test above returned for a player (see Living.is_npc); Pc | Npc: as above
+    if cast(
+        "Pc | Npc", ch
+    ).prompt:  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
+        cast("Npc", victim).prompt = cast(
+            "Pc | Npc", ch
+        ).prompt  # Npc: the is_npc() test above returned for a player (see Living.is_npc); Pc | Npc: as above
     victim.comm = ch.comm  # act_wiz.c 2241
     victim.lines = ch.lines
     victim.send("Ok.\n")

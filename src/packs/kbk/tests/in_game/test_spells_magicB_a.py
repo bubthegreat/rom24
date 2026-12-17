@@ -40,9 +40,22 @@ def guard(players):
 
 def test_all_part_a_spells_are_kbks(booted_world):
     for name in (
-        "fire and ice", "utter heal", "atrophy", "hold person", "power word fear", "imbue regeneration",
-        "restoration", "channel", "life transfer", "safety", "badge", "protectorate plate", "decoy", "alarm",
-        "holy fire", "prevent healing",
+        "fire and ice",
+        "utter heal",
+        "atrophy",
+        "hold person",
+        "power word fear",
+        "imbue regeneration",
+        "restoration",
+        "channel",
+        "life transfer",
+        "safety",
+        "badge",
+        "protectorate plate",
+        "decoy",
+        "alarm",
+        "holy fire",
+        "prevent healing",
     ):
         assert const.SPELLS.source(name) == "kbk/spells/spells_magicB_a.py", name
 
@@ -114,8 +127,11 @@ def test_power_word_fear_weakens(players, said, monkeypatch):
     assert "You point at Mbfeared and utter the word 'Fear!'" in said(ch)
     assert "You feel an overwhelming terror" in said(other)
     assert [(paf.location, paf.modifier, paf.duration) for paf in reversed(other.affected)] == [
-        (merc.APPLY_CON, -6, 10), (merc.APPLY_STR, -6, 10), (merc.APPLY_DEX, -5, 10),
-        (merc.APPLY_HIT, -5, 10), (merc.APPLY_DAMROLL, -5, 10),
+        (merc.APPLY_CON, -6, 10),
+        (merc.APPLY_STR, -6, 10),
+        (merc.APPLY_DEX, -5, 10),
+        (merc.APPLY_HIT, -5, 10),
+        (merc.APPLY_DAMROLL, -5, 10),
     ]
     assert other.wait == 0
     cast_on("power word fear", ch, other)
@@ -193,7 +209,11 @@ def test_badge(players, said):
     badge = instance.items[ch.inventory[0]]
     assert badge.vnum == 2913 and badge.timer == 45 and badge.level == 40
     assert [(paf.location, paf.modifier) for paf in reversed(badge.affected)][-5:] == [
-        (merc.APPLY_HITROLL, 4), (merc.APPLY_DAMROLL, 4), (merc.APPLY_HIT, 75), (merc.APPLY_STR, 1), (merc.APPLY_WIS, 1),
+        (merc.APPLY_HITROLL, 4),
+        (merc.APPLY_DAMROLL, 4),
+        (merc.APPLY_HIT, 75),
+        (merc.APPLY_STR, 1),
+        (merc.APPLY_WIS, 1),
     ]
     assert "You create a black and bloody sherrif's badge!" in said(ch)
 

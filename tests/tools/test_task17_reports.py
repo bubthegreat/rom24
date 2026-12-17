@@ -49,7 +49,10 @@ class Claim:
 
 
 def _report_text(name):
-    for suffix, read in ((".md", pathlib.Path.read_text), (".md.gz", lambda p: gzip.decompress(p.read_bytes()).decode())):
+    for suffix, read in (
+        (".md", pathlib.Path.read_text),
+        (".md.gz", lambda p: gzip.decompress(p.read_bytes()).decode()),
+    ):
         path = AUDITS / ("2026-10-12-diff-%s%s" % (name, suffix))
         if path.is_file():
             return read(path)
@@ -214,14 +217,33 @@ CLAIMS = [
     Claim("music", "step 96", "The juke starts playing U2, Bullet the Blue Sky.", after="Bopper: play bul", nth=0),
     Claim("music", "step 48", "The juke bops:", after="Bopper: north", nth=0, player="Bopper"),
     Claim("music", "step 72", "The juke bops:", after="Bopper: put juke bag", nth=0, player="Bopper", absent=True),
-    Claim("music", "step 96", "The juke starts playing Frank Zappa, Camarillo Brillo.", after=("Harnessimp: load obj 3200", 1), nth=0),
+    Claim(
+        "music",
+        "step 96",
+        "The juke starts playing Frank Zappa, Camarillo Brillo.",
+        after=("Harnessimp: load obj 3200", 1),
+        nth=0,
+    ),
     Claim("music", "Harnessimp: play loud bullet", "Coming right up.", nth=0),
-    Claim("music", "step 72", "Music: U2, Bullet the Blue Sky", after="Harnessimp: play loud bullet", nth=0, player="Listener"),
+    Claim(
+        "music",
+        "step 72",
+        "Music: U2, Bullet the Blue Sky",
+        after="Harnessimp: play loud bullet",
+        nth=0,
+        player="Listener",
+    ),
     Claim("music", "step 72", "Music:", after="Harnessimp: play loud bullet", nth=0, player="Muted", absent=True),
     Claim("music", "step 72", "Music:", after="Harnessimp: play loud bullet", nth=0, player="Hushed", absent=True),
     Claim("music", "Harnessimp: play loud bullet", "The jukebox is full up right now.", nth=1),
     Claim("music", "Bopper: play loud bullet", "The jukebox is full up right now."),
-    Claim("music", "step 96", "Music: Frank Zappa, Camarillo Brillo", after="Harnessimp: rngseed 174007", player="Listener"),
+    Claim(
+        "music",
+        "step 96",
+        "Music: Frank Zappa, Camarillo Brillo",
+        after="Harnessimp: rngseed 174007",
+        player="Listener",
+    ),
     # persist (save.c fwrite_char, fwrite_obj, fwrite_pet and their readers)
     Claim("persist", "Keepsake: buy wolf Shadow", "Enjoy your pet."),
     Claim("persist", "Keepsake: score", "Keepsake the Keeper of Small Things", nth=-1),

@@ -24,9 +24,7 @@ def spell_earthquake(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     ch.send("The earth trembles beneath your feet!\n")
-    handler_game.act(
-        "$n makes the earth tremble and shiver.", ch, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n makes the earth tremble and shiver.", ch, None, None, merc.TO_ROOM)
 
     # Stock walks char_list, newest first (fight._char_list_ids). A kill
     # below can extract characters (a dead owner's pet), so walk a copy of
@@ -43,7 +41,12 @@ def spell_earthquake(ctx: api.SpellCtx) -> None:
                     fight.damage(ch, vch, 0, sn, merc.DAM_BASH, True)
                 else:
                     fight.damage(
-                        ch, vch, ctx.roll_damage(vch, level, lambda: level + game_utils.dice(2, 8)), sn, merc.DAM_BASH, True
+                        ch,
+                        vch,
+                        ctx.roll_damage(vch, level, lambda: level + game_utils.dice(2, 8)),
+                        sn,
+                        merc.DAM_BASH,
+                        True,
                     )
             continue
 

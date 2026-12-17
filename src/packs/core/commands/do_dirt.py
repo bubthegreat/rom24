@@ -24,10 +24,11 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     chance = ch.get_skill("dirt kicking")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.DIRT_KICK)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
-            not ch.is_npc()
-            and ch.level < ch.guild.level_of(const.skill_table["dirt kicking"])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.DIRT_KICK
+        )  # Npc: is_npc() on the line (see Living.is_npc)
+        or (
+            not ch.is_npc() and ch.level < ch.guild.level_of(const.skill_table["dirt kicking"])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     ):
         ch.send("You get your feet dirty.\n")
@@ -54,9 +55,7 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         ch.send("Kill stealing is not permitted.\n")
         return
     if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
-        handler_game.act(
-            "But $N is such a good friend!", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("But $N is such a good friend!", ch, None, victim, merc.TO_CHAR)
         return
 
     # modifiers
@@ -65,7 +64,9 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     chance -= 2 * victim.stat(merc.STAT_DEX)
 
     # speed
-    if (ch.is_npc() and cast("Npc", ch).off_flags & OffFlag.FAST) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
+    if (
+        ch.is_npc() and cast("Npc", ch).off_flags & OffFlag.FAST
+    ) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
         AffectFlag.HASTE
     ):
         chance += 10
@@ -90,8 +91,12 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     }
     if ch.in_room.sector_type in nochance:  # ty: ignore[missing-union-attribute] a kicker in no room raises AttributeError here, as before: stock do_dirt (fight.c 2422) reads the NULL in_room's sector_type
         chance = 0
-    elif cast("Room", ch.in_room).sector_type in modifiers:  # Room: the test above read ch.in_room, which raises AttributeError for None
-        chance += modifiers[cast("Room", ch.in_room).sector_type]  # Room: the first test of this if read ch.in_room, which raises AttributeError for None
+    elif (
+        cast("Room", ch.in_room).sector_type in modifiers
+    ):  # Room: the test above read ch.in_room, which raises AttributeError for None
+        chance += modifiers[
+            cast("Room", ch.in_room).sector_type
+        ]  # Room: the first test of this if read ch.in_room, which raises AttributeError for None
 
     if chance == 0:
         ch.send("There isn't any dirt to kick.\n")
@@ -99,13 +104,9 @@ def do_dirt(ctx: api.CommandCtx) -> None:
     chance = hooks.skill_chance(ch, victim, "dirt kicking", chance)
     # now the attack
     if game_utils.number_percent() < chance:
-        handler_game.act(
-            "$n is blinded by the dirt in $s eyes!", victim, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n is blinded by the dirt in $s eyes!", victim, None, None, merc.TO_ROOM)
         handler_game.act("$n kicks dirt in your eyes!", ch, None, victim, merc.TO_VICT)
-        fight.damage(
-            ch, victim, game_utils.number_range(2, 5), "dirt kicking", merc.DAM_NONE, False
-        )
+        fight.damage(ch, victim, game_utils.number_range(2, 5), "dirt kicking", merc.DAM_NONE, False)
         victim.send("You can't see a thing!\n")
         if ch.is_pc:
             cast("Pc", ch).check_improve("dirt kicking", True, 2)  # Pc: is_pc above (see Living.is_npc)

@@ -79,7 +79,12 @@ def kbk_names(src: str) -> dict[str, list[str]]:
     progs = []
     for name, table in (("iprog.c", "iprog_table[]"), ("mprog.c", "mprog_table[]"), ("rprog.c", "rprog_table[]")):
         progs += re.findall(r'\{\s*"\w+"\s*,\s*"(\w+)"', _block(_read(os.path.join(src, name)), table))
-    return {"commands": _unique(commands), "spells": _unique(spells), "specials": _unique(specials), "progs": _unique(progs)}
+    return {
+        "commands": _unique(commands),
+        "spells": _unique(spells),
+        "specials": _unique(specials),
+        "progs": _unique(progs),
+    }
 
 
 def _unique(names: list[str]) -> list[str]:
@@ -123,7 +128,11 @@ def here(names: dict[str, list[str]]) -> dict[str, dict[str, str]]:
     found["specials"] = {name: _owner(special.SPECIALS, name) for name in names["specials"]}
     # A prog is written when every vnum whose converted row names it has code.
     named: dict[str, list[tuple[str, int]]] = {}
-    for start, templates in (("object ", instance.item_templates), ("", instance.npc_templates), ("", instance.room_templates)):
+    for start, templates in (
+        ("object ", instance.item_templates),
+        ("", instance.npc_templates),
+        ("", instance.room_templates),
+    ):
         for vnum, thing in templates.items():
             for trigger, name in thing.packs["kbk"].progs.items():
                 named.setdefault(name, []).append((start + {"sac": "sacrifice"}.get(trigger, trigger), vnum))
@@ -143,7 +152,7 @@ def markdown(status: dict[str, dict[str, str]]) -> str:
     lines = [
         "# What of KBK is here",
         "",
-        "Made by `tools/port_status.py`; do not edit by hand. \"stock\" means core's",
+        'Made by `tools/port_status.py`; do not edit by hand. "stock" means core\'s',
         "thing of the same name answers: check that it does what KBK's does.",
         "",
         "| Kind | KBK has | kbk | stock | missing | other |",
@@ -153,7 +162,8 @@ def markdown(status: dict[str, dict[str, str]]) -> str:
         counts = Counter(names.values())
         other = sum(n for word, n in counts.items() if word not in ("kbk", "stock", "missing"))
         lines.append(
-            "| %s | %d | %d | %d | %d | %d |" % (kind, len(names), counts["kbk"], counts["stock"], counts["missing"], other)
+            "| %s | %d | %d | %d | %d | %d |"
+            % (kind, len(names), counts["kbk"], counts["stock"], counts["missing"], other)
         )
     for kind, names in status.items():
         missing = [name for name, word in names.items() if word == "missing"]

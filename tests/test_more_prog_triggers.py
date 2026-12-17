@@ -1,6 +1,7 @@
 """The prog triggers a pack may need that stock never uses: a mob's fight, a
 mob's death that its prog stops, an object's entry, pulse and invoke. With no
 prog, nothing changes and nothing is drawn."""
+
 import logging
 
 import pytest

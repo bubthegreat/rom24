@@ -697,19 +697,37 @@ def spell_ball_lightning(ctx: api.SpellCtx) -> None:
         if not magic.still_here(rch, room):
             continue
         if rch.is_same_group(victim) and rch is not victim:
-            handler_game.act("The ball of lightning explodes into a dazzling array of light near you!", ch, None, rch, merc.TO_VICT)
-            handler_game.act("Your ball of lightning explodes into a dazzling array of light near $N!", ch, None, rch, merc.TO_CHAR)
-            handler_game.act("$n's ball of lightning explodes into a dazzling array of light near $N!", ch, None, rch, merc.TO_NOTVICT)
+            handler_game.act(
+                "The ball of lightning explodes into a dazzling array of light near you!", ch, None, rch, merc.TO_VICT
+            )
+            handler_game.act(
+                "Your ball of lightning explodes into a dazzling array of light near $N!", ch, None, rch, merc.TO_CHAR
+            )
+            handler_game.act(
+                "$n's ball of lightning explodes into a dazzling array of light near $N!",
+                ch,
+                None,
+                rch,
+                merc.TO_NOTVICT,
+            )
             dam = offtarget_dam
             if handler_magic.saves_spell(level, rch, merc.DAM_LIGHTNING):
                 dam = int(dam * 0.66)
             _ball(ch, rch, dam)
         if rch is victim:
             handler_game.act(
-                "The ball of lightning slams directly into you, exploding into an array of dazzling light!", ch, None, rch, merc.TO_VICT
+                "The ball of lightning slams directly into you, exploding into an array of dazzling light!",
+                ch,
+                None,
+                rch,
+                merc.TO_VICT,
             )
             handler_game.act(
-                "Your ball of lightning slams directly into $N, exploding into an array of dazzling light!", ch, None, rch, merc.TO_CHAR
+                "Your ball of lightning slams directly into $N, exploding into an array of dazzling light!",
+                ch,
+                None,
+                rch,
+                merc.TO_CHAR,
             )
             handler_game.act(
                 "$n's ball of lightning slams directly into $N, exploding into an array of dazzling light!!",
@@ -728,8 +746,20 @@ def _ball(ch: Living, rch: Living, dam: int) -> None:
     """KBK moremagic.c 773 and 783: the blast of a ball of lightning."""
     kbk_fight = api.pack_module("kbk/lib/fight.py")
     kbk_fight.damage_newer(
-        ch, rch, dam, "ball lightning", merc.DAM_LIGHTNING, True, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD,
-        kbk_fight.HIT_NOMULT, "ball of lightning", kbk_fight.PLURAL, kbk_fight.DAM_POSSESSIVE, None, False,
+        ch,
+        rch,
+        dam,
+        "ball lightning",
+        merc.DAM_LIGHTNING,
+        True,
+        kbk_fight.HIT_UNBLOCKABLE,
+        kbk_fight.HIT_NOADD,
+        kbk_fight.HIT_NOMULT,
+        "ball of lightning",
+        kbk_fight.PLURAL,
+        kbk_fight.DAM_POSSESSIVE,
+        None,
+        False,
     )
 
 
@@ -878,7 +908,9 @@ def spell_haunting(ctx: api.SpellCtx) -> None:
         return
     dam = game_utils.dice(game_utils.c_div(level, 3), 7)
     kbk_fight.damage(ch, victim, dam, "haunting", merc.DAM_MENTAL, True)
-    handler_game.act("$n narrows $s eyes and plagues $N's mind with haunting images!", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act(
+        "$n narrows $s eyes and plagues $N's mind with haunting images!", ch, None, victim, merc.TO_NOTVICT
+    )
     handler_game.act("$n plagues your mind with haunting images!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You plague $N's mind with haunting images!", ch, None, victim, merc.TO_CHAR)
     if victim.instance_id not in instance.characters or victim.is_affected("haunting"):

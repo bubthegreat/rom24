@@ -7,7 +7,6 @@ coverage suite.
 """
 
 
-
 def _make_fighter(vnum, level=None):
     from rom24 import instance, merc, object_creator
 

@@ -32,10 +32,7 @@ def do_flee(ctx: api.CommandCtx) -> None:
             or not pexit.to_room
             or pexit.exit_info & ExitFlag.CLOSED
             or game_utils.number_range(0, ch.daze) != 0
-            or (
-                ch.is_npc()
-                and instance.rooms[pexit.to_room].room_flags & RoomFlag.NO_MOB
-            )
+            or (ch.is_npc() and instance.rooms[pexit.to_room].room_flags & RoomFlag.NO_MOB)
         ):
             continue
 

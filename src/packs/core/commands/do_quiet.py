@@ -7,6 +7,7 @@ from rom24.flags import CommFlag
 
 logger = logging.getLogger(__name__)
 
+
 # RT quiet blocks out all communication
 def do_quiet(ctx: api.CommandCtx) -> None:
     """Stock act_comm.c do_quiet: toggle quiet mode, which blocks all channels except says and emotes."""

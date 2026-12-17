@@ -117,7 +117,9 @@ def test_a_power_with_no_code_yet_is_a_stub(players, monkeypatch):
     unwritten = [name for name in powers if const.skill_table[name].spell_fun is const.SPELL_FUN_NULL]
     name = unwritten[0] if unwritten else powers[0]
     if not unwritten:
-        monkeypatch.setitem(const.skill_table, name, const.skill_table[name].model_copy(update={"spell_fun": const.SPELL_FUN_NULL}))
+        monkeypatch.setitem(
+            const.skill_table, name, const.skill_table[name].model_copy(update={"spell_fun": const.SPELL_FUN_NULL})
+        )
     ch.learned = {name: 100}
     assert run(ch, "call '%s'" % name) == "That power does not work here yet.\n"
 
@@ -140,7 +142,10 @@ def test_plant_explosive_hides_a_bomb(players, monkeypatch):
     assert bomb.vnum == 218 and bomb.short_descr == "a black iron whip" and bomb.timer == 5
     assert bomb.name == "iron whip" and bomb.owner == "Skplanter"
     [held] = [af.packs["kbk"] for af in ch.affected if af.type == "plant explosive"]
-    assert (held.aftype, held.affect_list_msg) == (2, "prevents planting of explosives")  # KBK skills.c 1279-1282: AFT_POWER
+    assert (held.aftype, held.affect_list_msg) == (
+        2,
+        "prevents planting of explosives",
+    )  # KBK skills.c 1279-1282: AFT_POWER
     assert run(ch, "plantexplosive skplanted 5") == "You have not yet crafted another explosive to plant.\n"
     bomb.extract()
 
@@ -191,7 +196,10 @@ def test_disguise_takes_the_name_of_the_dead(players):
     mob = spawn_mob(CITYGUARD, ch.in_room)
     who = mob.short_descr
     fight.raw_kill(mob)
-    assert run(ch, "disguise corpse") == "Using the corpse and its belongings, you cleverly disguise yourself as %s!\n" % who
+    assert (
+        run(ch, "disguise corpse")
+        == "Using the corpse and its belongings, you cleverly disguise yourself as %s!\n" % who
+    )
     assert ch.name == who and ch.true_name == "Skdisg"
     assert other.get_char_room(who.split()[-1]) is ch
     state = api.pack_module("kbk/lib/state.py")
@@ -321,7 +329,13 @@ def test_vlist_lists_the_areas_by_vnum(players):
     assert out.startswith("[Num] [Area Name                  ] (lvnum-uvnum) [Filename  ]\n")
     areas = list(instance.areas.values())
     first = min((a for a in areas if a.min_vnum > 0), key=lambda a: a.min_vnum)
-    line = "[%3d] %-29.29s (%-5d-%5d) %-12.12s\n" % (areas.index(first), first.name, first.min_vnum, first.max_vnum, first.file_name)
+    line = "[%3d] %-29.29s (%-5d-%5d) %-12.12s\n" % (
+        areas.index(first),
+        first.name,
+        first.min_vnum,
+        first.max_vnum,
+        first.file_name,
+    )
     assert out.splitlines(keepends=True)[1] == line
 
 

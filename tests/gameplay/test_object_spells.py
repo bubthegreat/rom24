@@ -24,6 +24,7 @@ Root causes fixed:
    anyone else was standing in the room -- which is exactly when a dragon's
    breath attack fires.
 """
+
 from helpers import _room, make_pc, pin_range, run, spawn_item, spawn_mob
 
 from rom24 import const, handler_game, handler_magic, instance, merc
@@ -61,28 +62,20 @@ def test_enchant_armor_lowers_ac(booted_world, monkeypatch, discord):
     pin_range(monkeypatch, lambda a, b: 50)
     pc = make_pc(name="Armorer", guild="mage", level=50, room_vnum=3001)
     armor_vnum = next(
-        vnum
-        for vnum, tmpl in instance.item_templates.items()
-        if getattr(tmpl, "item_type", None) == merc.ITEM_ARMOR
+        vnum for vnum, tmpl in instance.item_templates.items() if getattr(tmpl, "item_type", None) == merc.ITEM_ARMOR
     )
     armor = spawn_item(armor_vnum, pc)
 
-    const.skill_table["enchant armor"].spell_fun(
-        "enchant armor", pc.level, pc, armor, merc.TARGET_ITEM
-    )
+    const.skill_table["enchant armor"].spell_fun("enchant armor", pc.level, pc, armor, merc.TARGET_ITEM)
 
     assert discord.drain() == []
     ac_affects = [af for af in armor.affected if af.location == merc.APPLY_AC]
     assert ac_affects, "no AC affect added: %r" % armor.affected
-    assert ac_affects[0].modifier < 0, (
-        "AC affect should lower (improve) AC: %r" % ac_affects[0].modifier
-    )
+    assert ac_affects[0].modifier < 0, "AC affect should lower (improve) AC: %r" % ac_affects[0].modifier
     assert armor.extra_flags & ExtraFlag.MAGIC, "enchanted armor should be flagged magic"
 
 
-def test_enchant_armor_destroyed_returns_without_falling_into_disenchant(
-    booted_world, monkeypatch, discord
-):
+def test_enchant_armor_destroyed_returns_without_falling_into_disenchant(booted_world, monkeypatch, discord):
     """The "item destroyed" branch must return immediately.
 
     Stock (magic.c ~2284-2290) does `extract_obj(obj); return;`. The port's
@@ -94,9 +87,7 @@ def test_enchant_armor_destroyed_returns_without_falling_into_disenchant(
     pin_range(monkeypatch, lambda a, b: 1)  # land in the destroy branch
     pc = make_pc(name="Unlucky", guild="mage", level=50, room_vnum=3001)
     armor_vnum = next(
-        vnum
-        for vnum, tmpl in instance.item_templates.items()
-        if getattr(tmpl, "item_type", None) == merc.ITEM_ARMOR
+        vnum for vnum, tmpl in instance.item_templates.items() if getattr(tmpl, "item_type", None) == merc.ITEM_ARMOR
     )
     armor = spawn_item(armor_vnum, pc)
     # Give it an existing AC bonus so `fail` is pushed well above the
@@ -108,16 +99,12 @@ def test_enchant_armor_destroyed_returns_without_falling_into_disenchant(
     armor.affected.append(bonus)
     start = len(pc.captured)
 
-    const.skill_table["enchant armor"].spell_fun(
-        "enchant armor", pc.level, pc, armor, merc.TARGET_ITEM
-    )
+    const.skill_table["enchant armor"].spell_fun("enchant armor", pc.level, pc, armor, merc.TARGET_ITEM)
 
     assert discord.drain() == []
     out = "".join(pc.captured[start:]).lower()
     assert "evaporates" in out, "destroy message was not sent: %r" % out
-    assert "glows brightly" not in out, (
-        "fell through into the disenchant branch after destroying the item: %r" % out
-    )
+    assert "glows brightly" not in out, "fell through into the disenchant branch after destroying the item: %r" % out
 
 
 def test_cast_remove_curse_clears_nodrop_and_noremove(booted_world, monkeypatch, discord):
@@ -151,9 +138,7 @@ def test_cast_bless_item_sets_bless_flag(booted_world, monkeypatch, discord):
     assert bag.extra_flags & ExtraFlag.BLESS, "bless did not set the BLESS flag: %r" % out
 
 
-def test_cast_bless_evil_item_without_curse_affect_clears_evil(
-    booted_world, monkeypatch, discord
-):
+def test_cast_bless_evil_item_without_curse_affect_clears_evil(booted_world, monkeypatch, discord):
     """`bless` on an EVIL item with no matching "curse" affect still clears EVIL.
 
     Stock (magic.c ~783-801) ties the "glows pale blue" / clear-EVIL outcome
@@ -218,17 +203,13 @@ def test_dragon_fire_breath_damages_player_without_crashing(booted_world, monkey
     spawn_item(3032, room)  # something on the floor that might burn
     before_hp = pc.hit
 
-    const.skill_table["fire breath"].spell_fun(
-        "fire breath", dragon.level, dragon, pc, merc.TARGET_CHAR
-    )
+    const.skill_table["fire breath"].spell_fun("fire breath", dragon.level, dragon, pc, merc.TARGET_CHAR)
 
     assert discord.drain() == []
     assert pc.hit < before_hp, "fire breath did not damage the player"
 
 
-def test_dragon_fire_breath_burns_a_carried_item_to_destruction(
-    booted_world, monkeypatch, discord
-):
+def test_dragon_fire_breath_burns_a_carried_item_to_destruction(booted_world, monkeypatch, discord):
     """Task 10 brief item 5: the item-burn OUTCOME, not just "doesn't
     crash". effects.fire_effect's TARGET_ITEM branch extracts (destroys)
     a flammable item on a successful burn roll. The test above uses
@@ -248,9 +229,7 @@ def test_dragon_fire_breath_burns_a_carried_item_to_destruction(
     pc.fighting = dragon
     gear = spawn_item(3032, pc)  # a plain container: the ITEM_CONTAINER burn branch
 
-    const.skill_table["fire breath"].spell_fun(
-        "fire breath", dragon.level, dragon, pc, merc.TARGET_CHAR
-    )
+    const.skill_table["fire breath"].spell_fun("fire breath", dragon.level, dragon, pc, merc.TARGET_CHAR)
 
     assert gear.instance_id not in instance.items, "the flammable item did not burn away"
     assert gear.instance_id not in pc.inventory

@@ -27,9 +27,7 @@ def do_give(ctx: api.CommandCtx) -> None:
     if game_utils.is_number(arg1):
         # 'give NNNN coins victim'
         amount = game_utils.atoi(arg1)
-        if amount <= 0 or (
-            arg2 != "coins" and arg2 != "coin" and arg2 != "gold" and arg2 != "silver"
-        ):
+        if amount <= 0 or (arg2 != "coins" and arg2 != "coin" and arg2 != "gold" and arg2 != "silver"):
             ch.send("Sorry, you can't do that.\n")
             return
         silver = arg2 != "gold"
@@ -84,17 +82,11 @@ def do_give(ctx: api.CommandCtx) -> None:
                     merc.TO_VICT,
                 )
                 ch.reply = victim
-                victim.do_give(
-                    "%d %s %s" % (amount, "silver" if silver else "gold", ch.name)
-                )
+                victim.do_give("%d %s %s" % (amount, "silver" if silver else "gold", ch.name))
             elif victim.can_see(ch):
-                victim.do_give(
-                    "%d %s %s" % (change, "gold" if silver else "silver", ch.name)
-                )
+                victim.do_give("%d %s %s" % (change, "gold" if silver else "silver", ch.name))
                 if silver:
-                    victim.do_give(
-                        "%d silver %s" % ((game_utils.c_div(95 * amount, 100) - change * 100), ch.name)
-                    )
+                    victim.do_give("%d silver %s" % ((game_utils.c_div(95 * amount, 100) - change * 100), ch.name))
                 handler_game.act(
                     "$n tells you 'Thank you, come again.'",
                     victim,
@@ -134,9 +126,7 @@ def do_give(ctx: api.CommandCtx) -> None:
         handler_game.act("$N has $S hands full.", ch, None, victim, merc.TO_CHAR)
         return
     if state_checks.get_carry_weight(victim) + item.get_weight() > victim.can_carry_w():
-        handler_game.act(
-            "$N can't carry that much weight.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("$N can't carry that much weight.", ch, None, victim, merc.TO_CHAR)
         return
     if not victim.can_see_item(item):
         handler_game.act("$N can't see it.", ch, None, victim, merc.TO_CHAR)
@@ -149,7 +139,9 @@ def do_give(ctx: api.CommandCtx) -> None:
     handler_game.act("$n gives you $p.", ch, item, victim, merc.TO_VICT)
     handler_game.act("You give $p to $N.", ch, item, victim, merc.TO_CHAR)
     if victim.is_npc():
-        prog_triggers.fire_give(cast("Npc", victim), ch, item, victim.in_room)  # Npc: is_npc() above (see Living.is_npc)
+        prog_triggers.fire_give(
+            cast("Npc", victim), ch, item, victim.in_room
+        )  # Npc: is_npc() above (see Living.is_npc)
     return
 
 

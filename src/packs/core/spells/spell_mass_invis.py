@@ -28,9 +28,7 @@ def spell_mass_invis(ctx: api.SpellCtx) -> None:
         gch = instance.characters[gch_id]
         if not gch.is_same_group(ch) or gch.is_affected(AffectFlag.INVISIBLE):
             continue
-        handler_game.act(
-            "$n slowly fades out of existence.", gch, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n slowly fades out of existence.", gch, None, None, merc.TO_ROOM)
         gch.send("You slowly fade out of existence.\n")
         af = handler_game.AFFECT_DATA()
         af.where = merc.TO_AFFECTS

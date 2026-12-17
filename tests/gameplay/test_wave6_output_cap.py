@@ -328,9 +328,7 @@ def test_a_wiznet_listener_closed_by_net_death_skips_no_other_listener(wire, dis
     # The nested close of the first listener tells the second one first
     # (its room, then wiznet). Then the outer walk reaches it.
     assert d2.send_buffer == (
-        "\r\nImma has lost her link.\r\n"
-        "Net death has claimed Imma.\r\n"
-        "Net death has claimed Lost.\r\n"
+        "\r\nImma has lost her link.\r\nNet death has claimed Imma.\r\nNet death has claimed Lost.\r\n"
     )
     assert second.desc is d2
     assert discord.drain() == []

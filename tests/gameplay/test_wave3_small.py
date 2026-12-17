@@ -3,6 +3,7 @@
 Each test cites the stock function it protects. Stock source lives under
 .superpowers/ref/rom24b6/src/.
 """
+
 from types import MethodType
 
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
@@ -108,9 +109,7 @@ def test_check_reconnect_binds_the_newer_link_dead_pc(discord, booted_world):
                 pc.extract(True)
 
 
-def test_wait_decrements_for_a_character_still_in_the_nanny(
-    new_login, discord, monkeypatch
-):
+def test_wait_decrements_for_a_character_still_in_the_nanny(new_login, discord, monkeypatch):
     """comm.c game_loop: `if (d->character != NULL && d->character->wait >
     0) --d->character->wait;` walked over descriptor_list, every pulse,
     for every connection with a character -- including one still in the
@@ -281,9 +280,7 @@ def test_do_prompt_suffix_space_rule(discord, booted_world):
     assert pc.prompt == "<%h>%C", repr(pc.prompt)  # unchanged: already ends in %C (case-insensitive)
 
 
-def test_command_source_resolves_the_real_command_file(
-    command, command_source, booted_world, monkeypatch
-):
+def test_command_source_resolves_the_real_command_file(command, command_source, booted_world, monkeypatch):
     """Fix round 2, item D (found by Task 5): tests/conftest.py's
     command_source called inspect.getsourcefile on a command's do_fun.
     That function is api._command_shim's ctx-shim closure, so it always
@@ -311,9 +308,7 @@ def test_command_source_resolves_the_real_command_file(
     with open(real_path) as f:
         real_text = f.read()
 
-    with tempfile.NamedTemporaryFile(
-        mode="w", suffix="_do_time_mutated.py", delete=False
-    ) as tmp:
+    with tempfile.NamedTemporaryFile(mode="w", suffix="_do_time_mutated.py", delete=False) as tmp:
         tmp.write(real_text + "\n# Known broken: marker spliced in for this RED proof\n")
         mutated_path = tmp.name
 
@@ -384,9 +379,7 @@ def _playing_client(pc, fileno):
     return d
 
 
-def test_close_socket_skips_link_death_spam_while_rebooting(
-    monkeypatch, booted_world, discord
-):
+def test_close_socket_skips_link_death_spam_while_rebooting(monkeypatch, booted_world, discord):
     """comm.c close_socket: `if (dclose->connected==CON_PLAYING &&
     !merc_down) { act("$n has lost $s link."); wiznet("Net death has
     claimed $N."); }` -- stock's own comment: "cut down on wiznet spam
@@ -425,9 +418,7 @@ def test_close_socket_skips_link_death_spam_while_rebooting(
                 pc.extract(True)
 
 
-def test_process_output_sends_no_prompt_while_rebooting(
-    discord, booted_world, monkeypatch
-):
+def test_process_output_sends_no_prompt_while_rebooting(discord, booted_world, monkeypatch):
     """Fix round 1, minor item 11: stock process_output (comm.c:1224,
     1226) guards BOTH the paging prompt and the battle/normal prompt
     with `!merc_down`. The port had neither check, so a prompt could
@@ -451,9 +442,7 @@ def test_process_output_sends_no_prompt_while_rebooting(
     pc.extract(True)
 
 
-def test_process_output_sends_no_paging_prompt_while_rebooting(
-    discord, booted_world, monkeypatch
-):
+def test_process_output_sends_no_paging_prompt_while_rebooting(discord, booted_world, monkeypatch):
     """Fix round 2, item B: the paging-prompt guard itself (comm.py
     ~182, `not done and`) had no test -- only the battle/normal prompt
     branch (the `elif`) was exercised in round 1. With paged text
@@ -483,9 +472,7 @@ def test_process_output_sends_no_paging_prompt_while_rebooting(
     pc.extract(True)
 
 
-def test_pet_round_trip_matches_stocks_duplicate_innate_affect(
-    discord, booted_world, monkeypatch
-):
+def test_pet_round_trip_matches_stocks_duplicate_innate_affect(discord, booted_world, monkeypatch):
     """Investigated, no fix: save.c fwrite_pet writes every valid-skill
     affect on pet->affected (no filter distinguishing the auto ones
     create_mobile adds for an innate AFF_HASTE/SANCTUARY/PROTECT_EVIL/
@@ -505,9 +492,7 @@ def test_pet_round_trip_matches_stocks_duplicate_innate_affect(
     room = _room(merc.ROOM_VNUM_SCHOOL)
     owner = make_pc(name="Pettamer", room_vnum=merc.ROOM_VNUM_SCHOOL)
     template = instance.npc_templates[3068]
-    monkeypatch.setattr(
-        template, "affected_by", template.affected_by | AffectFlag.HASTE
-    )
+    monkeypatch.setattr(template, "affected_by", template.affected_by | AffectFlag.HASTE)
 
     pet = object_creator.create_mobile(template)
     room.put(pet)
@@ -607,9 +592,7 @@ def test_get_item_from_container_works(discord, booted_world):
     assert discord.drain() == []
 
 
-def test_get_room_treats_allworthy_as_a_literal_name_not_an_all_form(
-    discord, booted_world
-):
+def test_get_room_treats_allworthy_as_a_literal_name_not_an_all_form(discord, booted_world):
     """Fix round 1, minor item 8: do_get.py's room branch (no container)
     used `arg1.startswith("all")`, so a literal item name like
     "allworthy" counted as an "all"/"all.x" form (act_obj.c:216's rule
@@ -772,9 +755,7 @@ def test_get_item_world_skips_an_invisible_newer_match(discord, booted_world):
     assert discord.drain() == []
 
 
-def test_spec_executioner_picks_the_first_criminal_in_room_order(
-    discord, booted_world, monkeypatch
-):
+def test_spec_executioner_picks_the_first_criminal_in_room_order(discord, booted_world, monkeypatch):
     """special.c spec_executioner: `{ crime = "KILLER"; break; }` and
     `{ crime = "THIEF"; break; }` each break on the FIRST match found
     walking the room, so a killer stops the scan before a later thief is
@@ -846,8 +827,7 @@ def _matching(keeper):
     return [
         i
         for i in keeper.inventory
-        if instance.items[i].vnum == LANTERN
-        and instance.items[i].short_descr == "a zqxcv lantern"
+        if instance.items[i].vnum == LANTERN and instance.items[i].short_descr == "a zqxcv lantern"
     ]
 
 

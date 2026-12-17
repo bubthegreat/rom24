@@ -147,6 +147,7 @@ def _lines_match(regexes: Sequence[str], lines: Sequence[str]) -> bool:
 class Allow:
     """A hunk that may differ for a stated reason: it names the scenario, the lines of each side as regexes, and a reason
     that quotes a ruling. The kind and step may be globs."""
+
     scenario_glob: str
     port_lines: list[str] | tuple[str, ...]  # __post_init__ makes it a tuple
     stock_lines: list[str] | tuple[str, ...]  # __post_init__ makes it a tuple
@@ -156,7 +157,7 @@ class Allow:
 
     def __post_init__(self) -> None:
         if not isinstance(self.step, str) or not self.step:
-            raise ValueError("Allow step must be a step-label glob (\"*\" for any step): %r" % (self.step,))
+            raise ValueError('Allow step must be a step-label glob ("*" for any step): %r' % (self.step,))
         for name in ("port_lines", "stock_lines"):
             side = getattr(self, name)
             if not isinstance(side, (list, tuple)) or not all(isinstance(rx, str) for rx in side):
@@ -216,9 +217,7 @@ class LineEndAllow:
 
     def __post_init__(self) -> None:
         ruling = line_ends_ruling()
-        if not ruling or not any(
-            len(_squash(q)) >= MIN_QUOTE and _squash(q) in ruling for q in quotes(self.reason)
-        ):
+        if not ruling or not any(len(_squash(q)) >= MIN_QUOTE and _squash(q) in ruling for q in quotes(self.reason)):
             raise ValueError(
                 "a LineEndAllow reason must quote, word for word, %d or more characters of the "
                 '"Line ends" ruling: %r' % (MIN_QUOTE, self.reason)
@@ -256,7 +255,7 @@ def _quotes_ruling(reason: str, name: str) -> bool:
 
 def _needs_step(kind_name: str, step: str) -> None:
     if not isinstance(step, str) or not step or step == "*":
-        raise ValueError("a %s must name its step (a step-label glob other than \"*\"): %r" % (kind_name, step))
+        raise ValueError('a %s must name its step (a step-label glob other than "*"): %r' % (kind_name, step))
 
 
 # Stock act_wiz.c do_sockets 4064-4070: "[%3d %2d] %s@%s".
@@ -376,8 +375,8 @@ ALLOWS: list[Rule] = [
         "creation",
         [r"steal {7}train {7}visible {5}wake {8}where {7}authenticator", r"scan {8}term {8}"],
         [r"steal {7}train {7}visible {5}wake {8}where {7}"],
-        "PORT-DESIGN. Port extras kept: \"The mortal commands `scan` (stock ships do_scan but left it out of "
-        "cmd_table), `term` and `authenticator`\".",
+        'PORT-DESIGN. Port extras kept: "The mortal commands `scan` (stock ships do_scan but left it out of '
+        'cmd_table), `term` and `authenticator`".',
         kind="changed",
     ),
     # Task 11 (idle_reset): the WIZ_SITES lines at the mortal's logins.
@@ -389,7 +388,7 @@ ALLOWS: list[Rule] = [
         "idle_reset",
         [r"Autoquitter@127\.0\.0\.1 (new player|has connected)\."],
         [r"Autoquitter@localhost (new player|has connected)\."],
-        'PORT-DESIGN. Hosts are IP addresses: "the port shows a connection\'s host as the client\'s IP address '
+        "PORT-DESIGN. Hosts are IP addresses: \"the port shows a connection's host as the client's IP address "
         'and does no reverse DNS lookup".',
         kind="changed",
     ),
@@ -424,7 +423,9 @@ def _exact(*lines: str) -> list[str]:
 ALLOWS += [
     # socials, "stroke self": stock's others_auto is "# ", the port's is
     # empty, so the room hears nothing (step 292).
-    Allow("socials", [], _exact("# ", "") + [_PROMPT], _STROKE_CONSPIRE, kind="stock only", step="Socactor: stroke self"),
+    Allow(
+        "socials", [], _exact("# ", "") + [_PROMPT], _STROKE_CONSPIRE, kind="stock only", step="Socactor: stroke self"
+    ),
     Allow(
         "socials", ["no output"], ["output at passes 1"], _STROKE_CONSPIRE, kind="timing", step="Socactor: stroke self"
     ),
@@ -556,7 +557,7 @@ _SMOTE = (
     "listener starts the next listener's match part way: Viewer became youwer."
 )
 _HOSTS = (
-    'PORT-DESIGN. Hosts are IP addresses: "the port shows a connection\'s host as the client\'s IP address '
+    "PORT-DESIGN. Hosts are IP addresses: \"the port shows a connection's host as the client's IP address "
     'and does no reverse DNS lookup".'
 )
 
@@ -805,7 +806,9 @@ ALLOWS += [
         kind="changed",
         step="Pagemort: (empty line, page 2)",
     ),
-    Allow("connections", _exact("    Liralen"), [], _EVEN_PAGES, kind="port only", step="Pagemort: (empty line, page 2)"),
+    Allow(
+        "connections", _exact("    Liralen"), [], _EVEN_PAGES, kind="port only", step="Pagemort: (empty line, page 2)"
+    ),
     # 31-line PROMPT at the race prompt (22 lines a page): the last page.
     Allow(
         "connections",

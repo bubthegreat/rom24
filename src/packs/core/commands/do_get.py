@@ -49,9 +49,7 @@ def do_get(ctx: api.CommandCtx) -> None:
             # word-prefix match (is_name of "" is FALSE), not a substring.
             for item_id in ch.in_room.items:  # ty: ignore[missing-union-attribute] a getter in no room raises AttributeError here, as before: stock do_get (act_obj.c 232) walks the NULL in_room's contents
                 item = instance.items[item_id]
-                if (
-                    len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)
-                ) and ch.can_see_item(item):
+                if (len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)) and ch.can_see_item(item):
                     found = True
                     handler_item.get_item(ch, item, None)
                     if ch.in_room is None:
@@ -60,9 +58,7 @@ def do_get(ctx: api.CommandCtx) -> None:
                 if len(arg1) == 3:
                     ch.send("I see nothing here.\n")
                 else:
-                    handler_game.act(
-                        "I see no $T here.", ch, None, arg1[4:], merc.TO_CHAR
-                    )
+                    handler_game.act("I see no $T here.", ch, None, arg1[4:], merc.TO_CHAR)
     else:
         # 'get ... container'
         if _is_all_form(arg2):
@@ -76,16 +72,13 @@ def do_get(ctx: api.CommandCtx) -> None:
             if not ch.can_loot(container):
                 ch.send("You can't do that.\n")
                 return
-        elif (
-            container.item_type != merc.ITEM_CONTAINER
-            and container.item_type != merc.ITEM_CORPSE_NPC
-        ):
+        elif container.item_type != merc.ITEM_CONTAINER and container.item_type != merc.ITEM_CORPSE_NPC:
             ch.send("That's not a container.\n")
             return
-        if cast("int", container.value[1]) & ContainerFlag.CLOSED:  # a container or a corpse (item types tested above): value[1] is its flags, a number
-            handler_game.act(
-                "The $d is closed.", ch, None, container.name, merc.TO_CHAR
-            )
+        if (
+            cast("int", container.value[1]) & ContainerFlag.CLOSED
+        ):  # a container or a corpse (item types tested above): value[1] is its flags, a number
+            handler_game.act("The $d is closed.", ch, None, container.name, merc.TO_CHAR)
             return
         if not _is_all_form(arg1):
             # 'get obj container'
@@ -95,9 +88,7 @@ def do_get(ctx: api.CommandCtx) -> None:
             # "I see nothing like that" error and returned, and a genuine
             # miss called get_item with item=None instead of reporting it.
             if item is None:
-                handler_game.act(
-                    "I see nothing like that in the $T.", ch, None, arg2, merc.TO_CHAR
-                )
+                handler_game.act("I see nothing like that in the $T.", ch, None, arg2, merc.TO_CHAR)
                 return
             handler_item.get_item(ch, item, container)
         else:
@@ -106,9 +97,7 @@ def do_get(ctx: api.CommandCtx) -> None:
             for item_id in container.inventory[:]:
                 item = instance.items[item_id]
                 # Stock act_obj.c do_get 313: is_name, as above.
-                if (
-                    len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)
-                ) and ch.can_see_item(item):
+                if (len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)) and ch.can_see_item(item):
                     found = True
                     if container.vnum == merc.OBJ_VNUM_PIT and not ch.is_immortal():
                         ch.send("Don't be so greedy!\n")
@@ -116,9 +105,7 @@ def do_get(ctx: api.CommandCtx) -> None:
                     handler_item.get_item(ch, item, container)
             if not found:
                 if len(arg1) == 3:
-                    handler_game.act(
-                        "I see nothing in the $T.", ch, None, arg2, merc.TO_CHAR
-                    )
+                    handler_game.act("I see nothing in the $T.", ch, None, arg2, merc.TO_CHAR)
                 else:
                     handler_game.act(
                         "I see nothing like that in the $T.",

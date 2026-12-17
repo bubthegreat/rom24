@@ -1,4 +1,5 @@
 """Shop helpers (stock act_obj.c): find the shopkeeper, price what is bought and sold, and the keeper's stock."""
+
 from __future__ import annotations
 
 import logging
@@ -17,6 +18,7 @@ if TYPE_CHECKING:
 __author__ = "syn"
 
 logger = logging.getLogger(__name__)
+
 
 def is_twin(a: Items, b: Items) -> bool:
     """Stock's test for two copies of one stock item: the same index
@@ -47,9 +49,7 @@ def get_obj_keeper(ch: Living, keeper: Living, argument: str) -> Items | None:
             count += 1
             if count == number:
                 return obj
-            while index + 1 < len(carrying) and is_twin(
-                obj, instance.items[carrying[index + 1]]
-            ):
+            while index + 1 < len(carrying) and is_twin(obj, instance.items[carrying[index + 1]]):
                 index += 1
         index += 1
 
@@ -131,7 +131,9 @@ def find_keeper(ch: Living) -> Npc | None:
         keeper = instance.characters[keeper_id]
         if not keeper.is_npc():
             continue  # players have no vnum / pShop
-        keeperTemplate = instance.npc_templates[cast("Npc", keeper).vnum]  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+        keeperTemplate = instance.npc_templates[
+            cast("Npc", keeper).vnum
+        ]  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
         if keeperTemplate.pShop:
             pShop = keeperTemplate.pShop
             break

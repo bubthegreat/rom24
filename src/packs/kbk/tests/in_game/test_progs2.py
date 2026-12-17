@@ -1,5 +1,6 @@
 """The progs of KBK's later areas (KBK iprog.c, mprog.c), and KBK's brand and
 strap places to wear things, in a running game."""
+
 import pytest
 from helpers import pin_range, run, spawn_item, spawn_mob
 
@@ -117,7 +118,9 @@ def spells(monkeypatch):
     """What the progs cast by a spell's code (lib/magic.py cast_spell): (name, level, victim)."""
     cast = []
     magic = api.pack_module("kbk/lib/magic.py")
-    monkeypatch.setattr(magic, "cast_spell", lambda name, level, ch, victim, target=0: cast.append((name, level, victim)))
+    monkeypatch.setattr(
+        magic, "cast_spell", lambda name, level, ch, victim, target=0: cast.append((name, level, victim))
+    )
     return cast
 
 
@@ -126,7 +129,9 @@ def obj_spells(monkeypatch):
     cast = []
     from rom24 import handler_magic
 
-    monkeypatch.setattr(handler_magic, "obj_cast_spell", lambda name, level, ch, victim, obj: cast.append((name, level, victim)))
+    monkeypatch.setattr(
+        handler_magic, "obj_cast_spell", lambda name, level, ch, victim, obj: cast.append((name, level, victim))
+    )
     return cast
 
 
@@ -138,7 +143,7 @@ def test_a_tattoo_is_worn_as_a_brand_and_stays(ch, item):
     tattoo.level = 1
     assert run(ch, "wear tattoo") == "You wear it.\n"
     assert tattoo.equipped_to == "brand" and ch.get_eq("brand") is tattoo
-    assert "<branded>           the name \"Maria\" written elegantly" in run(ch, "equipment")
+    assert '<branded>           the name "Maria" written elegantly' in run(ch, "equipment")
     assert run(ch, "remove tattoo") == "You can't remove a tattoo!\n" and tattoo.equipped_to == "brand"
     run(ch, "remove all")
     assert tattoo.equipped_to == "brand"
@@ -151,7 +156,9 @@ def test_what_is_strapped_on_counts_its_armor_once(ch, item):
     assert run(ch, "wear band") == (
         "You wear a circular band of seamless silver.\nYour body feels resistant to magic.\n"
     )
-    assert band.equipped_to == "strapped" and "<strapped on back>  (Humming) a circular band of seamless silver" in run(ch, "equipment")
+    assert band.equipped_to == "strapped" and "<strapped on back>  (Humming) a circular band of seamless silver" in run(
+        ch, "equipment"
+    )
     assert ch.armor == [armor[0] - 12, armor[1] - 9, armor[2] - 12, armor[3] - 7]
 
 
@@ -162,12 +169,24 @@ def test_what_is_strapped_on_counts_its_armor_once(ch, item):
     "vnum, slot, worn, removed",
     [
         (23231, "head", "You are surrounded by a blue aura.\n", "The blue aura around you fades.\n"),
-        (23238, "left_finger", "You attuned to the forces of magic.\n", "You feel less attuned to the forces of magic.\n"),
         (
-            29711, "hands", "You feel as if you can strike with far deadlier power than before!\n",
+            23238,
+            "left_finger",
+            "You attuned to the forces of magic.\n",
+            "You feel less attuned to the forces of magic.\n",
+        ),
+        (
+            29711,
+            "hands",
+            "You feel as if you can strike with far deadlier power than before!\n",
             "Your hands don't feel quite so powerful anymore.\n",
         ),
-        (27500, "main_hand", "You feel the power of your magic strengthen.\n", "Your feeling of mental fortitude fades away.\n"),
+        (
+            27500,
+            "main_hand",
+            "You feel the power of your magic strengthen.\n",
+            "Your feeling of mental fortitude fades away.\n",
+        ),
     ],
 )
 def test_what_one_wears_has_its_words(ch, players, item, vnum, slot, worn, removed):
@@ -306,7 +325,9 @@ def test_the_beholders_shield_dispels(ch, foe, item, monkeypatch):
     assert "$N shakes off" not in text(ch) and cast == []
     rolls(monkeypatch, 90)
     fight_round(ch, foe)
-    assert "face is overcome with a look of painful despair!" in text(ch) and cast == [("dispel magic", ch.level - 2, foe)]
+    assert "face is overcome with a look of painful despair!" in text(ch) and cast == [
+        ("dispel magic", ch.level - 2, foe)
+    ]
 
 
 def test_lights_embrace_heals(ch, foe, item, monkeypatch):
@@ -334,7 +355,9 @@ def test_the_deathwalk_statue_gives_sanctuary_and_may_break(ch, item, monkeypatc
     assert run(ch, "invoke statue protection") == "Nothing happens.\n"
     ch.affect_strip("sanctuary")
     rolls(monkeypatch, 24)
-    assert "explodes into fragments." in run(ch, "invoke statue protection") and statue.instance_id not in instance.items
+    assert (
+        "explodes into fragments." in run(ch, "invoke statue protection") and statue.instance_id not in instance.items
+    )
 
 
 def test_the_jade_orb_calls_one_spitting_snake(ch, item):
@@ -355,7 +378,10 @@ def test_the_cockatrices_beak_turns_skin_to_stone(ch, item):
     beak.extra_flags = api.ExtraFlag(0)
     text(ch)
     ch.raw_equip(beak, "held")
-    assert text(ch) == "As you hold a beak of a fallen cockatrice, you feel your skin harden into pure stone.\nYour skin turns to stone.\n"
+    assert (
+        text(ch)
+        == "As you hold a beak of a fallen cockatrice, you feel your skin harden into pure stone.\nYour skin turns to stone.\n"
+    )
     stone = next(af for af in ch.affected if af.type == "stone skin")
     assert stone.duration == -1 and stone.packs["kbk"].affect_list_msg == "reduces damage taken by 20%"
     ch.raw_unequip(beak)
@@ -378,10 +404,18 @@ def test_the_cloak_of_displacement(ch, players, item):
 @pytest.mark.parametrize(
     "vnum, slot, skill",
     [
-        (209, "head", "mana conduit"), (210, "about_body", "mental clarity"), (212, "neck", "mana disruption"),
-        (214, "feet", "advanced tripwire"), (215, "about_body", "shadowstep"), (217, "waist", "plant explosive"),
-        (246, "left_finger", None), (247, "arms", "divine transferrance"), (248, "left_wrist", "greater regeneration"),
-        (250, "waist", "hurricane"), (251, "head", "shatter armor"), (252, "neck", "elemental affinity"),
+        (209, "head", "mana conduit"),
+        (210, "about_body", "mental clarity"),
+        (212, "neck", "mana disruption"),
+        (214, "feet", "advanced tripwire"),
+        (215, "about_body", "shadowstep"),
+        (217, "waist", "plant explosive"),
+        (246, "left_finger", None),
+        (247, "arms", "divine transferrance"),
+        (248, "left_wrist", "greater regeneration"),
+        (250, "waist", "hurricane"),
+        (251, "head", "shatter armor"),
+        (252, "neck", "elemental affinity"),
     ],
 )
 def test_a_quest_reward_teaches_while_worn(ch, item, vnum, slot, skill):
@@ -453,7 +487,9 @@ def test_the_ivory_charm_teaches_five_skills(ch, item, monkeypatch):
 def test_the_ivory_charm_needs_five_skills_to_teach(ch, item):
     ch.learned = {}
     item(258, "held")
-    assert run(ch, "invoke charm") == "You are already too knowledgeable enough in your craft to make use of this charm.\n"
+    assert (
+        run(ch, "invoke charm") == "You are already too knowledgeable enough in your craft to make use of this charm.\n"
+    )
 
 
 def test_the_earthen_and_dragonbone_charms(ch, item):
@@ -508,7 +544,10 @@ def test_an_outer_guardian_cries_out_when_attacked(ch, players, mobs, monkeypatc
     ghost = players("Kbkghosttwo", ghost=True)
     ghost.hit = 10
     fight.set_fighting(ghost, templar)
-    assert done[1:] == [(templar, "say", "Ghosts aren't allowed in here!"), (templar, "cb", "Intruder! Intruder! Kbkghosttwo is raiding the cabal!")]
+    assert done[1:] == [
+        (templar, "say", "Ghosts aren't allowed in here!"),
+        (templar, "cb", "Intruder! Intruder! Kbkghosttwo is raiding the cabal!"),
+    ]
     assert ghost.hit == 750
     fight.stop_fighting(ghost, True)
 
@@ -531,9 +570,12 @@ def _room_with_exit(door):
         if (
             not room.people
             and not room.room_flags & (api.RoomFlag.SAFE | api.RoomFlag.LAW)
-            and pexit is not None and pexit.to_room is not None and not pexit.exit_info & api.ExitFlag.CLOSED
+            and pexit is not None
+            and pexit.to_room is not None
+            and not pexit.exit_info & api.ExitFlag.CLOSED
             and not instance.rooms[pexit.to_room].is_private()
-            and room.sector_type != merc.SECT_AIR and instance.rooms[pexit.to_room].sector_type not in (merc.SECT_AIR, merc.SECT_WATER_NOSWIM)
+            and room.sector_type != merc.SECT_AIR
+            and instance.rooms[pexit.to_room].sector_type not in (merc.SECT_AIR, merc.SECT_WATER_NOSWIM)
             and room.sector_type != merc.SECT_WATER_NOSWIM
             and ("entry", instance.rooms[pexit.to_room].vnum) not in prog_triggers.PROGS.table
         ):
@@ -617,7 +659,10 @@ def test_a_centurion_attacks_an_anathema(ch, mobs, monkeypatch):
     ch.packs["kbk"].empire = -1
     prog_triggers.fire_greet(centurion, ch, ch.in_room)
     assert "An Imperial Centurion is infuriated at the sight of you and attacks!" in text(ch)
-    assert done == [(centurion, "ccb", "empire The anathema Kbkprogstwo is here!"), (centurion, "murder", "Kbkprogstwo")]
+    assert done == [
+        (centurion, "ccb", "empire The anathema Kbkprogstwo is here!"),
+        (centurion, "murder", "Kbkprogstwo"),
+    ]
 
 
 def test_the_warrior_mercenary_drums_and_shatters(ch, mobs, monkeypatch):
@@ -633,7 +678,10 @@ def test_the_warrior_mercenary_drums_and_shatters(ch, mobs, monkeypatch):
     rolls(monkeypatch, 15, 7, 45)
     prog_triggers.fire_fight(warrior, ch)
     assert "bone-shattering blow, striking you." in text(ch) and blows == [("boneshatter", 200)]
-    assert [af.location for af in ch.affected if af.type == "boneshatter" and af.modifier == -8] == [merc.APPLY_DEX, merc.APPLY_STR]
+    assert [af.location for af in ch.affected if af.type == "boneshatter" and af.modifier == -8] == [
+        merc.APPLY_DEX,
+        merc.APPLY_STR,
+    ]
 
 
 def test_the_thief_mercenary_circles_or_trips(ch, mobs, monkeypatch):
@@ -696,7 +744,9 @@ def test_the_sequestered_demons_strike(ch, mobs, monkeypatch):
     devil.fighting, ch.fighting = ch, devil
     rolls(monkeypatch, 50)
     prog_triggers.fire_fight(devil, ch)
-    assert "Your muscles stop responding as the terror of the Abyss strikes you!" in text(ch) and ch.is_affected("hold person")
+    assert "Your muscles stop responding as the terror of the Abyss strikes you!" in text(ch) and ch.is_affected(
+        "hold person"
+    )
     revenant = mobs(200)
     revenant.fighting, ch.fighting = ch, revenant
     hit = ch.hit
@@ -730,7 +780,9 @@ def test_toller_tells_his_story_and_reads_the_journal(ch, mobs, item):
     assert "I am the friend Midian does not know he is running from" in said
     assert journal.instance_id in ch.inventory and journal.instance_id not in toller.inventory
     watch = item(31056)
-    assert "No -- this is not what I asked of you." in run(ch, "give watch toller") and watch.instance_id in ch.inventory
+    assert (
+        "No -- this is not what I asked of you." in run(ch, "give watch toller") and watch.instance_id in ch.inventory
+    )
 
 
 def _box(ch, item, pieces=None):
@@ -803,8 +855,11 @@ def test_the_cabal_items_are_saved_and_come_back(booted_world, monkeypatch, tmp_
     holders = [ch for ch in instance.characters.values() if ch.is_npc() and ch.vnum == 3800]
     oldest = holders[0]
     assert any(instance.items[i].vnum == 3801 for i in oldest.inventory)
-    knights = [ch for ch in instance.characters.values() if ch.is_npc() and cabals.of(ch) == "knight"
-               and api.pack_module("kbk/lib/state.py").cabal_guard(ch)]
+    knights = [
+        ch
+        for ch in instance.characters.values()
+        if ch.is_npc() and cabals.of(ch) == "knight" and api.pack_module("kbk/lib/state.py").cabal_guard(ch)
+    ]
     after = sum(1 for item in instance.items.values() if item.vnum == 4502)
     assert after == before[4502] + (1 if knights else 0)
     for ch in [guardian, *holders]:

@@ -1,4 +1,5 @@
 """A race and a class are one object each: a table row with behavior."""
+
 import json
 import os
 import shutil
@@ -22,7 +23,8 @@ def test_every_race_and_class_has_all_its_data(booted_world):
         assert len(guild.titles) == merc.MAX_LEVEL + 1 and len(guild.poses) == 17
     assert const.guild_table["thief"].titles[1] == ["Pilferer", "Pilferess"]
     assert const.guild_table["mage"].poses[0] == [
-        "You sizzle with energy.", "$n sizzles with energy.",
+        "You sizzle with energy.",
+        "$n sizzles with energy.",
     ]
 
 
@@ -86,17 +88,19 @@ class Necromancer(api.Guild):
 def lich_pack(booted_world, tmp_path, monkeypatch):
     """Core and a pack with a race, a class and their code. Gives the data
     folders; loads the code."""
-    shutil.copytree(settings.PACKS_DIR, tmp_path, dirs_exist_ok=True, ignore=shutil.ignore_patterns("commands", "spells"))
+    shutil.copytree(
+        settings.PACKS_DIR, tmp_path, dirs_exist_ok=True, ignore=shutil.ignore_patterns("commands", "spells")
+    )
     pack = tmp_path / "zzlich"
     (pack / "races").mkdir(parents=True)
-    (pack / "pack.json").write_text(json.dumps({"name": "zzlich", "version": "1", "depends": ["core"], "code_dirs": ["races"]}))
+    (pack / "pack.json").write_text(
+        json.dumps({"name": "zzlich", "version": "1", "depends": ["core"], "code_dirs": ["races"]})
+    )
     (pack / "races" / "lich.py").write_text(LICH)
     core = tmp_path / "core"
     elf = json.loads((core / "race_table.json").read_text())["elf"]
     mage = json.loads((core / "guild_table.json").read_text())["mage"]
-    (pack / "race_table.json").write_text(
-        json.dumps({"testlich": {**elf, "name": "testlich", "phylactery": 7}})
-    )
+    (pack / "race_table.json").write_text(json.dumps({"testlich": {**elf, "name": "testlich", "phylactery": 7}}))
     (pack / "guild_table.json").write_text(json.dumps({"testnecro": {**mage, "name": "testnecro"}}))
     packs.load_code(packs.folder_files(str(pack / "races"), "zzlich/races"))
     locs = [str(core), str(pack)]
@@ -120,11 +124,14 @@ def test_a_pack_race_brings_its_own_class(lich_pack, discord):
 def test_a_pack_gives_a_stock_race_a_class_with_a_field(lich_pack):
     """Only the row that wins is checked: core's human has no souls."""
     folder = lich_pack[1]
-    code = LICH + """
+    code = (
+        LICH
+        + """
 @api.race("human", override=True)
 class Human(api.PcRace):
     souls: int
 """
+    )
     with open(os.path.join(folder, "races", "lich.py"), "w") as fp:
         fp.write(code)
     with open(os.path.join(lich_pack[0], "race_table.json")) as fp:

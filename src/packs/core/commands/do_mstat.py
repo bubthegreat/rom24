@@ -31,7 +31,9 @@ def do_mstat(ctx: api.CommandCtx) -> None:
     ch.send("Name: %s\n" % terminal.as_typed(victim.name))
     # Stock pIndexData->new_format. Every JSON area mob is new format.
     new_format = victim.is_npc() and getattr(
-        instance.npc_templates.get(cast("Npc", victim).vnum), "new_format", True  # Npc: is_npc() on the line above (see Living.is_npc)
+        instance.npc_templates.get(cast("Npc", victim).vnum),
+        "new_format",
+        True,  # Npc: is_npc() on the line above (see Living.is_npc)
     )
     ch.send(
         "Vnum: %d  Format: %s  Race: %s  Group: %d  Sex: %s  Room: %d\n"
@@ -50,7 +52,10 @@ def do_mstat(ctx: api.CommandCtx) -> None:
         # instance's (fight.py increments npc_templates[vnum].killed).
         ch.send(
             "Count: %d  Killed: %d\n"
-            % (db.npc_count(cast("Npc", victim).vnum), instance.npc_templates[cast("Npc", victim).vnum].killed)  # Npc: the is_npc() test above (see Living.is_npc)
+            % (
+                db.npc_count(cast("Npc", victim).vnum),
+                instance.npc_templates[cast("Npc", victim).vnum].killed,
+            )  # Npc: the is_npc() test above (see Living.is_npc)
         )
     ch.send(
         "Str: %d(%d)  Int: %d(%d)  Wis: %d(%d)  Dex: %d(%d)  Con: %d(%d)\n"
@@ -142,7 +147,9 @@ def do_mstat(ctx: api.CommandCtx) -> None:
             % (
                 cast("Pc", victim).get_age(),  # Pc: the not is_npc() test above (see Living.is_npc)
                 # Stock 1639: current_time, the game clock, not the wall clock.
-                game_utils.c_div(int(cast("Pc", victim).played + merc.current_time - cast("Pc", victim).logon), 3600),  # Pc: the not is_npc() test above (see Living.is_npc)
+                game_utils.c_div(
+                    int(cast("Pc", victim).played + merc.current_time - cast("Pc", victim).logon), 3600
+                ),  # Pc: the not is_npc() test above (see Living.is_npc)
                 victim.last_level,
                 victim.timer,
             )
@@ -152,17 +159,16 @@ def do_mstat(ctx: api.CommandCtx) -> None:
     if victim.comm:
         ch.send("Comm: %s\n" % flags.text(victim.comm))
     if victim.is_npc() and cast("Npc", victim).off_flags:  # Npc: is_npc() on the line (see Living.is_npc)
-        ch.send("Offense: %s\n" % flags.text(cast("Npc", victim).off_flags))  # Npc: the is_npc() test above (see Living.is_npc)
+        ch.send(
+            "Offense: %s\n" % flags.text(cast("Npc", victim).off_flags)
+        )  # Npc: the is_npc() test above (see Living.is_npc)
     if victim.imm_flags:
         ch.send("Immune: %s\n" % flags.text(victim.imm_flags))
     if victim.res_flags:
         ch.send("Resist: %s\n" % flags.text(victim.res_flags))
     if victim.vuln_flags:
         ch.send("Vulnerable: %s\n" % flags.text(victim.vuln_flags))
-    ch.send(
-        "Form: %s\nParts: %s\n"
-        % (flags.text(victim.form), flags.text(victim.parts))
-    )
+    ch.send("Form: %s\nParts: %s\n" % (flags.text(victim.form), flags.text(victim.parts)))
     if victim.affected_by:
         ch.send("Affected by %s\n" % flags.text(victim.affected_by))
     ch.send(
@@ -181,7 +187,9 @@ def do_mstat(ctx: api.CommandCtx) -> None:
         % (terminal.as_typed(victim.short_descr), terminal.as_typed(long_descr) if long_descr else "(none)\n")
     )
     if victim.is_npc() and cast("Npc", victim).spec_fun is not None:  # Npc: is_npc() on the line (see Living.is_npc)
-        ch.send("Mobile has special procedure %s.\n" % cast("Npc", victim).spec_fun)  # Npc: the is_npc() test above (see Living.is_npc)
+        ch.send(
+            "Mobile has special procedure %s.\n" % cast("Npc", victim).spec_fun
+        )  # Npc: the is_npc() test above (see Living.is_npc)
 
     for paf in victim.affected:
         ch.send(

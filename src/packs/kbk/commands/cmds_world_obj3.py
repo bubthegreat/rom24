@@ -137,7 +137,9 @@ def do_request(ctx: api.CommandCtx) -> None:
         return
     too_much = _too_much(ch, obj)
     if too_much:
-        victim.do_say("You can't carry that %s, I'm afraid." % ("much weight" if too_much == "weight" else "many items"))
+        victim.do_say(
+            "You can't carry that %s, I'm afraid." % ("much weight" if too_much == "weight" else "many items")
+        )
         return
     if api.pack_module("kbk/lib/cabals_helpers.py").is_cabal_item(obj):
         handler_game.act("A bolt from the heavens comes down and smites $n!", ch, obj, None, merc.TO_ROOM)
@@ -155,8 +157,18 @@ def do_request(ctx: api.CommandCtx) -> None:
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 6)
     handler_game.wiznet(
         "%s has requested %s (%d) from %s in room %d."
-        % (ch.name, instance.item_templates[obj.vnum].short_descr, obj.vnum, victim.short_descr, cast("Room", ch.in_room).vnum),
-        ch, None, 0, 0, 0,
+        % (
+            ch.name,
+            instance.item_templates[obj.vnum].short_descr,
+            obj.vnum,
+            victim.short_descr,
+            cast("Room", ch.in_room).vnum,
+        ),
+        ch,
+        None,
+        0,
+        0,
+        0,
     )
 
 
@@ -215,7 +227,9 @@ def do_demand(ctx: api.CommandCtx) -> None:
         _attacked(ch, victim)
         return
     if ch.move < obj.level:
-        handler_game.act("$N tells you, 'Hah! You couldn't even get away if i chased you!'.", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "$N tells you, 'Hah! You couldn't even get away if i chased you!'.", ch, None, victim, merc.TO_CHAR
+        )
         _attacked(ch, victim)
         return
     if ch.hit < game_utils.c_div(ch.max_hit * 3, 7):
@@ -438,8 +452,18 @@ def do_trophy(ctx: api.CommandCtx) -> None:
 
 # KBK act_obj.c 4103-4162: below each level, the staff's (number, dice).
 _STAFF = (
-    (32, 6, 5), (34, 11, 3), (36, 5, 8), (38, 6, 7), (40, 6, 7), (42, 5, 9), (44, 5, 9),
-    (46, 5, 9), (47, 13, 3), (48, 6, 8), (49, 8, 6), (50, 8, 6),
+    (32, 6, 5),
+    (34, 11, 3),
+    (36, 5, 8),
+    (38, 6, 7),
+    (40, 6, 7),
+    (42, 5, 9),
+    (44, 5, 9),
+    (46, 5, 9),
+    (47, 13, 3),
+    (48, 6, 8),
+    (49, 8, 6),
+    (50, 8, 6),
 )
 
 
@@ -461,9 +485,17 @@ def do_ranger_staff(ctx: api.CommandCtx) -> None:
     number, dice = next(((n, d) for below, n, d in _STAFF if ch_level < below), (6, 9))
     bonus = game_utils.c_div(ch.level, 4)
     for location in (merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
-        staff.affect_add(handler.init_affect(
-            "ranger staff", ch.level, -1, location, bonus, where=merc.TO_OBJECT, aftype=state.AFT_SKILL,
-        ))
+        staff.affect_add(
+            handler.init_affect(
+                "ranger staff",
+                ch.level,
+                -1,
+                location,
+                bonus,
+                where=merc.TO_OBJECT,
+                aftype=state.AFT_SKILL,
+            )
+        )
     staff.level = ch.level
     staff.value[1] = number
     staff.value[2] = dice

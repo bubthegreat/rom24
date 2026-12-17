@@ -108,7 +108,9 @@ def skill_of_command(name: str) -> skill_type | None:
     found = handler_magic.skill_lookup(name)
     if found:
         return const.skill_table[found]
-    return next((skill for skill in const.skill_table.values() if skill.name.replace(" ", "").lower() == name.lower()), None)
+    return next(
+        (skill for skill in const.skill_table.values() if skill.name.replace(" ", "").lower() == name.lower()), None
+    )
 
 
 @api.command("commands", pos=merc.POS_DEAD, override=True)
@@ -125,7 +127,10 @@ def do_commands(ctx: api.CommandCtx) -> None:
         if not ch.is_npc():
             player = cast("Pc", ch)  # Pc: is_npc() above
             skill = skill_of_command(key)
-            if skill and (player.learned.get(skill.name, 0) <= 1 or cast("const.Guild", player.guild).level_of(skill) >= merc.LEVEL_HERO):
+            if skill and (
+                player.learned.get(skill.name, 0) <= 1
+                or cast("const.Guild", player.guild).level_of(skill) >= merc.LEVEL_HERO
+            ):
                 continue
         ch.send("%-12s" % key)
         col += 1
@@ -521,7 +526,12 @@ def do_report(ctx: api.CommandCtx) -> None:
     """KBK act_info.c do_report 3780-3809: shares, not numbers."""
     state = api.pack_module("kbk/lib/state.py")
     ch = ctx.ch
-    shares = (state.percent(ch.hit, ch.max_hit), state.percent(ch.mana, ch.max_mana), state.percent(ch.move, ch.max_move), ch.exp)
+    shares = (
+        state.percent(ch.hit, ch.max_hit),
+        state.percent(ch.mana, ch.max_mana),
+        state.percent(ch.move, ch.max_move),
+        ch.exp,
+    )
     ch.send("You say 'I have %d%% hp %d%% mana %d%% mv %d xp.'\n" % shares)
     handler_game.act("$n says 'I have %d%% hp %d%% mana %d%% mv %d xp.'" % shares, ch, None, None, merc.TO_ROOM)
 
@@ -645,10 +655,19 @@ def do_time(ctx: api.CommandCtx) -> None:
         suf = {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
     ctx.ch.send(
         "It is %d o'clock %s, Day of %s, %d%s the Month of %s.\n"
-        % (12 if clock.hour % 12 == 0 else clock.hour % 12, "pm" if clock.hour >= 12 else "am", DAY_NAME[day % 7], day, suf, MONTH_NAME[clock.month])
+        % (
+            12 if clock.hour % 12 == 0 else clock.hour % 12,
+            "pm" if clock.hour >= 12 else "am",
+            DAY_NAME[day % 7],
+            day,
+            suf,
+            MONTH_NAME[clock.month],
+        )
     )
     # str_boot_time and ctime() each end in a newline.
-    ctx.ch.send("KBK started up at %s\nThe system time is %s\n" % (time.ctime(merc.boot_time), time.ctime(merc.current_time)))
+    ctx.ch.send(
+        "KBK started up at %s\nThe system time is %s\n" % (time.ctime(merc.boot_time), time.ctime(merc.current_time))
+    )
 
 
 MOONS = (

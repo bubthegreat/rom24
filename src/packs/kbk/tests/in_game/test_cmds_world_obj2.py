@@ -1,4 +1,5 @@
 """KBK's shop, magic item, food and wear commands (commands/cmds_world_obj2.py)."""
+
 import pytest
 from helpers import pin_range, run, spawn_item, spawn_mob
 
@@ -216,7 +217,9 @@ def test_envenom_a_dagger(players, monkeypatch):
     assert dagger.weapon_flags & WeaponFlag.POISON
     venom = [af for af in dagger.affected if af.type == "poison"]
     assert [(af.location, af.modifier, af.level, af.duration) for af in venom] == [
-        (merc.APPLY_HITROLL, 5, 37, 6), (merc.APPLY_DAMROLL, 5, 37, 6), (merc.APPLY_NONE, 0, 37, 6),  # newest first, as KBK's affect_to_obj
+        (merc.APPLY_HITROLL, 5, 37, 6),
+        (merc.APPLY_DAMROLL, 5, 37, 6),
+        (merc.APPLY_NONE, 0, 37, 6),  # newest first, as KBK's affect_to_obj
     ]
     assert {af.packs["kbk"].aftype for af in venom} == {1}  # KBK act_obj.c 1150: AFT_SKILL
 

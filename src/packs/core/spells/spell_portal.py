@@ -52,32 +52,26 @@ def spell_portal(ctx: api.SpellCtx) -> None:
         return
 
     stone = ch.slots.held
-    if not ch.is_immortal() and (
-        stone is None or stone.item_type != merc.ITEM_WARP_STONE
-    ):
+    if not ch.is_immortal() and (stone is None or stone.item_type != merc.ITEM_WARP_STONE):
         ch.send("You lack the proper component for this spell.\n")
         return
 
     if stone and stone.item_type == merc.ITEM_WARP_STONE:
-        handler_game.act(
-            "You draw upon the power of $p.", ch, stone, None, merc.TO_CHAR
-        )
-        handler_game.act(
-            "It flares brightly and vanishes!", ch, stone, None, merc.TO_CHAR
-        )
+        handler_game.act("You draw upon the power of $p.", ch, stone, None, merc.TO_CHAR)
+        handler_game.act("It flares brightly and vanishes!", ch, stone, None, merc.TO_CHAR)
         # Stock extract_obj: obj_from_char unequips the stone silently (no
         # "You stop using" line, and NOREMOVE does not hold it).
         stone.extract()
 
-    portal = object_creator.create_item(
-        instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
-    )
+    portal = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_PORTAL], 0)
     portal.timer = 2 + game_utils.c_div(level, 25)
     # Stock magic2.c spell_portal: value[3] = the room's vnum, which
     # do_enter reads with get_room_index.
     portal.value[3] = victim.in_room.vnum
 
-    cast("Room", ch.in_room).put(portal)  # Room: the ROOM_NO_RECALL test above read ch.in_room, which raises AttributeError for None
+    cast("Room", ch.in_room).put(
+        portal
+    )  # Room: the ROOM_NO_RECALL test above read ch.in_room, which raises AttributeError for None
     hooks.brought(ch, portal)
 
     handler_game.act("$p rises up from the ground.", ch, portal, None, merc.TO_ROOM)

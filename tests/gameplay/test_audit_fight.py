@@ -7,6 +7,7 @@ docs/superpowers/audits/2026-10-09-fight-audit.md.
 RNG is pinned by monkeypatching game_utils.number_range (stock
 number_range / number_percent) or game_utils.number_bits (helpers.pin_bits).
 """
+
 import pytest
 from helpers import _room, make_pc, pin_bits, pin_bits_by_caller, run, spawn_item, spawn_mob
 
@@ -268,9 +269,7 @@ def test_one_hit_skill_dt_unarmed_uses_own_dam_type(monkeypatch, discord, booted
     ch.dam_type = slash
     assert ch.get_eq("main_hand") is None
     dealt = []
-    monkeypatch.setattr(
-        fight, "damage", lambda c, v, dam, dt, dtype, show: dealt.append(dtype) or False
-    )
+    monkeypatch.setattr(fight, "damage", lambda c, v, dam, dt, dtype, show: dealt.append(dtype) or False)
     monkeypatch.setattr(game_utils, "number_range", lambda low, high: low)
     pin_bits(monkeypatch, lambda width: 0)  # the d20 (fight.c 499) is 0: a miss
     try:

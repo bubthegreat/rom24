@@ -13,6 +13,7 @@ neither set nor cleared by `flag`. Every other non-settable plr bit (killer,
 thief, holylight and the rest) keeps stock's behavior: `flag` sets it, and
 cannot clear it. The imm_punish, fight_specs and imm_world sweeps type those.
 """
+
 from helpers import make_pc, run, spawn_mob
 
 from rom24 import flags, merc
@@ -92,4 +93,3 @@ def test_a_mob_keeps_its_npc_bit(booted_world):
     run(wizard, "flag mob cityguard15e act - npc")
     assert mob.act & ActFlag.NPC
     assert mob.is_npc()
-

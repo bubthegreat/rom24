@@ -36,7 +36,15 @@ def fight_prog_orb_dominion(ctx: Ctx) -> None:
         act("You bow your head in agony and scream as your weapon assaults your mind!", ch, None, None, merc.TO_CHAR)
         fight = api.pack_module("kbk/lib/fight.py")
         fight.damage_new(
-            ch, ch, game_utils.number_range(10, 50), merc.TYPE_UNDEFINED, fight.DAM_TRUESTRIKE, True,
-            fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "mental assault",
+            ch,
+            ch,
+            game_utils.number_range(10, 50),
+            merc.TYPE_UNDEFINED,
+            fight.DAM_TRUESTRIKE,
+            True,
+            fight.HIT_UNBLOCKABLE,
+            fight.HIT_NOADD,
+            fight.HIT_NOMULT,
+            "mental assault",
         )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)

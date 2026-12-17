@@ -11,6 +11,7 @@ Each test runs a real TelnetServer and a real client socket (the "peer"),
 as test_wave4_network.py does, and runs no poll after the pass under
 test: the peer must read the end of the connection anyway.
 """
+
 import os
 
 from helpers import make_pc

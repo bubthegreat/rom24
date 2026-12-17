@@ -47,20 +47,48 @@ POS_WORDS = ("dead", "mortal", "incap", "stun", "sleep", "rest", "sit", "fight",
 # blows away a brand (19), "trinal_wield" what is strapped on (20), and
 # "brand" and "strap" name no place.
 EQ_WORDS = (
-    ("light", "light"), ("finger_l", "left_finger"), ("finger_r", "right_finger"), ("neck_1", "neck"),
-    ("neck_2", "collar"), ("torso", "body"), ("head", "head"), ("legs", "legs"), ("feet", "feet"),
-    ("hands", "hands"), ("arms", "arms"), ("shield", "off_hand"), ("body", "about_body"), ("waist", "waist"),
-    ("wrist_l", "left_wrist"), ("wrist_r", "right_wrist"), ("wield", "main_hand"), ("hold", "held"),
-    ("dual_wield", "dual_wield"), ("float", "brand"), ("trinal_wield", "strapped"), ("brand", ""), ("strap", ""),
+    ("light", "light"),
+    ("finger_l", "left_finger"),
+    ("finger_r", "right_finger"),
+    ("neck_1", "neck"),
+    ("neck_2", "collar"),
+    ("torso", "body"),
+    ("head", "head"),
+    ("legs", "legs"),
+    ("feet", "feet"),
+    ("hands", "hands"),
+    ("arms", "arms"),
+    ("shield", "off_hand"),
+    ("body", "about_body"),
+    ("waist", "waist"),
+    ("wrist_l", "left_wrist"),
+    ("wrist_r", "right_wrist"),
+    ("wield", "main_hand"),
+    ("hold", "held"),
+    ("dual_wield", "dual_wield"),
+    ("float", "brand"),
+    ("trinal_wield", "strapped"),
+    ("brand", ""),
+    ("strap", ""),
 )
 MAX_SMITE_FRACTION = 99  # KBK act_wiz.c 274
 # KBK merc.h 423-442 CON_*: the number multicheck shows for a connection's
 # state. The engine's states that KBK lacks (the weapon, the time code) show -1.
 CON_NUMBERS = {
-    nanny.con_playing: 0, nanny.con_get_name: 1, nanny.con_get_old_password: 2, nanny.con_confirm_new_name: 3,
-    nanny.con_get_new_password: 4, nanny.con_confirm_new_password: 5, nanny.con_get_new_race: 6,
-    nanny.con_get_new_sex: 7, nanny.con_get_new_class: 8, nanny.con_get_alignment: 10,
-    nanny.con_default_choice: 13, nanny.con_gen_groups: 14, nanny.con_read_imotd: 16, nanny.con_read_motd: 17,
+    nanny.con_playing: 0,
+    nanny.con_get_name: 1,
+    nanny.con_get_old_password: 2,
+    nanny.con_confirm_new_name: 3,
+    nanny.con_get_new_password: 4,
+    nanny.con_confirm_new_password: 5,
+    nanny.con_get_new_race: 6,
+    nanny.con_get_new_sex: 7,
+    nanny.con_get_new_class: 8,
+    nanny.con_get_alignment: 10,
+    nanny.con_default_choice: 13,
+    nanny.con_gen_groups: 14,
+    nanny.con_read_imotd: 16,
+    nanny.con_read_motd: 17,
     nanny.con_break_connect: 18,
 }
 
@@ -474,8 +502,16 @@ def do_damage(ctx: api.CommandCtx) -> None:
         return
     kfight = api.pack_module("kbk/lib/fight.py")
     kfight.damage_new(
-        ch, victim, game_utils.atoi(arg2), merc.TYPE_UNDEFINED, merc.DAM_OTHER, True,
-        kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, kfight.HIT_NOMULT, ctx.arg,
+        ch,
+        victim,
+        game_utils.atoi(arg2),
+        merc.TYPE_UNDEFINED,
+        merc.DAM_OTHER,
+        True,
+        kfight.HIT_UNBLOCKABLE,
+        kfight.HIT_NOADD,
+        kfight.HIT_NOMULT,
+        ctx.arg,
     )
     if ch.fighting is victim:
         fight.stop_fighting(ch, False)
@@ -529,11 +565,20 @@ def do_smite(ctx: api.CommandCtx) -> None:
         handler_game.act(to_others, ch, None, victim, merc.TO_NOTVICT, merc.POS_DEAD)
 
     if ch.alignment > 300:
-        tell("Your actions have brought the holy power of $n upon you!", "$N has brought the holy power of $n upon themselves!")
+        tell(
+            "Your actions have brought the holy power of $n upon you!",
+            "$N has brought the holy power of $n upon themselves!",
+        )
     if -301 < ch.alignment < 301:
-        tell("Your actions have called the divine fury of $n upon you!", "$N has called the divine fury of $n upon themselves!")
+        tell(
+            "Your actions have called the divine fury of $n upon you!",
+            "$N has called the divine fury of $n upon themselves!",
+        )
     if ch.alignment < -300:
-        tell("You are struck down by the infernal power of $n!!", "The hellspawned, infernal power of $n has struck down $N!!")
+        tell(
+            "You are struck down by the infernal power of $n!!",
+            "The hellspawned, infernal power of $n has struck down $N!!",
+        )
     smite = _state().char(ch).smite
     if smite:
         victim.send(smite)
@@ -583,7 +628,9 @@ def do_classes(ctx: api.CommandCtx) -> None:
         if not isinstance(race, const.PcRace):
             break
         ch.send("\n%s:\n" % race.name)
-        classes = cast("list[str]", getattr(race, "classes", []))  # list[str]: KBK's races hold their classes (races.py)
+        classes = cast(
+            "list[str]", getattr(race, "classes", [])
+        )  # list[str]: KBK's races hold their classes (races.py)
         for guild in const.guild_table.values():
             if guild.name in classes:
                 ch.send("%s " % guild.name)

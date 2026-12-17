@@ -83,9 +83,15 @@ def do_awareness(ctx: api.CommandCtx) -> None:
     ch.send("You start watching your surroundings more carefully.\n")
     state.improve(ch, "awareness", True, 1)
     ch.mana -= 10
-    ch.affect_add(handler.init_affect(
-        "awareness", ch.level, ch.level, aftype=state.AFT_SKILL, msg="grants the ability to detect camouflaged",
-    ))
+    ch.affect_add(
+        handler.init_affect(
+            "awareness",
+            ch.level,
+            ch.level,
+            aftype=state.AFT_SKILL,
+            msg="grants the ability to detect camouflaged",
+        )
+    )
 
 
 @api.command("blending", pos=merc.POS_STANDING)
@@ -107,9 +113,15 @@ def do_forest_blending(ctx: api.CommandCtx) -> None:
     ch.send("You attempt to blend in with the forests.\n")
     if game_utils.number_percent() < chance:
         state.improve(ch, "forest blending", True, 1)
-        ch.affect_add(handler.init_affect(
-            "forest blending", ch.level, 5, aftype=state.AFT_SKILL, msg="camouflaged in your surroundings",
-        ))
+        ch.affect_add(
+            handler.init_affect(
+                "forest blending",
+                ch.level,
+                5,
+                aftype=state.AFT_SKILL,
+                msg="camouflaged in your surroundings",
+            )
+        )
     else:
         state.improve(ch, "forest blending", False, 1)
         ch.affect_strip("forest blending")
@@ -186,10 +198,18 @@ def do_animal_call(ctx: api.CommandCtx) -> None:
     ch.mana -= 50
     animal.affected_by |= AffectFlag.CHARM
     animal.leader = animal.master = ch.instance_id
-    api.pack_module("kbk/lib/cabals_helpers.py").set_cabal(animal, api.pack_module("kbk/lib/cabals_helpers.py").of(ch))  # KBK 3318
-    ch.affect_add(handler.init_affect(
-        "animal call", ch.level, 12, aftype=state.AFT_SKILL, msg="unable to call upon the wilds",
-    ))
+    api.pack_module("kbk/lib/cabals_helpers.py").set_cabal(
+        animal, api.pack_module("kbk/lib/cabals_helpers.py").of(ch)
+    )  # KBK 3318
+    ch.affect_add(
+        handler.init_affect(
+            "animal call",
+            ch.level,
+            12,
+            aftype=state.AFT_SKILL,
+            msg="unable to call upon the wilds",
+        )
+    )
 
 
 @api.command("door", pos=merc.POS_FIGHTING)
@@ -227,14 +247,22 @@ def do_door_bash(ctx: api.CommandCtx) -> None:
     _do(ch, "do_visible", "")
     direction = merc.dir_name[door]
     if game_utils.number_percent() > chance or pexit.exit_info & EX_NOBASH:
-        handler_game.act("$n flies into the $T door and rebounds with a great lack of dignity!", ch, None, direction, merc.TO_ROOM)
-        handler_game.act("You fly into the door $T but simply bounce off it like a lump of rock!", ch, None, direction, merc.TO_CHAR)
+        handler_game.act(
+            "$n flies into the $T door and rebounds with a great lack of dignity!", ch, None, direction, merc.TO_ROOM
+        )
+        handler_game.act(
+            "You fly into the door $T but simply bounce off it like a lump of rock!", ch, None, direction, merc.TO_CHAR
+        )
         fight.damage(ch, ch, game_utils.dice(3, 5), "door bash", merc.DAM_BASH, True)
         state.improve(ch, "door bash", False, 1)
         state_checks.WAIT_STATE(ch, 12)
         return
-    handler_game.act("$n slams into the $T door and throws it open with a mighty crash!", ch, None, direction, merc.TO_ROOM)
-    handler_game.act("You slam into the $T door and it cracks open with a deafening sound!", ch, None, direction, merc.TO_CHAR)
+    handler_game.act(
+        "$n slams into the $T door and throws it open with a mighty crash!", ch, None, direction, merc.TO_ROOM
+    )
+    handler_game.act(
+        "You slam into the $T door and it cracks open with a deafening sound!", ch, None, direction, merc.TO_CHAR
+    )
     state.improve(ch, "door bash", True, 1)
     state_checks.WAIT_STATE(ch, 12)
     pexit.exit_info &= ~(ExitFlag.LOCKED | ExitFlag.CLOSED)
@@ -250,7 +278,20 @@ def do_door_bash(ctx: api.CommandCtx) -> None:
     ch.affect_strip("door bash")
 
 
-CREEP = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "west": 3, "u": 4, "up": 4, "d": 5, "down": 5}
+CREEP = {
+    "n": 0,
+    "north": 0,
+    "e": 1,
+    "east": 1,
+    "s": 2,
+    "south": 2,
+    "w": 3,
+    "west": 3,
+    "u": 4,
+    "up": 4,
+    "d": 5,
+    "down": 5,
+}
 
 
 @api.command("creep", pos=merc.POS_STANDING)
@@ -301,9 +342,15 @@ def do_acute_vision(ctx: api.CommandCtx) -> None:
         state.improve(ch, "acute vision", False, 1)
         ch.mana -= 12
         return
-    ch.affect_add(handler.init_affect(
-        "acute vision", ch.level, ch.level, aftype=state.AFT_SKILL, msg="grants the ability to detect camouflaged",
-    ))
+    ch.affect_add(
+        handler.init_affect(
+            "acute vision",
+            ch.level,
+            ch.level,
+            aftype=state.AFT_SKILL,
+            msg="grants the ability to detect camouflaged",
+        )
+    )
     ch.mana -= 25
     ch.send("Your vision sharpens.\n")
 
@@ -322,7 +369,9 @@ def do_shadowgate(ctx: api.CommandCtx) -> None:
     if cabals.cabal_down(ch, "ancient", True):
         return
     if ch.is_affected("insectswarm"):
-        ch.send("You attempt to transport yourself to safety but loose your concentration as you are bitten by yet another insect.\n")
+        ch.send(
+            "You attempt to transport yourself to safety but loose your concentration as you are bitten by yet another insect.\n"
+        )
         return
     if ch.mana < 70:
         ch.send("You do not have the mana.\n")

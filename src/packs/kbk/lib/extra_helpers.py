@@ -18,7 +18,6 @@ from rom24 import api, game_utils, handler_game, merc
 from rom24.flags import CommFlag
 
 if TYPE_CHECKING:
-
     from rom24.handler_room import Room
     from rom24.living import Living
 

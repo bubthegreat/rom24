@@ -1,4 +1,5 @@
 """KBK's object, mob and room progs (iprog.c, mprog.c, rprog.c) in a running game."""
+
 import pytest
 from helpers import _room, corpse_in_room, pin_range, run, spawn_item, spawn_mob
 
@@ -479,7 +480,9 @@ def test_the_animated_armor_rescues_its_master(ch, foe, monkeypatch):
     from rom24 import interp
 
     real = interp.cmd_table["rescue"]
-    monkeypatch.setitem(interp.cmd_table, "rescue", type(real)("rescue", lambda who, arg: rescued.append((who, arg)), 0, 0, 0, 0))
+    monkeypatch.setitem(
+        interp.cmd_table, "rescue", type(real)("rescue", lambda who, arg: rescued.append((who, arg)), 0, 0, 0, 0)
+    )
     rolls(monkeypatch, 49, 3)
     prog_triggers.fire_fight(armor, foe)
     assert rescued == [(armor, "Kbkprogs")] and "Begone!" in text(ch)
@@ -489,7 +492,10 @@ def test_the_animated_armor_rescues_its_master(ch, foe, monkeypatch):
 def test_the_animated_weapon_strikes_as_its_kind(ch, foe, monkeypatch):
     weapon = spawn_mob(2918, ch.in_room)
     weapon.material, weapon.damroll = "axe", 10
-    weapon.master, weapon.affected_by = ch.instance_id, weapon.affected_by | AffectFlag.CHARM  # KBK is_safe: mobs fight mobs only so
+    weapon.master, weapon.affected_by = (
+        ch.instance_id,
+        weapon.affected_by | AffectFlag.CHARM,
+    )  # KBK is_safe: mobs fight mobs only so
     weapon.fighting, weapon.position = foe, merc.POS_FIGHTING
     rolls(monkeypatch, 75, default=5)
     prog_triggers.fire_fight(weapon, foe)
@@ -499,7 +505,9 @@ def test_the_animated_weapon_strikes_as_its_kind(ch, foe, monkeypatch):
 
 def test_a_mob_fight_prog_runs_each_round(ch, foe, monkeypatch):
     heard = []
-    monkeypatch.setitem(prog_triggers.PROGS.table, ("fight", CITYGUARD), [(None, lambda ctx: heard.append((ctx.mob, ctx.victim)))])
+    monkeypatch.setitem(
+        prog_triggers.PROGS.table, ("fight", CITYGUARD), [(None, lambda ctx: heard.append((ctx.mob, ctx.victim)))]
+    )
     foe.fighting, foe.position = ch, merc.POS_FIGHTING
     ch.fighting, ch.position = foe, merc.POS_FIGHTING
     monkeypatch.setattr(fight, "multi_hit", lambda a, b, dt: None)
@@ -587,7 +595,9 @@ def test_the_falls_of_esiraen(ch):
     room.get(ch)
     room.put(ch)
     assert "fallen from impossible heights" in text(ch)
-    assert ch.packs["kbk"].ghost_timer == 8 and ch.in_room is _room(3054)  # KBK raw_kill_new: a short ghost at its recall
+    assert ch.packs["kbk"].ghost_timer == 8 and ch.in_room is _room(
+        3054
+    )  # KBK raw_kill_new: a short ghost at its recall
     corpse_in_room(room).extract()
     ch.packs["kbk"].ghost_timer, ch.level, ch.trust = 0, merc.LEVEL_IMMORTAL, merc.LEVEL_IMMORTAL
     ch.in_room.get(ch)

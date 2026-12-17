@@ -20,6 +20,7 @@ spec_poison already uses correctly a few functions down. The tests below
 now drive a real fight (``fight.set_fighting``) instead of working around
 the crash by hand.
 """
+
 import pytest
 from helpers import _room, make_pc, pin_bits, pin_range, spawn_mob
 
@@ -51,17 +52,13 @@ def _forbid_randint(monkeypatch):
 
     def _guarded(a, b):
         if (a, b) == (0, 2):
-            raise AssertionError(
-                "spec_nasty must roll via number_bits(2), not number_range(0, 2)"
-            )
+            raise AssertionError("spec_nasty must roll via number_bits(2), not number_range(0, 2)")
         return real_range(a, b)
 
     pin_range(monkeypatch, _guarded)
 
 
-def test_spec_nasty_steal_roll_covers_the_full_number_bits_two_range(
-    limbo, monkeypatch, discord
-):
+def test_spec_nasty_steal_roll_covers_the_full_number_bits_two_range(limbo, monkeypatch, discord):
     """bits == 3 must be reachable and must fall through to "do nothing",
     exactly like bits == 2 (stock's switch default covers both)."""
     mugger = spawn_mob(MOB_VNUM, limbo, level=10)
@@ -179,10 +176,7 @@ def test_spell_calm_ignores_idle_bystanders_level(monkeypatch, booted_world):
 
         handler_magic.obj_cast_spell("calm", caster.level, caster, None, None)
 
-        assert fighter_a.fighting is None, (
-            "idle, high-level bystanders must not inflate mlevel and block "
-            "the calm"
-        )
+        assert fighter_a.fighting is None, "idle, high-level bystanders must not inflate mlevel and block the calm"
         assert fighter_a.is_affected(AffectFlag.CALM)
         for bystander in bystanders:
             # unaffected by the chance roll either way: the *effect* loop

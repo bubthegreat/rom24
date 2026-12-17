@@ -107,7 +107,9 @@ def test_prompt_and_its_codes(players, said):
     handler_game.time_info.hour = 13
     ch.in_room.room_flags &= ~RoomFlag.INDOORS
     comm.bust_a_prompt(ch)
-    sector = ("civilized",) * 2 + ("uncivilized",) * 6 + ("civilized",) + ("uncivilized",) * 2 + ("civilized", "underwater")
+    sector = (
+        ("civilized",) * 2 + ("uncivilized",) * 6 + ("civilized",) + ("uncivilized",) * 2 + ("civilized", "underwater")
+    )
     assert said(ch) == "%s <50/50%%hp 10/25%%m 30/100%%mv> (7 qc) outside 1pm" % sector[ch.in_room.sector_type]
     ch.prompt = "%x%Z"
     comm.bust_a_prompt(ch)
@@ -200,7 +202,11 @@ def test_ability(players, said):
 
 
 def test_who_shows_pk_newbies_and_ghosts(players, said, online):
-    ch, other, ghost = players("Whoone", level=20), players("Whotwo", level=20), players("Whoghost", level=20, ghost=True)
+    ch, other, ghost = (
+        players("Whoone", level=20),
+        players("Whotwo", level=20),
+        players("Whoghost", level=20, ghost=True),
+    )
     kbk(ch).newbie = kbk(ghost).newbie = False  # a new character is one (sections.py): these are not
     kbk(other).extitle = " the new"
     kbk(ch).bounty = 500
@@ -260,4 +266,3 @@ def test_the_bank(players, said):
         assert said(ch) == "You have 60 gold coins in your account.\n"
     finally:
         banker.extract(True)
-

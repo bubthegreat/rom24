@@ -35,18 +35,14 @@ def do_outfit(ctx: api.CommandCtx) -> None:
 
     item = ch.slots.light
     if not item:
-        item = object_creator.create_item(
-            instance.item_templates[merc.OBJ_VNUM_SCHOOL_BANNER], 0
-        )
+        item = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_SCHOOL_BANNER], 0)
         item.cost = 0
         _outfit_equip(ch, item, "light")
         item = None
 
     item = ch.slots.body
     if not item:
-        item = object_creator.create_item(
-            instance.item_templates[merc.OBJ_VNUM_SCHOOL_VEST], 0
-        )
+        item = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_SCHOOL_VEST], 0)
         item.cost = 0
         _outfit_equip(ch, item, "body")
         item = None
@@ -59,7 +55,9 @@ def do_outfit(ctx: api.CommandCtx) -> None:
         # knows best (strict >, so an earlier table entry wins ties).
         best = 0
         for weapon in const.weapon_table.values():
-            learned = cast("Pc", ch).learned.get(weapon.gsn, 0)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+            learned = cast("Pc", ch).learned.get(
+                weapon.gsn, 0
+            )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
             if learned > best:
                 best = learned
                 vnum = weapon.vnum
@@ -70,9 +68,7 @@ def do_outfit(ctx: api.CommandCtx) -> None:
     item = ch.slots.main_hand
     shield = ch.slots.off_hand
     if (not item or not item.weapon_flags & WeaponFlag.TWO_HANDED) and not shield:
-        item = object_creator.create_item(
-            instance.item_templates[merc.OBJ_VNUM_SCHOOL_SHIELD], 0
-        )
+        item = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_SCHOOL_SHIELD], 0)
         item.cost = 0
         _outfit_equip(ch, item, "off_hand")
         item = None

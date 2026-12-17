@@ -1,4 +1,5 @@
 """tools/convert_areas.py reads KBK's .are files as KBK does."""
+
 import importlib
 import pathlib
 import sys
@@ -217,46 +218,88 @@ def area(tool):
 
 def test_the_area(area):
     assert area_files.dump(area.area) == {
-        "name": "The Test Land", "credits": "{R.I.P} Diku    Test", "file_name": "test.are", "index": 7, "min_vnum": 1,
-        "max_vnum": 9, "packs": {"kbk": {"builders": "Someone", "security": 9, "explore": True}},
+        "name": "The Test Land",
+        "credits": "{R.I.P} Diku    Test",
+        "file_name": "test.are",
+        "index": 7,
+        "min_vnum": 1,
+        "max_vnum": 9,
+        "packs": {"kbk": {"builders": "Someone", "security": 9, "explore": True}},
     }
 
 
 def test_a_mob(area):
     (mob,) = area.mobiles
     assert area_files.dump(mob) == {
-        "vnum": 3, "name": "guard", "short_descr": "the red guard", "long_descr": "He guards.\n",
-        "description": "He is 100%d percent {odd", "race": "human", "sex": 2, "level": 12, "alignment": -1000,
+        "vnum": 3,
+        "name": "guard",
+        "short_descr": "the red guard",
+        "long_descr": "He guards.\n",
+        "description": "He is 100%d percent {odd",
+        "race": "human",
+        "sex": 2,
+        "level": 12,
+        "alignment": -1000,
         "act": ["npc", "sentinel", "inner_guardian", "outer_guardian"],
         "affected_by": ["looking_glass", "camouflage"],
-        "off_flags": ["area_attack", "fast"], "vuln_flags": ["holy", "light"],
-        "form": ["edible", "sentient", "biped", "mammal"], "parts": ["head", "arms"], "hitroll": 5,
-        "hit_dice": [2, 6, 30], "mana_dice": [1, 1, 99], "dam_dice": [1, 8, 2], "dam_type": 20,
-        "armor": [-40, -40, -40, 20], "start_pos": 8, "default_pos": 4, "wealth": 100, "size": 5, "material": "none",
+        "off_flags": ["area_attack", "fast"],
+        "vuln_flags": ["holy", "light"],
+        "form": ["edible", "sentient", "biped", "mammal"],
+        "parts": ["head", "arms"],
+        "hitroll": 5,
+        "hit_dice": [2, 6, 30],
+        "mana_dice": [1, 1, 99],
+        "dam_dice": [1, 8, 2],
+        "dam_type": 20,
+        "armor": [-40, -40, -40, 20],
+        "start_pos": 8,
+        "default_pos": 4,
+        "wealth": 100,
+        "size": 5,
+        "material": "none",
         "spec_fun": "spec_guard",
-        "packs": {"kbk": {
-            "cabal": "enforcer", "damage_percent": 80, "enhanced_percent": 125, "attacks": 2, "regen": 5,
-            "quest_credits": 1, "specs": ["cheap_shot", "assassin"], "progs": {"death": "death_prog_guard"},
-        }},
+        "packs": {
+            "kbk": {
+                "cabal": "enforcer",
+                "damage_percent": 80,
+                "enhanced_percent": 125,
+                "attacks": 2,
+                "regen": 5,
+                "quest_credits": 1,
+                "specs": ["cheap_shot", "assassin"],
+                "progs": {"death": "death_prog_guard"},
+            }
+        },
     }
 
 
 def test_a_weapon(area):
     blade = area.objects[0]
     assert blade.value == ["sword", 10, 11, 40, 1 | 8 | 32 | 64]  # 40: this pack's "light"
-    assert set(flags.Names(flags.ExtraFlag).write(blade.extra_flags)) == {"glow", "hum", "no_drop", "anti_evil", "no_remove"}
+    assert set(flags.Names(flags.ExtraFlag).write(blade.extra_flags)) == {
+        "glow",
+        "hum",
+        "no_drop",
+        "anti_evil",
+        "no_remove",
+    }
     assert flags.Names(flags.WearFlag).write(blade.wear_flags) == ["take", "wield"]
     # The last in the file is the first in the list, as KBK links them. KBK's
     # own locations (28: % of damage received) are among them: the pack's
     # affect_location answers for them when the blade is worn.
     assert [(paf.location, paf.modifier, paf.where, paf.level, paf.bitvector) for paf in blade.affects] == [
-        (28, 5, merc.TO_OBJECT, 65, 0), (19, 15, merc.TO_OBJECT, 65, 0), (0, 0, merc.TO_AFFECTS, 65, 1 << 3 | 1 << 5),
+        (28, 5, merc.TO_OBJECT, 65, 0),
+        (19, 15, merc.TO_OBJECT, 65, 0),
+        (0, 0, merc.TO_AFFECTS, 65, 1 << 3 | 1 << 5),
     ]
     assert [ed.keyword for ed in blade.extra_descr] == ["second", "first"]
-    assert blade.packs == {"kbk": {
-        "limit": 1, "restrict": ["elf", "newbie"],
-        "progs": {"sac": "sac_prog_blade", "wear": "wear_prog_blade"},
-    }}
+    assert blade.packs == {
+        "kbk": {
+            "limit": 1,
+            "restrict": ["elf", "newbie"],
+            "progs": {"sac": "sac_prog_blade", "wear": "wear_prog_blade"},
+        }
+    }
     # 0.5 (a sword) * 1.5 (F: two-handed) * 1.15 (gold) * 30 = 25.875
     assert blade.weight == 25
 
@@ -295,15 +338,30 @@ def test_a_material_the_list_lacks_is_none(area):
 def test_a_type_the_engine_lacks(tool):
     words = "#OBJDATA\n#1\nNAME x~\nMAT wood~\nTYPE instrument 1 2 3 4 5\nEnd\n#0\n#$\n"
     (harp,) = tool.parse("test", words).objects
-    assert (harp.item_type, harp.value) == ("trash", [1, 2, 3, 4, 5]) and harp.packs == {"kbk": {"item_type": "instrument"}}
+    assert (harp.item_type, harp.value) == ("trash", [1, 2, 3, 4, 5]) and harp.packs == {
+        "kbk": {"item_type": "instrument"}
+    }
 
 
 def test_rooms(area):
     hall, plain = area.rooms
     assert area_files.dump(hall) == {
-        "vnum": 5, "name": "A Hall", "description": "A hall.\n", "sector_type": 1,
-        "room_flags": ["dark", "indoors", "no_gate"], "heal_rate": 130, "mana_rate": 140,
-        "exits": {"east": {"to": 6, "description": "A door.\n", "keyword": "door oak", "key": 3120, "flags": ["isdoor", "nobash"]}},
+        "vnum": 5,
+        "name": "A Hall",
+        "description": "A hall.\n",
+        "sector_type": 1,
+        "room_flags": ["dark", "indoors", "no_gate"],
+        "heal_rate": 130,
+        "mana_rate": 140,
+        "exits": {
+            "east": {
+                "to": 6,
+                "description": "A door.\n",
+                "keyword": "door oak",
+                "key": 3120,
+                "flags": ["isdoor", "nobash"],
+            }
+        },
         "extra_descr": [{"keyword": "sign", "description": "It says "}],
         "packs": {"kbk": {"cabal": "knight", "progs": {"entry": "rprog_entry_hall"}}},
     }
@@ -313,23 +371,50 @@ def test_rooms(area):
 def test_the_rest(area):
     # KBK's second hand (WEAR_DUAL_WIELD, 18) is the pack's place "dual_wield".
     assert [tuple(area_files.dump(reset).values()) for reset in area.resets] == [
-        ("M", 3, 1, 5, 2), ("E", 1, -1, 16), ("E", 1, 1, 18, "dual_wield"), ("G", 2, -1, 0), ("O", 4, 0, 5),
-        ("P", 4, 1, 2, 1), ("D", 5, 1, 1), ("R", 6, 4, 0),
+        ("M", 3, 1, 5, 2),
+        ("E", 1, -1, 16),
+        ("E", 1, 1, 18, "dual_wield"),
+        ("G", 2, -1, 0),
+        ("O", 4, 0, 5),
+        ("P", 4, 1, 2, 1),
+        ("D", 5, 1, 1),
+        ("R", 6, 4, 0),
     ]
     assert area_files.dump(area.shops[0]) == {
-        "keeper": 3, "buy_type": [5, 9, 0, 0, 0], "profit_buy": 150, "profit_sell": 50, "open_hour": 6, "close_hour": 22,
+        "keeper": 3,
+        "buy_type": [5, 9, 0, 0, 0],
+        "profit_buy": 150,
+        "profit_sell": 50,
+        "open_hour": 6,
+        "close_hour": 22,
     }
     assert [dict(one) for one in area.helps] == [{"keyword": "BLADE 'HOLY SWORD'", "level": -1, "text": "A blade.\n"}]
     assert [area_files.dump(one) for one in area.socials] == [
-        {"name": "watch", "char_no_arg": "You watch.", "others_no_arg": "$n watches.", "others_found": "$n watches $N."},
+        {
+            "name": "watch",
+            "char_no_arg": "You watch.",
+            "others_no_arg": "$n watches.",
+            "others_found": "$n watches $N.",
+        },
         {"name": "nod", "char_no_arg": "You nod."},
     ]
 
 
 def test_the_count_of_the_source_is_the_same(tool, area):
-    assert tool.count_source(AREA) == tool._counts(area) == {
-        "rooms": 2, "mobiles": 1, "objects": 3, "resets": 8, "shops": 1, "specials": 1, "helps": 1, "progs": 4,
-    }
+    assert (
+        tool.count_source(AREA)
+        == tool._counts(area)
+        == {
+            "rooms": 2,
+            "mobiles": 1,
+            "objects": 3,
+            "resets": 8,
+            "shops": 1,
+            "specials": 1,
+            "helps": 1,
+            "progs": 4,
+        }
+    )
 
 
 def test_saved_files_load(tool, area, tmp_path):
@@ -358,7 +443,13 @@ def test_a_word_kbk_does_not_know_stops_the_area(tool, old, new, told):
 
 def test_who_may_use_an_object_is_named_by_its_bit(tool):
     """merc.h *_ONLY: bit D is BARD_ONLY and N PALADIN_ONLY (tables.c lists them in another order)."""
-    assert tool._bits(tool._RESTRICT, 1 << 3 | 1 << 4 | 1 << 13 | 1 << 25 | 1 << 30) == ["bard", "drow", "paladin", "healer", "sylvan"]
+    assert tool._bits(tool._RESTRICT, 1 << 3 | 1 << 4 | 1 << 13 | 1 << 25 | 1 << 30) == [
+        "bard",
+        "drow",
+        "paladin",
+        "healer",
+        "sylvan",
+    ]
 
 
 def test_the_login_screen_takes_the_place_of_the_greeting(tool, tmp_path):
@@ -369,7 +460,10 @@ def test_the_login_screen_takes_the_place_of_the_greeting(tool, tmp_path):
     (tmp_path / "sys" / "login.txt").write_text("  Hello.\n\nBy what name do you wish to be known? \n")
     screen = tool.login_screen(str(tmp_path / "area"))
     assert screen == "  Hello.\n\nBy what name do you wish to be known? "
-    helps = [area_files.HelpRow(keyword="GREETING", level=0, text=".\n"), area_files.HelpRow(keyword="X", level=0, text="x")]
+    helps = [
+        area_files.HelpRow(keyword="GREETING", level=0, text=".\n"),
+        area_files.HelpRow(keyword="X", level=0, text="x"),
+    ]
     assert [row.text for row in tool.with_login_screen(helps, screen)] == [screen, "x"]
     (tmp_path / "bare" / "area").mkdir(parents=True)
     assert tool.with_login_screen(helps, tool.login_screen(str(tmp_path / "bare" / "area"))) == helps
@@ -387,7 +481,13 @@ def test_an_older_aff_is_a_bitmask(tool):
 
 
 def test_a_fix_changes_an_exit(tool, area):
-    fix = {"room": 5, "exit": "east", "was": {"key": 3120}, "now": {"key": 1, "flags": ["isdoor", "closed"]}, "why": "-"}
+    fix = {
+        "room": 5,
+        "exit": "east",
+        "was": {"key": 3120},
+        "now": {"key": 1, "flags": ["isdoor", "closed"]},
+        "why": "-",
+    }
     assert tool.apply_fixes(area, [fix]) == [fix]
     door = area.rooms[0].exits.east
     assert door.key == 1 and flags.Names(flags.ExitFlag).write(door.flags) == ["isdoor", "closed"]
@@ -423,7 +523,16 @@ def test_the_fixes_file_names_the_areas_kbk_left_out(tool):
     socials are social.are's, word for word."""
     fixes = tool.read_fixes()
     assert fixes["areas"] == [
-        "air", "astral", "catacomb", "drow", "marsh", "moria", "newcity", "nirvana", "pyramid", "sewer",
+        "air",
+        "astral",
+        "catacomb",
+        "drow",
+        "marsh",
+        "moria",
+        "newcity",
+        "nirvana",
+        "pyramid",
+        "sewer",
     ]
     assert all(set(fix) == {"room", "exit", "was", "now", "why"} and fix["why"] for fix in fixes["exits"])
 

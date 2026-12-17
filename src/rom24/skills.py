@@ -1,4 +1,5 @@
 """Skill groups (stock skills.c): finding a group by name. The other group functions are on Pc."""
+
 from __future__ import annotations
 
 import logging

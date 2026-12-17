@@ -21,4 +21,5 @@ def do_autoexit(ctx: api.CommandCtx) -> None:
         ch.send("Exits will now be displayed.\n")
         ch.act |= PlrFlag.AUTOEXIT
 
+
 api.register("autoexit", do_autoexit, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

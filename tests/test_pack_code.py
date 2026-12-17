@@ -1,4 +1,5 @@
 """A content pack can ship its own command code, loaded from its folder."""
+
 import json
 import os
 
@@ -15,7 +16,7 @@ def _take_away():
         registry.unload(source)
 
 
-CMD_SRC = '''
+CMD_SRC = """
 from rom24 import interp, merc
 
 
@@ -26,7 +27,7 @@ def do_zzztest(ch, argument):
 interp.register_command(
     interp.cmd_type("zzztest", do_zzztest, merc.POS_DEAD, 0, merc.LOG_NORMAL, 1)
 )
-'''
+"""
 
 
 def test_pack_ships_a_command(booted_world, tmp_path):
@@ -54,9 +55,7 @@ def test_a_missing_code_dir_is_skipped(booted_world, tmp_path):
     pack = os.path.join(root, "coreish")
     os.makedirs(pack)
     with open(os.path.join(pack, "pack.json"), "w") as fp:
-        json.dump(
-            {"name": "coreish", "version": "1.0.0", "code_dirs": ["no_such_dir"]}, fp
-        )
+        json.dump({"name": "coreish", "version": "1.0.0", "code_dirs": ["no_such_dir"]}, fp)
     packs.load_pack_code(root)  # must not raise
 
 
@@ -88,10 +87,7 @@ def _uncompilable(root):
 
 def _pack_files(root):
     return [
-        os.path.join(folder, name)
-        for folder, _dirs, files in os.walk(root)
-        for name in files
-        if name.endswith(".py")
+        os.path.join(folder, name) for folder, _dirs, files in os.walk(root) for name in files if name.endswith(".py")
     ]
 
 
@@ -111,7 +107,7 @@ def test_the_compile_check_names_a_file_with_a_syntax_error(tmp_path):
     assert failure.startswith(str(tmp_path / "commands" / "do_broken.py") + ": ")
 
 
-GOOD_SRC = '''
+GOOD_SRC = """
 from rom24 import interp, merc
 
 
@@ -122,7 +118,7 @@ def do_zzzgood(ch, argument):
 interp.register_command(
     interp.cmd_type("zzzgood", do_zzzgood, merc.POS_DEAD, 0, merc.LOG_NORMAL, 1)
 )
-'''
+"""
 
 
 def test_a_pack_file_that_fails_to_import_is_reported_once_per_file(
@@ -174,9 +170,7 @@ def test_a_pack_file_that_fails_to_import_is_reported_once_per_file(
 def _flag_pack(tmp_path, files):
     pack = tmp_path / "zzflagpack"
     (pack / "commands").mkdir(parents=True)
-    (pack / "pack.json").write_text(
-        json.dumps({"name": "zzflagpack", "version": "1.0.0", "code_dirs": ["commands"]})
-    )
+    (pack / "pack.json").write_text(json.dumps({"name": "zzflagpack", "version": "1.0.0", "code_dirs": ["commands"]}))
     for name, source in files.items():
         (pack / "commands" / name).write_text(source)
     return str(tmp_path)

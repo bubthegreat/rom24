@@ -27,9 +27,13 @@ def do_whois(ctx: api.CommandCtx) -> None:
         return
     output = game_utils.Buffer()  # stock act_info.c 1827, one add a line (1874)
     for d in merc.descriptor_list[:]:
-        if not d.is_connected(nanny.con_playing) or not ch.can_see(cast("Living", d.character)):  # Living: the con_playing test before the `or` (a playing descriptor holds its character)
+        if not d.is_connected(nanny.con_playing) or not ch.can_see(
+            cast("Living", d.character)
+        ):  # Living: the con_playing test before the `or` (a playing descriptor holds its character)
             continue
-        wch = cast("Living", handler_ch.CH(d))  # Living: the test above skipped every descriptor that is not playing; a playing descriptor holds its character (and, while switched, its original)
+        wch = cast(
+            "Living", handler_ch.CH(d)
+        )  # Living: the test above skipped every descriptor that is not playing; a playing descriptor holds its character (and, while switched, its original)
         if not ch.can_see(wch):
             continue
         if wch.name.lower().startswith(arg):
@@ -59,22 +63,22 @@ def do_whois(ctx: api.CommandCtx) -> None:
                 "[[%2d %6s %s]] %s%s%s%s%s%s%s%s%s\n"
                 % (
                     wch.level,
-                    (
-                        const.pc_race_table[wch.race.name].who_name
-                        if wch.race.name in const.pc_race_table
-                        else "     "
-                    ),
+                    (const.pc_race_table[wch.race.name].who_name if wch.race.name in const.pc_race_table else "     "),
                     guild,
                     ("(Incog) " if wch.incog_level >= merc.LEVEL_HERO else ""),
                     ("(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else ""),
-                    wch.clan.who_name if wch.clan else "",  # clan is a clan_type, always true: an unclanned player shows the empty who_name, as before
+                    wch.clan.who_name
+                    if wch.clan
+                    else "",  # clan is a clan_type, always true: an unclanned player shows the empty who_name, as before
                     ("[[AFK]] " if wch.comm & CommFlag.AFK else ""),
                     ("(KILLER) " if wch.act & PlrFlag.KILLER else ""),
                     ("(THIEF) " if wch.act & PlrFlag.THIEF else ""),
                     terminal.as_typed(hooks.marks(wch)),
                     wch.name,
                     # Stock act_info.c 1873 copies the title as it is.
-                    ("" if wch.is_npc() else terminal.as_typed(cast("Pc", wch).title)),  # Pc: is_npc() on the line (see Living.is_npc)
+                    (
+                        "" if wch.is_npc() else terminal.as_typed(cast("Pc", wch).title)
+                    ),  # Pc: is_npc() on the line (see Living.is_npc)
                 )
             )
 

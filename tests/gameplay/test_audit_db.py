@@ -13,6 +13,7 @@ code, and of the area data the JSON loader reads.
 RNG is pinned by monkeypatching game_utils.number_range (stock
 number_range) where a test needs a roll.
 """
+
 import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
@@ -277,7 +278,7 @@ def test_look_shows_the_room_description_as_stock_does():
         out = run(pc, "look")
         head = "Entrance to Smurf Village\n  " + SMURF_ENTRANCE_TEXT
         assert out.startswith(head)
-        assert not out[len(head):].startswith("\n")
+        assert not out[len(head) :].startswith("\n")
     finally:
         _gone(pc)
 
@@ -491,8 +492,17 @@ def test_a_cloned_mobs_flags_are_its_own():
     room.put(clone)
     try:
         object_creator.clone_mobile(parent, clone)
-        for field in ("act", "comm", "imm_flags", "res_flags", "vuln_flags",
-                      "affected_by", "form", "parts", "off_flags"):
+        for field in (
+            "act",
+            "comm",
+            "imm_flags",
+            "res_flags",
+            "vuln_flags",
+            "affected_by",
+            "form",
+            "parts",
+            "off_flags",
+        ):
             assert getattr(clone, field) == getattr(parent, field), field
         clone.affected_by |= AffectFlag.CHARM
         assert not parent.is_affected(AffectFlag.CHARM)
@@ -666,9 +676,8 @@ def test_dump_writes_the_mob_and_object_analyses(tmp_path, monkeypatch):
         assert obj_lines[:3] == ["", "Object Analysis", "---------------"]
         lantern = [line for line in obj_lines if line.startswith("#%-4d " % LANTERN)]
         assert lantern == [
-            "#%-4d %3d active %3d reset      %s" % (
-                LANTERN, len(instance.instances_by_item.get(LANTERN, ())), 3, "a hooded brass lantern"
-            )
+            "#%-4d %3d active %3d reset      %s"
+            % (LANTERN, len(instance.instances_by_item.get(LANTERN, ())), 3, "a hooded brass lantern")
         ]
         mem = (tmp_path / "mem.dmp").read_text().split("\n")
         assert mem[0] == "MobProt\t%4d" % len(instance.npc_templates)

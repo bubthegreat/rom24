@@ -1,5 +1,6 @@
 """KBK's creation of a character and its login (hooks/creation.py, KBK comm.c
 nanny 1595-2680), through the engine's own login."""
+
 import json
 import os
 import select
@@ -38,14 +39,50 @@ def _columns(names):
     return out + "\n"
 
 
-RACE_LIST = "\nChoose your race:\n" + _columns(
-    ["human", "dwarf", "elf", "svirfnebli", "dark-elf", "centaur", "troll", "cloud", "gnome", "draconian",
-     "ethereal", "arial", "fire", "duergar", "storm", "wood-elf", "illithid"]
-) + "What is your race (type 'help' for more information)? "
-CLASS_LIST = "\nThe following classes are available:\n" + _columns(
-    ["warrior", "thief", "zealot", "paladin", "anti-paladin", "ranger", "druid", "assassin", "necromancer",
-     "elementalist", "healer"]
-)[:-1] + "\nYour race may be one of these classes:\n"
+RACE_LIST = (
+    "\nChoose your race:\n"
+    + _columns(
+        [
+            "human",
+            "dwarf",
+            "elf",
+            "svirfnebli",
+            "dark-elf",
+            "centaur",
+            "troll",
+            "cloud",
+            "gnome",
+            "draconian",
+            "ethereal",
+            "arial",
+            "fire",
+            "duergar",
+            "storm",
+            "wood-elf",
+            "illithid",
+        ]
+    )
+    + "What is your race (type 'help' for more information)? "
+)
+CLASS_LIST = (
+    "\nThe following classes are available:\n"
+    + _columns(
+        [
+            "warrior",
+            "thief",
+            "zealot",
+            "paladin",
+            "anti-paladin",
+            "ranger",
+            "druid",
+            "assassin",
+            "necromancer",
+            "elementalist",
+            "healer",
+        ]
+    )[:-1]
+    + "\nYour race may be one of these classes:\n"
+)
 
 
 def _out(text):
@@ -227,7 +264,9 @@ def test_no_cabal_and_a_hometown(typed):
         "You have been inducted into the .\n"
         "\nYour hometown can be: Midgaard, New Thalos, Naiadia.\nWhich hometown will you begin in? "
     )
-    assert more("ark") == "Invalid selection. Your hometown can be: Midgaard, New Thalos, Naiadia.\nChoose your hometown? "
+    assert (
+        more("ark") == "Invalid selection. Your hometown can be: Midgaard, New Thalos, Naiadia.\nChoose your hometown? "
+    )
     assert more("asgard").startswith("Invalid selection.")
     told = more("new")
     assert told.startswith("\n") and "Welcome to KBK!" in told
@@ -250,7 +289,10 @@ def test_a_new_character_enters_at_51(typed):
     told = more("")  # the rest of the motd
     told = more("")
     assert told.startswith("\nWelcome to Kill or be Killed. Let the bloodshed begin!\n\n")
-    assert "Autoassist, autoexit and autogold have been set.\nType 'newbie off' to remove your NEWBIE PROTECTION.\n" in told
+    assert (
+        "Autoassist, autoexit and autogold have been set.\nType 'newbie off' to remove your NEWBIE PROTECTION.\n"
+        in told
+    )
     assert "ROM 2.4" not in told and "newbie info" not in told
     ch = d.character
     held = ch.packs["kbk"]
@@ -288,7 +330,13 @@ def test_a_login_owns_its_rot(players):
     ch.affect_add(handler.init_affect("rot", 30, 5, location=merc.APPLY_CON, modifier=-2, owner="Someoneelse"))
     hooks.logged_in(ch)
     [rot] = [af for af in ch.affected if af.type == "rot"]
-    assert (rot.level, rot.duration, rot.modifier, rot.packs["kbk"].owner_name, rot.packs["kbk"].aftype) == (30, 5, -2, "Kbkrotten", 3)
+    assert (rot.level, rot.duration, rot.modifier, rot.packs["kbk"].owner_name, rot.packs["kbk"].aftype) == (
+        30,
+        5,
+        -2,
+        "Kbkrotten",
+        3,
+    )
 
 
 def test_a_wrong_password_tells_the_immortals(typed, monkeypatch):

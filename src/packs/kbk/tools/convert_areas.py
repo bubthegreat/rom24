@@ -74,6 +74,7 @@ class KbkError(ValueError):
 
 class Reader:
     """Reads tokens in order from the text of one KBK .are file, as db.c's fread_* do. It keeps its place in `at`."""
+
     def __init__(self, name: str, text: str) -> None:
         self.name = name
         self.text = text.replace("\r", "")
@@ -168,12 +169,25 @@ _OWN: dict[type[enum.IntFlag], dict[int, str]] = {
     F.ImmFlag: {26: "sleep"},
     F.ExitFlag: {12: "nobash", 13: "nonobvious", 14: "current"},
     F.RoomFlag: {
-        1: "no_newbie", 4: "cabal", 20: "no_gate", 21: "consecrated", 22: "no_summon", 23: "no_consecrate",
-        25: "no_alarm", 27: "low_only", 28: "no_magic",
+        1: "no_newbie",
+        4: "cabal",
+        20: "no_gate",
+        21: "consecrated",
+        22: "no_summon",
+        23: "no_consecrate",
+        25: "no_alarm",
+        27: "low_only",
+        28: "no_magic",
     },
     F.ExtraFlag: {
-        17: "fixed", 18: "no_disarm", 23: "metal", 27: "corpse_no_animate", 28: "hidden", 29: "anti_neutral_ethos",
-        30: "anti_chaotic", 31: "maledicted",
+        17: "fixed",
+        18: "no_disarm",
+        23: "metal",
+        27: "corpse_no_animate",
+        28: "hidden",
+        29: "anti_neutral_ethos",
+        30: "anti_chaotic",
+        31: "maledicted",
     },
     F.WearFlag: {17: "brand", 18: "strap"},
 }
@@ -185,7 +199,9 @@ _SPECS: Sequence[str] = (  # merc.h, tables.c extended_flags
     "cheap_shot parting_blow assassin sword_spec axe_spec hth_spec dagger_spec spear_spec mace_spec whip_spec polearm_spec"
 ).split()
 _CABALS: Sequence[str] = ["", *"ancient knight arcana rager outlaw empire bounty sylvan enforcer".split()]
-_POSITIONS: Sequence[str] = "dead,mortally wounded,incapacitated,stunned,sleeping,resting,sitting,fighting,standing".split(",")
+_POSITIONS: Sequence[str] = (
+    "dead,mortally wounded,incapacitated,stunned,sleeping,resting,sitting,fighting,standing".split(",")
+)
 _SIZES: Sequence[str] = "tiny small medium large huge giant".split()
 _SEXES: Sequence[str] = "none male female either".split()
 # const.c attack_table in order, as attack_lookup finds a word; then the name
@@ -197,8 +213,12 @@ _ATTACKS: Sequence[str] = (
     "sound searing defile acidbite darkwrath rending asphyxiation infinite chaotic sflame"
 ).split()
 _SAME_ATTACK = {
-    "shockingbite": "shbite", "flamingbite": "flbite", "freezingbite": "frbite", "acidicbite": "acbite",
-    "defile": "defilement", "acidbite": "acbite",
+    "shockingbite": "shbite",
+    "flamingbite": "flbite",
+    "freezingbite": "frbite",
+    "acidicbite": "acbite",
+    "defile": "defilement",
+    "acidbite": "acbite",
 }
 _LIQUIDS: Sequence[str] = (
     "water,beer,red wine,ale,dark ale,whisky,lemonade,firebreather,local specialty,slime mold juice,milk,tea,coffee,"
@@ -208,7 +228,11 @@ _LIQUIDS: Sequence[str] = (
 _ITEM_TYPES: Sequence[str] = [*merc.item_type_number.values(), "skeleton", "instrument"]
 _WEAPONS: Sequence[str] = "sword,mace,dagger,axe,spear,flail,whip,polearm,staff,hand to hand".split(",")
 _WHERE = {
-    "A": merc.TO_AFFECTS, "I": merc.TO_IMMUNE, "R": merc.TO_RESIST, "V": merc.TO_VULN, "O": merc.TO_OBJECT,
+    "A": merc.TO_AFFECTS,
+    "I": merc.TO_IMMUNE,
+    "R": merc.TO_RESIST,
+    "V": merc.TO_VULN,
+    "O": merc.TO_OBJECT,
 }
 # KBK merc.h WEAR_*: the second weapon, a brand and what is strapped on are the
 # pack's places (flags/progs2_wear_slots.py); stock's 18 floats.
@@ -262,6 +286,7 @@ class Area:
     """Everything read from one .are file: its area, rooms, mobiles, objects, resets, shops, helps, socials,
     special functions and progs.
     """
+
     name: str
     area: AreaRow | None = None
     rooms: list[RoomRow] = dataclasses.field(default_factory=list)
@@ -363,7 +388,15 @@ _DIRECTIONS = ("north", "east", "south", "west", "up", "down")
 
 
 def _read_room(read: Reader, vnum: int) -> _Row:
-    row: _Row = {"vnum": vnum, "name": "", "description": "", "sector_type": 0, "exits": {}, "extra_descr": [], "packs": {}}
+    row: _Row = {
+        "vnum": vnum,
+        "name": "",
+        "description": "",
+        "sector_type": 0,
+        "exits": {},
+        "extra_descr": [],
+        "packs": {},
+    }
     while (word := read.word()) != "End":
         key = word.upper()
         if key == "NAME":
@@ -386,7 +419,11 @@ def _read_room(read: Reader, vnum: int) -> _Row:
                 raise read.error("room %d has bad door number %d" % (vnum, door))
             text, keyword, bits, lock, to = read.string(), read.string(), read.flag(), read.number(), read.number()
             row["exits"][_DIRECTIONS[door]] = {
-                "to": to, "description": text, "keyword": keyword, "key": lock, "flags": _flags(F.ExitFlag, bits),
+                "to": to,
+                "description": text,
+                "keyword": keyword,
+                "key": lock,
+                "flags": _flags(F.ExitFlag, bits),
             }
         else:
             raise read.error("unknown word %s in room %d" % (word, vnum))
@@ -403,16 +440,42 @@ def _dice(read: Reader) -> list[int]:
 def _read_mob(read: Reader, vnum: int) -> _Row:
     held: _Row = {}
     row: _Row = {
-        "vnum": vnum, "name": "", "short_descr": "", "long_descr": "", "description": "", "race": "unique", "sex": 0,
-        "level": 0, "act": F.ActFlag.NPC, "hit_dice": [0, 0, 0], "mana_dice": [0, 0, 0], "dam_dice": [0, 0, 0],
-        "dam_type": 0, "armor": [0, 0, 0, 0], "start_pos": 0, "default_pos": 0, "size": 0, "packs": held,
+        "vnum": vnum,
+        "name": "",
+        "short_descr": "",
+        "long_descr": "",
+        "description": "",
+        "race": "unique",
+        "sex": 0,
+        "level": 0,
+        "act": F.ActFlag.NPC,
+        "hit_dice": [0, 0, 0],
+        "mana_dice": [0, 0, 0],
+        "dam_dice": [0, 0, 0],
+        "dam_type": 0,
+        "armor": [0, 0, 0, 0],
+        "start_pos": 0,
+        "default_pos": 0,
+        "size": 0,
+        "packs": held,
     }
-    texts = {"NAME": "name", "SHORT": "short_descr", "LONG": "long_descr", "DESCR": "description", "RACE": "race", "MATER": "material"}
+    texts = {
+        "NAME": "name",
+        "SHORT": "short_descr",
+        "LONG": "long_descr",
+        "DESCR": "description",
+        "RACE": "race",
+        "MATER": "material",
+    }
     numbers = {"ALIGN": "alignment", "GROUP": "group", "LEVEL": "level", "HROLL": "hitroll", "GOLD": "wealth"}
     own = {"REGEN": "regen", "DMOD": "damage_percent", "AMOD": "attacks", "QUEST": "quest_credits"}
     families: dict[str, tuple[str, type[enum.IntFlag]]] = {
-        "AFF": ("affected_by", F.AffectFlag), "OFF": ("off_flags", F.OffFlag), "IMM": ("imm_flags", F.ImmFlag),
-        "RES": ("res_flags", F.ImmFlag), "VULN": ("vuln_flags", F.ImmFlag), "FORM": ("form", F.FormFlag),
+        "AFF": ("affected_by", F.AffectFlag),
+        "OFF": ("off_flags", F.OffFlag),
+        "IMM": ("imm_flags", F.ImmFlag),
+        "RES": ("res_flags", F.ImmFlag),
+        "VULN": ("vuln_flags", F.ImmFlag),
+        "FORM": ("form", F.FormFlag),
         "PARTS": ("parts", F.PartFlag),
     }
     while (word := read.word()) != "End":
@@ -469,8 +532,19 @@ def _skill(read: Reader) -> str:
 def _read_object(read: Reader, vnum: int, materials: dict[str, list[int]]) -> _Row:
     held: _Row = {}
     row: _Row = {
-        "vnum": vnum, "name": "", "short_descr": "", "description": "", "item_type": merc.ITEM_TRASH, "value": [0] * 5,
-        "level": 0, "weight": 0, "cost": 0, "condition": 0, "affects": [], "extra_descr": [], "packs": held,
+        "vnum": vnum,
+        "name": "",
+        "short_descr": "",
+        "description": "",
+        "item_type": merc.ITEM_TRASH,
+        "value": [0] * 5,
+        "level": 0,
+        "weight": 0,
+        "cost": 0,
+        "condition": 0,
+        "affects": [],
+        "extra_descr": [],
+        "packs": held,
     }
     texts = {"NAME": "name", "SHORT": "short_descr", "DESCR": "description", "MAT": "material"}
     while (word := read.word()) != "End":
@@ -539,7 +613,13 @@ def _read_type(read: Reader, vnum: int, row: _Row) -> None:
     elif kind == merc.ITEM_CONTAINER:
         row["value"] = [read.number(), read.flag(), read.number(), read.number(), read.number()]
     elif kind in (merc.ITEM_DRINK_CON, merc.ITEM_FOUNTAIN):
-        row["value"] = [read.number(), read.number(), _prefix(_LIQUIDS, read.word(), "water"), read.number(), read.number()]
+        row["value"] = [
+            read.number(),
+            read.number(),
+            _prefix(_LIQUIDS, read.word(), "water"),
+            read.number(),
+            read.number(),
+        ]
     elif kind in (merc.ITEM_WAND, merc.ITEM_STAFF):
         row["value"] = [read.number(), read.number(), read.number(), _skill(read), read.number()]
     elif kind in (merc.ITEM_POTION, merc.ITEM_PILL, merc.ITEM_SCROLL):
@@ -550,18 +630,45 @@ def _read_type(read: Reader, vnum: int, row: _Row) -> None:
 
 # fread_object at "End": the armor of a place, and the weight of a thing.
 _ARMOR = {
-    F.WearFlag.FINGER: 0.667, F.WearFlag.NECK: 0.8, F.WearFlag.BODY: 1.466, F.WearFlag.HEAD: 1.067,
-    F.WearFlag.LEGS: 0.933, F.WearFlag.FEET: 0.933, F.WearFlag.HANDS: 0.933, F.WearFlag.ARMS: 1.067,
-    F.WearFlag.SHIELD: 2.50, F.WearFlag.ABOUT: 1.067, F.WearFlag.WAIST: 0.8, F.WearFlag.WRIST: 0.8,
+    F.WearFlag.FINGER: 0.667,
+    F.WearFlag.NECK: 0.8,
+    F.WearFlag.BODY: 1.466,
+    F.WearFlag.HEAD: 1.067,
+    F.WearFlag.LEGS: 0.933,
+    F.WearFlag.FEET: 0.933,
+    F.WearFlag.HANDS: 0.933,
+    F.WearFlag.ARMS: 1.067,
+    F.WearFlag.SHIELD: 2.50,
+    F.WearFlag.ABOUT: 1.067,
+    F.WearFlag.WAIST: 0.8,
+    F.WearFlag.WRIST: 0.8,
 }
 _WEIGHT = {
-    F.WearFlag.FINGER: 0.15, F.WearFlag.NECK: 0.4, F.WearFlag.BODY: 1, F.WearFlag.HEAD: 0.8, F.WearFlag.LEGS: 0.85,
-    F.WearFlag.FEET: 0.7, F.WearFlag.HANDS: 0.6, F.WearFlag.ARMS: 0.8, F.WearFlag.SHIELD: 1.2, F.WearFlag.ABOUT: 0.8,
-    F.WearFlag.WAIST: 0.4, F.WearFlag.WRIST: 0.5,
+    F.WearFlag.FINGER: 0.15,
+    F.WearFlag.NECK: 0.4,
+    F.WearFlag.BODY: 1,
+    F.WearFlag.HEAD: 0.8,
+    F.WearFlag.LEGS: 0.85,
+    F.WearFlag.FEET: 0.7,
+    F.WearFlag.HANDS: 0.6,
+    F.WearFlag.ARMS: 0.8,
+    F.WearFlag.SHIELD: 1.2,
+    F.WearFlag.ABOUT: 0.8,
+    F.WearFlag.WAIST: 0.4,
+    F.WearFlag.WRIST: 0.5,
 }
 _WEAPON_WEIGHT = {
-    "exotic": 0.6, "sword": 0.5, "dagger": 0.2, "spear": 0.65, "mace": 0.7, "axe": 0.7, "flail": 0.6, "whip": 0.4,
-    "polearm": 0.8, "staff": 0.65, "hand to hand": 0.3,
+    "exotic": 0.6,
+    "sword": 0.5,
+    "dagger": 0.2,
+    "spear": 0.65,
+    "mace": 0.7,
+    "axe": 0.7,
+    "flail": 0.6,
+    "whip": 0.4,
+    "polearm": 0.8,
+    "staff": 0.65,
+    "hand to hand": 0.3,
 }
 
 
@@ -612,7 +719,11 @@ def _read_shops(read: Reader, shops: list[ShopRow]) -> None:
         numbers = [read.number() for _ in range(9)]
         shops.append(
             ShopRow(
-                keeper=keeper, buy_type=numbers[:5], profit_buy=numbers[5], profit_sell=numbers[6], open_hour=numbers[7],
+                keeper=keeper,
+                buy_type=numbers[:5],
+                profit_buy=numbers[5],
+                profit_sell=numbers[6],
+                open_hour=numbers[7],
                 close_hour=numbers[8],
             )
         )
@@ -688,7 +799,9 @@ def apply_fixes(found: Area, fixes: list[dict[str, Any]]) -> list[dict[str, Any]
         if (fix["was"] is None) != (was is None) or any(
             cast("dict[str, Any]", was)[field] != value for field, value in (fix["was"] or {}).items()
         ):
-            raise KbkError("%s: room %d %s is %r, not %r as the fix says" % (found.name, fix["room"], fix["exit"], was, fix["was"]))
+            raise KbkError(
+                "%s: room %d %s is %r, not %r as the fix says" % (found.name, fix["room"], fix["exit"], was, fix["was"])
+            )
         new = ExitRow.model_validate({**(was or {"to": None}), **fix["now"]})
         exits = room.exits.model_copy(update={fix["exit"]: new})
         found.rooms[at] = room.model_copy(update={"exits": exits})
@@ -753,17 +866,32 @@ def count_source(text: str) -> dict[str, int]:
         return str(found[1]) if found else ""
 
     vnums = r"(?m)^#[1-9]\d*\s*$"
-    counts = {name: len(re.findall(vnums, part(section))) for name, section in (("rooms", "ROOMDATA"), ("mobiles", "MOBDATA"), ("objects", "OBJDATA"))}
+    counts = {
+        name: len(re.findall(vnums, part(section)))
+        for name, section in (("rooms", "ROOMDATA"), ("mobiles", "MOBDATA"), ("objects", "OBJDATA"))
+    }
     counts["resets"] = len(re.findall(r"(?m)^[MOPGEDR] ", part("RESETS")))
     counts["shops"] = len(re.findall(r"(?m)^[1-9]\d*(?: +-?\d+){9}", part("SHOPS")))
     counts["specials"] = len(re.findall(r"(?m)^M ", part("SPECIALS")))
     counts["progs"] = len(re.findall(r"(?m)^[IMR] +\d", part("IMPROGS")))
-    counts["helps"] = len(re.findall(r"(?m)^-?\d+ [^~$][^~]*~", re.sub(r"(?s)~[^~]*~", lambda m: "~" + "\n" * m[0].count("\n") + "~", part("HELPS")))) if part("HELPS") else 0
+    counts["helps"] = (
+        len(
+            re.findall(
+                r"(?m)^-?\d+ [^~$][^~]*~",
+                re.sub(r"(?s)~[^~]*~", lambda m: "~" + "\n" * m[0].count("\n") + "~", part("HELPS")),
+            )
+        )
+        if part("HELPS")
+        else 0
+    )
     return counts
 
 
 def _counts(found: Area) -> dict[str, int]:
-    counts = {field: len(getattr(found, field)) for field in ("rooms", "mobiles", "objects", "resets", "shops", "specials", "helps")}
+    counts = {
+        field: len(getattr(found, field))
+        for field in ("rooms", "mobiles", "objects", "resets", "shops", "specials", "helps")
+    }
     return {**counts, "progs": sum(len(one) for one in found.progs.values())}
 
 
@@ -775,7 +903,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="convert all in memory and compare counts with the source")
     parser.add_argument("source", help="KBK's area folder; only read")
     parser.add_argument("new", nargs="?", help="where the area folders go")
-    parser.add_argument("areas", nargs="*", help="the areas to convert (default: all of area.lst, and area_fixes.json's)")
+    parser.add_argument(
+        "areas", nargs="*", help="the areas to convert (default: all of area.lst, and area_fixes.json's)"
+    )
     args = parser.parse_args(argv)
     if not args.check and not args.new:
         parser.error("where to?")
@@ -814,7 +944,10 @@ def main(argv: list[str] | None = None) -> int:
     if not args.areas:
         for fix in fixes["exits"]:
             if fix not in used:
-                print("NOT USED: the fix of room %d %s: no area has the room" % (fix["room"], fix["exit"]), file=sys.stderr)
+                print(
+                    "NOT USED: the fix of room %d %s: no area has the room" % (fix["room"], fix["exit"]),
+                    file=sys.stderr,
+                )
                 wrong += 1
     if not args.check:
         helps = with_login_screen(helps, login_screen(args.source))

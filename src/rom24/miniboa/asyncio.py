@@ -265,9 +265,7 @@ def _on_connect(client: TelnetClient) -> None:
     """
     Placeholder new connection handler.
     """
-    logger.info(
-        "++ Opened connection to {}, sending greeting...".format(client.addrport())
-    )
+    logger.info("++ Opened connection to {}, sending greeting...".format(client.addrport()))
     client.send("Greetings from Miniboa-py3!\n")
 
 
@@ -496,11 +494,9 @@ class TelnetServer(object):
 
         ## Process socket file descriptors with data to receive
         for sock_fileno in rlist:
-
             ## If it's coming from the server's socket then this is a new
             ## connection request.
             if sock_fileno == self.server_fileno:
-
                 try:
                     sock, addr_tup = self.server_socket.accept()
                 except OSError as err:
@@ -569,8 +565,7 @@ class TelnetServer(object):
         if client is not None:
             if client.active:  # a client in both lists comes back twice
                 logger.warning(
-                    "POLLNVAL on descriptor %d (%s): its socket was closed "
-                    "elsewhere. Dropping the client.",
+                    "POLLNVAL on descriptor %d (%s): its socket was closed elsewhere. Dropping the client.",
                     fileno,
                     client.addrport(),
                 )
@@ -617,9 +612,7 @@ class TelnetServer(object):
 
     def _drop_pending(self, fileno: int, why: str) -> None:
         waiting = self._pending().pop(fileno)
-        logger.warning(
-            "Closing %s:%s: %s.", waiting.addr_tup[0], waiting.addr_tup[1], why
-        )
+        logger.warning("Closing %s:%s: %s.", waiting.addr_tup[0], waiting.addr_tup[1], why)
         waiting.sock.close()
 
     def _read_proxy_header(self, fileno: int) -> None:

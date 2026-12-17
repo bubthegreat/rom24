@@ -3,6 +3,7 @@
 The two fixtures are whole characters, written by older builds of the port.
 Most tests change one thing in one of them and convert it.
 """
+
 import json
 import os
 import pathlib
@@ -145,7 +146,9 @@ def test_the_command(tmp_path):
     ran = subprocess.run(command, capture_output=True, text=True)
     assert (ran.returncode, ran.stdout) == (0, "1 characters converted, 0 not.\n"), ran.stderr
     assert sorted(p.name for p in (tmp_path / "new" / "f" / "Fixture").iterdir()) == [
-        "inventory", "login.json", "player.json",
+        "inventory",
+        "login.json",
+        "player.json",
     ]
     # A second run does not write over the first.
     ran = subprocess.run(command, capture_output=True, text=True)
@@ -227,9 +230,17 @@ def test_a_repaired_file_is_not_repaired_again():
 
 def test_values_old_bugs_left():
     player = _player(
-        act=None, affected_by=None, comm=None, _guild=None, _race=None, _clan="", id=None,
-        position=merc.POS_FIGHTING, learned={"dagger": 40, "sword": 0, "axe": -1},
-        group_known={"rom basics": True, "attack": False}, alias={"k": "kill"},
+        act=None,
+        affected_by=None,
+        comm=None,
+        _guild=None,
+        _race=None,
+        _clan="",
+        id=None,
+        position=merc.POS_FIGHTING,
+        learned={"dagger": 40, "sword": 0, "axe": -1},
+        group_known={"rom basics": True, "attack": False},
+        alias={"k": "kill"},
     )
     assert player.act == PlrFlag.NOSUMMON
     assert player.affected_by == 0
@@ -271,7 +282,9 @@ def test_an_objects_fields_are_kept_when_its_index_changed(monkeypatch):
     }
     whole["value"] = list(index.value)
     assert _object(**whole).model_dump(exclude_defaults=True, exclude_unset=True) == {
-        "format": 2, "vnum": SWORD, "id": 9,
+        "format": 2,
+        "vnum": SWORD,
+        "id": 9,
     }
     monkeypatch.setattr(index, "name", "changed")
     monkeypatch.setattr(index, "weight", index.weight + 1)
@@ -313,8 +326,10 @@ def test_an_objects_copied_index_affects_are_left_to_its_index():
 def _texts(*entries, notes=None, **fields):
     row = convert_object(
         {
-            "vnum": SUB_SWORD, "instance_id": 9,
-            "extra_descr": [{"keyword": keyword, "description": text} for keyword, text in entries], **fields,
+            "vnum": SUB_SWORD,
+            "instance_id": 9,
+            "extra_descr": [{"keyword": keyword, "description": text} for keyword, text in entries],
+            **fields,
         },
         "9-item.json",
         False,

@@ -1,4 +1,5 @@
 """KBK's own object commands (commands/cmds_world_obj3.py)."""
+
 from helpers import pin_range, run, spawn_item, spawn_mob
 
 from rom24 import api, instance, merc, object_creator
@@ -43,9 +44,16 @@ def test_dual_wields_a_second_weapon_whose_affects_count(players):
     sword, dagger = spawn_item(SWORD, ch), spawn_item(DAGGER, ch)
     sword.weight, dagger.weight = 25, 10
     ch.equip(sword, to_loc="main_hand")
-    dagger.affected.append(handler_game.AFFECT_DATA(
-        where=merc.TO_OBJECT, type=-1, level=1, duration=-1, location=merc.APPLY_HITROLL, modifier=4,
-    ))
+    dagger.affected.append(
+        handler_game.AFFECT_DATA(
+            where=merc.TO_OBJECT,
+            type=-1,
+            level=1,
+            duration=-1,
+            location=merc.APPLY_HITROLL,
+            modifier=4,
+        )
+    )
     dagger.enchanted = True
     hitroll = ch.hitroll
     name = dagger.short_descr
@@ -102,7 +110,8 @@ def test_a_shield_takes_the_hand_of_the_second_weapon(players):
     ch.equip(sword, to_loc="main_hand")
     ch.raw_equip(dagger, "dual_wield")
     assert run(ch, "wear shield") == "You stop using %s.\nYou wear %s as a shield.\n" % (
-        dagger.short_descr, shield.short_descr,
+        dagger.short_descr,
+        shield.short_descr,
     )
     assert ch.get_eq("dual_wield") is None and ch.get_eq("off_hand") is shield
     ch.unequip(shield, silent=True)
@@ -133,7 +142,9 @@ def test_one_who_requests_a_cabals_item_is_smitten(players):
     banner = spawn_item(4502, mob)  # the knights' item (tables.c cabal_table)
     banner.level, banner.extra_flags = 0, 0
     here = ch.in_room
-    assert "A bolt from the heavens comes down and smites you!\n" in run(ch, "request %s cityguard" % banner.name.split()[0])
+    assert "A bolt from the heavens comes down and smites you!\n" in run(
+        ch, "request %s cityguard" % banner.name.split()[0]
+    )
     assert banner.in_living is mob and ch.in_room is not here  # dead: it wakes at its recall
     mob.extract(True)
 
@@ -233,7 +244,9 @@ def test_ranger_staff(players, monkeypatch):
     assert "You fashion a ranger staff!" in run(ch, "ranger staff")
     staff = instance.items[ch.items[0]]
     assert (staff.value[1], staff.value[2], staff.level) == (6, 9, 53)
-    assert sorted((af.location, af.modifier) for af in staff.affected) == sorted([(merc.APPLY_HITROLL, 13), (merc.APPLY_DAMROLL, 13)])
+    assert sorted((af.location, af.modifier) for af in staff.affected) == sorted(
+        [(merc.APPLY_HITROLL, 13), (merc.APPLY_DAMROLL, 13)]
+    )
     assert {af.packs["kbk"].aftype for af in staff.affected} == {1}  # KBK act_obj.c 4175 AFT_SKILL
 
 
@@ -260,7 +273,8 @@ def test_kbks_equip_char_zaps_by_kbks_alignment_and_restriction(players):
     name = sword.short_descr
     # KBK's wield_obj tells of one's skill with it after the zap too.
     assert run(ch, "wield sword") == (
-        "You wield %s.\nYou are zapped by %s and drop it.\nYou don't even know which end is up on %s.\n" % (name, name, name)
+        "You wield %s.\nYou are zapped by %s and drop it.\nYou don't even know which end is up on %s.\n"
+        % (name, name, name)
     )
     assert sword.in_room is ch.in_room
     ring = spawn_item(244, ch)

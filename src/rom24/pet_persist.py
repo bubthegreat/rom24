@@ -22,9 +22,32 @@ logger = logging.getLogger(__name__)
 
 # Set straight back on load, when the pfile holds them.
 _FIELDS = (
-    "name", "short_descr", "long_descr", "description", "sex", "level", "hit", "max_hit", "mana", "max_mana", "move",
-    "max_move", "gold", "silver", "exp", "act", "affected_by", "comm", "position", "saving_throw", "alignment",
-    "hitroll", "damroll", "armor", "perm_stat", "mod_stat",
+    "name",
+    "short_descr",
+    "long_descr",
+    "description",
+    "sex",
+    "level",
+    "hit",
+    "max_hit",
+    "mana",
+    "max_mana",
+    "move",
+    "max_move",
+    "gold",
+    "silver",
+    "exp",
+    "act",
+    "affected_by",
+    "comm",
+    "position",
+    "saving_throw",
+    "alignment",
+    "hitroll",
+    "damroll",
+    "armor",
+    "perm_stat",
+    "mod_stat",
 )
 # Written only when they differ from the mob's index, and only when not 0.
 _INDEX_FIELDS = ("short_descr", "long_descr", "description", "level", "act", "affected_by", "alignment", "hitroll")
@@ -108,11 +131,7 @@ def restore_pet(ch: Pc) -> None:
     # Adjust hp, mana and move up for the time logged off. Stock checks the
     # OWNER's poison and plague here, not the pet's.
     percent = game_utils.c_div((merc.current_time - file.logoff) * 25, 2 * 60 * 60)
-    if (
-        percent > 0
-        and not ch.is_affected(AffectFlag.POISON)
-        and not ch.is_affected(AffectFlag.PLAGUE)
-    ):
+    if percent > 0 and not ch.is_affected(AffectFlag.POISON) and not ch.is_affected(AffectFlag.PLAGUE):
         percent = min(percent, 100)
         pet.hit += game_utils.c_div((pet.max_hit - pet.hit) * percent, 100)
         pet.mana += game_utils.c_div((pet.max_mana - pet.mana) * percent, 100)

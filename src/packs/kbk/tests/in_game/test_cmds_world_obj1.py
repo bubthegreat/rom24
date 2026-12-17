@@ -1,4 +1,5 @@
 """KBK's get, drop, put, give, sacrifice, value and steal (commands/cmds_world_obj1.py)."""
+
 from helpers import pin_range, run, spawn_item, spawn_mob
 
 from rom24 import instance, merc, object_creator

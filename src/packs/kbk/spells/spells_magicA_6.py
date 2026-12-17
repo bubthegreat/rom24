@@ -467,7 +467,9 @@ def spell_faerie_fire(ctx: api.SpellCtx) -> None:
         return
     _unhide(victim)
     modifier = int(-5 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE)
-    af = handler.init_affect(ctx.sn, level, 5, merc.APPLY_AC, modifier, AffectFlag.FAERIE_FIRE, aftype=state.spell_aftype(ch))
+    af = handler.init_affect(
+        ctx.sn, level, 5, merc.APPLY_AC, modifier, AffectFlag.FAERIE_FIRE, aftype=state.spell_aftype(ch)
+    )
     victim.affect_add(af)
     victim.send("You are surrounded by a pink outline.\n")
     handler_game.act("$n is surrounded by a pink outline.", victim, None, None, merc.TO_ROOM)

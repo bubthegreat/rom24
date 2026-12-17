@@ -14,6 +14,7 @@ and a stock server seeded alike make the same rolls for the same calls.
 The oracles here are the real ones: glibc itself (through ctypes), and
 db.c's helper bodies compiled with gcc. Any mismatch is a port bug.
 """
+
 import ast
 import ctypes
 import pathlib
@@ -189,25 +190,26 @@ int main( int argc, char **argv )
 """
 
 # The port's side of each C case, in the same order.
-_CASES = [
-    ("number_range(-5, 5)", lambda: game_utils.number_range(-5, 5)),
-    ("number_range(1, 100)", lambda: game_utils.number_range(1, 100)),
-    ("number_range(10, 3)", lambda: game_utils.number_range(10, 3)),
-    ("number_range(0, 0)", lambda: game_utils.number_range(0, 0)),
-    ("number_range(0, 100000000)", lambda: game_utils.number_range(0, 100000000)),
-    ("number_range(-1000000, 1000000)", lambda: game_utils.number_range(-1000000, 1000000)),
-    ("number_percent()", lambda: game_utils.number_percent()),
-    ("number_door()", lambda: game_utils.number_door()),
-] + [
-    ("number_bits(%d)" % w, (lambda w=w: game_utils.number_bits(w))) for w in range(7)
-] + [
-    ("number_fuzzy(%d)" % n, (lambda n=n: game_utils.number_fuzzy(n))) for n in range(4)
-] + [
-    ("dice(3, 6)", lambda: game_utils.dice(3, 6)),
-    ("dice(0, 6)", lambda: game_utils.dice(0, 6)),
-    ("dice(3, 0)", lambda: game_utils.dice(3, 0)),
-    ("dice(3, 1)", lambda: game_utils.dice(3, 1)),
-]
+_CASES = (
+    [
+        ("number_range(-5, 5)", lambda: game_utils.number_range(-5, 5)),
+        ("number_range(1, 100)", lambda: game_utils.number_range(1, 100)),
+        ("number_range(10, 3)", lambda: game_utils.number_range(10, 3)),
+        ("number_range(0, 0)", lambda: game_utils.number_range(0, 0)),
+        ("number_range(0, 100000000)", lambda: game_utils.number_range(0, 100000000)),
+        ("number_range(-1000000, 1000000)", lambda: game_utils.number_range(-1000000, 1000000)),
+        ("number_percent()", lambda: game_utils.number_percent()),
+        ("number_door()", lambda: game_utils.number_door()),
+    ]
+    + [("number_bits(%d)" % w, (lambda w=w: game_utils.number_bits(w))) for w in range(7)]
+    + [("number_fuzzy(%d)" % n, (lambda n=n: game_utils.number_fuzzy(n))) for n in range(4)]
+    + [
+        ("dice(3, 6)", lambda: game_utils.dice(3, 6)),
+        ("dice(0, 6)", lambda: game_utils.dice(0, 6)),
+        ("dice(3, 0)", lambda: game_utils.dice(3, 0)),
+        ("dice(3, 1)", lambda: game_utils.dice(3, 1)),
+    ]
+)
 
 
 @pytest.fixture(scope="module")
@@ -226,9 +228,7 @@ def c_oracle(tmp_path_factory):
 
 
 def _oracle_rows(binary, seed):
-    out = subprocess.run(
-        [str(binary), str(seed), str(len(_CASES))], check=True, capture_output=True, text=True
-    ).stdout
+    out = subprocess.run([str(binary), str(seed), str(len(_CASES))], check=True, capture_output=True, text=True).stdout
     rows = []
     for line in out.splitlines():
         values, calls = line.split("|")

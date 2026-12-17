@@ -8,6 +8,7 @@ atomically on every post/remove.
 Owner decision (a documented fix over stock): a recipient-only ``note
 remove`` is persisted here, where stock forgets to save it.
 """
+
 import json
 import os
 import time
@@ -417,9 +418,15 @@ def test_expiry_pruned_at_load_for_note_and_idea_but_never_for_others(booted_wor
     now = 10_000_000
     monkeypatch.setattr(merc, "current_time", now)
 
-    old_note = notes.Note(notes.NOTE_NOTE, sender="X", date_stamp=now - 15 * 24 * 60 * 60, to_list="all", subject="s", text="t")
-    fresh_idea = notes.Note(notes.NOTE_IDEA, sender="X", date_stamp=now - 27 * 24 * 60 * 60, to_list="all", subject="s", text="t")
-    old_news = notes.Note(notes.NOTE_NEWS, sender="X", date_stamp=now - 365 * 24 * 60 * 60, to_list="all", subject="s", text="t")
+    old_note = notes.Note(
+        notes.NOTE_NOTE, sender="X", date_stamp=now - 15 * 24 * 60 * 60, to_list="all", subject="s", text="t"
+    )
+    fresh_idea = notes.Note(
+        notes.NOTE_IDEA, sender="X", date_stamp=now - 27 * 24 * 60 * 60, to_list="all", subject="s", text="t"
+    )
+    old_news = notes.Note(
+        notes.NOTE_NEWS, sender="X", date_stamp=now - 365 * 24 * 60 * 60, to_list="all", subject="s", text="t"
+    )
 
     notes.boards[notes.NOTE_NOTE] = [old_note]
     notes.save_board(notes.NOTE_NOTE)
@@ -448,7 +455,9 @@ def test_game_loop_boot_prunes_a_400_day_old_note(booted_world, monkeypatch):
 
     monkeypatch.setattr(merc, "current_time", 0)
     now = int(time.time())
-    old = notes.Note(notes.NOTE_NOTE, sender="X", date_stamp=now - 400 * 24 * 60 * 60, to_list="all", subject="old", text="t")
+    old = notes.Note(
+        notes.NOTE_NOTE, sender="X", date_stamp=now - 400 * 24 * 60 * 60, to_list="all", subject="old", text="t"
+    )
     fresh = notes.Note(notes.NOTE_NOTE, sender="X", date_stamp=now, to_list="all", subject="fresh", text="t")
     atomic_file.write_json(notes._board_path(notes.NOTE_NOTE), [old.to_dict(), fresh.to_dict()])
 

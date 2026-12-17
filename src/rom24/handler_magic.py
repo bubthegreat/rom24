@@ -1,4 +1,5 @@
 """Spell helpers (stock magic.c): the words a caster utters, saving throws, finding a spell, casting from objects."""
+
 from __future__ import annotations
 
 import logging
@@ -43,13 +44,32 @@ _SYL_TABLE = (
     ("tect", "infra"),
     ("tri", "cula"),
     ("ven", "nofo"),
-    ("a", "a"), ("b", "b"), ("c", "q"), ("d", "e"),
-    ("e", "z"), ("f", "y"), ("g", "o"), ("h", "p"),
-    ("i", "u"), ("j", "y"), ("k", "t"), ("l", "r"),
-    ("m", "w"), ("n", "i"), ("o", "a"), ("p", "s"),
-    ("q", "d"), ("r", "f"), ("s", "g"), ("t", "h"),
-    ("u", "j"), ("v", "z"), ("w", "x"), ("x", "n"),
-    ("y", "l"), ("z", "k"),
+    ("a", "a"),
+    ("b", "b"),
+    ("c", "q"),
+    ("d", "e"),
+    ("e", "z"),
+    ("f", "y"),
+    ("g", "o"),
+    ("h", "p"),
+    ("i", "u"),
+    ("j", "y"),
+    ("k", "t"),
+    ("l", "r"),
+    ("m", "w"),
+    ("n", "i"),
+    ("o", "a"),
+    ("p", "s"),
+    ("q", "d"),
+    ("r", "f"),
+    ("s", "g"),
+    ("t", "h"),
+    ("u", "j"),
+    ("v", "z"),
+    ("w", "x"),
+    ("x", "n"),
+    ("y", "l"),
+    ("z", "k"),
 )
 
 
@@ -172,6 +192,7 @@ def stock_check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
 target_name: str = ""
 fLogAll = False
 
+
 def stock_mana_cost(ch: Living, skill: const.skill_type) -> int:
     """Stock magic.c do_cast 333-339 and skills.c do_spells 296 (the default
     of hooks.mana_cost). Stock's own mana_cost (magic.c, "temporary version")
@@ -217,7 +238,8 @@ def find_spell(ch: Living, name: str) -> const.skill_type | None:
             # Stock: ch->pcdata->learned[sn] > 0 (an sset to 0 is skipped).
             if (
                 ch.level >= ch.guild.level_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-                and cast("Pc", ch).learned.get(key, 0) > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+                and cast("Pc", ch).learned.get(key, 0)
+                > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
             ):
                 return sn
     return found
@@ -250,11 +272,7 @@ def obj_cast_spell(sn: str, level: int, ch: Living, victim: Living | None, obj: 
     # name. A skill's spell_fun is spell_null, which the port stores as
     # None: it runs below and prints "That's not a spell!" (magic.c
     # spell_null 3718-3722).
-    if (
-        not sn
-        or sn not in const.skill_table
-        or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL
-    ):
+    if not sn or sn not in const.skill_table or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL:
         return
     if hooks.refused(ch, "invoke", ch.in_room):
         return

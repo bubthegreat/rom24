@@ -1,4 +1,5 @@
 """Lift a site ban: stock ban.c's do_allow."""
+
 from __future__ import annotations
 
 from rom24 import api, ban, merc

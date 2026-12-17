@@ -6,6 +6,7 @@ act treats 0 and None alike for this format (it reads only `$n`), so the
 port now passes None, the type act's Phase 2 surface takes. The text the
 room sees, and the eater's own line, must not change.
 """
+
 from helpers import make_pc, run, spawn_item
 
 from rom24 import handler_game, merc

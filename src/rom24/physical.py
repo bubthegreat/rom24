@@ -11,6 +11,7 @@ logger = logging.getLogger(__name__)
 
 class Physical:
     """The look and make of a thing: name, short, long and full text, form and part flags, size, material, weight."""
+
     def __init__(self) -> None:
         super().__init__()
         self.name = ""

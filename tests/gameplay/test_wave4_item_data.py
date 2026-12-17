@@ -135,7 +135,11 @@ def test_weapon_value_4_follows_item_flags(booted_world, discord):
         assert _item_fields("Wfivevalue", sword.instance_id)["value"][4] == bits
         loaded = _load("Wfivevalue")
         new_sword = instance.items[sword.instance_id]
-        assert new_sword.weapon_flags & WeaponFlag.FLAMING and new_sword.weapon_flags & WeaponFlag.FROST and new_sword.weapon_flags & WeaponFlag.SHARP
+        assert (
+            new_sword.weapon_flags & WeaponFlag.FLAMING
+            and new_sword.weapon_flags & WeaponFlag.FROST
+            and new_sword.weapon_flags & WeaponFlag.SHARP
+        )
         assert new_sword.value[4] == bits
         assert instance.items[bag.instance_id].value[4] == 50
     finally:
@@ -181,9 +185,7 @@ def test_fields_matching_the_index_are_not_saved(booted_world, discord):
     assert discord.drain() == []
 
 
-def test_missing_fields_are_filled_from_the_index_at_load(
-    booted_world, discord, monkeypatch, request
-):
+def test_missing_fields_are_filled_from_the_index_at_load(booted_world, discord, monkeypatch, request):
     """save.c fread_obj 1375 starts from create_object(index, -1): a field
     the pfile did not write comes from the index as it is at load. The
     index's value is create_object's (db.c 1877-1880): a LIGHT's 999
@@ -343,4 +345,3 @@ def test_an_area_extra_description_fix_reaches_a_carried_copy(booted_world, disc
     finally:
         _gone(loaded if loaded is not None else imm)
     assert discord.drain() == []
-

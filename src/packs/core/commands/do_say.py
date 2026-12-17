@@ -3,6 +3,7 @@
 Demonstrates output (act) plus the ctx.engine escape hatch (prog firing +
 room-people iteration are not yet first-class ctx helpers).
 """
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
@@ -32,7 +33,9 @@ def do_say(ctx: api.CommandCtx) -> None:
         for vch_id in room.people[:]:
             vch = ctx.engine.instance.characters.get(vch_id)
             if vch is not None and vch is not ctx.ch and vch.is_npc():
-                ctx.engine.prog_triggers.fire_speech(cast("Npc", vch), ctx.ch, said, room)  # Npc: is_npc() above (see Living.is_npc)
+                ctx.engine.prog_triggers.fire_speech(
+                    cast("Npc", vch), ctx.ch, said, room
+                )  # Npc: is_npc() above (see Living.is_npc)
     hooks.spoke(ctx.ch, said, "say")
     if room is not None:
         for number in (*ctx.ch.inventory, *room.items):

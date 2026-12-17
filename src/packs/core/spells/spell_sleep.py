@@ -28,7 +28,9 @@ def spell_sleep(ctx: api.SpellCtx) -> None:
     """
     sn = ctx.sn
     level = ctx.level
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if (
         victim.is_affected(AffectFlag.SLEEP)
         or (victim.is_npc() and victim.act & ActFlag.UNDEAD)

@@ -192,9 +192,7 @@ def is_name(word: str, obj_names: Mapping[int, str], vnum: int) -> bool:
     return any(name.lower().startswith(word.lower()) for name in _names(obj_names.get(vnum, "")))
 
 
-def _nth(
-    word: str, vnum: int, carrying: Collection[int], obj_names: Mapping[int, str], skip_twins: bool
-) -> int | None:
+def _nth(word: str, vnum: int, carrying: Collection[int], obj_names: Mapping[int, str], skip_twins: bool) -> int | None:
     """The N of "N.word" that finds vnum in carrying, or None."""
     count, prev = 0, None
     for other in carrying:
@@ -208,9 +206,7 @@ def _nth(
     return None
 
 
-def object_keyword(
-    obj_names: Mapping[int, str], vnum: int, carrying: Collection[int], skip_twins: bool = False
-) -> str:
+def object_keyword(obj_names: Mapping[int, str], vnum: int, carrying: Collection[int], skip_twins: bool = False) -> str:
     """The argument that makes stock's lookup find object ``vnum`` in
     ``carrying``: a list of vnums, newest first (obj_to_char puts each new
     object at the head, so a keeper carries its G wares in the reverse of

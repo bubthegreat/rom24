@@ -61,26 +61,21 @@ def do_sockets(ctx: api.CommandCtx) -> None:
         seen = d.character
         if isinstance(seen, nanny.CharDummy):
             seen = seen.pfile_view()
-        if d.character is not None and (seen is None or ch.can_see(seen)) and (
-            not arg
-            or game_utils.is_name(arg, d.character.name)
-            or (d.original and game_utils.is_name(arg, d.original.name))
+        if (
+            d.character is not None
+            and (seen is None or ch.can_see(seen))
+            and (
+                not arg
+                or game_utils.is_name(arg, d.character.name)
+                or (d.original and game_utils.is_name(arg, d.original.name))
+            )
         ):
             count += 1
-            name = (
-                d.original.name
-                if d.original
-                else d.character.name
-                if d.character
-                else "(none)"
-            )
+            name = d.original.name if d.original else d.character.name if d.character else "(none)"
             # Stock: [%3d %2d] %s@%s -- d->descriptor, d->connected. The
             # port's descriptor number is the real socket file descriptor
             # (d.fileno), the same one `disconnect <n>` compares against.
-            lines.append(
-                "[%3d %2d] %s@%s\n"
-                % (d.fileno, _connected_number(d), name, d.host)
-            )
+            lines.append("[%3d %2d] %s@%s\n" % (d.fileno, _connected_number(d), name, d.host))
     if count == 0:
         ch.send("No one by that name is connected.\n")
         return

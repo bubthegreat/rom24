@@ -1,4 +1,5 @@
 """Telnet client byte handling: odd bytes from one player must not raise. No real sockets."""
+
 import logging
 import select
 

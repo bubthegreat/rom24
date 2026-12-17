@@ -1,4 +1,5 @@
 """Discord notifier: message format, dedup, delivery safety. No network."""
+
 import threading
 import urllib.error
 
@@ -20,13 +21,10 @@ class _Ch:
 
 def test_exception_post_has_title_fields_and_traceback(discord):
     exc = _raise(KeyError("pit"))
-    discord.notifier.report_exception(
-        exc, ch=_Ch(), cmd="get all pit", room=3001, subsystem="command"
-    )
+    discord.notifier.report_exception(exc, ch=_Ch(), cmd="get all pit", room=3001, subsystem="command")
     [post] = discord.drain()
     assert post.startswith("🔴 **KeyError: 'pit'**")
-    for field in ("env=test", "version=9.9.9", "player=Bub", "cmd=get all pit",
-                  "room=3001", "subsystem=command"):
+    for field in ("env=test", "version=9.9.9", "player=Bub", "cmd=get all pit", "room=3001", "subsystem=command"):
         assert field in post
     assert "```py\n" in post and post.endswith("\n```")
     assert "Traceback (most recent call last)" in post
@@ -120,9 +118,7 @@ def test_a_syntax_error_is_fingerprinted_by_its_own_file_and_line(discord):
     is fingerprinted by the file and line it names, so two bad files are
     two reports."""
     first = _raise_from(lambda: compile("x = (\n", "/packs/core/commands/do_aaa.py", "exec"))
-    second = _raise_from(
-        lambda: compile("x = 1\ndef f(:\n", "/packs/core/commands/do_bbb.py", "exec")
-    )
+    second = _raise_from(lambda: compile("x = 1\ndef f(:\n", "/packs/core/commands/do_bbb.py", "exec"))
     indent = _raise_from(lambda: compile("if x:\nx = 1\n", "/packs/core/spells/sp_c.py", "exec"))
     assert notify.fingerprint(first) == "SyntaxError@do_aaa.py:1"
     assert notify.fingerprint(second) == "SyntaxError@do_bbb.py:2"

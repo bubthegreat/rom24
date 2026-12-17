@@ -146,11 +146,17 @@ def spell_wall_of_thorns(ctx: api.SpellCtx) -> None:
     ch.affect_add(handler.init_affect(sn, ch.level, 48, aftype=state.AFT_POWER, msg="prevents usage of wall of thorns"))
     raffects.affect_to_room(
         ch.in_room,
-        raffects.new_affect(sn, ch.level, ch.level // 5, aftype=state.AFT_POWER, bitvector=raffects.AFF_ROOM_WALL_THORNS),
+        raffects.new_affect(
+            sn, ch.level, ch.level // 5, aftype=state.AFT_POWER, bitvector=raffects.AFF_ROOM_WALL_THORNS
+        ),
     )
     ch.send("Using the nearby foliage, you craft a makeshift wall of thorns here to attack intruders.\n")
     handler_game.act(
-        "Using the nearby foliage, $n crafts a makeshift wall of thorns here to attack intruders.", ch, None, None, merc.TO_ROOM
+        "Using the nearby foliage, $n crafts a makeshift wall of thorns here to attack intruders.",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
     )
 
 
@@ -186,12 +192,19 @@ def spell_hallow_cry(ctx: api.SpellCtx) -> None:
     raffects.affect_to_room(
         ch.in_room,
         raffects.new_affect(
-            sn, level, dur, aftype=state.AFT_POWER, location=merc.APPLY_ROOM_MANA, modifier=-100,
+            sn,
+            level,
+            dur,
+            aftype=state.AFT_POWER,
+            location=merc.APPLY_ROOM_MANA,
+            modifier=-100,
             owner=state.original_name(ch),
         ),
     )
     ch.affect_add(handler.init_affect(sn, level, dur + 2, aftype=state.AFT_POWER))
-    handler_game.act("You cry out with an ancestral war cry, hallowing the ground you stand upon!", ch, None, None, merc.TO_CHAR)
+    handler_game.act(
+        "You cry out with an ancestral war cry, hallowing the ground you stand upon!", ch, None, None, merc.TO_CHAR
+    )
     handler_game.act("$n cries out with an ancestral war cry, hallowing this ground!", ch, None, None, merc.TO_ROOM)
 
 
@@ -241,9 +254,20 @@ def spell_hurricane(ctx: api.SpellCtx) -> None:
     handler_game.act("Focusing intently on the wind, $n conjures a powerful hurricane!", ch, None, None, merc.TO_ROOM)
     handler_game.act("Focusing intently on the wind, you conjure a powerful hurricane!", ch, None, None, merc.TO_CHAR)
     kbk_fight.damage_newer(
-        ch, victim, ch.level * game_utils.number_range(2, 3), merc.TYPE_UNDEFINED, kbk_fight.DAM_WIND, True,
-        kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "hurricane", kbk_fight.PLURAL,
-        kbk_fight.DAM_POSSESSIVE, None, False,
+        ch,
+        victim,
+        ch.level * game_utils.number_range(2, 3),
+        merc.TYPE_UNDEFINED,
+        kbk_fight.DAM_WIND,
+        True,
+        kbk_fight.HIT_UNBLOCKABLE,
+        kbk_fight.HIT_NOADD,
+        kbk_fight.HIT_NOMULT,
+        "hurricane",
+        kbk_fight.PLURAL,
+        kbk_fight.DAM_POSSESSIVE,
+        None,
+        False,
     )
     throw_attempts, throw_attempts_max = 0, 10
     for rch in _state().people(room):
@@ -259,19 +283,44 @@ def spell_hurricane(ctx: api.SpellCtx) -> None:
                     getattr(rch, "do_" + merc.dir_name[exits])("")
                     if _room(rch).vnum != was_in:
                         thrown_out = True
-                        handler_game.act("$N is violently blown out of the room by the billowing winds!", ch, None, rch, merc.TO_ROOM)
-                        handler_game.act("$N is violently blown out of the room by the billowing winds!", ch, None, rch, merc.TO_CHAR)
-                        handler_game.act("You are violently blown out of the room by the billowing winds!", rch, None, None, merc.TO_CHAR)
+                        handler_game.act(
+                            "$N is violently blown out of the room by the billowing winds!", ch, None, rch, merc.TO_ROOM
+                        )
+                        handler_game.act(
+                            "$N is violently blown out of the room by the billowing winds!", ch, None, rch, merc.TO_CHAR
+                        )
+                        handler_game.act(
+                            "You are violently blown out of the room by the billowing winds!",
+                            rch,
+                            None,
+                            None,
+                            merc.TO_CHAR,
+                        )
                 throw_attempts += 1
                 exits = game_utils.number_range(0, 5)
             if throw_attempts >= throw_attempts_max and not thrown_out:
                 handler_game.act("$N is thrown against the ground by the billowing winds!", ch, None, rch, merc.TO_CHAR)
-                handler_game.act("$N is thrown against the ground by the billowing winds!", ch, None, rch, merc.TO_NOTVICT)
-                handler_game.act("You are thrown against the ground by the billowing winds!", ch, None, rch, merc.TO_VICT)
+                handler_game.act(
+                    "$N is thrown against the ground by the billowing winds!", ch, None, rch, merc.TO_NOTVICT
+                )
+                handler_game.act(
+                    "You are thrown against the ground by the billowing winds!", ch, None, rch, merc.TO_VICT
+                )
                 kbk_fight.damage_newer(
-                    ch, victim, game_utils.number_range(212, 335), merc.TYPE_UNDEFINED, kbk_fight.DAM_WIND, True,
-                    kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "the billowing winds",
-                    kbk_fight.SINGULAR, kbk_fight.DAM_NOT_POSSESSIVE, None, False,
+                    ch,
+                    victim,
+                    game_utils.number_range(212, 335),
+                    merc.TYPE_UNDEFINED,
+                    kbk_fight.DAM_WIND,
+                    True,
+                    kbk_fight.HIT_UNBLOCKABLE,
+                    kbk_fight.HIT_NOADD,
+                    kbk_fight.HIT_NOMULT,
+                    "the billowing winds",
+                    kbk_fight.SINGULAR,
+                    kbk_fight.DAM_NOT_POSSESSIVE,
+                    None,
+                    False,
                 )
                 thrown_out = True
     raffects.affect_to_room(room, raffects.new_affect("hurricane", ch.level, 3))

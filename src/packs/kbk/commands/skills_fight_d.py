@@ -81,11 +81,35 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act("$n attempts to strike a mighty blow to $N's shield!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act("$n attempts to strike a mighty blow to your shield!", ch, None, victim, merc.TO_VICT)
         handler_game.act("You attempt to strike a mighty blow to $N's shield!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$N skillfully deflects your shield-cleave attempt and counters with a powerful strike!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("You gracefully deflect $n's shield-cleave attempt and counter with a powerful strike!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$N skillfully deflects $n's shield-cleave attempt and counters with a powerful strike!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$N skillfully deflects your shield-cleave attempt and counters with a powerful strike!",
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
+        )
+        handler_game.act(
+            "You gracefully deflect $n's shield-cleave attempt and counter with a powerful strike!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
+        handler_game.act(
+            "$N skillfully deflects $n's shield-cleave attempt and counters with a powerful strike!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         fight_kbk.one_hit_new(
-            victim, ch, merc.TYPE_UNDEFINED, fight_kbk.HIT_NOSPECIALS, fight_kbk.HIT_UNBLOCKABLE, fight_kbk.HIT_NOADD, 225,
+            victim,
+            ch,
+            merc.TYPE_UNDEFINED,
+            fight_kbk.HIT_NOSPECIALS,
+            fight_kbk.HIT_UNBLOCKABLE,
+            fight_kbk.HIT_NOADD,
+            225,
             "strike of purity",
         )
         state.improve(ch, "shield cleave", False, 1)
@@ -97,43 +121,77 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         handler_game.act("You attempt to strike a mighty blow to $N's shield!", ch, None, victim, merc.TO_CHAR)
         handler_game.act(
             "$N meets your shield-cleave attempt with incredible force using $S divine shield, reflecting your attack!",
-            ch, None, victim, merc.TO_CHAR,
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
         )
         handler_game.act(
             "$N meets $n's shield-cleave attempt with incredible force using $S divine shield, reflecting $S attack!",
-            ch, None, victim, merc.TO_NOTVICT,
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
         )
         handler_game.act(
             "You meet $n's shield-cleave with incredible force using your divine shield, reflecting $S attack!",
-            ch, None, victim, merc.TO_VICT,
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
         )
         fight_kbk.one_hit_new(
-            victim, ch, merc.TYPE_UNDEFINED, fight_kbk.HIT_NOSPECIALS, fight_kbk.HIT_UNBLOCKABLE, fight_kbk.HIT_NOADD, 150,
+            victim,
+            ch,
+            merc.TYPE_UNDEFINED,
+            fight_kbk.HIT_NOSPECIALS,
+            fight_kbk.HIT_UNBLOCKABLE,
+            fight_kbk.HIT_NOADD,
+            150,
             "reflected attack",
         )
         state.improve(ch, "shield cleave", False, 1)
         state_checks.WAIT_STATE(ch, 12)
         return
     if victim.is_affected("shield of redemption"):
-        handler_game.act("$N positions $Mself to minimize the effectiveness of your shield-cleave.", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$N positions $Mself to minimize the effectiveness of $n's shield-cleave.", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("You position yourself to minimize the effectiveness of $n's shield-cleave.", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "$N positions $Mself to minimize the effectiveness of your shield-cleave.", ch, None, victim, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$N positions $Mself to minimize the effectiveness of $n's shield-cleave.",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
+        handler_game.act(
+            "You position yourself to minimize the effectiveness of $n's shield-cleave.", ch, None, victim, merc.TO_VICT
+        )
         chance -= 25
     # KBK reads a mob's pcdata here, which it has not: here a mob has its skill (state.learned).
     if victim.is_affected("shield of truth") and state.learned(victim, "shieldbash") > 75:
         handler_game.act(
             "Striking preemptively, $N catches you offguard during your shield-cleave attempt and drives at you with $S shield!",
-            ch, None, victim, merc.TO_CHAR,
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
         )
         handler_game.act("$N's slams into you with his shield and sends you flying!", ch, None, victim, merc.TO_CHAR)
         handler_game.act(
             "Striking preemptively, $N catches $n offguard during $s shield-cleave attempt and drives at $n with $S shield!",
-            ch, None, victim, merc.TO_NOTVICT,
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
         )
         handler_game.act("$N's slams into $n with his shield and sends $M flying!", ch, None, victim, merc.TO_NOTVICT)
         handler_game.act(
             "Striking preemptively, you catch $n offguard during $s shield-cleave attempt and drive at $M with your shield!",
-            ch, None, victim, merc.TO_VICT,
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
         )
         handler_game.act("You slam into $n with your shield and send $M flying!", ch, None, victim, merc.TO_VICT)
         state_checks.WAIT_STATE(victim, const.skill_table["shieldbash"].beats + merc.PULSE_VIOLENCE)
@@ -141,11 +199,37 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         state.improve(victim, "shieldbash", True, 1)
         handler_game.act("Your god senses the proximity of $n through your shield!", ch, None, victim, merc.TO_VICT)
         sap = int(state.damroll(victim) * 0.75)
-        handler_game.act("The shield's energy reaches out and saps $n's health, using it to fuel your own!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("The energy surrounding $N's divine shield reaches out and saps your health!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("The energy surrounding $N's divine shield reaches out and saps $n's health!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "The shield's energy reaches out and saps $n's health, using it to fuel your own!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
+        handler_game.act(
+            "The energy surrounding $N's divine shield reaches out and saps your health!",
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
+        )
+        handler_game.act(
+            "The energy surrounding $N's divine shield reaches out and saps $n's health!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         fight_kbk.damage_new(
-            victim, ch, sap, merc.TYPE_UNDEFINED, merc.DAM_HOLY, True, fight_kbk.HIT_UNBLOCKABLE, fight_kbk.HIT_NOADD, 100,
+            victim,
+            ch,
+            sap,
+            merc.TYPE_UNDEFINED,
+            merc.DAM_HOLY,
+            True,
+            fight_kbk.HIT_UNBLOCKABLE,
+            fight_kbk.HIT_NOADD,
+            100,
             "strike of truth",
         )
         handler_game.act("$N absorbs your lost health!", ch, None, victim, merc.TO_CHAR)
@@ -154,9 +238,15 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
         return
 
     if game_utils.number_percent() > chance:
-        handler_game.act("$n makes a mighty blow at $N's shield but fails to cleave it.", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("$n lands a mighty blow to your shield but fails to cleave it.", ch, None, victim, merc.TO_VICT)
-        handler_game.act("You strike a mighty blow to $N's shield but fail to cleave it.", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "$n makes a mighty blow at $N's shield but fails to cleave it.", ch, None, victim, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "$n lands a mighty blow to your shield but fails to cleave it.", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "You strike a mighty blow to $N's shield but fail to cleave it.", ch, None, victim, merc.TO_CHAR
+        )
         state.improve(ch, "shield cleave", False, 1)
         state_checks.WAIT_STATE(ch, 12)
         fight_kbk.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
@@ -165,13 +255,27 @@ def do_shield_cleave(ctx: api.CommandCtx) -> None:
     handler_game.act("Your mighty blow cleaves $N's shield in half!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n strikes your shield with powerful force, cleaving it in two!", ch, None, victim, merc.TO_VICT)
     if victim.is_affected("shield of redemption"):
-        handler_game.act("$N's divine shield shatters, consuming you in a torrent of holy energy!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("Your divine shield shatters, consuming $n in a torrent of holy energy!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$N's divine shield shatters, consuming $n in a torrent of holy energy!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$N's divine shield shatters, consuming you in a torrent of holy energy!", ch, None, victim, merc.TO_CHAR
+        )
+        handler_game.act(
+            "Your divine shield shatters, consuming $n in a torrent of holy energy!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$N's divine shield shatters, consuming $n in a torrent of holy energy!", ch, None, victim, merc.TO_NOTVICT
+        )
         for _blast in range(5):
             fight_kbk.damage_new(
-                victim, ch, victim.level * 2 + game_utils.number_range(1, 20), merc.TYPE_UNDEFINED, merc.DAM_HOLY, True,
-                fight_kbk.HIT_UNBLOCKABLE, fight_kbk.HIT_NOADD, fight_kbk.HIT_NOMULT, "holy fire",
+                victim,
+                ch,
+                victim.level * 2 + game_utils.number_range(1, 20),
+                merc.TYPE_UNDEFINED,
+                merc.DAM_HOLY,
+                True,
+                fight_kbk.HIT_UNBLOCKABLE,
+                fight_kbk.HIT_NOADD,
+                fight_kbk.HIT_NOMULT,
+                "holy fire",
             )
     shield.extract()
     state_checks.WAIT_STATE(ch, 12)
@@ -204,12 +308,20 @@ def do_breath_fire(ctx: api.CommandCtx) -> None:
         return
     if game_utils.number_percent() > chance:
         ch.send("You try to breath forth fire but only smokes comes out.\n")
-        handler_game.act("$n opens $s mouth but only a thick plume of black smoke comes forth.", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n opens $s mouth but only a thick plume of black smoke comes forth.", ch, None, None, merc.TO_ROOM
+        )
         ch.mana -= 10
         state.improve(ch, "breath fire", False, 1)
         return
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="breath fire", level=level, duration=4, location=merc.APPLY_NONE, modifier=0, bitvector=0
+        where=merc.TO_AFFECTS,
+        type="breath fire",
+        level=level,
+        duration=4,
+        location=merc.APPLY_NONE,
+        modifier=0,
+        bitvector=0,
     )
     state.affect(af).aftype = state.AFT_SKILL
     state.affect(af).affect_list_msg = "unable to breath fire"
@@ -283,12 +395,16 @@ def do_forage(ctx: api.CommandCtx) -> None:
         return
     chance = min(chance, 90)
     if game_utils.number_percent() > chance:
-        handler_game.act("$n messes about in the undergrowth but comes up looking perplexed.", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n messes about in the undergrowth but comes up looking perplexed.", ch, None, None, merc.TO_ROOM
+        )
         ch.send("You search around but find nothing you can recognise as edible.\n")
         state.improve(ch, "forage", False, 2)
         state_checks.WAIT_STATE(ch, 12)
         return
-    handler_game.act("$n messes about in the nearby bushes and comes out with some berries.", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n messes about in the nearby bushes and comes out with some berries.", ch, None, None, merc.TO_ROOM
+    )
     ch.send("You search around and find some edible berries in the bushes.\n")
     state.improve(ch, "forage", True, 2)
     found = game_utils.number_range(1, 3)
@@ -408,8 +524,13 @@ def do_protection_heat_cold(ctx: api.CommandCtx) -> None:
         state.improve(ch, "protection heat cold", False, 1)
         return
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="protection heat cold", level=ch.level, duration=ch.level,
-        location=merc.APPLY_NONE, modifier=0, bitvector=0,
+        where=merc.TO_AFFECTS,
+        type="protection heat cold",
+        level=ch.level,
+        duration=ch.level,
+        location=merc.APPLY_NONE,
+        modifier=0,
+        bitvector=0,
     )
     state.affect(af).aftype = state.AFT_SKILL
     state.affect(af).affect_list_msg = "grants protection against heat and cold-elemental attacks"
@@ -439,8 +560,13 @@ def do_executioners_grace(ctx: api.CommandCtx) -> None:
     ch.send("You begin to flow with the deadly grace of an executioner.\n")
     night = handler_game.weather_info.sunlight == merc.SUN_DARK
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="executioners grace", level=ch.level, location=merc.APPLY_DAMROLL,
-        modifier=25 if night else 15, duration=game_utils.c_div(ch.level, 2 if night else 4), bitvector=AffectFlag.BERSERK,
+        where=merc.TO_AFFECTS,
+        type="executioners grace",
+        level=ch.level,
+        location=merc.APPLY_DAMROLL,
+        modifier=25 if night else 15,
+        duration=game_utils.c_div(ch.level, 2 if night else 4),
+        bitvector=AffectFlag.BERSERK,
     )
     state.affect(af).aftype = state.AFT_SKILL
     ch.mana -= 300
@@ -497,7 +623,13 @@ def do_spike(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < chance:
         victim.send("With agonising pain your skull is smashed by the blow!\n")
         handler_game.act("Your blow shatters $N's skull into bloody fragments!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$N's skull is shattered into bits of mangled flesh and bone by $n's strike!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$N's skull is shattered into bits of mangled flesh and bone by $n's strike!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         state.improve(ch, "spike", True, 2)

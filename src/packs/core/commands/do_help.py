@@ -45,11 +45,7 @@ def do_help(ctx: api.CommandCtx) -> None:
         output.add(pHelp.text[1:] if pHelp.text.startswith(".") else pHelp.text)
         found = True
         # small hack :)
-        if (
-            ch.desc
-            and not ch.desc.is_connected(nanny.con_playing)
-            and not ch.desc.is_connected(nanny.con_gen_groups)
-        ):
+        if ch.desc and not ch.desc.is_connected(nanny.con_playing) and not ch.desc.is_connected(nanny.con_gen_groups):
             break
 
     if not found:

@@ -26,6 +26,7 @@ Before this fix:
 Tests use ``elf`` (race_table aff=512=AFF_INFRARED) so the race's base affect
 is both non-zero and checkable, and ``human`` (aff=0) to check the no-op case.
 """
+
 import time as time_mod
 
 import pytest
@@ -38,6 +39,7 @@ from rom24.flags import AffectFlag
 @pytest.fixture
 def player_dir(tmp_path, monkeypatch):
     from rom24 import settings
+
     monkeypatch.setattr(settings, "PLAYER_DIR", str(tmp_path))
     return tmp_path
 
@@ -78,9 +80,7 @@ def test_state_checks_get_age_matches_stock_formula(booted_world, monkeypatch):
 # --- death affects -----------------------------------------------------------
 
 
-def test_raw_kill_resets_affected_by_to_exactly_the_race_base_affects(
-    booted_world, player_dir, discord
-):
+def test_raw_kill_resets_affected_by_to_exactly_the_race_base_affects(booted_world, player_dir, discord):
     """Stock raw_kill assigns victim->affected_by = race_table[...].aff - a
     straight assignment, not an OR. This differs from character creation
     (comm.c CON_GET_NEW_RACE) and every pfile load (save.c load_char_obj),

@@ -28,6 +28,7 @@ The minor: Pc._load_pfile_object keeps a live object whose holder id is
 the character's own id. With no id on either side (None == None), a Pc
 with no instance id kept an orphan object, one that no holder names.
 """
+
 import json
 import os
 
@@ -94,11 +95,7 @@ def logins(booted_world, monkeypatch, tmp_path):
     yield connect
     for d in made:
         ch = d.character
-        if (
-            d.is_connected(nanny.con_playing)
-            and ch is not None
-            and ch.instance_id in instance.characters
-        ):
+        if d.is_connected(nanny.con_playing) and ch is not None and ch.instance_id in instance.characters:
             ch.extract(True)
         comm.close_socket(d)
 
@@ -222,9 +219,7 @@ def _registered(ch):
 # --- Robustness 7, path 1: a second free of the old Pc ----------------------
 
 
-def test_a_second_free_of_the_old_pc_leaves_the_new_login_alone(
-    logins, monkeypatch, discord
-):
+def test_a_second_free_of_the_old_pc_leaves_the_new_login_alone(logins, monkeypatch, discord):
     """The first free of a login dropped at the MOTD raises partway. The
     same character logs in again and keeps the objects that free did not
     reach. Then the old descriptor is closed once more (miniboa hands it
@@ -294,9 +289,7 @@ def test_a_second_free_of_the_old_pc_leaves_the_new_login_alone(
     _quit(d)
 
 
-def test_a_second_free_of_an_old_pc_that_kept_nothing_leaves_the_new_login_alone(
-    logins, monkeypatch, discord
-):
+def test_a_second_free_of_an_old_pc_that_kept_nothing_leaves_the_new_login_alone(logins, monkeypatch, discord):
     """Test 1's steps for a character that carries nothing, so the new
     login keeps no object and the old Pc is never made inert: it keeps
     its instance id. Its second free must still leave the new Pc, which
@@ -353,9 +346,7 @@ def test_a_second_free_of_an_old_pc_that_kept_nothing_leaves_the_new_login_alone
 # --- Robustness 7, path 2: a late Pc.__del__ of the old Pc ------------------
 
 
-def test_a_late_del_of_the_old_pc_leaves_the_new_login_alone(
-    logins, monkeypatch, discord
-):
+def test_a_late_del_of_the_old_pc_leaves_the_new_login_alone(logins, monkeypatch, discord):
     """A login dropped at the MOTD is freed (stock free_char), but its Pc
     object is still alive: a reference cycle keeps it until the garbage
     collector runs, which can be after the same character logs in again

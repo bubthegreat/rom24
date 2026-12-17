@@ -1,4 +1,5 @@
 """ctx-style pilot: the armor spell (defensive buff)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
@@ -22,7 +23,9 @@ if TYPE_CHECKING:
 )
 def spell_armor(ctx: api.SpellCtx) -> None:
     """Stock magic.c spell_armor: lower the target's armor class by 20 for 24 ticks. Not stackable."""
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if ctx.engine.state_checks.is_affected(victim, ctx.sn):
         if victim == ctx.ch:
             ctx.send("You are already armored.")

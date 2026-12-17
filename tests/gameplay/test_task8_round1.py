@@ -64,9 +64,7 @@ def test_spell_gas_breath_handles_high_hp_without_crashing(limbo, discord):
 # --- 2. spell_heat_metal: number_range(1, item.level) could reverse ------------
 
 
-def test_spell_heat_metal_handles_a_level_zero_item_without_crashing(
-    booted_world, discord, monkeypatch
-):
+def test_spell_heat_metal_handles_a_level_zero_item_without_crashing(booted_world, discord, monkeypatch):
     """A level-0 item made random.randint(1, 0) raise; stock's
     number_range(1, 0) just returns 1."""
     caster = make_pc(name="Heatcaster3", room_vnum=3001, level=30)
@@ -159,9 +157,7 @@ def test_get_random_room_skips_a_private_room(monkeypatch, booted_world):
         _gone(ch)
 
 
-@pytest.mark.parametrize(
-    "flag", [RoomFlag.PRIVATE, RoomFlag.SOLITARY, RoomFlag.SAFE]
-)
+@pytest.mark.parametrize("flag", [RoomFlag.PRIVATE, RoomFlag.SOLITARY, RoomFlag.SAFE])
 def test_get_random_room_skips_a_flagged_room(monkeypatch, booted_world, flag):
     """An empty PRIVATE or SOLITARY room is not room_is_private (that needs
     two or one occupants), so only the flag check itself can reject it."""
@@ -175,9 +171,7 @@ def test_get_random_room_skips_a_flagged_room(monkeypatch, booted_world, flag):
         _gone(ch)
 
 
-def test_get_random_room_law_room_rejects_only_a_plain_pc(
-    monkeypatch, limbo, booted_world
-):
+def test_get_random_room_law_room_rejects_only_a_plain_pc(monkeypatch, limbo, booted_world):
     """Stock: IS_NPC(ch) || IS_SET(ch->act, ACT_AGGRESSIVE) ||
     !IS_SET(room_flags, ROOM_LAW). For a PC that act bit is PLR_AUTOSAC."""
     pc = make_pc(name="Teleportee3d", room_vnum=3001, level=10)
@@ -200,9 +194,7 @@ def test_get_random_room_law_room_rejects_only_a_plain_pc(
 # --- 4. fight.one_hit: poison level branch was inverted ------------------------
 
 
-def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(
-    monkeypatch, booted_world
-):
+def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(monkeypatch, booted_world):
     """A poison-flagged weapon with no poison AFFECT_DATA on it (the
     common case right after it's made/enchanted) hit `poison.level` on
     None. Stock: no affect -> use wield->level; an affect -> use its own
@@ -225,13 +217,10 @@ def test_one_hit_poisoned_weapon_without_a_poison_affect_does_not_crash(
         fight.one_hit(ch, victim, merc.TYPE_UNDEFINED)
 
         assert ("swing_missed", 5) in seen, "swing_missed drew its number_bits(5) diceroll"
-        poison_affect = next(
-            (a for a in victim.affected if a.type == "poison"), None
-        )
+        poison_affect = next((a for a in victim.affected if a.type == "poison"), None)
         assert poison_affect is not None, "the hit must have poisoned the victim"
         assert poison_affect.level == sword.level * 3 // 4, (
-            "no poison AFFECT_DATA exists on the weapon, so stock uses "
-            "wield->level (32), not a crash on poison.level"
+            "no poison AFFECT_DATA exists on the weapon, so stock uses wield->level (32), not a crash on poison.level"
         )
     finally:
         fight.stop_fighting(ch, True)
@@ -256,9 +245,7 @@ def test_damage_wimpy_flee_uses_number_bits_two(monkeypatch, booted_world):
 
     def guarded(a, b):
         if (a, b) == (0, 4):
-            raise AssertionError(
-                "wimpy flee must roll via number_bits(2), not number_range(0, 4)"
-            )
+            raise AssertionError("wimpy flee must roll via number_bits(2), not number_range(0, 4)")
         return real_range(a, b)
 
     pin_range(monkeypatch, guarded)
@@ -279,9 +266,7 @@ def test_damage_wimpy_flee_uses_number_bits_two(monkeypatch, booted_world):
         # port's IS_VULNERABLE default); 25 - 10 == 15, below max_hit // 5
         # (20).
         assert victim.hit == 15
-        assert flee_calls["n"] == 1, (
-            "number_bits(2) == 0 must trigger the wimpy flee branch"
-        )
+        assert flee_calls["n"] == 1, "number_bits(2) == 0 must trigger the wimpy flee branch"
     finally:
         fight.stop_fighting(ch, True)
         _gone(ch)
@@ -291,9 +276,7 @@ def test_damage_wimpy_flee_uses_number_bits_two(monkeypatch, booted_world):
 # --- 6. update.char_update: plague spread used randint(0, 4) ------------------
 
 
-def test_char_update_plague_spread_uses_number_bits_four(
-    monkeypatch, discord, booted_world
-):
+def test_char_update_plague_spread_uses_number_bits_four(monkeypatch, discord, booted_world):
     host = make_pc(name="Plaguehost6", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)
     host.max_hit = host.hit = 1000
     victim = make_pc(name="Plaguetarget6", room_vnum=merc.ROOM_VNUM_LIMBO, level=10)
@@ -364,9 +347,7 @@ def test_spread_plague_uses_number_bits_six(monkeypatch, booted_world):
 
     def guarded(a, b):
         if (a, b) == (0, 5):
-            raise AssertionError(
-                "spread_plague must roll via number_bits(6), not number_range(0, 5)"
-            )
+            raise AssertionError("spread_plague must roll via number_bits(6), not number_range(0, 5)")
         return real_range(a, b)
 
     pin_range(monkeypatch, guarded)
@@ -398,9 +379,7 @@ def test_do_kick_number_percent_uses_the_full_1_100_range(monkeypatch, booted_wo
 
     try:
         run(ch, "kick")
-        assert victim.hit == 1000, (
-            "skill(100) > roll must be False once the roll can reach 100"
-        )
+        assert victim.hit == 1000, "skill(100) > roll must be False once the roll can reach 100"
     finally:
         fight.stop_fighting(ch, True)
         _gone(ch)
@@ -426,9 +405,7 @@ def test_spec_troll_member_counts_every_qualifying_candidate(limbo, monkeypatch)
 
     monkeypatch.setattr(special.game_utils, "number_range", spy_number_range)
     attacked = []
-    monkeypatch.setattr(
-        special.fight, "multi_hit", lambda ch, victim, dt: attacked.append(victim)
-    )
+    monkeypatch.setattr(special.fight, "multi_hit", lambda ch, victim, dt: attacked.append(victim))
 
     try:
         assert special.spec_troll_member(ch) is True
@@ -436,8 +413,7 @@ def test_spec_troll_member_counts_every_qualifying_candidate(limbo, monkeypatch)
         assert attacked == [ogres[-1]]
         # three reservoir rolls, then the 7-message pick (0..6)
         assert calls == [(0, 0), (0, 1), (0, 2), (0, 6)], (
-            "count must increment for every qualifying candidate, not "
-            "only the ones the roll happens to pick"
+            "count must increment for every qualifying candidate, not only the ones the roll happens to pick"
         )
     finally:
         _gone(ch)
@@ -469,8 +445,7 @@ def test_spec_patrolman_counts_every_qualifying_candidate(limbo, monkeypatch):
         # a qualifying candidate (vch.fighting is not None for each), so
         # 6 candidates total.
         assert calls == [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5)], (
-            "count must increment for every qualifying candidate, not "
-            "only the ones the roll happens to pick"
+            "count must increment for every qualifying candidate, not only the ones the roll happens to pick"
         )
     finally:
         for a in fighters:
@@ -487,9 +462,7 @@ def test_spec_patrolman_counts_every_qualifying_candidate(limbo, monkeypatch):
 # --- 10. do_pose used a "band" formula that didn't match stock at all --------
 
 
-def test_do_pose_uses_min_level_and_pose_table_size_minus_one(
-    monkeypatch, booted_world
-):
+def test_do_pose_uses_min_level_and_pose_table_size_minus_one(monkeypatch, booted_world):
     registered = interp.cmd_table["pose"]
     poses = [seen for seen, _others in const.guild_table["mage"].poses]
 
@@ -661,8 +634,7 @@ def test_move_char_keeps_move_points_as_int(booted_world):
     try:
         run(pc, "south")
         assert isinstance(pc.move, int), (
-            "movement_loss average must floor-divide to an int, not a "
-            "Python float from `/`"
+            "movement_loss average must floor-divide to an int, not a Python float from `/`"
         )
     finally:
         _gone(pc)
@@ -718,8 +690,7 @@ def test_do_berserk_hp_percent_truncates_toward_zero(monkeypatch, booted_world):
     try:
         run(ch, "berserk")
         assert "nothing happens" in "".join(ch.captured).lower(), (
-            "chance must be 35 (fixed), not 36 (buggy floor), so roll=35 "
-            "must fail (35 < 35 is False)"
+            "chance must be 35 (fixed), not 36 (buggy floor), so roll=35 must fail (35 < 35 is False)"
         )
     finally:
         _gone(ch)

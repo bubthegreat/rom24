@@ -29,7 +29,9 @@ def spell_demonfire(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     # RT replacement demonfire spell */
     if not ch.is_npc() and not ch.is_evil():
         victim = ch
@@ -57,6 +59,8 @@ def spell_demonfire(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_NEGATIVE, True)
-    cast("SpellFun", const.skill_table["curse"].spell_fun)(  # SpellFun: curse is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+    cast(
+        "SpellFun", const.skill_table["curse"].spell_fun
+    )(  # SpellFun: curse is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
         "curse", game_utils.c_div(3 * level, 4), ch, victim, merc.TARGET_CHAR
     )

@@ -87,7 +87,11 @@ def test_a_locked_door_nothing_opens_is_an_error():
     """No key, no pick (key -1, or pickproof) and no pass door (nopass)."""
     found = world()
     found["rooms"][1]["exits"]["north"] = {"to": 2, "key": -1, "flags": ["isdoor", "closed", "locked", "nopass"]}
-    found["rooms"][2]["exits"]["south"] = {"to": 1, "key": 0, "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]}
+    found["rooms"][2]["exits"]["south"] = {
+        "to": 1,
+        "key": 0,
+        "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"],
+    }
     assert keys(audit_world.audit(found).errors) == [
         "locked door with no key: 1 north",
         "locked door with no key: 2 south",

@@ -5,6 +5,7 @@ ROM skips a mob when its area is empty, unless the mob is ACT_UPDATE_ALWAYS:
     if (ch->in_room->area->empty && !IS_SET(ch->act, ACT_UPDATE_ALWAYS))
         continue;
 """
+
 import pytest
 from helpers import _room, spawn_mob
 

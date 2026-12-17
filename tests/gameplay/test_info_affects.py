@@ -9,6 +9,7 @@ Stock also gates the "modifies LOC by MOD for N hours" detail behind
 ``ch->level >= 20`` -- including the duration, which the port printed
 unconditionally.
 """
+
 from helpers import make_pc, run
 
 from rom24 import handler_game, merc

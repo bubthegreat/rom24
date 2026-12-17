@@ -33,11 +33,7 @@ def do_exits(ctx: api.CommandCtx) -> None:
         # only: PLR_OMNI is ACT_GAIN's bit).
         if pexit and (
             (not ch.is_npc() and ch.act & PlrFlag.OMNI)
-            or (
-                pexit.to_room
-                and ch.can_see_room(pexit.to_room)
-                and not pexit.exit_info & ExitFlag.CLOSED
-            )
+            or (pexit.to_room and ch.can_see_room(pexit.to_room) and not pexit.exit_info & ExitFlag.CLOSED)
         ):
             found = True
             if pexit.is_broken:
@@ -48,7 +44,9 @@ def do_exits(ctx: api.CommandCtx) -> None:
                 if not fAuto:
                     buf += "\n"
                 continue
-            pto_room = instance.rooms[cast("int", pexit.to_room)]  # an exit that is not broken leads to a room (Exit.__init__ marks it broken when its vnum has none)
+            pto_room = instance.rooms[
+                cast("int", pexit.to_room)
+            ]  # an exit that is not broken leads to a room (Exit.__init__ marks it broken when its vnum has none)
             if fAuto:
                 if pexit.exit_info & ExitFlag.CLOSED:
                     buf += " [[%s]]" % (merc.dir_name[door])

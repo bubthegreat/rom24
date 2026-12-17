@@ -20,7 +20,13 @@ if TYPE_CHECKING:
 # The commands that KBK stops before they look at their words or at another
 # (act_comm.c 1197-1219, 1301-1319, 1418-1430, 2397-2409).
 _STOPPED_FIRST = {
-    "reply": "reply", "yell": "yell", "emote": "emote", ",": "emote", "pmote": "pmote", "gtell": "gtell", ";": "gtell",
+    "reply": "reply",
+    "yell": "yell",
+    "emote": "emote",
+    ",": "emote",
+    "pmote": "pmote",
+    "gtell": "gtell",
+    ";": "gtell",
 }
 # What one hears to be in capitals, from one who is deafened (upstring).
 _SHOUTED = ("tell", "reply", "yell", "gtell", "cb")

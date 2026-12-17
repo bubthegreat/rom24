@@ -36,14 +36,10 @@ def spell_poison(ctx: api.SpellCtx) -> None:
 
         if obj.item_type == merc.ITEM_FOOD or obj.item_type == merc.ITEM_DRINK_CON:
             if obj.extra_flags & ExtraFlag.BLESS or obj.extra_flags & ExtraFlag.BURN_PROOF:
-                handler_game.act(
-                    "Your spell fails to corrupt $p.", ch, obj, None, merc.TO_CHAR
-                )
+                handler_game.act("Your spell fails to corrupt $p.", ch, obj, None, merc.TO_CHAR)
                 return
             obj.value[3] = 1
-            handler_game.act(
-                "$p is infused with poisonous vapors.", ch, obj, None, merc.TO_ALL
-            )
+            handler_game.act("$p is infused with poisonous vapors.", ch, obj, None, merc.TO_ALL)
             return
         if obj.item_type == merc.ITEM_WEAPON:
             # Stock magic.c spell_poison (3810-3826) tests IS_WEAPON_STAT, the
@@ -60,14 +56,10 @@ def spell_poison(ctx: api.SpellCtx) -> None:
                 or obj.extra_flags & ExtraFlag.BLESS
                 or obj.extra_flags & ExtraFlag.BURN_PROOF
             ):
-                handler_game.act(
-                    "You can't seem to envenom $p.", ch, obj, None, merc.TO_CHAR
-                )
+                handler_game.act("You can't seem to envenom $p.", ch, obj, None, merc.TO_CHAR)
                 return
             if obj.weapon_flags & WeaponFlag.POISON:
-                handler_game.act(
-                    "$p is already envenomed.", ch, obj, None, merc.TO_CHAR
-                )
+                handler_game.act("$p is already envenomed.", ch, obj, None, merc.TO_CHAR)
                 return
             af = handler_game.AFFECT_DATA()
             af.where = merc.TO_WEAPON
@@ -78,18 +70,24 @@ def spell_poison(ctx: api.SpellCtx) -> None:
             af.modifier = 0
             af.bitvector = WeaponFlag.POISON
             ctx.put_affect(obj, af)
-            handler_game.act(
-                "$p is coated with deadly venom.", ch, obj, None, merc.TO_ALL
-            )
+            handler_game.act("$p is coated with deadly venom.", ch, obj, None, merc.TO_ALL)
             return
         handler_game.act("You can't poison $p.", ch, obj, None, merc.TO_CHAR)
         return
 
-    if cast("Living", victim).race.shrugs_off(cast("Living", victim), sn):  # Living: the TARGET_ITEM branch above returned
+    if cast("Living", victim).race.shrugs_off(
+        cast("Living", victim), sn
+    ):  # Living: the TARGET_ITEM branch above returned
         return
-    if handler_magic.saves_spell(level, cast("Living", victim), merc.DAM_POISON):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
+    if handler_magic.saves_spell(
+        level, cast("Living", victim), merc.DAM_POISON
+    ):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         handler_game.act(
-            "$n turns slightly green, but it passes.", cast("Living", victim), None, None, merc.TO_ROOM  # Living: as above
+            "$n turns slightly green, but it passes.",
+            cast("Living", victim),
+            None,
+            None,
+            merc.TO_ROOM,  # Living: as above
         )
         cast("Living", victim).send("You feel momentarily ill, but it passes.\n")  # Living: as above
         return

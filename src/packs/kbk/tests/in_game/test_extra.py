@@ -164,7 +164,9 @@ def blows(monkeypatch):
     monkeypatch.setattr(k, "one_hit", lambda ch, v, dt: seen.append(("one", dt)))
     monkeypatch.setattr(k, "damage", lambda ch, v, dam, dt, dtype, show=True: seen.append(("dam", dam, dt)) or True)
     monkeypatch.setattr(
-        k, "damage_new", lambda ch, v, dam, dt, dtype, show, bl, add, mult, noun: seen.append(("new", dam, noun)) or True
+        k,
+        "damage_new",
+        lambda ch, v, dam, dt, dtype, show, bl, add, mult, noun: seen.append(("new", dam, noun)) or True,
     )
     monkeypatch.setattr(k, "multi_hit", lambda ch, v, dt: seen.append(("round", ch.name)))
     return seen
@@ -525,7 +527,8 @@ def test_stance_wolf_and_none(players, said):
     assert run(ch, "stance none") == "You aren't in a combat stance!\n"
     assert "You drop into the Wolf stance." in run(ch, "stance wolf")
     assert [(paf.location, paf.modifier, paf.duration) for paf in ch.affected] == [
-        (kstate().APPLY_ENHANCED_MOD, 5, -1), (kstate().APPLY_ATTACK_MOD, 1, -1)
+        (kstate().APPLY_ENHANCED_MOD, 5, -1),
+        (kstate().APPLY_ATTACK_MOD, 1, -1),
     ]
     assert kstate().affect(ch.affected[0]).name == "wolf stance"
     assert run(ch, "stance hawk") == "You are already in a combat stance!\n"

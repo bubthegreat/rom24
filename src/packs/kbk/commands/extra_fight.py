@@ -85,13 +85,20 @@ def do_gouge(ctx: api.CommandCtx) -> None:
         handler_game.act("$N appears to be blinded.", ch, None, victim, merc.TO_NOTVICT)
         victim.affect_add(
             handler.init_affect(
-                "gouge", ch.level, 2, location=merc.APPLY_HITROLL, modifier=-10, bitvector=AffectFlag.BLIND,
+                "gouge",
+                ch.level,
+                2,
+                location=merc.APPLY_HITROLL,
+                modifier=-10,
+                bitvector=AffectFlag.BLIND,
                 aftype=state.AFT_SKILL,
             )
         )
         damage_mult = 110 if state.weapon_stat(obj, "sharp") else 100
         state.improve(ch, "gouge", True, 1)
-        kfight.one_hit_new(ch, victim, "gouge", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, damage_mult, None)
+        kfight.one_hit_new(
+            ch, victim, "gouge", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, damage_mult, None
+        )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
     else:
         state.improve(ch, "gouge", False, 1)
@@ -131,7 +138,9 @@ def do_stab(ctx: api.CommandCtx) -> None:
         handler_game.act("$n unleashes with a viscious stab on $N.", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "stab", True, 1)
         mult = 140 if state.weapon_stat(obj, "sharp") else 120
-        kfight.one_hit_new(ch, victim, "stab", kfight.HIT_SPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, mult, None)
+        kfight.one_hit_new(
+            ch, victim, "stab", kfight.HIT_SPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, mult, None
+        )
     else:
         state.improve(ch, "stab", False, 1)
         kfight.damage(ch, victim, 0, "stab", merc.DAM_NONE, True)
@@ -175,7 +184,9 @@ def do_knife(ctx: api.CommandCtx) -> None:
         else:
             helpers.myell(victim, "Help! %s knifed me!" % name)
     if game_utils.number_percent() < state.skill(ch, "knife"):
-        kfight.one_hit_new(ch, victim, "knife", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, 125, None)
+        kfight.one_hit_new(
+            ch, victim, "knife", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, 125, None
+        )
         state.improve(ch, "knife", True, 1)
     else:
         kfight.damage(ch, victim, 0, "knife", merc.DAM_NONE, True)
@@ -219,14 +230,22 @@ def do_bobbit(ctx: api.CommandCtx) -> None:
         ch.send("But that isn't a guy!\n")
         return
     handler_game.act(
-        "$n slowly lowers $N's pants, whips out two glinting daggers, and slashes madly!", ch, None, victim, merc.TO_NOTVICT
+        "$n slowly lowers $N's pants, whips out two glinting daggers, and slashes madly!",
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
     )
     handler_game.act("You feel your pants being lowered. Curious.", ch, None, victim, merc.TO_VICT)
     handler_game.act(
         "You slower lower $N's pants, brandish two glinting daggers, and slash madly!", ch, None, victim, merc.TO_CHAR
     )
-    what = ("severing my private parts", "slicing off my genitalia", "chopping off my organs of generation",
-            "chopping off my reproductive organs")[game_utils.number_range(0, 3)]
+    what = (
+        "severing my private parts",
+        "slicing off my genitalia",
+        "chopping off my organs of generation",
+        "chopping off my reproductive organs",
+    )[game_utils.number_range(0, 3)]
     handler_game.act("You shriek in pure horror!", victim, None, None, merc.TO_CHAR)
     handler_game.act("$n shrieks in pure horror!", victim, None, None, merc.TO_ROOM)
     helpers.myell(victim, "Help! %s is %s!" % (state_checks.PERS(ch, victim), what))
@@ -236,7 +255,12 @@ def do_bobbit(ctx: api.CommandCtx) -> None:
     duration = game_utils.c_div(ch.level, 5)
     for location, modifier in ((merc.APPLY_DEX, -15), (merc.APPLY_SEX, 2)):
         paf = handler.init_affect(
-            "bobbit", ch.level, duration, location=location, modifier=modifier, aftype=state.AFT_SKILL,
+            "bobbit",
+            ch.level,
+            duration,
+            location=location,
+            modifier=modifier,
+            aftype=state.AFT_SKILL,
         )
         state.affect(paf).owner_name = state.original_name(ch)
         victim.affect_add(paf)
@@ -332,7 +356,9 @@ def do_flurry(ctx: api.CommandCtx) -> None:
         state.improve(ch, "flurry", False, 2)
         state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
         return
-    numhits = next((hits for over, hits in ((175, 7), (160, 6), (145, 5), (130, 4), (115, 3)) if chance + skill > over), 2)
+    numhits = next(
+        (hits for over, hits in ((175, 7), (160, 6), (145, 5), (130, 4), (115, 3)) if chance + skill > over), 2
+    )
     handler_game.act("You begin a wild flurry of attacks!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n begins a wild flurry of attacks!", ch, None, None, merc.TO_ROOM)
     for _hit in range(numhits):
@@ -342,10 +368,25 @@ def do_flurry(ctx: api.CommandCtx) -> None:
             kfight.damage(ch, victim, 0, "flurry", merc.DAM_NONE, True)
             continue
         if game_utils.number_percent() > skill - 30:
-            handler_game.act("$N partially blocks $n's attack, but $e still gets through.", ch, None, victim, merc.TO_NOTVICT)
-            handler_game.act("You partially block $n's attack, but $e still gets through.", ch, None, victim, merc.TO_VICT)
-            handler_game.act("$N partially blocks your attack, but you still get through.", ch, None, victim, merc.TO_CHAR)
-        kfight.one_hit_new(ch, victim, "flurry", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, kfight.HIT_NOMULT, None)
+            handler_game.act(
+                "$N partially blocks $n's attack, but $e still gets through.", ch, None, victim, merc.TO_NOTVICT
+            )
+            handler_game.act(
+                "You partially block $n's attack, but $e still gets through.", ch, None, victim, merc.TO_VICT
+            )
+            handler_game.act(
+                "$N partially blocks your attack, but you still get through.", ch, None, victim, merc.TO_CHAR
+            )
+        kfight.one_hit_new(
+            ch,
+            victim,
+            "flurry",
+            kfight.HIT_NOSPECIALS,
+            kfight.HIT_UNBLOCKABLE,
+            kfight.HIT_NOADD,
+            kfight.HIT_NOMULT,
+            None,
+        )
     state.improve(ch, "flurry", True, 1)
     ch.move -= 25 * numhits
     lag = 3 if numhits < 3 else 4 if numhits < 6 else 5
@@ -384,7 +425,9 @@ def do_drum(ctx: api.CommandCtx) -> None:
         if game_utils.number_percent() > 85:
             kfight.damage(ch, victim, 0, "drum", merc.DAM_NONE, True)
             continue
-        kfight.one_hit_new(ch, victim, "drum", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, 110, None)
+        kfight.one_hit_new(
+            ch, victim, "drum", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, 110, None
+        )
     kfight.one_hit_new(ch, victim, "drum", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, 150, None)
     state.improve(ch, "drum", True, 1)
     state_checks.WAIT_STATE(ch, 3 * merc.PULSE_VIOLENCE)
@@ -423,15 +466,24 @@ def do_decapitate(ctx: api.CommandCtx) -> None:
         return
     handler_game.act(
         "$n whirls $s axes impressively with $s hands, and brings their blades together at $N's neck!",
-        ch, None, victim, merc.TO_NOTVICT,
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
     )
     handler_game.act(
         "$n whirls $s axes impressively with $s hands, and brings their blades together at your neck!",
-        ch, None, victim, merc.TO_VICT,
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
     )
     handler_game.act(
         "You whirl your axes impressively with your hands, and bring their blades together at $N's neck!",
-        ch, None, victim, merc.TO_CHAR,
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
     )
     chance = game_utils.number_percent()
     skill = state.skill(ch, "decapitate")
@@ -470,7 +522,9 @@ def do_decapitate(ctx: api.CommandCtx) -> None:
     handler_game.act("$n +++ DECAPITATES +++ you!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You +++ DECAPITATE +++ $N!", ch, None, victim, merc.TO_CHAR)
     victim.affect_add(handler.init_affect("decapitate", ch.level, 1, aftype=state.AFT_SKILL))
-    handler_game.act("You see the world from a new perspective as your head hits the ground.", victim, None, None, merc.TO_CHAR)
+    handler_game.act(
+        "You see the world from a new perspective as your head hits the ground.", victim, None, None, merc.TO_CHAR
+    )
     api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)  # KBK raw_kill: KBK's death, no experience
     state.improve(ch, "decapitate", True, 3)
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
@@ -507,22 +561,42 @@ def do_weaponbreak(ctx: api.CommandCtx) -> None:
     chance -= wield.level
     if ch.level == 60:
         chance = 1000
-    if (wield.extra_flags & (state.flag(ExtraFlag, "fixed") | state.flag(ExtraFlag, "no_disarm"))) and ch.trust != merc.MAX_LEVEL:
+    if (
+        wield.extra_flags & (state.flag(ExtraFlag, "fixed") | state.flag(ExtraFlag, "no_disarm"))
+    ) and ch.trust != merc.MAX_LEVEL:
         handler_game.act(
-            "$n attempts to shatter $N's weapon with $s axe, but it's far too powerful for that.", ch, None, victim, merc.TO_NOTVICT
+            "$n attempts to shatter $N's weapon with $s axe, but it's far too powerful for that.",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
         )
         handler_game.act(
-            "$n attempts to shatter your weapon with $s axe, but it's far too powerful for that.", ch, None, victim, merc.TO_VICT
+            "$n attempts to shatter your weapon with $s axe, but it's far too powerful for that.",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
         )
         handler_game.act(
-            "You attempt to shatter $N's weapon with your axe, but it's far too powerful for that.", ch, None, victim, merc.TO_CHAR
+            "You attempt to shatter $N's weapon with your axe, but it's far too powerful for that.",
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
         )
         state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
         return
     if game_utils.number_percent() > chance:
-        handler_game.act("$n attempts to shatter $N's weapon with $S axe, but it holds firm.", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("$n attempts to shatter your weapon with $S axe, but it holds firm.", ch, None, victim, merc.TO_VICT)
-        handler_game.act("You attempt to shatter $N's weapon with your axe, but it holds firm.", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "$n attempts to shatter $N's weapon with $S axe, but it holds firm.", ch, None, victim, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "$n attempts to shatter your weapon with $S axe, but it holds firm.", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "You attempt to shatter $N's weapon with your axe, but it holds firm.", ch, None, victim, merc.TO_CHAR
+        )
         state.improve(ch, "weaponbreaker", False, 1)
         state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
         kfight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
@@ -572,11 +646,17 @@ def do_boneshatter(ctx: api.CommandCtx) -> None:
         for location in (merc.APPLY_DEX, merc.APPLY_STR):
             victim.affect_add(
                 handler.init_affect(
-                    "boneshatter", ch.level, game_utils.c_div(ch.level, 5), location=location, modifier=modifier,
+                    "boneshatter",
+                    ch.level,
+                    game_utils.c_div(ch.level, 5),
+                    location=location,
+                    modifier=modifier,
                     aftype=state.AFT_SKILL,
                 )
             )
-        kfight.one_hit_new(ch, victim, "boneshatter", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, 175, None)
+        kfight.one_hit_new(
+            ch, victim, "boneshatter", kfight.HIT_NOSPECIALS, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD, 175, None
+        )
         state.improve(ch, "boneshatter", True, 1)
     else:
         kfight.damage(ch, victim, 0, "boneshatter", merc.DAM_NONE, True)
@@ -770,7 +850,9 @@ def do_siton(ctx: api.CommandCtx) -> None:
     handler_game.act("$n shrieks, waddles furiously, and leaps forward!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n shrieks, waddles furiously, and leaps forward!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You shriek, waddle furiously, and leap foward!", ch, None, victim, merc.TO_CHAR)
-    handler_game.act("$N's eyes widen in pure terror as $n's shadow descends apon $M.", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act(
+        "$N's eyes widen in pure terror as $n's shadow descends apon $M.", ch, None, victim, merc.TO_NOTVICT
+    )
     handler_game.act("Your eyes widen in pure terror as $n's shadow descends apon you!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$N's eyes widen in pure terror as your shadow descends apon $M.", ch, None, victim, merc.TO_CHAR)
     if not ch.is_npc() and not victim.is_npc() and (victim.fighting is None or ch.fighting is None):
@@ -781,13 +863,25 @@ def do_siton(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() > chance:
         dam += 100
         handler_game.act(
-            "Seizing upon $N's weakness, $n sits on the head of $N and releases a spurt of methane!", ch, None, victim, merc.TO_NOTVICT
+            "Seizing upon $N's weakness, $n sits on the head of $N and releases a spurt of methane!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
         )
         handler_game.act(
-            "Seizing upon your weakness, $n sits on your head and releases a spurt of methane!", ch, None, victim, merc.TO_VICT
+            "Seizing upon your weakness, $n sits on your head and releases a spurt of methane!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
         )
         handler_game.act(
-            "Seizing upon $N's weakness, you sit on $S head and release a spurt of methane!", ch, None, victim, merc.TO_CHAR
+            "Seizing upon $N's weakness, you sit on $S head and release a spurt of methane!",
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
         )
         if not ch.is_npc() and not victim.is_npc():
             helpers.myell(victim, "Help! %s is farting on me!" % state_checks.PERS(ch, victim))
@@ -962,14 +1056,28 @@ def _divine_shield(ch: Living, victim: Living, chance: int) -> None:
         handler_game.act("Your divine shield strikes $N with unnatural force!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n's divine shield strikes you with unnatural force!", ch, None, victim, merc.TO_VICT)
         handler_game.act("$n's divine shield strikes $N with unnatural force!", ch, None, victim, merc.TO_NOTVICT)
-        times = next(times for below, times in ((40, 3), (60, 4), (75, 6), (85, 8), (94, 10), (101, 12)) if purity < below)
+        times = next(
+            times for below, times in ((40, 3), (60, 4), (75, 6), (85, 8), (94, 10), (101, 12)) if purity < below
+        )
         kfight.damage(ch, victim, _bash_dam(ch, chance) * times, "shieldbash", merc.DAM_BASH, True)
     elif ch.is_affected("shield of redemption"):
-        handler_game.act("The surface of $n's divine shield jolts you as he slams into your body!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("The surface of your divine shield jolts $N as you slam into him!", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "The surface of $n's divine shield jolts you as he slams into your body!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "The surface of your divine shield jolts $N as you slam into him!", ch, None, victim, merc.TO_CHAR
+        )
         kfight.damage_new(
-            ch, victim, state.damroll(ch), merc.TYPE_UNDEFINED, merc.DAM_HOLY, True, kfight.HIT_UNBLOCKABLE,
-            kfight.HIT_NOADD, kfight.HIT_NOMULT, "strike of redemption",
+            ch,
+            victim,
+            state.damroll(ch),
+            merc.TYPE_UNDEFINED,
+            merc.DAM_HOLY,
+            True,
+            kfight.HIT_UNBLOCKABLE,
+            kfight.HIT_NOADD,
+            kfight.HIT_NOMULT,
+            "strike of redemption",
         )
     elif ch.is_affected("shield of justice"):
         kfight.damage(ch, victim, _bash_dam(ch, chance) * 4, "shieldbash", merc.DAM_BASH, True)
@@ -978,12 +1086,38 @@ def _divine_shield(ch: Living, victim: Living, chance: int) -> None:
     elif ch.is_affected("shield of truth"):
         sap = int(state.damroll(ch) * 0.75)
         handler_game.act("Your god senses the proximity of $N through your shield!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("The shield's energy reaches out and saps $N's health, using it to fuel your own!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("The energy surrounding $n's divine shield reaches out and saps your health!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("The energy surrounding $n's divine shield reaches out and saps $N's health!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "The shield's energy reaches out and saps $N's health, using it to fuel your own!",
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
+        )
+        handler_game.act(
+            "The energy surrounding $n's divine shield reaches out and saps your health!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
+        handler_game.act(
+            "The energy surrounding $n's divine shield reaches out and saps $N's health!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         kfight.damage_new(
-            ch, victim, sap, merc.TYPE_UNDEFINED, merc.DAM_HOLY, True, kfight.HIT_UNBLOCKABLE, kfight.HIT_NOADD,
-            kfight.HIT_NOMULT, "strike of truth",
+            ch,
+            victim,
+            sap,
+            merc.TYPE_UNDEFINED,
+            merc.DAM_HOLY,
+            True,
+            kfight.HIT_UNBLOCKABLE,
+            kfight.HIT_NOADD,
+            kfight.HIT_NOMULT,
+            "strike of truth",
         )
         handler_game.act("$n absorbs your lost health!", ch, None, victim, merc.TO_VICT)
         ch.hit = min(ch.hit + sap, ch.max_hit)
@@ -995,24 +1129,43 @@ def _justice(ch: Living, victim: Living, weapon: Items) -> None:
     """KBK extra.c 3288-3316: the shield of justice catches the weapon; a
     second weapon then goes to the main hand."""
     state = _kbk()[0]
-    if weapon.extra_flags & (ExtraFlag.NO_REMOVE | state.flag(ExtraFlag, "no_disarm")) or victim.is_affected("spiderhands"):
-        handler_game.act("The surface of your shield catches $N's weapon, but you can't pry it away!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("The surface of $n's shield catches your weapon, but he can't pry it away!", ch, None, victim, merc.TO_VICT)
+    if weapon.extra_flags & (ExtraFlag.NO_REMOVE | state.flag(ExtraFlag, "no_disarm")) or victim.is_affected(
+        "spiderhands"
+    ):
         handler_game.act(
-            "The surface of $n's shield catches $N's weapon, but he can't pry it away!", ch, None, victim, merc.TO_NOTVICT
+            "The surface of your shield catches $N's weapon, but you can't pry it away!", ch, None, victim, merc.TO_CHAR
+        )
+        handler_game.act(
+            "The surface of $n's shield catches your weapon, but he can't pry it away!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "The surface of $n's shield catches $N's weapon, but he can't pry it away!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
         )
         return
     handler_game.act(
         "The surface of your shield catches $N's weapon and you pry it away from him, hurling it to the ground!",
-        ch, None, victim, merc.TO_CHAR,
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
     )
     handler_game.act(
         "The surface of $n's shield catches your weapon and he rips it from your grip, throwing it to the ground!",
-        ch, None, victim, merc.TO_VICT,
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
     )
     handler_game.act(
         "The surface of $n's shield catches $N's weapon and he rips it from $N's grip, throwing it to the ground!",
-        ch, None, victim, merc.TO_NOTVICT,
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
     )
     victim.get(weapon)
     cast("Room", victim.in_room).put(weapon)  # Room: one who is bashed stands somewhere

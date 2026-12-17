@@ -7,6 +7,7 @@ from rom24 import api, game_utils, merc
 
 logger = logging.getLogger(__name__)
 
+
 # Stock keeps the setting minus 2 in ch.lines (room for the "[Hit Return to
 # continue]" line and the prompt); comm.page_to_char pages by ch.lines.
 def do_scroll(ctx: api.CommandCtx) -> None:

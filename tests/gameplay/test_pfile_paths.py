@@ -8,6 +8,7 @@ nanny.check_parse_name (isalpha, 2-12 chars), so this path cannot be
 reached yet. This is defense in depth against a future caller with an
 unchecked name deleting outside PLAYER_DIR.
 """
+
 import os
 import shutil
 
@@ -17,9 +18,7 @@ from helpers import make_pc, run, spawn_item
 from rom24 import handler_pc, settings
 
 
-@pytest.mark.parametrize(
-    "bad", ["../evil", "a/../../x", "/abs", "..", "b/Bub", "", None]
-)
+@pytest.mark.parametrize("bad", ["../evil", "a/../../x", "/abs", "..", "b/Bub", "", None])
 def test_pfile_dir_refuses_names_that_escape_player_dir(bad):
     with pytest.raises(ValueError):
         handler_pc.pfile_dir(bad)
@@ -27,9 +26,7 @@ def test_pfile_dir_refuses_names_that_escape_player_dir(bad):
 
 def test_pfile_dir_accepts_a_normal_name():
     path = handler_pc.pfile_dir("Bub")
-    assert os.path.realpath(path).startswith(
-        os.path.realpath(settings.PLAYER_DIR) + os.sep
-    )
+    assert os.path.realpath(path).startswith(os.path.realpath(settings.PLAYER_DIR) + os.sep)
 
 
 def test_do_delete_skips_rmtree_when_pfile_dir_refuses_the_path(booted_world, monkeypatch, discord):

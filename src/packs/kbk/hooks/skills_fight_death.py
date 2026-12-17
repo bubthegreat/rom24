@@ -108,7 +108,9 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     state = api.pack_module("kbk/lib/state.py")
     pc = cast("Pc", victim)
     held = state.char(pc)
-    killer = cast("Living", api.pack_module("kbk/lib/sys_fight.py").killer_of(killer))  # a charmie's master, a phantom's owner
+    killer = cast(
+        "Living", api.pack_module("kbk/lib/sys_fight.py").killer_of(killer)
+    )  # a charmie's master, a phantom's owner
     pc.hit = c_div(pc.perm_hit, 2)
     pc.mana = c_div(pc.perm_mana, 2)
     pc.move = c_div(pc.perm_move, 2)
@@ -123,7 +125,12 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     if pc.in_room is not None:
         state.move(pc, state.recall_room(pc) or state.room(merc.ROOM_VNUM_TEMPLE))
     spirit = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="infravision", duration=20, location=0, modifier=0, level=pc.level,
+        where=merc.TO_AFFECTS,
+        type="infravision",
+        duration=20,
+        location=0,
+        modifier=0,
+        level=pc.level,
         bitvector=AffectFlag.INFRARED | AffectFlag.PASS_DOOR | AffectFlag.FLYING,
     )
     state.affect(spirit).aftype = state.AFT_SKILL
@@ -132,10 +139,16 @@ def back_at_recall(victim: Living, killer: Living) -> None:
     pc.affect_add(spirit)
     if not pc.is_affected("quest guard") and killer.is_pc:
         handler_game.act(
-            "As $N collapses, you find yourself holding %d quest credits!" % QUEST_CREDITS_PER_PK, killer, None, pc, merc.TO_CHAR
+            "As $N collapses, you find yourself holding %d quest credits!" % QUEST_CREDITS_PER_PK,
+            killer,
+            None,
+            pc,
+            merc.TO_CHAR,
         )
         api.pack_module("kbk/lib/sys_update.py").gain_quest_credits(killer, QUEST_CREDITS_PER_PK)
-        guard = handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="quest guard", duration=30, location=0, modifier=0, level=pc.level)
+        guard = handler_game.AFFECT_DATA(
+            where=merc.TO_AFFECTS, type="quest guard", duration=30, location=0, modifier=0, level=pc.level
+        )
         state.affect(guard).aftype = state.AFT_SKILL
         state.affect(guard).name = "quest guard"
         state.affect(guard).affect_list_msg = "cannot be harvested for quest credits"

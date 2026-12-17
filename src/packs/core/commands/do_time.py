@@ -37,6 +37,7 @@ month_name = [
     "the Great Evil",
 ]
 
+
 def do_time(ctx: api.CommandCtx) -> None:
     """Stock act_info.c do_time: show the game hour, day and month, the server start time and the system time."""
     ch = ctx.ch
@@ -56,9 +57,7 @@ def do_time(ctx: api.CommandCtx) -> None:
     ch.send(
         "It is %d o'clock %s, Day of %s, %d%s the Month of %s.\n"
         % (
-            12
-            if (handler_game.time_info.hour % 12 == 0)
-            else handler_game.time_info.hour % 12,
+            12 if (handler_game.time_info.hour % 12 == 0) else handler_game.time_info.hour % 12,
             "pm" if handler_game.time_info.hour >= 12 else "am",
             day_name[day % 7],
             day,

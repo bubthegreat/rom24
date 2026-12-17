@@ -17,7 +17,13 @@ SWORD, VAGABOND, TEMPLE = 3022, 3063, 3001
 
 def _paf(where, bit, location=merc.APPLY_NONE, modifier=0):
     return handler_game.AFFECT_DATA(
-        where=where, type=-1, level=20, duration=-1, location=location, modifier=modifier, bitvector=bit,
+        where=where,
+        type=-1,
+        level=20,
+        duration=-1,
+        location=location,
+        modifier=modifier,
+        bitvector=bit,
     )
 
 
@@ -46,9 +52,14 @@ def test_wield_tells_the_flags_of_the_index_affects(players, monkeypatch):
     ch.learned["sword"] = 90
     sword = spawn_item(SWORD, ch)
     template = instance.item_templates[SWORD]
-    monkeypatch.setattr(template, "affected", [
-        _paf(merc.TO_AFFECTS, AffectFlag.SANCTUARY), _paf(merc.TO_RESIST, ImmFlag.FIRE | ImmFlag.COLD),
-    ])
+    monkeypatch.setattr(
+        template,
+        "affected",
+        [
+            _paf(merc.TO_AFFECTS, AffectFlag.SANCTUARY),
+            _paf(merc.TO_RESIST, ImmFlag.FIRE | ImmFlag.COLD),
+        ],
+    )
     text = run(ch, "wield sword")
     name = sword.short_descr
     assert text == (

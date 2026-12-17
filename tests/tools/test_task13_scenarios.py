@@ -58,9 +58,7 @@ def _stock_spells():
     src = CONST_C.read_text(encoding="latin-1")
     start = src.index("skill_table	[MAX_SKILL]")
     body = src[start : src.index("\n};", start)]
-    entry = re.compile(
-        r'\{\s*"([^"]*)",\s*\{([^}]*)\},\s*\{[^}]*\},\s*(\w+),\s*(\w+),'
-    )
+    entry = re.compile(r'\{\s*"([^"]*)",\s*\{([^}]*)\},\s*\{[^}]*\},\s*(\w+),\s*(\w+),')
     out = []
     for name, levels, fun, target in entry.findall(body):
         if fun in ("0", "spell_null"):
@@ -82,8 +80,7 @@ def test_the_skill_levels_are_stocks():
     start = src.index("skill_table	[MAX_SKILL]")
     body = src[start : src.index("\n};", start)]
     levels = {
-        name: tuple(int(x) for x in lv.split(","))
-        for name, lv in re.findall(r'\{\s*"([^"]*)",\s*\{([^}]*)\}', body)
+        name: tuple(int(x) for x in lv.split(",")) for name, lv in re.findall(r'\{\s*"([^"]*)",\s*\{([^}]*)\}', body)
     }
     for name, thief, warrior in skills.SKILLS:
         assert (thief, warrior) == levels[name][2:4], name
@@ -143,7 +140,9 @@ def test_blocks_with_a_setup_seed_it_on_its_own():
     recorder = Recorder()
     spells_10.steps(recorder)
     calls = recorder.calls
-    at = calls.index(("cmd", _spells.CLERIC, "cast blindness self"), calls.index(("cmd", _spells.CLERIC, "cast blindness")))
+    at = calls.index(
+        ("cmd", _spells.CLERIC, "cast blindness self"), calls.index(("cmd", _spells.CLERIC, "cast blindness"))
+    )
     assert calls[at - 1][0] == "seed" and calls[at - 2] == ("rng",)
     cure = calls.index(("cmd", _spells.CLERIC, "cast 'cure blindness'"), at)
     assert calls[cure - 1][0] == "seed" and calls[cure - 2] == ("rng",)
@@ -195,9 +194,27 @@ def test_the_skill_sweep_seeds_each_command_and_waits_it_out():
     for level in skills.LEVELS:
         assert ("cmd", skills.IMP, "advance %s %d" % (skills.THIEF, level)) in calls
     lines = {c[2] for c in calls if c[0] == "cmd" and c[1] in (skills.THIEF, skills.WARRIOR)}
-    for line in ("backstab {m}", "bash {m}", "berserk", "dirt {m}", "disarm", "envenom bread", "kick",
-                 "rescue Targo", "trip {m}", "hide", "sneak", "steal gold {m}", "pick box", "look Targo",
-                 "zap {m}", "brandish", "recite scroll cap", "recall", "buy bag"):
+    for line in (
+        "backstab {m}",
+        "bash {m}",
+        "berserk",
+        "dirt {m}",
+        "disarm",
+        "envenom bread",
+        "kick",
+        "rescue Targo",
+        "trip {m}",
+        "hide",
+        "sneak",
+        "steal gold {m}",
+        "pick box",
+        "look Targo",
+        "zap {m}",
+        "brandish",
+        "recite scroll cap",
+        "recall",
+        "buy bag",
+    ):
         assert line.format(m=_spells.MOB_KW) in lines, line
     for i, call in enumerate(calls):
         if call[0] == "cmd" and call[1] in (skills.THIEF, skills.WARRIOR) and calls[i - 1][0] == "seed":
@@ -217,7 +234,7 @@ def test_a_caster_put_to_sleep_wakes_after_the_restore():
     at = calls.index(("cmd", _spells.MAGE, "cast sleep self"))
     rest = calls[at:]
     restore = rest.index(("cmd", _spells.IMP, "restore room"))
-    assert ("cmd", _spells.MAGE, "wake") in rest[restore:restore + 2]
+    assert ("cmd", _spells.MAGE, "wake") in rest[restore : restore + 2]
 
 
 class _Step:
@@ -361,7 +378,9 @@ def test_a_give_up_is_noted_on_the_last_step():
 
     line = "cast 'cure blindness'"
     session = Noted({line: ["Spell failed."]})
-    step = _spells.Sweep(session, 30, 1000).cast(_spells.CLERIC, "cure blindness", _spells.casts("cure blindness", 30)[0])
+    step = _spells.Sweep(session, 30, 1000).cast(
+        _spells.CLERIC, "cure blindness", _spells.casts("cure blindness", 30)[0]
+    )
     assert step.note.startswith("Task 13: GAVE UP after %d tries" % _spells.TRIES)
 
 
@@ -419,9 +438,7 @@ def test_the_tick_section_notes_the_tick_cap():
     _spells.tick_section(_spells.Sweep(session, 30, 1000))
     per_tick = _spells.TICK // _spells.TICK_STEP
     assert len(session.steps) == _spells.TICK_CAP * per_tick
-    assert session.steps[-1].note == "Task 13: the ticks stopped at TICK_CAP without %s." % sorted(
-        _spells.TICK_TEXTS
-    )
+    assert session.steps[-1].note == "Task 13: the ticks stopped at TICK_CAP without %s." % sorted(_spells.TICK_TEXTS)
     assert all(step.note == "" for step in session.steps[:-1])
 
 

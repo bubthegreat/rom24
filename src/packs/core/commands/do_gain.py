@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 def do_gain(ctx: api.CommandCtx) -> None:
     """Stock skills.c do_gain: with a trainer in the room, "list" shows what you can buy; "convert" turns
     10 practices into 1 train; "points" trades 2 trains for 1 less creation point; a name buys that
@@ -38,10 +39,7 @@ def do_gain(ctx: api.CommandCtx) -> None:
         return
     if "list".startswith(arg):
         col = 0
-        ch.send(
-            "%-18s %-5s %-18s %-5s %-18s %-5s\n"
-            % ("group", "cost", "group", "cost", "group", "cost")
-        )
+        ch.send("%-18s %-5s %-18s %-5s %-18s %-5s\n" % ("group", "cost", "group", "cost", "group", "cost"))
         for gn, group in const.group_table.items():
             if gn not in ch.group_known and ch.guild.cost_of(group) > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 ch.send("%-18s %-5d " % (group.name, ch.guild.cost_of(group)))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
@@ -52,10 +50,7 @@ def do_gain(ctx: api.CommandCtx) -> None:
             ch.send("\n")
         ch.send("\n")
         col = 0
-        ch.send(
-            "%-18s %-5s %-18s %-5s %-18s %-5s\n"
-            % ("skill", "cost", "skill", "cost", "skill", "cost")
-        )
+        ch.send("%-18s %-5s %-18s %-5s %-18s %-5s\n" % ("skill", "cost", "skill", "cost", "skill", "cost"))
 
         for sn, skill in const.skill_table.items():
             if (
@@ -64,8 +59,7 @@ def do_gain(ctx: api.CommandCtx) -> None:
                 and (skill.spell_fun is None or skill.spell_fun == magic.spell_null)
             ):
                 ch.send(
-                    "%-18s %-5d "
-                    % (const.skill_table[sn].name, ch.guild.rating_of(skill))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    "%-18s %-5d " % (const.skill_table[sn].name, ch.guild.rating_of(skill))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 )
                 col += 1
                 if (col % 3) == 0:
@@ -76,9 +70,7 @@ def do_gain(ctx: api.CommandCtx) -> None:
 
     if "convert".startswith(arg):
         if ch.practice < 10:
-            handler_game.act(
-                "$N tells you 'You are not yet ready.'", ch, None, trainer, merc.TO_CHAR
-            )
+            handler_game.act("$N tells you 'You are not yet ready.'", ch, None, trainer, merc.TO_CHAR)
             return
         handler_game.act(
             "$N helps you apply your practice to training",
@@ -93,9 +85,7 @@ def do_gain(ctx: api.CommandCtx) -> None:
 
     if "points".startswith(arg):
         if ch.train < 2:
-            handler_game.act(
-                "$N tells you 'You are not yet ready.'", ch, None, trainer, merc.TO_CHAR
-            )
+            handler_game.act("$N tells you 'You are not yet ready.'", ch, None, trainer, merc.TO_CHAR)
             return
 
         if ch.points <= 40:
@@ -153,9 +143,7 @@ def do_gain(ctx: api.CommandCtx) -> None:
 
         # add the group
         ch.gn_add(gn)
-        handler_game.act(
-            "$N trains you in the art of $t", ch, gn.name, trainer, merc.TO_CHAR
-        )
+        handler_game.act("$N trains you in the art of $t", ch, gn.name, trainer, merc.TO_CHAR)
         ch.train -= ch.guild.cost_of(gn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         return
 
@@ -200,15 +188,11 @@ def do_gain(ctx: api.CommandCtx) -> None:
             return
         # add the skill
         ch.learned[sn.name] = 1
-        handler_game.act(
-            "$N trains you in the art of $t", ch, sn.name, trainer, merc.TO_CHAR
-        )
+        handler_game.act("$N trains you in the art of $t", ch, sn.name, trainer, merc.TO_CHAR)
         ch.train -= ch.guild.rating_of(sn)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         return
 
-    handler_game.act(
-        "$N tells you 'I do not understand...'", ch, None, trainer, merc.TO_CHAR
-    )
+    handler_game.act("$N tells you 'I do not understand...'", ch, None, trainer, merc.TO_CHAR)
     return
 
 

@@ -80,19 +80,13 @@ def spell_enchant_weapon(ctx: api.SpellCtx) -> None:
 
     # the moment of truth */
     if result < game_utils.c_div(fail, 5):  # item destroyed */
-        handler_game.act(
-            "$p shivers violently and explodes!", ch, obj, None, merc.TO_CHAR
-        )
-        handler_game.act(
-            "$p shivers violently and explodeds!", ch, obj, None, merc.TO_ROOM
-        )
+        handler_game.act("$p shivers violently and explodes!", ch, obj, None, merc.TO_CHAR)
+        handler_game.act("$p shivers violently and explodeds!", ch, obj, None, merc.TO_ROOM)
         obj.extract()
         return
 
     if result < game_utils.c_div(fail, 2):  # item disenchanted */
-        handler_game.act(
-            "$p glows brightly, then fades...oops.", ch, obj, None, merc.TO_CHAR
-        )
+        handler_game.act("$p glows brightly, then fades...oops.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows brightly, then fades.", ch, obj, None, merc.TO_ROOM)
         obj.enchanted = True
         # remove all affects */

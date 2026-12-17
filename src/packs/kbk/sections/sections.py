@@ -74,6 +74,7 @@ class Char(api.Section):
 @api.section("area", "kbk")
 class Area(api.Section):
     """KBK's data on an area: who built it, its security level and whether it counts for exploration."""
+
     builders: str = ""
     security: int = 9
     explore: bool = False  # it counts for exploration
@@ -82,6 +83,7 @@ class Area(api.Section):
 @api.section("room", "kbk")
 class Room(api.Section):
     """KBK's data on a room: the cabal that holds it and its progs."""
+
     cabal: str = ""
     progs: dict[str, str] = {}  # a trigger to the name of KBK's function
 
@@ -97,6 +99,7 @@ class Mob(Char):
 @api.section("object", "kbk")
 class Object(api.Section):
     """KBK's data on an object: its extra item type, who may use it, its limit, progs and the marks of a corpse or a ghostly thing."""
+
     item_type: str = ""  # KBK's, where the engine has none: "skeleton", "instrument"
     restrict: list[str] = []  # who may use it: restrict_flags
     limit: int = 0  # how many may be in the game; 0: any number

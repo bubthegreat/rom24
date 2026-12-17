@@ -22,6 +22,7 @@ is pinned away from 0, and the "does it hit" roll (``number_percent()``,
 which pin_range pins as ``roll(1, 100)``) is pinned to 1, which always
 clears the stock chance clamp (minimum 5).
 """
+
 from helpers import _room, make_pc, pin_range, spawn_item
 
 from rom24 import effects, handler_magic, instance, merc
@@ -120,9 +121,7 @@ def test_fire_destroys_container_and_spills_contents(monkeypatch, booted_world):
 # thirst condition) as a float instead of an int.
 
 
-def test_fire_effect_on_character_does_not_crash_at_non_multiple_of_ten_level(
-    monkeypatch, booted_world
-):
+def test_fire_effect_on_character_does_not_crash_at_non_multiple_of_ten_level(monkeypatch, booted_world):
     """fire_effect's TARGET_CHAR branch rolled a blind-affect duration from
     random.randint(0, level / 10). That raises TypeError whenever level
     isn't a multiple of 10, because random.randint requires integer bounds.
@@ -196,8 +195,7 @@ def test_acid_chance_uses_stock_integer_division(monkeypatch, booted_world):
     effects.acid_effect(scroll, 23, 19, merc.TARGET_ITEM)
 
     assert scroll_id in instance.items, (
-        "acid used float division: a roll that stock's integer chance fails "
-        "destroyed the scroll anyway"
+        "acid used float division: a roll that stock's integer chance fails destroyed the scroll anyway"
     )
 
 

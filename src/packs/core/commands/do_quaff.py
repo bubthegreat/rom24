@@ -36,9 +36,15 @@ def do_quaff(ctx: api.CommandCtx) -> None:
     if prog_triggers.fire_object("quaff", obj, ch):
         return
 
-    handler_magic.obj_cast_spell(cast("str", obj.value[1]), cast("int", obj.value[0]), ch, ch, None)  # a potion (item type tested above): value[1] is a spell name ("" for none), value[0] its level, a number
-    handler_magic.obj_cast_spell(cast("str", obj.value[2]), cast("int", obj.value[0]), ch, ch, None)  # a potion (item type tested above): value[2] is a spell name ("" for none), value[0] its level, a number
-    handler_magic.obj_cast_spell(cast("str", obj.value[3]), cast("int", obj.value[0]), ch, ch, None)  # a potion (item type tested above): value[3] is a spell name ("" for none), value[0] its level, a number
+    handler_magic.obj_cast_spell(
+        cast("str", obj.value[1]), cast("int", obj.value[0]), ch, ch, None
+    )  # a potion (item type tested above): value[1] is a spell name ("" for none), value[0] its level, a number
+    handler_magic.obj_cast_spell(
+        cast("str", obj.value[2]), cast("int", obj.value[0]), ch, ch, None
+    )  # a potion (item type tested above): value[2] is a spell name ("" for none), value[0] its level, a number
+    handler_magic.obj_cast_spell(
+        cast("str", obj.value[3]), cast("int", obj.value[0]), ch, ch, None
+    )  # a potion (item type tested above): value[3] is a spell name ("" for none), value[0] its level, a number
 
     obj.extract()
     return

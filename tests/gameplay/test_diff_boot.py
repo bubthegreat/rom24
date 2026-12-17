@@ -15,6 +15,7 @@ draw (the second value comes from the same distribution).
 Each test pins the roll with a script of values, counts the draws and
 checks which value is used.
 """
+
 from types import SimpleNamespace
 
 import pytest

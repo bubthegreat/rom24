@@ -7,6 +7,7 @@ throwaway handler with ``monkeypatch.setitem`` on the registry dict, so the
 registration is undone after the test, and tests the trigger mechanism
 itself rather than any particular area's content.
 """
+
 from rom24 import instance, merc, object_creator, prog_triggers
 
 
@@ -95,8 +96,6 @@ def test_random_prog_only_fires_for_registered_vnum(booted_world, monkeypatch):
     # A mob with one registered: firing must not raise.
     registered = _spawn(3002, room)
     fired = []
-    monkeypatch.setitem(
-        prog_triggers.PROGS.table, ("random", registered.vnum), [(None, lambda ctx: fired.append(1))]
-    )
+    monkeypatch.setitem(prog_triggers.PROGS.table, ("random", registered.vnum), [(None, lambda ctx: fired.append(1))])
     prog_triggers.fire_random(registered)
     assert fired

@@ -20,4 +20,5 @@ def do_autosac(ctx: api.CommandCtx) -> None:
         ch.send("Automatic corpse sacrificing set.\n")
         ch.act |= PlrFlag.AUTOSAC
 
+
 api.register("autosac", do_autosac, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

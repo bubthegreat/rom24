@@ -4,6 +4,7 @@ These paths were dead while npc_update skipped every mob, so latent bugs
 (missing imports, undefined names) never fired. Each test drives one path in
 an otherwise empty room (Limbo) and asserts the in-game effect.
 """
+
 import pytest
 from helpers import _room, make_pc, pin_bits, pin_range, spawn_item, spawn_mob
 
@@ -136,10 +137,7 @@ def test_patrolman_whistle_is_heard_elsewhere_in_the_area(booted_world):
     from rom24 import fight
 
     school = _room(merc.ROOM_VNUM_SCHOOL)
-    quiet = [
-        r for r in instance.rooms.values()
-        if r.area == school.area and r is not school and not r.people
-    ]
+    quiet = [r for r in instance.rooms.values() if r.area == school.area and r is not school and not r.people]
     fight_room, listener_room = quiet[0], quiet[1]
     patrolman = spawn_mob(merc.MOB_VNUM_PATROLMAN, fight_room)
     whistle = spawn_item(merc.OBJ_VNUM_WHISTLE, patrolman)

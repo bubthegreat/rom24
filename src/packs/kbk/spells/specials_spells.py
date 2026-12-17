@@ -79,7 +79,12 @@ def spell_unholy_fire(ctx: api.SpellCtx) -> None:
     for vch in state.people(ch.in_room):
         if not h.present(vch):
             continue
-        if vch is ch or vch.is_same_group(ch) or h.same_cabal(vch, ch) or (vch.is_immortal() and ch.fighting is not vch):
+        if (
+            vch is ch
+            or vch.is_same_group(ch)
+            or h.same_cabal(vch, ch)
+            or (vch.is_immortal() and ch.fighting is not vch)
+        ):
             continue
         handler_magic.saves_spell(level, vch, merc.DAM_NEGATIVE)
         kfight.damage(ch, vch, dam, ctx.sn, merc.DAM_NEGATIVE, True)
@@ -106,7 +111,9 @@ def spell_acid_spit(ctx: api.SpellCtx) -> None:
     kfight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     ch, level = ctx.ch, ctx.level
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     handler_game.act("$n spits out a spray of burning acid!", ch, None, None, merc.TO_ROOM)
     ch.send("You spit forth a spray of acid!\n")
     if handler_magic.saves_spell(level, victim, merc.DAM_ACID):
@@ -116,7 +123,12 @@ def spell_acid_spit(ctx: api.SpellCtx) -> None:
     if not victim.is_affected(AffectFlag.BLIND):
         victim.affect_add(
             handler.init_affect(
-                ctx.sn, 0, 1, location=merc.APPLY_HITROLL, modifier=-2, bitvector=AffectFlag.BLIND,
+                ctx.sn,
+                0,
+                1,
+                location=merc.APPLY_HITROLL,
+                modifier=-2,
+                bitvector=AffectFlag.BLIND,
                 aftype=state.AFT_MALADY,
             )
         )

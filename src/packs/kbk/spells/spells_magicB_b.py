@@ -134,7 +134,11 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
         ch.send("You aren't up to calling another familiar yet.\n")
         return
     for check in instance.characters.values():
-        if check.is_npc() and check.master == ch.instance_id and state.mob_vnum(check) in (MOB_VNUM_UNICORN, MOB_VNUM_DRAGON):
+        if (
+            check.is_npc()
+            and check.master == ch.instance_id
+            and state.mob_vnum(check) in (MOB_VNUM_UNICORN, MOB_VNUM_DRAGON)
+        ):
             ch.send("You already have a familiar under your command.\n")
             return
     ch.affect_add(
@@ -156,7 +160,9 @@ def spell_familiar(ctx: api.SpellCtx) -> None:
         chance = state.learned(ch, ctx.sn) * 9 // 10
         if game_utils.number_percent() > chance:
             handler_game.act("$n says, 'I do not follow such weak willed mortals!'", familiar, None, None, merc.TO_ROOM)
-            api.pack_module("kbk/lib/extra_helpers.py").myell(ch, "Help! I'm being attacked by %s!" % familiar.short_descr)
+            api.pack_module("kbk/lib/extra_helpers.py").myell(
+                ch, "Help! I'm being attacked by %s!" % familiar.short_descr
+            )
             kbk_fight.multi_hit(familiar, ch, merc.TYPE_UNDEFINED)
             return
     handler_ch.add_follower(familiar, ch)
@@ -255,7 +261,11 @@ def spell_shroud(ctx: api.SpellCtx) -> None:
         ch.affect_add(handler.init_affect(sn, level, 24, location=location, modifier=modifier, aftype=state.AFT_POWER))
     ch.affect_add(
         handler.init_affect(
-            "protection good", level, 24, bitvector=AffectFlag.PROTECT_GOOD, aftype=state.AFT_POWER,
+            "protection good",
+            level,
+            24,
+            bitvector=AffectFlag.PROTECT_GOOD,
+            aftype=state.AFT_POWER,
             msg="reduces damage from good opponents by 25%",
         )
     )
@@ -340,19 +350,34 @@ def spell_icelance(ctx: api.SpellCtx) -> None:
     )
     if game_utils.number_percent() < 30 and not victim.is_affected("icelance"):
         handler_game.act(
-            "A fine mist of blood sprays forth from $N as $n's icelance pierces deep into $S chest!", ch, None, victim,
+            "A fine mist of blood sprays forth from $N as $n's icelance pierces deep into $S chest!",
+            ch,
+            None,
+            victim,
             merc.TO_NOTVICT,
         )
         handler_game.act(
-            "A mist of blood sprays forth as $n's icelance pierces deep into your chest!", ch, None, victim, merc.TO_VICT
+            "A mist of blood sprays forth as $n's icelance pierces deep into your chest!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
         )
         handler_game.act(
-            "A fine mist of blood sprays forth from $N as your icelance pierces deep into $S chest!", ch, None, victim,
+            "A fine mist of blood sprays forth from $N as your icelance pierces deep into $S chest!",
+            ch,
+            None,
+            victim,
             merc.TO_CHAR,
         )
         victim.affect_add(
             handler.init_affect(
-                "icelance", ch.level, 5, aftype=state.AFT_SKILL, name="icelance wound", owner=state.original_name(ch),
+                "icelance",
+                ch.level,
+                5,
+                aftype=state.AFT_SKILL,
+                name="icelance wound",
+                owner=state.original_name(ch),
                 msg="induces major bleeding",
             )
         )
@@ -536,7 +561,11 @@ def spell_transfer_object(ctx: api.SpellCtx) -> None:
     if obj.extra_flags & ExtraFlag.NO_DROP:
         ch.send("You can't seem to remove it from yourself to prepare for transfer.\n")
         return
-    if victim.carry_number >= victim.can_carry_n() or victim.carry_weight >= victim.can_carry_w() or obj.vnum in CABAL_ITEMS:
+    if (
+        victim.carry_number >= victim.can_carry_n()
+        or victim.carry_weight >= victim.can_carry_w()
+        or obj.vnum in CABAL_ITEMS
+    ):
         handler_game.act("$p glows softly but nothing happens.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows softly but nothing happens.", ch, obj, None, merc.TO_ROOM)
         return

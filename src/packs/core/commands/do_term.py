@@ -16,9 +16,7 @@ logger = logging.getLogger(__name__)
 def usage(ch: Living) -> None:
     """Tell the player the syntax of the term command and the terminal types it knows."""
     ch.send("Usage: term [[ttype]] [[cols N]] [[rows N]]\n")
-    ch.send(
-        "       valid ttypes are %s.\n\n" % ", ".join(colors.TERMINAL_TYPES)
-    )
+    ch.send("       valid ttypes are %s.\n\n" % ", ".join(colors.TERMINAL_TYPES))
 
 
 def do_term(ctx: api.CommandCtx) -> None:
@@ -35,7 +33,11 @@ def do_term(ctx: api.CommandCtx) -> None:
     if not argument:
         ch.send(
             "Terminal Type is %s (%d columns, %d rows)\n"
-            % (cast("TelnetClient", ch.desc).terminal_type, cast("TelnetClient", ch.desc).columns, cast("TelnetClient", ch.desc).rows)  # TelnetClient: the None test above returned, and every desc the game sets is a miniboa TelnetClient (Living.desc's type is the Descriptor protocol)
+            % (
+                cast("TelnetClient", ch.desc).terminal_type,
+                cast("TelnetClient", ch.desc).columns,
+                cast("TelnetClient", ch.desc).rows,
+            )  # TelnetClient: the None test above returned, and every desc the game sets is a miniboa TelnetClient (Living.desc's type is the Descriptor protocol)
         )
         return
     else:
@@ -78,7 +80,11 @@ def do_term(ctx: api.CommandCtx) -> None:
         if changed:
             ch.send(
                 "Terminal Type set to %s (%d columns, %d rows)\n"
-                % (cast("TelnetClient", ch.desc).terminal_type, cast("TelnetClient", ch.desc).columns, cast("TelnetClient", ch.desc).rows)  # TelnetClient: as above
+                % (
+                    cast("TelnetClient", ch.desc).terminal_type,
+                    cast("TelnetClient", ch.desc).columns,
+                    cast("TelnetClient", ch.desc).rows,
+                )  # TelnetClient: as above
             )
 
 

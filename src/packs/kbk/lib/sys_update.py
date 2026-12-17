@@ -69,8 +69,19 @@ SPEC_BITS = (
 ).split()
 # KBK update.c healing_sleep_wakeup 2252-2357: the maladies a healing sleep ends, in order.
 HEALING_SLEEP_CURES = (
-    "blindness", "hex", "rot", "poison", "plague", "deafen", "curse", "wither", "atrophy", "weaken", "impale",
-    "boneshatter", "gouge",
+    "blindness",
+    "hex",
+    "rot",
+    "poison",
+    "plague",
+    "deafen",
+    "curse",
+    "wither",
+    "atrophy",
+    "weaken",
+    "impale",
+    "boneshatter",
+    "gouge",
 )
 
 
@@ -338,9 +349,7 @@ def resurrect(ch: Living, paf: AFFECT_DATA) -> None:
         ch.send("The corpse is no longer here. You cannot resurrect it.\n")
         return
     # KBK lookup.c find_char_by_name: a player whose own name is that, exactly.
-    victim = next(
-        (one for one in instance.players.values() if state.original_name(one) == corpse.owner), None
-    )
+    victim = next((one for one in instance.players.values() if state.original_name(one) == corpse.owner), None)
     if victim is None:
         ch.send("They no longer seem to exist.\n")
         return
@@ -360,7 +369,10 @@ def resurrect(ch: Living, paf: AFFECT_DATA) -> None:
         handler_game.act(line, victim, None, None, merc.TO_CHAR)
     handler_game.act(
         "In a final burst of pain, you open your eyes and gasp deeply for air. You have been resurrected by $N!",
-        victim, None, ch, merc.TO_CHAR,
+        victim,
+        None,
+        ch,
+        merc.TO_CHAR,
     )
     handler_game.act("You throw your arms to the sky and plead for divine assistance!", ch, None, None, merc.TO_CHAR)
     handler_game.act("$n throws $s arms to the sky and pleads for divine assistance!", ch, None, None, merc.TO_ROOM)
@@ -390,15 +402,36 @@ def resurrect(ch: Living, paf: AFFECT_DATA) -> None:
 # --- the harm an affect does each tick ------------------------------------------------------
 
 
-def _hurt(ch: Living, paf: AFFECT_DATA | None, dam: int, dt: int | str, dam_type: int, noun: str, plural: bool, possessive: bool) -> None:
+def _hurt(
+    ch: Living,
+    paf: AFFECT_DATA | None,
+    dam: int,
+    dt: int | str,
+    dam_type: int,
+    noun: str,
+    plural: bool,
+    possessive: bool,
+) -> None:
     """KBK's way of each tick's harm: by the affect's owner when it is in the
     game (a kill counts for it), else by the bearer itself."""
     fight_lib = _fight()
     owner = _state().owner(paf)
     by, affect = (owner, paf) if owner is not None else (ch, None)
     fight_lib.damage_newer(
-        by, ch, dam, dt, dam_type, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD, fight_lib.HIT_NOMULT,
-        noun, plural, possessive, affect, False,
+        by,
+        ch,
+        dam,
+        dt,
+        dam_type,
+        True,
+        fight_lib.HIT_UNBLOCKABLE,
+        fight_lib.HIT_NOADD,
+        fight_lib.HIT_NOMULT,
+        noun,
+        plural,
+        possessive,
+        affect,
+        False,
     )
 
 
@@ -483,7 +516,16 @@ def tick_harms(ch: Living) -> str:
         haunting = state_checks.affect_find(ch.affected, "haunting")
         _act("$n flinches as haunting images flash through their mind!", ch, merc.TO_ROOM)
         ch.send("You flinch as haunting images flash through your mind!\n")
-        _hurt(ch, haunting, game_utils.number_range(50, 150), "haunting", merc.DAM_MENTAL, "haunting thoughts", singular, mine)
+        _hurt(
+            ch,
+            haunting,
+            game_utils.number_range(50, 150),
+            "haunting",
+            merc.DAM_MENTAL,
+            "haunting thoughts",
+            singular,
+            mine,
+        )
         ch.mana -= 50
     if gone(ch):
         return "next"
@@ -604,7 +646,12 @@ def _bloodthirst_ends(ch: Living) -> None:
             ch.affect_strip("bloodthirst")
             state = _state()
             af = handler_game.AFFECT_DATA(
-                where=merc.TO_AFFECTS, type="fatigue", level=51, duration=5, location=merc.APPLY_DEX, modifier=-4,
+                where=merc.TO_AFFECTS,
+                type="fatigue",
+                level=51,
+                duration=5,
+                location=merc.APPLY_DEX,
+                modifier=-4,
                 bitvector=AffectFlag.SLOW,
             )
             state.affect(af).aftype = state.AFT_SKILL
@@ -632,8 +679,14 @@ def drowning(ch: Living) -> bool:
         3: ("$n finds $mself lacking air!", "You find yourself lacking air!"),
         4: ("$n struggles to keep $s air under the water!", "You struggle to keep your air under the water!"),
         5: ("$n clutches $s chest as $s lungs begin filling with water!", "Your lungs begin filling with water!"),
-        9: ("$n appears severely weakened as the water floods $s lungs!", "Your heartbeat slows as your remaining oxygen is used up."),
-        10: ("$n's body floats limply in the water, devoid of life.", "Peace fills your mind as the struggle to breathe ends..."),
+        9: (
+            "$n appears severely weakened as the water floods $s lungs!",
+            "Your heartbeat slows as your remaining oxygen is used up.",
+        ),
+        10: (
+            "$n's body floats limply in the water, devoid of life.",
+            "Peace fills your mind as the struggle to breathe ends...",
+        ),
     }
     level = 0
     for paf in ch.affected[:]:
@@ -657,8 +710,16 @@ def drowning(ch: Living) -> bool:
         if level > 3:
             fight_lib = _fight()
             fight_lib.damage_new(
-                ch, ch, level * 40, merc.TYPE_UNDEFINED, merc.DAM_DROWNING, True, fight_lib.HIT_UNBLOCKABLE,
-                fight_lib.HIT_NOADD, fight_lib.HIT_NOMULT, "drowning",
+                ch,
+                ch,
+                level * 40,
+                merc.TYPE_UNDEFINED,
+                merc.DAM_DROWNING,
+                True,
+                fight_lib.HIT_UNBLOCKABLE,
+                fight_lib.HIT_NOADD,
+                fight_lib.HIT_NOMULT,
+                "drowning",
             )
             if gone(ch):
                 return False
@@ -881,23 +942,46 @@ def _explodes(obj: Items, holder: Living) -> None:
         return
     handler = api.pack_module("kbk/lib/sys_handler.py")
     if game_utils.number_percent() <= 20:
-        holder.affect_add(handler.init_affect(
-            "critical strike", 5, 5, aftype=state.AFT_SKILL, name="fragmentation wounds",
-            msg="induces uncontrollable bleeding",
-        ))
+        holder.affect_add(
+            handler.init_affect(
+                "critical strike",
+                5,
+                5,
+                aftype=state.AFT_SKILL,
+                name="fragmentation wounds",
+                msg="induces uncontrollable bleeding",
+            )
+        )
         holder.send("Fragments of the explosive pierce deep into your flesh!\n")
     if game_utils.number_percent() <= 20:
-        holder.affect_add(handler.init_affect(
-            "deafen", 50, 2, aftype=state.AFT_SKILL, name="explosive deafening",
-            msg="prevents casting and induces a deafened state",
-        ))
+        holder.affect_add(
+            handler.init_affect(
+                "deafen",
+                50,
+                2,
+                aftype=state.AFT_SKILL,
+                name="explosive deafening",
+                msg="prevents casting and induces a deafened state",
+            )
+        )
         holder.send("Everything goes silent as the loud explosion consumes your hearing.\n")
     dam = (obj.level * game_utils.c_div(obj.level, 2) + 3) * 19
     owner = state.by_name(obj.owner or "")
     fight_lib.damage_newer(
-        owner or holder, holder, dam, merc.TYPE_UNDEFINED, merc.DAM_NONE, True, fight_lib.HIT_UNBLOCKABLE,
-        fight_lib.HIT_NOADD, fight_lib.HIT_NOMULT, "A sudden explosion", fight_lib.PLURAL, fight_lib.DAM_NOT_POSSESSIVE,
-        None, owner is not None,
+        owner or holder,
+        holder,
+        dam,
+        merc.TYPE_UNDEFINED,
+        merc.DAM_NONE,
+        True,
+        fight_lib.HIT_UNBLOCKABLE,
+        fight_lib.HIT_NOADD,
+        fight_lib.HIT_NOMULT,
+        "A sudden explosion",
+        fight_lib.PLURAL,
+        fight_lib.DAM_NOT_POSSESSIVE,
+        None,
+        owner is not None,
     )
 
 
@@ -1025,7 +1109,9 @@ def _spill(obj: Items, holder: Living | None, room: Room | None) -> None:
             if rch is not None:
                 handler_game.act("The contents of $p spill onto the ground as it decays.", rch, obj, None, merc.TO_CHAR)
     elif holder is not None:
-        handler_game.act("The contents of $p spill from your hands onto the ground as it decays.", holder, obj, None, merc.TO_CHAR)
+        handler_game.act(
+            "The contents of $p spill from your hands onto the ground as it decays.", holder, obj, None, merc.TO_CHAR
+        )
     where = room or (holder.in_room if holder is not None else None)
     for number in obj.inventory[:]:
         thing = instance.items[number]
@@ -1081,7 +1167,12 @@ def do_mob_spec(ch: Living) -> None:
 def mobile_tick(npc: Npc) -> None:
     """KBK update.c mobile_update 563-635, for one mob: a charmed one acts
     too; the weapon arts in a fight; a shop's gold (no silver)."""
-    if npc.position == merc.POS_FIGHTING and _extended_flags(npc) > 3 and game_utils.number_percent() > 50 and npc.wait <= 0:
+    if (
+        npc.position == merc.POS_FIGHTING
+        and _extended_flags(npc) > 3
+        and game_utils.number_percent() > 50
+        and npc.wait <= 0
+    ):
         do_mob_spec(npc)
         if gone(npc):
             return
@@ -1271,7 +1362,9 @@ def track_update() -> None:
             _tracks(tch, specials, progs, yell)
 
 
-def _tracks(tch: Living, specials: types.ModuleType, progs: types.ModuleType, yell: Callable[[Living, str], None]) -> None:
+def _tracks(
+    tch: Living, specials: types.ModuleType, progs: types.ModuleType, yell: Callable[[Living, str], None]
+) -> None:
     """KBK update.c track_update 1673-1706, for one mob."""
     if tch.instance_id not in instance.characters or not tch.is_npc() or tch.in_room is None:
         return

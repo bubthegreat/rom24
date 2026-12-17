@@ -1,6 +1,7 @@
 """tools/new_pack.py: a new pack, plain and with a world of its own, made into
 a folder outside the engine, boots with the engine's loader, and its own tests
 pass there (a game of their own: a process with the pack on)."""
+
 import json
 import os
 import subprocess
@@ -18,8 +19,23 @@ def _run_its_tests(into, name, env_more=None):
     """The pack's own tests, with the pack on, as its README says to run them."""
     env = {**os.environ, "PYROM_PACKS": "core,%s" % name, "PYROM_EXTRA_PACKS_DIRS": str(into), **(env_more or {})}
     return subprocess.run(
-        [sys.executable, "-m", "pytest", "--no-cov", "-q", "-p", "no:cacheprovider", "-p", "no:xdist", str(into / name / "tests")],
-        cwd=ROOT, capture_output=True, text=True, env=env, check=False,
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "--no-cov",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            "-p",
+            "no:xdist",
+            str(into / name / "tests"),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
     )
 
 

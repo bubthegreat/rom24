@@ -29,13 +29,19 @@ def do_close(ctx: api.CommandCtx) -> None:
     if obj:
         # portal stuff */
         if obj.item_type == merc.ITEM_PORTAL:
-            if not cast("int", obj.value[1]) & ExitFlag.ISDOOR or cast("int", obj.value[1]) & ExitFlag.NOCLOSE:  # a portal (item type tested above): value[1] is its exit flags, a number
+            if (
+                not cast("int", obj.value[1]) & ExitFlag.ISDOOR or cast("int", obj.value[1]) & ExitFlag.NOCLOSE
+            ):  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("You can't do that.\n")
                 return
-            if cast("int", obj.value[1]) & ExitFlag.CLOSED:  # a portal (item type tested above): value[1] is its exit flags, a number
+            if (
+                cast("int", obj.value[1]) & ExitFlag.CLOSED
+            ):  # a portal (item type tested above): value[1] is its exit flags, a number
                 ch.send("It's already closed.\n")
                 return
-            obj.value[1] = cast("int", obj.value[1]) | ExitFlag.CLOSED.value  # a portal (item type tested above): value[1] is its exit flags, a number
+            obj.value[1] = (
+                cast("int", obj.value[1]) | ExitFlag.CLOSED.value
+            )  # a portal (item type tested above): value[1] is its exit flags, a number
             handler_game.act("You close $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n closes $p.", ch, obj, None, merc.TO_ROOM)
             return
@@ -43,13 +49,19 @@ def do_close(ctx: api.CommandCtx) -> None:
         if obj.item_type != merc.ITEM_CONTAINER:
             ch.send("That's not a container.\n")
             return
-        if cast("int", obj.value[1]) & ContainerFlag.CLOSED:  # a container (item type tested above): value[1] is its flags, a number
+        if (
+            cast("int", obj.value[1]) & ContainerFlag.CLOSED
+        ):  # a container (item type tested above): value[1] is its flags, a number
             ch.send("It's already closed.\n")
             return
-        if not cast("int", obj.value[1]) & ContainerFlag.CLOSEABLE:  # a container (item type tested above): value[1] is its flags, a number
+        if (
+            not cast("int", obj.value[1]) & ContainerFlag.CLOSEABLE
+        ):  # a container (item type tested above): value[1] is its flags, a number
             ch.send("You can't do that.\n")
             return
-        obj.value[1] = cast("int", obj.value[1]) | ContainerFlag.CLOSED.value  # a container (item type tested above): value[1] is its flags, a number
+        obj.value[1] = (
+            cast("int", obj.value[1]) | ContainerFlag.CLOSED.value
+        )  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("You close $p.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$n closes $p.", ch, obj, None, merc.TO_ROOM)
         return
@@ -57,7 +69,9 @@ def do_close(ctx: api.CommandCtx) -> None:
     door = handler_room.find_door(ch, arg)
     if door >= 0:
         # 'close door'
-        pexit = cast("Exit", cast("Room", ch.in_room).exit[door])  # find_door gives a door only after it read ch.in_room.exit[door] and found an exit there
+        pexit = cast(
+            "Exit", cast("Room", ch.in_room).exit[door]
+        )  # find_door gives a door only after it read ch.in_room.exit[door] and found an exit there
         if pexit.exit_info & ExitFlag.CLOSED:
             ch.send("It's already closed.\n")
             return
@@ -69,12 +83,13 @@ def do_close(ctx: api.CommandCtx) -> None:
         # Stock: the other side only when pexit->u1.to_room is not NULL.
         to_room = instance.rooms.get(pexit.to_room) if pexit.to_room else None
         pexit_rev = to_room.exit[merc.rev_dir[door]] if to_room else None
-        if to_room and pexit_rev and pexit_rev.to_room == cast("Room", ch.in_room).instance_id:  # Room: find_door read ch.in_room above, which raises AttributeError for None
+        if (
+            to_room and pexit_rev and pexit_rev.to_room == cast("Room", ch.in_room).instance_id
+        ):  # Room: find_door read ch.in_room above, which raises AttributeError for None
             pexit_rev.exit_info |= ExitFlag.CLOSED
             for rch_id in to_room.people[:]:
                 rch = instance.characters[rch_id]
-                handler_game.act(
-                    "The $d closes.", rch, None, pexit_rev.keyword, merc.TO_CHAR
-                )
+                handler_game.act("The $d closes.", rch, None, pexit_rev.keyword, merc.TO_CHAR)
+
 
 api.register("close", do_close, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

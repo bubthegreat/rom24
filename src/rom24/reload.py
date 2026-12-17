@@ -101,7 +101,7 @@ def _read(target: str) -> Callable[[], str]:
 
 
 def _area_name(owner: str) -> str:
-    """"areas/midgaard" is midgaard, "mypack/areas/limbo" mypack/limbo."""
+    """ "areas/midgaard" is midgaard, "mypack/areas/limbo" mypack/limbo."""
     return owner.removeprefix("areas/").replace("/areas/", "/")
 
 
@@ -195,7 +195,12 @@ def _area(folder: str, owner: str) -> Callable[[], str]:
             with boundary.guard("reset_area %s" % owner):
                 db.reset_area(live)
         line = "%s: room %d, mob %d, object %d, reset %d, shop %d" % (
-            _area_name(owner), len(found.rooms), len(found.mobs), len(found.objects), len(found.resets), len(found.shops),
+            _area_name(owner),
+            len(found.rooms),
+            len(found.mobs),
+            len(found.objects),
+            len(found.resets),
+            len(found.shops),
         )
         return line + ("; %d objects went with the rooms that are gone" % lost if lost else "")
 
@@ -218,7 +223,11 @@ def _gone(found: area_loader_json.AreaRows, name: str) -> _Gone:
         told.append("the area's name was %r and is %r; that takes a restart" % (name, found.area.name))
     gone = _Gone(
         *(
-            [vnum for vnum, template in templates.items() if template.area == name and vnum not in {row.vnum for row in rows}]
+            [
+                vnum
+                for vnum, template in templates.items()
+                if template.area == name and vnum not in {row.vnum for row in rows}
+            ]
             for templates, rows in (
                 (instance.room_templates, found.rooms),
                 (instance.npc_templates, found.mobs),
@@ -243,10 +252,13 @@ def _gone(found: area_loader_json.AreaRows, name: str) -> _Gone:
         elif any(instance.items[number].item_type == merc.ITEM_CORPSE_PC for room in rooms for number in room.items):
             told.append("a player's corpse is in room %d, which is gone" % vnum)
     for what, vnums, living in (
-        ("mob", gone.mobs, instance.instances_by_npc), ("object", gone.objects, instance.instances_by_item),
+        ("mob", gone.mobs, instance.instances_by_npc),
+        ("object", gone.objects, instance.instances_by_item),
     ):
         told += [
-            "%s %d is gone, and the game has %d of it" % (what, vnum, len(living[vnum])) for vnum in vnums if living.get(vnum)
+            "%s %d is gone, and the game has %d of it" % (what, vnum, len(living[vnum]))
+            for vnum in vnums
+            if living.get(vnum)
         ]
     if told:
         raise ReloadError("\n".join(told[:10] + ["and %d more" % (len(told) - 10)] * (len(told) > 10)))
@@ -289,7 +301,9 @@ def _join_exits(vnums: set[int], old: dict[int, list[Exit | None]]) -> None:
 # --- pack data ------------------------------------------------------------------
 
 
-def _renewed_sections(classes: dict[tuple[sections.Kind, str], type[sections.Section]]) -> list[tuple[Any, dict[str, Any]]]:
+def _renewed_sections(
+    classes: dict[tuple[sections.Kind, str], type[sections.Section]],
+) -> list[tuple[Any, dict[str, Any]]]:
     """When the sections' classes are no longer those: every thing that holds
     some, with its data read again by the new ones. ReloadError names the first
     that cannot be."""

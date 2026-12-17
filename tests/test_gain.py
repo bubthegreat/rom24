@@ -5,6 +5,7 @@ Non-spell skills store ``spell_fun == magic.spell_null`` (a real function, never
 ``None``), so the guard was always true and every skill-gain was refused with
 "You must learn the full group." The fix compares against ``magic.spell_null``.
 """
+
 from rom24.flags import ActFlag
 
 
@@ -45,9 +46,7 @@ def test_do_gain_grants_skill(booted_world, command):
     room.put(pc)
 
     assert skill_name not in pc.learned
-    command('gain')(pc, skill_name)
+    command("gain")(pc, skill_name)
 
-    assert skill_name in pc.learned, (
-        "do_gain refused to grant a valid skill; output was: %r" % captured
-    )
+    assert skill_name in pc.learned, "do_gain refused to grant a valid skill; output was: %r" % captured
     assert pc.train < 100, "training sessions were not spent"

@@ -48,7 +48,9 @@ def do_recall(ctx: api.CommandCtx) -> None:
         fight.stop_fighting(ch, True)
     ch.move = game_utils.c_div(ch.move, 2)
     handler_game.act("$n disappears.", ch, None, None, merc.TO_ROOM)
-    cast("Room", ch.in_room).get(ch)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
+    cast("Room", ch.in_room).get(
+        ch
+    )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
     location.put(ch)
     handler_game.act("$n appears in the room.", ch, None, None, merc.TO_ROOM)
     ch.do_look("auto")

@@ -1,5 +1,6 @@
 """The Living class: a character, a player or a mob, built from mixins for fights, groups, carrying, affects and
 equipment, with the helpers to find and equip things."""
+
 from __future__ import annotations
 
 import logging
@@ -69,11 +70,13 @@ if TYPE_CHECKING:
         def send(self, text: str) -> None:
             """Send text to the connection."""
             ...
+
         # comm.init_descriptor binds it: is the descriptor in this nanny
         # state (nanny.con_playing and the other con_* functions)?
         def is_connected(self, state: NannyState, /) -> bool:
             """True when the connection is in the given nanny state. comm.init_descriptor sets it."""
             ...
+
 
 logger = logging.getLogger(__name__)
 
@@ -91,6 +94,7 @@ def index_affects(item: Items) -> list[handler_game.AFFECT_DATA]:
 
 class Grouping:
     """The mixin for who follows and leads a character: its master, leader, pet, group number and clan."""
+
     # Each an instance id.
     master: int | None
     leader: int | None
@@ -146,9 +150,13 @@ class Grouping:
             return True
         if ch.group and ch.group == victim.group:
             return True
-        if cast("Npc", ch).off_flags & OffFlag.ASSIST_VNUM and cast("Npc", ch).vnum == cast("Npc", victim).vnum:  # Npc: ch and victim, is_npc() above (see Living.is_npc)
+        if (
+            cast("Npc", ch).off_flags & OffFlag.ASSIST_VNUM and cast("Npc", ch).vnum == cast("Npc", victim).vnum
+        ):  # Npc: ch and victim, is_npc() above (see Living.is_npc)
             return True
-        if cast("Npc", ch).off_flags & OffFlag.ASSIST_RACE and ch.race == victim.race:  # Npc: is_npc() above (see Living.is_npc)
+        if (
+            cast("Npc", ch).off_flags & OffFlag.ASSIST_RACE and ch.race == victim.race
+        ):  # Npc: is_npc() above (see Living.is_npc)
             return True
         if (
             cast("Npc", ch).off_flags & OffFlag.ASSIST_ALIGN  # Npc: is_npc() above (see Living.is_npc)
@@ -204,6 +212,7 @@ class Grouping:
 class Fight:
     """The mixin for fighting stats: hit points, hitroll, damroll, armor, saves, wait and daze timers, immunities, and
     who the character fights."""
+
     _fighting: int | None  # the victim's instance id
     hitroll: int
     damroll: int
@@ -250,7 +259,9 @@ class Fight:
             value = instance.characters.get(value, None)  # Ensure fighting exists.
         if value and not isinstance(value, Fight):
             logger.error(
-                "Instance fighting non combat. %s fighting %s", self.name, value.name  # ty: ignore[missing-attribute] no caller passes a non-character; one with no name raises AttributeError, as before
+                "Instance fighting non combat. %s fighting %s",
+                self.name,
+                value.name,  # ty: ignore[missing-attribute] no caller passes a non-character; one with no name raises AttributeError, as before
             )
             return
         if value:
@@ -336,6 +347,7 @@ class Fight:
 
 class Communication:
     """The mixin for talk settings: the comm flags and who a character last got a tell from."""
+
     # 0 at first; then a character (do_tell, do_give, do_buy) or None
     # (do_invis, extract_char).
     reply: Living | int | None
@@ -362,6 +374,7 @@ class Living(
 ):
     """A character in the world, player or mob: stats, position, carried and worn things, affects, group and fight
     state. Pc and Npc extend it."""
+
     id: int
     version: int
     level: int
@@ -401,6 +414,7 @@ class Living(
         def instance_destructor(self) -> None:
             """Remove the character from the world's instance tables."""
             ...
+
         def interpret(self, argument: str) -> None:
             """Run a typed line as this character's command."""
             ...
@@ -414,155 +428,205 @@ class Living(
         def do_affects(self, argument: str) -> None:
             """Stock act_info.c do_affects: show the spells and effects on you, with how long each lasts."""
             ...
+
         def do_backstab(self, argument: str) -> None:
             """Stock fight.c do_backstab: stab a target that is not fighting for heavy damage, with a dagger-class
             weapon."""
             ...
+
         def do_bash(self, argument: str) -> None:
             """Stock fight.c do_bash: slam into your opponent to knock it down and stun it for a moment."""
             ...
+
         def do_berserk(self, argument: str) -> None:
             """Stock fight.c do_berserk: work yourself into a rage: heal a little and gain hit and damage bonuses for a
             time."""
             ...
+
         def do_close(self, argument: str) -> None:
             """Stock act_move.c do_close: close a door or a container."""
             ...
+
         def do_dirt(self, argument: str) -> None:
             """Stock fight.c do_dirt: kick dirt in your opponent's eyes to blind it."""
             ...
+
         def do_disarm(self, argument: str) -> None:
             """Stock fight.c do_disarm: knock your opponent's wielded weapon out of its hands."""
             ...
+
         def do_echo(self, argument: str) -> None:
             """Stock act_wiz.c do_echo: immortal: show a message to everyone in the game, without a name on it."""
             ...
+
         def do_emote(self, argument: str) -> None:
             """Stock act_comm.c do_emote: show an action of yours to everyone in the room."""
             ...
+
         def do_delete(self, argument: str) -> None:
             """Stock act_comm.c do_delete: delete your own character for good, after a second confirming command."""
             ...
+
         def do_enter(self, argument: str) -> None:
             """Stock act_enter.c do_enter: step into a portal or an enterable object."""
             ...
+
         def do_exits(self, argument: str) -> None:
             """Stock act_info.c do_exits: list the exits of the room you are in."""
             ...
+
         def do_flee(self, argument: str) -> None:
             """Stock fight.c do_flee: try to run out of a fight through a random exit, losing some experience."""
             ...
+
         def do_get(self, argument: str) -> None:
             """Stock act_obj.c do_get: pick up an object from the floor or take it out of a container."""
             ...
+
         def do_give(self, argument: str) -> None:
             """Stock act_obj.c do_give: hand an object or coins to another character."""
             ...
+
         def do_groups(self, argument: str) -> None:
             """Stock skills.c do_groups: show the skill groups you have or may buy."""
             ...
+
         def do_help(self, argument: str) -> None:
             """Stock act_info.c do_help: show the help entry for a keyword."""
             ...
+
         def do_kick(self, argument: str) -> None:
             """Stock fight.c do_kick: kick your opponent for damage."""
             ...
+
         def do_load(self, argument: str) -> None:
             """Stock act_wiz.c do_load: immortal: create a mob or an object, by its vnum."""
             ...
+
         def do_look(self, argument: str) -> None:
             """Stock act_info.c do_look: look at the room, a character, an object or in a container."""
             ...
+
         def do_mfind(self, argument: str) -> None:
             """Stock act_wiz.c do_mfind: immortal: list the mob templates whose name matches."""
             ...
+
         def do_mload(self, argument: str) -> None:
             """Stock act_wiz.c do_mload: immortal: create a mob in your room from a template vnum."""
             ...
+
         def do_mset(self, argument: str) -> None:
             """Stock act_wiz.c do_mset: immortal: change a stat or field of a character."""
             ...
+
         def do_mstat(self, argument: str) -> None:
             """Stock act_wiz.c do_mstat: immortal: show every stat of a character."""
             ...
+
         def do_murder(self, argument: str) -> None:
             """Stock fight.c do_murder: attack a character on purpose, even a player."""
             ...
+
         def do_ofind(self, argument: str) -> None:
             """Stock act_wiz.c do_ofind: immortal: list the object templates whose name matches."""
             ...
+
         def do_oload(self, argument: str) -> None:
             """Stock act_wiz.c do_oload: immortal: create an object from a template vnum, at a level."""
             ...
+
         def do_open(self, argument: str) -> None:
             """Stock act_move.c do_open: open a door or a container."""
             ...
+
         def do_oset(self, argument: str) -> None:
             """Stock act_wiz.c do_oset: immortal: change a field of an object."""
             ...
+
         def do_ostat(self, argument: str) -> None:
             """Stock act_wiz.c do_ostat: immortal: show every stat of an object."""
             ...
+
         def do_outfit(self, argument: str) -> None:
             """Stock act_wiz.c do_outfit: give a new character its basic starting gear."""
             ...
+
         def do_play(self, argument: str) -> None:
             """Stock music.c do_play: put a song in a jukebox in the room, or list its songs."""
             ...
+
         def do_quit(self, argument: str) -> None:
             """Stock act_comm.c do_quit: save and leave the game; not allowed in a fight."""
             ...
+
         def do_recall(self, argument: str) -> None:
             """Stock act_move.c do_recall: pray to go back to the recall room, which can fail or cost movement."""
             ...
+
         def do_return(self, argument: str) -> None:
             """Stock act_wiz.c do_return: give up the mob you switched into and go back to your own body."""
             ...
+
         def do_rstat(self, argument: str) -> None:
             """Stock act_wiz.c do_rstat: immortal: show every stat of a room."""
             ...
+
         def do_sacrifice(self, argument: str) -> None:
             """Stock act_obj.c do_sacrifice: offer an object on the floor to the gods for a little silver."""
             ...
+
         def do_say(self, argument: str) -> None:
             """Stock act_comm.c do_say: speak to everyone in the room."""
             ...
+
         def do_scan(self, argument: str) -> None:
             """Stock scan.c do_scan: look at the characters in the rooms around you."""
             ...
+
         def do_set(self, argument: str) -> None:
             """Stock act_wiz.c do_set: immortal: set a field of a character, skill, object or room."""
             ...
+
         def do_skills(self, argument: str) -> None:
             """Stock skills.c do_skills: list the skills and spells you have, by level."""
             ...
+
         def do_slookup(self, argument: str) -> None:
             """Stock act_wiz.c do_slookup: immortal: show a skill or spell's table data."""
             ...
+
         def do_split(self, argument: str) -> None:
             """Stock act_comm.c do_split: share gold and silver with the others in your group."""
             ...
+
         def do_sset(self, argument: str) -> None:
             """Stock act_wiz.c do_sset: immortal: set a character's skill percentage."""
             ...
+
         def do_stand(self, argument: str) -> None:
             """Stock act_move.c do_stand: stand up from sleeping, resting or sitting."""
             ...
+
         def do_string(self, argument: str) -> None:
             """Stock act_wiz.c do_string: immortal: change a text field of a character or object."""
             ...
+
         def do_transfer(self, argument: str) -> None:
             """Stock act_wiz.c do_transfer: immortal: move a character or everyone to a room."""
             ...
+
         def do_trip(self, argument: str) -> None:
             """Stock fight.c do_trip: trip your opponent so it falls and loses a round."""
             ...
+
         def do_unread(self, argument: str) -> None:
             """Stock note.c do_unread: list the note boards that hold notes you have not read."""
             ...
+
         def do_wake(self, argument: str) -> None:
             """Stock act_move.c do_wake: wake yourself, or another sleeping character."""
             ...
+
         def do_yell(self, argument: str) -> None:
             """Stock act_comm.c do_yell: shout to everyone in the area."""
             ...
@@ -639,19 +703,12 @@ class Living(
             self.carry_weight -= instance_object.get_weight()
             instance_object.environment = None
             return instance_object
-        elif (
-            instance_object.is_item
-            and instance_object.instance_id in self.equipped.values()
-        ):
-            raise KeyError(
-                "Item is in equipped dict, not inventory! %d"
-                % instance_object.instance_id
-            )
+        elif instance_object.is_item and instance_object.instance_id in self.equipped.values():
+            raise KeyError("Item is in equipped dict, not inventory! %d" % instance_object.instance_id)
         else:
             if not instance_object.is_item:
                 raise TypeError(
-                    "Non-item object attempted "
-                    "to be removed from character object - %s" % type(instance_object)
+                    "Non-item object attempted to be removed from character object - %s" % type(instance_object)
                 )
 
     @override
@@ -667,10 +724,7 @@ class Living(
             hooks.carried(self, instance_object)
             return instance_object
         else:
-            raise KeyError(
-                "Item is in equipped dict, run, screaming! %d"
-                % instance_object.instance_id
-            )
+            raise KeyError("Item is in equipped dict, run, screaming! %d" % instance_object.instance_id)
 
     def send(self, pstr: str) -> None:
         """Send text to the character. This base version does nothing; a character with a connection gets its own."""
@@ -721,9 +775,7 @@ class Living(
         elif val is False:
             self.act |= ActFlag.NPC
         else:
-            raise ValueError(
-                f"Invalid bit set for is_pc: {val}.  Values can only be true or false."
-            )
+            raise ValueError(f"Invalid bit set for is_pc: {val}.  Values can only be true or false.")
 
     def is_good(self) -> bool:
         """Stock IS_GOOD: True when the alignment_side hook says "good"."""
@@ -806,11 +858,7 @@ class Living(
                 inc *= 2
                 points -= 10
         expl += game_utils.c_div(points * inc, 10)
-        return (
-            game_utils.c_div(
-                expl * const.pc_race_table[self.race.name].exp_mult(guild), 100
-            )
-        )
+        return game_utils.c_div(expl * const.pc_race_table[self.race.name].exp_mult(guild), 100)
 
     def reset(self) -> None:
         """Stock handler.c reset_char: for a player, rebuild the stats from the base values. Strip the worn gear's
@@ -818,12 +866,7 @@ class Living(
         if self.is_npc():
             return
 
-        if (
-            self.perm_hit == 0
-            or self.perm_mana == 0
-            or self.perm_move == 0
-            or self.last_level == 0
-        ):
+        if self.perm_hit == 0 or self.perm_mana == 0 or self.perm_move == 0 or self.last_level == 0:
             # do a FULL reset */
             for loc in self.equipped.keys():
                 item = self.get_eq(loc)
@@ -849,7 +892,9 @@ class Living(
             self.perm_hit = self.max_hit
             self.perm_mana = self.max_mana
             self.perm_move = self.max_move
-            self.last_level = game_utils.c_div(cast("Pc", self).played, 3600)  # Pc: is_npc() returned above (see Living.is_npc)
+            self.last_level = game_utils.c_div(
+                cast("Pc", self).played, 3600
+            )  # Pc: is_npc() returned above (see Living.is_npc)
             if self.true_sex < 0 or self.true_sex > 2:
                 if 0 < self.sex < 3:
                     self.true_sex = self.sex
@@ -978,17 +1023,13 @@ class Living(
             return False
         if self.trust < victim.incog_level and self.in_room != victim.in_room:
             return False
-        if (not self.is_npc() and self.act & PlrFlag.HOLYLIGHT) or (
-            self.is_npc() and self.is_immortal()
-        ):
+        if (not self.is_npc() and self.act & PlrFlag.HOLYLIGHT) or (self.is_npc() and self.is_immortal()):
             return True
         if self.is_affected(AffectFlag.BLIND):
             return False
         if self.in_room.is_dark() and not self.is_affected(AffectFlag.INFRARED):  # ty: ignore[missing-union-attribute] a viewer in no room raises AttributeError here, as before: stock can_see (handler.c 2460) passes the NULL in_room to room_is_dark (handler.c 2356), which dereferences it
             return False
-        if victim.is_affected(AffectFlag.INVISIBLE) and not self.is_affected(
-            AffectFlag.DETECT_INVIS
-        ):
+        if victim.is_affected(AffectFlag.INVISIBLE) and not self.is_affected(AffectFlag.DETECT_INVIS):
             return False
         # sneaking */
 
@@ -1028,7 +1069,9 @@ class Living(
                 raise AttributeError("can_see_item: no live item for that id")
         if item is None:  # no caller passes one; stock reads obj->extra_flags of NULL
             raise AttributeError("can_see_item: no item")
-        return hooks.sees_object(self, cast("Items", item))  # an id became its object above (ty does not narrow type() ==)
+        return hooks.sees_object(
+            self, cast("Items", item)
+        )  # an id became its object above (ty does not narrow type() ==)
 
     def stock_can_see_item(self, item: Items) -> bool:
         """Stock handler.c can_see_obj 2495-2520."""
@@ -1059,26 +1102,13 @@ class Living(
         if not room:
             logger.error("No room found for room_id: %s", room_id)
             return False
-        if (
-            room.room_flags & RoomFlag.IMP_ONLY
-            and self.trust < merc.MAX_LEVEL
-        ):
+        if room.room_flags & RoomFlag.IMP_ONLY and self.trust < merc.MAX_LEVEL:
             return False
-        if (
-            room.room_flags & RoomFlag.GODS_ONLY
-            and not self.is_immortal()
-        ):
+        if room.room_flags & RoomFlag.GODS_ONLY and not self.is_immortal():
             return False
-        if (
-            room.room_flags & RoomFlag.HEROES_ONLY
-            and not self.is_immortal()
-        ):
+        if room.room_flags & RoomFlag.HEROES_ONLY and not self.is_immortal():
             return False
-        if (
-            room.room_flags & RoomFlag.NEWBIES_ONLY
-            and self.level > 5
-            and not self.is_immortal()
-        ):
+        if room.room_flags & RoomFlag.NEWBIES_ONLY and self.level > 5 and not self.is_immortal():
             return False
         if not self.is_immortal() and room.clan and self.clan != room.clan:
             return False
@@ -1190,11 +1220,7 @@ class Living(
         arg = arg.lower()
         count = 0
         for candidate in reversed(list(instance.characters.values())):
-            if (
-                candidate.in_room is None
-                or not ch.can_see(candidate)
-                or not game_utils.is_name(arg, candidate.name)
-            ):
+            if candidate.in_room is None or not ch.can_see(candidate) or not game_utils.is_name(arg, candidate.name):
                 continue
             count += 1
             if count == number:
@@ -1232,11 +1258,7 @@ class Living(
         count = 0
         for item_id in ch.items:
             item = instance.items[item_id]
-            if (
-                not item.equipped_to
-                and viewer.can_see_item(item)
-                and game_utils.is_name(arg, item.name.lower())
-            ):
+            if not item.equipped_to and viewer.can_see_item(item) and game_utils.is_name(arg, item.name.lower()):
                 count += 1
                 if count == number:
                     return item
@@ -1336,31 +1358,40 @@ class Living(
                 skill = 40 + 2 * self.level
             elif sn == "sneak" or sn == "hide":
                 skill = self.level * 2 + 20
-            elif (sn == "dodge" and cast("Npc", self).off_flags & OffFlag.DODGE) or (  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
-                sn == "parry" and cast("Npc", self).off_flags & OffFlag.PARRY  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+            elif (
+                sn == "dodge" and cast("Npc", self).off_flags & OffFlag.DODGE
+            ) or (  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+                sn == "parry"
+                and cast("Npc", self).off_flags
+                & OffFlag.PARRY  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
             ):
                 skill = self.level * 2
             elif sn == "shield block":
                 skill = 10 + 2 * self.level
-            elif sn == "second attack" and (
-                self.act & ActFlag.WARRIOR or self.act & ActFlag.THIEF
-            ):
+            elif sn == "second attack" and (self.act & ActFlag.WARRIOR or self.act & ActFlag.THIEF):
                 skill = 10 + 3 * self.level
             elif sn == "third attack" and self.act & ActFlag.WARRIOR:
                 skill = 4 * self.level - 40
             elif sn == "hand to hand":
                 skill = 40 + 2 * self.level
-            elif sn == "trip" and cast("Npc", self).off_flags & OffFlag.TRIP:  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+            elif (
+                sn == "trip" and cast("Npc", self).off_flags & OffFlag.TRIP
+            ):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 10 + 3 * self.level
-            elif sn == "bash" and cast("Npc", self).off_flags & OffFlag.BASH:  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+            elif (
+                sn == "bash" and cast("Npc", self).off_flags & OffFlag.BASH
+            ):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 10 + 3 * self.level
             elif sn == "disarm" and (
-                cast("Npc", self).off_flags & OffFlag.DISARM  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+                cast("Npc", self).off_flags
+                & OffFlag.DISARM  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 or self.act & ActFlag.WARRIOR
                 or self.act & ActFlag.THIEF
             ):
                 skill = 20 + 3 * self.level
-            elif sn == "berserk" and cast("Npc", self).off_flags & OffFlag.BERSERK:  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
+            elif (
+                sn == "berserk" and cast("Npc", self).off_flags & OffFlag.BERSERK
+            ):  # Npc: the mobiles branch, is_pc is False (see Living.is_npc)
                 skill = 3 * self.level
             elif sn == "kick":
                 skill = 10 + 3 * self.level
@@ -1555,12 +1586,8 @@ class Living(
             or (item.extra_flags & ExtraFlag.ANTI_NEUTRAL and self.is_neutral())
         ):
             return False
-        handler_game.act(
-            "You are zapped by $p and drop it.", self, item, None, merc.TO_CHAR
-        )
-        handler_game.act(
-            "$n is zapped by $p and drops it.", self, item, None, merc.TO_ROOM
-        )
+        handler_game.act("You are zapped by $p and drop it.", self, item, None, merc.TO_CHAR)
+        handler_game.act("$n is zapped by $p and drops it.", self, item, None, merc.TO_ROOM)
         self.get(item)
         self.in_room.put(item)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock equip_char (handler.c 1595, obj_to_room 1775) dereferences the NULL in_room
         return True
@@ -1670,11 +1697,7 @@ class Living(
             return
         if slot == "off_hand":
             weapon = self.get_eq("main_hand")
-            if (
-                weapon is not None
-                and self.size < merc.SIZE_LARGE
-                and weapon.weapon_flags & WeaponFlag.TWO_HANDED
-            ):
+            if weapon is not None and self.size < merc.SIZE_LARGE and weapon.weapon_flags & WeaponFlag.TWO_HANDED:
                 self.send("Your hands are tied up with your weapon!\n")
                 return
         elif slot == "main_hand" and not self.is_npc():
@@ -1718,11 +1741,7 @@ class Living(
         # Stock: the first of the wearer's affects with the same type and
         # level at APPLY_SPELL_AFFECT is removed (`lpaf_next = NULL`).
         for lpaf in self.affected[:]:
-            if (
-                lpaf.type == paf.type
-                and lpaf.level == paf.level
-                and lpaf.location == merc.APPLY_SPELL_AFFECT
-            ):
+            if lpaf.type == paf.type and lpaf.level == paf.level and lpaf.location == merc.APPLY_SPELL_AFFECT:
                 if log:
                     logger.error("BUG: location = %d", lpaf.location)
                     logger.error("BUG: type = %s", lpaf.type)
@@ -1806,115 +1825,67 @@ class Living(
         :rtype:
         """
         if slot == "light":
-            handler_game.act(
-                "$n lights $p and holds it.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You light $p and hold it.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n lights $p and holds it.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You light $p and hold it.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "left_finger":
-            handler_game.act(
-                "$n wears $p on $s left finger.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You wear $p on your left finger.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n wears $p on $s left finger.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You wear $p on your left finger.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "right_finger":
-            handler_game.act(
-                "$n wears $p on $s right finger.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You wear $p on your right finger.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n wears $p on $s right finger.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You wear $p on your right finger.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "neck":
-            handler_game.act(
-                "$n wears $p around $s neck.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You wear $p around your neck.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n wears $p around $s neck.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You wear $p around your neck.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "collar":
             # Fix round 1, item 4: stock act_obj.c uses the SAME "neck"
             # text for both WEAR_NECK_1 and WEAR_NECK_2 (act_obj.c
             # ~1438-1447), not a distinct "collar" message.
-            handler_game.act(
-                "$n wears $p around $s neck.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You wear $p around your neck.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n wears $p around $s neck.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You wear $p around your neck.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "body":
             handler_game.act("$n wears $p on $s torso.", self, item, None, merc.TO_ROOM)
-            handler_game.act(
-                "You wear $p on your torso.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You wear $p on your torso.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "head":
             handler_game.act("$n wears $p on $s head.", self, item, None, merc.TO_ROOM)
-            handler_game.act(
-                "You wear $p on your head.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You wear $p on your head.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "legs":
             handler_game.act("$n wears $p on $s legs.", self, item, None, merc.TO_ROOM)
-            handler_game.act(
-                "You wear $p on your legs.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You wear $p on your legs.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "feet":
             handler_game.act("$n wears $p on $s feet.", self, item, None, merc.TO_ROOM)
-            handler_game.act(
-                "You wear $p on your feet.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You wear $p on your feet.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "hands":
             handler_game.act("$n wears $p on $s hands.", self, item, None, merc.TO_ROOM)
-            handler_game.act(
-                "You wear $p on your hands.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You wear $p on your hands.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "arms":
             handler_game.act("$n wears $p on $s arms.", self, item, None, merc.TO_ROOM)
-            handler_game.act(
-                "You wear $p on your arms.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You wear $p on your arms.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "about_body":
-            handler_game.act(
-                "$n wears $p about $s torso.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You wear $p about your torso.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n wears $p about $s torso.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You wear $p about your torso.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "waist":
-            handler_game.act(
-                "$n wears $p about $s waist.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You wear $p about your waist.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n wears $p about $s waist.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You wear $p about your waist.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "left_wrist":
-            handler_game.act(
-                "$n wears $p around $s left wrist.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You wear $p around your left wrist.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n wears $p around $s left wrist.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You wear $p around your left wrist.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "right_wrist":
-            handler_game.act(
-                "$n wears $p around $s right wrist.", self, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You wear $p around your right wrist.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n wears $p around $s right wrist.", self, item, None, merc.TO_ROOM)
+            handler_game.act("You wear $p around your right wrist.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "off_hand":
             handler_game.act("$n wears $p as a shield.", self, item, None, merc.TO_ROOM)
@@ -1926,14 +1897,10 @@ class Living(
             return
         elif slot == "held":
             handler_game.act("$n holds $p in $s hand.", self, item, None, merc.TO_ROOM)
-            handler_game.act(
-                "You hold $p in your hand.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You hold $p in your hand.", self, item, None, merc.TO_CHAR)
             return
         elif slot == "float":
-            handler_game.act(
-                "$n releases $p to float next to $m.", self, item, None, merc.TO_ROOM
-            )
+            handler_game.act("$n releases $p to float next to $m.", self, item, None, merc.TO_ROOM)
             handler_game.act(
                 "You release $p and it floats next to you.",
                 self,
@@ -1960,21 +1927,13 @@ class Living(
             return
         skill = self.get_weapon_skill(sn)
         if skill >= 100:
-            handler_game.act(
-                "$p feels like a part of you!", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$p feels like a part of you!", self, item, None, merc.TO_CHAR)
         elif skill > 85:
-            handler_game.act(
-                "You feel quite confident with $p.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You feel quite confident with $p.", self, item, None, merc.TO_CHAR)
         elif skill > 70:
-            handler_game.act(
-                "You are skilled with $p.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You are skilled with $p.", self, item, None, merc.TO_CHAR)
         elif skill > 50:
-            handler_game.act(
-                "Your skill with $p is adequate.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("Your skill with $p is adequate.", self, item, None, merc.TO_CHAR)
         elif skill > 25:
             handler_game.act(
                 "$p feels a little clumsy in your hands.",
@@ -1984,9 +1943,7 @@ class Living(
                 merc.TO_CHAR,
             )
         elif skill > 1:
-            handler_game.act(
-                "You fumble and almost drop $p.", self, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You fumble and almost drop $p.", self, item, None, merc.TO_CHAR)
         else:
             handler_game.act(
                 "You don't even know which end is up on $p.",

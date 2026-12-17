@@ -12,7 +12,15 @@ if TYPE_CHECKING:
     from rom24.handler_pc import Pc
 
 # KBK merc.h 1315-1347: the phylacteries.
-BLACK_SAPPHIRE, FIRE_OPAL, BLACK_OPAL, SOAPSTONE, BLOODSTONE, BLACK_PEARL, DIAMOND = 2969, 2970, 2971, 2972, 2973, 2974, 2975
+BLACK_SAPPHIRE, FIRE_OPAL, BLACK_OPAL, SOAPSTONE, BLOODSTONE, BLACK_PEARL, DIAMOND = (
+    2969,
+    2970,
+    2971,
+    2972,
+    2973,
+    2974,
+    2975,
+)
 PALE_JADE, VIOLET_GARNET, SPHERICAL_MALACHITE, SUNSTONE, ZIRCON, STRIPED_GLASS = 2976, 2977, 2978, 2979, 2980, 2981
 BASALT, STAR_DIOPSIDE, ROUNDED_JADE, MALACHITE_DISC, PALE_AQUAMARINE, GRANITE = 2982, 2983, 2984, 2985, 2986, 2987
 AMETHYST, MILKY_QUARTZ, TAUROIDAL_BERYL, SOMETHING_OILY, ANGLED_JASPER, JADE = 2988, 2989, 2990, 2991, 2992, 2993
@@ -21,14 +29,28 @@ CATS_EYE, CATS_EYE_AGATE, FACETED_JASPER, RAINBOW_MOONSTONE, BLACK_DIAMOND = 299
 # KBK necro.c 461-655: by the dead one's class, the least roll for each
 # phylactery, highest first; below them all, a cat's eye.
 PHYLACTERIES: dict[str, tuple[tuple[int, int], ...]] = {
-    "necromancer": ((90, DIAMOND), (80, CATS_EYE_AGATE), (65, ROUNDED_JADE), (50, BLACK_SAPPHIRE), (25, FACETED_JASPER)),
+    "necromancer": (
+        (90, DIAMOND),
+        (80, CATS_EYE_AGATE),
+        (65, ROUNDED_JADE),
+        (50, BLACK_SAPPHIRE),
+        (25, FACETED_JASPER),
+    ),
     "healer": ((90, BLACK_DIAMOND), (80, AMETHYST), (60, PALE_AQUAMARINE), (40, STAR_DIOPSIDE)),
     "elementalist": (
-        (90, RAINBOW_MOONSTONE), (75, BASALT), (60, STRIPED_GLASS), (45, ZIRCON), (35, MALACHITE_DISC),
+        (90, RAINBOW_MOONSTONE),
+        (75, BASALT),
+        (60, STRIPED_GLASS),
+        (45, ZIRCON),
+        (35, MALACHITE_DISC),
         (25, VIOLET_GARNET),
     ),
     "channeler": (
-        (90, SPHERICAL_MALACHITE), (80, CATS_EYE_AGATE), (65, SOMETHING_OILY), (50, PALE_AQUAMARINE), (40, SOAPSTONE),
+        (90, SPHERICAL_MALACHITE),
+        (80, CATS_EYE_AGATE),
+        (65, SOMETHING_OILY),
+        (50, PALE_AQUAMARINE),
+        (40, SOAPSTONE),
         (25, TAUROIDAL_BERYL),
     ),
     "ranger": ((90, FIRE_OPAL), (75, JADE), (60, BASALT), (45, STRIPED_GLASS), (30, ZIRCON)),
@@ -36,15 +58,29 @@ PHYLACTERIES: dict[str, tuple[tuple[int, int], ...]] = {
     "thief": ((90, CATS_EYE_AGATE), (80, ROUNDED_JADE), (60, ANGLED_JASPER), (40, MILKY_QUARTZ), (25, PALE_AQUAMARINE)),
     "warrior": ((90, FIRE_OPAL), (80, GRANITE), (60, ROUNDED_JADE), (40, BASALT), (25, ZIRCON)),
     "zealot": (
-        (90, SPHERICAL_MALACHITE), (75, MALACHITE_DISC), (60, PALE_JADE), (45, BLOODSTONE), (35, BLACK_OPAL),
+        (90, SPHERICAL_MALACHITE),
+        (75, MALACHITE_DISC),
+        (60, PALE_JADE),
+        (45, BLOODSTONE),
+        (35, BLACK_OPAL),
         (25, BLACK_SAPPHIRE),
     ),
     "anti-paladin": ((90, BLACK_PEARL), (70, PALE_JADE), (55, SUNSTONE), (35, STAR_DIOPSIDE), (25, FIRE_OPAL)),
     "paladin": (
-        (90, BLACK_PEARL), (70, PALE_JADE), (55, SUNSTONE), (45, BASALT), (35, ZIRCON), (25, PALE_AQUAMARINE),
+        (90, BLACK_PEARL),
+        (70, PALE_JADE),
+        (55, SUNSTONE),
+        (45, BASALT),
+        (35, ZIRCON),
+        (25, PALE_AQUAMARINE),
     ),
     "druid": (
-        (90, GRANITE), (70, JADE), (60, TAUROIDAL_BERYL), (50, BASALT), (40, STRIPED_GLASS), (30, ZIRCON),
+        (90, GRANITE),
+        (70, JADE),
+        (60, TAUROIDAL_BERYL),
+        (50, BASALT),
+        (40, STRIPED_GLASS),
+        (30, ZIRCON),
         (25, AMETHYST),
     ),
 }
@@ -81,18 +117,28 @@ def do_ritual_of_abominations(ctx: api.CommandCtx) -> None:
         return
     ch.mana -= 300
     corpse.packs["kbk"].no_phylactery = True
-    handler_game.act("You kneel over $p and begin reciting unholy and forbidden incantations.", ch, corpse, None, merc.TO_CHAR)
+    handler_game.act(
+        "You kneel over $p and begin reciting unholy and forbidden incantations.", ch, corpse, None, merc.TO_CHAR
+    )
     handler_game.act(
         "Resting your bony hand on its already-rotting chest, you begin to drain its life energy.",
-        ch, corpse, None, merc.TO_CHAR,
+        ch,
+        corpse,
+        None,
+        merc.TO_CHAR,
     )
     handler_game.act(
         "A phylactery formed from $p's own energy pulses into existence before you!", ch, corpse, None, merc.TO_CHAR
     )
-    handler_game.act("$n kneels over $p and begins reciting unholy and forbidden incantations.", ch, corpse, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n kneels over $p and begins reciting unholy and forbidden incantations.", ch, corpse, None, merc.TO_ROOM
+    )
     handler_game.act(
         "Pulsing with energy, a phylactery appears before $n, surrounded in a hazy, dark aura.",
-        ch, corpse, None, merc.TO_ROOM,
+        ch,
+        corpse,
+        None,
+        merc.TO_ROOM,
     )
     handler_game.act(
         "$p grows charred and black, devoid of anything beyond rotting flesh and bones.", ch, corpse, None, merc.TO_CHAR
@@ -104,7 +150,9 @@ def do_ritual_of_abominations(ctx: api.CommandCtx) -> None:
     template = instance.item_templates[phylactery_vnum(corpse.packs["kbk"].owner_class, roll)]
     phylactery = object_creator.create_item(template, 0)
     ch.put(phylactery)
-    handler_game.act("A sickening aura surrounds you as you stand, your hand wrapped around $p.", ch, phylactery, None, merc.TO_CHAR)
+    handler_game.act(
+        "A sickening aura surrounds you as you stand, your hand wrapped around $p.", ch, phylactery, None, merc.TO_CHAR
+    )
     handler_game.act(
         "A sickening aura surrounds $n as $e stands, $s hand wrapped around $p.", ch, phylactery, None, merc.TO_ROOM
     )

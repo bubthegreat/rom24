@@ -50,6 +50,7 @@ def stock_text(text: str) -> str:
     as "[" and "]", every other character as it is."""
     return _STOCK_ESCAPE_RE.sub(lambda match: STOCK_ESCAPES[match.group(0)], text)
 
+
 TERMINAL_TYPES = (
     "unknown",
     "pyom",
@@ -250,18 +251,10 @@ COLOR_MAP["pyom"] = {
     "[/": ColorToken("", "[/", "{/", "", "", "\012", "\012", "", ""),
     "[[": ColorToken("[", "[[", "[", "[", "[", "[", "[", "[", "["),
     "]]": ColorToken("]", "]]", "]", "]", "]", "]", "]", "]", "]"),
-    "[x": ColorToken(
-        "", "[x", "{x", "&d", "~!", "\033[0m", "\033[0m", "%^RESET%^", "<RESET>"
-    ),
-    "[L": ColorToken(
-        "", "[L", "{L", "&L", "~L", "\033[1m", "\033[1m", "%^BOLD%^", "<BOLD>"
-    ),
-    "[i": ColorToken(
-        "", "[i", "{i", "&i", "~i", "\033[3m", "\033[3m", "%^ITALIC%^", "<ITALIC>"
-    ),
-    "[u": ColorToken(
-        "", "[u", "{u", "&u", "~u", "\033[4m", "\033[4m", "%^UNDERLINE%^", "<UNDERLINE>"
-    ),
+    "[x": ColorToken("", "[x", "{x", "&d", "~!", "\033[0m", "\033[0m", "%^RESET%^", "<RESET>"),
+    "[L": ColorToken("", "[L", "{L", "&L", "~L", "\033[1m", "\033[1m", "%^BOLD%^", "<BOLD>"),
+    "[i": ColorToken("", "[i", "{i", "&i", "~i", "\033[3m", "\033[3m", "%^ITALIC%^", "<ITALIC>"),
+    "[u": ColorToken("", "[u", "{u", "&u", "~u", "\033[4m", "\033[4m", "%^UNDERLINE%^", "<UNDERLINE>"),
     "[f": ColorToken(
         "",
         "[f",
@@ -295,27 +288,13 @@ COLOR_MAP["pyom"] = {
         "%^STRIKETHRU%^",
         "<STRIKEOUT>",
     ),
-    "[H": ColorToken(
-        "", "[H", "{H", "", "", "\033[H", "\033[H", "%^HOME%^", ""
-    ),  # Home
-    "[_": ColorToken(
-        "", "[_", "{_", "", "", "\033[K", "\033[K", "%^CLEARLINE%^", ""
-    ),  # Clear to end of line
-    "[@": ColorToken(
-        "", "[@", "{@", "", "", "\033[J", "\033[J", "", ""
-    ),  # Clear to end of screen
-    "[^": ColorToken(
-        "", "[^", "{^", "", "", "\033[A", "\033[A", "%^CURS_UP%^", ""
-    ),  # Cursor up
-    "[v": ColorToken(
-        "", "[v", "{v", "", "", "\033[B", "\033[B", "%^CURS_DOWN%^", ""
-    ),  # Cursor down
-    "[>": ColorToken(
-        "", "[>", "{>", "", "", "\033[C", "\033[C", "%^CURS_RIGHT%^", ""
-    ),  # Cursor right
-    "[<": ColorToken(
-        "", "[<", "{<", "", "", "\033[D", "\033[D", "%^CURS_LEFT%^", ""
-    ),  # Cursor left
+    "[H": ColorToken("", "[H", "{H", "", "", "\033[H", "\033[H", "%^HOME%^", ""),  # Home
+    "[_": ColorToken("", "[_", "{_", "", "", "\033[K", "\033[K", "%^CLEARLINE%^", ""),  # Clear to end of line
+    "[@": ColorToken("", "[@", "{@", "", "", "\033[J", "\033[J", "", ""),  # Clear to end of screen
+    "[^": ColorToken("", "[^", "{^", "", "", "\033[A", "\033[A", "%^CURS_UP%^", ""),  # Cursor up
+    "[v": ColorToken("", "[v", "{v", "", "", "\033[B", "\033[B", "%^CURS_DOWN%^", ""),  # Cursor down
+    "[>": ColorToken("", "[>", "{>", "", "", "\033[C", "\033[C", "%^CURS_RIGHT%^", ""),  # Cursor right
+    "[<": ColorToken("", "[<", "{<", "", "", "\033[D", "\033[D", "%^CURS_LEFT%^", ""),  # Cursor left
     # Background colors
     "]d": ColorToken(
         "",

@@ -3,6 +3,7 @@
 Stock references: db.c area_update / reset_area (M/G/E/R handling, mob->zone),
 update.c mobile_update (wander and scavenge odds) and char_update (wander home).
 """
+
 import copy
 import pathlib
 import re
@@ -100,7 +101,7 @@ def _shopkeeper_resets(vnum):
         for i, reset in enumerate(resets):
             if reset.command == "M" and reset.arg1 == vnum:
                 block = [reset]
-                for following in resets[i + 1:]:
+                for following in resets[i + 1 :]:
                     if following.command not in ("G", "E"):
                         break
                     block.append(following)
@@ -117,7 +118,8 @@ def test_second_reset_gives_shopkeeper_no_duplicate_items(booted_world, discord)
 
     db.reset_area(area)  # first reset: the keeper exists and is stocked
     keeper = next(
-        instance.characters[i] for i in room.people
+        instance.characters[i]
+        for i in room.people
         if instance.characters[i].is_npc() and instance.characters[i].vnum == 604
     )
     stock_before = list(keeper.inventory)
@@ -131,10 +133,7 @@ def test_second_reset_gives_shopkeeper_no_duplicate_items(booted_world, discord)
 def test_reset_mob_has_zone_set(booted_world, discord):
     room = _room(3014)
     vnum = 3062
-    here = sum(
-        1 for i in room.people
-        if instance.characters[i].is_npc() and instance.characters[i].vnum == vnum
-    )
+    here = sum(1 for i in room.people if instance.characters[i].is_npc() and instance.characters[i].vnum == vnum)
     before = set(room.people)
     area = SimpleNamespace(reset_list=[_reset("M", vnum, 999, 3014, here + 1)], player_count=0)
 
@@ -151,9 +150,7 @@ def test_reset_mob_has_zone_set(booted_world, discord):
 
 
 def test_r_reset_shuffles_every_exit(booted_world, monkeypatch, discord):
-    rand = next(
-        r for a in instance.areas.values() for r in a.reset_list if r.command == "R"
-    )
+    rand = next(r for a in instance.areas.values() for r in a.reset_list if r.command == "R")
     room = _room(rand.arg1)
     assert rand.arg2 == 6
     original = list(room.exit)
@@ -190,8 +187,11 @@ def walker(booted_world, monkeypatch):
     mob = spawn_mob(3068, room)
     mob.spec_fun = None
     for bit in (
-        ActFlag.SENTINEL, ActFlag.SCAVENGER, ActFlag.STAY_AREA,
-        ActFlag.OUTDOORS, ActFlag.INDOORS,
+        ActFlag.SENTINEL,
+        ActFlag.SCAVENGER,
+        ActFlag.STAY_AREA,
+        ActFlag.OUTDOORS,
+        ActFlag.INDOORS,
     ):
         mob.act &= ~bit
     spawned = [mob]
@@ -201,9 +201,7 @@ def walker(booted_world, monkeypatch):
     pin_range(monkeypatch, lambda a, b: a)
     north = room.exit[merc.DIR_NORTH]
     assert north and north.to_room and not north.exit_info & ExitFlag.CLOSED
-    yield SimpleNamespace(
-        mob=mob, room=room, north_room=instance.rooms[north.to_room], spawned=spawned
-    )
+    yield SimpleNamespace(mob=mob, room=room, north_room=instance.rooms[north.to_room], spawned=spawned)
     # Clean up against the real character list, not the test's stand-in.
     monkeypatch.undo()
     for npc in spawned:
@@ -253,7 +251,7 @@ def test_scavenger_uses_number_bits_6(walker, monkeypatch, discord, roll, takes)
     mob.act |= ActFlag.SENTINEL
     mob.act |= ActFlag.SCAVENGER
     loot = spawn_item(3011, walker.room)  # bread: takeable
-    loot.cost = 10 ** 9  # the most valuable thing in the room
+    loot.cost = 10**9  # the most valuable thing in the room
     bits = _Bits(b6=roll)
     pin_bits(monkeypatch, bits)
 
@@ -290,9 +288,7 @@ def test_mob_away_from_home_wanders_home(walker, monkeypatch, discord):
     other = spawn_mob(3068, away)
     walker.spawned.append(other)
     other.hit, other.max_hit = 1, 100
-    monkeypatch.setattr(
-        instance, "characters", {mob.instance_id: mob, other.instance_id: other}
-    )
+    monkeypatch.setattr(instance, "characters", {mob.instance_id: mob, other.instance_id: other})
 
     update.char_update()
 
@@ -304,8 +300,7 @@ def test_mob_away_from_home_wanders_home(walker, monkeypatch, discord):
 def test_geared_e_reset_mob_wanders_home(walker, monkeypatch, discord):
     """Task 20: the wander-home extract_char frees each worn item once."""
     mob = walker.mob
-    for vnum, wear in ((merc.OBJ_VNUM_SCHOOL_VEST, merc.WEAR_BODY),
-                       (merc.OBJ_VNUM_SCHOOL_SHIELD, merc.WEAR_SHIELD)):
+    for vnum, wear in ((merc.OBJ_VNUM_SCHOOL_VEST, merc.WEAR_BODY), (merc.OBJ_VNUM_SCHOOL_SHIELD, merc.WEAR_SHIELD)):
         db.g_e_reset(_reset("E", vnum, -1, wear), True, 0, mob)
     gear = [i for i in mob.equipped.values() if i]
     assert len(gear) == 2 and sorted(gear) == sorted(mob.inventory)
@@ -335,16 +330,17 @@ def _live_npcs(vnum):
 def _unused_mob_vnum():
     """A plain (non-shop) mob with no live instance, so a world limit of 1 is exact."""
     return next(
-        vnum for vnum, tpl in instance.npc_templates.items()
+        vnum
+        for vnum, tpl in instance.npc_templates.items()
         if not instance.instances_by_npc.get(vnum) and not tpl.pShop
     )
 
 
 def _unused_item_vnum(item_type=None):
     return next(
-        vnum for vnum, tpl in instance.item_templates.items()
-        if not instance.instances_by_item.get(vnum)
-        and (item_type is None or tpl.item_type == item_type)
+        vnum
+        for vnum, tpl in instance.item_templates.items()
+        if not instance.instances_by_item.get(vnum) and (item_type is None or tpl.item_type == item_type)
     )
 
 
@@ -425,9 +421,7 @@ def chest(booted_world):
 
 
 def _p_reset(chest, item_vnum, limit, fill):
-    return SimpleNamespace(
-        reset_list=[_reset("P", item_vnum, limit, chest.vnum, fill)], player_count=0
-    )
+    return SimpleNamespace(reset_list=[_reset("P", item_vnum, limit, chest.vnum, fill)], player_count=0)
 
 
 def test_p_reset_adds_nothing_to_a_full_container(chest, discord):
@@ -464,11 +458,14 @@ def test_p_reset_respects_the_item_world_limit(chest, monkeypatch, discord):
         elsewhere.extract()
 
 
-@pytest.mark.parametrize("item_vnum, wear, slot", [
-    (3043, merc.WEAR_FINGER_R, "right_finger"),  # a ring fits either finger
-    (merc.OBJ_VNUM_SCHOOL_SHIELD, merc.WEAR_SHIELD, "off_hand"),
-    (9225, merc.WEAR_HOLD, "held"),  # magic dust: equip_char never checks wear flags
-])
+@pytest.mark.parametrize(
+    "item_vnum, wear, slot",
+    [
+        (3043, merc.WEAR_FINGER_R, "right_finger"),  # a ring fits either finger
+        (merc.OBJ_VNUM_SCHOOL_SHIELD, merc.WEAR_SHIELD, "off_hand"),
+        (9225, merc.WEAR_HOLD, "held"),  # magic dust: equip_char never checks wear flags
+    ],
+)
 def test_e_reset_equips_into_the_reset_wear_location(booted_world, discord, item_vnum, wear, slot):
     mob_vnum = _unused_mob_vnum()
     area = SimpleNamespace(
@@ -543,7 +540,8 @@ def test_number_percent_can_roll_100(monkeypatch):
 def test_no_percentile_roll_is_capped_at_99():
     src = pathlib.Path(db.__file__).parent.parent
     capped = sorted(
-        str(path.relative_to(src)) for path in src.rglob("*.py")
+        str(path.relative_to(src))
+        for path in src.rglob("*.py")
         if re.search(r"(randint|number_range)\(1,\s*99\)", path.read_text())
     )
     assert capped == []

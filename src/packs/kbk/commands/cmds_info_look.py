@@ -39,7 +39,20 @@ EVALUATION = api.flag(api.PlrFlag, "evaluation", 1 << 9)
 
 HIGHEST = 60  # KBK's MAX_LEVEL: `ch->level == 60`
 
-DIRECTIONS = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "west": 3, "u": 4, "up": 4, "d": 5, "down": 5}
+DIRECTIONS = {
+    "n": 0,
+    "north": 0,
+    "e": 1,
+    "east": 1,
+    "s": 2,
+    "south": 2,
+    "w": 3,
+    "west": 3,
+    "u": 4,
+    "up": 4,
+    "d": 5,
+    "down": 5,
+}
 
 
 def _loc_name(location: int) -> str:
@@ -118,7 +131,12 @@ def do_examine(ctx: api.CommandCtx) -> None:
         return
     ch.do_look(arg)
     item = ch.get_item_here(arg)
-    if item is not None and item.item_type in (merc.ITEM_DRINK_CON, merc.ITEM_CONTAINER, merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
+    if item is not None and item.item_type in (
+        merc.ITEM_DRINK_CON,
+        merc.ITEM_CONTAINER,
+        merc.ITEM_CORPSE_NPC,
+        merc.ITEM_CORPSE_PC,
+    ):
         ch.do_look("in %s" % arg)
 
 
@@ -296,7 +314,11 @@ def _shown_where(ch: Living, victim: Living) -> bool:
 
 def _where_line(ch: Living, victim: Living, name: str) -> str:
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    return "%s%s %s\n" % ("(PK) " if handler.can_pk(ch, victim) else "", terminal.as_typed("%-28s" % name), cast("Room", victim.in_room).name)
+    return "%s%s %s\n" % (
+        "(PK) " if handler.can_pk(ch, victim) else "",
+        terminal.as_typed("%-28s" % name),
+        cast("Room", victim.in_room).name,
+    )
 
 
 @api.command("where", pos=merc.POS_RESTING, override=True)
@@ -462,8 +484,16 @@ def do_count(ctx: api.CommandCtx) -> None:
 
 # KBK act_info.c 4834-4866: the weapon's class, by the engine's name of it.
 _WEAPON_WORDS = {
-    "exotic": "exotic", "sword": "sword", "dagger": "dagger", "spear": "spear", "mace": "mace",
-    "axe": "axe", "flail": "flail", "whip": "whip", "polearm": "polearm", "staff": "staff",
+    "exotic": "exotic",
+    "sword": "sword",
+    "dagger": "dagger",
+    "spear": "spear",
+    "mace": "mace",
+    "axe": "axe",
+    "flail": "flail",
+    "whip": "whip",
+    "polearm": "polearm",
+    "staff": "staff",
 }
 
 
@@ -474,7 +504,11 @@ def _restrict_text(item: Items) -> str:
 
 
 def _spell_names(values: Iterable[object]) -> str:
-    return "".join(" '%s'" % const.skill_table[value].name for value in values if isinstance(value, str) and value in const.skill_table)
+    return "".join(
+        " '%s'" % const.skill_table[value].name
+        for value in values
+        if isinstance(value, str) and value in const.skill_table
+    )
 
 
 @api.command("lore", pos=merc.POS_DEAD)
@@ -502,7 +536,17 @@ def do_lore(ctx: api.CommandCtx) -> None:
     ch.send(
         "%s is a %s, and can be referred to as %s.\nExtra flags %s.\nRestrict flags %s.\n"
         "Weight is %d, value is %d, level is %d.\nIt is made of %s.\n"
-        % (short, item.item_type, terminal.as_typed(item.name), extra, _restrict_text(item), item.weight, item.cost, item.level, item.material)
+        % (
+            short,
+            item.item_type,
+            terminal.as_typed(item.name),
+            extra,
+            _restrict_text(item),
+            item.weight,
+            item.cost,
+            item.level,
+            item.material,
+        )
     )
     v = item.value
     if item.item_type in (merc.ITEM_SCROLL, merc.ITEM_POTION, merc.ITEM_PILL):
@@ -524,7 +568,10 @@ def do_lore(ctx: api.CommandCtx) -> None:
         if item.weapon_flags:
             ch.send("Weapons flags: %s.\n" % flags.text(item.weapon_flags))
     elif item.item_type == merc.ITEM_ARMOR:
-        ch.send("Armor class is %d pierce, %d bash, %d slash, and %d vs. magic.\n" % tuple(cast("int", value) for value in v[:4]))
+        ch.send(
+            "Armor class is %d pierce, %d bash, %d slash, and %d vs. magic.\n"
+            % tuple(cast("int", value) for value in v[:4])
+        )
     if not item.enchanted:
         for paf in instance.item_templates[item.vnum].affected:
             if paf.location != merc.APPLY_NONE and paf.modifier != 0:
@@ -569,9 +616,16 @@ def do_eye(ctx: api.CommandCtx) -> None:
         return
     ch.send("You begin watching things through the eyes of a hunter.\nThe shadows are revealed to you.\n")
     for bit, seen in ((AffectFlag.DETECT_INVIS, "invisible"), (AffectFlag.DETECT_HIDDEN, "hidden")):
-        ch.affect_add(handler.init_affect(
-            sn, ch.level, ch.level // 4, bitvector=bit, aftype=state.AFT_POWER, msg="grants the ability to detect the %s" % seen,
-        ))
+        ch.affect_add(
+            handler.init_affect(
+                sn,
+                ch.level,
+                ch.level // 4,
+                bitvector=bit,
+                aftype=state.AFT_POWER,
+                msg="grants the ability to detect the %s" % seen,
+            )
+        )
     ch.mana -= 40
     ctx.improve(sn, True, 1)
 
@@ -591,10 +645,7 @@ def do_xlook(ctx: api.CommandCtx) -> None:
         return
     room = _room(victim)
     name = victim.short_descr if victim.is_npc() else victim.name
-    ch.send(
-        "%s is at '%s' (%d) of area '%s'\n"
-        % (terminal.as_typed(name), room.name, room.vnum, room.area)
-    )
+    ch.send("%s is at '%s' (%d) of area '%s'\n" % (terminal.as_typed(name), room.name, room.vnum, room.area))
     ch.send("In room: ")
     found = 0
     for vch in state.people(room):

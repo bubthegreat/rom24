@@ -50,9 +50,7 @@ def do_authenticator(ctx: api.CommandCtx) -> None:
                     "Please add a new time-based account to your authenticator, using %s as the code.\n"
                     % ch.auth.secret
                 )
-                ch.send(
-                    "If you don't have a smartphone app, you can get a Windows version at https://winauth.com/\n"
-                )
+                ch.send("If you don't have a smartphone app, you can get a Windows version at https://winauth.com/\n")
                 return
 
     if arg1 == "off" or arg1 == "deactivate" or arg1 == "disable" or arg1 == "remove":
@@ -66,9 +64,7 @@ def do_authenticator(ctx: api.CommandCtx) -> None:
             else:
                 argument, arg3 = game_utils.read_word(argument, False)
                 if not arg3:
-                    ch.send(
-                        "You must provide the current auth token to remove your authenticator.\n"
-                    )
+                    ch.send("You must provide the current auth token to remove your authenticator.\n")
                     return
                 elif not ch.auth.verify(arg3):
                     ch.send("Incorrect token.  Operation cancelled.\n")
@@ -78,5 +74,6 @@ def do_authenticator(ctx: api.CommandCtx) -> None:
                     ch.save()
                     ch.send("Authentication is now disabled.\n")
                     return
+
 
 api.register("authenticator", do_authenticator, pos=merc.POS_DEAD, level=0, log=merc.LOG_NEVER, show=1)

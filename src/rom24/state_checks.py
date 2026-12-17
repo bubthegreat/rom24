@@ -1,5 +1,6 @@
 """Small checks on a character, an item or a table, most of them stock's merc.h macros (IS_NPC, GET_AC,
 WAIT_STATE...)."""
+
 from __future__ import annotations
 
 import logging
@@ -23,6 +24,7 @@ logger = logging.getLogger(__name__)
 
 _K = TypeVar("_K", bound="Hashable")
 _V = TypeVar("_V")
+
 
 # utility functions
 def name_lookup(pdict: Mapping[_K, object], arg: str, key: str = "name") -> _K | None:
@@ -131,9 +133,7 @@ def GET_AC(ch: Living, ptype: int) -> int:
     """Stock merc.h GET_AC: ``ch``'s armor class of type ``ptype``, plus the dexterity bonus if awake."""
     from rom24.const import dex_app
 
-    return ch.armor[ptype] + (
-        dex_app[ch.stat(merc.STAT_DEX)].defensive if IS_AWAKE(ch) else 0
-    )
+    return ch.armor[ptype] + (dex_app[ch.stat(merc.STAT_DEX)].defensive if IS_AWAKE(ch) else 0)
 
 
 def GET_HITROLL(ch: Living) -> int:

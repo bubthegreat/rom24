@@ -25,9 +25,7 @@ def do_sell(ctx: api.CommandCtx) -> None:
         return
     item = ch.get_item_carry(arg, ch)
     if not item:
-        handler_game.act(
-            "$n tells you 'You don't have that item'.", keeper, None, ch, merc.TO_VICT
-        )
+        handler_game.act("$n tells you 'You don't have that item'.", keeper, None, ch, merc.TO_VICT)
         ch.reply = keeper
         return
     if not ch.can_drop_item(item):
@@ -36,9 +34,7 @@ def do_sell(ctx: api.CommandCtx) -> None:
     if hooks.refused(ch, "sell", item):
         return
     if not keeper.can_see_item(item):
-        handler_game.act(
-            "$n doesn't see what you are offering.", keeper, None, ch, merc.TO_VICT
-        )
+        handler_game.act("$n doesn't see what you are offering.", keeper, None, ch, merc.TO_VICT)
         return
     cost = shop_utils.get_cost(keeper, item, False)
     if cost <= 0:

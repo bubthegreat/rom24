@@ -1,4 +1,5 @@
 """Reads each pack's table JSON files at boot and fills the engine's tables from them."""
+
 from __future__ import annotations
 
 import json
@@ -38,7 +39,10 @@ def stage(chosen: list[packs.Pack]) -> Staged:
 
     Only the row that is left after every override is checked against its
     class: an earlier pack's row may not know a field of it."""
-    orders = {word: [(pack, order) for pack in chosen if (order := _order(pack, word)) is not None] for word in packs.ORDER_FILES}
+    orders = {
+        word: [(pack, order) for pack in chosen if (order := _order(pack, word)) is not None]
+        for word in packs.ORDER_FILES
+    }
     # For commands and skills: the names that stay of the packs before the one
     # that replaces them, and those packs.
     kept: dict[str, dict[str, int]] = {}
@@ -88,8 +92,10 @@ def stage(chosen: list[packs.Pack]) -> Staged:
             const.spell_shown(name, const.SPELLS.layers(name)[-1].thing)
         for kind, word in ((interp.COMMANDS, "commands"), (const.SPELLS, "skills")):
             gone = {
-                name for name in kind.table
-                if word in kept and name not in kept[word]
+                name
+                for name in kind.table
+                if word in kept
+                and name not in kept[word]
                 and (kind.source(name) or registry.ENGINE).split("/")[0] in before[word]
             }
             if word == "commands":
@@ -99,7 +105,10 @@ def stage(chosen: list[packs.Pack]) -> Staged:
                     if const.skill_table[name].spell_fun:
                         del const.skill_table[name]
             if word in kept:
-                told.append("%s: %s replaces those of %s; %d hidden" % (word, orders[word][-1][0].name, ", ".join(sorted(before[word])), len(gone)))
+                told.append(
+                    "%s: %s replaces those of %s; %d hidden"
+                    % (word, orders[word][-1][0].name, ", ".join(sorted(before[word])), len(gone))
+                )
         # Spells register before the rows: put them all in order for prefixes.
         const.sort_skill_table()
         const.link_pc_races()
@@ -133,7 +142,9 @@ def _path(tok: SaveToken, pack: packs.Pack) -> str:
     return os.path.join(pack.data_dir, tok.name + settings.DATA_EXTN)
 
 
-def _merge(tok: SaveToken, chosen: list[packs.Pack], told: list[str]) -> tuple[dict[str | int, object], dict[str | int, packs.Pack]]:
+def _merge(
+    tok: SaveToken, chosen: list[packs.Pack], told: list[str]
+) -> tuple[dict[str | int, object], dict[str | int, packs.Pack]]:
     """One table's rows from every pack's file, and the pack each is from. A
     list's entries count as rows 0, 1, ..."""
     rows: dict[str | int, object] = {}
@@ -184,15 +195,21 @@ def _spells_of_code(tok: SaveToken, key: str | int, pack: packs.Pack, chosen: li
     ``pack``."""
     if tok.name != "skill_table" or not isinstance(key, str) or key not in const.SPELLS.registered():
         return False
-    return (const.SPELLS.source(key) or registry.ENGINE).split("/")[0] in {one.name for one in chosen[: chosen.index(pack)]}
+    return (const.SPELLS.source(key) or registry.ENGINE).split("/")[0] in {
+        one.name for one in chosen[: chosen.index(pack)]
+    }
 
 
-def _spell_data(tok: SaveToken, rows: dict[str | int, object], owners: dict[str | int, packs.Pack]) -> dict[str, dict[str, object]]:
+def _spell_data(
+    tok: SaveToken, rows: dict[str | int, object], owners: dict[str | int, packs.Pack]
+) -> dict[str, dict[str, object]]:
     """Take the rows that change a spell of code out of ``rows``, checked."""
     found: dict[str, dict[str, object]] = {}
     mistakes: list[str] = []
     for key in [key for key, row in rows.items() if isinstance(row, dict) and row.get("__override__")]:
-        row = {name: value for name, value in cast("dict[str, object]", rows.pop(key)).items() if name != "__override__"}
+        row = {
+            name: value for name, value in cast("dict[str, object]", rows.pop(key)).items() if name != "__override__"
+        }
         path = _path(tok, owners.pop(key))
         try:
             found[str(key)] = const.SpellData.model_validate(row).model_dump(exclude_none=True)
@@ -210,8 +227,10 @@ def _check(tok: SaveToken, rows: dict[str | int, object], owners: dict[str | int
         wrong = _check_row(tok, key, rows)
         if not wrong:
             continue
-        if tok.pick and key not in tok.table and any(
-            source.startswith(pack.name + "/") and source.endswith(".py") for source in loading.report.failed
+        if (
+            tok.pick
+            and key not in tok.table
+            and any(source.startswith(pack.name + "/") and source.endswith(".py") for source in loading.report.failed)
         ):
             # The file with this row's class did not load at this boot, so
             # nothing knows its extra fields. That is reported; the game
@@ -223,7 +242,9 @@ def _check(tok: SaveToken, rows: dict[str | int, object], owners: dict[str | int
             continue
         mistakes.setdefault(_path(tok, pack), []).extend(wrong)
     if mistakes:
-        raise ValueError("\n".join("bad table file %s: %s" % (path, "\n".join(wrong)) for path, wrong in mistakes.items()))
+        raise ValueError(
+            "\n".join("bad table file %s: %s" % (path, "\n".join(wrong)) for path, wrong in mistakes.items())
+        )
 
 
 def _check_row(tok: SaveToken, key: str | int, rows: dict[str | int, object]) -> list[str]:
@@ -260,6 +281,10 @@ def _missing() -> Iterable[str]:
 def read_tables(locs: list[str] | None = None) -> None:
     """Fill the tables from the packs that are on, or from the folders
     ``locs``, each as a pack of its own. ValueError changes nothing."""
-    chosen = packs.active() if locs is None else [packs.Pack(name=os.path.basename(loc), version="0", path=loc) for loc in locs]
+    chosen = (
+        packs.active()
+        if locs is None
+        else [packs.Pack(name=os.path.basename(loc), version="0", path=loc) for loc in locs]
+    )
     logger.info("    Loading Tables from %d location(s).", len(chosen))
     stage(chosen).swap()

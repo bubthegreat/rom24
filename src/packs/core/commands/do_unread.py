@@ -3,6 +3,7 @@
 Order matches stock exactly: news, changes, note, idea, then penalty (only
 shown, and only counted, for ANGEL (L7) and above).
 """
+
 from __future__ import annotations
 
 from rom24 import api, merc, notes
@@ -46,10 +47,7 @@ def do_unread(ctx: api.CommandCtx) -> None:
         count = notes.count_spool(ch, notes.NOTE_PENALTY)
         if count > 0:
             found = True
-            ch.send(
-                "%d %s been added.\n"
-                % (count, "penalties have" if count > 1 else "penalty has")
-            )
+            ch.send("%d %s been added.\n" % (count, "penalties have" if count > 1 else "penalty has"))
 
     if not found:
         ch.send("You have no unread notes.\n")

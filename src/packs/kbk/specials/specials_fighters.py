@@ -160,7 +160,9 @@ def spec_goodie(ch: Npc) -> bool:
     if ch.position != merc.POS_FIGHTING or victim is None:
         return False
     if victim.alignment == 1000:
-        handler_game.act("$n sighs softly and calls the wrath of an Immortal onto $N.", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n sighs softly and calls the wrath of an Immortal onto $N.", ch, None, victim, merc.TO_NOTVICT
+        )
         handler_game.act("$n sighs softly and calls the wrath of an Immortal onto you.", ch, None, victim, merc.TO_VICT)
         _fight().raw_kill(ch, victim)
     return True
@@ -255,14 +257,20 @@ def spec_destructorrage(ch: Npc) -> bool:
             break
         if not h.present(victim) or h.same_cabal(ch, victim) or victim.is_immortal():
             continue
-        handler_game.act("$n lets out a wild warcry and begins attacking you in a berserker rage!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n lets out a wild warcry and begins attacking $N in a berserker rage!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n lets out a wild warcry and begins attacking you in a berserker rage!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n lets out a wild warcry and begins attacking $N in a berserker rage!", ch, None, victim, merc.TO_NOTVICT
+        )
         _fight().named_blow(ch, victim, game_utils.number_range(60, 70), merc.DAM_BASH, "berserker fury")
         if victim.in_room == ch.in_room:
             _fight().named_blow(ch, victim, game_utils.number_range(60, 70), merc.DAM_BASH, "berserker fury")
         if game_utils.number_percent() < 60 and h.present(victim):
             handler_game.act("You find a moment of weakness in $n's furious assault!", ch, None, victim, merc.TO_VICT)
-            handler_game.act("$N finds a moment of weakness in $n's furious assault!", ch, None, victim, merc.TO_NOTVICT)
+            handler_game.act(
+                "$N finds a moment of weakness in $n's furious assault!", ch, None, victim, merc.TO_NOTVICT
+            )
             _fight().named_blow(victim, ch, game_utils.number_range(100, 120), merc.DAM_BASH, "reprisal")
     return True
 
@@ -307,7 +315,9 @@ def spec_blitz(ch: Npc) -> bool:
         chance += 10
     if ch.is_affected("berserk"):
         chance += 10
-    if api.pack_module("kbk/lib/skills_fight_helpers.py").off(victim, OffFlag.FAST) or victim.is_affected(AffectFlag.HASTE):
+    if api.pack_module("kbk/lib/skills_fight_helpers.py").off(victim, OffFlag.FAST) or victim.is_affected(
+        AffectFlag.HASTE
+    ):
         chance -= 5
     chance += ch.level - victim.level
     dodge = _state().skill(victim, "dodge")
@@ -324,8 +334,16 @@ def spec_blitz(ch: Npc) -> bool:
         for spell, less, gone in BLITZ_DISPELS:
             if victim.is_affected(spell) and game_utils.number_percent() < 20:
                 if handler_magic.check_dispel(ch.level - less, victim, spell):
-                    handler_game.act("$n looks stunned as $s mind wanders from $s spells.", victim, None, None, merc.TO_ROOM)
-                    handler_game.act("Your head throbs with pain as you lose control over your spells.", victim, None, None, merc.TO_CHAR)
+                    handler_game.act(
+                        "$n looks stunned as $s mind wanders from $s spells.", victim, None, None, merc.TO_ROOM
+                    )
+                    handler_game.act(
+                        "Your head throbs with pain as you lose control over your spells.",
+                        victim,
+                        None,
+                        None,
+                        merc.TO_CHAR,
+                    )
                     handler_game.act(gone, victim, None, None, merc.TO_ROOM)
                     break
     return True
@@ -396,8 +414,12 @@ def spec_destructorcombo(ch: Npc) -> bool:
     victim = here[0] if here else None
     if victim is None or victim.fighting is not ch or h.same_cabal(ch, victim) or victim.in_room != ch.in_room:
         return True
-    handler_game.act("$n yells and charges towards you, barreling into you with his body!", ch, None, victim, merc.TO_VICT)
-    handler_game.act("$n yells and charges towards $N, barreling into him with his body!", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act(
+        "$n yells and charges towards you, barreling into you with his body!", ch, None, victim, merc.TO_VICT
+    )
+    handler_game.act(
+        "$n yells and charges towards $N, barreling into him with his body!", ch, None, victim, merc.TO_NOTVICT
+    )
     _fight().named_blow(ch, victim, game_utils.number_range(40, 60), merc.DAM_BASH, "charge")
     chance = game_utils.number_percent()
     for below, end_vict, end_room, beats, next_vict, next_room, blow in COMBO:
@@ -440,19 +462,47 @@ def spec_agamemnon(ch: Npc) -> bool:
         return True
     truestrike = _fight().DAM_TRUESTRIKE
     if game_utils.number_percent() < 60:
-        handler_game.act("$n brings its appendages around in a deadly assault, pincering $N between its claws!", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("$n brings its appendages around in a deadly assault, pincering you between its claws!", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "$n brings its appendages around in a deadly assault, pincering $N between its claws!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
+        handler_game.act(
+            "$n brings its appendages around in a deadly assault, pincering you between its claws!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
         _fight().named_blow(ch, victim, game_utils.number_range(120, 170), truestrike, "left pincer")
         _fight().named_blow(ch, victim, game_utils.number_range(190, 210), truestrike, "right pincer")
         state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 2)
         return True
     if game_utils.number_percent() > 85:
-        handler_game.act("$n attempts to disembowel $N with a slashing pincer, but $E evades it!", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("$n attempts to disembowel you with a slashing pincer, but you evade it!", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "$n attempts to disembowel $N with a slashing pincer, but $E evades it!", ch, None, victim, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "$n attempts to disembowel you with a slashing pincer, but you evade it!", ch, None, victim, merc.TO_VICT
+        )
         _fight().named_blow(ch, victim, 0, merc.DAM_SLASH, "disembowelment")
         return True
-    handler_game.act("$n disembowels $N with a sharp pincer, as blood begins to gush from $S wound!", ch, None, victim, merc.TO_NOTVICT)
-    handler_game.act("$n disembowels you with a sharp pincer, as blood begins to gush from your wound!", ch, None, victim, merc.TO_VICT)
+    handler_game.act(
+        "$n disembowels $N with a sharp pincer, as blood begins to gush from $S wound!",
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
+    )
+    handler_game.act(
+        "$n disembowels you with a sharp pincer, as blood begins to gush from your wound!",
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
+    )
     _fight().named_blow(ch, victim, game_utils.number_range(150, 240), truestrike, "disembowelment")
     if h.present(victim):
         skill = _state().AFT_SKILL
@@ -483,17 +533,28 @@ def spec_meph(ch: Npc) -> bool:
         handler_game.act("$n raises $s hands and fire envelops the room!", ch, None, None, merc.TO_ALL)
         spell = "fireball"
     elif number == 2:
-        handler_game.act("$n draws upon the heat of the room and a towering vortex of flame forms!", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n draws upon the heat of the room and a towering vortex of flame forms!", ch, None, None, merc.TO_ROOM
+        )
         h.say(ch, "Burn!")
         spell = "spire of flames"
     elif number in (3, 4, 5):
-        handler_game.act("$N throws back his head and cackles as a pillar of flame consumes $n!", victim, None, ch, merc.TO_ROOM)
-        handler_game.act("$n throws back his head and cackles as a pillar of flame consumes you!", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "$N throws back his head and cackles as a pillar of flame consumes $n!", victim, None, ch, merc.TO_ROOM
+        )
+        handler_game.act(
+            "$n throws back his head and cackles as a pillar of flame consumes you!", ch, None, victim, merc.TO_VICT
+        )
         _fight().named_blow(ch, victim, game_utils.number_range(200, 300), merc.DAM_FIRE, "flames of the apocalypse")
         if h.present(victim):
             victim.affect_add(
                 handler.init_affect(
-                    "incinerate", ch.level, 3, location=merc.APPLY_STR, modifier=-5, aftype=_state().AFT_MALADY,
+                    "incinerate",
+                    ch.level,
+                    3,
+                    location=merc.APPLY_STR,
+                    modifier=-5,
+                    aftype=_state().AFT_MALADY,
                 )
             )
         return False
@@ -511,7 +572,8 @@ def spec_baalzebub(ch: Npc) -> bool:
     if game_utils.number_percent() > 85 or ch.position != merc.POS_FIGHTING:
         return False
     victim = next(
-        (vch for vch in _state().people(ch.in_room) if not vch.is_affected(AffectFlag.BLIND) and vch.fighting is ch), None
+        (vch for vch in _state().people(ch.in_room) if not vch.is_affected(AffectFlag.BLIND) and vch.fighting is ch),
+        None,
     )
     if victim is None:
         return False
@@ -523,8 +585,13 @@ def spec_baalzebub(ch: Npc) -> bool:
         handler_game.act("$N appears to be blinded.", ch, None, victim, merc.TO_NOTVICT)
         victim.affect_add(
             handler.init_affect(
-                "gouge", ch.level, game_utils.c_div(ch.level, 25), location=merc.APPLY_HITROLL, modifier=-5,
-                bitvector=int(AffectFlag.BLIND), aftype=_state().AFT_MALADY,
+                "gouge",
+                ch.level,
+                game_utils.c_div(ch.level, 25),
+                location=merc.APPLY_HITROLL,
+                modifier=-5,
+                bitvector=int(AffectFlag.BLIND),
+                aftype=_state().AFT_MALADY,
             )
         )
         _state().improve(ch, "gouge", True, 1)
@@ -547,28 +614,58 @@ def spec_obsidian_prince(ch: Npc) -> bool:
     TIMER["obsidian prince"] -= 1
     left = TIMER["obsidian prince"]
     if left == 45:
-        handler_game.act("The Obsidian Prince raises his eyes to the skies, as the crimson clouds loom ominously.", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "The Obsidian Prince raises his eyes to the skies, as the crimson clouds loom ominously.",
+            ch,
+            None,
+            None,
+            merc.TO_ROOM,
+        )
         h.say(ch, "The time of my ascension approaches!")
         return True
     if left == 25:
-        handler_game.act("The Obsidian Prince raises his hand in the air, and a ball of black light forms, growing ever larger.", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "The Obsidian Prince raises his hand in the air, and a ball of black light forms, growing ever larger.",
+            ch,
+            None,
+            None,
+            merc.TO_ROOM,
+        )
         h.say(ch, "I will consume your soul!")
         return True
     if left == 10:
-        handler_game.act("The ball of black light seems to fold in upon itself, forming some sort of portal.", ch, None, None, merc.TO_ALL)
+        handler_game.act(
+            "The ball of black light seems to fold in upon itself, forming some sort of portal.",
+            ch,
+            None,
+            None,
+            merc.TO_ALL,
+        )
         return True
     if left == 1:
         h.say(ch, "I reign victorious!")
-        handler_game.act("The portal opens and a hulking greater ice devil steps out, chittering viciously to itself.", ch, None, None, merc.TO_ALL)
-        handler_game.act("Regarding you disdainfully, the devil kneels before the Obsidian Prince.", ch, None, None, merc.TO_ALL)
+        handler_game.act(
+            "The portal opens and a hulking greater ice devil steps out, chittering viciously to itself.",
+            ch,
+            None,
+            None,
+            merc.TO_ALL,
+        )
+        handler_game.act(
+            "Regarding you disdainfully, the devil kneels before the Obsidian Prince.", ch, None, None, merc.TO_ALL
+        )
         handler_game.act("The Obsidian Prince smirks and says 'Kill them all.'", ch, None, None, merc.TO_ALL)
         for victim in _state().people(ch.in_room):
             if not h.present(victim) or (victim.is_npc() and _state().mob_vnum(victim) == ch.vnum):
                 continue
             if victim.is_immortal() and not ch.can_see(victim):
-                handler_game.act("The devil gestures at $n, uttering a word of power.", victim, None, None, merc.TO_NOTVICT)
+                handler_game.act(
+                    "The devil gestures at $n, uttering a word of power.", victim, None, None, merc.TO_NOTVICT
+                )
             victim.send("The devil gestures at you, uttering a word of power.\n")
-            handler_game.act("$n gets a horrible expression on his face and falls over, dead.", victim, None, None, merc.TO_NOTVICT)
+            handler_game.act(
+                "$n gets a horrible expression on his face and falls over, dead.", victim, None, None, merc.TO_NOTVICT
+            )
             victim.send("You feel your mind begin to disintegrate under the torments of Hell.\n")
             _fight().raw_kill(ch, victim)
         TIMER["obsidian prince"] = 50
@@ -619,8 +716,20 @@ def spec_golden_knight(ch: Npc) -> bool:
             else:
                 f.damage(ch, victim, 80 + game_utils.number_percent() * 2, "dragonsword", merc.DAM_LIGHT, True)
             return True
-        handler_game.act("$n brings both his swords together into your body in an attempt to doublethrust you!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n brings both his swords together into $N's body in an attempt to doublethrust $M!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n brings both his swords together into your body in an attempt to doublethrust you!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
+        handler_game.act(
+            "$n brings both his swords together into $N's body in an attempt to doublethrust $M!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         if game_utils.number_percent() > 90:
             f.damage(ch, victim, 0, "honorable combat", merc.DAM_LIGHT, True)
         else:
@@ -649,7 +758,9 @@ def spec_ishmael(ch: Npc) -> bool:
     here = _state().people(ch.in_room)
     if any(vch.is_npc() and _state().mob_vnum(vch) == OBSIDIAN_PHANTASMAL for vch in here):
         return True
-    handler_game.act("$n grins evilly before raising his hands and speaking a word of unholy power.", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n grins evilly before raising his hands and speaking a word of unholy power.", ch, None, None, merc.TO_ROOM
+    )
     for victim in here:
         if victim.is_npc() or not h.present(victim):
             continue
@@ -657,7 +768,9 @@ def spec_ishmael(ch: Npc) -> bool:
         cast("Room", victim.in_room).put(phantasmal)  # Room: a player who fights is in one
         phantasmal.max_hit = game_utils.number_range(3500, (50 - victim.stat(merc.STAT_INT)) * 100)
         phantasmal.hit = phantasmal.max_hit
-        handler_game.act("$n's worst nightmare steps from the shadows to confront $m.", victim, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n's worst nightmare steps from the shadows to confront $m.", victim, None, None, merc.TO_ROOM
+        )
         victim.send("Your worst nightmare steps from the shadows to confront you.\n")
         fight.multi_hit(phantasmal, victim, merc.TYPE_UNDEFINED)
     return True
@@ -718,10 +831,14 @@ def spec_master_warrior(ch: Npc) -> bool:
     if action == 0:
         ch.affect_add(handler.init_affect("reserved", ch.level, 1, aftype=skill, strippable=False))
     elif action == 1:
-        f.one_hit_new(ch, victim, merc.TYPE_UNDEFINED, f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 125, "crushing assault")
+        f.one_hit_new(
+            ch, victim, merc.TYPE_UNDEFINED, f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 125, "crushing assault"
+        )
         state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 2)
     elif action == 2:
-        f.one_hit_new(ch, victim, merc.TYPE_UNDEFINED, f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 250, "jaw smash")
+        f.one_hit_new(
+            ch, victim, merc.TYPE_UNDEFINED, f.HIT_NOSPECIALS, f.HIT_UNBLOCKABLE, f.HIT_NOADD, 250, "jaw smash"
+        )
     elif action == 3:
         group = next((g for g in _state().characters() if g.is_same_group(victim) and not g.is_npc()), None)
         if group is None:

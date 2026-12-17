@@ -51,9 +51,7 @@ def do_group(ctx: api.CommandCtx) -> None:
         ch.send("But you are following someone else!\n")
         return
     if victim.master != ch.instance_id and ch != victim:
-        handler_game.act(
-            "$N isn't following you.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING
-        )
+        handler_game.act("$N isn't following you.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING)
         return
     if ch != victim and hooks.refused(ch, "group", victim):
         return
@@ -98,15 +96,9 @@ def do_group(ctx: api.CommandCtx) -> None:
         )
         return
     victim.leader = ch.instance_id
-    handler_game.act(
-        "$N joins $n's group.", ch, None, victim, merc.TO_NOTVICT, merc.POS_RESTING
-    )
-    handler_game.act(
-        "You join $n's group.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING
-    )
-    handler_game.act(
-        "$N joins your group.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING
-    )
+    handler_game.act("$N joins $n's group.", ch, None, victim, merc.TO_NOTVICT, merc.POS_RESTING)
+    handler_game.act("You join $n's group.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
+    handler_game.act("$N joins your group.", ch, None, victim, merc.TO_CHAR, merc.POS_SLEEPING)
     return
 
 

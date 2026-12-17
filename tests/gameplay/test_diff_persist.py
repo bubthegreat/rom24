@@ -99,7 +99,7 @@ def test_a_deeply_nested_stub_is_skipped(tmp_path, monkeypatch):
 
 
 def test_an_item_file_named_with_other_digits_is_skipped(tmp_path, monkeypatch):
-    """"²" passes str.isdigit but not int(); "٣" passes both. The port
+    """ "²" passes str.isdigit but not int(); "٣" passes both. The port
     writes ids in ASCII digits only, so anything else is not an id."""
     player_dir = tmp_path / "pfiles"
     player_dir.mkdir()

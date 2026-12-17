@@ -34,9 +34,7 @@ def spell_detect_magic(ctx: api.SpellCtx) -> None:
         if victim == ch:
             ch.send("You can already sense magical auras.\n")
         else:
-            handler_game.act(
-                "$N can already detect magic.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N can already detect magic.", ch, None, victim, merc.TO_CHAR)
         return
 
     af = handler_game.AFFECT_DATA()

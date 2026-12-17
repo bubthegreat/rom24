@@ -29,17 +29,15 @@ def spell_plague(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     # RT plague spell, very nasty */
-    if handler_magic.saves_spell(level, victim, merc.DAM_DISEASE) or (
-        victim.is_npc() and victim.act & ActFlag.UNDEAD
-    ):
+    if handler_magic.saves_spell(level, victim, merc.DAM_DISEASE) or (victim.is_npc() and victim.act & ActFlag.UNDEAD):
         if ch == victim:
             ch.send("You feel momentarily ill, but it passes.\n")
         else:
-            handler_game.act(
-                "$N seems to be unaffected.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N seems to be unaffected.", ch, None, victim, merc.TO_CHAR)
         return
 
     af = handler_game.AFFECT_DATA()

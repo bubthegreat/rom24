@@ -223,8 +223,13 @@ def do_affrem(ctx: api.CommandCtx) -> None:
 
 # KBK extra.c 2627-2688: a word to its location, and whether more is good.
 INTERVENTIONS = (
-    ("hp", merc.APPLY_HIT, 1), ("mana", merc.APPLY_MANA, 1), ("move", merc.APPLY_MOVE, 1), ("ac", merc.APPLY_AC, -1),
-    ("hitroll", merc.APPLY_HITROLL, 1), ("damroll", merc.APPLY_DAMROLL, 1), ("saves", merc.APPLY_SAVING_SPELL, -1),
+    ("hp", merc.APPLY_HIT, 1),
+    ("mana", merc.APPLY_MANA, 1),
+    ("move", merc.APPLY_MOVE, 1),
+    ("ac", merc.APPLY_AC, -1),
+    ("hitroll", merc.APPLY_HITROLL, 1),
+    ("damroll", merc.APPLY_DAMROLL, 1),
+    ("saves", merc.APPLY_SAVING_SPELL, -1),
 )
 
 
@@ -256,7 +261,12 @@ def do_divine_intervention(ctx: api.CommandCtx) -> None:
     location, sign = found
     state = _state()
     paf = handler_game.AFFECT_DATA(
-        type="divine intervention", where=merc.TO_AFFECTS, level=ch.level, duration=duration, modifier=value, location=location
+        type="divine intervention",
+        where=merc.TO_AFFECTS,
+        level=ch.level,
+        duration=duration,
+        modifier=value,
+        location=location,
     )
     state.affect(paf).aftype = state.AFT_SKILL
     victim.affect_add(paf)
@@ -349,8 +359,11 @@ def _is_limited(vnum: int) -> bool:
 def _equipment(folder: str, file: player_files.PlayerFile, held: Any) -> str:  # noqa: ANN401 sections.py's Player
     """KBK save.c FingEQ: each worn thing, in KBK's order of places."""
     vnums = {row.id: row.vnum for row in _objects(folder, list(file.worn.values()))}
-    lines = ["%s%s (%d)\n" % (where, _short(vnums[file.worn[slot]]), vnums[file.worn[slot]])
-             for slot, where in merc.eq_slot_strings.items() if file.worn.get(slot) in vnums]
+    lines = [
+        "%s%s (%d)\n" % (where, _short(vnums[file.worn[slot]]), vnums[file.worn[slot]])
+        for slot, where in merc.eq_slot_strings.items()
+        if file.worn.get(slot) in vnums
+    ]
     return "".join(lines)
 
 
@@ -361,8 +374,21 @@ def _ages(file: player_files.PlayerFile, held: Any) -> tuple[int, str, int]:  # 
     per_year, start, most, con = aging.LIVES.get(file.race, aging.OTHERS)
     hours = game_utils.c_div(file.played, 3600)
     age = int(int(hours / per_year) + start)
-    name = next((word for most_hours, word in ((20, "young"), (120, "mature"), (220, "middle aged"), (300, "old"),
-                                               (350, "very old"), (1000, "ancient")) if hours <= most_hours), "worm-food")
+    name = next(
+        (
+            word
+            for most_hours, word in (
+                (20, "young"),
+                (120, "mature"),
+                (220, "middle aged"),
+                (300, "old"),
+                (350, "very old"),
+                (1000, "ancient"),
+            )
+            if hours <= most_hours
+        ),
+        "worm-food",
+    )
     return age, name, int(most + con * file.perm_stat[merc.STAT_CON] - cast("int", held.age_mod))
 
 
@@ -427,20 +453,29 @@ def do_finger(ctx: api.CommandCtx) -> None:
         return
     age, age_name, death = _ages(file, held)
     ch.send("%sName: %s %s%s\n" % (_dead_mark(file, held, dead), file.name, file.title, held.extitle))
-    ch.send("Hours: %d, Age: %d (%s), Death: %d, History: %s\n"
-            % (game_utils.c_div(file.played, 3600), age, age_name, death, "Yes" if held.history else "No"))
-    ch.send("Level: %d, Class: %s, Race: %s, Sex: %s\n"
-            % (file.level, file.guild, file.race, SEXES[file.sex] if 0 <= file.sex < len(SEXES) else "(none)"))
+    ch.send(
+        "Hours: %d, Age: %d (%s), Death: %d, History: %s\n"
+        % (game_utils.c_div(file.played, 3600), age, age_name, death, "Yes" if held.history else "No")
+    )
+    ch.send(
+        "Level: %d, Class: %s, Race: %s, Sex: %s\n"
+        % (file.level, file.guild, file.race, SEXES[file.sex] if 0 <= file.sex < len(SEXES) else "(none)")
+    )
     empire = held.empire
-    ch.send("Cabal: %s%s%s, Align: %s, Ethos: %s\n" % (
-        cabals.row(held.cabal).who_name or "[None]",
-        cabals.empire_who(empire),
-        "(Leader)" if held.induct == cabals.CABAL_LEADER or empire >= cabals.EMPIRE_SLEADER else "",
-        "evil" if file.alignment < 0 else "neutral" if file.alignment == 0 else "good",
-        "chaotic" if held.ethos < 0 else "neutral" if held.ethos == 0 else "lawful",
-    ))
+    ch.send(
+        "Cabal: %s%s%s, Align: %s, Ethos: %s\n"
+        % (
+            cabals.row(held.cabal).who_name or "[None]",
+            cabals.empire_who(empire),
+            "(Leader)" if held.induct == cabals.CABAL_LEADER or empire >= cabals.EMPIRE_SLEADER else "",
+            "evil" if file.alignment < 0 else "neutral" if file.alignment == 0 else "good",
+            "chaotic" if held.ethos < 0 else "neutral" if held.ethos == 0 else "lawful",
+        )
+    )
     state = _state()
-    plr = "".join(" " + word for word in ("heroimm", "empowered", "betrayer", "moron") if file.act & state.flag(PlrFlag, word))
+    plr = "".join(
+        " " + word for word in ("heroimm", "empowered", "betrayer", "moron") if file.act & state.flag(PlrFlag, word)
+    )
     towns = api.pack_module("kbk/lib/creation_helpers.py").HOMETOWNS
     town = towns[held.hometown].name if 0 < held.hometown < len(towns) else "(none)"
     ch.send("Town: %s, Plr:%s, Objs: %d (%d L)\n" % (town, plr, aobj, lobj))
@@ -471,8 +506,11 @@ def do_otrack(ctx: api.CommandCtx) -> None:
         index = instance.item_templates.get(game_utils.atoi(argument))
     else:
         index = next(
-            (instance.item_templates[vnum] for vnum in sorted(instance.item_templates)
-             if game_utils.is_name(argument, instance.item_templates[vnum].name)),
+            (
+                instance.item_templates[vnum]
+                for vnum in sorted(instance.item_templates)
+                if game_utils.is_name(argument, instance.item_templates[vnum].name)
+            ),
             None,
         )
     if index is None:
@@ -480,7 +518,10 @@ def do_otrack(ctx: api.CommandCtx) -> None:
         return
     limits = api.pack_module("kbk/hooks/limits.py")
     limit = cast("int", index.packs["kbk"].limit)
-    ch.send("Tracking %s [Vnum %d, Limit is %d, Count is %d]\n" % (index.short_descr, index.vnum, limit, limits.real_copies(index.vnum)))
+    ch.send(
+        "Tracking %s [Vnum %d, Limit is %d, Count is %d]\n"
+        % (index.short_descr, index.vnum, limit, limits.real_copies(index.vnum))
+    )
     holders = []
     for path in sorted(glob.glob(os.path.join(glob.escape(settings.PLAYER_DIR), "?", "*", "inventory", "*-item.json"))):
         try:

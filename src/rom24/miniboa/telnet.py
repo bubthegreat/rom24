@@ -56,6 +56,7 @@ if TYPE_CHECKING:
             """Send text to a client, wrapped to the given width and in the given terminal type."""
             ...
 
+
 logger = logging.getLogger(__name__)
 
 
@@ -547,9 +548,7 @@ class TelnetClient(object):
             logger.info("Connection lost ('%s') from %s", err, self.addrport())
             raise ConnectionLost()
         except socket.error as err:
-            logger.error(
-                "RECIEVE socket error '{}' from {}".format(err, self.addrport())
-            )
+            logger.error("RECIEVE socket error '{}' from {}".format(err, self.addrport()))
             raise ConnectionLost()
 
         ## Did they close the connection?
@@ -638,7 +637,6 @@ class TelnetClient(object):
         """
         ## Are we not currently in an IAC sequence coming from the client?
         if self.telnet_got_iac is False:
-
             if byte == IAC:
                 ## Well, we are now
                 self.telnet_got_iac = True
@@ -656,7 +654,6 @@ class TelnetClient(object):
 
         ## Byte handling when already in an IAC sequence sent from the client
         else:
-
             ## Did we get sent a second IAC?
             if byte == IAC and self.telnet_got_sb is True:
                 ## Must be an escaped 255 (IAC + IAC)
@@ -672,7 +669,6 @@ class TelnetClient(object):
 
             ## We have IAC but no CMD
             else:
-
                 ## Is this the middle byte of a three-byte command?
                 if byte == DO:
                     self.telnet_got_cmd = DO
@@ -777,7 +773,6 @@ class TelnetClient(object):
         ## Incoming DO's and DONT's refer to the status of this end
         if cmd == DO:
             if option == BINARY or option == SGA or option == ECHO:
-
                 if self._check_reply_pending(option):
                     self._note_reply_pending(option, False)
                     self._note_local_option(option, True)
@@ -791,10 +786,7 @@ class TelnetClient(object):
                         self._note_local_option(ECHO, False)
                         self._iac_wont(ECHO)
 
-                elif (
-                    self._check_local_option(option) is False
-                    or self._check_local_option(option) is UNKNOWN
-                ):
+                elif self._check_local_option(option) is False or self._check_local_option(option) is UNKNOWN:
                     self._note_local_option(option, True)
                     self._iac_will(option)
 
@@ -806,15 +798,11 @@ class TelnetClient(object):
 
         elif cmd == DONT:
             if option == BINARY or option == SGA or option == ECHO:
-
                 if self._check_reply_pending(option):
                     self._note_reply_pending(option, False)
                     self._note_local_option(option, False)
 
-                elif (
-                    self._check_local_option(option) is True
-                    or self._check_local_option(option) is UNKNOWN
-                ):
+                elif self._check_local_option(option) is True or self._check_local_option(option) is UNKNOWN:
                     self._note_local_option(option, False)
                     self._iac_wont(option)
             else:
@@ -824,7 +812,6 @@ class TelnetClient(object):
         ## Incoming WILL's and WONT's refer to the status of the client
         elif cmd == WILL:
             if option == ECHO:
-
                 ## Nutjob client offering to echo the server...
                 if self._check_remote_option(ECHO) is UNKNOWN:
                     self._note_remote_option(ECHO, False)
@@ -836,10 +823,7 @@ class TelnetClient(object):
                     self._note_reply_pending(option, False)
                     self._note_remote_option(option, True)
 
-                elif (
-                    self._check_remote_option(option) is False
-                    or self._check_remote_option(option) is UNKNOWN
-                ):
+                elif self._check_remote_option(option) is False or self._check_remote_option(option) is UNKNOWN:
                     self._note_remote_option(option, True)
                     self._iac_do(option)
                     ## Client should respond with SB (for NAWS)
@@ -851,16 +835,12 @@ class TelnetClient(object):
                     ## Tell them to send their terminal type
                     self._reply("{}{}{}{}{}{}".format(IAC, SB, TTYPE, SEND, IAC, SE))
 
-                elif (
-                    self._check_remote_option(TTYPE) is False
-                    or self._check_remote_option(TTYPE) is UNKNOWN
-                ):
+                elif self._check_remote_option(TTYPE) is False or self._check_remote_option(TTYPE) is UNKNOWN:
                     self._note_remote_option(TTYPE, True)
                     self._iac_do(TTYPE)
 
         elif cmd == WONT:
             if option == ECHO:
-
                 ## Client states it wont echo us -- good, they're not supposes
                 ## to.
                 if self._check_remote_option(ECHO) is UNKNOWN:
@@ -868,15 +848,11 @@ class TelnetClient(object):
                     self._iac_dont(ECHO)
 
             elif option == SGA or option == TTYPE:
-
                 if self._check_reply_pending(option):
                     self._note_reply_pending(option, False)
                     self._note_remote_option(option, False)
 
-                elif (
-                    self._check_remote_option(option) is True
-                    or self._check_remote_option(option) is UNKNOWN
-                ):
+                elif self._check_remote_option(option) is True or self._check_remote_option(option) is UNKNOWN:
                     self._note_remote_option(option, False)
                     self._iac_dont(option)
 
@@ -897,7 +873,6 @@ class TelnetClient(object):
         """
         bloc = self.telnet_sb_buffer
         if len(bloc) > 2:
-
             if bloc[0] == TTYPE and bloc[1] == IS:
                 self.terminal_type = bloc[2:].lower()
                 logger.info("Terminal type = '{}'".format(self.terminal_type))

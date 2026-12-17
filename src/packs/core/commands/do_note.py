@@ -13,6 +13,7 @@ aren't that many %s." in the remove/delete branches, and "You aren't high
 enough level to write %s." in the write-trust gate) -- kept verbatim here for
 parity; it is a cosmetic stock bug, not a behavior difference.
 """
+
 from __future__ import annotations
 
 import time
@@ -169,9 +170,7 @@ def _parse_note(ch: Living, argument: str, type: str) -> None:
     # unconditionally once the subcommand wasn't one of the above -- so an
     # unrecognized word on a news/changes board hits this gate too, before
     # ever reaching the final "You can't do that." fallback.
-    if (type == notes.NOTE_NEWS and ch.trust < merc.L7) or (
-        type == notes.NOTE_CHANGES and ch.trust < merc.L1
-    ):
+    if (type == notes.NOTE_NEWS and ch.trust < merc.L7) or (type == notes.NOTE_CHANGES and ch.trust < merc.L1):
         # Stock bug kept verbatim: no newline on this message.
         ch.send("You aren't high enough level to write %s." % name)
         return
@@ -184,7 +183,10 @@ def _parse_note(ch: Living, argument: str, type: str) -> None:
         # Stock note.c 785: strlen(text) + strlen(argument) >= 4096, where
         # the text ends each line with "\n\r": two characters, the port's
         # "\n" one. Count each line end as stock holds it.
-        if len(cast("notes.Note", ch.pnote).text) + cast("notes.Note", ch.pnote).text.count("\n") + len(remainder) >= 4096:  # notes.Note: _attach above made one when there was none
+        if (
+            len(cast("notes.Note", ch.pnote).text) + cast("notes.Note", ch.pnote).text.count("\n") + len(remainder)
+            >= 4096
+        ):  # notes.Note: _attach above made one when there was none
             ch.send("Note too long.\n")
             return
         # Stock note.c 791-797: the new text is built in a BUFFER.
@@ -204,7 +206,9 @@ def _parse_note(ch: Living, argument: str, type: str) -> None:
         if not cast("notes.Note", ch.pnote).text:  # notes.Note: _attach above made one when there was none
             ch.send("No lines left to remove.\n")
             return
-        lines = cast("notes.Note", ch.pnote).text.splitlines(True)  # notes.Note: _attach above made one when there was none
+        lines = cast("notes.Note", ch.pnote).text.splitlines(
+            True
+        )  # notes.Note: _attach above made one when there was none
         lines.pop()
         cast("notes.Note", ch.pnote).text = "".join(lines)  # notes.Note: _attach above made one when there was none
         return

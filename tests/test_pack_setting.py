@@ -1,4 +1,5 @@
 """Which packs are on (settings.PACKS), and packs that replace a whole set."""
+
 import json
 import os
 import subprocess
@@ -89,7 +90,13 @@ def test_replaces_must_name_a_set(game):
 
 
 @pytest.mark.parametrize(
-    "word, file", [("race_table", "race_table.json"), ("areas", "areas"), ("skills", "skill_order.json"), ("commands", "command_order.json")]
+    "word, file",
+    [
+        ("race_table", "race_table.json"),
+        ("areas", "areas"),
+        ("skills", "skill_order.json"),
+        ("commands", "command_order.json"),
+    ],
 )
 def test_what_replaces_must_be_there(game, word, file):
     game("zzpack", {"replaces": [word]}, {})
@@ -108,7 +115,9 @@ def test_an_empty_setting_is_core():
     for text, want in (("", ["core"]), (" core , kbk,", ["core", "kbk"])):
         ran = subprocess.run(
             [sys.executable, "-c", "from rom24 import settings; print(settings.PACKS)"],
-            capture_output=True, text=True, env={**os.environ, "PYROM_PACKS": text},
+            capture_output=True,
+            text=True,
+            env={**os.environ, "PYROM_PACKS": text},
         )
         assert ran.stdout.splitlines()[-1] == str(want)
 
@@ -151,17 +160,27 @@ def test_a_wrong_order_changes_nothing(game, text):
 
 def test_a_later_packs_command_and_skill_are_not_hidden(game, monkeypatch):
     """Only what came before the pack that replaces them goes."""
-    game("zzpack", {"replaces": ["commands", "skills"]}, {"command_order.json": ["north"], "skill_order.json": ["sword"]})
+    game(
+        "zzpack", {"replaces": ["commands", "skills"]}, {"command_order.json": ["north"], "skill_order.json": ["sword"]}
+    )
     kick = _core("skill_table")["kick"]
     text = "from rom24 import api\n@api.command('zzadd', pos=api.POS_DEAD)\ndef do_zzadd(ctx):\n    pass\n"
-    game("zzadd", {"depends": ["zzpack"], "code_dirs": ["commands"]}, {
-        "commands/a.py": text, "skill_table.json": {"zzskill": {**kick, "name": "zzskill"}},
-    })
+    game(
+        "zzadd",
+        {"depends": ["zzpack"], "code_dirs": ["commands"]},
+        {
+            "commands/a.py": text,
+            "skill_table.json": {"zzskill": {**kick, "name": "zzskill"}},
+        },
+    )
     reload()
     assert [name for name, _cmd in interp.ordered_commands()] == ["north", "zzadd"]
     assert list(const.skill_table) == ["sword", "zzskill"]
     told = loading.report.text()
-    assert "\n  commands: zzpack replaces those of core; " in told and "\n  skills: zzpack replaces those of core; " in told
+    assert (
+        "\n  commands: zzpack replaces those of core; " in told
+        and "\n  skills: zzpack replaces those of core; " in told
+    )
 
 
 def test_the_report_of_a_table_that_was_replaced(game):
@@ -196,10 +215,14 @@ def test_a_packs_helps_come_first_and_its_socials_replace(game):
     helps, socials = [h.keyword for h in merc.help_list], list(merc.social_list)
     with open(os.path.join(settings.AREAS_DIR, "_global", "socials.json")) as fp:
         social = json.load(fp)[3]
-    game("zzpack", {}, {
-        "areas/_global/helps.json": [{"keyword": "zzhelp", "level": 0, "text": "x"}],
-        "areas/_global/socials.json": [{**social, "char_no_arg": "Other."}],
-    })
+    game(
+        "zzpack",
+        {},
+        {
+            "areas/_global/helps.json": [{"keyword": "zzhelp", "level": 0, "text": "x"}],
+            "areas/_global/socials.json": [{**social, "char_no_arg": "Other."}],
+        },
+    )
     area_loader_json.read_globals()()
     assert [h.keyword for h in merc.help_list] == ["zzhelp", *helps]
     assert len(merc.social_list) == len(socials)

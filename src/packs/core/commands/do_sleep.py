@@ -19,11 +19,7 @@ def do_sleep(ctx: api.CommandCtx) -> None:
     if ch.position == merc.POS_SLEEPING:
         ch.send("You are already sleeping.\n")
         return
-    elif (
-        ch.position == merc.POS_RESTING
-        or ch.position == merc.POS_SITTING
-        or ch.position == merc.POS_STANDING
-    ):
+    elif ch.position == merc.POS_RESTING or ch.position == merc.POS_SITTING or ch.position == merc.POS_STANDING:
         if hooks.refused(ch, "sleep", None):
             return
         on_obj = instance.items.get(ch.on) if ch.on else None
@@ -42,14 +38,22 @@ def do_sleep(ctx: api.CommandCtx) -> None:
                 return
             if hooks.refused(ch, "sleep", obj) or prog_triggers.fire_object("sit", obj, ch, "sleep"):
                 return
-            if obj.item_type != merc.ITEM_FURNITURE or (
-                not cast("int", obj.value[2]) & FurnitureFlag.SLEEP_ON  # furniture (item type tested first on the line above): value[2] is its sleep flags, a number
-                and not cast("int", obj.value[2]) & FurnitureFlag.SLEEP_IN  # furniture (item type tested above): value[2] is its sleep flags, a number
-                and not cast("int", obj.value[2]) & FurnitureFlag.SLEEP_AT  # furniture (item type tested above): value[2] is its sleep flags, a number
+            if (
+                obj.item_type != merc.ITEM_FURNITURE
+                or (
+                    not cast("int", obj.value[2])
+                    & FurnitureFlag.SLEEP_ON  # furniture (item type tested first on the line above): value[2] is its sleep flags, a number
+                    and not cast("int", obj.value[2])
+                    & FurnitureFlag.SLEEP_IN  # furniture (item type tested above): value[2] is its sleep flags, a number
+                    and not cast("int", obj.value[2])
+                    & FurnitureFlag.SLEEP_AT  # furniture (item type tested above): value[2] is its sleep flags, a number
+                )
             ):
                 ch.send("You can't sleep on that!\n")
                 return
-            if ch.on != obj.instance_id and obj.count_users() >= cast("int", obj.value[0]):  # furniture (item type tested above): value[0] is how many it holds, a number
+            if ch.on != obj.instance_id and obj.count_users() >= cast(
+                "int", obj.value[0]
+            ):  # furniture (item type tested above): value[0] is how many it holds, a number
                 handler_game.act(
                     "There is no room on $p for you.",
                     ch,
@@ -60,10 +64,14 @@ def do_sleep(ctx: api.CommandCtx) -> None:
                 )
                 return
             ch.on = obj.instance_id
-            if cast("int", obj.value[2]) & FurnitureFlag.SLEEP_AT:  # furniture (item type tested above): value[2] is its sleep flags, a number
+            if (
+                cast("int", obj.value[2]) & FurnitureFlag.SLEEP_AT
+            ):  # furniture (item type tested above): value[2] is its sleep flags, a number
                 handler_game.act("You go to sleep at $p.", ch, obj, None, merc.TO_CHAR)
                 handler_game.act("$n goes to sleep at $p.", ch, obj, None, merc.TO_ROOM)
-            elif cast("int", obj.value[2]) & FurnitureFlag.SLEEP_ON:  # furniture (item type tested above): value[2] is its sleep flags, a number
+            elif (
+                cast("int", obj.value[2]) & FurnitureFlag.SLEEP_ON
+            ):  # furniture (item type tested above): value[2] is its sleep flags, a number
                 handler_game.act("You go to sleep on $p.", ch, obj, None, merc.TO_CHAR)
                 handler_game.act("$n goes to sleep on $p.", ch, obj, None, merc.TO_ROOM)
             else:

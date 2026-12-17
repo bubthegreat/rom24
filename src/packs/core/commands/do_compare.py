@@ -66,11 +66,19 @@ def do_compare(ctx: api.CommandCtx) -> None:
         msg = "You can't compare $p and $P."
     else:
         if obj1.item_type == merc.ITEM_ARMOR:
-            value1 = cast("int", obj1.value[0]) + cast("int", obj1.value[1]) + cast("int", obj1.value[2])  # armor (item types tested above, obj2's equal to obj1's): value[0..2] are its AC numbers
-            value2 = cast("int", obj2.value[0]) + cast("int", obj2.value[1]) + cast("int", obj2.value[2])  # armor (item types tested above, obj2's equal to obj1's): value[0..2] are its AC numbers
+            value1 = (
+                cast("int", obj1.value[0]) + cast("int", obj1.value[1]) + cast("int", obj1.value[2])
+            )  # armor (item types tested above, obj2's equal to obj1's): value[0..2] are its AC numbers
+            value2 = (
+                cast("int", obj2.value[0]) + cast("int", obj2.value[1]) + cast("int", obj2.value[2])
+            )  # armor (item types tested above, obj2's equal to obj1's): value[0..2] are its AC numbers
         elif obj1.item_type == merc.ITEM_WEAPON:
-            value1 = (1 + cast("int", obj1.value[2])) * cast("int", obj1.value[1])  # a weapon (item types tested above, obj2's equal to obj1's): value[1] and value[2] are its dice numbers
-            value2 = (1 + cast("int", obj2.value[2])) * cast("int", obj2.value[1])  # a weapon (item types tested above, obj2's equal to obj1's): value[1] and value[2] are its dice numbers
+            value1 = (1 + cast("int", obj1.value[2])) * cast(
+                "int", obj1.value[1]
+            )  # a weapon (item types tested above, obj2's equal to obj1's): value[1] and value[2] are its dice numbers
+            value2 = (1 + cast("int", obj2.value[2])) * cast(
+                "int", obj2.value[1]
+            )  # a weapon (item types tested above, obj2's equal to obj1's): value[1] and value[2] are its dice numbers
         else:
             msg = "You can't compare $p and $P."
     if msg is None:

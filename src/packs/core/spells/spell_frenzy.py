@@ -28,15 +28,15 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     # RT clerical berserking spell */
     if state_checks.is_affected(victim, sn) or victim.is_affected(AffectFlag.BERSERK):
         if victim == ch:
             ch.send("You are already in a frenzy.\n")
         else:
-            handler_game.act(
-                "$N is already in a frenzy.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N is already in a frenzy.", ch, None, victim, merc.TO_CHAR)
         return
 
     if state_checks.is_affected(victim, "calm"):
@@ -56,9 +56,7 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
         or (state_checks.IS_NEUTRAL(ch) and not state_checks.IS_NEUTRAL(victim))
         or (ch.is_evil() and not state_checks.IS_EVIL(victim))
     ):
-        handler_game.act(
-            "Your god doesn't seem to like $N", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("Your god doesn't seem to like $N", ch, None, victim, merc.TO_CHAR)
         return
 
     af = handler_game.AFFECT_DATA()
@@ -80,6 +78,4 @@ def spell_frenzy(ctx: api.SpellCtx) -> None:
     ctx.put_affect(victim, af)
 
     victim.send("You are filled with holy wrath!\n")
-    handler_game.act(
-        "$n gets a wild look in $s eyes!", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n gets a wild look in $s eyes!", victim, None, None, merc.TO_ROOM)

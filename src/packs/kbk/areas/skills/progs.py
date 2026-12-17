@@ -119,7 +119,12 @@ def pulse_prog_quest_reward_warrior_plate(ctx: Ctx) -> None:
         act("$n's $p glows a deep red.", ch, obj, None, merc.TO_ROOM)
         ch.affect_add(
             handler.init_affect(
-                "valiant wrath", ch.level, 3, location=merc.APPLY_DAMROLL, modifier=10, aftype=state.AFT_POWER,
+                "valiant wrath",
+                ch.level,
+                3,
+                location=merc.APPLY_DAMROLL,
+                modifier=10,
+                aftype=state.AFT_POWER,
                 msg="raises damroll by 10 and modifies your strikes to deal Sound-elemental damage",
             )
         )
@@ -138,7 +143,10 @@ def pulse_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
         act("$n's weapon melds with $s gauntlets!", ch, obj, None, merc.TO_ROOM)
         ch.affect_add(
             handler.init_affect(
-                "spiderhands", duration=game_utils.number_range(1, 2), aftype=state.AFT_POWER, name="weaponmeld",
+                "spiderhands",
+                duration=game_utils.number_range(1, 2),
+                aftype=state.AFT_POWER,
+                name="weaponmeld",
                 msg="grants immunity to disarm attempts",
             )
         )
@@ -147,26 +155,106 @@ def pulse_prog_quest_reward_warrior_gauntlets(ctx: Ctx) -> None:
 # Each form of Victory: the word, its condition, its class, what it is called,
 # its keywords, what lies on the ground, its weight, and how its form is told.
 VICTORY = (
-    ("sword", 91, "sword", "a finely-honed longsword named 'Victory'", "victory longsword sword",
-     "The Sword of Victory lies here. A meticulously inscribed message is carved into it.", 9, "the form of a sword"),
-    ("axe", 92, "axe", "a mithril-edged decapitator named 'Victory'", "victory decapitator axe",
-     "The Axe of Victory lies here. A meticulously inscribed message is carved into it.", 11, "the form of an axe"),
-    ("dagger", 93, "dagger", "a serrated mithril knife named 'Victory'", "victory dagger knife",
-     "The Knife of Victory lies here. A meticulously inscribed message is carved into it.", 6, "the form of a dagger"),
-    ("flail", 94, "flail", "a mithril-chained morning-star named 'Victory'", "victory morning-star flail",
-     "The Flail of Victory lies here. A meticulously inscribed message is carved into it.", 13, "the form of a flail"),
-    ("mace", 95, "mace", "a spiked mace of reinforced mithril named 'Victory'", "victory mace",
-     "The Mace of Victory lies here. A meticulously inscribed message is carved into it.", 10, "the form of a mace"),
-    ("polearm", 96, "polearm", "a slender poleaxe of shining mithril named 'Victory'", "victory poleaxe polearm",
-     "The Polearm of Victory lies here. A meticulously inscribed message is carved into it.", 20, "the form of a polearm"),
-    ("spear", 97, "spear", "a mithril dragon-lance named 'Victory'", "victory dragonlance dragon-lance spear",
-     "The Spear of Victory lies here. A meticulously inscribed message is carved into it.", 17, "the form of a spear"),
-    ("staff", 98, "staff", "a mithril-laced staff of fine wood named 'Victory'", "victory staff",
-     "The Staff of Victory lies here. A meticulously inscribed message is carved into it.", 14, "the form of a staff"),
-    ("whip", 99, "whip", "a lightweight dragonscale whip named 'Victory'", "victory whip",
-     "The Whip of Victory lies here. A meticulously inscribed message is carved into it.", 8, "the form of a whip"),
-    ("fist", 100, "exotic", "an oddly-shaped steel weapon named 'Fist of Victory'", "victory fist",
-     "The Fist of Victory lies here. A meticulously inscribed message is carved into it.", 8, None),
+    (
+        "sword",
+        91,
+        "sword",
+        "a finely-honed longsword named 'Victory'",
+        "victory longsword sword",
+        "The Sword of Victory lies here. A meticulously inscribed message is carved into it.",
+        9,
+        "the form of a sword",
+    ),
+    (
+        "axe",
+        92,
+        "axe",
+        "a mithril-edged decapitator named 'Victory'",
+        "victory decapitator axe",
+        "The Axe of Victory lies here. A meticulously inscribed message is carved into it.",
+        11,
+        "the form of an axe",
+    ),
+    (
+        "dagger",
+        93,
+        "dagger",
+        "a serrated mithril knife named 'Victory'",
+        "victory dagger knife",
+        "The Knife of Victory lies here. A meticulously inscribed message is carved into it.",
+        6,
+        "the form of a dagger",
+    ),
+    (
+        "flail",
+        94,
+        "flail",
+        "a mithril-chained morning-star named 'Victory'",
+        "victory morning-star flail",
+        "The Flail of Victory lies here. A meticulously inscribed message is carved into it.",
+        13,
+        "the form of a flail",
+    ),
+    (
+        "mace",
+        95,
+        "mace",
+        "a spiked mace of reinforced mithril named 'Victory'",
+        "victory mace",
+        "The Mace of Victory lies here. A meticulously inscribed message is carved into it.",
+        10,
+        "the form of a mace",
+    ),
+    (
+        "polearm",
+        96,
+        "polearm",
+        "a slender poleaxe of shining mithril named 'Victory'",
+        "victory poleaxe polearm",
+        "The Polearm of Victory lies here. A meticulously inscribed message is carved into it.",
+        20,
+        "the form of a polearm",
+    ),
+    (
+        "spear",
+        97,
+        "spear",
+        "a mithril dragon-lance named 'Victory'",
+        "victory dragonlance dragon-lance spear",
+        "The Spear of Victory lies here. A meticulously inscribed message is carved into it.",
+        17,
+        "the form of a spear",
+    ),
+    (
+        "staff",
+        98,
+        "staff",
+        "a mithril-laced staff of fine wood named 'Victory'",
+        "victory staff",
+        "The Staff of Victory lies here. A meticulously inscribed message is carved into it.",
+        14,
+        "the form of a staff",
+    ),
+    (
+        "whip",
+        99,
+        "whip",
+        "a lightweight dragonscale whip named 'Victory'",
+        "victory whip",
+        "The Whip of Victory lies here. A meticulously inscribed message is carved into it.",
+        8,
+        "the form of a whip",
+    ),
+    (
+        "fist",
+        100,
+        "exotic",
+        "an oddly-shaped steel weapon named 'Fist of Victory'",
+        "victory fist",
+        "The Fist of Victory lies here. A meticulously inscribed message is carved into it.",
+        8,
+        None,
+    ),
 )
 
 
@@ -176,13 +264,23 @@ def speech_prog_quest_reward_warrior_weapon(ctx: Ctx) -> None:
     ch, obj = _who(ctx)
     for word, condition, weapon, short, name, description, weight, form in VICTORY:
         call = "ictory to the %s!" % word
-        if ("V" + call not in ctx.arg and "v" + call not in ctx.arg) or not _kbk().is_worn(obj) or obj.condition == condition:
+        if (
+            ("V" + call not in ctx.arg and "v" + call not in ctx.arg)
+            or not _kbk().is_worn(obj)
+            or obj.condition == condition
+        ):
             continue
         act("$p glows and is encompassed in a bright light.", ch, obj, None, merc.TO_CHAR)
         act("$n's $p glows and is encompassed in a bright light.", ch, obj, None, merc.TO_ROOM)
         if form is None:
             act("As the light fades, $p has taken an odd, fist-like shape!", ch, obj, None, merc.TO_CHAR)
-            act("As the light around it fades, $n's $p has taken the form of an odd, fist-like shape!", ch, obj, None, merc.TO_ROOM)
+            act(
+                "As the light around it fades, $n's $p has taken the form of an odd, fist-like shape!",
+                ch,
+                obj,
+                None,
+                merc.TO_ROOM,
+            )
         else:
             act("As the light fades, $p has taken %s!" % form, ch, obj, None, merc.TO_CHAR)
             act("As the light around it fades, $n's $p has taken %s!" % form, ch, obj, None, merc.TO_ROOM)
@@ -262,10 +360,17 @@ def invoke_prog_black_sapphire(ch: Living, obj: Items, argument: str) -> None:
         act("You feel your stomach twist suddenly as dark magic washes over you.", other, None, None, merc.TO_CHAR)
         act("You feel unclean.", other, None, None, merc.TO_CHAR)
         act("$n looks uncomfortable.", other, None, None, merc.TO_ROOM)
-        for location, modifier in ((merc.APPLY_SAVING_SPELL, int(ch.level / 8.5)), (merc.APPLY_HITROLL, int((ch.level / 8.5) * -1))):
+        for location, modifier in (
+            (merc.APPLY_SAVING_SPELL, int(ch.level / 8.5)),
+            (merc.APPLY_HITROLL, int((ch.level / 8.5) * -1)),
+        ):
             other.affect_add(
                 handler.init_affect(
-                    "curse", ch.level, ch.level // 5, location=location, modifier=modifier,
+                    "curse",
+                    ch.level,
+                    ch.level // 5,
+                    location=location,
+                    modifier=modifier,
                     bitvector=api.AffectFlag.CURSE,
                 )
             )
@@ -285,7 +390,11 @@ def invoke_prog_black_opal(ch: Living, obj: Items, argument: str) -> None:
         act("$n screams in agony as plague sores erupt from $s skin.", other, None, None, merc.TO_ROOM)
         other.affect_add(
             handler.init_affect(
-                "plague", ch.level - 15, ch.level // 5, location=merc.APPLY_STR, modifier=ch.level // 10,
+                "plague",
+                ch.level - 15,
+                ch.level // 5,
+                location=merc.APPLY_STR,
+                modifier=ch.level // 10,
                 bitvector=api.AffectFlag.PLAGUE,
             )
         )
@@ -306,7 +415,11 @@ def invoke_prog_soapstone(ch: Living, obj: Items, argument: str) -> bool | None:
         act("$N is moving more slowly.", ch, None, victim, merc.TO_NOTVICT)
         victim.affect_add(
             handler.init_affect(
-                "slow", ch.level - 15, ch.level // 5, location=merc.APPLY_DEX, modifier=ch.level // 10,
+                "slow",
+                ch.level - 15,
+                ch.level // 5,
+                location=merc.APPLY_DEX,
+                modifier=ch.level // 10,
                 bitvector=api.AffectFlag.SLOW,
             )
         )
@@ -367,7 +480,12 @@ def invoke_prog_black_pearl(ch: Living, obj: Items, argument: str) -> None:
     ch.send("Your heart fills with darkness.\n")
     ch.affect_add(
         handler.init_affect(
-            "darkheart", ch.level, ch.level, bitvector=api.ImmFlag.HOLY, where=merc.TO_IMMUNE, aftype=state.AFT_POWER,
+            "darkheart",
+            ch.level,
+            ch.level,
+            bitvector=api.ImmFlag.HOLY,
+            where=merc.TO_IMMUNE,
+            aftype=state.AFT_POWER,
         )
     )
 
@@ -383,7 +501,12 @@ def invoke_prog_diamond(ch: Living, obj: Items, argument: str) -> None:
     if not ch.is_affected("stone skin"):
         ch.affect_add(
             handler.init_affect(
-                "stone skin", ch.level, -1, location=merc.APPLY_AC, modifier=-40, aftype=state.AFT_POWER,
+                "stone skin",
+                ch.level,
+                -1,
+                location=merc.APPLY_AC,
+                modifier=-40,
+                aftype=state.AFT_POWER,
             )
         )
     else:
@@ -400,8 +523,13 @@ def invoke_prog_pale_jade(ch: Living, obj: Items, argument: str) -> None:
     if not ch.is_affected(api.AffectFlag.PROTECT_GOOD):
         ch.affect_add(
             handler.init_affect(
-                "protection good", ch.level, ch.level, location=merc.APPLY_SAVING_SPELL, modifier=-10,
-                bitvector=api.AffectFlag.PROTECT_GOOD, aftype=state.AFT_POWER,
+                "protection good",
+                ch.level,
+                ch.level,
+                location=merc.APPLY_SAVING_SPELL,
+                modifier=-10,
+                bitvector=api.AffectFlag.PROTECT_GOOD,
+                aftype=state.AFT_POWER,
             )
         )
     else:
@@ -418,10 +546,20 @@ def invoke_prog_fire_opal(ch: Living, obj: Items, argument: str) -> bool | None:
         ch.send("Your body is already transformed.\n")
         return False
     ch.send("Your bones and rotting flesh rearrange themselves, granting you increased vitality.\n")
-    act("$n grins as $s bones and rotting flesh rearrange themselves in a gruesome manner.", ch, None, None, merc.TO_ROOM)
+    act(
+        "$n grins as $s bones and rotting flesh rearrange themselves in a gruesome manner.",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
+    )
     ch.affect_add(
         handler.init_affect(
-            "transform", ch.level, ch.level, location=merc.APPLY_HIT, modifier=game_utils.number_range(850, 950),
+            "transform",
+            ch.level,
+            ch.level,
+            location=merc.APPLY_HIT,
+            modifier=game_utils.number_range(850, 950),
             aftype=state.AFT_POWER,
         )
     )
@@ -430,18 +568,42 @@ def invoke_prog_fire_opal(ch: Living, obj: Items, argument: str) -> bool | None:
 
 # The six elemental shields of the violet garnet: the skill, and what is told.
 SHIELDS = (
-    ("shield of flames", "A shield of flames flares into existence around you.",
-     "A shield of flames flares into existence around $n.", "You are already shielded in flames.\n"),
-    ("shield of bubbles", "A protective shield of bubbles envelops you.",
-     "A protective shield of bubbles envelops $n.", "You are already shielded in bubbles.\n"),
-    ("shield of lightning", "A shield of lightning crackles into existence around you.",
-     "A shield of lightning crackles into existence around $n.", "You are already shielded in lightning.\n"),
-    ("shield of frost", "The temperature around you drops suddenly, forming a shield of frost about you.",
-     "The temperature around $n drops suddenly, forming a shield of frost about $m.", "You are already shielded in frost.\n"),
-    ("shield of wind", "Strong winds coalesce about you in a shield of wind.",
-     "Strong winds coalesce about $n in a shield of wind.", "You are already shielded in wind.\n"),
-    ("shield of dust", "The dust picks up from the earth, forming a shield of dust around you.",
-     "The dust picks up from the earth, forming a shield of dust around $n.", "You are already shielded in dust.\n"),
+    (
+        "shield of flames",
+        "A shield of flames flares into existence around you.",
+        "A shield of flames flares into existence around $n.",
+        "You are already shielded in flames.\n",
+    ),
+    (
+        "shield of bubbles",
+        "A protective shield of bubbles envelops you.",
+        "A protective shield of bubbles envelops $n.",
+        "You are already shielded in bubbles.\n",
+    ),
+    (
+        "shield of lightning",
+        "A shield of lightning crackles into existence around you.",
+        "A shield of lightning crackles into existence around $n.",
+        "You are already shielded in lightning.\n",
+    ),
+    (
+        "shield of frost",
+        "The temperature around you drops suddenly, forming a shield of frost about you.",
+        "The temperature around $n drops suddenly, forming a shield of frost about $m.",
+        "You are already shielded in frost.\n",
+    ),
+    (
+        "shield of wind",
+        "Strong winds coalesce about you in a shield of wind.",
+        "Strong winds coalesce about $n in a shield of wind.",
+        "You are already shielded in wind.\n",
+    ),
+    (
+        "shield of dust",
+        "The dust picks up from the earth, forming a shield of dust around you.",
+        "The dust picks up from the earth, forming a shield of dust around $n.",
+        "You are already shielded in dust.\n",
+    ),
 )
 
 
@@ -466,7 +628,12 @@ def invoke_prog_violet_garnet(ch: Living, obj: Items, argument: str) -> None:
             act(to_room, gch, None, None, merc.TO_ROOM)
             gch.affect_add(
                 handler.init_affect(
-                    sn, gch.level, gch.level // 3, location=state.APPLY_DAM_MOD, modifier=-3, aftype=state.AFT_POWER,
+                    sn,
+                    gch.level,
+                    gch.level // 3,
+                    location=state.APPLY_DAM_MOD,
+                    modifier=-3,
+                    aftype=state.AFT_POWER,
                 )
             )
 
@@ -491,7 +658,11 @@ def invoke_prog_spherical_malachite(ch: Living, obj: Items, argument: str) -> bo
     ch.send("You feel immune to the effects of magic.\n")
     ch.affect_add(
         handler.init_affect(
-            "anti-magic shell", ch.level, ch.level // 2, bitvector=api.ImmFlag.MAGIC, where=merc.TO_IMMUNE,
+            "anti-magic shell",
+            ch.level,
+            ch.level // 2,
+            bitvector=api.ImmFlag.MAGIC,
+            where=merc.TO_IMMUNE,
             aftype=state.AFT_POWER,
         )
     )
@@ -510,7 +681,12 @@ def invoke_prog_sunstone(ch: Living, obj: Items, argument: str) -> bool | None:
     for bit in (api.ImmFlag.HOLY, api.ImmFlag.LIGHT):
         ch.affect_add(
             handler.init_affect(
-                "dark essence", ch.level, ch.level // 2, bitvector=bit, where=merc.TO_RESIST, aftype=state.AFT_POWER,
+                "dark essence",
+                ch.level,
+                ch.level // 2,
+                bitvector=bit,
+                where=merc.TO_RESIST,
+                aftype=state.AFT_POWER,
             )
         )
     return None
@@ -534,7 +710,12 @@ def _resist(vnum: int, bit: api.ImmFlag, sn: str, already: str, told: str, durat
         ch.send(told)
         ch.affect_add(
             handler.init_affect(
-                sn, ch.level, duration(ch.level), bitvector=bit, where=merc.TO_RESIST, aftype=state.AFT_POWER,
+                sn,
+                ch.level,
+                duration(ch.level),
+                bitvector=bit,
+                where=merc.TO_RESIST,
+                aftype=state.AFT_POWER,
             )
         )
         return None
@@ -543,16 +724,46 @@ def _resist(vnum: int, bit: api.ImmFlag, sn: str, already: str, told: str, durat
     phylactery(vnum)(resist)
 
 
-_resist(2980, api.ImmFlag.COLD, "resist cold", "You already resist cold.\n",
-        "The chill of the grave flows through you, protecting you from cold.\n", lambda level: level // 2)
-_resist(2981, api.ImmFlag.LIGHTNING, "resist lightning", "You are already resistant to lightning.\n",
-        "Your bones and rotting flesh develop a resistance to lightning.\n", lambda level: level // 2)
-_resist(2982, api.ImmFlag.FIRE, "resist heat", "You are already resistant to fire and heat.\n",
-        "You build a natural resistance to fire and heat.\n", lambda level: level // 2)
-_resist(2985, api.ImmFlag.MAGIC, "anti-magic shell", "You are already armored in an anti-magic shell.\n",
-        "You feel resistant to the effects of magic.\n", lambda level: int(level / 1.5))
-_resist(2986, api.ImmFlag.MENTAL, "resist mental", "You are already resistant to mental attacks.\n",
-        "You build a natural resistance to mental attacks.\n", lambda level: level // 2)
+_resist(
+    2980,
+    api.ImmFlag.COLD,
+    "resist cold",
+    "You already resist cold.\n",
+    "The chill of the grave flows through you, protecting you from cold.\n",
+    lambda level: level // 2,
+)
+_resist(
+    2981,
+    api.ImmFlag.LIGHTNING,
+    "resist lightning",
+    "You are already resistant to lightning.\n",
+    "Your bones and rotting flesh develop a resistance to lightning.\n",
+    lambda level: level // 2,
+)
+_resist(
+    2982,
+    api.ImmFlag.FIRE,
+    "resist heat",
+    "You are already resistant to fire and heat.\n",
+    "You build a natural resistance to fire and heat.\n",
+    lambda level: level // 2,
+)
+_resist(
+    2985,
+    api.ImmFlag.MAGIC,
+    "anti-magic shell",
+    "You are already armored in an anti-magic shell.\n",
+    "You feel resistant to the effects of magic.\n",
+    lambda level: int(level / 1.5),
+)
+_resist(
+    2986,
+    api.ImmFlag.MENTAL,
+    "resist mental",
+    "You are already resistant to mental attacks.\n",
+    "You build a natural resistance to mental attacks.\n",
+    lambda level: level // 2,
+)
 
 
 @phylactery(2983)
@@ -573,11 +784,19 @@ def invoke_prog_star_diopside(ch: Living, obj: Items, argument: str) -> None:
         ch.send("You build a natural resistance to positive energy.\n")
     if not holy and not negative:
         ch.send("You build a natural resistance to positive and negative energy.\n")
-    for has, sn, bit in ((holy, "resist positive", api.ImmFlag.HOLY), (negative, "resist negative", api.ImmFlag.NEGATIVE)):
+    for has, sn, bit in (
+        (holy, "resist positive", api.ImmFlag.HOLY),
+        (negative, "resist negative", api.ImmFlag.NEGATIVE),
+    ):
         if not has:
             ch.affect_add(
                 handler.init_affect(
-                    sn, ch.level, ch.level // 2, bitvector=bit, where=merc.TO_RESIST, aftype=state.AFT_POWER,
+                    sn,
+                    ch.level,
+                    ch.level // 2,
+                    bitvector=bit,
+                    where=merc.TO_RESIST,
+                    aftype=state.AFT_POWER,
                 )
             )
 
@@ -592,8 +811,20 @@ def invoke_prog_rounded_jade(ch: Living, obj: Items, argument: str) -> bool | No
         return False
     _raise(ch, obj)
     if not ch.is_affected("wraithform"):
-        act("You become briefly insubstantial as you pull yourself into the Prime Negative Plane.", ch, None, None, merc.TO_CHAR)
-        act("$n becomes briefly insubstantial as $e pulls $mself into the Prime Negative Plane.", ch, None, None, merc.TO_ROOM)
+        act(
+            "You become briefly insubstantial as you pull yourself into the Prime Negative Plane.",
+            ch,
+            None,
+            None,
+            merc.TO_CHAR,
+        )
+        act(
+            "$n becomes briefly insubstantial as $e pulls $mself into the Prime Negative Plane.",
+            ch,
+            None,
+            None,
+            merc.TO_ROOM,
+        )
         ch.affect_add(handler.init_affect("wraithform", ch.level, ch.level // 2, aftype=state.AFT_POWER))
     else:
         ch.send("You are already in the Prime Negative Plane.\n")
@@ -653,7 +884,12 @@ def invoke_prog_tauroidal_beryl(ch: Living, obj: Items, argument: str) -> bool |
     for location, modifier in ((state.APPLY_ENHANCED_MOD, 4), (merc.APPLY_STR, 5)):
         ch.affect_add(
             handler.init_affect(
-                "giant strength", ch.level, ch.level * 2, location=location, modifier=modifier, aftype=state.AFT_POWER,
+                "giant strength",
+                ch.level,
+                ch.level * 2,
+                location=location,
+                modifier=modifier,
+                aftype=state.AFT_POWER,
             )
         )
     return None
@@ -670,7 +906,13 @@ def invoke_prog_something_oily(ch: Living, obj: Items, argument: str) -> None:
     ch.send("As it fades, you find yourself somewhere else!\n")
     state.move(ch, world.random_room(ch))
     ch.do_look("auto")
-    act("A swirling black mist blasts into the room and disappears, leaving $n in its wake.", ch, None, None, merc.TO_ROOM)
+    act(
+        "A swirling black mist blasts into the room and disappears, leaving $n in its wake.",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
+    )
 
 
 def _sight(vnum: int, sn: str, already: str, told: str, bit: int) -> None:
@@ -691,12 +933,27 @@ def _sight(vnum: int, sn: str, already: str, told: str, bit: int) -> None:
     phylactery(vnum)(sight)
 
 
-_sight(2992, "detect hidden", "You can already see that which is hidden.\n",
-       "You become able to detect those who hide in shadows through your dark magic.\n", api.AffectFlag.DETECT_HIDDEN)
-_sight(2993, "acute vision", "You can already see that which is hidden in nature.\n",
-       "You become able to detect those who hide in nature through your dark magic.\n", 0)
-_sight(2994, "detect good", "You can already see the hearts of good.\n",
-       "You become able to detect the lighthearted through your dark magic.\n", api.AffectFlag.DETECT_GOOD)
+_sight(
+    2992,
+    "detect hidden",
+    "You can already see that which is hidden.\n",
+    "You become able to detect those who hide in shadows through your dark magic.\n",
+    api.AffectFlag.DETECT_HIDDEN,
+)
+_sight(
+    2993,
+    "acute vision",
+    "You can already see that which is hidden in nature.\n",
+    "You become able to detect those who hide in nature through your dark magic.\n",
+    0,
+)
+_sight(
+    2994,
+    "detect good",
+    "You can already see the hearts of good.\n",
+    "You become able to detect the lighthearted through your dark magic.\n",
+    api.AffectFlag.DETECT_GOOD,
+)
 
 ZOMBIE, L_GOLEM, G_GOLEM = 2901, 2911, 2915  # KBK merc.h MOB_VNUM_*
 
@@ -706,7 +963,12 @@ def _servants(ch: Living, kinds: Callable[[Npc], bool]) -> list[Npc]:
     found = []
     for number in reversed(list(instance.characters)):
         pet = instance.characters[number]
-        if pet.is_npc() and pet.is_affected(api.AffectFlag.CHARM) and kinds(cast("Npc", pet)) and pet.master == ch.instance_id:
+        if (
+            pet.is_npc()
+            and pet.is_affected(api.AffectFlag.CHARM)
+            and kinds(cast("Npc", pet))
+            and pet.master == ch.instance_id
+        ):
             found.append(cast("Npc", pet))
     return found
 
@@ -716,8 +978,20 @@ def invoke_prog_cats_eye_agate(ch: Living, obj: Items, argument: str) -> None:
     """KBK iprog.c 3161-3210: the lich's zombies become ghouls."""
     _raise(ch, obj)
     for pet in _servants(ch, lambda pet: bool(pet.act & api.ActFlag.UNDEAD) and pet.vnum == ZOMBIE):
-        act("%s kneels before $n as $s phylactery infuses it with power!" % pet.short_descr, ch, None, None, merc.TO_ROOM)
-        act("%s kneels before you as your phylactery infuses it with incredible power!" % pet.short_descr, ch, None, None, merc.TO_CHAR)
+        act(
+            "%s kneels before $n as $s phylactery infuses it with power!" % pet.short_descr,
+            ch,
+            None,
+            None,
+            merc.TO_ROOM,
+        )
+        act(
+            "%s kneels before you as your phylactery infuses it with incredible power!" % pet.short_descr,
+            ch,
+            None,
+            None,
+            merc.TO_CHAR,
+        )
         act("%s's body collapses into dust." % pet.short_descr, ch, None, None, merc.TO_ROOM)
         act("%s's body collapses into dust." % pet.short_descr, ch, None, None, merc.TO_CHAR)
         act("Moments later, a menacing ghoul appears in a dark mist to take its place!", ch, None, None, merc.TO_ROOM)
@@ -755,7 +1029,9 @@ def invoke_prog_faceted_jasper(ch: Living, obj: Items, argument: str) -> bool | 
 
 
 # KBK merc.h MOB_VNUM_*: the servants the rainbow moonstone banishes.
-SERVITORS = frozenset((2902, 2903, 2904, 2905, 2901, 2950, 2912, 2915, 2911, 2907, 2908, 2909, 2906, 113, 2917, 2918, 2919))
+SERVITORS = frozenset(
+    (2902, 2903, 2904, 2905, 2901, 2950, 2912, 2915, 2911, 2907, 2908, 2909, 2906, 113, 2917, 2918, 2919)
+)
 
 
 @phylactery(2997)
@@ -807,8 +1083,13 @@ def invoke_prog_black_diamond(ch: Living, obj: Items, argument: str) -> None:
         previous = int(previous * 0.8)
     ch.affect_add(
         handler.init_affect(
-            "soul channel", level + 1, -1, location=state.APPLY_DAM_MOD, modifier=-1 * dam_redux,
-            aftype=state.AFT_POWER, msg="reduces damage taken by %d%%" % dam_redux,
+            "soul channel",
+            level + 1,
+            -1,
+            location=state.APPLY_DAM_MOD,
+            modifier=-1 * dam_redux,
+            aftype=state.AFT_POWER,
+            msg="reduces damage taken by %d%%" % dam_redux,
         )
     )
 
@@ -850,7 +1131,11 @@ def _wound(ch: Npc, victim: Living, name: str, level: int, duration: int = 4) ->
     owner = state.by_id(ch.master)
     victim.affect_add(
         handler.init_affect(
-            "critical strike", level, duration, name=name, owner=owner.true_name if owner is not None else "",
+            "critical strike",
+            level,
+            duration,
+            name=name,
+            owner=owner.true_name if owner is not None else "",
             msg="bleeding uncontrollably",
         )
     )
@@ -901,13 +1186,23 @@ def fight_prog_animate_weapon(ctx: Ctx) -> None:
         _three(ch, victim, *spin)
         hit(2, merc.DAM_SLASH, "whirling slash")
         if game_utils.number_percent() < 70 and not victim.is_affected("critical strike"):
-            _three(ch, victim, "$n's whirling slash tears a large wound in you!", "$n's whirling slash tears a large wound in $N!")
+            _three(
+                ch,
+                victim,
+                "$n's whirling slash tears a large wound in you!",
+                "$n's whirling slash tears a large wound in $N!",
+            )
             _wound(ch, victim, "whirling slash", 4)
     elif kind in ("axe", "polearm"):
         _three(ch, victim, *arcing)
         hit(3 if kind == "axe" else 4, merc.DAM_SLASH, "arcing slash")
         if game_utils.number_percent() < (40 if kind == "axe" else 20) and not victim.is_affected("critical strike"):
-            _three(ch, victim, "$n's arcing slash tears a large wound in you!", "$n's arcing slash tears a large wound in $N!")
+            _three(
+                ch,
+                victim,
+                "$n's arcing slash tears a large wound in you!",
+                "$n's arcing slash tears a large wound in $N!",
+            )
             _wound(ch, victim, "arcing slash", 5 if kind == "axe" else 6)
     elif kind in ("mace", "staff", "hands"):
         _three(ch, victim, *spin)
@@ -919,7 +1214,12 @@ def fight_prog_animate_weapon(ctx: Ctx) -> None:
         _three(ch, victim, "$n dives into you and impales you!", "$n dives into $N and impales $M!")
         hit(4, merc.DAM_PIERCE, "impalement")
         if game_utils.number_percent() < 20 and not victim.is_affected("critical strike"):
-            _three(ch, victim, "$n's impalement drives deep into you, spilling blood!", "$n's impalement drives deep into $N, spilling blood!")
+            _three(
+                ch,
+                victim,
+                "$n's impalement drives deep into you, spilling blood!",
+                "$n's impalement drives deep into $N, spilling blood!",
+            )
             _wound(ch, victim, "impalement", 6)
     elif kind == "flail":
         _three(ch, victim, "$n repeatedly smashes you mercilessly!", "$n repeatedly smashes $N mercilessly!")
@@ -936,18 +1236,33 @@ def fight_prog_animate_weapon(ctx: Ctx) -> None:
             if game_utils.number_percent() < chance:
                 hit(times, merc.DAM_BASH, "lash")
     elif kind == "dagger":
-        _three(ch, victim, "$n darts through the air and plunges into you!", "$n darts through the air and plunges into $N!")
+        _three(
+            ch,
+            victim,
+            "$n darts through the air and plunges into you!",
+            "$n darts through the air and plunges into $N!",
+        )
         hit(1, merc.DAM_PIERCE, "plunge")
         kind_of = game_utils.number_range(1, 3)
         if kind_of == 1:
             if game_utils.number_percent() < 30 and not victim.is_affected("hobble"):
-                _three(ch, victim, "$n plunges into your leg, shredding your muscles!", "$n plunges into $N's leg, shredding $S muscles!")
+                _three(
+                    ch,
+                    victim,
+                    "$n plunges into your leg, shredding your muscles!",
+                    "$n plunges into $N's leg, shredding $S muscles!",
+                )
                 victim.affect_add(
                     handler.init_affect("hobble", duration=6, location=merc.APPLY_DEX, modifier=-10, name="hobble")
                 )
         elif kind_of == 2:
             if game_utils.number_percent() < 30 and not victim.is_affected("critical strike"):
-                _three(ch, victim, "$n plunges into your chest, spraying blood!", "$n plunges into $N's chest, spraying blood!")
+                _three(
+                    ch,
+                    victim,
+                    "$n plunges into your chest, spraying blood!",
+                    "$n plunges into $N's chest, spraying blood!",
+                )
                 _wound(ch, victim, "stab wound", 3, 5)
         else:
             _three(ch, victim, "$n twists inside you!", "$n twists inside $N!")

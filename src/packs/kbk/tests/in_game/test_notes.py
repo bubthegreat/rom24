@@ -1,5 +1,6 @@
 """KBK's note, idea, news and changes (KBK note.c; commands/notes.py,
 lib/notes_helpers.py, hooks/notes.py)."""
+
 import re
 import time
 
@@ -28,8 +29,15 @@ def kbk(ch):
 
 
 def put(kind, sender, to, subject="subj", stamp=None, text=""):
-    note = notes.Note(kind, sender=sender, to_list=to, subject=subject, text=text, date="Mon",
-                      date_stamp=merc.current_time if stamp is None else stamp)
+    note = notes.Note(
+        kind,
+        sender=sender,
+        to_list=to,
+        subject=subject,
+        text=text,
+        date="Mon",
+        date_stamp=merc.current_time if stamp is None else stamp,
+    )
     notes.boards[kind].append(note)
     return note
 

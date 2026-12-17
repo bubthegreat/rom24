@@ -43,4 +43,6 @@ def test_stock_names_no_other_pack() -> None:
         for number, line in enumerate(path.read_bytes().decode("utf-8", "replace").splitlines(), 1)
         if word.search(line)
     ]
-    assert named == [], "stock names a pack; give the engine a generic extension point instead (AGENTS.md):\n" + "\n".join(named)
+    assert named == [], (
+        "stock names a pack; give the engine a generic extension point instead (AGENTS.md):\n" + "\n".join(named)
+    )

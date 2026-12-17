@@ -94,14 +94,38 @@ def check_cheap_shot(ch: Living, victim: Living) -> None:
         return
     chance = int(chance * 0.65)
     if game_utils.number_percent() < chance:
-        handler_game.act("Seizing upon $N's moment of weakness, you brutally kick him while he's down!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("Seizing upon your moment of weakness, $n brutally kicks you while you're down!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("Seizing upon $N's moment of weakness, $n brutally kicks him while he's down!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "Seizing upon $N's moment of weakness, you brutally kick him while he's down!",
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
+        )
+        handler_game.act(
+            "Seizing upon your moment of weakness, $n brutally kicks you while you're down!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
+        handler_game.act(
+            "Seizing upon $N's moment of weakness, $n brutally kicks him while he's down!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         dam = 40
         if game_utils.number_percent() < 10:
-            handler_game.act("$N grunts in pain as you land a particularly vicious kick!", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("You grunt in pain as $n lands a particularly vicious kick!", ch, None, victim, merc.TO_VICT)
-            handler_game.act("$N grunts in pain as $n lands a particularly vicious kick!", ch, None, victim, merc.TO_NOTVICT)
+            handler_game.act(
+                "$N grunts in pain as you land a particularly vicious kick!", ch, None, victim, merc.TO_CHAR
+            )
+            handler_game.act(
+                "You grunt in pain as $n lands a particularly vicious kick!", ch, None, victim, merc.TO_VICT
+            )
+            handler_game.act(
+                "$N grunts in pain as $n lands a particularly vicious kick!", ch, None, victim, merc.TO_NOTVICT
+            )
             dam = 125
             state.add_wait_state(victim, merc.PULSE_VIOLENCE)
         if spike_toed_boots(ch):
@@ -129,7 +153,9 @@ def check_ground_control(ch: Living, victim: Living, chance: int, dam: int) -> N
     if game_utils.number_percent() > chance:
         state.improve(ch, "ground control", False, 3)
         return
-    handler_game.act("With brutal skill you grind $N against the ground with your weight.", ch, None, victim, merc.TO_CHAR)
+    handler_game.act(
+        "With brutal skill you grind $N against the ground with your weight.", ch, None, victim, merc.TO_CHAR
+    )
     handler_game.act("$n takes hold of $N and grinds $M against the ground.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("$n grinds you against the ground with brutal skill.", ch, None, victim, merc.TO_VICT)
     dam -= 10
@@ -311,20 +337,38 @@ def check_fam(ch: Living, attack: str) -> bool:
         if game_utils.number_percent() > 50 and not victim.is_affected(AffectFlag.BLIND):
             handler_game.act(
                 "You dive to the ground, avoiding $N's %s, grab a handful of dirt and fling it in $S eyes!" % attack,
-                ch, None, victim, merc.TO_CHAR,
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
             )
             handler_game.act(
                 "$n dives to the ground, avoiding your %s, and sends a handful of dirt at your eyes!" % attack,
-                ch, None, victim, merc.TO_VICT,
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
             )
             handler_game.act("$N is blinded by the dirt in $S eyes!", ch, None, victim, merc.TO_NOTVICT)
             victim.send("You can't see a thing!\n")
             fight.damage_new(
-                ch, victim, game_utils.number_range(2, 10), merc.TYPE_UNDEFINED, merc.DAM_NONE, True,
-                fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "thrown dirt",
+                ch,
+                victim,
+                game_utils.number_range(2, 10),
+                merc.TYPE_UNDEFINED,
+                merc.DAM_NONE,
+                True,
+                fight.HIT_UNBLOCKABLE,
+                fight.HIT_NOADD,
+                fight.HIT_NOMULT,
+                "thrown dirt",
             )
             blind = handler_game.AFFECT_DATA(
-                where=merc.TO_AFFECTS, type="blindness", location=merc.APPLY_HITROLL, modifier=-4, duration=0,
+                where=merc.TO_AFFECTS,
+                type="blindness",
+                location=merc.APPLY_HITROLL,
+                modifier=-4,
+                duration=0,
                 bitvector=AffectFlag.BLIND,
             )
             state.affect(blind).aftype = state.AFT_SKILL
@@ -332,11 +376,15 @@ def check_fam(ch: Living, attack: str) -> bool:
             victim.affect_add(blind)
         return True
     if choice == 2:
-        handler_game.act("You use the trees to your advantage and avoid $N's %s." % attack, ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "You use the trees to your advantage and avoid $N's %s." % attack, ch, None, victim, merc.TO_CHAR
+        )
         handler_game.act("$n uses the trees to avoid your %s." % attack, ch, None, victim, merc.TO_VICT)
         return True
     if choice == 3 and game_utils.number_percent() > 60:
-        handler_game.act("You dodge $N's %s and disappear into the trees momentarily." % attack, ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "You dodge $N's %s and disappear into the trees momentarily." % attack, ch, None, victim, merc.TO_CHAR
+        )
         handler_game.act("$n dodges your %s and disappears into the trees." % attack, ch, None, victim, merc.TO_VICT)
         rom_fight.stop_fighting(ch, True)
         state.do(ch, "camouflage")
@@ -344,13 +392,26 @@ def check_fam(ch: Living, attack: str) -> bool:
             weapon = ch.get_eq("main_hand")
             damroll = state.damroll(ch)
             fight.damage_new(
-                ch, victim, game_utils.number_range(2 * damroll, 3 * damroll), merc.TYPE_UNDEFINED,
-                cast("int", weapon.value[3]) if weapon else merc.DAM_BASH,  # as KBK: the attack's number as a damage type
-                True, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "ambush",
+                ch,
+                victim,
+                game_utils.number_range(2 * damroll, 3 * damroll),
+                merc.TYPE_UNDEFINED,
+                cast("int", weapon.value[3])
+                if weapon
+                else merc.DAM_BASH,  # as KBK: the attack's number as a damage type
+                True,
+                fight.HIT_UNBLOCKABLE,
+                fight.HIT_NOADD,
+                fight.HIT_NOMULT,
+                "ambush",
             )
         else:
-            handler_game.act("You attempt to ambush $N but $E spots you before you can strike!", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("$n attempts to ambush you but you spot $m before $e can strike!", ch, None, victim, merc.TO_VICT)
+            handler_game.act(
+                "You attempt to ambush $N but $E spots you before you can strike!", ch, None, victim, merc.TO_CHAR
+            )
+            handler_game.act(
+                "$n attempts to ambush you but you spot $m before $e can strike!", ch, None, victim, merc.TO_VICT
+            )
             rom_fight.set_fighting(ch, victim)
         return True
     return False
@@ -386,7 +447,9 @@ def check_chargeset(ch: Living, victim: Living) -> bool:
             handler_game.act("Your attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_CHAR)
             handler_game.act("$n's attack is suddenly halted by the tip of $p!", ch, weapon, victim, merc.TO_NOTVICT)
             state.improve(victim, "charge set", True, 1)
-            fight.one_hit_new(victim, ch, "charge set", fight.HIT_NOSPECIALS, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, 350, None)
+            fight.one_hit_new(
+                victim, ch, "charge set", fight.HIT_NOSPECIALS, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, 350, None
+            )
             return True
         handler_game.act("Your $p fails to stop $n.", ch, weapon, victim, merc.TO_VICT)
         state.improve(victim, "charge set", False, 2)

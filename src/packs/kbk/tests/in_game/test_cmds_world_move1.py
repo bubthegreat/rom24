@@ -1,4 +1,5 @@
 """KBK's movement and position commands (commands/cmds_world_move1.py)."""
+
 import pytest
 from helpers import _room, pin_range, run, spawn_item, spawn_mob
 
@@ -166,9 +167,14 @@ def test_the_blackjacked_cannot_wake(players):
 def test_sit_on_furniture(players, said):
     ch = players("Mvchair")
     chair = next(
-        (proto for proto in instance.item_templates.values()
-         if proto.item_type == merc.ITEM_FURNITURE and int(proto.value[2]) & FurnitureFlag.SIT_ON
-         and proto.vnum not in (27, 8102) and int(proto.value[0]) > 0),
+        (
+            proto
+            for proto in instance.item_templates.values()
+            if proto.item_type == merc.ITEM_FURNITURE
+            and int(proto.value[2]) & FurnitureFlag.SIT_ON
+            and proto.vnum not in (27, 8102)
+            and int(proto.value[0]) > 0
+        ),
     )
     item = spawn_item(chair.vnum, ch.in_room)
     try:
@@ -281,7 +287,7 @@ def test_path_to_an_area(players):
     move_to(ch, _room(SCHOOL))
     text = run(ch, "path midgaard")
     assert text.startswith("Shortest path to Midgaard is ") and text.endswith(".\n")
-    number, steps = text[len("Shortest path to Midgaard is "):-2].split(" steps: ")
+    number, steps = text[len("Shortest path to Midgaard is ") : -2].split(" steps: ")
     assert walk(ch.in_room, steps).area == _room(TEMPLE).area
     assert int(number) >= 1
 

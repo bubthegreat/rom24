@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 @api.guild("thief")
 class Thief(api.Guild):
     """Stock thief class. Its one rule here is a chance to flee without being seen."""
+
     @override
     def flees_unseen(self, ch: Living) -> bool:
         """Stock fight.c do_flee 2848-2850."""

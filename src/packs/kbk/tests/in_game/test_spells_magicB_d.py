@@ -47,8 +47,21 @@ def stop(*chars):
 
 
 @pytest.mark.parametrize(
-    "spell", ["ray of truth", "remove curse", "sanctuary", "sleep", "slow", "summon", "teleport", "weaken",
-              "word of recall", "fire breath", "frost breath", "gas breath"],
+    "spell",
+    [
+        "ray of truth",
+        "remove curse",
+        "sanctuary",
+        "sleep",
+        "slow",
+        "summon",
+        "teleport",
+        "weaken",
+        "word of recall",
+        "fire breath",
+        "frost breath",
+        "gas breath",
+    ],
 )
 def test_each_is_kbks(booted_world, spell):
     assert const.SPELLS.source(spell).startswith("kbk/spells/spells_magicB_d")
@@ -157,7 +170,10 @@ def test_sanctuary_black_with_shroud(players, said, monkeypatch):
     assert "You are surrounded by a black aura." in out
     paf = ch.affected[0]
     assert paf.type == "shroud" and paf.bitvector == AffectFlag.SANCTUARY
-    assert (paf.packs["kbk"].aftype, paf.packs["kbk"].affect_list_msg) == (state.AFT_POWER, "reduces damage taken by 65%")
+    assert (paf.packs["kbk"].aftype, paf.packs["kbk"].affect_list_msg) == (
+        state.AFT_POWER,
+        "reduces damage taken by 65%",
+    )
 
 
 def test_shield_and_stone_skin_cut_damage_not_armor(players, said):

@@ -1,5 +1,6 @@
 """Game data records (socials, affects, help entries, time and weather) and the act, wiznet and alias routines that
 send messages."""
+
 from __future__ import annotations
 
 import copy
@@ -13,7 +14,6 @@ from rom24.flags import WizFlag
 from rom24.miniboa import terminal
 
 if TYPE_CHECKING:
-
     from rom24.handler_item import Items
     from rom24.handler_pc import Pc
     from rom24.handler_room import Room
@@ -24,8 +24,10 @@ __author__ = "syn"
 
 logger = logging.getLogger(__name__)
 
+
 class SOCIAL_DATA:
     """One social command's messages. A message a social leaves out is None."""
+
     name: str
     # A loaded social leaves out a message it does not have: None (stock's
     # NULL string). check_social hands it to act, which skips it.
@@ -53,6 +55,7 @@ class SOCIAL_DATA:
 # An affect.
 class AFFECT_DATA:
     """One affect on a character or object: what it changes, how strongly, for how long, and any pack data."""
+
     load_count = 0
     valid: bool
     where: int
@@ -108,6 +111,7 @@ def bit_line(paf: AFFECT_DATA, weapon_case: bool = True) -> str:
 
 class HELP_DATA:
     """One help entry: the lowest level that may read it, its keywords and its text."""
+
     level: int
     keyword: str
     text: str
@@ -124,6 +128,7 @@ class HELP_DATA:
 
 class time_info_data:
     """The game clock: hour, day, month and year."""
+
     hour: int
     day: int
     month: int
@@ -138,6 +143,7 @@ class time_info_data:
 
 class weather_data:
     """The weather: pressure, its change, the sky and the sunlight."""
+
     mmhg: int
     change: int
     sky: int
@@ -347,13 +353,7 @@ def substitute_alias(d: Descriptor, argument: str) -> None:
 
     # Stock: !str_prefix("alias",argument) || !str_prefix("una",argument)
     # || !str_prefix("prefix",argument) -- argument starts with one of these.
-    if (
-        ch.is_npc()
-        or not ch.alias
-        or low.startswith("alias")
-        or low.startswith("una")
-        or low.startswith("prefix")
-    ):
+    if ch.is_npc() or not ch.alias or low.startswith("alias") or low.startswith("una") or low.startswith("prefix"):
         # Stock: interpret(d->character,argument) -- always the ACTIVE
         # body, not `ch` (which is the original while switched). `ch` is
         # only for alias lookup/ownership and the messages above.

@@ -4,6 +4,7 @@ Tests build a real playable Pc + mobs/items in a room, run command STRINGS via
 ``ch.interpret(...)`` (the full dispatch path -> ctx shim -> command logic), and
 assert on captured output + world state.
 """
+
 import hashlib
 import json
 import logging
@@ -54,8 +55,7 @@ class _Desc:
         return True
 
 
-def make_pc(name="Tester", guild="warrior", race="human",
-            room_vnum=merc.ROOM_VNUM_SCHOOL, level=10):
+def make_pc(name="Tester", guild="warrior", race="human", room_vnum=merc.ROOM_VNUM_SCHOOL, level=10):
     """A real playable Pc with a capturing send, placed in a room."""
     pc = handler_pc.Pc(name)
     pc.is_pc = True
@@ -291,6 +291,7 @@ class BootWorldChangedWarning(UserWarning):
     after a test; it is defined here so pytest-xdist can import it by its
     module name."""
 
+
 # The booted world is shared by every test. The repo-root conftest snapshots
 # live_ids() before each test and calls extract_new_objects() after it.
 
@@ -362,8 +363,7 @@ def extract_new_objects(before):
                 error = exc
             if _lookup(oid) is not None or oid in instance.players or error:
                 logger.warning(
-                    "test isolation: extracting %s %d (%s) left it behind (%r); "
-                    "removing it by hand",
+                    "test isolation: extracting %s %d (%s) left it behind (%r); removing it by hand",
                     type(obj).__name__,
                     oid,
                     getattr(obj, "name", "?"),
@@ -373,7 +373,4 @@ def extract_new_objects(before):
                     _remove_by_hand(oid, obj)
                 except Exception:
                     logger.exception("test isolation: could not remove %d by hand", oid)
-    return [
-        oid for oid, obj in found.items()
-        if isinstance(obj, (living.Living, handler_item.Items))
-    ]
+    return [oid for oid, obj in found.items() if isinstance(obj, (living.Living, handler_item.Items))]

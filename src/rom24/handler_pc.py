@@ -44,6 +44,7 @@ from rom24.miniboa import terminal
 
 logger = logging.getLogger(__name__)
 
+
 def pfile_dir(player_name: str | None) -> str:
     """The folder that holds one character's pfile: login.json (the login
     stub), player.json and inventory/. Stock keeps one file,
@@ -60,9 +61,7 @@ def pfile_dir(player_name: str | None) -> str:
     if os.sep in player_name or (os.altsep and os.altsep in player_name):
         raise ValueError("pfile path escapes PLAYER_DIR: %r" % player_name)
     root = os.path.realpath(settings.PLAYER_DIR)
-    path = os.path.realpath(
-        os.path.join(settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize())
-    )
+    path = os.path.realpath(os.path.join(settings.PLAYER_DIR, player_name[0].lower(), player_name.capitalize()))
     if not path.startswith(root + os.sep):
         raise ValueError("pfile path escapes PLAYER_DIR: %r" % player_name)
     return path
@@ -88,12 +87,59 @@ def retire_pfile(player_name: str, dead: bool = False) -> None:
 
 # The fields a pfile holds under the engine's own names.
 _SAME_NAME = (
-    "name", "pwd", "short_descr", "long_descr", "description", "prompt", "lines", "sex", "level", "played", "hit",
-    "max_hit", "mana", "max_mana", "move", "max_move", "gold", "silver", "exp", "act", "affected_by", "comm", "wiznet",
-    "invis_level", "incog_level", "position", "practice", "train", "saving_throw", "alignment", "hitroll", "damroll",
-    "armor", "wimpy", "dampen", "perm_stat", "mod_stat", "bamfin", "bamfout", "points", "true_sex", "last_level",
-    "perm_hit", "perm_mana", "perm_move", "condition", "learned", "last_note", "last_idea", "last_penalty",
-    "last_news", "last_changes", "inventory",
+    "name",
+    "pwd",
+    "short_descr",
+    "long_descr",
+    "description",
+    "prompt",
+    "lines",
+    "sex",
+    "level",
+    "played",
+    "hit",
+    "max_hit",
+    "mana",
+    "max_mana",
+    "move",
+    "max_move",
+    "gold",
+    "silver",
+    "exp",
+    "act",
+    "affected_by",
+    "comm",
+    "wiznet",
+    "invis_level",
+    "incog_level",
+    "position",
+    "practice",
+    "train",
+    "saving_throw",
+    "alignment",
+    "hitroll",
+    "damroll",
+    "armor",
+    "wimpy",
+    "dampen",
+    "perm_stat",
+    "mod_stat",
+    "bamfin",
+    "bamfout",
+    "points",
+    "true_sex",
+    "last_level",
+    "perm_hit",
+    "perm_mana",
+    "perm_move",
+    "condition",
+    "learned",
+    "last_note",
+    "last_idea",
+    "last_penalty",
+    "last_news",
+    "last_changes",
+    "inventory",
 )
 
 
@@ -109,6 +155,7 @@ class Pc(living.Living):
     """A player. It adds to Living the password, title, skills learned, groups known, creation points,
     aliases and the creation (gen_data) state.
     """
+
     template_count = 0
     instance_count = 0
 
@@ -273,9 +320,7 @@ class Pc(living.Living):
                 copies = {}
                 if self.inventory:
                     for instance_id in self.inventory[:]:
-                        if instance_id in copies or (
-                            instance_id in instance.items and instance_id not in live_before
-                        ):
+                        if instance_id in copies or (instance_id in instance.items and instance_id not in live_before):
                             logger.warning(
                                 "Pc.__init__: %s's item %d is also in a container; keeping it there.",
                                 self.name,
@@ -284,9 +329,7 @@ class Pc(living.Living):
                             self.inventory.remove(instance_id)
                             continue
                         try:
-                            obj = self._load_pfile_object(
-                                instance_id, live_before, copies
-                            )
+                            obj = self._load_pfile_object(instance_id, live_before, copies)
                             if obj is not None:
                                 obj._environment = self.instance_id
                         except ValueError as exc:
@@ -320,9 +363,7 @@ class Pc(living.Living):
                         item_id = copies[item_id]
                     if item_id and item_id not in self.inventory:
                         try:
-                            obj = self._load_pfile_object(
-                                item_id, live_before, copies
-                            )
+                            obj = self._load_pfile_object(item_id, live_before, copies)
                         except ValueError as exc:
                             logger.warning(
                                 "Pc.__init__: %s's equipped item %d did not load (%s); clearing the slot.",
@@ -415,9 +456,7 @@ class Pc(living.Living):
             return
         # room is a Room here: anything else became None above.
         if room is None or cast("Room", room).vnum != vnum:
-            ids = instance.instances_by_room.get(vnum) or instance.instances_by_room.get(
-                merc.ROOM_VNUM_LIMBO
-            )
+            ids = instance.instances_by_room.get(vnum) or instance.instances_by_room.get(merc.ROOM_VNUM_LIMBO)
             room = instance.rooms.get(ids[0]) if ids else None
         self._environment = room.instance_id if room is not None else None
         self._room_vnum = cast("Room", room).vnum if room is not None else None
@@ -463,11 +502,7 @@ class Pc(living.Living):
         at most 100, unless the character is poisoned or plagued."""
         percent = game_utils.c_div((merc.current_time - lastlogoff) * 25, 2 * 60 * 60)
         percent = min(percent, 100)
-        if (
-            percent > 0
-            and not self.is_affected(AffectFlag.POISON)
-            and not self.is_affected(AffectFlag.PLAGUE)
-        ):
+        if percent > 0 and not self.is_affected(AffectFlag.POISON) and not self.is_affected(AffectFlag.PLAGUE):
             self.hit += game_utils.c_div((self.max_hit - self.hit) * percent, 100)
             self.mana += game_utils.c_div((self.max_mana - self.mana) * percent, 100)
             self.move += game_utils.c_div((self.max_move - self.move) * percent, 100)
@@ -500,9 +535,7 @@ class Pc(living.Living):
         self.parts = PartFlag(0)
         self.parts |= race.parts
 
-    def _load_pfile_object(
-        self, item_id: int, live_before: set[int], copies: dict[int, int]
-    ) -> Items | None:
+    def _load_pfile_object(self, item_id: int, live_before: set[int], copies: dict[int, int]) -> Items | None:
         """Items.load for an object at the top of this pfile (carried or
         worn). Stock fread_obj (save.c 1375) makes a new object for each
         one a pfile holds, so an id another holder had before this pfile
@@ -537,11 +570,7 @@ class Pc(living.Living):
             )
             self._take_from_earlier_login(item_id)
             return live
-        fresh = (
-            item_id in live_before
-            and item_id not in copies
-            and item_id in instance.items
-        )
+        fresh = item_id in live_before and item_id not in copies and item_id in instance.items
         holder = handler_item.holder_name(instance.items[item_id]) if fresh else None
         obj = handler_item.Items.load(
             item_id,
@@ -801,21 +830,15 @@ class Pc(living.Living):
         if self.is_npc():
             return
         col = 0
-        self.send(
-            "%-18s %-5s %-18s %-5s %-18s %-5s\n"
-            % ("group", "cp", "group", "cp", "group", "cp")
-        )
+        self.send("%-18s %-5s %-18s %-5s %-18s %-5s\n" % ("group", "cp", "group", "cp", "group", "cp"))
 
         gen = self._gen_data("list_group_costs")
         for gn, group in const.group_table.items():
             if (
-                gn not in gen.group_chosen
-                and gn not in self.group_known
-                and self.guild.cost_of(group) > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                gn not in gen.group_chosen and gn not in self.group_known and self.guild.cost_of(group) > 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             ):
                 self.send(
-                    "%-18s %-5d "
-                    % (const.group_table[gn].name, self.guild.cost_of(group))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                    "%-18s %-5d " % (const.group_table[gn].name, self.guild.cost_of(group))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 )
                 col += 1
                 if col % 3 == 0:
@@ -825,10 +848,7 @@ class Pc(living.Living):
         self.send("\n")
         col = 0
 
-        self.send(
-            "%-18s %-5s %-18s %-5s %-18s %-5s\n"
-            % ("skill", "cp", "skill", "cp", "skill", "cp")
-        )
+        self.send("%-18s %-5s %-18s %-5s %-18s %-5s\n" % ("skill", "cp", "skill", "cp", "skill", "cp"))
 
         for sn, skill in const.skill_table.items():
             if (
@@ -846,10 +866,7 @@ class Pc(living.Living):
         self.send("\n")
 
         self.send("Creation points: %d\n" % self.points)
-        self.send(
-            "Experience per level: %d\n"
-            % self.exp_per_level(gen.points_chosen)
-        )
+        self.send("Experience per level: %d\n" % self.exp_per_level(gen.points_chosen))
         return
 
     def list_group_chosen(self) -> None:
@@ -878,10 +895,7 @@ class Pc(living.Living):
 
         col = 0
 
-        self.send(
-            "%-18s %-5s %-18s %-5s %-18s %-5s"
-            % ("skill", "cp", "skill", "cp", "skill", "cp\n\r")
-        )
+        self.send("%-18s %-5s %-18s %-5s %-18s %-5s" % ("skill", "cp", "skill", "cp", "skill", "cp\n\r"))
 
         for sn, skill in const.skill_table.items():
             if sn in gen.skill_chosen and self.guild.rating_of(skill) > 0:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
@@ -894,10 +908,7 @@ class Pc(living.Living):
         self.send("\n")
 
         self.send("Creation points: %d\n" % gen.points_chosen)
-        self.send(
-            "Experience per level: %d\n"
-            % self.exp_per_level(gen.points_chosen)
-        )
+        self.send("Experience per level: %d\n" % self.exp_per_level(gen.points_chosen))
         return
 
     # this procedure handles the input parsing for the skill generator */
@@ -1071,10 +1082,7 @@ class Pc(living.Living):
         else:
             chance = max(5, min(game_utils.c_div(self.learned[skill.name], 2), 30))
             if game_utils.number_percent() < chance:
-                self.send(
-                    "You learn from your mistakes, and your %s skill improves.\n"
-                    % skill.name
-                )
+                self.send("You learn from your mistakes, and your %s skill improves.\n" % skill.name)
                 self.learned[skill.name] += game_utils.number_range(1, 3)
                 self.learned[skill.name] = min(self.learned[skill.name], 100)
                 update.gain_exp(self, 2 * guild.rating_of(skill))
@@ -1142,9 +1150,7 @@ class Pc(living.Living):
                 # no-op outcomes, making this always do something.
                 num = game_utils.number_bits(4)
                 if num in [0, 1, 2, 3, 4, 5, 6, 7, 8]:
-                    handler_game.act(
-                        cmd.others_found, victim, None, ch, merc.TO_NOTVICT
-                    )
+                    handler_game.act(cmd.others_found, victim, None, ch, merc.TO_NOTVICT)
                     handler_game.act(cmd.char_found, victim, None, ch, merc.TO_CHAR)
                     handler_game.act(cmd.vict_found, victim, None, ch, merc.TO_VICT)
 
@@ -1193,11 +1199,7 @@ class Pc(living.Living):
         # The port's debug trace of every line, with the same blank logline
         # (it printed a password line whole).
         logger.debug("Char %s ran %s", self.name, logline)
-        if (
-            (not self.is_npc() and self.act & PlrFlag.LOG)
-            or settings.LOGALL
-            or log == merc.LOG_ALWAYS
-        ):
+        if (not self.is_npc() and self.act & PlrFlag.LOG) or settings.LOGALL or log == merc.LOG_ALWAYS:
             # Stock interp.c 442-444: the line is wiznet's act format (its
             # "$" codes still work there, and its brackets print as typed)
             # and the log line, which has no colour pass and keeps it raw.
@@ -1441,6 +1443,7 @@ class Pc(living.Living):
                         os.remove(os.path.join(inventory_dir, fname))
                     except FileNotFoundError:
                         pass
+
     @classmethod
     def load(cls, player_name: str) -> Pc | None:
         """The character a pfile holds, or None when there is no such file.
@@ -1458,7 +1461,9 @@ class Pc(living.Living):
         lost = {number for number, row in objects.items() if row.vnum not in instance.item_templates}
         inside = {number for holder in lost for number in objects[holder].contents}
         if lost:
-            logger.error("%s has objects that no area has now. They wait in the player's files: %s", player_name, sorted(lost))
+            logger.error(
+                "%s has objects that no area has now. They wait in the player's files: %s", player_name, sorted(lost)
+            )
         back = [number for number in file.waiting if number not in lost]
         ch = cls(file=file.model_copy(update={"inventory": file.inventory + back, "waiting": sorted(lost - inside)}))
         ch._last_login = time.time()

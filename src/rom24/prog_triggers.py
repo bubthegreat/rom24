@@ -9,6 +9,7 @@ logged; it never crashes the tick.
 More triggers can be added with an ``on_*`` function and one emit point. Each
 is added when a pack needs it.
 """
+
 from __future__ import annotations
 
 import logging
@@ -201,9 +202,7 @@ def _fire(trigger: str, vnum: int, ctx: Callable[[], Ctx], said: str = "") -> bo
     return stopped
 
 
-def fire_object(
-    trigger: str, obj: Items, actor: Living, arg: str | None = None, victim: Living | None = None
-) -> bool:
+def fire_object(trigger: str, obj: Items, actor: Living, arg: str | None = None, victim: Living | None = None) -> bool:
     """Run an object's progs of one trigger ("wear", "sacrifice", ...).
     ``victim``: the other one, where there is one (whom it is given to)."""
     return _fire(
@@ -216,9 +215,7 @@ def fire_object(
 
 def fire_speech(mob: Npc, actor: Living, argument: str | None, room: Room) -> None:
     """Fire the speech progs of a mob when someone speaks in its room. The progs see the words in lower case."""
-    _fire(
-        "speech", mob.vnum, lambda: Ctx(mob=mob, actor=actor, arg=argument, room=room), (argument or "").lower()
-    )
+    _fire("speech", mob.vnum, lambda: Ctx(mob=mob, actor=actor, arg=argument, room=room), (argument or "").lower())
 
 
 def fire_greet(mob: Npc, actor: Living, room: Room) -> None:
@@ -310,7 +307,9 @@ def fire_pulses(tick: bool) -> None:
             _fire(
                 "object pulse",
                 item.vnum,
-                lambda item=item, carrier=carrier, room=room: Ctx(actor=carrier, arg="tick" if tick else "", room=room, obj=item),
+                lambda item=item, carrier=carrier, room=room: Ctx(
+                    actor=carrier, arg="tick" if tick else "", room=room, obj=item
+                ),
             )
 
 

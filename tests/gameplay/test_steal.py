@@ -4,6 +4,7 @@ A failed steal once replaced ``ch.affected_by`` with ``None``, and do_pardon
 and do_log did the same to ``ch.act``: the next test of a flag, or the next
 save, then crashed the character.
 """
+
 from helpers import make_pc, run, spawn_mob
 
 from rom24.flags import AffectFlag, CommFlag, PlrFlag

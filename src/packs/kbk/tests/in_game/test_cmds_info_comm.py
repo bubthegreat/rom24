@@ -1,5 +1,6 @@
 """KBK's talk, channels, group, quit, save, healer, unread and rename
 (commands/cmds_info_comm.py, commands/cmds_info_comm_misc.py)."""
+
 import os
 
 import pytest
@@ -324,7 +325,9 @@ def test_notransfer_and_evaluate(players, said):
     run(ch, "notransfer")
     assert said(ch) == "You now accept transfered objects.\n"
     run(ch, "evaluate")
-    assert said(ch) == "You now attempt to evaluate your opponent's wounds.\n" and ch.act & flags.lookup(PlrFlag, "evaluation")
+    assert said(ch) == "You now attempt to evaluate your opponent's wounds.\n" and ch.act & flags.lookup(
+        PlrFlag, "evaluation"
+    )
 
 
 def test_quit_needs_the_law(players, said):
@@ -362,7 +365,9 @@ def test_no_quit_while_the_adrenaline_runs(quitter, said, monkeypatch):
     (ch->pause). An immortal is told, and quits."""
     quitter.packs["kbk"].pause = 1
     run(quitter, "quit")
-    assert said(quitter) == "Your adrenaline is gushing too much to quit!\n" and quitter.instance_id in instance.characters
+    assert (
+        said(quitter) == "Your adrenaline is gushing too much to quit!\n" and quitter.instance_id in instance.characters
+    )
     monkeypatch.setattr(api.pack_module("kbk/lib/sys_fight.py"), "arena_on", lambda: True)
     run(quitter, "quit")
     assert said(quitter) == "You can't quit now, the Arena is running!\n" and quitter.instance_id in instance.characters
@@ -381,7 +386,9 @@ def test_an_automatic_quit_is_kbks_too(quitter, players, said):
     other.in_room.get(other)
     _room(TEMPLE).put(other)
     cabal = spawn_item(api.pack_module("kbk/lib/cabals_helpers.py").row("ancient").item_vnum, quitter)
-    limited = spawn_item(next(vnum for vnum, item in instance.item_templates.items() if item.packs["kbk"].limit), quitter)
+    limited = spawn_item(
+        next(vnum for vnum, item in instance.item_templates.items() if item.packs["kbk"].limit), quitter
+    )
     quitter.packs["kbk"].pause = 5
     quitter.position = merc.POS_FIGHTING
     said(other)
@@ -408,7 +415,10 @@ def test_the_healer(players, said, monkeypatch):
     healer = spawn_mob(HEALER, ch.in_room)
     run(ch, "heal")
     text = said(ch)
-    assert "I offer you the following supplications: " in text and "  Restoration :  Restoration            700 gold\n" in text
+    assert (
+        "I offer you the following supplications: " in text
+        and "  Restoration :  Restoration            700 gold\n" in text
+    )
     ch.gold = 10
     run(ch, "heal light")
     assert "I'm afraid you don't have enough gold for that." in said(ch)

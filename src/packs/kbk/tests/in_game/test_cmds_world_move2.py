@@ -1,4 +1,5 @@
 """KBK's own movement and woodcraft commands (commands/cmds_world_move2.py)."""
+
 from helpers import _room, pin_range, run, spawn_mob
 
 from rom24 import instance, merc

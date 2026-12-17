@@ -3,6 +3,7 @@
 Stock references: act_obj.c wear_obj, remove_obj, do_wear; handler.c
 equip_char; act_info.c show_char_to_char_1.
 """
+
 from helpers import make_pc, run, spawn_item
 
 from rom24 import instance, merc
@@ -78,9 +79,7 @@ def test_wield_too_heavy_uses_stock_wording(booted_world, discord):
 # --- 3. refusal messages when replacing a worn item --------------------------
 
 
-def test_wear_replace_shows_the_refusal_when_the_new_item_cannot_go_on(
-    booted_world, discord
-):
+def test_wear_replace_shows_the_refusal_when_the_new_item_cannot_go_on(booted_world, discord):
     """A medium PC already wielding a dagger (so main_hand is occupied,
     forcing equip()'s replace branch, which unequips the dagger and then
     calls can_equip) and wearing a shield tries to wield a two-hander

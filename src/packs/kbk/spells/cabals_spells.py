@@ -90,19 +90,47 @@ def spell_bloodthirst(ctx: api.SpellCtx) -> None:
         handler_game.act("$n gets a bloodthirsty look in $s eyes.", ch, None, None, merc.TO_ROOM)
         state.improve(ch, "bloodthirst", True, 2)
         duration = ch.level // 5
-        ch.affect_add(handler.init_affect(
-            "bloodthirst", ch.level, duration, location=merc.APPLY_HITROLL, modifier=20, aftype=state.AFT_POWER,
-        ))
-        ch.affect_add(handler.init_affect(
-            "bloodthirst", ch.level, duration, location=merc.APPLY_DAMROLL, modifier=20, aftype=state.AFT_POWER,
-        ))
-        ch.affect_add(handler.init_affect(
-            "bloodthirst", ch.level, duration, location=merc.APPLY_AC, modifier=ch.level * 2, aftype=state.AFT_POWER,
-        ))
-        ch.affect_add(handler.init_affect(
-            "bloodthirst", ch.level, duration, location=merc.APPLY_DEX, modifier=4, bitvector=AffectFlag.HASTE,
-            aftype=state.AFT_POWER,
-        ))
+        ch.affect_add(
+            handler.init_affect(
+                "bloodthirst",
+                ch.level,
+                duration,
+                location=merc.APPLY_HITROLL,
+                modifier=20,
+                aftype=state.AFT_POWER,
+            )
+        )
+        ch.affect_add(
+            handler.init_affect(
+                "bloodthirst",
+                ch.level,
+                duration,
+                location=merc.APPLY_DAMROLL,
+                modifier=20,
+                aftype=state.AFT_POWER,
+            )
+        )
+        ch.affect_add(
+            handler.init_affect(
+                "bloodthirst",
+                ch.level,
+                duration,
+                location=merc.APPLY_AC,
+                modifier=ch.level * 2,
+                aftype=state.AFT_POWER,
+            )
+        )
+        ch.affect_add(
+            handler.init_affect(
+                "bloodthirst",
+                ch.level,
+                duration,
+                location=merc.APPLY_DEX,
+                modifier=4,
+                bitvector=AffectFlag.HASTE,
+                aftype=state.AFT_POWER,
+            )
+        )
     else:
         ch.send("You feel bloodthirsty for a moment, but it passes.\n")
         state.improve(ch, "bloodthirst", False, 2)
@@ -199,13 +227,29 @@ def spell_divine_aura(ctx: api.SpellCtx) -> None:
         ch.send("You already have an aura.\n")
         return
     ch.affect_add(handler.init_affect(sn, level, level, location=merc.APPLY_AC, modifier=-150, aftype=state.AFT_POWER))
-    ch.affect_add(handler.init_affect(sn, level, level, location=merc.APPLY_HITROLL, modifier=15, aftype=state.AFT_POWER))
-    ch.affect_add(handler.init_affect(
-        sn, level, level, location=merc.APPLY_SAVING_SPELL, modifier=-15, aftype=state.AFT_POWER,
-    ))
-    ch.affect_add(handler.init_affect(
-        "fly", level, level, bitvector=AffectFlag.FLYING, aftype=state.AFT_POWER, msg="grants flight",
-    ))
+    ch.affect_add(
+        handler.init_affect(sn, level, level, location=merc.APPLY_HITROLL, modifier=15, aftype=state.AFT_POWER)
+    )
+    ch.affect_add(
+        handler.init_affect(
+            sn,
+            level,
+            level,
+            location=merc.APPLY_SAVING_SPELL,
+            modifier=-15,
+            aftype=state.AFT_POWER,
+        )
+    )
+    ch.affect_add(
+        handler.init_affect(
+            "fly",
+            level,
+            level,
+            bitvector=AffectFlag.FLYING,
+            aftype=state.AFT_POWER,
+            msg="grants flight",
+        )
+    )
     ch.send("You feel an aura surround you and lift you from the ground.\n")
 
 
@@ -235,12 +279,27 @@ def spell_shield_onyx(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("The power of the vanguard already protects you.\n")
         return
-    ch.affect_add(handler.init_affect(
-        sn, level, level // 5, bitvector=ImmFlag.HOLY, where=merc.TO_RESIST, aftype=state.AFT_POWER,
-    ))
-    ch.affect_add(handler.init_affect(
-        sn, level, level // 5, location=merc.APPLY_SAVES, modifier=-8, bitvector=ImmFlag.HOLY, aftype=state.AFT_POWER,
-    ))
+    ch.affect_add(
+        handler.init_affect(
+            sn,
+            level,
+            level // 5,
+            bitvector=ImmFlag.HOLY,
+            where=merc.TO_RESIST,
+            aftype=state.AFT_POWER,
+        )
+    )
+    ch.affect_add(
+        handler.init_affect(
+            sn,
+            level,
+            level // 5,
+            location=merc.APPLY_SAVES,
+            modifier=-8,
+            bitvector=ImmFlag.HOLY,
+            aftype=state.AFT_POWER,
+        )
+    )
     ch.send("You bow your head, uttering blasphemies under your breath as you draw your arms together.\n")
     ch.send("A putrid black ooze begins to seep from your pores, covering your body in a second, shadowy skin.\n")
 
@@ -270,10 +329,15 @@ def spell_maehslin(ctx: api.SpellCtx) -> None:
     if victim.is_affected("mantle of maehslin"):
         ch.send("You already have it.\n")
         return
-    victim.affect_add(handler.init_affect(
-        "mantle of maehslin", level, level // 6, aftype=state.AFT_POWER,
-        msg="grants a chance to deliver an additional attack",
-    ))
+    victim.affect_add(
+        handler.init_affect(
+            "mantle of maehslin",
+            level,
+            level // 6,
+            aftype=state.AFT_POWER,
+            msg="grants a chance to deliver an additional attack",
+        )
+    )
     handler_game.act("A fitful violet glow begins to surround $n.", victim, None, None, merc.TO_ROOM)
     victim.send("A fitful violet glow begins to surround you, radiating a chill wind.\n")
 
@@ -328,9 +392,15 @@ def spell_darkforge(ctx: api.SpellCtx) -> None:
     shadow = object_creator.create_item(instance.item_templates[vnum], level)
     shadow.timer = 60
     ch.put(shadow)
-    ch.affect_add(handler.init_affect(
-        gsn, ch.level, 60, aftype=state.AFT_POWER, msg="prevents usage of darkforge %s" % arg1,
-    ))
+    ch.affect_add(
+        handler.init_affect(
+            gsn,
+            ch.level,
+            60,
+            aftype=state.AFT_POWER,
+            msg="prevents usage of darkforge %s" % arg1,
+        )
+    )
     state.improve(ch, "darkforge", True, 1)
 
 
@@ -374,12 +444,16 @@ def spell_pandemonium(ctx: api.SpellCtx) -> None:
             vch.affect_add(handler.init_affect("confuse", level, level // 10, aftype=spell, msg="inflicts confusion"))
         if not vch.is_affected("garble") and not handler_magic.saves_spell(level, vch, merc.DAM_NONE):
             vch.affect_add(
-                handler.init_affect("garble", level, level // 5, aftype=spell, msg="prevents casting and inflicts a deafened state")
+                handler.init_affect(
+                    "garble", level, level // 5, aftype=spell, msg="prevents casting and inflicts a deafened state"
+                )
             )
         if not vch.is_affected("blindness") and not handler_magic.saves_spell(level, vch, merc.DAM_ENERGY):
             vch.send("Swirling mass of chaotic energy blinds you")
             vch.affect_add(
-                handler.init_affect("blindness", level, level // 10, bitvector=AffectFlag.BLIND, aftype=spell, msg="inflicts blindness")
+                handler.init_affect(
+                    "blindness", level, level // 10, bitvector=AffectFlag.BLIND, aftype=spell, msg="inflicts blindness"
+                )
             )
         if not vch.is_affected("change sex") and not handler_magic.saves_spell(level, vch, merc.DAM_NONE):
             vch.affect_add(handler.init_affect("change sex", level, level // 2, merc.APPLY_SEX, -1, aftype=spell))
@@ -637,10 +711,16 @@ def spell_vigilance(ctx: api.SpellCtx) -> None:
         ch.send("You are already vigilant.\n")
         return
     bits = AffectFlag.DETECT_INVIS | AffectFlag.DETECT_HIDDEN
-    ch.affect_add(handler.init_affect(
-        sn, level, ch.level // 2, bitvector=bits, aftype=state.AFT_POWER,
-        msg="grants the ability to detect the hidden and the invisible",
-    ))
+    ch.affect_add(
+        handler.init_affect(
+            sn,
+            level,
+            ch.level // 2,
+            bitvector=bits,
+            aftype=state.AFT_POWER,
+            msg="grants the ability to detect the hidden and the invisible",
+        )
+    )
     ch.send("You become more alert.\n")
 
 
@@ -676,8 +756,14 @@ def spell_shield_order(ctx: api.SpellCtx) -> None:
     timer = game_utils.number_range(24, 36)
     shield.timer = timer
     ch.put(shield)
-    ch.affect_add(handler.init_affect(
-        sn, 0, timer + 2, aftype=state.AFT_POWER, msg="prevents creation of another shield of order",
-    ))
+    ch.affect_add(
+        handler.init_affect(
+            sn,
+            0,
+            timer + 2,
+            aftype=state.AFT_POWER,
+            msg="prevents creation of another shield of order",
+        )
+    )
     shield.owner = state.original_name(ch)
     handler_game.act("The Immortal lords of Enforcer provide you with $p.", ch, shield, None, merc.TO_CHAR)

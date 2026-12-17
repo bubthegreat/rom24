@@ -65,5 +65,6 @@ def do_backstab(ctx: api.CommandCtx) -> None:
             fight.damage(ch, victim, 0, "backstab", merc.DAM_NONE, True)
     return
 
+
 api.register("backstab", do_backstab, pos=merc.POS_FIGHTING, level=0, log=merc.LOG_NORMAL, show=1)
 api.register("bs", do_backstab, pos=merc.POS_FIGHTING, level=0, log=merc.LOG_NORMAL, show=0)

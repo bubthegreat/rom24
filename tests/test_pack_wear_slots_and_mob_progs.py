@@ -1,6 +1,7 @@
 """What a pack may add that stock never uses: a place to wear things
 (api.wear_slot), and a mob's attack, move and pulse progs and the other one of
 an object's prog (whom it is given to). With none of them, nothing changes."""
+
 import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
@@ -178,8 +179,12 @@ def test_the_new_triggers_key_their_progs(monkeypatch):
     prog_triggers.on_attack(CITYGUARD)(prog)
     prog_triggers.on_move(CITYGUARD)(prog)
     assert set(prog_triggers.PROGS.table) == {
-        ("object give", SWORD), ("give", CITYGUARD), ("pulse", CITYGUARD), ("object pulse", SWORD),
-        ("attack", CITYGUARD), ("move", CITYGUARD),
+        ("object give", SWORD),
+        ("give", CITYGUARD),
+        ("pulse", CITYGUARD),
+        ("object pulse", SWORD),
+        ("attack", CITYGUARD),
+        ("move", CITYGUARD),
     }
 
 
@@ -189,7 +194,10 @@ def test_a_reset_puts_a_mobs_thing_on_a_packs_place(tail_pack):
     from rom24 import area_files, db, world_classes
 
     assert area_files.dump(area_files.ResetRow(command="E", arg1=SWORD, arg2=-1, arg3=0)) == {
-        "command": "E", "arg1": SWORD, "arg2": -1, "arg3": 0,
+        "command": "E",
+        "arg1": SWORD,
+        "arg2": -1,
+        "arg3": 0,
     }
     mob = spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_TEMPLE))
     for slot in list(mob.equipped):

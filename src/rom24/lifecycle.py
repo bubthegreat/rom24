@@ -4,6 +4,7 @@ A marker file in SYSTEM_DIR is written at boot and removed at clean shutdown.
 If it is still there at the next boot, the previous run crashed or was killed
 (OOM, SIGKILL), and we say so.
 """
+
 from __future__ import annotations
 
 import json

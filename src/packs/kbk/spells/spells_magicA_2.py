@@ -548,7 +548,9 @@ def spell_heavenly_sceptre_frenzy(ctx: api.SpellCtx) -> None:
         handler_game.act("$n's sceptre hums softly but nothing seems to happen.", ch, None, None, merc.TO_ROOM)
         handler_game.act("Your sceptre hums softly but nothing seems to happen.", ch, None, None, merc.TO_CHAR)
         return
-    af = handler.init_affect(ctx.sn, ctx.level, 10, merc.APPLY_DAMROLL, game_utils.c_div(ch.level, 7), aftype=state.AFT_SPELL)
+    af = handler.init_affect(
+        ctx.sn, ctx.level, 10, merc.APPLY_DAMROLL, game_utils.c_div(ch.level, 7), aftype=state.AFT_SPELL
+    )
     ch.affect_add(af)
     af.location = merc.APPLY_HITROLL
     ch.affect_add(af)

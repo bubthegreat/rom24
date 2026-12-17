@@ -446,7 +446,11 @@ def raw_kill(ch: Living, victim: Living, cry: bool = True, look: bool = True) ->
     names = [terminal.as_typed(one.short_descr if one.is_npc() else one.true_name) for one in (victim, killer)]
     handler_game.wiznet(
         "%s died to %s at %s [[room %d]]" % (*names, victim.in_room.name, victim.in_room.vnum),
-        None, None, WizFlag.MOBDEATHS if victim.is_npc() else WizFlag.DEATHS, 0, 0,
+        None,
+        None,
+        WizFlag.MOBDEATHS if victim.is_npc() else WizFlag.DEATHS,
+        0,
+        0,
     )
     held = None if victim.is_npc() else _state().char(victim)
     if held is not None:
@@ -604,7 +608,17 @@ _BLOCK_DEX = {25: 8, 24: 7, 23: 6, 22: 5, 20: 4, 19: 3}
 _SPIN_DEX = {25: 6, 24: 5, 23: 4, 22: 3, 20: 2, 19: 1}
 # KBK check_parry 2631-2683: the attacker's weapon, the defender's.
 _PARRY_THEIRS = {"sword": 5, "dagger": -5, "mace": -5, "axe": -5, "flail": 10, "whip": 10, "polearm": -5}
-_PARRY_MINE = {"sword": 10, "dagger": -20, "spear": 15, "staff": 15, "mace": -5, "axe": -5, "flail": -10, "whip": -10, "polearm": 10}
+_PARRY_MINE = {
+    "sword": 10,
+    "dagger": -20,
+    "spear": 15,
+    "staff": 15,
+    "mace": -5,
+    "axe": -5,
+    "flail": -10,
+    "whip": -10,
+    "polearm": 10,
+}
 
 
 def _graded(chance: float, roll: int, lines: tuple[tuple[str, str], ...]) -> tuple[str, str]:
@@ -671,13 +685,33 @@ def check_parry(ch: Living, victim: Living, dt: int | str) -> bool:
     if roll >= chance:
         return False
     tool = weapon_name(mine.value[0]) if mine is not None else "hands"
-    _blocked(ch, victim, _graded(chance, roll, (
-        ("You masterfully deflect $n's %s with your %s." % (attack, tool), "$N masterfully deflects your %s with $S %s." % (attack, tool)),
-        ("You gracefully parry $n's %s with your %s." % (attack, tool), "$N gracefully parries your %s with $S %s." % (attack, tool)),
-        ("You parry $n's %s with your %s." % (attack, tool), "$N parries your %s with $S %s." % (attack, tool)),
-        ("You manage to parry $n's %s with your %s." % (attack, tool), "$N manages to parry your %s with $S %s." % (attack, tool)),
-        ("You barely manage to parry $n's %s with your %s." % (attack, tool), "$N barely manages to parry your %s with $S %s." % (attack, tool)),
-    )))
+    _blocked(
+        ch,
+        victim,
+        _graded(
+            chance,
+            roll,
+            (
+                (
+                    "You masterfully deflect $n's %s with your %s." % (attack, tool),
+                    "$N masterfully deflects your %s with $S %s." % (attack, tool),
+                ),
+                (
+                    "You gracefully parry $n's %s with your %s." % (attack, tool),
+                    "$N gracefully parries your %s with $S %s." % (attack, tool),
+                ),
+                ("You parry $n's %s with your %s." % (attack, tool), "$N parries your %s with $S %s." % (attack, tool)),
+                (
+                    "You manage to parry $n's %s with your %s." % (attack, tool),
+                    "$N manages to parry your %s with $S %s." % (attack, tool),
+                ),
+                (
+                    "You barely manage to parry $n's %s with your %s." % (attack, tool),
+                    "$N barely manages to parry your %s with $S %s." % (attack, tool),
+                ),
+            ),
+        ),
+    )
     state.improve(victim, "parry", True, 2)
     return True
 
@@ -731,7 +765,9 @@ def check_shield_block(ch: Living, victim: Living, dt: int | str) -> bool:
         )
     _blocked(ch, victim, lines)
     if justice:
-        one_hit_new(victim, ch, merc.TYPE_UNDEFINED, HIT_NOSPECIALS, HIT_UNBLOCKABLE, HIT_NOADD, 200, "strike of justice")
+        one_hit_new(
+            victim, ch, merc.TYPE_UNDEFINED, HIT_NOSPECIALS, HIT_UNBLOCKABLE, HIT_NOADD, 200, "strike of justice"
+        )
     state.improve(victim, "shield block", True, 4)
     return True
 
@@ -796,14 +832,20 @@ def check_dodge(ch: Living, victim: Living, dt: int | str) -> bool:
     if roll >= chance:
         return False
     attack = attack_noun(ch, dt)
-    lines = _graded(chance, roll, (
-        ("You deftly dodge $n's %s." % attack, "$N deftly dodges your %s." % attack),
-        ("You gracefully sidestep $n's %s." % attack, "$N gracefully sidesteps your %s." % attack),
-        ("You dodge $n's %s." % attack, "$N dodges your %s." % attack),
-        ("You manage to avoid $n's %s." % attack, "$N manages to avoid your %s." % attack),
-        ("You barely escape $n's %s." % attack, "$N barely escapes your %s." % attack),
-    ))
-    if api.pack_module("kbk/lib/sys_world.py").in_wilderness(victim) and api.pack_module("kbk/lib/skills_fight_helpers.py").check_fam(victim, attack):
+    lines = _graded(
+        chance,
+        roll,
+        (
+            ("You deftly dodge $n's %s." % attack, "$N deftly dodges your %s." % attack),
+            ("You gracefully sidestep $n's %s." % attack, "$N gracefully sidesteps your %s." % attack),
+            ("You dodge $n's %s." % attack, "$N dodges your %s." % attack),
+            ("You manage to avoid $n's %s." % attack, "$N manages to avoid your %s." % attack),
+            ("You barely escape $n's %s." % attack, "$N barely escapes your %s." % attack),
+        ),
+    )
+    if api.pack_module("kbk/lib/sys_world.py").in_wilderness(victim) and api.pack_module(
+        "kbk/lib/skills_fight_helpers.py"
+    ).check_fam(victim, attack):
         return True
     _blocked(ch, victim, lines)
     state.improve(victim, "dodge", True, 5)
@@ -817,7 +859,15 @@ def check_shield_magnetism(ch: Living, victim: Living, dt: int | str) -> bool:
         return False
     weapon = _state().second_weapon(ch) if dt == "dual wield" else ch.get_eq("main_hand")
     if weapon is None or weapon.material.lower() not in (
-        "iron", "metal", "tin", "titanium", "mithril", "copper", "silver", "steel", "bronze",
+        "iron",
+        "metal",
+        "tin",
+        "titanium",
+        "mithril",
+        "copper",
+        "silver",
+        "steel",
+        "bronze",
     ):
         return False
     chance = 80.0
@@ -831,10 +881,14 @@ def check_shield_magnetism(ch: Living, victim: Living, dt: int | str) -> bool:
     if game_utils.number_percent() > chance:
         return False
     attack = attack_noun(ch, dt)
-    _blocked(ch, victim, (
-        "$n's %s is repelled by your ward of magnetism." % attack,
-        "Your %s is repelled by $N's ward of magnetism." % attack,
-    ))
+    _blocked(
+        ch,
+        victim,
+        (
+            "$n's %s is repelled by your ward of magnetism." % attack,
+            "Your %s is repelled by $N's ward of magnetism." % attack,
+        ),
+    )
     return True
 
 
@@ -872,13 +926,36 @@ def check_spin(ch: Living, victim: Living, dt: int | str) -> bool:
         return False
     attack = attack_noun(ch, dt)
     tool = weapon_name(wield.value[0])
-    _blocked(ch, victim, _graded(chance, roll, (
-        ("You masterfully spin your %s, blocking $n's %s." % (tool, attack), "$N masterfully spins $S %s, blocking your %s." % (tool, attack)),
-        ("You gracefully deflect $n's %s with a defensive spin." % attack, "$N gracefully deflects your %s with a defensive spin." % attack),
-        ("You spin your %s and fend off $n's %s." % (tool, attack), "$N spins $S %s, fending off your %s." % (tool, attack)),
-        ("You manage to spin and deflect $n's %s." % attack, "$N manages to spin and deflect your %s." % attack),
-        ("You barely deflect $n's %s with a defensive spin." % attack, "$N barely deflects your %s with a defensive spin." % attack),
-    )))
+    _blocked(
+        ch,
+        victim,
+        _graded(
+            chance,
+            roll,
+            (
+                (
+                    "You masterfully spin your %s, blocking $n's %s." % (tool, attack),
+                    "$N masterfully spins $S %s, blocking your %s." % (tool, attack),
+                ),
+                (
+                    "You gracefully deflect $n's %s with a defensive spin." % attack,
+                    "$N gracefully deflects your %s with a defensive spin." % attack,
+                ),
+                (
+                    "You spin your %s and fend off $n's %s." % (tool, attack),
+                    "$N spins $S %s, fending off your %s." % (tool, attack),
+                ),
+                (
+                    "You manage to spin and deflect $n's %s." % attack,
+                    "$N manages to spin and deflect your %s." % attack,
+                ),
+                (
+                    "You barely deflect $n's %s with a defensive spin." % attack,
+                    "$N barely deflects your %s with a defensive spin." % attack,
+                ),
+            ),
+        ),
+    )
     state.improve(victim, "spin", True, 2)
     return True
 
@@ -916,9 +993,27 @@ def check_distance(ch: Living, victim: Living, dt: int | str) -> bool:
         return False
     attack = attack_noun(ch, dt)
     if game_utils.number_percent() < f32(chance / 4):
-        handler_game.act("You keep $n at bay with your $p, knocking $m off balance with a counter strike.", ch, wield, victim, merc.TO_VICT)
-        handler_game.act("$N keeps you at bay with $S $p, knocking you off balance with a counter strike.", ch, wield, victim, merc.TO_CHAR)
-        handler_game.act("$N keeps $n at bay with $S $p, knocking $m off balance with a counter strike.", ch, wield, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "You keep $n at bay with your $p, knocking $m off balance with a counter strike.",
+            ch,
+            wield,
+            victim,
+            merc.TO_VICT,
+        )
+        handler_game.act(
+            "$N keeps you at bay with $S $p, knocking you off balance with a counter strike.",
+            ch,
+            wield,
+            victim,
+            merc.TO_CHAR,
+        )
+        handler_game.act(
+            "$N keeps $n at bay with $S $p, knocking $m off balance with a counter strike.",
+            ch,
+            wield,
+            victim,
+            merc.TO_NOTVICT,
+        )
         one_hit_new(victim, ch, "distance", HIT_SPECIALS, HIT_UNBLOCKABLE, HIT_NOADD, 75, None)
         state_checks.WAIT_STATE(ch, int(merc.PULSE_VIOLENCE * 1.5))
         return True
@@ -1020,13 +1115,21 @@ def check_questdodge(ch: Living, victim: Living, dt: int | str) -> bool:
     if roll >= chance:
         return False
     attack = attack_noun(ch, dt)
-    _blocked(ch, victim, _graded(chance, roll, (
-        ("You deftly evade $n's %s." % attack, "$N deftly evades your %s." % attack),
-        ("You gracefully dart around $n's %s." % attack, "$N gracefully darts around your %s." % attack),
-        ("You evade $n's %s." % attack, "$N evades your %s." % attack),
-        ("You manage to evade $n's %s." % attack, "$N manages to evade your %s." % attack),
-        ("You barely evade $n's %s." % attack, "$N barely evades your %s." % attack),
-    )))
+    _blocked(
+        ch,
+        victim,
+        _graded(
+            chance,
+            roll,
+            (
+                ("You deftly evade $n's %s." % attack, "$N deftly evades your %s." % attack),
+                ("You gracefully dart around $n's %s." % attack, "$N gracefully darts around your %s." % attack),
+                ("You evade $n's %s." % attack, "$N evades your %s." % attack),
+                ("You manage to evade $n's %s." % attack, "$N manages to evade your %s." % attack),
+                ("You barely evade $n's %s." % attack, "$N barely evades your %s." % attack),
+            ),
+        ),
+    )
     state.improve(victim, "agility", True, 5)
     return True
 
@@ -1088,14 +1191,25 @@ def check_ward_diminution(victim: Living, ch: Living, dam: int, dam_type: int, d
         return False
     mod, duration = ward.modifier, ward.duration
     if mod >= c_div(victim.max_hit, 2):
-        handler_game.act("Your ward of diminution crumbles under the force of $N's attack.", victim, None, ch, merc.TO_CHAR)
-        handler_game.act("$n's ward of diminution crumbles under the force of your attack.", victim, None, ch, merc.TO_VICT)
-        handler_game.act("$n's ward of diminution crumbles under the force of $N's attack.", victim, None, ch, merc.TO_NOTVICT)
+        handler_game.act(
+            "Your ward of diminution crumbles under the force of $N's attack.", victim, None, ch, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$n's ward of diminution crumbles under the force of your attack.", victim, None, ch, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n's ward of diminution crumbles under the force of $N's attack.", victim, None, ch, merc.TO_NOTVICT
+        )
         victim.affect_strip("ward of diminution")
         return False
     victim.affect_strip("ward of diminution")
     new = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="ward of diminution", level=51, duration=duration, location=0, modifier=mod + dam,
+        where=merc.TO_AFFECTS,
+        type="ward of diminution",
+        level=51,
+        duration=duration,
+        location=0,
+        modifier=mod + dam,
     )
     state.affect(new).aftype = state.AFT_POWER
     victim.affect_add(new)

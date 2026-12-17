@@ -45,9 +45,7 @@ MUSIC_ROOM = 3001
         (True, b""),  # a line read this pass: no leading line, an empty buffer
     ],
 )
-def test_an_overflow_into_an_empty_queue_flushes_stocks_leading_line_break(
-    wired_pc, discord, caplog, fcommand, sent
-):
+def test_an_overflow_into_an_empty_queue_flushes_stocks_leading_line_break(wired_pc, discord, caplog, fcommand, sent):
     """Stock write_to_buffer: "\\n\\r" goes into the empty buffer first
     (comm.c 1471-1476). Then the text would reach 32000, so stock calls
     close_socket (1485-1488), whose flush writes the buffer (966-967).
@@ -146,8 +144,7 @@ def test_a_page_that_overflows_closes_the_link_when_the_line_ends(wired_pc, disc
 
 @pytest.mark.xfail(
     strict=True,
-    reason='wave-7 backlog, "Found in wave 7": an overflow close of a paging '
-    "descriptor drops stock's pager line",
+    reason='wave-7 backlog, "Found in wave 7": an overflow close of a paging descriptor drops stock\'s pager line',
 )
 def test_a_page_that_overflows_with_room_for_the_pager_line(wired_pc, discord, caplog):
     """100 characters are free: the page does not fit, but the pager line
@@ -205,10 +202,10 @@ def test_write_to_buffer_hands_send_s_wrap_and_terminal_on(wired_pc):
     for call in (lambda: d.send(text, 6, ""), lambda: d.send(text, wrap=6, terminal="")):
         before = d.send_buffer
         call()
-        assert d.send_buffer[len(before):] == wrapped
+        assert d.send_buffer[len(before) :] == wrapped
     before = d.send_buffer
     d.send(text)
-    assert d.send_buffer[len(before):] == plain
+    assert d.send_buffer[len(before) :] == plain
 
 
 class _NullSock:

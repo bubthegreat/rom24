@@ -26,7 +26,9 @@ def do_transfer(ctx: api.CommandCtx) -> None:
             if (
                 d.is_connected(nanny.con_playing)
                 and d.character != ch
-                and cast("Living", d.character).in_room  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+                and cast(
+                    "Living", d.character
+                ).in_room  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
                 and ch.can_see(cast("Living", d.character))  # Living: as above
             ):
                 # Stock: sprintf(buf,"%s %s",name,arg2);
@@ -45,11 +47,7 @@ def do_transfer(ctx: api.CommandCtx) -> None:
         if not location:
             ch.send("No such location.\n")
             return
-        if (
-            not ch.is_room_owner(location)
-            and location.is_private()
-            and ch.trust < merc.MAX_LEVEL
-        ):
+        if not ch.is_room_owner(location) and location.is_private() and ch.trust < merc.MAX_LEVEL:
             ch.send("That room is private right now.\n")
             return
     victim = ch.get_char_world(arg1)
@@ -64,14 +62,10 @@ def do_transfer(ctx: api.CommandCtx) -> None:
 
     if victim.fighting:
         fight.stop_fighting(victim, True)
-    handler_game.act(
-        "$n disappears in a mushroom cloud.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n disappears in a mushroom cloud.", victim, None, None, merc.TO_ROOM)
     victim.in_room.get(victim)
     location.put(victim)  # ty: ignore[missing-union-attribute] location is ch.in_room when no room is named; a transferrer in no room raises AttributeError here, as before; stock char_to_room (act_wiz.c 853, handler.c 1380-1388) logs a bug for the NULL room and puts the victim in the temple (backlog)
-    handler_game.act(
-        "$n arrives from a puff of smoke.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n arrives from a puff of smoke.", victim, None, None, merc.TO_ROOM)
     if ch != victim:
         handler_game.act("$n has transferred you.", ch, None, victim, merc.TO_VICT)
     victim.do_look("auto")

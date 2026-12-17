@@ -28,10 +28,10 @@ def spell_frost_breath(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    handler_game.act(
-        "$n breathes out a freezing cone of frost!", ch, None, victim, merc.TO_NOTVICT
-    )
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    handler_game.act("$n breathes out a freezing cone of frost!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(
         "$n breathes a freezing cone of frost over you!",
         ch,
@@ -42,6 +42,7 @@ def spell_frost_breath(ctx: api.SpellCtx) -> None:
     handler_game.act("You breath out a cone of frost.", ch, None, None, merc.TO_CHAR)
 
     hpch = max(12, ch.hit)
+
     def breath() -> int:
         hp_dam = game_utils.number_range(game_utils.c_div(hpch, 11) + 1, game_utils.c_div(hpch, 6))
         dice_dam = game_utils.dice(level, 16)
@@ -50,7 +51,9 @@ def spell_frost_breath(ctx: api.SpellCtx) -> None:
     dam = ctx.roll_damage(victim, level, breath)
     effects.cold_effect(victim.in_room, level, game_utils.c_div(dam, 2), merc.TARGET_ROOM)  # ty: ignore[invalid-argument-type] a victim in no room: cold_effect raises AttributeError on the None room, as before: stock spell_frost_breath (magic.c 4567) passes the NULL in_room to cold_effect, which reads it
 
-    for vch_id in cast("Room", victim.in_room).people[:]:  # Room: cold_effect above read victim.in_room's items, which raises AttributeError for None
+    for vch_id in cast("Room", victim.in_room).people[
+        :
+    ]:  # Room: cold_effect above read victim.in_room's items, which raises AttributeError for None
         vch = instance.characters.get(vch_id)
         if vch is None:  # extracted by an earlier hit in this loop
             continue

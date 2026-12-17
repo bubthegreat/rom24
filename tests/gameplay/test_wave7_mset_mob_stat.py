@@ -9,6 +9,7 @@ The port kept get_max_train on Pc only, so `mset <mob> str 18` raised
 AttributeError: the immortal saw nothing, and the boundary guard posted
 the error to Discord.
 """
+
 import pytest
 from helpers import _room, make_pc, run, spawn_mob
 

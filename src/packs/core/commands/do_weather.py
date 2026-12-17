@@ -19,9 +19,7 @@ def do_weather(ctx: api.CommandCtx) -> None:
         "The sky is %s and %s.\n"
         % (
             sky_look[handler_game.weather_info.sky],
-            "a warm southerly breeze blows"
-            if handler_game.weather_info.change >= 0
-            else "a cold northern gust blows",
+            "a warm southerly breeze blows" if handler_game.weather_info.change >= 0 else "a cold northern gust blows",
         )
     )
     return

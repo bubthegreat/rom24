@@ -54,7 +54,11 @@ def do_bounty(ctx: api.CommandCtx) -> None:
     theirs = state.char(victim)
     if not game_utils.is_number(arg2) and immortal and arg2 == "clear":
         handler_game.act(
-            "The bounty on $N's head has been cleared. (formerly $t gold)", ch, "%d" % theirs.bounty, victim, merc.TO_CHAR
+            "The bounty on $N's head has been cleared. (formerly $t gold)",
+            ch,
+            "%d" % theirs.bounty,
+            victim,
+            merc.TO_CHAR,
         )
         theirs.bounty = 0
         bounty.forget(state.original_name(victim))
@@ -78,7 +82,9 @@ def do_bounty(ctx: api.CommandCtx) -> None:
     news = "Someone has placed a bounty of %i gold on the life of %s." % (amount, victim.name)
     bounty.record_bounty(ch, victim, amount)
     bounty.bounty_cb(news)
-    bounty.bounty_log("%s places a bounty of %i gold on the life of %s." % (state.original_name(ch), amount, victim.name))
+    bounty.bounty_log(
+        "%s places a bounty of %i gold on the life of %s." % (state.original_name(ch), amount, victim.name)
+    )
 
 
 @api.command("topbounties", pos=merc.POS_SLEEPING, level=0, log=merc.LOG_NORMAL, show=0)

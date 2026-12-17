@@ -60,20 +60,16 @@ def spell_calm(ctx: api.SpellCtx) -> None:
     # facing a much higher-level fight drives chance negative).
     roll = game_utils.number_range(0, chance)
     if roll >= mlevel:  # hard to stop large fights */
-        for vch_id in cast("Room", ch.in_room).people:  # Room: the first walk above read ch.in_room.people, which raises AttributeError for None
+        for vch_id in cast(
+            "Room", ch.in_room
+        ).people:  # Room: the first walk above read ch.in_room.people, which raises AttributeError for None
             vch = instance.characters[vch_id]
             if vch != ch and hooks.refusal(ch, "cast", vch):
                 continue
-            if vch.is_npc() and (
-                vch.imm_flags & ImmFlag.MAGIC or vch.act & ActFlag.UNDEAD
-            ):
+            if vch.is_npc() and (vch.imm_flags & ImmFlag.MAGIC or vch.act & ActFlag.UNDEAD):
                 return
 
-            if (
-                vch.is_affected(AffectFlag.CALM)
-                or vch.is_affected(AffectFlag.BERSERK)
-                or vch.is_affected("frenzy")
-            ):
+            if vch.is_affected(AffectFlag.CALM) or vch.is_affected(AffectFlag.BERSERK) or vch.is_affected("frenzy"):
                 return
 
             vch.send("A wave of calm passes over you.\n")

@@ -1,4 +1,5 @@
 """The Npc class: a mob, made from a template, with its stats, special procedure and pack data."""
+
 from __future__ import annotations
 
 import copy
@@ -24,6 +25,7 @@ logger = logging.getLogger(__name__)
 class Npc(living.Living):
     """A mob. It is built from an area template (stock new_char and create_mobile); the template itself is an Npc with
     no instance id."""
+
     vnum: int
     packs: dict[str, Any]  # each pack's section (rom24.sections)
     spec_fun: str | None  # its special procedure's name (special.spec_table)

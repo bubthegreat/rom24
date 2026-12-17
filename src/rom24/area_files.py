@@ -45,6 +45,7 @@ class AreaFileError(ValueError):
 
 class ExtraDescrRow(Row):
     """One extra description of a room or object: a keyword list and its text."""
+
     keyword: str
     description: str
 
@@ -83,6 +84,7 @@ class Numbered(Thing):
 
 class AreaRow(Thing):
     """The area.json row: name, credits, file name, load order and the vnum range."""
+
     KIND = "area"
     name: str
     credits: str
@@ -94,6 +96,7 @@ class AreaRow(Thing):
 
 class ExitRow(Row):
     """One exit of a room: where it goes, its words, its key and its door flags."""
+
     to: int | None  # a room's vnum
     description: str = ""
     keyword: str = ""
@@ -103,6 +106,7 @@ class ExitRow(Row):
 
 class ExitRows(Row):
     """The six exits of a room. An exit that is not there is None."""
+
     north: ExitRow | None = None
     east: ExitRow | None = None
     south: ExitRow | None = None
@@ -113,6 +117,7 @@ class ExitRows(Row):
 
 class RoomRow(Numbered):
     """A room row (rooms.json): its text, sector, flags, rates, exits and extra descriptions."""
+
     KIND = "room"
     name: str
     description: str
@@ -128,6 +133,7 @@ class RoomRow(Numbered):
 
 class MobRow(Numbered):
     """A mob row (mobiles.json): its text, race, level, dice, flags and shop-less stats."""
+
     KIND = "mob"
     name: str
     short_descr: str
@@ -162,6 +168,7 @@ class MobRow(Numbered):
 
 class ObjectRow(Numbered):
     """An object row (objects.json): its text, type, flags, five values and affects."""
+
     KIND = "object"
     name: str
     short_descr: str
@@ -181,6 +188,7 @@ class ObjectRow(Numbered):
 
 class ResetRow(Row):
     """A reset row (resets.json): a command letter M, O, P, G, E, D or R and its arguments."""
+
     command: Literal["M", "O", "P", "G", "E", "D", "R"]
     arg1: int
     arg2: int
@@ -199,6 +207,7 @@ class ResetRow(Row):
 
 class ShopRow(Row):
     """A shop row (shops.json): the keeper's vnum, what it buys, its prices and open hours."""
+
     keeper: int  # the mob's vnum
     buy_type: list[int] = []
     profit_buy: int
@@ -209,6 +218,7 @@ class ShopRow(Row):
 
 class HelpRow(Row):
     """A help row: the keywords, the level needed to read it and its text."""
+
     keyword: str
     level: int
     text: str

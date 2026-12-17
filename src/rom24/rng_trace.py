@@ -62,9 +62,7 @@ def leave(outer: bool, op: str, a: int | str, b: int | str, result: int | None) 
         # update.stock_char_update and the like: stock's body of a hook's
         # decision, under its C name (char_update).
         caller = sys._getframe(2).f_code.co_name.removeprefix("stock_")
-        out.write(
-            "%s %s %s %s %d %s\n" % (op, _field(a), _field(b), _field(result), stock_rng.calls - _start, caller)
-        )
+        out.write("%s %s %s %s %d %s\n" % (op, _field(a), _field(b), _field(result), stock_rng.calls - _start, caller))
     return result
 
 

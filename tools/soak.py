@@ -179,12 +179,15 @@ class SoakServer(Server):
             raise PlayError("%s: the server died (code %s):\n%s" % (self.name, self.proc.returncode, self.log_tail()))
         problems = self.log_problems()
         if problems:
-            raise PlayError("%s: the server log has %d problem(s):\n%s" % (self.name, len(problems), "\n".join(problems[:5])))
+            raise PlayError(
+                "%s: the server log has %d problem(s):\n%s" % (self.name, len(problems), "\n".join(problems[:5]))
+            )
 
 
 @dataclass
 class Counts:
     """What one bot did: its actions, deaths and relogs, and how often each command word was answered "Huh?"."""
+
     actions: int = 0
     deaths: int = 0
     relogs: int = 0
@@ -194,7 +197,9 @@ class Counts:
 class Bot:
     """One random player."""
 
-    def __init__(self, server: SoakServer, name: str, rng: random.Random, others: list[str], stop: threading.Event, verbose: bool) -> None:
+    def __init__(
+        self, server: SoakServer, name: str, rng: random.Random, others: list[str], stop: threading.Event, verbose: bool
+    ) -> None:
         self.server = server
         self.name = name
         self.password = "pw" + name.lower()
@@ -256,7 +261,11 @@ class Bot:
             elif key == "password":
                 answer = self.password
             elif key == "race":
-                races = re.search(r"(?:races are available:|Choose your race:|Choose one of the following:)(.*?)What is your race", seen, re.S)
+                races = re.search(
+                    r"(?:races are available:|Choose your race:|Choose one of the following:)(.*?)What is your race",
+                    seen,
+                    re.S,
+                )
                 answer = rng.choice(races.group(1).split()) if races else "human"
             elif key == "sex":
                 answer = rng.choice("mf")
@@ -273,10 +282,14 @@ class Bot:
             elif key == "customize":
                 answer = "n"
             elif key == "weapon":
-                weapons = re.search(r"following choices:\n(.*?)\nYour choice", seen, re.S) or re.search(r"Choices are:\n(.*?)\nYour choice", seen, re.S)
+                weapons = re.search(r"following choices:\n(.*?)\nYour choice", seen, re.S) or re.search(
+                    r"Choices are:\n(.*?)\nYour choice", seen, re.S
+                )
                 answer = rng.choice(weapons.group(1).split()) if weapons else "dagger"
             elif key == "cabal":
-                offered = [m.group(1) for m in re.finditer(r"^.{32}(\w+)\s+(?:Any|None|G|N|E|G/N|N/E|G/E)\s", seen, re.M)]
+                offered = [
+                    m.group(1) for m in re.finditer(r"^.{32}(\w+)\s+(?:Any|None|G|N|E|G/N|N/E|G/E)\s", seen, re.M)
+                ]
                 answer = rng.choice([*offered, "none", "none"])
             else:  # hometown
                 towns = re.search(r"Your hometown can be: ([^\n]*)\.", seen)
@@ -398,9 +411,22 @@ class Bot:
             skill = self.pick(self.skills, "kick").split()[0].strip("'")
             self.cmd("%s %s" % (skill, rng.choice(["", self.foe(), self.foe()])))
         elif what == "get":
-            self.cmd(rng.choice(["get all", "get " + self.target(), "get all corpse", "get all.coins", "get all " + self.target()]))
+            self.cmd(
+                rng.choice(
+                    ["get all", "get " + self.target(), "get all corpse", "get all.coins", "get all " + self.target()]
+                )
+            )
         elif what == "wear":
-            self.cmd(rng.choice(["wear all", "wear " + self.pick(self.carried, "all"), "wield " + self.pick(self.carried, "sword"), "hold " + self.pick(self.carried, "torch")]))
+            self.cmd(
+                rng.choice(
+                    [
+                        "wear all",
+                        "wear " + self.pick(self.carried, "all"),
+                        "wield " + self.pick(self.carried, "sword"),
+                        "hold " + self.pick(self.carried, "torch"),
+                    ]
+                )
+            )
         elif what == "remove":
             self.cmd("remove " + self.pick(self.worn, "all"))
         elif what == "drop":
@@ -423,11 +449,17 @@ class Bot:
             self.cmd(what)
         elif what == "group":
             other = rng.choice(self.others) if self.others else self.name
-            self.cmd(rng.choice(["follow ", "group ", "follow ", "group "]) + other if rng.random() < 0.9 else rng.choice(["follow self", "group", "nofollow"]))
+            self.cmd(
+                rng.choice(["follow ", "group ", "follow ", "group "]) + other
+                if rng.random() < 0.9
+                else rng.choice(["follow self", "group", "nofollow"])
+            )
         elif what == "say":
             self.cmd("say %s" % rng.choice(["hello", "anyone here?", "where is the shop", "help me"]))
         elif what == "tell":
-            self.cmd("tell %s %s" % (rng.choice(self.others or [self.name]), rng.choice(["hi", "follow me", "wait up"])))
+            self.cmd(
+                "tell %s %s" % (rng.choice(self.others or [self.name]), rng.choice(["hi", "follow me", "wait up"]))
+            )
         elif what == "inventory":
             self.carried = self._learn_list(self.cmd("inventory"), r"You are carrying:\n")
         elif what == "equipment":
@@ -484,6 +516,7 @@ class Bot:
 @dataclass
 class Result:
     """What a soak of one game gave: whether it passed, and the summary or error text."""
+
     ok: bool
     message: str
 
@@ -514,7 +547,10 @@ def run_game(game: str, minutes: float, bots: int, seed: int, speed: int, keep: 
         server = SoakServer(game, PACKS[game] + ",soak", work, str(extra))
         names = random.Random(seed).sample(NAMES, bots)
         until = time.monotonic() + minutes * 60
-        crew = [Bot(server, name, random.Random("%d-%s-%d" % (seed, game, i)), names, stop, verbose) for i, name in enumerate(names)]
+        crew = [
+            Bot(server, name, random.Random("%d-%s-%d" % (seed, game, i)), names, stop, verbose)
+            for i, name in enumerate(names)
+        ]
 
         def run(bot: Bot) -> None:
             try:
@@ -557,17 +593,20 @@ def run_game(game: str, minutes: float, bots: int, seed: int, speed: int, keep: 
     for bot in crew:
         for word, n in bot.counts.huhs.items():
             huhs[word] = huhs.get(word, 0) + n
-    summary = "%s: seed %d, %d bots, %.1f min, %d actions, %d mobs killed, %d players killed (%d deaths seen by bots), %d relogs, %d ticks" % (
-        game,
-        seed,
-        len(crew),
-        (time.monotonic() - started) / 60,
-        actions,
-        server.deaths["mob"] if server is not None else 0,
-        server.deaths["pc"] if server is not None else 0,
-        sum(bot.counts.deaths for bot in crew),
-        sum(bot.counts.relogs for bot in crew),
-        server.ticks if server is not None else 0,
+    summary = (
+        "%s: seed %d, %d bots, %.1f min, %d actions, %d mobs killed, %d players killed (%d deaths seen by bots), %d relogs, %d ticks"
+        % (
+            game,
+            seed,
+            len(crew),
+            (time.monotonic() - started) / 60,
+            actions,
+            server.deaths["mob"] if server is not None else 0,
+            server.deaths["pc"] if server is not None else 0,
+            sum(bot.counts.deaths for bot in crew),
+            sum(bot.counts.relogs for bot in crew),
+            server.ticks if server is not None else 0,
+        )
     )
     if huhs:
         summary += "\n  Huh? for: %s" % ", ".join("%s %d" % item for item in sorted(huhs.items()))
@@ -602,7 +641,11 @@ def main(argv: list[str] | None = None) -> int:
     print("soak seed %d (replay with --seed %d)" % (seed, seed), flush=True)
     results: list[Result] = []
     threads = [
-        threading.Thread(target=lambda name=name: results.append(run_game(name, args.minutes, args.bots, seed, args.speed, args.keep, args.verbose)))
+        threading.Thread(
+            target=lambda name=name: results.append(
+                run_game(name, args.minutes, args.bots, seed, args.speed, args.keep, args.verbose)
+            )
+        )
         for name in names
     ]
     for thread in threads:

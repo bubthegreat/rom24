@@ -14,6 +14,7 @@ waiting, process_output writes "[Hit Return to continue]" in place of the
 prompt. The next input line goes to show_string, not to the interpreter:
 an empty line shows the next page, and any other input drops the rest.
 """
+
 import os
 import select
 import time
@@ -125,9 +126,7 @@ def test_help_matches_keywords_with_is_name_not_substring(booted_world, add_help
         _gone(pc)
 
 
-def test_help_joins_matches_with_a_separator_and_keyword_for_level_0(
-    booted_world, add_help, discord
-):
+def test_help_joins_matches_with_a_separator_and_keyword_for_level_0(booted_world, add_help, discord):
     add_help("PAGERTWIN ONE", "First twin.", level=0)
     add_help("PAGERTWIN TWO", "Second twin.", level=-1)
     pc = make_pc(name="Helptwins")
@@ -206,9 +205,7 @@ def test_scroll_10_shows_8_lines_then_the_continue_prompt(booted_world, add_help
         _gone(pc)
 
 
-def test_blank_line_shows_the_next_page_and_the_last_page_ends_paging(
-    booted_world, add_help, discord
-):
+def test_blank_line_shows_the_next_page_and_the_last_page_ends_paging(booted_world, add_help, discord):
     add_help("PAGERLONG", LONG_TEXT)
     pc = make_pc(name="Pagerblank")
     try:
@@ -230,9 +227,7 @@ def test_blank_line_shows_the_next_page_and_the_last_page_ends_paging(
         _gone(pc)
 
 
-def test_any_input_aborts_paging_and_is_not_run_as_a_command(
-    booted_world, add_help, discord
-):
+def test_any_input_aborts_paging_and_is_not_run_as_a_command(booted_world, add_help, discord):
     add_help("PAGERLONG", LONG_TEXT)
     pc = make_pc(name="Pagerquit")
     try:
@@ -402,9 +397,7 @@ def test_note_read_pages_the_note_text(booted_world, monkeypatch, discord):
 
         out = _type(d, "note read 0")
 
-        assert out == (
-            "[  0] Pagerauthor: Long one\nToday\nTo: all\n" + _lines(1, 8) + CONTINUE
-        ), out
+        assert out == ("[  0] Pagerauthor: Long one\nToday\nTo: all\n" + _lines(1, 8) + CONTINUE), out
         assert _type(d, "") == _lines(9, 16) + CONTINUE
         assert discord.drain() == []
     finally:
@@ -591,9 +584,7 @@ def test_aborting_a_page_reprints_the_prompt(booted_world, add_help, discord):
         _gone(pc)
 
 
-def test_poll_sends_the_prompt_for_a_line_with_no_output(
-    booted_world, monkeypatch, discord
-):
+def test_poll_sends_the_prompt_for_a_line_with_no_output(booted_world, monkeypatch, discord):
     """The game loop's own output pass: TelnetServer.poll() only writes to
     a client with output pending. A processed input line must count."""
     pc = make_pc(name="Pagerpoll")
@@ -605,9 +596,7 @@ def test_poll_sends_the_prompt_for_a_line_with_no_output(
         server.server_fileno = 99
         server.timeout = 0.0
         server.on_disconnect = pyom.on_disconnect
-        monkeypatch.setattr(
-            select, "select", lambda recv, send, err, timeout: ([], list(send), [])
-        )
+        monkeypatch.setattr(select, "select", lambda recv, send, err, timeout: ([], list(send), []))
         server.poll()  # flush anything left from the connect
         start = len(d.sock.sent)
 
@@ -642,9 +631,7 @@ def test_empty_page_replaces_a_waiting_page(booted_world, add_help, discord):
         _gone(pc)
 
 
-def test_pager_failure_drops_the_page_and_reports_once(
-    booted_world, add_help, monkeypatch, discord
-):
+def test_pager_failure_drops_the_page_and_reports_once(booted_world, add_help, monkeypatch, discord):
     """A raise inside show_string must not leave the page waiting: every
     later blank line would raise and report again."""
     add_help("PAGERLONG", LONG_TEXT)

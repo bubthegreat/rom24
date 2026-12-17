@@ -29,15 +29,34 @@ WEAPON_SKILLS = ("sword", "dagger", "spear", "mace", "axe", "flail", "whip", "po
 # names (convert_areas.py _RESTRICT) and what KBK prints. KBK prints no
 # sylvan, and "assassin_only" without its space.
 RESTRICT_WORDS = (
-    ("human", " human_only"), ("dwarf", " dwarf_only"), ("elf", " elf_only"), ("drow", " drow_only"),
-    ("giant", " giant_only"), ("centaur", " centaur_only"), ("troll", " troll_only"),
-    ("draconian", " draconian_only"), ("gnome", " gnome_only"), ("warrior", " warrior_only"),
-    ("thief", " thief_only"), ("zealot", " zealot_only"), ("paladin", " paladin_only"),
-    ("anti_paladin", " AP_only"), ("bard", " bard_only"), ("ranger", " ranger_only"),
-    ("channeler", " channeler_only"), ("assassin", "assassin_only"), ("necromancer", " necromancer_only"),
-    ("elementalist", " elementalist_only"), ("healer", " healer_only"), ("rager", " rager_only"),
-    ("ancient", " ancient_only"), ("mage", " mage_only"), ("arcana", " arcana_only"),
-    ("knight", " knight_only"), ("outlaw", " outlaw_only"), ("bounty", " bounty_only"),
+    ("human", " human_only"),
+    ("dwarf", " dwarf_only"),
+    ("elf", " elf_only"),
+    ("drow", " drow_only"),
+    ("giant", " giant_only"),
+    ("centaur", " centaur_only"),
+    ("troll", " troll_only"),
+    ("draconian", " draconian_only"),
+    ("gnome", " gnome_only"),
+    ("warrior", " warrior_only"),
+    ("thief", " thief_only"),
+    ("zealot", " zealot_only"),
+    ("paladin", " paladin_only"),
+    ("anti_paladin", " AP_only"),
+    ("bard", " bard_only"),
+    ("ranger", " ranger_only"),
+    ("channeler", " channeler_only"),
+    ("assassin", "assassin_only"),
+    ("necromancer", " necromancer_only"),
+    ("elementalist", " elementalist_only"),
+    ("healer", " healer_only"),
+    ("rager", " rager_only"),
+    ("ancient", " ancient_only"),
+    ("mage", " mage_only"),
+    ("arcana", " arcana_only"),
+    ("knight", " knight_only"),
+    ("outlaw", " outlaw_only"),
+    ("bounty", " bounty_only"),
     ("newbie", " newbie_only"),
 )
 
@@ -142,19 +161,57 @@ def equip_char(ch: Living, obj: Items, slot: str) -> None:
 # KBK handler.c affect_bit_name 3228-3290 and imm_bit_name 3562-3610: the
 # names, in KBK's order. KBK's bits are the engine's (flags/flags.py).
 _AFFECT_NAMES = (
-    (1 << 0, "blind"), (1 << 1, "invisible"), (1 << 2, "detect_evil"), (1 << 6, "detect_good"),
-    (1 << 3, "detect_invis"), (1 << 4, "detect_magic"), (1 << 5, "detect_hidden"), (1 << 7, "sanctuary"),
-    (1 << 8, "faerie_fire"), (1 << 9, "infrared"), (1 << 10, "curse"), (1 << 12, "poison"),
-    (1 << 13, "prot_evil"), (1 << 14, "prot_good"), (1 << 17, "sleep"), (1 << 15, "sneak"), (1 << 16, "hide"),
-    (1 << 18, "charm"), (1 << 19, "flying"), (1 << 20, "pass_door"), (1 << 26, "berserk"), (1 << 22, "calm"),
-    (1 << 21, "haste"), (1 << 29, "slow"), (1 << 23, "plague"), (1 << 25, "dark_vision"), (1 << 30, "camouflage"),
+    (1 << 0, "blind"),
+    (1 << 1, "invisible"),
+    (1 << 2, "detect_evil"),
+    (1 << 6, "detect_good"),
+    (1 << 3, "detect_invis"),
+    (1 << 4, "detect_magic"),
+    (1 << 5, "detect_hidden"),
+    (1 << 7, "sanctuary"),
+    (1 << 8, "faerie_fire"),
+    (1 << 9, "infrared"),
+    (1 << 10, "curse"),
+    (1 << 12, "poison"),
+    (1 << 13, "prot_evil"),
+    (1 << 14, "prot_good"),
+    (1 << 17, "sleep"),
+    (1 << 15, "sneak"),
+    (1 << 16, "hide"),
+    (1 << 18, "charm"),
+    (1 << 19, "flying"),
+    (1 << 20, "pass_door"),
+    (1 << 26, "berserk"),
+    (1 << 22, "calm"),
+    (1 << 21, "haste"),
+    (1 << 29, "slow"),
+    (1 << 23, "plague"),
+    (1 << 25, "dark_vision"),
+    (1 << 30, "camouflage"),
 )
 _IMM_NAMES = (
-    (1 << 0, "summon"), (1 << 1, "charm"), (1 << 2, "magic"), (1 << 3, "weapon"), (1 << 4, "blunt"),
-    (1 << 5, "piercing"), (1 << 6, "slashing"), (1 << 7, "fire"), (1 << 8, "cold"), (1 << 9, "lightning"),
-    (1 << 10, "acid"), (1 << 11, "poison"), (1 << 12, "negative"), (1 << 13, "holy"), (1 << 14, "energy"),
-    (1 << 15, "mental"), (1 << 16, "disease"), (1 << 17, "drowning"), (1 << 18, "light"), (1 << 25, "iron"),
-    (1 << 23, "wood"), (1 << 24, "silver"),
+    (1 << 0, "summon"),
+    (1 << 1, "charm"),
+    (1 << 2, "magic"),
+    (1 << 3, "weapon"),
+    (1 << 4, "blunt"),
+    (1 << 5, "piercing"),
+    (1 << 6, "slashing"),
+    (1 << 7, "fire"),
+    (1 << 8, "cold"),
+    (1 << 9, "lightning"),
+    (1 << 10, "acid"),
+    (1 << 11, "poison"),
+    (1 << 12, "negative"),
+    (1 << 13, "holy"),
+    (1 << 14, "energy"),
+    (1 << 15, "mental"),
+    (1 << 16, "disease"),
+    (1 << 17, "drowning"),
+    (1 << 18, "light"),
+    (1 << 25, "iron"),
+    (1 << 23, "wood"),
+    (1 << 24, "silver"),
 )
 # KBK handler.c equip_char 2226-2239 and unequip_char 2338-2351: by where.
 _ON = {
@@ -397,9 +454,11 @@ def _pair(ch: Living, obj: Items, replace: bool, first: str, second: str, where:
             equip_char(ch, obj, slot)
             return
     logger.error("BUG: Wear_obj: no free %s.", full)
-    ch.send({"finger": "You already wear two rings.\n", "neck": "You already wear two neck items.\n"}.get(
-        full, "You already wear two wrist items.\n"
-    ))
+    ch.send(
+        {"finger": "You already wear two rings.\n", "neck": "You already wear two neck items.\n"}.get(
+            full, "You already wear two wrist items.\n"
+        )
+    )
 
 
 def _one(ch: Living, obj: Items, replace: bool, slot: str, to_room: str, to_char: str) -> None:
@@ -448,7 +507,9 @@ def wear_obj(ch: Living, obj: Items, replace: bool) -> None:
         return
     flags = obj.wear_flags
     if flags & WearFlag.FINGER:
-        _pair(ch, obj, replace, "left_finger", "right_finger", ("on your left finger", "on your right finger"), "finger")
+        _pair(
+            ch, obj, replace, "left_finger", "right_finger", ("on your left finger", "on your right finger"), "finger"
+        )
         return
     if flags & WearFlag.NECK:
         _pair(ch, obj, replace, "neck", "collar", ("around your neck", "around your neck"), "neck")
@@ -458,7 +519,15 @@ def wear_obj(ch: Living, obj: Items, replace: bool) -> None:
             _one(ch, obj, replace, slot, to_room, to_char)
             return
     if flags & WearFlag.WRIST:
-        _pair(ch, obj, replace, "left_wrist", "right_wrist", ("around your left wrist", "around your right wrist"), "wrist")
+        _pair(
+            ch,
+            obj,
+            replace,
+            "left_wrist",
+            "right_wrist",
+            ("around your left wrist", "around your right wrist"),
+            "wrist",
+        )
         return
     if flags & WearFlag.HOLD:
         _off_hand(ch, obj, replace, WEAR_HOLD, "$n holds $p in $s hands.", "You hold $p in your hands.")

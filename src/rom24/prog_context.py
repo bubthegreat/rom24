@@ -4,6 +4,7 @@
 guardrail: progs act through these helpers rather than reaching into engine
 internals. Keep additions deliberate and safe.
 """
+
 from __future__ import annotations
 
 import logging
@@ -30,6 +31,7 @@ logger = logging.getLogger(__name__)
 class Ctx:
     """The handle a prog gets: the reacting mob, the actor, the victim, the argument text, the room
     and the object of the event (any may be None), with the helpers that a prog may use."""
+
     mob: Npc | None
     actor: Living | None
     victim: Living | None
@@ -46,12 +48,12 @@ class Ctx:
         room: Room | None = None,
         obj: Items | None = None,
     ) -> None:
-        self.mob = mob        # the entity reacting (None for room-only triggers)
-        self.actor = actor    # who caused the event (speaker / enterer / killer)
+        self.mob = mob  # the entity reacting (None for room-only triggers)
+        self.actor = actor  # who caused the event (speaker / enterer / killer)
         self.victim = victim
         self.arg = arg or ""
         self.room = room
-        self.obj = obj        # the object involved (give trigger)
+        self.obj = obj  # the object involved (give trigger)
 
     # --- output -----------------------------------------------------------
     def say(self, text: str) -> None:

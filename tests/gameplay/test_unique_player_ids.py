@@ -18,6 +18,7 @@ every other connection without a save, logins still in creation included. A
 connection at the password prompt holds a nanny.CharDummy, which has no id
 at all, so the loop raised AttributeError there.
 """
+
 import json
 import os
 
@@ -74,11 +75,7 @@ def logins(booted_world, monkeypatch):
     yield connect
     for d in made:
         ch = d.character
-        if (
-            d.is_connected(nanny.con_playing)
-            and ch is not None
-            and ch.instance_id in instance.characters
-        ):
+        if d.is_connected(nanny.con_playing) and ch is not None and ch.instance_id in instance.characters:
             ch.extract(True)
         comm.close_socket(d)
 
@@ -279,9 +276,7 @@ def test_quit_still_toasts_a_connection_holding_the_same_id(logins, discord):
     assert discord.drain() == []
 
 
-def test_two_new_characters_in_the_same_second_get_different_ids(
-    logins, monkeypatch, discord
-):
+def test_two_new_characters_in_the_same_second_get_different_ids(logins, monkeypatch, discord):
     monkeypatch.setattr(merc, "current_time", 1_800_000_000)
     # get_pc_id raises last_pc_id to the patched clock; restore it after.
     monkeypatch.setattr(game_utils, "last_pc_id", 0)

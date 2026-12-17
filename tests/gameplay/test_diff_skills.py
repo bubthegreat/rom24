@@ -4,6 +4,7 @@ sweep found in the port's skills.
 Each test fails on the port code before its fix, for the reason its
 docstring gives, and cites the stock line.
 """
+
 import pytest
 from helpers import _room, make_pc, spawn_item, spawn_mob
 
@@ -65,7 +66,9 @@ def _backstab_damage(monkeypatch, level, vnum):
 
 
 @pytest.mark.parametrize("level, dagger, sword", [(51, 8, 7), (40, 7, 6), (30, 5, 5)])
-def test_a_dagger_backstab_multiplies_by_two_plus_level_over_eight(monkeypatch, discord, booted_world, level, dagger, sword):
+def test_a_dagger_backstab_multiplies_by_two_plus_level_over_eight(
+    monkeypatch, discord, booted_world, level, dagger, sword
+):
     """fight.c 571-575: a dagger's backstab is 2 + level / 8 times the
     hit; any other weapon's is 2 + level / 10."""
     with_dagger = _backstab_damage(monkeypatch, level, merc.OBJ_VNUM_SCHOOL_DAGGER)

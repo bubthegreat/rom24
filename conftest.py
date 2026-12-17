@@ -7,6 +7,7 @@ tests under ``src/areas/<name>/tests/`` share the single boot instead of each
 trying to boot their own. It also puts the gameplay helpers on ``sys.path`` so
 area tests can ``from helpers import ...`` the same way the gameplay suite does.
 """
+
 import logging
 import os
 import pathlib
@@ -293,8 +294,7 @@ def _boot_world():
             for cid, ch in instance.characters.items()
         },
         "items": {
-            iid: (getattr(it, "_environment", None), getattr(it, "vnum", None))
-            for iid, it in instance.items.items()
+            iid: (getattr(it, "_environment", None), getattr(it, "vnum", None)) for iid, it in instance.items.items()
         },
     }
 
@@ -327,9 +327,7 @@ def _check_boot_world(item, boot):
                 continue
             ch.gold, ch.silver = gold, silver
             if getattr(ch, "_environment", None) != room_id:
-                moved.append(
-                    "%s from %s to %s" % (_describe("character", cid, vnum), room_id, ch._environment)
-                )
+                moved.append("%s from %s to %s" % (_describe("character", cid, vnum), room_id, ch._environment))
         for iid, (holder, vnum) in boot["items"].items():
             obj = instance.items.get(iid)
             if obj is None:

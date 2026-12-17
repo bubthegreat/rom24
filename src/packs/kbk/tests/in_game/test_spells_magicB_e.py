@@ -177,7 +177,8 @@ def test_wraithform_and_a_lich_flies(players, said):
     ch = players("Mbwraith", guild="necromancer")
     cast_on("wraithform", ch, ch)
     assert {kbk(paf).affect_list_msg for paf in ch.affected} == {
-        "reduces damage taken by 35%", "grants immunity to most bashing attempts",
+        "reduces damage taken by 35%",
+        "grants immunity to most bashing attempts",
     }
     assert "You become briefly insubstantial" in said(ch) and not ch.is_affected(AffectFlag.FLYING)
     cast_on("wraithform", ch, ch)
@@ -193,7 +194,9 @@ def test_unholy_affinity(players, said):
     cast_on("unholy affinity", ch, ch)
     paf = ch.affected[-1]
     assert (paf.duration, kbk(paf).owner_name, kbk(paf).affect_list_msg) == (
-        6, "Mbaffinity", "grants immunity to most disarm attempts",
+        6,
+        "Mbaffinity",
+        "grants immunity to most disarm attempts",
     )
     assert "You feel a strange affinity for your unholy weapon" in said(ch)
     cast_on("unholy affinity", ch, ch)
@@ -217,9 +220,12 @@ def test_exude_health(players, said, monkeypatch):
     ch = players("Mbexude", guild="healer", level=51)  # KBK gives it at 51
     ch.learned["exude health"] = 100
     vnum = next(
-        vnum for vnum, item in instance.item_templates.items()
-        if 0 < item.packs["kbk"].limit <= 12 and item.extra_flags & ExtraFlag.MAGIC
-        and not item.extra_flags & (ExtraFlag.GLOW | ExtraFlag.INVIS) and item.material != "energy"
+        vnum
+        for vnum, item in instance.item_templates.items()
+        if 0 < item.packs["kbk"].limit <= 12
+        and item.extra_flags & ExtraFlag.MAGIC
+        and not item.extra_flags & (ExtraFlag.GLOW | ExtraFlag.INVIS)
+        and item.material != "energy"
     )
     item = spawn_item(vnum, ch)
     item.level = 10
@@ -249,7 +255,10 @@ def test_unholy_bless_one_weapon_each(players, said):
     cast_named("unholy bless", ch, sword.name.split()[0])
     assert "feels strangely alive in your hands" in said(ch)
     assert [(paf.location, paf.modifier) for paf in sword.affected] == [
-        (merc.APPLY_MANA, 50), (merc.APPLY_HIT, 50), (merc.APPLY_DAMROLL, 1), (merc.APPLY_HITROLL, 1),
+        (merc.APPLY_MANA, 50),
+        (merc.APPLY_HIT, 50),
+        (merc.APPLY_DAMROLL, 1),
+        (merc.APPLY_HITROLL, 1),
     ]
     assert all(kbk(paf).owner_name == "Mbbless" for paf in sword.affected) and sword.enchanted
     assert kbk(ch.affected[-1]).aftype == 5  # AFT_INVIS

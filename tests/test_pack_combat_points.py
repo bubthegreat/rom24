@@ -141,9 +141,7 @@ def test_a_packs_round_is_used(guard, hook_file, monkeypatch):
     ch = make_pc(name="Hookround", level=10)
     monkeypatch.setattr(fight, "stock_multi_hit", lambda *args: pytest.fail("stock's round ran"))
     told = hook_file(
-        "@api.hook(api.hooks.round_of_blows)\n"
-        "def blows(ch, victim, dt):\n"
-        "    told.append(dt); return True\n"
+        "@api.hook(api.hooks.round_of_blows)\ndef blows(ch, victim, dt):\n    told.append(dt); return True\n"
     )
     fight.multi_hit(ch, guard, "backstab")
     assert told == ["backstab"]
@@ -186,7 +184,16 @@ def test_an_affect_has_no_sections_in_stock(booted_world):
     paf = handler_game.AFFECT_DATA(type="bless")
     assert paf.packs == {}
     assert handler_item.affect_rows([paf]) == [
-        {"type": "bless", "where": 0, "level": 0, "duration": 0, "location": 0, "modifier": 0, "bitvector": 0, "packs": {}}
+        {
+            "type": "bless",
+            "where": 0,
+            "level": 0,
+            "duration": 0,
+            "location": 0,
+            "modifier": 0,
+            "bitvector": 0,
+            "packs": {},
+        }
     ]
     row = player_files.AffectFile.model_validate({"type": "bless"})
     assert "packs" not in player_files.dump(row)  # a stock file is as before
@@ -200,7 +207,9 @@ def test_an_affect_keeps_a_packs_data(pack):
     paf.packs["zzpack"].kind = 3
     ch.affect_add(paf)
     held = ch.affected[0]
-    assert held.packs["zzpack"].kind == 3 and held.packs["zzpack"] is not paf.packs["zzpack"]  # a copy, as stock's struct
+    assert (
+        held.packs["zzpack"].kind == 3 and held.packs["zzpack"] is not paf.packs["zzpack"]
+    )  # a copy, as stock's struct
     held.packs["zzpack"].owner = "Bob"
     rows = handler_item.affect_rows(ch.affected)
     assert rows[0]["packs"] == {"zzpack": {"kind": 3, "owner": "Bob"}}

@@ -193,7 +193,11 @@ def get_new_race(self: TelnetClient) -> None:
 
 def _race_classes(ch: Pc) -> str:
     """The classes of one's race, each and a space (comm.c 2023-2030)."""
-    return "".join("%s " % name for name in const.guild_table if hooks.may_choose_class(const.pc_race_table[ch.race.name], const.guild_table[name]))
+    return "".join(
+        "%s " % name
+        for name in const.guild_table
+        if hooks.may_choose_class(const.pc_race_table[ch.race.name], const.guild_table[name])
+    )
 
 
 def get_new_sex(self: TelnetClient) -> None:
@@ -381,7 +385,10 @@ def get_cabal(self: TelnetClient) -> None:
         group = const.group_table.get(cabal.name)
         for spell in group.spells if group else ():
             found = handler_magic.skill_lookup(spell)
-            if found is not None and cast("const.Guild", ch.guild).level_of(const.skill_table[found]) < merc.LEVEL_HERO + 1:
+            if (
+                found is not None
+                and cast("const.Guild", ch.guild).level_of(const.skill_table[found]) < merc.LEVEL_HERO + 1
+            ):
                 ch.learned[const.skill_table[found].name] = 70
     if cabal.name == "knight":
         state.set_extitle(ch, ", Knight of Thera")
@@ -420,7 +427,11 @@ def tell_login(ch: Pc, d: TelnetClient) -> bool:
     tables = _tables()
     room = ch.in_room.vnum if ch.in_room is not None else 0  # the saved room; KBK's has one, at least Limbo
     log_buf = "(%s) %s@%s has connected. Room: %d %s" % (
-        extra.timestamp(), ch.true_name, d.host, room, tables.multi_char(d),
+        extra.timestamp(),
+        ch.true_name,
+        d.host,
+        room,
+        tables.multi_char(d),
     )
     logger.info(log_buf)
     handler_game.wiznet(log_buf, None, None, api.WizFlag.SITES, 0, ch.trust)
@@ -434,7 +445,9 @@ def tell_reconnect(ch: Pc, d: TelnetClient) -> bool:
     which C may not do: left out.)"""
     extra = api.pack_module("kbk/lib/extra_helpers.py")
     logger.info("(%s) %s@%s reconnected.", extra.timestamp(), ch.name, d.host)
-    handler_game.wiznet("(%s) $N recovers from link death." % extra.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust)
+    handler_game.wiznet(
+        "(%s) $N recovers from link death." % extra.timestamp(), ch, None, api.WizFlag.LINKS, 0, ch.trust
+    )
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
     ch.comm |= api.CommFlag.TELNET_GA  # 2788-2789
     return True
@@ -454,7 +467,9 @@ def tell_link_lost(ch: Living, d: TelnetClient) -> bool:
     held = api.pack_module("kbk/lib/state.py").char(ch)
     seconds = int(merc.current_time - held.last_fight_time) if held.last_fight_time else -1
     text = "(%s) $N has lost $S link: (Last fought %s %d seconds ago)." % (
-        extra.timestamp(), held.last_fight_name or "nobody", seconds,
+        extra.timestamp(),
+        held.last_fight_name or "nobody",
+        seconds,
     )
     if ch.is_pc and not state_checks.is_affected(ch, "age death"):
         cast("Pc", ch).save()
@@ -609,7 +624,12 @@ def _own_rot(ch: Pc) -> None:
     state = api.pack_module("kbk/lib/state.py")
     ch.affect_add(
         handler.init_affect(
-            "rot", level, duration, location=merc.APPLY_CON, modifier=modifier, aftype=state.AFT_MALADY,
+            "rot",
+            level,
+            duration,
+            location=merc.APPLY_CON,
+            modifier=modifier,
+            aftype=state.AFT_MALADY,
             owner=state.original_name(ch),
         )
     )

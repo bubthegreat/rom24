@@ -1,5 +1,6 @@
 """Moving, following and looking (stock act_move.c, act_comm.c and act_info.c): move_char, followers,
 the item and character lists a look shows."""
+
 from __future__ import annotations
 
 import logging
@@ -70,19 +71,12 @@ def stock_move_char(ch: Living, door: int, follow: bool) -> None:
         to_room = instance.rooms[pexit.to_room]
     if (
         pexit.exit_info & ExitFlag.CLOSED
-        and (
-            not ch.is_affected(AffectFlag.PASS_DOOR)
-            or pexit.exit_info & ExitFlag.NOPASS
-        )
+        and (not ch.is_affected(AffectFlag.PASS_DOOR) or pexit.exit_info & ExitFlag.NOPASS)
         and not state_checks.IS_TRUSTED(ch, merc.L7)
     ):
         handler_game.act("The $d is closed.", ch, None, pexit.keyword, merc.TO_CHAR)
         return
-    if (
-        ch.is_affected(AffectFlag.CHARM)
-        and ch.master
-        and in_room == instance.characters[ch.master].in_room
-    ):
+    if ch.is_affected(AffectFlag.CHARM) and ch.master and in_room == instance.characters[ch.master].in_room:
         ch.send("What?  And leave your beloved master?\n")
         return
     if not ch.is_room_owner(to_room) and to_room.is_private():
@@ -106,11 +100,7 @@ def stock_move_char(ch: Living, door: int, follow: bool) -> None:
             or to_room.sector_type == merc.SECT_WATER_NOSWIM
         ) and not ch.is_affected(AffectFlag.FLYING):
             # Look for a boat.
-            boats = [
-                item_id
-                for item_id in ch.inventory
-                if instance.items[item_id].item_type == merc.ITEM_BOAT
-            ]
+            boats = [item_id for item_id in ch.inventory if instance.items[item_id].item_type == merc.ITEM_BOAT]
             if not boats and not ch.is_immortal():
                 ch.send("You need a boat to go there.\n")
                 return
@@ -160,27 +150,15 @@ def stock_move_char(ch: Living, door: int, follow: bool) -> None:
         fch = instance.characters.get(fch_id)
         if fch is None:
             continue  # extracted while an earlier follower moved
-        if (
-            fch.master == ch.instance_id
-            and fch.is_affected(AffectFlag.CHARM)
-            and fch.position < merc.POS_STANDING
-        ):
+        if fch.master == ch.instance_id and fch.is_affected(AffectFlag.CHARM) and fch.position < merc.POS_STANDING:
             fch.do_stand("")
 
-        if (
-            fch.master == ch.instance_id
-            and fch.position == merc.POS_STANDING
-            and fch.can_see_room(to_room.instance_id)
-        ):
+        if fch.master == ch.instance_id and fch.position == merc.POS_STANDING and fch.can_see_room(to_room.instance_id):
             if ch.in_room.room_flags & RoomFlag.LAW and (  # ty: ignore[missing-union-attribute] to_room.put(ch) above put ch in a room (a None here would raise AttributeError, as before)
                 fch.is_npc() and fch.act & ActFlag.AGGRESSIVE
             ):
-                handler_game.act(
-                    "You can't bring $N into the city.", ch, None, fch, merc.TO_CHAR
-                )
-                handler_game.act(
-                    "You aren't allowed in the city.", fch, None, None, merc.TO_CHAR
-                )
+                handler_game.act("You can't bring $N into the city.", ch, None, fch, merc.TO_CHAR)
+                handler_game.act("You aren't allowed in the city.", fch, None, None, merc.TO_CHAR)
                 continue
             handler_game.act("You follow $N.", fch, None, ch, merc.TO_CHAR)
             move_char(fch, door, True)
@@ -427,7 +405,9 @@ def stock_char_marks(victim: Living, ch: Living) -> str:
 def stock_char_line(victim: Living, ch: Living) -> str:
     """Stock act_info.c show_char_to_char_0 265-401, after the marks."""
     buf = hooks.char_marks(victim, ch)
-    if victim.is_npc() and victim.position == cast("Npc", victim).start_pos and victim.long_descr:  # Npc: victim.is_npc() first (see Living.is_npc)
+    if (
+        victim.is_npc() and victim.position == cast("Npc", victim).start_pos and victim.long_descr
+    ):  # Npc: victim.is_npc() first (see Living.is_npc)
         # Stock 265-270 sends the long description as it is: area text
         # ends in a newline (db.c fread_string keeps it), and stock adds
         # none. `string` can set it, so it goes in as typed.
@@ -440,12 +420,7 @@ def stock_char_line(victim: Living, ch: Living) -> str:
     # Stock 272-275 copies the name (a mob's short description, which
     # `string` can set) and the title as they are; both go in as typed.
     buf += terminal.as_typed(state_checks.PERS(victim, ch))
-    if (
-        not victim.is_npc()
-        and not ch.comm & CommFlag.BRIEF
-        and victim.position == merc.POS_STANDING
-        and not ch.on
-    ):
+    if not victim.is_npc() and not ch.comm & CommFlag.BRIEF and victim.position == merc.POS_STANDING and not ch.on:
         buf += terminal.as_typed(cast("Pc", victim).title)  # Pc: not victim.is_npc() above (see Living.is_npc)
 
     buf += position_words(victim, ch)
@@ -479,9 +454,7 @@ def show_char_to_char_1(victim: Living, ch: Living) -> None:
         # an area's). A player's own text (or `string`'s): as typed.
         ch.send(terminal.as_typed(description))
     else:
-        handler_game.act(
-            "You see nothing special about $M.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("You see nothing special about $M.", ch, None, victim, merc.TO_CHAR)
     show_condition(victim, ch)
     if hooks.gear_seen(victim, ch):
         show_worn(victim, ch)
@@ -533,11 +506,7 @@ def show_worn(victim: Living, ch: Living) -> None:
 def peek(victim: Living, ch: Living) -> None:
     """A thief may see what one carries (stock act_info.c
     show_char_to_char_1 480-488)."""
-    if (
-        victim != ch
-        and not ch.is_npc()
-        and game_utils.number_percent() < ch.get_skill("peek")
-    ):
+    if victim != ch and not ch.is_npc() and game_utils.number_percent() < ch.get_skill("peek"):
         ch.send("\nYou peek at the inventory:\n")
         if ch.is_pc:
             cast("Pc", ch).check_improve("peek", True, 4)  # Pc: ch.is_pc above (see Living.is_npc)

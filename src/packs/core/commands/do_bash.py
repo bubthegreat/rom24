@@ -3,6 +3,7 @@
 A heavier command that shows the ctx.engine escape hatch: GET_AC and the group
 check are not first-class ctx helpers yet, so they go through ctx.engine.
 """
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
@@ -24,7 +25,9 @@ def do_bash(ctx: api.CommandCtx) -> None:
     chance = ctx.skill("bash")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags & api.OffFlag.BASH)  # Npc: is_npc() on the line (see Living.is_npc)
+        or (
+            ch.is_npc() and not cast("Npc", ch).off_flags & api.OffFlag.BASH
+        )  # Npc: is_npc() on the line (see Living.is_npc)
         or (not ch.is_npc() and ch.level < ctx.skill_level("bash"))
     ):
         ctx.send("Bashing? What's that?")
@@ -69,9 +72,13 @@ def do_bash(ctx: api.CommandCtx) -> None:
     # GET_AC can be negative (good armor); c_div matches stock's truncating `/`.
     chance -= game_utils.c_div(ctx.engine.state_checks.GET_AC(victim, api.AC_BASH), 25)
     # speed
-    if (ch.is_npc() and cast("Npc", ch).off_flags & api.OffFlag.FAST) or ch.is_affected(api.AffectFlag.HASTE):  # Npc: is_npc() on the line (see Living.is_npc)
+    if (ch.is_npc() and cast("Npc", ch).off_flags & api.OffFlag.FAST) or ch.is_affected(
+        api.AffectFlag.HASTE
+    ):  # Npc: is_npc() on the line (see Living.is_npc)
         chance += 10
-    if (victim.is_npc() and cast("Npc", victim).off_flags & api.OffFlag.FAST) or victim.is_affected(api.AffectFlag.HASTE):  # Npc: is_npc() on the line (see Living.is_npc)
+    if (victim.is_npc() and cast("Npc", victim).off_flags & api.OffFlag.FAST) or victim.is_affected(
+        api.AffectFlag.HASTE
+    ):  # Npc: is_npc() on the line (see Living.is_npc)
         chance -= 30
     # level
     chance += ch.level - victim.level
@@ -88,7 +95,13 @@ def do_bash(ctx: api.CommandCtx) -> None:
         ctx.daze(victim, 3 * api.PULSE_VIOLENCE, "bash")
         ctx.wait(ctx.skill_beats("bash"), "bash")
         victim.position = api.POS_RESTING
-        ctx.damage(victim, game_utils.number_range(2, 2 + 2 * ch.size + game_utils.c_div(chance, 20)), "bash", api.DAM_BASH, False)
+        ctx.damage(
+            victim,
+            game_utils.number_range(2, 2 + 2 * ch.size + game_utils.c_div(chance, 20)),
+            "bash",
+            api.DAM_BASH,
+            False,
+        )
     else:
         ctx.damage(victim, 0, "bash", api.DAM_BASH, False)
         ctx.act("You fall flat on your face!", None, victim, to=api.TO_CHAR)

@@ -8,6 +8,7 @@ turn a lone '\\r' into '\\n', so the port's strings had one line end too
 many: an extra blank line in `look` and in `stat room`
 (fixed in wave 5).
 """
+
 from rom24 import instance
 
 EXIT = "__class__/rom24.world_classes.Exit"

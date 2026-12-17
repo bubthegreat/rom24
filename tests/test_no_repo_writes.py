@@ -14,6 +14,7 @@ path itself (see repo-root conftest.py). It's gitignored, so plain
 ``git status`` would never flag a stray write there, but it is still a real
 write into the repo tree, which is exactly what this fixture exists to stop.
 """
+
 import os
 
 from helpers import make_pc, run
@@ -32,9 +33,7 @@ def test_settings_point_under_tmp_path(tmp_path):
 
 
 def test_bug_command_does_not_touch_repo_file(booted_world, tmp_path):
-    repo_bug_file = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bug.txt"
-    )
+    repo_bug_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bug.txt")
     before = open(repo_bug_file).read() if os.path.isfile(repo_bug_file) else None
 
     pc = make_pc(name="WriteCheck", level=1)
@@ -50,9 +49,7 @@ def test_bug_command_does_not_touch_repo_file(booted_world, tmp_path):
 
 
 def test_typo_command_does_not_touch_repo_file(booted_world, tmp_path):
-    repo_typo_file = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "typo.txt"
-    )
+    repo_typo_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "typo.txt")
     before = open(repo_typo_file).read() if os.path.isfile(repo_typo_file) else None
 
     pc = make_pc(name="WriteCheck2", level=1)
@@ -79,7 +76,11 @@ def test_save_command_does_not_touch_repo_player_dir(booted_world, tmp_path):
 
     repo_player_dir = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-        "src", "data", "players", "w", "Writecheck3",
+        "src",
+        "data",
+        "players",
+        "w",
+        "Writecheck3",
     )
     assert not os.path.isdir(repo_player_dir), "save command wrote into the repo's player dir"
 
@@ -94,12 +95,14 @@ def test_instance_number_save_does_not_touch_repo_file(booted_world, tmp_path, m
     repo_instance_file = os.path.normpath(
         os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-            "src", "data", "world", "instances", "instance_tracker.txt",
+            "src",
+            "data",
+            "world",
+            "instances",
+            "instance_tracker.txt",
         )
     )
-    before = (
-        os.stat(repo_instance_file).st_mtime_ns if os.path.isfile(repo_instance_file) else None
-    )
+    before = os.stat(repo_instance_file).st_mtime_ns if os.path.isfile(repo_instance_file) else None
 
     assert str(tmp_path) in settings.INSTANCE_NUM_FILE
 
@@ -113,9 +116,7 @@ def test_instance_number_save_does_not_touch_repo_file(booted_world, tmp_path, m
     assert os.path.isfile(settings.INSTANCE_NUM_FILE)
     assert open(settings.INSTANCE_NUM_FILE).read().strip() == "999999"
 
-    after = (
-        os.stat(repo_instance_file).st_mtime_ns if os.path.isfile(repo_instance_file) else None
-    )
+    after = os.stat(repo_instance_file).st_mtime_ns if os.path.isfile(repo_instance_file) else None
     assert after == before, "instance_number_save wrote into the repo's instance_tracker.txt"
 
 

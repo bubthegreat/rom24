@@ -35,6 +35,4 @@ def spell_ventriloquate(ctx: api.SpellCtx) -> None:
     for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_ventriloquate (magic.c 4395) reads the NULL in_room's people
         vch = instance.characters[vch_id]
         if not game_utils.is_exact_name(speaker, vch.name) and state_checks.IS_AWAKE(vch):
-            vch.send(
-                buf2 if handler_magic.saves_spell(level, vch, merc.DAM_OTHER) else buf1
-            )
+            vch.send(buf2 if handler_magic.saves_spell(level, vch, merc.DAM_OTHER) else buf1)

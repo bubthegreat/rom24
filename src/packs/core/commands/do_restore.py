@@ -35,7 +35,10 @@ def do_restore(ctx: api.CommandCtx) -> None:
             fight.update_pos(vch)
             handler_game.act("$n has restored you.", ch, None, vch, merc.TO_VICT)
         handler_game.wiznet(
-            "$N restored room %d." % cast("Room", ch.in_room).vnum,  # Room: the people loop above read ch.in_room, which raises AttributeError for None
+            "$N restored room %d."
+            % cast(
+                "Room", ch.in_room
+            ).vnum,  # Room: the people loop above read ch.in_room, which raises AttributeError for None
             ch,
             None,
             WizFlag.RESTORE,

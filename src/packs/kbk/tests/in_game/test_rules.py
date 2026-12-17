@@ -1,4 +1,5 @@
 """KBK's armor, weight limits and level costs (hooks/armor.py, weight.py, experience.py)."""
+
 import sys
 
 import pytest
@@ -10,7 +11,9 @@ CITYGUARD, SWORD = 3060, 3022
 
 
 def pack_module(name):
-    return next(m for m in sys.modules.values() if (getattr(m, "__file__", "") or "").endswith("kbk/hooks/%s.py" % name))
+    return next(
+        m for m in sys.modules.values() if (getattr(m, "__file__", "") or "").endswith("kbk/hooks/%s.py" % name)
+    )
 
 
 # KBK fight.c calculate_ac_redux and `dam -= dam * redux`, from KBK's C
@@ -43,7 +46,9 @@ def test_every_kind_of_damage_meets_the_armor_against_magic(players):
     ch = players("Rulearmor")
     ch.armor = [-750, -75, 0, -9000]  # pierce, bash, slash, exotic
     ch.stat = lambda stat: 10  # dex 10 adds no armor
-    assert [hooks.armor_cut(ch, 100, kind) for kind in (merc.DAM_PIERCE, merc.DAM_BASH, merc.DAM_SLASH, merc.DAM_FIRE)] == [15] * 4
+    assert [
+        hooks.armor_cut(ch, 100, kind) for kind in (merc.DAM_PIERCE, merc.DAM_BASH, merc.DAM_SLASH, merc.DAM_FIRE)
+    ] == [15] * 4
 
 
 def test_a_blow_lands_without_a_roll(players):

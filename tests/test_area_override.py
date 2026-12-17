@@ -4,6 +4,7 @@ pack's room, mob or object (rom24.area_loader_json), as a table's row does.
 Each test boots a game of its own: core with three stock areas, and the packs
 "zz" and "yy", which add areas to stock's.
 """
+
 import json
 import os
 import shutil
@@ -61,7 +62,14 @@ def _over(file, vnum, **changes):
 
 
 def _area(title, **rows):
-    area = {"name": title, "credits": title, "file_name": title + ".are", "index": 1, "min_vnum": 60000, "max_vnum": 60099}
+    area = {
+        "name": title,
+        "credits": title,
+        "file_name": title + ".are",
+        "index": 1,
+        "min_vnum": 60000,
+        "max_vnum": 60099,
+    }
     return {"area": area, "rooms": [], "mobiles": [], "objects": [], "resets": [], "shops": [], **rows}
 
 
@@ -86,13 +94,19 @@ def play(tmp_path):
                 (folder / (name + ".json")).write_text(json.dumps(data))
             before = pack
         env = {
-            **os.environ, "PYROM_PACKS_DIR": str(root), "PYROM_AREAS_DIR": str(areas), "PYROM_PACKS": ",".join(packs),
+            **os.environ,
+            "PYROM_PACKS_DIR": str(root),
+            "PYROM_AREAS_DIR": str(areas),
+            "PYROM_PACKS": ",".join(packs),
             "PYTHONPATH": os.path.dirname(os.path.dirname(registry.__file__)),
         }
         for name in ("PLAYER", "WORLD", "SYSTEM", "DOC"):
             env["PYROM_%s_DIR" % name] = str(tmp_path / name)
         env.pop("PYROM_DISCORD_WEBHOOK", None)
-        told = [{"reload": target, "files": {str(tmp_path / path): rows for path, rows in files.items()}} for target, files in steps]
+        told = [
+            {"reload": target, "files": {str(tmp_path / path): rows for path, rows in files.items()}}
+            for target, files in steps
+        ]
         ran = subprocess.run([sys.executable, "-c", SCRIPT, json.dumps(told)], capture_output=True, text=True, env=env)
         assert ran.returncode == 0, ran.stderr[-3000:]
         return json.loads(ran.stdout.splitlines()[-1])
@@ -101,13 +115,22 @@ def play(tmp_path):
 
 
 def test_a_packs_row_takes_the_place_of_stocks(play):
-    (told,) = play({"zz": _area(
-        "Zzland",
-        rooms=[_over("rooms", SQUARE, name="The New Square", exits={"north": {"to": 60001}}),
-               {"vnum": 60001, "name": "A Shed", "description": "Dark.\n", "sector_type": 0}],
-        mobiles=[_over("mobiles", GUARD, short_descr="a zz guard"), _over("mobiles", BAKER, short_descr="the zz baker")],
-        objects=[_over("objects", SWORD, short_descr="a zz sword")],
-    )})
+    (told,) = play(
+        {
+            "zz": _area(
+                "Zzland",
+                rooms=[
+                    _over("rooms", SQUARE, name="The New Square", exits={"north": {"to": 60001}}),
+                    {"vnum": 60001, "name": "A Shed", "description": "Dark.\n", "sector_type": 0},
+                ],
+                mobiles=[
+                    _over("mobiles", GUARD, short_descr="a zz guard"),
+                    _over("mobiles", BAKER, short_descr="the zz baker"),
+                ],
+                objects=[_over("objects", SWORD, short_descr="a zz sword")],
+            )
+        }
+    )
     # It stands where stock's stood: in stock's area, with its resets and shop.
     assert told["room"] == ["The New Square", "The New Square", "Midgaard", "Midgaard"]
     assert told["north"] == 60001
@@ -121,10 +144,12 @@ def test_a_packs_row_takes_the_place_of_stocks(play):
 
 def test_the_last_pack_wins_and_may_change_a_shop(play):
     shop = {"keeper": BAKER, "buy_type": [], "profit_buy": 300, "profit_sell": 10, "open_hour": 0, "close_hour": 23}
-    (told,) = play({
-        "zz": _area("Zzland", mobiles=[_over("mobiles", BAKER, short_descr="the zz baker")], shops=[shop]),
-        "yy": _area("Yyland", mobiles=[_over("mobiles", BAKER, short_descr="the yy baker")]),
-    })
+    (told,) = play(
+        {
+            "zz": _area("Zzland", mobiles=[_over("mobiles", BAKER, short_descr="the zz baker")], shops=[shop]),
+            "yy": _area("Yyland", mobiles=[_over("mobiles", BAKER, short_descr="the yy baker")]),
+        }
+    )
     assert told["baker"] == "the yy baker" and told["shop"] == 300
     assert "mob 3001: yy/areas/yyland over zz/areas/zzland over areas/midgaard" in told["report"]
 
@@ -132,9 +157,14 @@ def test_the_last_pack_wins_and_may_change_a_shop(play):
 @pytest.mark.parametrize(
     ("rows", "why"),
     [
-        ({"rooms": [{**_stock("rooms", SQUARE), "name": "Mine"}]}, "rooms.json: vnum 3014 is in area 'Midgaard' already"),
-        ({"rooms": [{**_stock("rooms", SQUARE), "vnum": 60050, "__override__": True}]},
-         "rooms.json: vnum 60050 has __override__, and no earlier pack has it"),
+        (
+            {"rooms": [{**_stock("rooms", SQUARE), "name": "Mine"}]},
+            "rooms.json: vnum 3014 is in area 'Midgaard' already",
+        ),
+        (
+            {"rooms": [{**_stock("rooms", SQUARE), "vnum": 60050, "__override__": True}]},
+            "rooms.json: vnum 60050 has __override__, and no earlier pack has it",
+        ),
         ({"rooms": [{**_stock("rooms", SQUARE), "__override__": 1}]}, "field '__override__'"),
     ],
 )
@@ -152,7 +182,10 @@ def test_reload_keeps_the_order_of_the_layers(play):
     first, under, changed, gone = play(
         {"zz": _area("Zzland", rooms=[over], mobiles=[_over("mobiles", BAKER, short_descr="the zz baker")])},
         ("midgaard", {"stock/midgaard/rooms.json": rooms}),
-        ("zz/zzland", {"packs/zz/areas/zzland/rooms.json": [{**over, "name": "Newer Still", "exits": {"north": {"to": TEMPLE}}}]}),
+        (
+            "zz/zzland",
+            {"packs/zz/areas/zzland/rooms.json": [{**over, "name": "Newer Still", "exits": {"north": {"to": TEMPLE}}}]},
+        ),
         ("zz/zzland", {"packs/zz/areas/zzland/rooms.json": [], "packs/zz/areas/zzland/mobiles.json": []}),
     )
     assert first["room"][0] == "The New Square" and first["north"] is None

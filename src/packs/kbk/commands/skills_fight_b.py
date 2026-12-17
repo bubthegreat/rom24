@@ -222,9 +222,15 @@ def do_bandage(ctx: api.CommandCtx) -> None:
             victim.send("The dust in your eyes is cleaned out.\n")
             handler_game.act("The dust in $n's eyes looks cleaned out.", victim, None, None, merc.TO_ROOM)
     state.improve(ch, "bandage", True, 3)
-    ch.affect_add(handler.init_affect(
-        "bandage", ch.level, game_utils.number_range(5, 8), aftype=state.AFT_POWER, msg="unable to bandage",
-    ))
+    ch.affect_add(
+        handler.init_affect(
+            "bandage",
+            ch.level,
+            game_utils.number_range(5, 8),
+            aftype=state.AFT_POWER,
+            msg="unable to bandage",
+        )
+    )
 
 
 api.register("bandage", do_bandage, pos=merc.POS_RESTING, show=1)
@@ -345,20 +351,32 @@ def do_cleave(ctx: api.CommandCtx) -> None:
     skill = max(0, min(game_utils.c_div(skill, 2), 100))
     if _imp(ch):
         chance += 100
-    handler_game.act("You make a brutal swing at $N in an attempt to cleave them in half.", ch, None, victim, merc.TO_CHAR)
+    handler_game.act(
+        "You make a brutal swing at $N in an attempt to cleave them in half.", ch, None, victim, merc.TO_CHAR
+    )
     handler_game.act("$n attempts to cleave you in half with a brutal slice.", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n makes an attempt to cleave $N in half.", ch, None, victim, merc.TO_NOTVICT)
     if _imp(victim):
         handler_game.act(
             "You make a brutal swing at $N in an attempt to cleave them in half, but miss and chop your own head off.",
-            ch, None, victim, merc.TO_CHAR,
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
         )
         handler_game.act(
             "$n attempts to cleave you in half with a brutal slice, but misses and chops thier own head off.",
-            ch, None, victim, merc.TO_VICT,
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
         )
         handler_game.act(
-            "$n makes an attempt to cleave $N in half but misses and chops their own head off!", ch, None, victim, merc.TO_NOTVICT
+            "$n makes an attempt to cleave $N in half but misses and chops their own head off!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
         )
         api.pack_module("kbk/lib/fight.py").raw_kill(victim, ch)
         return
@@ -442,7 +460,13 @@ def do_deathstrike(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < chance:
         victim.send("With agonising pain your skull is smashed by the blow!\n")
         handler_game.act("Your blow shatters $N's skull into bloody fragments!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$N's skull is shattered into bits of mangled flesh and bone by $n's strike!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$N's skull is shattered into bits of mangled flesh and bone by $n's strike!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         state.improve(ch, "deathstrike", True, 3)
         return
@@ -502,8 +526,12 @@ def do_crush(ctx: api.CommandCtx) -> None:
             handler_game.act("You roll out of $n's crush attempt.", ch, None, victim, merc.TO_VICT)
             handler_game.act("$N rolls free of your crush attempt.", ch, None, victim, merc.TO_CHAR)
             return
-        handler_game.act("$n grabs you and slams you to the ground with bone crushing force!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("You grab $N and slam $M to the ground with bone crushing force!", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "$n grabs you and slams you to the ground with bone crushing force!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "You grab $N and slam $M to the ground with bone crushing force!", ch, None, victim, merc.TO_CHAR
+        )
         handler_game.act("$n slams $N to the ground with bone crushing force!", ch, None, victim, merc.TO_NOTVICT)
         state.improve(ch, "crush", True, 4)
         dam = next((dam for most, dam in ((20, 20), (25, 30), (30, 40), (35, 50), (40, 60)) if levels < most), 70)
@@ -559,7 +587,9 @@ def do_tail(ctx: api.CommandCtx) -> None:
     knock = ch.level + 15
     fight_lib.damage(ch, victim, dam, "tail", merc.DAM_BASH, True)
     if game_utils.number_percent() < knock:
-        handler_game.act("$n is sent crashing to the ground by the force of the blow!", victim, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n is sent crashing to the ground by the force of the blow!", victim, None, None, merc.TO_ROOM
+        )
         victim.send("The tail strike sends you crashing to the ground!\n")
         state_checks.WAIT_STATE(victim, game_utils.c_div(3 * merc.PULSE_VIOLENCE, 2))
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
@@ -589,14 +619,20 @@ def do_spellbane(ctx: api.CommandCtx) -> None:
         return
     if game_utils.number_percent() > state.skill(ch, "spellbane"):
         ch.send("You think of your hatred of magic but can not sustain it.\n")
-        handler_game.act("$n makes some angry gestures and goes red in the face, but nothing happens.", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n makes some angry gestures and goes red in the face, but nothing happens.", ch, None, None, merc.TO_ROOM
+        )
         ch.mana -= 25
         state.improve(ch, "spellbane", False, 1)
         return
     levels = ch.level + helpers.drain(ch)
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="spellbane", level=levels, duration=5 + game_utils.c_div(levels, 5),
-        location=merc.APPLY_SAVES, modifier=-5 - game_utils.c_div(ch.level, 4),
+        where=merc.TO_AFFECTS,
+        type="spellbane",
+        level=levels,
+        duration=5 + game_utils.c_div(levels, 5),
+        location=merc.APPLY_SAVES,
+        modifier=-5 - game_utils.c_div(ch.level, 4),
     )
     state.affect(af).aftype = state.AFT_POWER
     ch.affect_add(af)

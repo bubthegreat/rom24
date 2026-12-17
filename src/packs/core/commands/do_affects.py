@@ -24,10 +24,7 @@ def do_affects(ctx: api.CommandCtx) -> None:
             else:
                 ch.send("Spell: %-15s" % paf.type)
             if ch.level >= 20:
-                ch.send(
-                    ": modifies %s by %d "
-                    % (merc.affect_loc_name(paf.location), paf.modifier)
-                )
+                ch.send(": modifies %s by %d " % (merc.affect_loc_name(paf.location), paf.modifier))
                 if paf.duration == -1:
                     ch.send("permanently")
                 else:
@@ -36,5 +33,6 @@ def do_affects(ctx: api.CommandCtx) -> None:
             paf_last = paf
     else:
         ch.send("You are not affected by any spells.\n")
+
 
 api.register("affects", do_affects, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

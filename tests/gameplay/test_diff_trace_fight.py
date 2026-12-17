@@ -12,6 +12,7 @@ shows the difference:
   number_range(0, 1) == 0.
 - aggr_update (update.c 1037): the same.
 """
+
 import io
 
 import pytest

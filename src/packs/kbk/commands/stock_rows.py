@@ -36,7 +36,15 @@ for _name, _func, _pos, _level, _log, _before in (
     ("i", "do_inventory", merc.POS_DEAD, 0, merc.LOG_NORMAL, "inventory"),
     ("in", "do_inventory", merc.POS_DEAD, 0, merc.LOG_NORMAL, "inventory"),
 ):
-    api.register(_name, _core("core/commands/%s.py" % _func, _func), pos=_pos, level=_level, log=_log, before=_before, override=None)
+    api.register(
+        _name,
+        _core("core/commands/%s.py" % _func, _func),
+        pos=_pos,
+        level=_level,
+        log=_log,
+        before=_before,
+        override=None,
+    )
 
 # KBK interp.c has none of these. Channels ("." is gossip's short name; KBK has
 # yell, and cb for a cabal), then the jukebox's play, noloot, and sacrifice's

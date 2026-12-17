@@ -17,6 +17,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class Report:
     """What boot loaded and what went wrong: failed sources, missing names, overrides and table row counts."""
+
     failed: dict[str, tuple[str, str]] = field(default_factory=dict)  # each source to its path and what is wrong
     missing: dict[str, list[str]] = field(default_factory=dict)  # who looked, and what is named but not there
     overrides: list[str] = field(default_factory=list)  # in the tables; code's are in the registry
@@ -24,7 +25,10 @@ class Report:
 
     def line(self, owner: str) -> str:
         """What one pack or area has: "core: command 254, spell 97"."""
-        return "%s: %s" % (owner, ", ".join("%s %d" % one for one in self._counts().get(owner, {}).items()) or "nothing")
+        return "%s: %s" % (
+            owner,
+            ", ".join("%s %d" % one for one in self._counts().get(owner, {}).items()) or "nothing",
+        )
 
     def _counts(self) -> dict[str, dict[str, int]]:
         from rom24 import area_loader_json

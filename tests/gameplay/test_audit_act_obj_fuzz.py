@@ -18,6 +18,7 @@ with the grocer) before the test is still there. The shopkeepers are boot
 mobs, and buy, sell and give move coins into and out of them, so the test
 puts every keeper's gold and silver back when it ends.
 """
+
 import pytest
 from helpers import _room, make_pc, spawn_item, spawn_mob
 
@@ -43,49 +44,134 @@ TORCH = 3030
 FOUNTAIN = 3135
 
 COMMANDS = [
-    "get", "take", "put", "drop", "give", "envenom", "fill", "pour",
-    "drink", "eat", "wear", "wield", "hold", "remove", "sacrifice", "junk",
-    "tap", "quaff", "recite", "brandish", "zap", "steal", "buy", "list",
-    "sell", "value",
+    "get",
+    "take",
+    "put",
+    "drop",
+    "give",
+    "envenom",
+    "fill",
+    "pour",
+    "drink",
+    "eat",
+    "wear",
+    "wield",
+    "hold",
+    "remove",
+    "sacrifice",
+    "junk",
+    "tap",
+    "quaff",
+    "recite",
+    "brandish",
+    "zap",
+    "steal",
+    "buy",
+    "list",
+    "sell",
+    "value",
 ]
 ARGS = [
-    "", "x", "nosuchthing", "0", "-1", "99999", "all", "all.x", "2.x",
-    "'a b'", "a" * 300,
+    "",
+    "x",
+    "nosuchthing",
+    "0",
+    "-1",
+    "99999",
+    "all",
+    "all.x",
+    "2.x",
+    "'a b'",
+    "a" * 300,
 ]
 EXTRA = {
     "get": [
-        "all fuzzbag", "all.x fuzzbag", "fuzzinner fuzzbag", "x fuzzbag",
-        "all from fuzzbag", "fuzzbag all", "fuzzbag all.x", "all.",
-        "all. fuzzbag", "2.fuzzinner fuzzbag", "fuzzinner 2.fuzzbag",
-        "allsorts", "all fuzzpit", "fuzzpitted fuzzpit", "all fuzzcorpse",
-        "all fuzzpccorpse", "fuzzsword", "fuzzsword fuzzsword",
-        "fuzzcoins", "all.fuzz",
+        "all fuzzbag",
+        "all.x fuzzbag",
+        "fuzzinner fuzzbag",
+        "x fuzzbag",
+        "all from fuzzbag",
+        "fuzzbag all",
+        "fuzzbag all.x",
+        "all.",
+        "all. fuzzbag",
+        "2.fuzzinner fuzzbag",
+        "fuzzinner 2.fuzzbag",
+        "allsorts",
+        "all fuzzpit",
+        "fuzzpitted fuzzpit",
+        "all fuzzcorpse",
+        "all fuzzpccorpse",
+        "fuzzsword",
+        "fuzzsword fuzzsword",
+        "fuzzcoins",
+        "all.fuzz",
     ],
     "put": [
-        "fuzzsword fuzzbag", "all fuzzbag", "all.fuzzsword fuzzbag",
-        "fuzzbag fuzzbag", "fuzzsword in fuzzbag", "fuzzsword on fuzzbag",
-        "all all", "x all.x", "fuzzsword", "all. fuzzbag",
-        "fuzzsword fuzzpit", "all fuzzpit", "fuzzsword allsorts",
-        "fuzzvest fuzzbag", "fuzzsword fuzzcorpse",
+        "fuzzsword fuzzbag",
+        "all fuzzbag",
+        "all.fuzzsword fuzzbag",
+        "fuzzbag fuzzbag",
+        "fuzzsword in fuzzbag",
+        "fuzzsword on fuzzbag",
+        "all all",
+        "x all.x",
+        "fuzzsword",
+        "all. fuzzbag",
+        "fuzzsword fuzzpit",
+        "all fuzzpit",
+        "fuzzsword allsorts",
+        "fuzzvest fuzzbag",
+        "fuzzsword fuzzcorpse",
     ],
     "drop": [
-        "5 coins", "-5 coins", "+5 coins", "0 gold", "5 gold",
-        "99999 silver", "5 coin", "5", "5 x", "all.", "all.fuzzsword",
-        "allsorts", "fuzzsword", "fuzzvest", "1 silver", "1 gold",
+        "5 coins",
+        "-5 coins",
+        "+5 coins",
+        "0 gold",
+        "5 gold",
+        "99999 silver",
+        "5 coin",
+        "5",
+        "5 x",
+        "all.",
+        "all.fuzzsword",
+        "allsorts",
+        "fuzzsword",
+        "fuzzvest",
+        "1 silver",
+        "1 gold",
     ],
     "give": [
-        "5 coins guard", "5 gold guard", "-5 coins guard", "+5 coins guard",
-        "5 silver self", "5 coins", "5 coins nosuchthing", "fuzzsword guard",
-        "fuzzsword self", "fuzzvest guard", "fuzzsword nosuchthing",
-        "99999 gold guard", "fuzzsword grocer", "5 gold grocer",
+        "5 coins guard",
+        "5 gold guard",
+        "-5 coins guard",
+        "+5 coins guard",
+        "5 silver self",
+        "5 coins",
+        "5 coins nosuchthing",
+        "fuzzsword guard",
+        "fuzzsword self",
+        "fuzzvest guard",
+        "fuzzsword nosuchthing",
+        "99999 gold guard",
+        "fuzzsword grocer",
+        "5 gold grocer",
     ],
     "envenom": ["fuzzsword", "fuzzbread", "fuzzskin", "fuzzvest", "fuzzmace"],
     "fill": ["fuzzskin", "fuzzsword"],
     "pour": [
-        "fuzzskin out", "fuzzskin fuzzskin", "fuzzskin guard",
-        "fuzzskin self", "fuzzskin", "fuzzskin 2.fuzzskin",
-        "fuzzskin nosuchthing", "fuzzsword out", "fuzzskin out now",
-        "fuzzskin fuzzsword", "fuzzskin fuzzspare",
+        "fuzzskin out",
+        "fuzzskin fuzzskin",
+        "fuzzskin guard",
+        "fuzzskin self",
+        "fuzzskin",
+        "fuzzskin 2.fuzzskin",
+        "fuzzskin nosuchthing",
+        "fuzzsword out",
+        "fuzzskin out now",
+        "fuzzskin fuzzsword",
+        "fuzzskin fuzzspare",
     ],
     "drink": ["fuzzskin", "fountain", "fuzzsword"],
     "eat": ["fuzzbread", "fuzzpill", "fuzzsword"],
@@ -96,19 +182,44 @@ EXTRA = {
     "sacrifice": ["fuzzsword", "self", "notice", "letter", "fuzzcorpse", "fuzzpccorpse"],
     "quaff": ["fuzzpotion", "fuzzsword"],
     "recite": [
-        "fuzzscroll", "fuzzscroll guard", "fuzzscroll fuzzsword",
-        "fuzzscroll self", "fuzzscroll nosuchthing", "fuzzsword",
+        "fuzzscroll",
+        "fuzzscroll guard",
+        "fuzzscroll fuzzsword",
+        "fuzzscroll self",
+        "fuzzscroll nosuchthing",
+        "fuzzsword",
         "fuzzscroll fuzzscroll",
     ],
     "zap": ["guard", "fuzzsword", "self", "fuzzwand"],
     "steal": [
-        "fuzzsword guard", "coins guard", "gold guard", "x guard", "x self",
-        "x nosuchthing", "torch grocer", "coins grocer",
+        "fuzzsword guard",
+        "coins guard",
+        "gold guard",
+        "x guard",
+        "x self",
+        "x nosuchthing",
+        "torch grocer",
+        "coins grocer",
     ],
     "buy": [
-        "torch", "2*torch", "0*torch", "-1*torch", "99*torch", "100*torch",
-        "a*torch", "*", "2*", "*torch", "2.torch", "sword", "lantern",
-        "3*lantern", "kitten", "kitten fluffy", "kitten flu~ffy", "2.dog",
+        "torch",
+        "2*torch",
+        "0*torch",
+        "-1*torch",
+        "99*torch",
+        "100*torch",
+        "a*torch",
+        "*",
+        "2*",
+        "*torch",
+        "2.torch",
+        "sword",
+        "lantern",
+        "3*lantern",
+        "kitten",
+        "kitten fluffy",
+        "kitten flu~ffy",
+        "2.dog",
     ],
     "list": ["torch", "to", "dog"],
     "sell": ["fuzzsword", "fuzzlight", "fuzzvest", "fuzzbag", "fuzzpotion"],
@@ -234,8 +345,7 @@ def _world():
     """{id: room id} for every character alive now (the boot mobs, and
     anything earlier tests left)."""
     return {
-        cid: (ch.in_room.instance_id if ch.in_room is not None else None)
-        for cid, ch in instance.characters.items()
+        cid: (ch.in_room.instance_id if ch.in_room is not None else None) for cid, ch in instance.characters.items()
     }
 
 
@@ -244,11 +354,7 @@ def _world_changes(before):
         cid
         for cid, room_id in before.items()
         if cid not in instance.characters
-        or (
-            instance.characters[cid].in_room.instance_id
-            if instance.characters[cid].in_room is not None
-            else None
-        )
+        or (instance.characters[cid].in_room.instance_id if instance.characters[cid].in_room is not None else None)
         != room_id
     )
 
@@ -268,10 +374,7 @@ def _restore_world(before):
 
 def _holders():
     """The rooms the fuzz plays in, and the grocer."""
-    keeper = next(
-        instance.characters[c] for c in _room(SHOP).people
-        if instance.characters[c].is_npc()
-    )
+    keeper = next(instance.characters[c] for c in _room(SHOP).people if instance.characters[c].is_npc())
     return [_room(ROOM), _room(SHOP), _room(PET_SHOP), keeper]
 
 
@@ -312,10 +415,7 @@ def test_act_obj_commands_survive_odd_input(discord, booted_world, level):
     holders = _holders()
     objects_before = _objects(holders)
     pc = make_pc(name="Fuzzobj%d" % level, guild="thief", room_vnum=ROOM, level=level)
-    pc.learned = {
-        name: 100
-        for name in ("envenom", "haggle", "steal", "scrolls", "staves", "wands")
-    }
+    pc.learned = {name: 100 for name in ("envenom", "haggle", "steal", "scrolls", "staves", "wands")}
     guard = None
     furniture = []
     try:
@@ -337,9 +437,18 @@ def test_act_obj_commands_survive_odd_input(discord, booted_world, level):
             _guarded(pc, line)
         fountain.extract()
         for magic in STAFF_SPELLS:
-            for line in ("hold fuzzstaff", "brandish", "brandish x",
-                         "hold fuzzwand", "zap", "zap guard", "zap fuzzsword",
-                         "zap self", "recite fuzzscroll guard", "eat fuzzpill"):
+            for line in (
+                "hold fuzzstaff",
+                "brandish",
+                "brandish x",
+                "hold fuzzwand",
+                "zap",
+                "zap guard",
+                "zap fuzzsword",
+                "zap self",
+                "recite fuzzscroll guard",
+                "eat fuzzpill",
+            ):
                 if guard is None or guard.instance_id not in instance.characters:
                     guard = spawn_mob(CITYGUARD, room, level=5)
                     guard.hit = guard.max_hit = 100000

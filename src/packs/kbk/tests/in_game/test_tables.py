@@ -1,4 +1,5 @@
 """KBK's races, classes, skills and groups in a running game (tools/convert_tables.py)."""
+
 import json
 import os
 
@@ -8,13 +9,44 @@ from helpers import run
 from rom24 import const, hooks, interp, loading, merc
 
 KBK_CLASSES = [
-    "warrior", "thief", "zealot", "paladin", "anti-paladin", "ranger", "druid", "channeler", "assassin", "necromancer",
-    "elementalist", "bard", "healer",
+    "warrior",
+    "thief",
+    "zealot",
+    "paladin",
+    "anti-paladin",
+    "ranger",
+    "druid",
+    "channeler",
+    "assassin",
+    "necromancer",
+    "elementalist",
+    "bard",
+    "healer",
 ]
 # const.c pc_race_table 437-486, without row 0 ("null race").
 KBK_PC_RACES = [
-    "human", "dwarf", "elf", "svirfnebli", "dark-elf", "centaur", "troll", "cloud", "gnome", "draconian", "ethereal",
-    "changeling", "arial", "fire", "duergar", "storm", "lich", "angel", "wood-elf", "illithid", "vuuhu", "ruugrah",
+    "human",
+    "dwarf",
+    "elf",
+    "svirfnebli",
+    "dark-elf",
+    "centaur",
+    "troll",
+    "cloud",
+    "gnome",
+    "draconian",
+    "ethereal",
+    "changeling",
+    "arial",
+    "fire",
+    "duergar",
+    "storm",
+    "lich",
+    "angel",
+    "wood-elf",
+    "illithid",
+    "vuuhu",
+    "ruugrah",
     "malefisti",
 ]
 SET_RACES = {"changeling", "lich", "angel", "vuuhu", "ruugrah", "malefisti"}  # set_race: no new character picks one
@@ -23,7 +55,12 @@ SET_RACES = {"changeling", "lich", "angel", "vuuhu", "ruugrah", "malefisti"}  # 
 def test_kbks_races_and_classes_and_no_others(booted_world):
     assert list(const.pc_race_table) == KBK_PC_RACES
     assert list(const.races_to_pick()) == [name for name in KBK_PC_RACES if name not in SET_RACES]
-    assert len(const.race_table) == 50 and "null" in const.race_table and "giant" not in const.race_table and "bat" in const.race_table
+    assert (
+        len(const.race_table) == 50
+        and "null" in const.race_table
+        and "giant" not in const.race_table
+        and "bat" in const.race_table
+    )
     assert list(const.guild_table) == KBK_CLASSES and const.first_guild().name == "warrior"
     assert "mage basics" not in const.group_table and len(const.group_table) == 35
 
@@ -44,7 +81,12 @@ def test_a_class_row(booted_world):
     """const.c 489-505 and titles.c."""
     warrior = const.guild_table["warrior"]
     assert (warrior.who_name, warrior.align, warrior.xpadd, warrior.ctype) == ("War", "any", 0, "fighter")
-    assert (warrior.weapon, warrior.guild_rooms, warrior.thac0_32, warrior.hp_max) == (3702, [3022, 8818, 20408], -10, 19)
+    assert (warrior.weapon, warrior.guild_rooms, warrior.thac0_32, warrior.hp_max) == (
+        3702,
+        [3022, 8818, 20408],
+        -10,
+        19,
+    )
     assert warrior.titles[1] == ["Swordpupil", "Swordpupil"] and len(warrior.titles) == merc.MAX_LEVEL + 1
     paladin = const.guild_table["paladin"]
     assert (paladin.align, paladin.xpadd, paladin.ctype, paladin.fMana) == ("g", 500, "communer", True)
@@ -94,11 +136,15 @@ def test_a_spell_with_no_code_loads_and_is_told(players, said, monkeypatch):
     unwritten = [
         name
         for name, row in const.skill_table.items()
-        if row.spell_fun is const.SPELL_FUN_NULL and row.slot and kbk.get(name, {}).get("function") not in (None, "NULL")
+        if row.spell_fun is const.SPELL_FUN_NULL
+        and row.slot
+        and kbk.get(name, {}).get("function") not in (None, "NULL")
     ]
     name = unwritten[0] if unwritten else next(n for n, r in const.skill_table.items() if r.slot and n in _kbk_skills())
     if not unwritten:
-        monkeypatch.setitem(const.skill_table, name, const.skill_table[name].model_copy(update={"spell_fun": const.SPELL_FUN_NULL}))
+        monkeypatch.setitem(
+            const.skill_table, name, const.skill_table[name].model_copy(update={"spell_fun": const.SPELL_FUN_NULL})
+        )
     ch = players("Tablecast", guild="channeler", level=40)
     ch.learned[name] = 100
     assert "You don't know any spells of that name." in run(ch, "cast '%s'" % name)
@@ -170,12 +216,36 @@ def test_the_lich_and_the_necromancer(booted_world):
 # gsn_ use outside const.c and db.c (check_block, do_iron_resolve and
 # do_quiet_movement exist but nothing calls them). They are table rows only.
 KBK_NEVER_USED = {
-    "mutilated left hand", "mutilated right hand", "mutilated left arm", "mutilated right arm",
-    "mutilated left leg", "mutilated right leg", "icy wind", "mind sear", "counter",
-    "quiet movement", "iron resolve", "tactics", "strange form", "bite", "block", "deathblow",
-    "unarmed offense", "bear call", "prevent", "dark blessing", "rage of Dioxide",
-    "body of steel", "body of clay", "body of wood", "body of iron", "artic fury",
-    "body reconstruction", "integrate style", "savants armor", "mystic affinity",
+    "mutilated left hand",
+    "mutilated right hand",
+    "mutilated left arm",
+    "mutilated right arm",
+    "mutilated left leg",
+    "mutilated right leg",
+    "icy wind",
+    "mind sear",
+    "counter",
+    "quiet movement",
+    "iron resolve",
+    "tactics",
+    "strange form",
+    "bite",
+    "block",
+    "deathblow",
+    "unarmed offense",
+    "bear call",
+    "prevent",
+    "dark blessing",
+    "rage of Dioxide",
+    "body of steel",
+    "body of clay",
+    "body of wood",
+    "body of iron",
+    "artic fury",
+    "body reconstruction",
+    "integrate style",
+    "savants armor",
+    "mystic affinity",
 }
 
 

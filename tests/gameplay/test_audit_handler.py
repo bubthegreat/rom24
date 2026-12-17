@@ -12,6 +12,7 @@ where a helper's output reaches a player.
 RNG is pinned by monkeypatching game_utils.number_range,
 number_percent and number_bits (the stock functions of the same names).
 """
+
 import pytest
 from helpers import _room, make_pc, pin_bits, run, spawn_item, spawn_mob
 
@@ -270,9 +271,7 @@ def test_get_max_train_above_immortal_is_25(discord, booted_world):
         race_max = const.pc_race_table["human"].max_stats[merc.STAT_INT]
         assert pc.get_max_train(merc.STAT_INT) == min(race_max, 25)
         # warrior's prime is strength: +3 for a human (760-764).
-        assert pc.get_max_train(merc.STAT_STR) == min(
-            const.pc_race_table["human"].max_stats[merc.STAT_STR] + 3, 25
-        )
+        assert pc.get_max_train(merc.STAT_STR) == min(const.pc_race_table["human"].max_stats[merc.STAT_STR] + 3, 25)
         pc.level = merc.LEVEL_IMMORTAL + 1
         assert pc.get_max_train(merc.STAT_INT) == 25
     finally:
@@ -396,10 +395,7 @@ def test_ostat_prints_index_affects_once_in_the_index_format(discord, booted_wor
     ring = spawn_item(ICE_RING, imm)
     try:
         out = run(imm, "ostat ring")
-        index_hp = next(
-            paf for paf in instance.item_templates[ICE_RING].affected
-            if paf.location == merc.APPLY_HIT
-        )
+        index_hp = next(paf for paf in instance.item_templates[ICE_RING].affected if paf.location == merc.APPLY_HIT)
         assert out.count("Affects hp by 4") == 1
         assert "Affects hp by 4, level %d.\n" % index_hp.level in out
         assert discord.drain() == []
@@ -441,8 +437,13 @@ def test_wearing_a_spell_affect_object_gives_and_takes_the_spell(discord, booted
     ring = spawn_item(ICE_RING, pc)
     try:
         ring.affect_add(
-            _af(type="sanctuary", duration=-1, location=merc.APPLY_SPELL_AFFECT,
-                modifier=0, bitvector=AffectFlag.SANCTUARY)
+            _af(
+                type="sanctuary",
+                duration=-1,
+                location=merc.APPLY_SPELL_AFFECT,
+                modifier=0,
+                bitvector=AffectFlag.SANCTUARY,
+            )
         )
         pc.equip(ring, to_loc="left_finger")
         assert [paf.type for paf in pc.affected] == ["sanctuary"]
@@ -788,6 +789,7 @@ def test_affect_loc_name_unknown_location(caplog, discord, booted_world):
     assert "unknown location 9999" in caplog.text
     assert merc.affect_loc_name(merc.APPLY_SPELL_AFFECT) == "none"
 
+
 # --- affect lists are newest first (affect_to_char, affect_to_obj, -------------
 # --- affect_enchant; wave-4 backlog item 2) ------------------------------------
 
@@ -814,8 +816,9 @@ def test_affect_to_obj_puts_the_newest_first(discord, booted_world):
     sword = spawn_item(SWORD, room)
     try:
         sword.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
-        sword.affect_add(_af(type="poison", where=merc.TO_WEAPON, location=merc.APPLY_NONE,
-                             modifier=0, bitvector=WeaponFlag.POISON))
+        sword.affect_add(
+            _af(type="poison", where=merc.TO_WEAPON, location=merc.APPLY_NONE, modifier=0, bitvector=WeaponFlag.POISON)
+        )
         assert [paf.type for paf in sword.affected] == ["poison", "bless"]
         assert sword.weapon_flags & WeaponFlag.POISON
     finally:
@@ -873,9 +876,7 @@ def test_acid_etch_prepends_its_new_armor_affect(monkeypatch, discord, booted_wo
     try:
         vest.affect_add(_af(type="bless", location=merc.APPLY_SAVES, modifier=-1))
         effects.acid_effect(vest, 30, 50, merc.TARGET_ITEM)
-        assert [(paf.type, paf.location) for paf in vest.affected] == [
-            (-1, merc.APPLY_AC), ("bless", merc.APPLY_SAVES)
-        ]
+        assert [(paf.type, paf.location) for paf in vest.affected] == [(-1, merc.APPLY_AC), ("bless", merc.APPLY_SAVES)]
     finally:
         _gone(vest)
 
@@ -1151,8 +1152,7 @@ def test_affect_remove_obj_on_a_worn_object(discord, booted_world):
     ring = spawn_item(ICE_RING, pc)
     try:
         pc.equip(ring, to_loc="left_finger")
-        paf = _af(type="bless", where=merc.TO_OBJECT, location=merc.APPLY_HITROLL,
-                  modifier=2, bitvector=ExtraFlag.HUM)
+        paf = _af(type="bless", where=merc.TO_OBJECT, location=merc.APPLY_HITROLL, modifier=2, bitvector=ExtraFlag.HUM)
         ring.affect_add(paf)
         assert ring.extra_flags & ExtraFlag.HUM
         hitroll = pc.hitroll
@@ -1166,8 +1166,19 @@ def test_affect_remove_obj_on_a_worn_object(discord, booted_world):
 
 @pytest.mark.parametrize(
     "slot, factor",
-    [("body", 3), ("head", 2), ("legs", 2), ("about_body", 2), ("feet", 1), ("off_hand", 1),
-     ("held", 1), ("light", 0), ("left_finger", 0), ("main_hand", 0), ("float", 0)],
+    [
+        ("body", 3),
+        ("head", 2),
+        ("legs", 2),
+        ("about_body", 2),
+        ("feet", 1),
+        ("off_hand", 1),
+        ("held", 1),
+        ("light", 0),
+        ("left_finger", 0),
+        ("main_hand", 0),
+        ("float", 0),
+    ],
 )
 def test_apply_ac_per_wear_location(discord, booted_world, slot, factor):
     """handler.c apply_ac 1523-1547: body 3x; head, legs, about 2x; the
@@ -1408,8 +1419,9 @@ def test_char_to_room_spreads_plague_only_above_level_one(monkeypatch, discord, 
         assert not carrier.is_affected(AffectFlag.PLAGUE)
         assert bystander.affected == []
         room.get(carrier)
-        carrier.affect_add(_af(type="plague", level=1, location=merc.APPLY_STR,
-                               modifier=-5, bitvector=AffectFlag.PLAGUE))
+        carrier.affect_add(
+            _af(type="plague", level=1, location=merc.APPLY_STR, modifier=-5, bitvector=AffectFlag.PLAGUE)
+        )
         room.put(carrier)
         assert bystander.affected == []
         room.get(carrier)
@@ -1451,8 +1463,9 @@ def test_a_weapon_affect_sets_and_clears_value_4(discord, booted_world):
     sword = spawn_item(SWORD, room)
     try:
         before = sword.value[4]
-        sword.affect_add(_af(type="poison", where=merc.TO_WEAPON, location=merc.APPLY_NONE,
-                             modifier=0, bitvector=WeaponFlag.POISON))
+        sword.affect_add(
+            _af(type="poison", where=merc.TO_WEAPON, location=merc.APPLY_NONE, modifier=0, bitvector=WeaponFlag.POISON)
+        )
         assert sword.weapon_flags & WeaponFlag.POISON
         assert sword.value[4] == before | WeaponFlag.POISON
         sword.affect_remove(sword.affected[0])
@@ -1511,8 +1524,13 @@ def test_create_object_copies_spell_affect_index_affects(monkeypatch, discord, b
     copy only (handler.c 1604-1612: the index loop skips
     APPLY_SPELL_AFFECT), and unequip_char takes it off (1644-1661)."""
     hit = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type=-1, level=10, duration=-1,
-        location=merc.APPLY_HIT, modifier=4, bitvector=0,
+        where=merc.TO_AFFECTS,
+        type=-1,
+        level=10,
+        duration=-1,
+        location=merc.APPLY_HIT,
+        modifier=4,
+        bitvector=0,
     )
     monkeypatch.setattr(instance.item_templates[ICE_RING], "affected", [_spell_index_affect(), hit])
     pc = make_pc(name="Spellring", room_vnum=ROOM, level=10)

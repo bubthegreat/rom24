@@ -13,6 +13,7 @@ shipped area.
 
 An area with no progs is exempt (nothing to prove yet).
 """
+
 import glob
 import os
 import re
@@ -38,9 +39,8 @@ def test_areas_with_progs_have_tests():
         test_glob = os.path.join(os.path.dirname(progs_path), "tests", "test_*.py")
         if not glob.glob(test_glob):
             offenders.append(area)
-    assert not offenders, (
-        "these areas ship progs but no tests (add src/areas/<name>/tests/test_*.py):\n"
-        + "\n".join(sorted(offenders))
+    assert not offenders, "these areas ship progs but no tests (add src/areas/<name>/tests/test_*.py):\n" + "\n".join(
+        sorted(offenders)
     )
 
 

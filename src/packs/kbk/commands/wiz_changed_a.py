@@ -87,7 +87,11 @@ def do_sockets(ctx: api.CommandCtx) -> None:
         seen = who.pfile_view() if isinstance(who, nanny.CharDummy) else who
         if who is None or (seen is not None and not ch.can_see(seen)):
             continue
-        if arg and not game_utils.is_name(arg, who.name) and not (d.original and game_utils.is_name(arg, d.original.name)):
+        if (
+            arg
+            and not game_utils.is_name(arg, who.name)
+            and not (d.original and game_utils.is_name(arg, d.original.name))
+        ):
             continue
         count += 1
         playing = d.is_connected(nanny.con_playing)
@@ -119,9 +123,19 @@ def do_sockets(ctx: api.CommandCtx) -> None:
 
 # KBK act_wiz.c 928-1028: each empty slot and the newbie thing for it.
 _OUTFIT = (
-    ("body", 1210), ("left_finger", 1214), ("right_finger", 1214), ("neck", 1213), ("collar", 1213),
-    ("legs", 1217), ("feet", 1218), ("hands", 1212), ("arms", 1211), ("about", 1221), ("waist", 1216),
-    ("left_wrist", 1215), ("right_wrist", 1215),
+    ("body", 1210),
+    ("left_finger", 1214),
+    ("right_finger", 1214),
+    ("neck", 1213),
+    ("collar", 1213),
+    ("legs", 1217),
+    ("feet", 1218),
+    ("hands", 1212),
+    ("arms", 1211),
+    ("about", 1221),
+    ("waist", 1216),
+    ("left_wrist", 1215),
+    ("right_wrist", 1215),
 )
 NEWBIE_SHIELD, NEWBIE_MAP, NEWBIE_GUIDE = 1220, 1222, 1205
 
@@ -151,7 +165,11 @@ def do_outfit(ctx: api.CommandCtx) -> None:
         if ch.get_eq(slot) is None:
             _newbie_thing(ch, vnum, True)
     wield = ch.get_eq("main_hand")
-    if (wield is None or not wield.weapon_flags & WeaponFlag.TWO_HANDED) and ch.get_eq("light") is None and ch.get_eq("off_hand") is None:
+    if (
+        (wield is None or not wield.weapon_flags & WeaponFlag.TWO_HANDED)
+        and ch.get_eq("light") is None
+        and ch.get_eq("off_hand") is None
+    ):
         _newbie_thing(ch, NEWBIE_SHIELD, True)
     _newbie_thing(ch, NEWBIE_MAP, False)
     _newbie_thing(ch, NEWBIE_GUIDE, False)
@@ -263,7 +281,9 @@ def do_deny(ctx: api.CommandCtx) -> None:
     name = state.original_name(denied) if denied else ""
     if denied:
         state.char(denied).pause = 0
-        api.pack_module("kbk/lib/wiz_helpers.py").add_history(None, denied, "AUTO: Denied by %s.\n" % state.original_name(ctx.ch))
+        api.pack_module("kbk/lib/wiz_helpers.py").add_history(
+            None, denied, "AUTO: Denied by %s.\n" % state.original_name(ctx.ch)
+        )
     api.pack_module("core/commands/do_deny.py").do_deny(ctx)
     if denied:
         handler_pc.retire_pfile(name, dead=True)
@@ -300,14 +320,36 @@ _CHAR_FIELDS: tuple[tuple[str, str, type[enum.IntFlag], bool | None, str], ...] 
 # KBK tables.c restrict_flags 576-607, in its order: each name and the word
 # the area converter keeps in an object's `restrict` list (all settable).
 _RESTRICTS = (
-    ("human_only", "human"), ("dwarf_only", "dwarf"), ("elf_only", "elf"), ("drow_only", "drow"),
-    ("giant_only", "giant"), ("centuar_only", "centaur"), ("troll_only", "troll"), ("draconian_only", "draconian"),
-    ("gnome_only", "gnome"), ("warrior_only", "warrior"), ("thief_only", "thief"), ("zealot_only", "zealot"),
-    ("AP_only", "anti_paladin"), ("bard_only", "bard"), ("ranger_only", "ranger"), ("channeler_only", "channeler"),
-    ("assassin_only", "assassin"), ("necromancer_only", "necromancer"), ("elementalist_only", "elementalist"),
-    ("healer_only", "healer"), ("rager_only", "rager"), ("ancient_only", "ancient"), ("sylvan_only", "sylvan"),
-    ("mage_only", "mage"), ("arcana_only", "arcana"), ("knight_only", "knight"), ("outlaw_only", "outlaw"),
-    ("bounty_only", "bounty"), ("newbie_only", "newbie"), ("paladin_only", "paladin"),
+    ("human_only", "human"),
+    ("dwarf_only", "dwarf"),
+    ("elf_only", "elf"),
+    ("drow_only", "drow"),
+    ("giant_only", "giant"),
+    ("centuar_only", "centaur"),
+    ("troll_only", "troll"),
+    ("draconian_only", "draconian"),
+    ("gnome_only", "gnome"),
+    ("warrior_only", "warrior"),
+    ("thief_only", "thief"),
+    ("zealot_only", "zealot"),
+    ("AP_only", "anti_paladin"),
+    ("bard_only", "bard"),
+    ("ranger_only", "ranger"),
+    ("channeler_only", "channeler"),
+    ("assassin_only", "assassin"),
+    ("necromancer_only", "necromancer"),
+    ("elementalist_only", "elementalist"),
+    ("healer_only", "healer"),
+    ("rager_only", "rager"),
+    ("ancient_only", "ancient"),
+    ("sylvan_only", "sylvan"),
+    ("mage_only", "mage"),
+    ("arcana_only", "arcana"),
+    ("knight_only", "knight"),
+    ("outlaw_only", "outlaw"),
+    ("bounty_only", "bounty"),
+    ("newbie_only", "newbie"),
+    ("paladin_only", "paladin"),
 )
 
 
@@ -316,7 +358,9 @@ class _Field:
     it may be set), its bits now, how they are written, and the bit that
     never changes (the npc bit of act; 0: none)."""
 
-    def __init__(self, table: list[tuple[str, int, bool]], read: int, write: Callable[[int], None], fixed: int = 0) -> None:
+    def __init__(
+        self, table: list[tuple[str, int, bool]], read: int, write: Callable[[int], None], fixed: int = 0
+    ) -> None:
         self.table = table
         self.read = read
         self.write = write

@@ -208,8 +208,16 @@ def spec_fallen_angel(ch: Npc) -> bool:
 
 
 DAROKIN = (
-    "concatenate", "concatenate", "fireball", "fireball", "windwall", "blindness", "cone of cold", "acid blast",
-    "firestream", "firestream",
+    "concatenate",
+    "concatenate",
+    "fireball",
+    "fireball",
+    "windwall",
+    "blindness",
+    "cone of cold",
+    "acid blast",
+    "firestream",
+    "firestream",
 )
 
 
@@ -259,7 +267,10 @@ BANE_OMENS = (
     (20, "A demonic laugh echoes softly around you, only to fade as a blue light flares in the distance.\n"),
     (26, "You feel something powerful and malevolent watching you from the darkness around you.\n"),
     (30, "An awesome force of pure darkness clutches your soul but then passes on...\n"),
-    (35, "Something powerful demands your servitude, but it quickly fades as a green light flashes in a nearby tower.\n"),
+    (
+        35,
+        "Something powerful demands your servitude, but it quickly fades as a green light flashes in a nearby tower.\n",
+    ),
     (41, "You feel the prescence of a divine power seeking something in the ruins...\n"),
 )
 
@@ -298,7 +309,7 @@ def spec_bane(ch: Npc) -> bool:
         head = everyone[0] if everyone else None
         if head is not None and head.in_room is room:
             here = state.people(room)
-            for vch in here[here.index(head):] if head in here else []:
+            for vch in here[here.index(head) :] if head in here else []:
                 if not ch.is_same_group(vch) or game_utils.number_bits(2) != 0:
                     continue
                 extra.myell(vch, "Help! %s is attacking me!" % ch.short_descr)
@@ -342,7 +353,9 @@ def spec_bane(ch: Npc) -> bool:
         if game_utils.number_percent() > 80:
             handler_game.act("$n's eye's glow bright red but nothing happens.", ch, None, None, merc.TO_ROOM)
             return True
-        handler_game.act("$n's eyes glow bright red and a dark figure materialises beside $s!", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n's eyes glow bright red and a dark figure materialises beside $s!", ch, None, None, merc.TO_ROOM
+        )
         _slayer(ch)
         return True
     vch = h.attacker(ch)
@@ -514,7 +527,11 @@ def spec_hydra(ch: Npc) -> bool:
         if game_utils.number_percent() < 30:
             return False
         handler_game.act(
-            "$n swings it's heads about in anger then turns and slips back to where it came.", ch, None, None, merc.TO_ROOM
+            "$n swings it's heads about in anger then turns and slips back to where it came.",
+            ch,
+            None,
+            None,
+            merc.TO_ROOM,
         )
         ch.extract(True)
         return True
@@ -632,7 +649,13 @@ def spec_bone_demon(ch: Npc) -> bool:
             if size != 6 and ch.in_room is not vch.in_room:
                 continue
             dam = game_utils.dice(ch.level, size)
-            _fight().damage(ch, vch, _half(handler_magic.saves_spell(ch.level, vch, merc.DAM_SLASH), dam), "flail arms", merc.DAM_SLASH)
+            _fight().damage(
+                ch,
+                vch,
+                _half(handler_magic.saves_spell(ch.level, vch, merc.DAM_SLASH), dam),
+                "flail arms",
+                merc.DAM_SLASH,
+            )
         return True
     if number in (3, 4):
         state.do(ch, "kick")
@@ -646,16 +669,26 @@ def spec_bone_demon(ch: Npc) -> bool:
         _fight().damage(ch, vch, dam, "demonfire", merc.DAM_NEGATIVE)
     elif ch.hit > 250:
         h.say(ch, "Come share your bones mortal!")
-        handler_game.act("$n raises it's bone arms and the bloody waters surge up around you!", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n raises it's bone arms and the bloody waters surge up around you!", ch, None, None, merc.TO_ROOM
+        )
         dam = game_utils.dice(ch.level, 7)
         for other in state.people(room):
             if other is ch or not h.present(other) or other.in_room is not room:
                 continue
             if fight.is_safe(other, ch):
                 continue
-            _fight().damage(ch, other, _half(handler_magic.saves_spell(ch.level, other, merc.DAM_OTHER), dam), "blood tide", merc.DAM_COLD)
+            _fight().damage(
+                ch,
+                other,
+                _half(handler_magic.saves_spell(ch.level, other, merc.DAM_OTHER), dam),
+                "blood tide",
+                merc.DAM_COLD,
+            )
     else:
-        handler_game.act("$n's body suddenly shudders and explodes into shards of shattered bone!", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n's body suddenly shudders and explodes into shards of shattered bone!", ch, None, None, merc.TO_ROOM
+        )
         dam = game_utils.dice(ch.level, 12)
         for other in state.characters():
             if not h.present(other) or other.in_room is None or other.in_room.area != room.area or other is ch:
@@ -683,8 +716,17 @@ def spec_drannor_wraith(ch: Npc) -> bool:
 
 # --- Arkham's legion (Ceran) -------------------------------------------------------------------
 
-NECROMANCER = ((28, "acid blast"), (0, "blindness"), (5, "blindness"), (15, "energy drain"), (24, "fireball"),
-               (28, "acid blast"), (35, "frostbolt"), (28, "acid blast"), (28, "acid blast"))
+NECROMANCER = (
+    (28, "acid blast"),
+    (0, "blindness"),
+    (5, "blindness"),
+    (15, "energy drain"),
+    (24, "fireball"),
+    (28, "acid blast"),
+    (35, "frostbolt"),
+    (28, "acid blast"),
+    (28, "acid blast"),
+)
 
 
 def _not_own(ch: Living, victim: Living) -> bool:
@@ -712,7 +754,9 @@ def spec_necromancer(ch: Npc) -> bool:
                 break
         if victim is None or not h.known("power word kill"):
             return False
-        handler_game.act("$n raises $s cowled face and burning red eyes turn upon you in hatred!", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n raises $s cowled face and burning red eyes turn upon you in hatred!", ch, None, None, merc.TO_ROOM
+        )
         if not victim.is_npc():
             extra.myell(victim, "Help! %s is casting on me!" % ch.short_descr)
         magic.cast_spell("power word kill", 60 if victim.is_npc() else ch.level - 2, ch, victim)
@@ -730,9 +774,19 @@ def spec_necromancer(ch: Npc) -> bool:
     return True
 
 
-DEMONOLOGIST = ((20, "acid blast"), (0, "blindness"), (5, "disease"), (25, "demonfire"), (20, "fireball"),
-                (35, "deathspell"), (10, "power word fear"), (45, ""), (45, ""), (20, "cone of cold"),
-                (20, "acid blast"))
+DEMONOLOGIST = (
+    (20, "acid blast"),
+    (0, "blindness"),
+    (5, "disease"),
+    (25, "demonfire"),
+    (20, "fireball"),
+    (35, "deathspell"),
+    (10, "power word fear"),
+    (45, ""),
+    (45, ""),
+    (20, "cone of cold"),
+    (20, "acid blast"),
+)
 
 
 @api.special("spec_demonologist")
@@ -848,7 +902,13 @@ def _wings(ch: Npc) -> bool:
             continue
         if fight.is_safe(victim, ch) or victim is ch or victim.is_same_group(ch):
             continue
-        _fight().damage(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER), dam), "windwall", merc.DAM_BASH)
+        _fight().damage(
+            ch,
+            victim,
+            _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER), dam),
+            "windwall",
+            merc.DAM_BASH,
+        )
     return True
 
 
@@ -880,7 +940,9 @@ def _chain(ch: Npc, victim: Living, sn: str, level: int) -> None:
             if other is ch:
                 if game_utils.number_percent() >= ch.level:
                     handler_game.act("The bolt arcs back to $n, and it stabilizes!", other, None, None, merc.TO_ROOM)
-                    handler_game.act("The bolt arcs back to you and you stabilize its energy!", other, None, None, merc.TO_ROOM)
+                    handler_game.act(
+                        "The bolt arcs back to you and you stabilize its energy!", other, None, None, merc.TO_ROOM
+                    )
                     level += 7
                 else:
                     handler_game.act("The bolt arcs back to $n!", other, None, None, merc.TO_ROOM)
@@ -956,7 +1018,13 @@ def spec_black_dragon(ch: Npc) -> bool:
                 continue
             if fight.is_safe(victim, ch) or victim is ch:
                 continue
-            _fight().damage(ch, victim, _half(handler_magic.saves_spell(level, victim, merc.DAM_ACID), dam), "acid breath", merc.DAM_ACID)
+            _fight().damage(
+                ch,
+                victim,
+                _half(handler_magic.saves_spell(level, victim, merc.DAM_ACID), dam),
+                "acid breath",
+                merc.DAM_ACID,
+            )
             if h.present(victim):
                 magic.cast_spell("poison", level, ch, victim)
                 magic.cast_spell("blindness", level, ch, victim)
@@ -986,7 +1054,13 @@ def spec_gold_dragon(ch: Npc) -> bool:
         handler_game.act("You point a talon at $N and unleash a blast of light!", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n points a talon at you and unleashes a blast of light!", ch, None, victim, merc.TO_VICT)
         dam = game_utils.dice(ch.level, 13)
-        _fight().damage(ch, victim, _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_LIGHT), dam), "concatenate", merc.DAM_LIGHT)
+        _fight().damage(
+            ch,
+            victim,
+            _half(handler_magic.saves_spell(ch.level, victim, merc.DAM_LIGHT), dam),
+            "concatenate",
+            merc.DAM_LIGHT,
+        )
         return True
     if num in (1, 2, 3):
         return bool(h.spec("spec_breath_fire", ch))
@@ -1003,7 +1077,10 @@ def spec_warder(ch: Npc) -> bool:
     """KBK special.c 3839-3895. Cases 5 and 6 sit inside an ``if`` after a
     break, so the jump to them skips its test: flamestrike."""
     return _foe_spell(
-        ch, 65, 8, ("beast call", "insectswarm", "earthmaw", "icelance", "breath fire", "flamestrike", "flamestrike"),
+        ch,
+        65,
+        8,
+        ("beast call", "insectswarm", "earthmaw", "icelance", "breath fire", "flamestrike", "flamestrike"),
         "windwall",
     )
 
@@ -1026,8 +1103,19 @@ def spec_sage(ch: Npc) -> bool:
     """KBK special.c 4882-4941: cases 6 and 7 inside an ``if`` after a
     break, as spec_warder's: dispel magic."""
     return _foe_spell(
-        ch, 65, 8,
-        ("divine aid", "incinerate", "ray of truth", "rot", "mental knife", "mental knife", "dispel magic", "dispel magic"),
+        ch,
+        65,
+        8,
+        (
+            "divine aid",
+            "incinerate",
+            "ray of truth",
+            "rot",
+            "mental knife",
+            "mental knife",
+            "dispel magic",
+            "dispel magic",
+        ),
         "divine aid",
     )
 
@@ -1039,7 +1127,10 @@ def spec_familiar(ch: Npc) -> bool:
     it, so it is never true and is left out. Cases 4 and 5 sit inside an
     ``if`` after a break: dispel magic."""
     return _foe_spell(
-        ch, 65, 8, ("mental knife", "acid blast", "concatenate", "firestream", "dispel magic", "dispel magic"),
+        ch,
+        65,
+        8,
+        ("mental knife", "acid blast", "concatenate", "firestream", "dispel magic", "dispel magic"),
         "mental knife",
     )
 
@@ -1075,7 +1166,9 @@ def spec_necruvian(ch: Npc) -> bool:
     state = api.pack_module("kbk/lib/state.py")
     if game_utils.number_percent() == 1:
         if game_utils.number_percent() > 50:
-            state.do(ch, "yell", "Make sure their corpses are properly embalmed before bringing them to me this time, hmm?")
+            state.do(
+                ch, "yell", "Make sure their corpses are properly embalmed before bringing them to me this time, hmm?"
+            )
         else:
             state.do(ch, "yell", "Ah, more corpses to serve me! Splendid.")
     return _foe_spell(

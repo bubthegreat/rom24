@@ -46,7 +46,9 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
 
     ch.move = game_utils.c_div(ch.move, 2)
     handler_game.act("$n disappears.", victim, None, None, merc.TO_ROOM)
-    cast("Room", victim.in_room).get(victim)  # Room: the ROOM_NO_RECALL test above read victim.in_room, which raises AttributeError for None
+    cast("Room", victim.in_room).get(
+        victim
+    )  # Room: the ROOM_NO_RECALL test above read victim.in_room, which raises AttributeError for None
     location.put(victim)
     handler_game.act("$n appears in the room.", victim, None, None, merc.TO_ROOM)
     victim.do_look("auto")

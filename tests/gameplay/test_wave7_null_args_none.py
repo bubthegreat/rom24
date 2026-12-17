@@ -15,6 +15,7 @@ each player sees must not change.
 
 These tests read the bytes a real TelnetClient would put on the wire.
 """
+
 import time
 from types import SimpleNamespace
 
@@ -45,8 +46,15 @@ def w(booted_world, monkeypatch):
     try:
         with on_the_wire(monkeypatch, imp, mort, watch, wiz, first_fileno=71) as (d_imp, d_mort, d_watch, d_wiz):
             yield SimpleNamespace(
-                imp=imp, mort=mort, watch=watch, wiz=wiz,
-                d_imp=d_imp, d_mort=d_mort, d_watch=d_watch, d_wiz=d_wiz, mob=mob,
+                imp=imp,
+                mort=mort,
+                watch=watch,
+                wiz=wiz,
+                d_imp=d_imp,
+                d_mort=d_mort,
+                d_watch=d_watch,
+                d_wiz=d_wiz,
+                mob=mob,
             )
     finally:
         if mob.instance_id in instance.characters:

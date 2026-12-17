@@ -11,6 +11,7 @@ On k8s that is a crash loop no one hears about. Now one wrap in
 pyom.pyom() covers every step before the first pulse, and the wrap in
 game_loop is gone. So each boot failure is reported exactly once.
 """
+
 import errno
 import json
 import logging
@@ -116,9 +117,7 @@ def test_a_bind_failure_is_reported_once_and_still_fails(monkeypatch, discord, c
     _one_boot_report(taken, reports, discord, caplog)
 
 
-def test_a_harness_init_failure_is_reported_once_and_still_fails(
-    monkeypatch, discord, caplog, tmp_path
-):
+def test_a_harness_init_failure_is_reported_once_and_still_fails(monkeypatch, discord, caplog, tmp_path):
     """Under PYROM_HARNESS=1, harness_init opens the RNG trace that
     PYROM_RNG_TRACE names. A path in a folder that does not exist makes
     that open raise. The error must reach Discord once, and still end the
@@ -161,9 +160,7 @@ def test_a_boot_db_failure_is_reported_exactly_once(monkeypatch, discord, caplog
     _one_boot_report(broke, reports, discord, caplog)
 
 
-def test_a_clean_boot_reports_nothing_and_a_later_error_is_not_a_boot_failure(
-    monkeypatch, discord, caplog
-):
+def test_a_clean_boot_reports_nothing_and_a_later_error_is_not_a_boot_failure(monkeypatch, discord, caplog):
     """The wrap ends where the game loop starts. A clean boot runs every
     step once and reports nothing. An error from the game loop's own
     code (here its shutdown notice) is not a boot failure."""
@@ -234,9 +231,7 @@ def _implementor(name):
     return make_pc(name=name, level=merc.ML)
 
 
-def test_tabledump_writes_every_table_as_it_is_read(
-    live_tables, monkeypatch, tmp_path, discord
-):
+def test_tabledump_writes_every_table_as_it_is_read(live_tables, monkeypatch, tmp_path, discord):
     """tabledump writes each table to <DATA_DIR>/<name>.json. Here
     DATA_DIR is a temporary folder: the test never writes into the real
     one. Then a read of that folder clears the live tables and reads them
@@ -265,7 +260,10 @@ def test_tabledump_writes_every_table_as_it_is_read(
     read_tables.read_tables(locs=[str(dump)])
     assert _tables_now() == live_tables
     for name in names:
-        with open(dump / (name + ".json")) as dumped, open(os.path.join(settings.PACKS_DIR, "core", name + ".json")) as core:
+        with (
+            open(dump / (name + ".json")) as dumped,
+            open(os.path.join(settings.PACKS_DIR, "core", name + ".json")) as core,
+        ):
             assert json.load(dumped) == json.load(core), name
     assert discord.drain() == []
 
@@ -277,8 +275,12 @@ def test_tableload_still_works(live_tables, discord):
 
     def plain(tables):
         return {
-            name: [(key, {**dict(row), "spell_fun": None}) if hasattr(row, "model_dump") else (key, row) for key, row in entries]
-            if entries and isinstance(entries[0], tuple) else entries
+            name: [
+                (key, {**dict(row), "spell_fun": None}) if hasattr(row, "model_dump") else (key, row)
+                for key, row in entries
+            ]
+            if entries and isinstance(entries[0], tuple)
+            else entries
             for name, entries in tables.items()
         }
 
@@ -292,9 +294,7 @@ def test_tableload_still_works(live_tables, discord):
 # --- the wave-6 Task 3 minors -------------------------------------------------
 
 
-def test_a_boot_failure_whose_flush_raises_still_fails_with_its_own_error(
-    monkeypatch, discord, caplog
-):
+def test_a_boot_failure_whose_flush_raises_still_fails_with_its_own_error(monkeypatch, discord, caplog):
     """Task 3 minor: the "could not report" path was tested only with
     report_exception failing. Here the report is queued, and then the
     flush raises. The flush's error is logged. The boot's own error
@@ -342,11 +342,7 @@ def test_a_boot_failure_whose_flush_times_out_says_so(monkeypatch, discord, capl
 
     assert caught.value is broke
     assert len(reports) == 1
-    (logged,) = [
-        r
-        for r in caplog.records
-        if r.getMessage() == "The boot failure report may not have been delivered."
-    ]
+    (logged,) = [r for r in caplog.records if r.getMessage() == "The boot failure report may not have been delivered."]
     assert logged.levelno == logging.WARNING
     assert "Could not report the boot failure" not in caplog.text
 
@@ -372,10 +368,7 @@ def test_two_packs_with_bad_files_of_one_name_are_two_reports(discord):
     a file under PACKS_DIR is named by its path under it. That holds for
     a syntax error (fingerprinted by the file it names) and for an error
     raised while the file runs (fingerprinted by its frame)."""
-    syntax = [
-        _raised(lambda pack=pack: compile("x = (\n", _pack_file(pack), "exec"))
-        for pack in ("zzalpha", "zzbeta")
-    ]
+    syntax = [_raised(lambda pack=pack: compile("x = (\n", _pack_file(pack), "exec")) for pack in ("zzalpha", "zzbeta")]
     raised = [
         _raised(lambda pack=pack: exec(compile("raise RuntimeError('no')\n", _pack_file(pack), "exec"), {}))
         for pack in ("zzalpha", "zzbeta")
@@ -440,10 +433,12 @@ def test_a_tracker_above_the_ceiling_warns_that_no_id_is_left(monkeypatch, tmp_p
 
     assert _init_instance(monkeypatch, tmp_path, str(start)) == start
 
-    assert caplog.text.count(
-        "The instance id counter starts at %d; the ceiling is %d, so 0 ids are left."
-        % (start, db.MAX_PFILE_ID)
-    ) == 1
+    assert (
+        caplog.text.count(
+            "The instance id counter starts at %d; the ceiling is %d, so 0 ids are left." % (start, db.MAX_PFILE_ID)
+        )
+        == 1
+    )
 
 
 def test_a_tracker_below_the_band_does_not_warn(monkeypatch, tmp_path, caplog):

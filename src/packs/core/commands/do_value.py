@@ -22,15 +22,11 @@ def do_value(ctx: api.CommandCtx) -> None:
         return
     obj = ch.get_item_carry(arg, ch)
     if not obj:
-        handler_game.act(
-            "$n tells you 'You don't have that item'.", keeper, None, ch, merc.TO_VICT
-        )
+        handler_game.act("$n tells you 'You don't have that item'.", keeper, None, ch, merc.TO_VICT)
         ch.reply = keeper
         return
     if not keeper.can_see_item(obj):
-        handler_game.act(
-            "$n doesn't see what you are offering.", keeper, None, ch, merc.TO_VICT
-        )
+        handler_game.act("$n doesn't see what you are offering.", keeper, None, ch, merc.TO_VICT)
         return
     if not ch.can_drop_item(obj):
         ch.send("You can't let go of it.\n")

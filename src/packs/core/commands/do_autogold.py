@@ -21,4 +21,5 @@ def do_autogold(ctx: api.CommandCtx) -> None:
         ch.send("Automatic gold looting set.\n")
         ch.act |= PlrFlag.AUTOGOLD
 
+
 api.register("autogold", do_autogold, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

@@ -90,9 +90,14 @@ def test_dodge(pair, said, monkeypatch):
     assert kfight().check_dodge(ch, victim, merc.TYPE_HIT)
     text = said(victim)
     noun = kfight().attack_noun(ch, merc.TYPE_HIT)
-    assert any(line % noun in text for line in (
-        "You deftly dodge Sfatt's %s.", "You gracefully sidestep Sfatt's %s.", "You dodge Sfatt's %s.",
-    ))
+    assert any(
+        line % noun in text
+        for line in (
+            "You deftly dodge Sfatt's %s.",
+            "You gracefully sidestep Sfatt's %s.",
+            "You dodge Sfatt's %s.",
+        )
+    )
 
 
 def test_shield_block_and_the_strike_of_justice(pair, said, monkeypatch):

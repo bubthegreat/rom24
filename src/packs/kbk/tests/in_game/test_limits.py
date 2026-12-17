@@ -1,4 +1,5 @@
 """Ghostly things, and limits (hooks/limits.py)."""
+
 import pytest
 from helpers import _room, corpse_in_room, run, spawn_item, spawn_mob
 
@@ -12,7 +13,9 @@ SHOP, CAP = 3035, 3067
 def coins_in(corpse):
     """The gold of the coins in a corpse."""
     return sum(
-        instance.items[number].value[1] for number in corpse.inventory if instance.items[number].item_type == merc.ITEM_MONEY
+        instance.items[number].value[1]
+        for number in corpse.inventory
+        if instance.items[number].item_type == merc.ITEM_MONEY
     )
 
 
@@ -49,7 +52,9 @@ def limit(booted_world):
 def copies(booted_world):
     import sys
 
-    return next(m for m in sys.modules.values() if (getattr(m, "__file__", "") or "").endswith("kbk/hooks/limits.py")).real_copies
+    return next(
+        m for m in sys.modules.values() if (getattr(m, "__file__", "") or "").endswith("kbk/hooks/limits.py")
+    ).real_copies
 
 
 # --- what a ghost has ---------------------------------------------------------------
@@ -82,7 +87,8 @@ def test_the_living_may_not_wear_what_is_ghostly(players, said):
     gate, but a ghost's rules (wear_refusal here) still refuse."""
     living = players("Ghostb", level=5)
     vnum = next(
-        vnum for vnum, item in sorted(instance.item_templates.items())
+        vnum
+        for vnum, item in sorted(instance.item_templates.items())
         if item.wear_flags & WearFlag.BODY and item.item_type == merc.ITEM_ARMOR
     )
     armor = spawn_item(vnum, living)
@@ -154,7 +160,9 @@ def test_the_kill_of_the_living(players, said):
     hooks.carried(ghost, relic)  # a ghostly thing that it has
     guard.gold = 10
     kill(living, guard)
-    assert relic.instance_id not in instance.items and "(Ghostly) a bag crumbles to dust." in said(living).replace("A bag", "a bag")
+    assert relic.instance_id not in instance.items and "(Ghostly) a bag crumbles to dust." in said(living).replace(
+        "A bag", "a bag"
+    )
     for command in ("get sword corpse", "get all corpse", "sacrifice corpse"):
         run(ghost, command)
         assert ghost.inventory == [] and ghost.gold == 0, command

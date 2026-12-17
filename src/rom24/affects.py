@@ -1,4 +1,5 @@
 """Affects on a character: add, join, remove, check, modify and strip (stock handler.c)."""
+
 from __future__ import annotations
 
 import copy
@@ -9,7 +10,6 @@ from rom24 import const, game_utils, handler_game, hooks, instance, merc
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
-
     from rom24.living import Living
 
 logger = logging.getLogger(__name__)
@@ -22,6 +22,7 @@ depth = 0
 
 class Affects:
     """The part of a character that holds its affects (``affected``) and the bits they set (``affected_by``)."""
+
     affected: list[handler_game.AFFECT_DATA]
     affected_by: AffectFlag
 
@@ -40,9 +41,7 @@ class Affects:
         if isinstance(aff, const.skill_type):
             aff = aff.name
         if isinstance(aff, str):
-            return (
-                True if [paf for paf in self.affected if paf.type == aff][:1] else False
-            )
+            return True if [paf for paf in self.affected if paf.type == aff][:1] else False
         return self.affected_by & aff
 
     def affect_add(self: Living, paf: handler_game.AFFECT_DATA) -> None:
@@ -232,12 +231,7 @@ class Affects:
         # * Check for weapon wielding.
         # * Guard against recursion (for weapons with affects).
         wield = self.slots.main_hand
-        if (
-            not self.is_npc()
-            and wield
-            and wield.get_weight()
-            > hooks.wield_weight(self)
-        ):
+        if not self.is_npc() and wield and wield.get_weight() > hooks.wield_weight(self):
             global depth
             if depth == 0:
                 depth += 1

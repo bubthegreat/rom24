@@ -3,6 +3,7 @@
 Runs in a subprocess so it can drive read_tables + load_areas_json on a clean
 interpreter without colliding with the session-scoped legacy boot fixture.
 """
+
 import subprocess
 import sys
 

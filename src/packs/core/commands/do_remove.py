@@ -31,7 +31,9 @@ def do_remove(ctx: api.CommandCtx) -> None:
         return
     if hooks.refused(ch, "remove", item):
         return
-    ch.unequip(cast("str", item.equipped_to), True)  # str: get_item_wear gives only a worn item (its id is in ch.equipped), so equipped_to names its slot
+    ch.unequip(
+        cast("str", item.equipped_to), True
+    )  # str: get_item_wear gives only a worn item (its id is in ch.equipped), so equipped_to names its slot
     return
 
 

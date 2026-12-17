@@ -59,6 +59,7 @@ type Snapshot = dict[str, Any]
 @dataclasses.dataclass(frozen=True)
 class Finding:
     """One problem or note found in a world: its kind and the text that names the place."""
+
     kind: str  # "exit to missing room"
     text: str  # "3001 north -> 9999"
 
@@ -71,6 +72,7 @@ class Finding:
 @dataclasses.dataclass
 class Report:
     """What one game's audit found: the errors a player would meet, and the notes that are only worth a look."""
+
     errors: list[Finding] = dataclasses.field(default_factory=list)
     notes: list[Finding] = dataclasses.field(default_factory=list)
 
@@ -110,8 +112,12 @@ def snapshot() -> Snapshot:
         },
         "resets": [
             {
-                "area": reset.area, "command": reset.command, "arg1": reset.arg1, "arg2": reset.arg2,
-                "arg3": reset.arg3, "arg4": reset.arg4,
+                "area": reset.area,
+                "command": reset.command,
+                "arg1": reset.arg1,
+                "arg2": reset.arg2,
+                "arg3": reset.arg3,
+                "arg4": reset.arg4,
             }
             for area in instance.areas.values()
             for reset in area.reset_list
@@ -191,9 +197,7 @@ def _check_exits(
                     Finding("one-way exit", "%s -> %d (%d %s -> %s)" % (where, to, to, REVERSE[door], back["to"]))
                 )
             elif "isdoor" in flags and "isdoor" not in back["flags"]:
-                errors.append(
-                    Finding("door on one side only", "%s (%d %s is no door)" % (where, to, REVERSE[door]))
-                )
+                errors.append(Finding("door on one side only", "%s (%d %s is no door)" % (where, to, REVERSE[door])))
             elif "isdoor" in flags and (vnum, DIRS.index(door)) < (to, DIRS.index(REVERSE[door])):
                 one, two = state(vnum, door, flags), state(to, REVERSE[door], set(back["flags"]))
                 if one != two:

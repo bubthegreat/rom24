@@ -54,6 +54,9 @@ ignore = [
     "D107",  # the class's docstring tells how to make one
 ]
 
+[tool.ruff.format]
+exclude = ["docs/superpowers/**"]  # plans and specs of finished work: a record, kept as written
+
 [tool.ruff.lint.isort]
 combine-as-imports = true  # one statement for a module's re-exports (rom24/api.py)
 

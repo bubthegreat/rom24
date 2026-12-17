@@ -1,4 +1,5 @@
 """What a room, character or container holds: the ids it carries, and a character's carry limits."""
+
 from __future__ import annotations
 
 import logging
@@ -16,6 +17,7 @@ logger = logging.getLogger(__name__)
 class Inventory:
     """The mixin that holds the instance ids of what a room, character or container carries, and the carry weight and
     count."""
+
     # The instance ids held: characters and objects (a room), or objects
     # (a character, a container).
     inventory: list[int]
@@ -31,9 +33,7 @@ class Inventory:
     @property
     def people(self) -> tuple[int, ...]:
         """The characters held here, as instance ids."""
-        return tuple(
-            char_id for char_id in self.inventory if char_id in instance.characters
-        )
+        return tuple(char_id for char_id in self.inventory if char_id in instance.characters)
 
     @property
     def items(self) -> tuple[int, ...]:

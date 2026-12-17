@@ -32,9 +32,7 @@ def spell_detect_hidden(ctx: api.SpellCtx) -> None:
         if victim == ch:
             ch.send("You are already as alert as you can be. \n")
         else:
-            handler_game.act(
-                "$N can already sense hidden lifeforms.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N can already sense hidden lifeforms.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS

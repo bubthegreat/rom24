@@ -49,28 +49,28 @@ def stock_advance_level(ch: Pc, hide: bool) -> None:
     """
     ch.last_level = game_utils.c_div(ch.played + (int)(merc.current_time - ch.logon), 3600)
 
-    buf = "the %s" % (
-        ch.guild.titles[ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-            1 if ch.sex == merc.SEX_FEMALE else 0
-        ]
+    buf = (
+        "the %s"
+        % (
+            ch.guild.titles[ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+                1 if ch.sex == merc.SEX_FEMALE else 0
+            ]
+        )
     )
     game_utils.set_title(ch, buf)
 
     add_hp = const.con_app[ch.stat(merc.STAT_CON)].hitp + game_utils.number_range(
-        ch.guild.hp_min, ch.guild.hp_max  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+        ch.guild.hp_min,  # ty: ignore[missing-union-attribute] as below
+        ch.guild.hp_max,  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     )
     # Stock number_range(2, (2*INT+WIS)/5) and number_range(1, (CON+DEX)/6):
     # for low stats, the computed upper bound can fall below the lower
     # bound, which random.randint raises on; number_range returns the
     # lower bound outright instead.
-    add_mana = game_utils.number_range(
-        2, game_utils.c_div(2 * ch.stat(merc.STAT_INT) + ch.stat(merc.STAT_WIS), 5)
-    )
+    add_mana = game_utils.number_range(2, game_utils.c_div(2 * ch.stat(merc.STAT_INT) + ch.stat(merc.STAT_WIS), 5))
     if not ch.guild.fMana:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         add_mana = game_utils.c_div(add_mana, 2)
-    add_move = game_utils.number_range(
-        1, game_utils.c_div(ch.stat(merc.STAT_CON) + ch.stat(merc.STAT_DEX), 6)
-    )
+    add_move = game_utils.number_range(1, game_utils.c_div(ch.stat(merc.STAT_CON) + ch.stat(merc.STAT_DEX), 6))
     add_prac = const.wis_app[ch.stat(merc.STAT_WIS)].practice
 
     add_hp = game_utils.c_div(add_hp * 9, 10)
@@ -113,15 +113,15 @@ def gain_exp(ch: Living, gain: int) -> None:
     if ch.is_npc() or ch.level >= merc.LEVEL_HERO:
         return
 
-    ch.exp = max(hooks.lowest_exp(cast("Pc", ch)), ch.exp + gain)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+    ch.exp = max(
+        hooks.lowest_exp(cast("Pc", ch)), ch.exp + gain
+    )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     while ch.level < merc.LEVEL_HERO and ch.exp >= hooks.exp_for_level(cast("Pc", ch), ch.level + 1):
         ch.send("You raise a level!!  ")
         ch.level += 1
         # Stock update.c 132: log_string, which the port's log is.
         logger.info("%s gained level %d", ch.name, ch.level)
-        handler_game.wiznet(
-            "$N has attained level %d!" % ch.level, ch, None, WizFlag.LEVELS, 0, 0
-        )
+        handler_game.wiznet("$N has attained level %d!" % ch.level, ch, None, WizFlag.LEVELS, 0, 0)
         advance_level(cast("Pc", ch), False)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         # Stock update.c 136: save_char_obj never skips a save.
         cast("Pc", ch).save(force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
@@ -177,7 +177,9 @@ def hit_gain(ch: Living) -> int:
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = game_utils.c_div(gain * cast("int", furniture.value[3]), 100)  # furniture's value[3] is its heal bonus, a number
+        gain = game_utils.c_div(
+            gain * cast("int", furniture.value[3]), 100
+        )  # furniture's value[3] is its heal bonus, a number
 
     if ch.is_affected(AffectFlag.POISON):
         gain = game_utils.c_div(gain, 4)
@@ -238,7 +240,9 @@ def mana_gain(ch: Living) -> int:
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = game_utils.c_div(gain * cast("int", furniture.value[4]), 100)  # furniture's value[4] is its mana bonus, a number
+        gain = game_utils.c_div(
+            gain * cast("int", furniture.value[4]), 100
+        )  # furniture's value[4] is its mana bonus, a number
 
     if ch.is_affected(AffectFlag.POISON):
         gain = game_utils.c_div(gain, 4)
@@ -279,7 +283,9 @@ def move_gain(ch: Living) -> int:
 
     furniture = instance.items.get(ch.on) if ch.on else None
     if furniture and furniture.item_type == merc.ITEM_FURNITURE:
-        gain = game_utils.c_div(gain * cast("int", furniture.value[3]), 100)  # furniture's value[3] is its heal bonus, a number
+        gain = game_utils.c_div(
+            gain * cast("int", furniture.value[3]), 100
+        )  # furniture's value[3] is its heal bonus, a number
 
     if ch.is_affected(AffectFlag.POISON):
         gain = game_utils.c_div(gain, 4)
@@ -304,7 +310,9 @@ def gain_condition(ch: Living, iCond: int, value: int) -> None:
     if condition == -1:
         return
 
-    cast("Pc", ch).condition[iCond] = max(0, min(condition + value, 48))  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+    cast("Pc", ch).condition[iCond] = max(
+        0, min(condition + value, 48)
+    )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     if cast("Pc", ch).condition[iCond] == 0:  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         if iCond == merc.COND_HUNGER:
             ch.send("You are hungry.\n")
@@ -339,21 +347,31 @@ def stock_npc_update() -> None:
                 continue
 
             # Random-tick progs fire each update for any mob that registered one.
-            prog_triggers.fire_random(cast("Npc", npc))  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+            prog_triggers.fire_random(
+                cast("Npc", npc)
+            )  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
 
             # Mobs in areas with no players stay idle (ROM: area->empty).
             if npc.in_area.empty and not npc.act & ActFlag.UPDATE_ALWAYS:  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
                 continue
 
             # Examine call for special procedure */
-            if hooks.special_may_run(cast("Npc", npc)) and special.run(cast("Npc", npc)):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+            if hooks.special_may_run(cast("Npc", npc)) and special.run(
+                cast("Npc", npc)
+            ):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
                 continue
 
             # Npc: the is_npc() test above skipped a player (see Living.is_npc).
             if cast("Npc", npc).pShop:  # give him some gold */
-                if (npc.gold * 100 + npc.silver) < cast("Npc", npc).wealth:  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
-                    npc.gold += game_utils.c_div(cast("Npc", npc).wealth * game_utils.number_range(1, 20), 5000000)  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
-                    npc.silver += game_utils.c_div(cast("Npc", npc).wealth * game_utils.number_range(1, 20), 50000)  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                if (npc.gold * 100 + npc.silver) < cast(
+                    "Npc", npc
+                ).wealth:  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                    npc.gold += game_utils.c_div(
+                        cast("Npc", npc).wealth * game_utils.number_range(1, 20), 5000000
+                    )  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                    npc.silver += game_utils.c_div(
+                        cast("Npc", npc).wealth * game_utils.number_range(1, 20), 50000
+                    )  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
 
             # That's all for sleeping / busy monster, and empty zones */
             if npc.position != merc.POS_STANDING:
@@ -362,26 +380,19 @@ def stock_npc_update() -> None:
             # A pack's pulse prog of the mob (api.on_pulse(mob=)), while a
             # player is in its area or it always updates. Stock has none.
             if npc.in_area.player_chars or npc.act & ActFlag.UPDATE_ALWAYS:  # ty: ignore[missing-union-attribute] a character in a room is in an area, as above
-                prog_triggers.fire_mob_pulse(cast("Npc", npc))  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+                prog_triggers.fire_mob_pulse(
+                    cast("Npc", npc)
+                )  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
 
             # Scavenge */
             # Stock update.c 412-414: `ch->in_room->contents != NULL`, so an
             # empty floor draws no number_bits(6).
-            if (
-                npc.act & ActFlag.SCAVENGER
-                and npc.in_room.items
-                and game_utils.number_bits(6) == 0
-            ):
+            if npc.act & ActFlag.SCAVENGER and npc.in_room.items and game_utils.number_bits(6) == 0:
                 top = 1
                 item_best = None
                 for item_id in npc.in_room.items:
                     item = instance.items[item_id]
-                    if (
-                        item.wear_flags & WearFlag.TAKE
-                        and npc.can_loot(item)
-                        and item.cost > top
-                        and item.cost > 0
-                    ):
+                    if item.wear_flags & WearFlag.TAKE and npc.can_loot(item) and item.cost > top and item.cost > 0:
                         item_best = item
                         top = item.cost
 
@@ -399,18 +410,9 @@ def stock_npc_update() -> None:
                 and pexit.to_room
                 and not pexit.exit_info & ExitFlag.CLOSED
                 and not instance.rooms[pexit.to_room].room_flags & RoomFlag.NO_MOB
-                and (
-                    not npc.act & ActFlag.STAY_AREA
-                    or instance.rooms[pexit.to_room].area == npc.in_room.area
-                )
-                and (
-                    not npc.act & ActFlag.OUTDOORS
-                    or not instance.rooms[pexit.to_room].room_flags & RoomFlag.INDOORS
-                )
-                and (
-                    not npc.act & ActFlag.INDOORS
-                    or instance.rooms[pexit.to_room].room_flags & RoomFlag.INDOORS
-                )
+                and (not npc.act & ActFlag.STAY_AREA or instance.rooms[pexit.to_room].area == npc.in_room.area)
+                and (not npc.act & ActFlag.OUTDOORS or not instance.rooms[pexit.to_room].room_flags & RoomFlag.INDOORS)
+                and (not npc.act & ActFlag.INDOORS or instance.rooms[pexit.to_room].room_flags & RoomFlag.INDOORS)
             ):
                 handler_ch.move_char(npc, door, False)
 
@@ -458,9 +460,7 @@ def stock_weather_update() -> None:
     else:
         diff = -2 if handler_game.weather_info.mmhg > 1015 else 2
 
-    handler_game.weather_info.change += (
-        diff * game_utils.dice(1, 4) + game_utils.dice(2, 6) - game_utils.dice(2, 6)
-    )
+    handler_game.weather_info.change += diff * game_utils.dice(1, 4) + game_utils.dice(2, 6) - game_utils.dice(2, 6)
     handler_game.weather_info.change = max(handler_game.weather_info.change, -12)
     handler_game.weather_info.change = min(handler_game.weather_info.change, 12)
 
@@ -610,9 +610,7 @@ def stock_char_update() -> None:
                     if item.value[2] == 0 and ch.in_room is not None:
                         ch.in_room.available_light -= 1
                         handler_game.act("$p goes out.", ch, item, None, merc.TO_ROOM)
-                        handler_game.act(
-                            "$p flickers and goes out.", ch, item, None, merc.TO_CHAR
-                        )
+                        handler_game.act("$p flickers and goes out.", ch, item, None, merc.TO_CHAR)
                         item.extract()
                     elif cast("int", item.value[2]) <= 5 and ch.in_room:
                         handler_game.act("$p flickers.", ch, item, None, merc.TO_CHAR)
@@ -625,9 +623,7 @@ def stock_char_update() -> None:
                         ch.was_in_room = ch.in_room
                         if ch.fighting:
                             fight.stop_fighting(ch, True)
-                        handler_game.act(
-                            "$n disappears into the void.", ch, None, None, merc.TO_ROOM
-                        )
+                        handler_game.act("$n disappears into the void.", ch, None, None, merc.TO_ROOM)
                         ch.send("You disappear into the void.\n")
                         # Stock update.c 694-695: save_char_obj never skips.
                         if ch.level > 1:
@@ -640,9 +636,7 @@ def stock_char_update() -> None:
                 gain_condition(ch, merc.COND_DRUNK, -1)
                 gain_condition(ch, merc.COND_FULL, -4 if ch.size > merc.SIZE_MEDIUM else -2)
                 gain_condition(ch, merc.COND_THIRST, -1)
-                gain_condition(
-                    ch, merc.COND_HUNGER, -2 if ch.size > merc.SIZE_MEDIUM else -1
-                )
+                gain_condition(ch, merc.COND_HUNGER, -2 if ch.size > merc.SIZE_MEDIUM else -1)
 
             affected = ch.affected[:]
             for i, paf in enumerate(affected):
@@ -697,35 +691,25 @@ def stock_char_update() -> None:
                 for vch_id in ch.in_room.people[:]:
                     vch = instance.characters[vch_id]
                     if (
-                        not handler_magic.saves_spell(
-                            plague.level - 2, vch, merc.DAM_DISEASE
-                        )
+                        not handler_magic.saves_spell(plague.level - 2, vch, merc.DAM_DISEASE)
                         and not vch.is_immortal()
                         and not vch.is_affected(AffectFlag.PLAGUE)
                         # Stock: number_bits(4) == 0 (1/16), not randint(0, 4) == 0 (1/5).
                         and game_utils.number_bits(4) == 0
                     ):
                         vch.send("You feel hot and feverish.\n")
-                        handler_game.act(
-                            "$n shivers and looks very ill.", vch, None, None, merc.TO_ROOM
-                        )
+                        handler_game.act("$n shivers and looks very ill.", vch, None, None, merc.TO_ROOM)
                         vch.affect_join(plague)
                 dam = min(ch.level, game_utils.c_div(af.level, 5) + 1)
                 ch.mana -= dam
                 ch.move -= dam
                 fight.damage(ch, ch, dam, "plague", merc.DAM_DISEASE, False)
-            elif (
-                ch.is_affected(AffectFlag.POISON) and ch and not ch.is_affected(AffectFlag.SLOW)
-            ):
+            elif ch.is_affected(AffectFlag.POISON) and ch and not ch.is_affected(AffectFlag.SLOW):
                 poison = state_checks.affect_find(ch.affected, "poison")
                 if poison and not ch.race.shrugs_off(ch, "poison", tick=True):
-                    handler_game.act(
-                        "$n shivers and suffers.", ch, None, None, merc.TO_ROOM
-                    )
+                    handler_game.act("$n shivers and suffers.", ch, None, None, merc.TO_ROOM)
                     ch.send("You shiver and suffer.\n")
-                    fight.damage(
-                        ch, ch, game_utils.c_div(poison.level, 10) + 1, "poison", merc.DAM_POISON, False
-                    )
+                    fight.damage(ch, ch, game_utils.c_div(poison.level, 10) + 1, "poison", merc.DAM_POISON, False)
             elif ch.position == merc.POS_INCAP and game_utils.number_range(0, 1) == 0:
                 fight.damage(ch, ch, 1, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
             elif ch.position == merc.POS_MORTAL:
@@ -852,7 +836,9 @@ def stock_item_update() -> None:
                 # and the object decays/extracts with nobody told.
                 pass
             elif item.in_living:
-                if state_checks.IS_NPC(item.in_living) and cast("Npc", item.in_living).pShop:  # Npc: IS_NPC on the line (see Living.is_npc)
+                if (
+                    state_checks.IS_NPC(item.in_living) and cast("Npc", item.in_living).pShop
+                ):  # Npc: IS_NPC on the line (see Living.is_npc)
                     item.in_living.silver += game_utils.c_div(item.cost, 5)
                 else:
                     handler_game.act(
@@ -885,9 +871,7 @@ def stock_item_update() -> None:
                     handler_game.act(message, rch, item, None, merc.TO_ROOM)
                     handler_game.act(message, rch, item, None, merc.TO_CHAR)
 
-            if (
-                item.item_type == merc.ITEM_CORPSE_PC or item.equipped_to == "float"
-            ) and item.inventory:
+            if (item.item_type == merc.ITEM_CORPSE_PC or item.equipped_to == "float") and item.inventory:
                 # save the contents */
                 for t_item_id in item.inventory[:]:
                     t_item = instance.items[t_item_id]
@@ -940,10 +924,7 @@ def stock_aggr_update() -> None:
     for wch in reversed(list(instance.characters.values())):
         with boundary.guard("aggr_update", entity=wch, trips=False):
             if (
-                wch.is_npc()
-                or wch.level >= merc.LEVEL_IMMORTAL
-                or wch.in_room is None
-                or wch.in_area.empty  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
+                wch.is_npc() or wch.level >= merc.LEVEL_IMMORTAL or wch.in_room is None or wch.in_area.empty  # ty: ignore[missing-union-attribute] a character in a room is in an area (each room's holder is its area); a None raises AttributeError, as before
             ):
                 continue
 
@@ -996,9 +977,7 @@ def instance_number_save() -> None:
         fp = open(settings.INSTANCE_NUM_FILE, "w")
         fp.write(str(instance.max_instance_id))
         fp.close()
-        logger.info(
-            "Saved the current instance number: %d" % (instance.max_instance_id,)
-        )
+        logger.info("Saved the current instance number: %d" % (instance.max_instance_id,))
 
 
 #

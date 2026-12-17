@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 # New 'who' command originally by Alander of Rivers of Mud.
 def do_who(ctx: api.CommandCtx) -> None:
     """Stock act_info.c do_who: list players you can see. Words filter by level range, class, race, clan or
@@ -87,10 +88,14 @@ def do_who(ctx: api.CommandCtx) -> None:
     for d in merc.descriptor_list:
         # Check for match against restrictions.
         # Don't use trust as that exposes trusted mortals.
-        if not d.is_connected(nanny.con_playing) or not ch.can_see(cast("Living", d.character)):  # Living: the con_playing test before the `or` (a playing descriptor holds its character)
+        if not d.is_connected(nanny.con_playing) or not ch.can_see(
+            cast("Living", d.character)
+        ):  # Living: the con_playing test before the `or` (a playing descriptor holds its character)
             continue
 
-        wch = cast("Living", handler_ch.CH(d))  # Living: the test above skipped every descriptor that is not playing; a playing descriptor holds its character (and, while switched, its original)
+        wch = cast(
+            "Living", handler_ch.CH(d)
+        )  # Living: the test above skipped every descriptor that is not playing; a playing descriptor holds its character (and, while switched, its original)
 
         if not ch.can_see(wch):
             continue
@@ -133,9 +138,7 @@ def do_who(ctx: api.CommandCtx) -> None:
             "[[%2d %6s %s]] %s%s%s%s%s%s%s%s%s\n"
             % (
                 wch.level,
-                const.pc_race_table[wch.race.name].who_name
-                if wch.race.name in const.pc_race_table
-                else "     ",
+                const.pc_race_table[wch.race.name].who_name if wch.race.name in const.pc_race_table else "     ",
                 guild,
                 "(Incog) " if wch.incog_level >= merc.LEVEL_HERO else "",
                 "(Wizi) " if wch.invis_level >= merc.LEVEL_HERO else "",
@@ -146,7 +149,9 @@ def do_who(ctx: api.CommandCtx) -> None:
                 terminal.as_typed(hooks.marks(wch)),
                 wch.name,
                 # Stock act_info.c 2071 copies the title as it is.
-                "" if wch.is_npc() else terminal.as_typed(cast("Pc", wch).title),  # Pc: is_npc() on the line (see Living.is_npc)
+                ""
+                if wch.is_npc()
+                else terminal.as_typed(cast("Pc", wch).title),  # Pc: is_npc() on the line (see Living.is_npc)
             )
         )
     output.add("\nPlayers found: %d\n" % nMatch)

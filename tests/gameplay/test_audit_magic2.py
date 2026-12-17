@@ -9,6 +9,7 @@ RNG is pinned by monkeypatching handler_magic.saves_spell or
 game_utils.number_range and number_percent (the stock functions of the same
 names).
 """
+
 import pytest
 from helpers import _room, make_pc, spawn_item, spawn_mob
 
@@ -201,9 +202,7 @@ def test_poison_refuses_a_weapon_enchanted_by_an_affect(discord, booted_world, b
     "level, refused",
     [(44, True), (45, False)],
 )
-def test_recharge_compares_the_spells_sn_with_the_level(
-    monkeypatch, discord, booted_world, level, refused
-):
+def test_recharge_compares_the_spells_sn_with_the_level(monkeypatch, discord, booted_world, level, refused):
     """magic.c spell_recharge (3984): `obj->value[3] >= 3 * level / 2`
     refuses. Stock value[3] is the spell's sn (magic missile is sn 66), so
     level 44 (66) refuses and level 45 (67) goes on. The port holds the
@@ -236,9 +235,7 @@ def test_recharge_compares_the_spells_sn_with_the_level(
         (82, "Nothing seems to happen.\n", [4, 2]),
     ],
 )
-def test_recharge_chance_subtracts_the_spells_sn(
-    monkeypatch, discord, booted_world, percent, out, values
-):
+def test_recharge_chance_subtracts_the_spells_sn(monkeypatch, discord, booted_world, percent, out, values):
     """magic.c spell_recharge (3996-4041): `chance -= obj->value[3]`, the
     sn, then the four bands of number_percent(). The port's value[3] is a
     name, so this raised TypeError."""

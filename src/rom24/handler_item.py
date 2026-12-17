@@ -50,7 +50,15 @@ def saved_affect(paf: handler_game.AFFECT_DATA) -> bool:
 # Ityp, Wt, Lev and Val) writes only when they differ from the index's. A
 # weapon's flags are its value[4], so they go with Val.
 _INDEX_FIELDS = (
-    "name", "short_descr", "description", "extra_flags", "wear_flags", "item_type", "weight", "level", "value",
+    "name",
+    "short_descr",
+    "description",
+    "extra_flags",
+    "wear_flags",
+    "item_type",
+    "weight",
+    "level",
+    "value",
 )
 
 
@@ -74,9 +82,7 @@ def affect_rows(affects: Iterable[handler_game.AFFECT_DATA]) -> list[dict[str, o
 
 def affects_from(rows: Iterable[player_files.AffectFile]) -> list[handler_game.AFFECT_DATA]:
     """Make affect objects from the saved rows, reading each row's pack sections."""
-    return [
-        handler_game.AFFECT_DATA(**{**dict(row), "packs": sections.read("affect", row.packs)}) for row in rows
-    ]
+    return [handler_game.AFFECT_DATA(**{**dict(row), "packs": sections.read("affect", row.packs)}) for row in rows]
 
 
 def pfile_keeps(ch: Living, item: Items) -> bool:
@@ -102,6 +108,7 @@ class Items(
     type_bypass.ObjectType,
 ):
     """An object, either a template or a live copy: its text, type, cost, level, values, flags and affects."""
+
     template_count = 0
     instance_count = 0
     vnum: int
@@ -261,17 +268,11 @@ class Items(
             instance_object.environment = None
             return instance_object
         else:
-            raise KeyError(
-                "Item to be removed from Item, not in inventory %d"
-                % instance_object.instance_id
-            )
+            raise KeyError("Item to be removed from Item, not in inventory %d" % instance_object.instance_id)
 
     @override
     def put(self, instance_object: Items) -> Items:
-        if (
-            instance_object.is_item
-            and instance_object.instance_id not in self.inventory
-        ):
+        if instance_object.is_item and instance_object.instance_id not in self.inventory:
             # Stock obj_to_obj (handler.c) prepends to obj_to->contains:
             # the newest item is first.
             self.inventory.insert(0, instance_object.instance_id)  # ty: ignore[invalid-argument-type] an object put in a container is registered, with an id; a None id would be listed, as before
@@ -420,10 +421,7 @@ class Items(
             self.environment.get(self)
         for item_id in self.inventory[:]:
             if self.instance_id not in instance.items:
-                logger.error(
-                    "Extract_obj: obj %d not found in obj_instance dict."
-                    % self.instance_id
-                )
+                logger.error("Extract_obj: obj %d not found in obj_instance dict." % self.instance_id)
                 return
             tmp = instance.items[item_id]
             self.get(tmp)
@@ -680,9 +678,7 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
         ch.send("You can't take that.\n")
         return
     if ch.carry_number + item.get_number() > ch.can_carry_n():
-        handler_game.act(
-            "$d: you can't carry that many items.", ch, None, item.name, merc.TO_CHAR
-        )
+        handler_game.act("$d: you can't carry that many items.", ch, None, item.name, merc.TO_CHAR)
         return
     # Stock act_obj.c get_obj 109-115: `(!obj->in_obj ||
     # obj->in_obj->carried_by != ch) && get_carry_weight(ch) +
@@ -702,9 +698,7 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
         )
         return
     if not ch.can_loot(item):
-        handler_game.act(
-            "Corpse looting is not permitted.", ch, None, None, merc.TO_CHAR
-        )
+        handler_game.act("Corpse looting is not permitted.", ch, None, None, merc.TO_CHAR)
         return
 
     if hooks.refused(ch, "take", item):
@@ -715,9 +709,7 @@ def get_item(ch: Living, item: Items, this_container: Items | None) -> None:
         for gch_id in item.in_room.people[:]:
             gch = instance.characters[gch_id]
             if gch.on == item.instance_id:
-                handler_game.act(
-                    "$N appears to be using $p.", ch, item, gch, merc.TO_CHAR
-                )
+                handler_game.act("$N appears to be using $p.", ch, item, gch, merc.TO_CHAR)
                 return
     # Get things from a container.
     if this_container:

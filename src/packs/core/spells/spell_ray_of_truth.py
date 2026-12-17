@@ -29,7 +29,9 @@ def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if ch.is_evil():
         victim = ch
         ch.send("The energy explodes inside you!\n")
@@ -44,9 +46,7 @@ def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
         ch.send("You raise your hand and a blinding ray of light shoots forth!\n")
 
     if state_checks.IS_GOOD(victim):
-        handler_game.act(
-            "$n seems unharmed by the light.", victim, None, victim, merc.TO_ROOM
-        )
+        handler_game.act("$n seems unharmed by the light.", victim, None, victim, merc.TO_ROOM)
         victim.send("The light seems powerless to affect you.\n")
         return
 
@@ -65,6 +65,8 @@ def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
     dam = game_utils.c_div(dam * align * align, 1000000)
 
     fight.damage(ch, victim, dam, sn, merc.DAM_HOLY, True)
-    cast("SpellFun", const.skill_table["blindness"].spell_fun)(  # SpellFun: blindness is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+    cast(
+        "SpellFun", const.skill_table["blindness"].spell_fun
+    )(  # SpellFun: blindness is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
         "blindness", game_utils.c_div(3 * level, 4), ch, victim, merc.TARGET_CHAR
     )

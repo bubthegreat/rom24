@@ -46,9 +46,7 @@ def spell_gate(ctx: api.SpellCtx) -> None:
         or (victim.is_clan() and not ch.is_same_clan(victim))
         or (not victim.is_npc() and victim.level >= merc.LEVEL_HERO)
         or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
-        or (
-            victim.is_npc() and handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
-        )
+        or (victim.is_npc() and handler_magic.saves_spell(level, victim, merc.DAM_OTHER))
     ):
         ch.send("You failed.\n")
         return
@@ -60,11 +58,11 @@ def spell_gate(ctx: api.SpellCtx) -> None:
     else:
         gate_pet = False
 
-    handler_game.act(
-        "$n steps through a gate and vanishes.", ch, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n steps through a gate and vanishes.", ch, None, None, merc.TO_ROOM)
     ch.send("You step through a gate and vanish.\n")
-    cast("Room", ch.in_room).get(ch)  # Room: the ROOM_NO_RECALL test above read ch.in_room, which raises AttributeError for None
+    cast("Room", ch.in_room).get(
+        ch
+    )  # Room: the ROOM_NO_RECALL test above read ch.in_room, which raises AttributeError for None
     victim.in_room.put(ch)
 
     handler_game.act("$n has arrived through a gate.", ch, None, None, merc.TO_ROOM)
@@ -72,13 +70,11 @@ def spell_gate(ctx: api.SpellCtx) -> None:
 
     if gate_pet:
         pet = instance.characters[cast("int", ch.pet)]  # int: gate_pet is True only when ch.pet is set (the test above)
-        handler_game.act(
-            "$n steps through a gate and vanishes.", pet, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n steps through a gate and vanishes.", pet, None, None, merc.TO_ROOM)
         pet.send("You step through a gate and vanish.\n")
-        cast("Room", pet.in_room).get(pet)  # Room: gate_pet holds, so the pet was in ch's room, which the ROOM_NO_RECALL test above read (it raises AttributeError for None)
+        cast("Room", pet.in_room).get(
+            pet
+        )  # Room: gate_pet holds, so the pet was in ch's room, which the ROOM_NO_RECALL test above read (it raises AttributeError for None)
         cast("Room", ch.in_room).put(pet)  # Room: victim.in_room.put(ch) above put ch in a room
-        handler_game.act(
-            "$n has arrived through a gate.", pet, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n has arrived through a gate.", pet, None, None, merc.TO_ROOM)
         pet.do_look("auto")

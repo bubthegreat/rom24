@@ -12,16 +12,12 @@ LIBRARY_NAME = os.path.basename(os.path.dirname(__file__))
 # Formats for logging
 LOGGING_DATE_FORMAT = "%m/%d/%Y %I:%M:%S %p"
 NORMAL_LOGGING_FORMAT = "%(asctime)s %(levelname)-8s [%(name)s] %(message)s"
-VERBOSE_LOGGING_FORMAT = (
-    "%(asctime)s %(levelname)-8s [%(name)s.%(funcName)s:%(lineno)d] %(message)s"
-)
+VERBOSE_LOGGING_FORMAT = "%(asctime)s %(levelname)-8s [%(name)s.%(funcName)s:%(lineno)d] %(message)s"
 
 # Configurable logging settings
 LOGGING_LEVEL = os.environ.get(f"{LIBRARY_NAME.upper()}_LOGGING_LEVEL", logging.DEBUG)
 LOG_ALL_THE_THINGS = os.environ.get(f"{LIBRARY_NAME.upper()}_LOG_ALL_THE_THINGS")
-LOGGING_FORMATTER = os.environ.get(
-    f"{LIBRARY_NAME.upper()}_LOGGING_VERBOSITY", "verbose"
-)
+LOGGING_FORMATTER = os.environ.get(f"{LIBRARY_NAME.upper()}_LOGGING_VERBOSITY", "verbose")
 
 
 ERROR_FILENAME = "error.log"
@@ -100,18 +96,14 @@ LOGGING_CONFIG = {
 if LOG_ALL_THE_THINGS:
     # This will log everything from all libraries (altering the root logger).  Use when
     # troubleshooting third party libraries rather than your own.
-    LOGGING_CONFIG["loggers"] = {
-        "": {"handlers": ["console", "info", "error"], "level": 0}
-    }
+    LOGGING_CONFIG["loggers"] = {"": {"handlers": ["console", "info", "error"], "level": 0}}
 
 
 # Configure the logging, and then log a message after import of the library.
 logging.config.dictConfig(LOGGING_CONFIG)
 LOGGER = logging.getLogger(LIBRARY_NAME)
 if LOG_ALL_THE_THINGS:
-    LOGGER.warning(
-        "Warning!  You've enabled logging at the root logger level.  This may result in a lot of logging!"
-    )
+    LOGGER.warning("Warning!  You've enabled logging at the root logger level.  This may result in a lot of logging!")
 LOGGER.info("Loaded %s library with %s log level.", LIBRARY_NAME, LOGGING_LEVEL)
 LOGGER.info("Using %s log formatter.", LOGGING_FORMATTER)
 

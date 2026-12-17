@@ -14,6 +14,7 @@ Phase 2 surface takes. The text each player sees must not change.
 
 These tests read the bytes a real TelnetClient would put on the wire.
 """
+
 import time
 from types import SimpleNamespace
 

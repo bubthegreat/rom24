@@ -1,4 +1,5 @@
 """The engine's lookup tables. They start empty and are filled at boot from the packs' JSON files."""
+
 from __future__ import annotations
 
 import logging
@@ -15,6 +16,7 @@ logger = logging.getLogger(__name__)
 
 class clan_type(Row):
     """One clan: its name, who-list name, hall room and whether it is independent."""
+
     name: str
     who_name: str
     hall: int  # the clan hall's room vnum
@@ -26,6 +28,7 @@ clan_table: OrderedDict[str, clan_type] = OrderedDict()
 
 class position_type(Row):
     """One position: its full name and short name."""
+
     name: str
     short_name: str
 

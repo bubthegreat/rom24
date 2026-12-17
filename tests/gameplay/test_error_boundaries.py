@@ -1,4 +1,5 @@
 """Error boundaries in the live loop: one failure must not hurt anyone else."""
+
 from types import MethodType
 
 import pytest
@@ -54,9 +55,7 @@ def temp_commands(booted_world):
             delattr(living.Living, "do_" + name)
 
 
-def test_raising_command_apologizes_reports_and_spares_other_players(
-    temp_commands, discord, monkeypatch
-):
+def test_raising_command_apologizes_reports_and_spares_other_players(temp_commands, discord, monkeypatch):
     boomer = make_pc(name="Boomer")
     pinger = make_pc(name="Pinger")
     d1 = _LiveDesc(boomer, "xboomx now")
@@ -112,8 +111,6 @@ def test_check_breaker_does_nothing_when_healthy(monkeypatch):
     assert comm.shutdown_reason is None
 
 
-
-
 @pytest.fixture
 def one_pulse(monkeypatch):
     """Arrange for update_handler to run exactly one pulse with npc + violence due."""
@@ -160,9 +157,7 @@ def test_raising_spec_fun_does_not_stop_other_mobs(booted_world, discord, monkey
         mob.spec_fun = fn.__name__
         mob.act |= ActFlag.UPDATE_ALWAYS
     # Only these two mobs tick, in this order: broken first.
-    monkeypatch.setattr(
-        instance, "characters", {broken.instance_id: broken, healthy.instance_id: healthy}
-    )
+    monkeypatch.setattr(instance, "characters", {broken.instance_id: broken, healthy.instance_id: healthy})
 
     update.npc_update()
 
@@ -399,9 +394,7 @@ def test_wound_message_does_not_re_roll_can_see(discord, monkeypatch, booted_wor
 
     assert discord.drain() == []
     out = "".join(body.captured)
-    assert "someone" not in out.lower(), (
-        "wound message re-ran can_see and fell back to 'someone': %r" % out
-    )
+    assert "someone" not in out.lower(), "wound message re-ran can_see and fell back to 'someone': %r" % out
     assert "woundtarget" in out.lower(), out
 
 

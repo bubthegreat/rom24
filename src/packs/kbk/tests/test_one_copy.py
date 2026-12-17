@@ -5,6 +5,7 @@ drift: one is mended and the other stays wrong. A helper that more than one
 file needs goes in lib/, where its subject is, and is reached with
 ``api.pack_module``. This test only reads the files; it needs no game.
 """
+
 import ast
 import pathlib
 from collections import defaultdict
@@ -71,6 +72,8 @@ def test_no_two_functions_have_one_body():
 def test_a_copy_with_other_names_is_found(tmp_path):
     rule = "def {0}({1}, limit):\n    '''{0}.'''\n    for {2} in {1}.people[:]:\n        if {2}.level > limit:\n            {2}.send('No.')\n"
     (tmp_path / "one.py").write_text(rule.format("refuse", "room", "ch"))
-    (tmp_path / "two.py").write_text(rule.format("_turn_away", "here", "vch") + "\n\ndef _state():\n    return pack_module('x')\n")
+    (tmp_path / "two.py").write_text(
+        rule.format("_turn_away", "here", "vch") + "\n\ndef _state():\n    return pack_module('x')\n"
+    )
     (tmp_path / "three.py").write_text("def _state():\n    return pack_module('x')\n")
     assert copies(tmp_path) == [["one.py:1 refuse", "two.py:1 _turn_away"]]

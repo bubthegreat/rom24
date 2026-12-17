@@ -71,7 +71,6 @@ def do_practice(ctx: api.CommandCtx) -> None:
                 or ch.guild.rating_of(skill) == 0  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             )
         ):
-
             ch.send("You can't practice that.\n")
             return
         adept = 100 if ch.is_npc() else ch.guild.skill_adept  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
@@ -80,20 +79,17 @@ def do_practice(ctx: api.CommandCtx) -> None:
             ch.send("You are already learned at %s.\n" % skill.name)
         else:
             ch.practice -= 1
-            ch.learned[skill.name] += (
-                game_utils.c_div(const.int_app[ch.stat(merc.STAT_INT)].learn, ch.guild.rating_of(skill))  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            ch.learned[skill.name] += game_utils.c_div(
+                const.int_app[ch.stat(merc.STAT_INT)].learn,
+                ch.guild.rating_of(skill),  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             )
             if ch.learned[skill.name] < adept:
                 handler_game.act("You practice $T.", ch, None, skill.name, merc.TO_CHAR)
                 handler_game.act("$n practices $T.", ch, None, skill.name, merc.TO_ROOM)
             else:
                 ch.learned[skill.name] = adept
-                handler_game.act(
-                    "You are now learned at $T.", ch, None, skill.name, merc.TO_CHAR
-                )
-                handler_game.act(
-                    "$n is now learned at $T.", ch, None, skill.name, merc.TO_ROOM
-                )
+                handler_game.act("You are now learned at $T.", ch, None, skill.name, merc.TO_CHAR)
+                handler_game.act("$n is now learned at $T.", ch, None, skill.name, merc.TO_ROOM)
     return
 
 

@@ -4,6 +4,7 @@ lockstep sweeps found in the port's spells and skills.
 Each test fails on the port code before its fix, for the reason its
 docstring gives, and cites the stock line.
 """
+
 import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 

@@ -105,9 +105,7 @@ def test_the_server_poll_serves_a_client_at_or_above_1024(monkeypatch):
     server = None
     try:
         # The listener first, so it keeps a low descriptor.
-        server = mb.TelnetServer(
-            port=0, address="127.0.0.1", on_disconnect=disconnected.append, timeout=0.01
-        )
+        server = mb.TelnetServer(port=0, address="127.0.0.1", on_disconnect=disconnected.append, timeout=0.01)
         port = server.server_socket.getsockname()[1]
         while True:
             a, b = socket.socketpair()

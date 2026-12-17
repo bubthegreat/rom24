@@ -24,7 +24,9 @@ def do_replay(ctx: api.CommandCtx) -> None:
     if not cast("Pc", ch).buffer.string:  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         ch.send("You have no tells to replay.\n")
         return
-    comm.page_to_char(cast("Pc", ch).buffer.string, ch)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+    comm.page_to_char(
+        cast("Pc", ch).buffer.string, ch
+    )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     cast("Pc", ch).buffer.clear()  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
 
 

@@ -46,9 +46,7 @@ def _overflows(caplog):
     """The stock bug() lines add_buf logged (recycle.c 611), as
     (level, message)."""
     return [
-        (r.levelno, r.getMessage())
-        for r in caplog.records
-        if r.getMessage().startswith("buffer overflow past size")
+        (r.levelno, r.getMessage()) for r in caplog.records if r.getMessage().startswith("buffer overflow past size")
     ]
 
 
@@ -284,7 +282,7 @@ def test_look_in_a_huge_container_is_cut_between_stocks_pieces(wire, discord, ca
     out = _line(d, "look in bag")
     header = "A bag holds:\r\n"
     assert out.startswith(header)
-    assert out[len(header):] == _stock_cut(pieces)
+    assert out[len(header) :] == _stock_cut(pieces)
     # 153 whole lines (107 each, 16371), then 16376 with the next column;
     # the next text would reach 16477.
     assert out.endswith("t\r\n     ")

@@ -212,9 +212,7 @@ def main(argv: list[str] | None = None) -> int:
     """Command line. `dirty` prints the given files that fail the strict profile. `check` prints each problem with the
     legacy list and gives 1 if there are any.
     """
-    parser = argparse.ArgumentParser(
-        prog="python -m tools.typing_ratchet", description="The strict typing gate."
-    )
+    parser = argparse.ArgumentParser(prog="python -m tools.typing_ratchet", description="The strict typing gate.")
     commands = parser.add_subparsers(dest="command", required=True)
     dirty = commands.add_parser("dirty", help="print each given file that fails the strict profile")
     dirty.add_argument("paths", nargs="*", help="repo-relative .py files")

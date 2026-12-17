@@ -33,8 +33,15 @@ SEQUESTERED = (200, 201, 202)  # KBK tracerah.c 2124: the demons' vnums
 
 
 @api.spell(
-    "true sight", skill_level={}, rating={}, target=merc.TAR_CHAR_SELF, min_pos=merc.POS_FIGHTING, slot=0,
-    min_mana=50, beats=24, msg_off="Your true vision fades.",
+    "true sight",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_SELF,
+    min_pos=merc.POS_FIGHTING,
+    slot=0,
+    min_mana=50,
+    beats=24,
+    msg_off="Your true vision fades.",
 )
 def spell_true_sight(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_true_sight 1190-1218."""
@@ -50,16 +57,27 @@ def spell_true_sight(ctx: api.SpellCtx) -> None:
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
     ch.affect_add(
         handler.init_affect(
-            "true sight", level, ch.level // 2, bitvector=AffectFlag.DETECT_INVIS | AffectFlag.DETECT_MAGIC,
-            aftype=state.AFT_POWER, msg="grants the ability to detect the magical and the invisible",
+            "true sight",
+            level,
+            ch.level // 2,
+            bitvector=AffectFlag.DETECT_INVIS | AffectFlag.DETECT_MAGIC,
+            aftype=state.AFT_POWER,
+            msg="grants the ability to detect the magical and the invisible",
         )
     )
     ch.send("Your vision sharpens!\n")
 
 
 @api.spell(
-    "resistance", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_FIGHTING, slot=0,
-    min_mana=60, beats=12, msg_off="You feel less resistant as your skin softens.",
+    "resistance",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_FIGHTING,
+    slot=0,
+    min_mana=60,
+    beats=12,
+    msg_off="You feel less resistant as your skin softens.",
 )
 def spell_resistance(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_resistance 1220-1243: 20% less damage, as armor."""
@@ -74,8 +92,12 @@ def spell_resistance(ctx: api.SpellCtx) -> None:
         return
     ch.affect_add(
         handler.init_affect(
-            "resistance", level, ch.level // 3, location=merc.APPLY_AC,
-            modifier=int(20 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE), aftype=state.AFT_POWER,
+            "resistance",
+            level,
+            ch.level // 3,
+            location=merc.APPLY_AC,
+            modifier=int(20 * AC_PER_ONE_PERCENT_DECREASE_DAMAGE),
+            aftype=state.AFT_POWER,
         )
     )
     ch.send("You build up an intense mental resolve and prepare for coming battles.\n")
@@ -85,8 +107,15 @@ def spell_resistance(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "charge weapon", skill_level={}, rating={}, target=merc.TAR_OBJ_INV, min_pos=merc.POS_STANDING, slot=0,
-    min_mana=85, beats=12, msg_obj="The electricity around $p fades.",
+    "charge weapon",
+    skill_level={},
+    rating={},
+    target=merc.TAR_OBJ_INV,
+    min_pos=merc.POS_STANDING,
+    slot=0,
+    min_mana=85,
+    beats=12,
+    msg_obj="The electricity around $p fades.",
 )
 def spell_charge_weapon(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_charge_weapon 1700-1734: a weapon that cuts,
@@ -114,8 +143,13 @@ def spell_charge_weapon(ctx: api.SpellCtx) -> None:
         ch.send("You can't charge that weapon.\n")
         return
     af = handler.init_affect(
-        sn, ch.level, game_utils.number_range(8, 16), modifier=handler.attack_lookup("shockingbite") or handler.attack_lookup("shbite"),
-        bitvector=WeaponFlag.SHOCKING, where=helpers.TO_WPN_V3, owner=state.original_name(ch),
+        sn,
+        ch.level,
+        game_utils.number_range(8, 16),
+        modifier=handler.attack_lookup("shockingbite") or handler.attack_lookup("shbite"),
+        bitvector=WeaponFlag.SHOCKING,
+        where=helpers.TO_WPN_V3,
+        owner=state.original_name(ch),
         msg="electrically charges your weapon",
     )
     obj.affect_add(af)
@@ -128,19 +162,56 @@ def spell_charge_weapon(ctx: api.SpellCtx) -> None:
 # KBK tracerah.c 1804-1815, by the names skill_lookup finds ("blind" is
 # blindness, "chill" chill touch). "resist cold" is there twice, as in KBK.
 OFFENSIVE = (
-    "blindness", "curse", "faerie fire", "fire and ice", "icelance", "forget", "power word kill", "energy drain",
-    "chill touch", "hydrolic ram", "mental knife", "wither", "rot", "deafen", "spire of flames",
+    "blindness",
+    "curse",
+    "faerie fire",
+    "fire and ice",
+    "icelance",
+    "forget",
+    "power word kill",
+    "energy drain",
+    "chill touch",
+    "hydrolic ram",
+    "mental knife",
+    "wither",
+    "rot",
+    "deafen",
+    "spire of flames",
 )
 DEFENSIVE = (
-    "rejuvenate", "resist weapon", "haste", "enlarge", "reduce", "shield", "armor", "cure critical", "stone skin",
-    "detect invis", "resist acid", "resist cold", "resist cold", "resist mental", "resist negative", "fly", "aura",
-    "shield", "static charge", "summon earth elemental",
+    "rejuvenate",
+    "resist weapon",
+    "haste",
+    "enlarge",
+    "reduce",
+    "shield",
+    "armor",
+    "cure critical",
+    "stone skin",
+    "detect invis",
+    "resist acid",
+    "resist cold",
+    "resist cold",
+    "resist mental",
+    "resist negative",
+    "fly",
+    "aura",
+    "shield",
+    "static charge",
+    "summon earth elemental",
 )
 
 
 @api.spell(
-    "chromatic fire", skill_level={}, rating={}, target=merc.TAR_CHAR_OFFENSIVE, min_pos=merc.POS_FIGHTING, slot=0,
-    min_mana=50, beats=12, msg_off="You are no longer engulfed in the chromatic fire.",
+    "chromatic fire",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_FIGHTING,
+    slot=0,
+    min_mana=50,
+    beats=12,
+    msg_off="You are no longer engulfed in the chromatic fire.",
 )
 def spell_chromatic_fire(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_chromatic_fire_new 1797-1863: a fire of many
@@ -154,14 +225,22 @@ def spell_chromatic_fire(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("Nothing happens.\n")
         return
-    handler_game.act("A fiery mass appears at your bidding and flies a zig-zag course to $N.", ch, None, victim, merc.TO_CHAR)
+    handler_game.act(
+        "A fiery mass appears at your bidding and flies a zig-zag course to $N.", ch, None, victim, merc.TO_CHAR
+    )
     handler_game.act(
         "A large ball of strange flame appears in front of $n and flies around before striking you!",
-        ch, None, victim, merc.TO_VICT,
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
     )
     handler_game.act(
         "A fiery mass appears at $n's bidding and flies around the room, nearly hitting you, before striking $N.",
-        ch, None, victim, merc.TO_NOTVICT,
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
     )
     if victim is ch:
         spell = DEFENSIVE[game_utils.number_range(0, 19)]
@@ -172,7 +251,11 @@ def spell_chromatic_fire(ctx: api.SpellCtx) -> None:
     if game_utils.number_range(1, 4) == 1 and not ch.is_affected("chromatic fire"):
         ch.affect_add(
             handler.init_affect(
-                sn, ch.level, ch.level // 15, aftype=state.AFT_POWER, msg="prevents further usage of chromatic fire",
+                sn,
+                ch.level,
+                ch.level // 15,
+                aftype=state.AFT_POWER,
+                msg="prevents further usage of chromatic fire",
             )
         )
         ch.send("You are engulfed in the chromatic fire.\n")
@@ -203,15 +286,32 @@ def blizzard_update(room: Room, raf: handler_game.AFFECT_DATA) -> None:
         if victim.check_immune(merc.DAM_COLD) == merc.IS_IMMUNE:
             continue
         kbk_fight.damage_newer(
-            owner, victim, dam, merc.TYPE_UNDEFINED, merc.DAM_COLD, True, kbk_fight.HIT_UNBLOCKABLE,
-            kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "The extreme cold", kbk_fight.PLURAL,
-            kbk_fight.DAM_NOT_POSSESSIVE, None, False,
+            owner,
+            victim,
+            dam,
+            merc.TYPE_UNDEFINED,
+            merc.DAM_COLD,
+            True,
+            kbk_fight.HIT_UNBLOCKABLE,
+            kbk_fight.HIT_NOADD,
+            kbk_fight.HIT_NOMULT,
+            "The extreme cold",
+            kbk_fight.PLURAL,
+            kbk_fight.DAM_NOT_POSSESSIVE,
+            None,
+            False,
         )
 
 
 @api.spell(
-    "blizzard", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=1001,
-    min_mana=200, beats=48,
+    "blizzard",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=1001,
+    min_mana=200,
+    beats=48,
 )
 def spell_blizzard(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_blizzard 2059-2099: a blizzard on the room, for
@@ -233,15 +333,23 @@ def spell_blizzard(ctx: api.SpellCtx) -> None:
     ch.affect_add(handler.init_affect(sn, level, level // 5, aftype=state.AFT_INVIS, owner=owner))
     raffects.affect_to_room(ch.in_room, raffects.new_affect(sn, level, level // 5, aftype=state.AFT_SPELL, owner=owner))
     ch.send("You intone a word of magic, and with that create a fierce blizzard!\n")
-    handler_game.act("$n intones a word of magic, and with that creates a fierce blizzard!", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n intones a word of magic, and with that creates a fierce blizzard!", ch, None, None, merc.TO_ROOM
+    )
 
 
 # --- sequester demon, sigil of pain ------------------------------------------------------------
 
 
 @api.spell(
-    "sequester demon", skill_level={}, rating={}, target=merc.TAR_CHAR_OFFENSIVE, min_pos=merc.POS_STANDING, slot=0,
-    min_mana=350, beats=24,
+    "sequester demon",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=0,
+    min_mana=350,
+    beats=24,
 )
 def spell_sequester_demon(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_sequester_demon 2101-2139: a demon of the night
@@ -277,8 +385,15 @@ def spell_sequester_demon(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "sigil of pain", skill_level={}, rating={}, target=merc.TAR_CHAR_OFFENSIVE, min_pos=merc.POS_FIGHTING, slot=0,
-    min_mana=200, beats=24, msg_off="The terrible sigil ends.",
+    "sigil of pain",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_FIGHTING,
+    slot=0,
+    min_mana=200,
+    beats=24,
+    msg_off="The terrible sigil ends.",
 )
 def spell_sigil_of_pain(ctx: api.SpellCtx) -> None:
     """KBK tracerah.c spell_sigil_pain 2141-2183: negative damage, and one
@@ -298,19 +413,33 @@ def spell_sigil_of_pain(ctx: api.SpellCtx) -> None:
     if anathema:
         dam = fight_lib.times(dam, 1.5)
     fight_lib.damage_new(
-        ch, victim, dam, nsn, merc.DAM_NEGATIVE, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
-        fight_lib.HIT_NOMULT, "sigil of pain",
+        ch,
+        victim,
+        dam,
+        nsn,
+        merc.DAM_NEGATIVE,
+        True,
+        fight_lib.HIT_UNBLOCKABLE,
+        fight_lib.HIT_NOADD,
+        fight_lib.HIT_NOMULT,
+        "sigil of pain",
     )
     if victim.instance_id not in instance.characters:
         return  # KBK goes on with a freed mob; here it is gone
     if not victim.is_affected("sigil of pain") and game_utils.number_range(1, 4) == 1:
         af = handler.init_affect(
-            sn, level * 2 if anathema else level, level // 2 if anathema else level // 6, location=state.APPLY_DAM_MOD,
-            modifier=60 if anathema else 40, aftype=state.AFT_POWER,
+            sn,
+            level * 2 if anathema else level,
+            level // 2 if anathema else level // 6,
+            location=state.APPLY_DAM_MOD,
+            modifier=60 if anathema else 40,
+            aftype=state.AFT_POWER,
         )
         victim.affect_add(af)
         af.location = merc.APPLY_DAMROLL
         af.modifier = -25 if anathema else -10
         victim.affect_add(af)
-        handler_game.act("You begin to feel weak and frail as $n's sigil claims your flesh!", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "You begin to feel weak and frail as $n's sigil claims your flesh!", ch, None, victim, merc.TO_VICT
+        )
         handler_game.act("$N looks weak and frail.", ch, None, victim, merc.TO_NOTVICT)

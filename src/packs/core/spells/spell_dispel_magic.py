@@ -27,7 +27,9 @@ def spell_dispel_magic(ctx: api.SpellCtx) -> None:
     A success needs the spell and the level to beat the target's save. Sanctuary is checked too."""
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     # modified for enhanced use */
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
         victim.send("You feel a brief tingling sensation.\n")

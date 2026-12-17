@@ -34,10 +34,7 @@ def spell_teleport(ctx: api.SpellCtx) -> None:
         or victim.in_room.room_flags & RoomFlag.NO_RECALL
         or (victim != ch and victim.imm_flags & ImmFlag.SUMMON)
         or (not ch.is_npc() and victim.fighting is not None)
-        or (
-            victim != ch
-            and (handler_magic.saves_spell(level - 5, victim, merc.DAM_OTHER))
-        )
+        or (victim != ch and (handler_magic.saves_spell(level - 5, victim, merc.DAM_OTHER)))
     ):
         ch.send("You failed.\n")
         return
@@ -50,7 +47,5 @@ def spell_teleport(ctx: api.SpellCtx) -> None:
     handler_game.act("$n vanishes!", victim, None, None, merc.TO_ROOM)
     victim.in_room.get(victim)
     random_room.put(victim)
-    handler_game.act(
-        "$n slowly fades into existence.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n slowly fades into existence.", victim, None, None, merc.TO_ROOM)
     victim.do_look("auto")

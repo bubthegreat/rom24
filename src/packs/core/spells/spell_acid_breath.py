@@ -28,15 +28,16 @@ def spell_acid_breath(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     # NPC spells.
     handler_game.act("$n spits acid at $N.", ch, None, victim, merc.TO_NOTVICT)
-    handler_game.act(
-        "$n spits a stream of corrosive acid at you.", ch, None, victim, merc.TO_VICT
-    )
+    handler_game.act("$n spits a stream of corrosive acid at you.", ch, None, victim, merc.TO_VICT)
     handler_game.act("You spit acid at $N.", ch, None, victim, merc.TO_CHAR)
 
     hpch = max(12, ch.hit)
+
     def breath() -> int:
         hp_dam = game_utils.number_range(game_utils.c_div(hpch, 11) + 1, game_utils.c_div(hpch, 6))
         dice_dam = game_utils.dice(level, 16)

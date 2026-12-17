@@ -21,22 +21,70 @@ logger = logging.getLogger(__name__)
 # KBK const.c race_table 183 and pc_race_table 437: the player races by their
 # number (cabals_helpers Restriction.races). Row 0 is "null".
 RACES = (
-    "null", "human", "dwarf", "elf", "svirfnebli", "dark-elf", "centaur", "troll", "cloud", "gnome", "draconian",
-    "ethereal", "changeling", "arial", "fire", "duergar", "storm", "lich", "angel", "wood-elf", "illithid", "vuuhu",
-    "ruugrah", "malefisti",
+    "null",
+    "human",
+    "dwarf",
+    "elf",
+    "svirfnebli",
+    "dark-elf",
+    "centaur",
+    "troll",
+    "cloud",
+    "gnome",
+    "draconian",
+    "ethereal",
+    "changeling",
+    "arial",
+    "fire",
+    "duergar",
+    "storm",
+    "lich",
+    "angel",
+    "wood-elf",
+    "illithid",
+    "vuuhu",
+    "ruugrah",
+    "malefisti",
 )
 # KBK const.c class_table 489, by number (Restriction.classes, CLASS_*).
 CLASSES = (
-    "warrior", "thief", "zealot", "paladin", "anti-paladin", "ranger", "druid", "channeler", "assassin", "necromancer",
-    "elementalist", "bard", "healer",
+    "warrior",
+    "thief",
+    "zealot",
+    "paladin",
+    "anti-paladin",
+    "ranger",
+    "druid",
+    "channeler",
+    "assassin",
+    "necromancer",
+    "elementalist",
+    "bard",
+    "healer",
 )
 
 # KBK merc.h 1870-1887: ALIGN_* and ETHOS_* are bits (G 1, N 2, E 4; L 1, N 2, C 4).
 ALIGN_NONE, ALIGN_G, ALIGN_N, ALIGN_GN, ALIGN_E, ALIGN_GE, ALIGN_NE, ALIGN_ANY = range(8)
 ETHOS_NONE, ETHOS_L, ETHOS_N, ETHOS_LN, ETHOS_C, ETHOS_LC, ETHOS_NC, ETHOS_ANY = range(8)
 # KBK comm.c 3799 get_align_restr_name and 3835 get_ethos_restr_name.
-ALIGN_NAMES = {ALIGN_ANY: "Any", ALIGN_GN: "G/N", ALIGN_NE: "N/E", ALIGN_GE: "G/E", ALIGN_G: "G", ALIGN_N: "N", ALIGN_E: "E"}
-ETHOS_NAMES = {ETHOS_ANY: "Any", ETHOS_LN: "L/N", ETHOS_NC: "N/C", ETHOS_LC: "L/C", ETHOS_L: "L", ETHOS_N: "N", ETHOS_C: "C"}
+ALIGN_NAMES = {
+    ALIGN_ANY: "Any",
+    ALIGN_GN: "G/N",
+    ALIGN_NE: "N/E",
+    ALIGN_GE: "G/E",
+    ALIGN_G: "G",
+    ALIGN_N: "N",
+    ALIGN_E: "E",
+}
+ETHOS_NAMES = {
+    ETHOS_ANY: "Any",
+    ETHOS_LN: "L/N",
+    ETHOS_NC: "N/C",
+    ETHOS_LC: "L/C",
+    ETHOS_L: "L",
+    ETHOS_N: "N",
+    ETHOS_C: "C",
+}
 
 
 class Hometown(NamedTuple):
@@ -63,9 +111,16 @@ HOMETOWNS = (
 # KBK const.c 75-87 weapon_table: (name, school vnum, skill). Both the hand to
 # hand row and the sword's teach the sword.
 WEAPONS = (
-    ("sword", 3702, "sword"), ("mace", 3700, "mace"), ("dagger", 3701, "dagger"), ("axe", 3719, "axe"),
-    ("spear", 3718, "spear"), ("flail", 3720, "flail"), ("whip", 3721, "whip"), ("polearm", 3722, "polearm"),
-    ("staff", 3718, "staff"), ("hand to hand", 3702, "sword"),
+    ("sword", 3702, "sword"),
+    ("mace", 3700, "mace"),
+    ("dagger", 3701, "dagger"),
+    ("axe", 3719, "axe"),
+    ("spear", 3718, "spear"),
+    ("flail", 3720, "flail"),
+    ("whip", 3721, "whip"),
+    ("polearm", 3722, "polearm"),
+    ("staff", 3718, "staff"),
+    ("hand to hand", 3702, "sword"),
 )
 TEMPLE_NEWBIE = 3058  # KBK merc.h 1775: where a new character starts
 
@@ -207,7 +262,10 @@ def traffic_rows(arg: str, kind: int) -> list[tuple[str, str, str, str, int, int
         query += " AND type=?"
         values.append(kind)
     with traffic_db() as db:
-        return cast("list[tuple[str, str, str, str, int, int]]", db.execute(query + " ORDER BY time ASC LIMIT 100", values).fetchall())
+        return cast(
+            "list[tuple[str, str, str, str, int, int]]",
+            db.execute(query + " ORDER BY time ASC LIMIT 100", values).fetchall(),
+        )
 
 
 def update_sitetrack(ch: Living, site: str) -> None:

@@ -29,9 +29,13 @@ def spell_mass_healing(ctx: api.SpellCtx) -> None:
     for gch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_mass_healing (magic.c 3678) reads the NULL in_room's people
         gch = instance.characters[gch_id]
         if (ch.is_npc() and gch.is_npc()) or (not ch.is_npc() and not gch.is_npc()):
-            cast("SpellFun", const.skill_table["heal"].spell_fun)(  # SpellFun: heal is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+            cast(
+                "SpellFun", const.skill_table["heal"].spell_fun
+            )(  # SpellFun: heal is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
                 "heal", level, ch, gch, merc.TARGET_CHAR
             )
-            cast("SpellFun", const.skill_table["refresh"].spell_fun)(  # SpellFun: refresh is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+            cast(
+                "SpellFun", const.skill_table["refresh"].spell_fun
+            )(  # SpellFun: refresh is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
                 "refresh", level, ch, gch, merc.TARGET_CHAR
             )

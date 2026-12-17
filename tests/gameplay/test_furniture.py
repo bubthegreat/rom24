@@ -18,6 +18,7 @@ KeyError for everyone in the room. ``update.hit_gain``/``mana_gain``/
 ``move_gain`` read ``ch.on.value[...]`` directly, which is always wrong once
 ``ch.on`` is an id.
 """
+
 # import order avoids rom24's known update<->environment circular-import quirk)
 from helpers import _room, make_pc, run, spawn_item
 

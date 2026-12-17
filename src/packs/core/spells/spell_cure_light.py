@@ -25,7 +25,9 @@ def spell_cure_light(ctx: api.SpellCtx) -> None:
     """Stock magic.c spell_cure_light: heal the target 1d8 + level / 3 hp, up to max hp."""
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     heal = game_utils.dice(1, 8) + game_utils.c_div(level, 3)
     victim.hit = min(victim.hit + heal, victim.max_hit)
     fight.update_pos(victim)

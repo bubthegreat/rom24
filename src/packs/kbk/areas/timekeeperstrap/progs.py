@@ -79,7 +79,10 @@ def rprog_entry_secret_switch(ctx: Ctx) -> None:
         )
         handler_game.act(
             "The triangular stone sinks into the wall with a click, and a distant grinding shudders up through the rock.",
-            ch, None, None, merc.TO_ROOM,
+            ch,
+            None,
+            None,
+            merc.TO_ROOM,
         )
 
 
@@ -120,10 +123,16 @@ def quaff_divers_draught(ctx: Ctx) -> bool:
     AFF_WATERBREATHING (flags/flags.py)."""
     state = api.pack_module("kbk/lib/state.py")
     ch, obj = cast("Living", ctx.actor), cast("Items", ctx.obj)
-    ch.affect_add(api.pack_module("kbk/lib/sys_handler.py").init_affect(
-        "water breathing", cast("int", obj.value[0]), 3, bitvector=api.AffectFlag.SWIM, aftype=state.AFT_SKILL,
-        msg="lets you breathe water, for a while",
-    ))
+    ch.affect_add(
+        api.pack_module("kbk/lib/sys_handler.py").init_affect(
+            "water breathing",
+            cast("int", obj.value[0]),
+            3,
+            bitvector=api.AffectFlag.SWIM,
+            aftype=state.AFT_SKILL,
+            msg="lets you breathe water, for a while",
+        )
+    )
     if ch.is_affected("drowning"):
         ch.affect_strip("drowning")
     ch.send("Your chest tightens, then eases. The next breath tastes of pondwater.\n")

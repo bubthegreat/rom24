@@ -171,7 +171,9 @@ def _quit(ch: Pc, autoq: bool) -> None:
     for wch in list(reversed(list(instance.characters.values()))):
         if wch.instance_id not in instance.characters or not wch.is_npc():
             continue
-        if cast("Npc", wch).vnum in (MOB_VNUM_DECOY, MOB_VNUM_SHADOW) and game_utils.is_name(ch.name, wch.name):  # Npc: is_npc() above
+        if cast("Npc", wch).vnum in (MOB_VNUM_DECOY, MOB_VNUM_SHADOW) and game_utils.is_name(
+            ch.name, wch.name
+        ):  # Npc: is_npc() above
             handler_game.act("$n crumbles to dust.", wch, None, None, merc.TO_ROOM)
             wch.extract(True)
     ch.packs["kbk"].quit_by_hand = not autoq  # the log of logins: LTYPE_OUT or LTYPE_AUTO
@@ -236,7 +238,11 @@ def do_heal(ctx: api.CommandCtx) -> None:
     ch = ctx.ch
     room = cast("Room", ch.in_room)  # Room: KBK reads ch->in_room
     mob = next(
-        (who for who in (instance.characters[number] for number in room.people) if who.is_npc() and who.act & api.ActFlag.HEALER),
+        (
+            who
+            for who in (instance.characters[number] for number in room.people)
+            if who.is_npc() and who.act & api.ActFlag.HEALER
+        ),
         None,
     )
     if mob is None:
@@ -281,7 +287,9 @@ def do_heal(ctx: api.CommandCtx) -> None:
         ch.send("  Mana        :  Restore mana           400 gold\n")
         ch.send(" Type heal <type> to be healed.\n")
         return
-    chosen = next(((spell, cost) for words, spell, cost in BLESSINGS if any(word.startswith(arg) for word in words)), None)
+    chosen = next(
+        ((spell, cost) for words, spell, cost in BLESSINGS if any(word.startswith(arg) for word in words)), None
+    )
     if chosen is None:
         mob.do_say("I don't offer that blessing. Type HEAL for a list of supplications.")
         return
@@ -333,7 +341,10 @@ def do_unread(ctx: api.CommandCtx) -> None:
     count = helpers.count_spool(ch, notes.NOTE_CHANGES)
     if count > 0:
         found = True
-        ch.send("\nThere %s %d change%s waiting to be read.\n" % ("are" if count > 1 else "is", count, "s" if count > 1 else ""))
+        ch.send(
+            "\nThere %s %d change%s waiting to be read.\n"
+            % ("are" if count > 1 else "is", count, "s" if count > 1 else "")
+        )
     if not found:
         ch.send("You have no unread notes.\n")
 

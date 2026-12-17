@@ -1,4 +1,5 @@
 """The ctx-style pilot commands/spells work through real registration/dispatch."""
+
 from rom24 import const, fight, instance, merc, object_creator, state_checks
 
 

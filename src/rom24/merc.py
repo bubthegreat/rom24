@@ -565,6 +565,7 @@ MAX_WEAR = 19
 
 # Weapon Types - Legacy
 
+
 # Return ascii name of an affect location.
 def affect_loc_name(location: int) -> str:
     """Stock handler.c affect_loc_name: the word for an affect's APPLY_* location, such as "hit roll".

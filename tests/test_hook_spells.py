@@ -1,6 +1,7 @@
 """What a pack may change of one spell without a copy of it: the affects it
 puts on, its damage, who may cast it at what, its numbers; and what counts as
 good and evil (rom24.hooks, the tables)."""
+
 import ast
 import json
 import pathlib
@@ -62,7 +63,9 @@ def test_the_stock_affect_of_a_spell(two):
 
 def test_a_pack_changes_adds_and_drops_a_spells_affects(pack, two):
     ch, mob = two
-    told = pack("a/one.py", """
+    told = pack(
+        "a/one.py",
+        """
 @api.hook(api.hooks.spell_affects)
 def change(ch, sn, target, paf):
     told.append((sn, target, paf.location))
@@ -72,9 +75,13 @@ def change(ch, sn, target, paf):
         more.location, more.modifier = merc.APPLY_STR, 2
         return [paf, more]
     return [] if sn == "fly" else None
-""")
+""",
+    )
     cast_at("armor", ch, ch)
-    assert [(af.location, af.modifier, af.duration) for af in ch.affected] == [(merc.APPLY_STR, 2, 3), (merc.APPLY_AC, -99, 3)]
+    assert [(af.location, af.modifier, af.duration) for af in ch.affected] == [
+        (merc.APPLY_STR, 2, 3),
+        (merc.APPLY_AC, -99, 3),
+    ]
     cast_at("fly", ch, ch)
     assert not ch.is_affected(AffectFlag.FLYING)
     cast_at("shield", ch, mob)  # None: stock's
@@ -85,16 +92,21 @@ def change(ch, sn, target, paf):
 def test_a_change_of_one_affect_does_not_reach_the_spells_next(pack, two):
     """frenzy puts on one affect three times, with another place each time."""
     ch, _mob = two
-    pack("a/one.py", """
+    pack(
+        "a/one.py",
+        """
 @api.hook(api.hooks.spell_affects)
 def change(ch, sn, target, paf):
     if paf.location == merc.APPLY_HITROLL:
         paf.duration = 99
     return [paf]
-""")
+""",
+    )
     cast_at("frenzy", ch, ch)
     assert [(af.location, af.duration) for af in ch.affected] == [
-        (merc.APPLY_AC, 16), (merc.APPLY_DAMROLL, 16), (merc.APPLY_HITROLL, 99),
+        (merc.APPLY_AC, 16),
+        (merc.APPLY_DAMROLL, 16),
+        (merc.APPLY_HITROLL, 99),
     ]
 
 
@@ -109,12 +121,15 @@ def test_a_pack_changes_a_spells_damage_before_the_save(pack, two, monkeypatch):
     monkeypatch.setattr(fight, "damage", lambda a, b, dam, *rest: blows.append(dam))
     cast_at("acid blast", ch, mob)
     assert blows == [50] and rolled == [(50, 12)]
-    told = pack("a/one.py", """
+    told = pack(
+        "a/one.py",
+        """
 @api.hook(api.hooks.spell_damage)
 def change(ch, victim, sn, level, roll):
     told.append((sn, level, victim))
     return 30 if sn == "acid blast" else roll() * 2
-""")
+""",
+    )
     cast_at("acid blast", ch, mob)
     assert blows == [50, 15] and len(rolled) == 1  # stock's dice are not thrown when the pack does not ask for them
     cast_at("flamestrike", ch, mob)
@@ -146,7 +161,9 @@ def test_every_spell_of_stock_asks():
 def test_a_pack_stops_a_spell_as_it_takes_effect(pack, two):
     ch, mob = two
     assert hooks.spell_stopped(ch, "fly", ch) is False
-    told = pack("a/one.py", """
+    told = pack(
+        "a/one.py",
+        """
 @api.hook(api.hooks.spell_stopped)
 def no(ch, sn, target):
     told.append((sn, target))
@@ -154,7 +171,8 @@ def no(ch, sn, target):
         return None
     ch.send("Too heavy.\\n")
     return True
-""")
+""",
+    )
     ch.captured.clear()
     cast_at("fly", ch, ch)
     assert "".join(ch.captured) == "Too heavy.\n" and not ch.is_affected(AffectFlag.FLYING)
@@ -235,11 +253,14 @@ def test_the_stock_sides(two):
 
 def test_a_pack_says_what_is_good(pack, two):
     ch, mob = two
-    pack("a/one.py", """
+    pack(
+        "a/one.py",
+        """
 @api.hook(api.hooks.alignment_side)
 def side(ch):
     return "good" if ch.alignment > 0 else "evil" if ch.alignment < 0 else "neutral"
-""")
+""",
+    )
     ch.alignment = 1
     assert ch.is_good() and state_checks.IS_GOOD(ch) and not ch.is_neutral()
     ch.alignment = -1

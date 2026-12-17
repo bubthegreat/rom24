@@ -35,6 +35,7 @@ boot world alone: no boot character moved, vanished, or changed its gold,
 silver or affects, and every boot object is still where it was. Area
 resets would be legitimate changes; none are due here.
 """
+
 import functools
 import sys
 
@@ -281,9 +282,7 @@ def _populate(room, ran):
     chars.append(scavenger)
     sick = spawn_mob(BASE_MOB, room, level=10)
     sick.spec_fun = None
-    sick.affect_add(
-        _af(type="plague", duration=6, bitvector=AffectFlag.PLAGUE, location=merc.APPLY_STR, modifier=-5)
-    )
+    sick.affect_add(_af(type="plague", duration=6, bitvector=AffectFlag.PLAGUE, location=merc.APPLY_STR, modifier=-5))
     chars.append(sick)
     stunned = spawn_mob(BASE_MOB, room, level=10)
     stunned.spec_fun = None
@@ -406,9 +405,7 @@ def _objects():
 
 def _object_changes(before):
     return sorted(
-        iid
-        for iid, holder in before.items()
-        if iid not in instance.items or instance.items[iid]._environment != holder
+        iid for iid, holder in before.items() if iid not in instance.items or instance.items[iid]._environment != holder
     )
 
 
@@ -470,9 +467,7 @@ def pinned_tick(monkeypatch):
     yield
 
 
-def test_update_handler_survives_200_pulses_in_a_busy_room(
-    discord, booted_world, monkeypatch, pinned_tick
-):
+def test_update_handler_survives_200_pulses_in_a_busy_room(discord, booted_world, monkeypatch, pinned_tick):
     room = _room(ROOM)
     world_before = _world()
     objects_before = _objects()

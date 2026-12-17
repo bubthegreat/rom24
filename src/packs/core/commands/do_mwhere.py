@@ -31,11 +31,19 @@ def do_mwhere(ctx: api.CommandCtx) -> None:
             if (
                 d.character
                 and d.is_connected(nanny.con_playing)
-                and cast("Living", d.character).in_room  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
-                and ch.can_see(cast("Living", d.character))  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
-                and ch.can_see_room(cast("Room", cast("Living", d.character).in_room).instance_id)  # Living: the con_playing test above; Room: the in_room test above
+                and cast(
+                    "Living", d.character
+                ).in_room  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+                and ch.can_see(
+                    cast("Living", d.character)
+                )  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+                and ch.can_see_room(
+                    cast("Room", cast("Living", d.character).in_room).instance_id
+                )  # Living: the con_playing test above; Room: the in_room test above
             ):
-                victim = cast("Living", d.character)  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+                victim = cast(
+                    "Living", d.character
+                )  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
                 count += 1
                 if d.original:
                     output.add(
@@ -51,7 +59,12 @@ def do_mwhere(ctx: api.CommandCtx) -> None:
                 else:
                     output.add(
                         "%3d) %s is in %s [[%d]]\n"
-                        % (count, victim.name, cast("Room", victim.in_room).name, cast("Room", victim.in_room).vnum)  # Room: the in_room test above
+                        % (
+                            count,
+                            victim.name,
+                            cast("Room", victim.in_room).name,
+                            cast("Room", victim.in_room).vnum,
+                        )  # Room: the in_room test above
                     )
         comm.page_to_char(output.string, ch)
         return
@@ -69,7 +82,9 @@ def do_mwhere(ctx: api.CommandCtx) -> None:
                 "%3d) [[%5d]] %s [[%5d]] %s\n"
                 % (
                     count,
-                    0 if not victim.is_npc() else cast("Npc", victim).vnum,  # Npc: is_npc() on the line (see Living.is_npc)
+                    0
+                    if not victim.is_npc()
+                    else cast("Npc", victim).vnum,  # Npc: is_npc() on the line (see Living.is_npc)
                     terminal.as_typed("%-28s" % (victim.short_descr if victim.is_npc() else victim.name)),
                     victim.in_room.vnum,
                     victim.in_room.name,

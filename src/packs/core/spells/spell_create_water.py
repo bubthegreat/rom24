@@ -40,7 +40,10 @@ def spell_create_water(ctx: api.SpellCtx) -> None:
 
     water = min(
         level * (4 if handler_game.weather_info.sky >= merc.SKY_RAINING else 2),
-        cast("int", obj.value[0]) - cast("int", obj.value[1]),  # a drink container (item type tested above): value[0] is its capacity, value[1] its amount, numbers
+        cast("int", obj.value[0])
+        - cast(
+            "int", obj.value[1]
+        ),  # a drink container (item type tested above): value[0] is its capacity, value[1] its amount, numbers
     )
 
     if water > 0:

@@ -1,5 +1,6 @@
 """The world's plain data classes: an area, an extra description, an exit, a shop, and a character's creation menu
 state (Gen)."""
+
 from __future__ import annotations
 
 import copy
@@ -10,7 +11,6 @@ from rom24 import environment, instance, sections, type_bypass
 from rom24.flags import ExitFlag
 
 if TYPE_CHECKING:
-
     from rom24.living import Living
 
 logger = logging.getLogger(__name__)
@@ -21,6 +21,7 @@ __author__ = "syn"
 class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
     """A loaded area: its name, file, credits, age and vnum range, its resets, and the players in it.
     It is an instance that is registered by id (instance.areas)."""
+
     template_count = 0
     instance_count = 0
     index: int
@@ -116,15 +117,9 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
                     self.age = 0
                 self.player_chars += [player_char.instance_id]  # ty: ignore[unsupported-operator] a player in a room is registered, with an id; a None id would be listed, as before
             else:
-                raise ValueError(
-                    "Player Character already in player_chars list! %d"
-                    % player_char.instance_id
-                )
+                raise ValueError("Player Character already in player_chars list! %d" % player_char.instance_id)
         else:
-            raise KeyError(
-                "Entity not a player character, or is an NPC on area addition! %r"
-                % type(player_char)
-            )
+            raise KeyError("Entity not a player character, or is an NPC on area addition! %r" % type(player_char))
 
     def remove_pc(self, player_char: Living) -> None:
         """Note that player ``player_char`` left the area. Raises ValueError if it was not there, and KeyError if
@@ -133,15 +128,9 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
             if player_char.instance_id in self.player_chars:
                 self.player_chars.remove(player_char.instance_id)
             else:
-                raise ValueError(
-                    "Player Character not in player_chars list! %d"
-                    % player_char.instance_id
-                )
+                raise ValueError("Player Character not in player_chars list! %d" % player_char.instance_id)
         else:
-            raise KeyError(
-                "Entity not a player character, or is an NPC on area removal! %r"
-                % type(player_char)
-            )
+            raise KeyError("Entity not a player character, or is an NPC on area removal! %r" % type(player_char))
 
     def instance_setup(self) -> None:
         """Register the area by its id in instance.global_instances, instance.areas and instances_by_area (by
@@ -163,6 +152,7 @@ class Area(instance.Instancer, type_bypass.ObjectType, environment.Environment):
 
 class ExtraDescrData:
     """An extra description of a room or item: the keywords that show it, and its text."""
+
     keyword: str
     description: str
 
@@ -179,6 +169,7 @@ class Exit:
     """An exit of a room: its door flags, key, keywords and description, and the room it leads to (vnum and
     instance id).
     Made from a template, it finds its room by vnum, and is marked broken if there is none."""
+
     to_room_vnum: int | None
     to_room: int | None  # the room's instance id
     exit_info: ExitFlag
@@ -197,11 +188,7 @@ class Exit:
         self.is_broken = False
         if template:
             [setattr(self, k, copy.deepcopy(v)) for k, v in template.__dict__.items()]
-            if (
-                self.to_room_vnum != -1
-                and not None
-                and self.to_room_vnum in instance.instances_by_room
-            ):
+            if self.to_room_vnum != -1 and not None and self.to_room_vnum in instance.instances_by_room:
                 self.to_room = instance.instances_by_room[self.to_room_vnum][0]
             elif self.to_room_vnum not in instance.instances_by_room:
                 self.is_broken = True
@@ -248,6 +235,7 @@ class Reset:
 class Shop:
     """A shop's row: its keeper's vnum, the item types it buys, its buy and sell profit, and its opening and
     closing hours."""
+
     keeper: int  # the keeper's vnum
     buy_type: dict[int, int]  # the item-type codes it buys (merc.py)
     profit_buy: int
@@ -271,6 +259,7 @@ class Shop:
 
 class Gen:
     """A new character's skill and group choices while customizing at creation: those chosen and the points spent."""
+
     valid: bool
     skill_chosen: dict[str, bool]  # by skill name
     group_chosen: dict[str, bool]  # by group name

@@ -1,4 +1,5 @@
 """The command table (stock interp.c): the commands a character may type, and how they are registered and found."""
+
 from __future__ import annotations
 
 import logging
@@ -26,6 +27,7 @@ if TYPE_CHECKING:
             """Run the command for ``ch``, with the rest of the typed line as ``argument``."""
             ...
 
+
 logger = logging.getLogger(__name__)
 
 
@@ -33,6 +35,7 @@ class cmd_type:
     """One row of cmd_table: the command's name and function, the lowest position and level that may run it,
     how it is logged, whether `commands` lists it, an argument it always gets, and which command it stands
     before."""
+
     name: str
     do_fun: DoFun
     position: int  # the lowest position that may run it (POS_*)

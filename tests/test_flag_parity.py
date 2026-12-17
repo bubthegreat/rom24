@@ -14,19 +14,44 @@ MERC_H = pathlib.Path(__file__).parents[1] / ".superpowers/ref/rom24b6/src/merc.
 pytestmark = pytest.mark.skipif(not MERC_H.exists(), reason="no stock source")
 
 PREFIXES = {
-    "ACT_": flags.ActFlag, "PLR_": flags.PlrFlag, "AFF_": flags.AffectFlag, "OFF_": flags.OffFlag,
-    "ASSIST_": flags.OffFlag, "IMM_": flags.ImmFlag, "RES_": flags.ImmFlag, "VULN_": flags.ImmFlag,
-    "FORM_": flags.FormFlag, "PART_": flags.PartFlag, "COMM_": flags.CommFlag, "EX_": flags.ExitFlag,
-    "WIZ_": flags.WizFlag, "ROOM_": flags.RoomFlag, "GATE_": flags.GateFlag, "CONT_": flags.ContainerFlag,
-    "STAND_": flags.FurnitureFlag, "SIT_": flags.FurnitureFlag, "REST_": flags.FurnitureFlag,
-    "SLEEP_": flags.FurnitureFlag, "PUT_": flags.FurnitureFlag, "WEAPON_": flags.WeaponFlag,
+    "ACT_": flags.ActFlag,
+    "PLR_": flags.PlrFlag,
+    "AFF_": flags.AffectFlag,
+    "OFF_": flags.OffFlag,
+    "ASSIST_": flags.OffFlag,
+    "IMM_": flags.ImmFlag,
+    "RES_": flags.ImmFlag,
+    "VULN_": flags.ImmFlag,
+    "FORM_": flags.FormFlag,
+    "PART_": flags.PartFlag,
+    "COMM_": flags.CommFlag,
+    "EX_": flags.ExitFlag,
+    "WIZ_": flags.WizFlag,
+    "ROOM_": flags.RoomFlag,
+    "GATE_": flags.GateFlag,
+    "CONT_": flags.ContainerFlag,
+    "STAND_": flags.FurnitureFlag,
+    "SIT_": flags.FurnitureFlag,
+    "REST_": flags.FurnitureFlag,
+    "SLEEP_": flags.FurnitureFlag,
+    "PUT_": flags.FurnitureFlag,
+    "WEAPON_": flags.WeaponFlag,
 }
 # merc.h's name where the member takes the tables.c name, or the port's own.
 RENAMED = {
-    "ACT_IS_NPC": "NPC", "ACT_IS_HEALER": "HEALER", "ACT_IS_CHANGER": "CHANGER", "PLR_IS_NPC": "NPC",
-    "PLR_CANLOOT": "CAN_LOOT", "OFF_KICK_DIRT": "DIRT_KICK", "WIZ_NEWBIE": "NEWBIES",
-    "WEAPON_TWO_HANDS": "TWO_HANDED", "ITEM_NODROP": "NO_DROP", "ITEM_NOREMOVE": "NO_REMOVE",
-    "ITEM_NOPURGE": "NO_PURGE", "ITEM_NONMETAL": "NON_METAL", "ITEM_NOLOCATE": "NO_LOCATE",
+    "ACT_IS_NPC": "NPC",
+    "ACT_IS_HEALER": "HEALER",
+    "ACT_IS_CHANGER": "CHANGER",
+    "PLR_IS_NPC": "NPC",
+    "PLR_CANLOOT": "CAN_LOOT",
+    "OFF_KICK_DIRT": "DIRT_KICK",
+    "WIZ_NEWBIE": "NEWBIES",
+    "WEAPON_TWO_HANDS": "TWO_HANDED",
+    "ITEM_NODROP": "NO_DROP",
+    "ITEM_NOREMOVE": "NO_REMOVE",
+    "ITEM_NOPURGE": "NO_PURGE",
+    "ITEM_NONMETAL": "NON_METAL",
+    "ITEM_NOLOCATE": "NO_LOCATE",
     "ITEM_NOUNCURSE": "NO_UNCURSE",
 }
 WEAR = ("ITEM_WEAR_", "ITEM_TAKE", "ITEM_WIELD", "ITEM_HOLD", "ITEM_NO_SAC")
@@ -57,8 +82,11 @@ def _stock():
 
 
 def test_every_stock_flag_has_its_member_and_bit():
-    wrong = [(family.__name__, name, bit) for family, name, bit in _stock()
-             if name not in family.__members__ or family[name] != bit]
+    wrong = [
+        (family.__name__, name, bit)
+        for family, name, bit in _stock()
+        if name not in family.__members__ or family[name] != bit
+    ]
     assert wrong == []
 
 

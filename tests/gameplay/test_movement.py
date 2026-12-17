@@ -4,6 +4,7 @@ Smoke only proves 'north' does not raise. These assert the player actually
 changes rooms, and that a closed exit stops the move instead of silently
 teleporting through it.
 """
+
 from helpers import _room, make_pc, run, spawn_mob
 
 from rom24 import game_utils, merc, settings
@@ -12,7 +13,7 @@ from rom24.flags import ExitFlag, RoomFlag
 
 def test_move_changes_room(booted_world):
     """Walking a valid exit moves the player into the target room."""
-    pc = make_pc(name="Walker", room_vnum=3001)   # Temple of Mota
+    pc = make_pc(name="Walker", room_vnum=3001)  # Temple of Mota
     before = pc.in_room.instance_id
     run(pc, "south")
     assert pc.in_room.instance_id != before, "south did not change rooms"
@@ -79,9 +80,7 @@ def test_flee_announces_in_the_room_fled_from(booted_world, discord, monkeypatch
     run(pc, "flee")
 
     assert discord.drain() == []
-    assert "has fled" in "".join(witness_old.captured).lower(), (
-        "the room fled FROM should see the flee announcement"
-    )
+    assert "has fled" in "".join(witness_old.captured).lower(), "the room fled FROM should see the flee announcement"
     assert "has fled" not in "".join(witness_new.captured).lower(), (
         "the room fled TO should not see the flee announcement"
     )
@@ -120,19 +119,13 @@ def test_goto_announces_custom_bamfout_and_bamfin_for_a_pc(booted_world, discord
     assert discord.drain() == []
     old_out = "".join(witness_old.captured)
     new_out = "".join(witness_new.captured)
-    assert "vanishes in a puff of smoke" in old_out, (
-        "custom bamfout not shown to the room left behind: %r" % old_out
-    )
+    assert "vanishes in a puff of smoke" in old_out, "custom bamfout not shown to the room left behind: %r" % old_out
     assert "swirling mist" not in old_out
-    assert "appears in a puff of smoke" in new_out, (
-        "custom bamfin not shown to the room arrived in: %r" % new_out
-    )
+    assert "appears in a puff of smoke" in new_out, "custom bamfin not shown to the room arrived in: %r" % new_out
     assert "swirling mist" not in new_out
 
 
-def test_violate_enters_a_private_room_with_custom_bamfout_and_bamfin(
-    booted_world, discord
-):
+def test_violate_enters_a_private_room_with_custom_bamfout_and_bamfin(booted_world, discord):
     """Fix round 1, item 5: do_violate.py referenced a nonexistent
     ``ch.pcdata`` (AttributeError-prone) and called ``ch.get()`` /
     ``ch.put(location)`` instead of ``location.put(ch.in_room.get(ch))``
@@ -160,9 +153,7 @@ def test_violate_enters_a_private_room_with_custom_bamfout_and_bamfin(
             "custom bamfout not shown to the room left behind: %r" % old_out
         )
         assert "swirling mist" not in old_out
-        assert "appears in a puff of smoke" in new_out, (
-            "custom bamfin not shown to the room arrived in: %r" % new_out
-        )
+        assert "appears in a puff of smoke" in new_out, "custom bamfin not shown to the room arrived in: %r" % new_out
         assert "swirling mist" not in new_out
     finally:
         target_room.room_flags &= ~RoomFlag.IMP_ONLY

@@ -28,14 +28,14 @@ def spell_change_sex(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if state_checks.is_affected(victim, sn):
         if victim == ch:
             ch.send("You've already been changed.\n")
         else:
-            handler_game.act(
-                "$N has already had $s(?) sex changed.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N has already had $s(?) sex changed.", ch, None, victim, merc.TO_CHAR)
         return
 
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
@@ -53,6 +53,4 @@ def spell_change_sex(ctx: api.SpellCtx) -> None:
     af.bitvector = 0
     ctx.put_affect(victim, af)
     victim.send("You feel different.\n")
-    handler_game.act(
-        "$n doesn't look like $mself anymore...", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n doesn't look like $mself anymore...", victim, None, None, merc.TO_ROOM)

@@ -149,18 +149,45 @@ def _caster(ch: Npc, pick: list[tuple[int, str]]) -> bool:
 
 
 CLERIC = [
-    (0, "blindness"), (3, "cause serious"), (7, "earthquake"), (9, "cause critical"), (10, "dispel evil"),
-    (12, "blindness"), (12, "change sex"), (13, "flamestrike"), (15, "harm"), (15, "harm"), (15, "harm"),
-    (15, "plague"), (16, "dispel magic"),
+    (0, "blindness"),
+    (3, "cause serious"),
+    (7, "earthquake"),
+    (9, "cause critical"),
+    (10, "dispel evil"),
+    (12, "blindness"),
+    (12, "change sex"),
+    (13, "flamestrike"),
+    (15, "harm"),
+    (15, "harm"),
+    (15, "harm"),
+    (15, "plague"),
+    (16, "dispel magic"),
 ]
 MAGE = [
-    (0, "blindness"), (3, "chill touch"), (7, "weaken"), (8, "burning hands"), (11, "colour spray"),
-    (12, "change sex"), (13, "energy drain"), (13, "earthmaw"), (15, "fire and ice"), (18, "teleport"),
-    (20, "plague"), (20, "acid blast"),
+    (0, "blindness"),
+    (3, "chill touch"),
+    (7, "weaken"),
+    (8, "burning hands"),
+    (11, "colour spray"),
+    (12, "change sex"),
+    (13, "energy drain"),
+    (13, "earthmaw"),
+    (15, "fire and ice"),
+    (18, "teleport"),
+    (20, "plague"),
+    (20, "acid blast"),
 ]
 UNDEAD = [
-    (0, "weaken"), (3, "weaken"), (6, "chill touch"), (9, "blindness"), (12, "poison"), (15, "energy drain"),
-    (18, "harm"), (21, "teleport"), (20, "plague"), (18, "harm"),
+    (0, "weaken"),
+    (3, "weaken"),
+    (6, "chill touch"),
+    (9, "blindness"),
+    (12, "poison"),
+    (15, "energy drain"),
+    (18, "harm"),
+    (21, "teleport"),
+    (20, "plague"),
+    (18, "harm"),
 ]
 
 
@@ -223,7 +250,9 @@ def spec_guard(ch: Npc) -> bool:
         return False
     ch.comm &= ~CommFlag.NOSHOUT
     extra.myell(ch, "%s is a criminal!  PROTECT THE INNOCENT!!" % victim.name)
-    state.do(ch, "ccb", "enforcer I just spotted %s at %s!" % (victim.name, cast("Room", victim.in_room).name))  # Room: one seen here is in a room
+    state.do(
+        ch, "ccb", "enforcer I just spotted %s at %s!" % (victim.name, cast("Room", victim.in_room).name)
+    )  # Room: one seen here is in a room
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return True
 
@@ -234,7 +263,11 @@ def spec_poison(ch: Npc) -> bool:
     (stock: twice its level)."""
     magic = api.pack_module("kbk/lib/magic.py")
     victim = ch.fighting
-    if ch.position != merc.POS_FIGHTING or victim is None or game_utils.number_percent() > game_utils.number_range(60, 80):
+    if (
+        ch.position != merc.POS_FIGHTING
+        or victim is None
+        or game_utils.number_percent() > game_utils.number_range(60, 80)
+    ):
         return False
     handler_game.act("You bite $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n bites $N!", ch, None, victim, merc.TO_NOTVICT)
@@ -250,13 +283,20 @@ def spec_thief(ch: Npc) -> bool:
     if ch.position != merc.POS_STANDING:
         return False
     for victim in state.people(ch.in_room):
-        if victim.is_npc() or victim.level >= merc.LEVEL_IMMORTAL or game_utils.number_bits(5) != 0 or not ch.can_see(victim):
+        if (
+            victim.is_npc()
+            or victim.level >= merc.LEVEL_IMMORTAL
+            or game_utils.number_bits(5) != 0
+            or not ch.can_see(victim)
+        ):
             continue
         if victim.is_awake() and game_utils.number_range(0, ch.level) == 0:
             handler_game.act("You discover $n's hands in your wallet!", ch, None, victim, merc.TO_VICT)
             handler_game.act("$N discovers $n's hands in $S wallet!", ch, None, victim, merc.TO_NOTVICT)
             return True
-        gold = game_utils.c_div(victim.gold * game_utils.c_umin(lambda: game_utils.number_range(1, 20), game_utils.c_div(ch.level, 2)), 100)
+        gold = game_utils.c_div(
+            victim.gold * game_utils.c_umin(lambda: game_utils.number_range(1, 20), game_utils.c_div(ch.level, 2)), 100
+        )
         gold = min(gold, ch.level * ch.level * 10)
         ch.gold += gold
         victim.gold -= gold

@@ -88,7 +88,11 @@ def spell_identify(ctx: api.SpellCtx) -> None:
     elif item.item_type == merc.ITEM_CONTAINER:
         ch.send(
             "Capacity: %d#  Maximum weight: %d#  flags: %s\n"
-            % (item.value[0], item.value[3], flags.text(flags.ContainerFlag(cast("int", item.value[1]))))  # a container (item type tested above): value[1] is its flags, a number
+            % (
+                item.value[0],
+                item.value[3],
+                flags.text(flags.ContainerFlag(cast("int", item.value[1]))),
+            )  # a container (item type tested above): value[1] is its flags, a number
         )
         if item.value[4] != 100:
             ch.send("Weight multiplier: %d%%\n" % item.value[4])
@@ -100,7 +104,9 @@ def spell_identify(ctx: api.SpellCtx) -> None:
                 % (
                     item.value[1],
                     item.value[2],
-                    game_utils.c_div((1 + cast("int", item.value[2])) * cast("int", item.value[1]), 2),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
+                    game_utils.c_div(
+                        (1 + cast("int", item.value[2])) * cast("int", item.value[1]), 2
+                    ),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
                 )
             )
         else:
@@ -109,7 +115,9 @@ def spell_identify(ctx: api.SpellCtx) -> None:
                 % (
                     item.value[1],
                     item.value[2],
-                    game_utils.c_div(cast("int", item.value[1]) + cast("int", item.value[2]), 2),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
+                    game_utils.c_div(
+                        cast("int", item.value[1]) + cast("int", item.value[2]), 2
+                    ),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
                 )
             )
         if item.weapon_flags:

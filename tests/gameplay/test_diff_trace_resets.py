@@ -14,6 +14,7 @@ it as an extra ``fuzzy`` (create_object's level, db.c 1355) or an extra
 ``range 0 4`` (the limit roll, db.c 1345) in the census_rooms_05 and
 weather sweeps.
 """
+
 import io
 from types import SimpleNamespace
 

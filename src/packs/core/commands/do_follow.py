@@ -38,14 +38,8 @@ def do_follow(ctx: api.CommandCtx) -> None:
             return
         handler_ch.stop_follower(ch)
         return
-    if (
-        not victim.is_npc()
-        and victim.act & PlrFlag.NOFOLLOW
-        and not ch.is_immortal()
-    ):
-        handler_game.act(
-            "$N doesn't seem to want any followers.\n", ch, None, victim, merc.TO_CHAR
-        )
+    if not victim.is_npc() and victim.act & PlrFlag.NOFOLLOW and not ch.is_immortal():
+        handler_game.act("$N doesn't seem to want any followers.\n", ch, None, victim, merc.TO_CHAR)
         return
     if hooks.refused(ch, "follow", victim):
         return

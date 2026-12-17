@@ -69,14 +69,18 @@ def do_skills(ctx: api.CommandCtx) -> None:
             and level >= min_lev
             and level <= max_lev
             and skill.spell_fun is None
-            and cast("Pc", ch).learned.get(sn, 0) > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+            and cast("Pc", ch).learned.get(sn, 0)
+            > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         ):
             found = True
             level = ch.guild.level_of(skill)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             if ch.level < level:
                 buf = "%-18s n/a      " % skill.name
             else:
-                buf = "%-18s %3d%%      " % (skill.name, cast("Pc", ch).learned[sn])  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+                buf = "%-18s %3d%%      " % (
+                    skill.name,
+                    cast("Pc", ch).learned[sn],
+                )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
 
             if level not in skill_list:
                 skill_list[level] = "\nLevel %2d: %s" % (level, buf)

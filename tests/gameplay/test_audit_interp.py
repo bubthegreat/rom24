@@ -9,6 +9,7 @@ docs/superpowers/audits/2026-10-09-skills_interp_comm-audit.md.
 RNG is pinned by monkeypatching game_utils.number_range where a roll
 decides the outcome.
 """
+
 import pytest
 from helpers import _room, make_pc, run, spawn_mob
 
@@ -204,9 +205,7 @@ def test_a_switched_mob_line_is_snooped_and_logged(booted_world, discord, monkey
         _gone(guard, imm)
 
 
-def test_an_unknown_command_says_huh_with_detailed_invalid_commands_off(
-    booted_world, discord, monkeypatch
-):
+def test_an_unknown_command_says_huh_with_detailed_invalid_commands_off(booted_world, discord, monkeypatch):
     """The port's DETAILED_INVALID_COMMANDS toggle (an owner decision, wave-4
     backlog). With it off, interp.c 460 "Huh?" is printed."""
     from rom24 import settings
@@ -243,11 +242,7 @@ def _stock_order(predicate):
     from rom24 import interp
 
     stock = [n for n in interp.command_order if interp.cmd_table.get(n) and predicate(interp.cmd_table[n])]
-    extra = [
-        n
-        for n, c in interp.cmd_table.items()
-        if c is not None and n not in interp.command_order and predicate(c)
-    ]
+    extra = [n for n, c in interp.cmd_table.items() if c is not None and n not in interp.command_order and predicate(c)]
     return stock + extra
 
 
@@ -304,9 +299,12 @@ def test_spells_lists_levels_in_order_with_stock_columns(booted_world, discord):
             return max(sk.min_mana, 100 // (2 + pc.level - sk.skill_level["mage"]))
 
         expected = (
-            "\nLevel  1: " + "%-18s  %3d mana  " % ("magic missile", mana("magic missile"))
-            + "\nLevel  7: " + "%-18s  %3d mana  " % ("armor", mana("armor"))
-            + "\nLevel 28: " + "%-18s n/a      " % "acid blast"
+            "\nLevel  1: "
+            + "%-18s  %3d mana  " % ("magic missile", mana("magic missile"))
+            + "\nLevel  7: "
+            + "%-18s  %3d mana  " % ("armor", mana("armor"))
+            + "\nLevel 28: "
+            + "%-18s n/a      " % "acid blast"
             + "\n"
         )
         assert run(pc, "spells all") == expected
@@ -321,9 +319,7 @@ def test_skills_lists_levels_in_order(booted_world, discord):
     try:
         out = run(pc, "skills")
         assert _levels(out) == [1, 5, 8, 13]
-        assert out.startswith(
-            "\nLevel  1: " + "%-18s %3d%%      " % ("bash", 75) + "%-18s %3d%%      " % ("parry", 40)
-        )
+        assert out.startswith("\nLevel  1: " + "%-18s %3d%%      " % ("bash", 75) + "%-18s %3d%%      " % ("parry", 40))
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -340,9 +336,7 @@ def test_skills_lists_levels_in_order(booted_world, discord):
         ("x", "Arguments must be numerical or all.\n"),
     ],
 )
-def test_spells_and_skills_read_levels_with_is_number_and_atoi(
-    booted_world, discord, command, argument, message
-):
+def test_spells_and_skills_read_levels_with_is_number_and_atoi(booted_world, discord, command, argument, message):
     """skills.c 272-310: is_number (a sign is allowed) and atoi. The port
     used str.isdigit and int(): "-5" said "Arguments must be numerical",
     and "²" (a Unicode digit) raised ValueError."""
@@ -519,7 +513,9 @@ def test_scan_takes_only_a_whole_direction_word(booted_world, discord, word):
         _gone(pc)
 
 
-@pytest.mark.parametrize("word", ["n", "north", "NORTH", "e", "east", "s", "south", "w", "west", "u", "up", "d", "down"])
+@pytest.mark.parametrize(
+    "word", ["n", "north", "NORTH", "e", "east", "s", "south", "w", "west", "u", "up", "d", "down"]
+)
 def test_scan_takes_each_direction_word(booted_world, discord, word):
     pc = make_pc(name="Scandir", room_vnum=ROOM)
     try:
@@ -619,12 +615,7 @@ def test_alias_and_unalias_work_on_the_switched_immortals_list(booted_world, dis
         mob.interpret("alias")
         mob.interpret("unalias zz")
         out = "".join(imm.captured[start:])
-        assert out == (
-            "zz is now aliased to 'say hi'.\n"
-            "Your current aliases are:\n"
-            "    zz:  say hi\n"
-            "Alias removed.\n"
-        )
+        assert out == ("zz is now aliased to 'say hi'.\nYour current aliases are:\n    zz:  say hi\nAlias removed.\n")
         assert imm.alias == {}
         assert discord.drain() == []
     finally:
@@ -933,9 +924,7 @@ def test_prompt_exits_with_no_exit_show_none(booted_world, discord):
         _gone(pc)
 
 
-def test_prompt_exits_need_a_room_behind_them_even_with_infravision(
-    booted_world, discord, monkeypatch
-):
+def test_prompt_exits_need_a_room_behind_them_even_with_infravision(booted_world, discord, monkeypatch):
     """comm.c 1363-1368: `to_room != NULL && (can_see_room || infrared)`.
     The port's `to_room and can_see_room or infrared` counted an exit to
     nowhere for a character with infravision."""
@@ -987,9 +976,7 @@ def test_prompt_for_a_switched_mob_with_no_prompt_of_its_own(booted_world, disco
         (3, 3, [(1, 3)]),
     ],
 )
-def test_every_page_has_the_same_number_of_lines(
-    booted_world, discord, descriptors, lines, page, pages
-):
+def test_every_page_has_the_same_number_of_lines(booted_world, discord, descriptors, lines, page, pages):
     """A port difference (wave 2 ruling, Task 18 fix round 1; wave-4
     backlog item 27): stock show_string's "\n\r" toggle makes every second
     page one line short. The port's text ends lines in "\n", and every
@@ -1168,11 +1155,7 @@ def logins(booted_world, monkeypatch):
     yield connect
     for d in made:
         ch = d.character
-        if (
-            d.is_connected(nanny.con_playing)
-            and ch is not None
-            and ch.instance_id in instance.characters
-        ):
+        if d.is_connected(nanny.con_playing) and ch is not None and ch.instance_id in instance.characters:
             ch.extract(True)
         comm.close_socket(d)
 
@@ -1225,9 +1208,7 @@ def _log_in(logins, name, password):
 
 
 @pytest.mark.parametrize("password", ["!secret1", "pässword"])
-def test_a_password_with_a_bang_or_a_letter_outside_ascii_still_logs_in(
-    logins, discord, monkeypatch, password
-):
+def test_a_password_with_a_bang_or_a_letter_outside_ascii_still_logs_in(logins, discord, monkeypatch, password):
     """Fix round 1 stopgap (wave-4 backlog item 33): read_from_buffer passes
     a line at a password prompt untouched. Before, "!secret1" became the
     last line (the name), and "pässword" lost its "ä", so such a password
@@ -1257,9 +1238,7 @@ def test_a_new_name_stock_refuses_is_refused(logins, discord):
 
 
 @pytest.mark.parametrize("name", ["Guard", "Rom", "Alana", "Bób"])
-def test_an_existing_pfile_with_a_name_stock_refuses_still_logs_in(
-    logins, discord, monkeypatch, name
-):
+def test_an_existing_pfile_with_a_name_stock_refuses_still_logs_in(logins, discord, monkeypatch, name):
     """Ruling (Task 18 fix round 1; wave-4 backlog item 28): a character
     made under the port's older name rules still logs in, though stock
     refuses its name at every login. The character is made with
@@ -1307,9 +1286,7 @@ def _quiet_pulses(monkeypatch):
     monkeypatch.setattr(update, "aggr_update", lambda: None)
 
 
-def test_a_lagged_players_next_line_waits_for_the_lag(
-    booted_world, discord, descriptors, monkeypatch
-):
+def test_a_lagged_players_next_line_waits_for_the_lag(booted_world, discord, descriptors, monkeypatch):
     """comm.c game_loop_unix 753-757: `if (d->character != NULL &&
     d->character->wait > 0) { --d->character->wait; continue; }` comes
     before read_from_buffer. So while a character is lagged, the line it

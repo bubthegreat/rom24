@@ -27,12 +27,8 @@ def spell_gas_breath(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    handler_game.act(
-        "$n breathes out a cloud of poisonous gas!", ch, None, None, merc.TO_ROOM
-    )
-    handler_game.act(
-        "You breath out a cloud of poisonous gas.", ch, None, None, merc.TO_CHAR
-    )
+    handler_game.act("$n breathes out a cloud of poisonous gas!", ch, None, None, merc.TO_ROOM)
+    handler_game.act("You breath out a cloud of poisonous gas.", ch, None, None, merc.TO_CHAR)
 
     hpch = max(16, ch.hit)
     # Stock number_range(hpch/15+1, 8): once hpch >= 120 the low bound (9+)
@@ -44,8 +40,9 @@ def spell_gas_breath(ctx: api.SpellCtx) -> None:
     dam = max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
     effects.poison_effect(ch.in_room, level, dam, merc.TARGET_ROOM)  # ty: ignore[invalid-argument-type] a caster in no room: poison_effect raises AttributeError on the None room, as before: stock spell_gas_breath (magic.c 4622) passes the NULL in_room to poison_effect, which reads it
 
-    for vch_id in cast("Room", ch.in_room).people:  # Room: poison_effect above read ch.in_room's items, which raises AttributeError for None
-
+    for vch_id in cast(
+        "Room", ch.in_room
+    ).people:  # Room: poison_effect above read ch.in_room's items, which raises AttributeError for None
         vch = instance.characters.get(vch_id)
         if vch is None:  # extracted by an earlier hit in this loop
             continue

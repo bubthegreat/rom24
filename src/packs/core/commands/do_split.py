@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 # 'Split' originally by Gnort, God of Chaos.
 def do_split(ctx: api.CommandCtx) -> None:
     """Stock act_comm.c do_split: share silver and gold with the group in the room.
@@ -57,15 +58,9 @@ def do_split(ctx: api.CommandCtx) -> None:
     ch.gold -= amount_gold
     ch.gold += share_gold + extra_gold
     if share_silver > 0:
-        ch.send(
-            "You split %d silver coins. Your share is %d silver.\n"
-            % (amount_silver, share_silver + extra_silver)
-        )
+        ch.send("You split %d silver coins. Your share is %d silver.\n" % (amount_silver, share_silver + extra_silver))
     if share_gold > 0:
-        ch.send(
-            "You split %d gold coins. Your share is %d gold.\n"
-            % (amount_gold, share_gold + extra_gold)
-        )
+        ch.send("You split %d gold coins. Your share is %d gold.\n" % (amount_gold, share_gold + extra_gold))
     if share_gold == 0:
         buf = "$n splits %d silver coins. Your share is %d silver." % (
             amount_silver,
@@ -77,18 +72,18 @@ def do_split(ctx: api.CommandCtx) -> None:
             share_gold,
         )
     else:
-        buf = (
-            "$n splits %d silver and %d gold coins, giving you %d silver and %d gold.\n"
-            % (amount_silver, amount_gold, share_silver, share_gold)
+        buf = "$n splits %d silver and %d gold coins, giving you %d silver and %d gold.\n" % (
+            amount_silver,
+            amount_gold,
+            share_silver,
+            share_gold,
         )
 
-    for gch_id in cast("Room", ch.in_room).people:  # Room: the members loop above read ch.in_room, which raises AttributeError for None
+    for gch_id in cast(
+        "Room", ch.in_room
+    ).people:  # Room: the members loop above read ch.in_room, which raises AttributeError for None
         gch = instance.characters[gch_id]
-        if (
-            gch != ch
-            and gch.is_same_group(ch)
-            and not gch.affected_by & AffectFlag.CHARM
-        ):
+        if gch != ch and gch.is_same_group(ch) and not gch.affected_by & AffectFlag.CHARM:
             handler_game.act(buf, ch, None, gch, merc.TO_VICT)
             gch.gold += share_gold
             gch.silver += share_silver

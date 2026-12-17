@@ -25,16 +25,16 @@ def do_purge(ctx: api.CommandCtx) -> None:
             victim = instance.characters.get(victim_id)
             if victim is None:  # extracted by an earlier purge in this loop
                 continue
-            if (
-                victim.is_npc()
-                and not victim.act & ActFlag.NOPURGE
-                and victim != ch
-            ):  # safety precaution
+            if victim.is_npc() and not victim.act & ActFlag.NOPURGE and victim != ch:  # safety precaution
                 victim.extract(True)
-        for item_id in cast("Room", ch.in_room).items:  # Room: the people loop above read ch.in_room, which raises AttributeError for None
+        for item_id in cast(
+            "Room", ch.in_room
+        ).items:  # Room: the people loop above read ch.in_room, which raises AttributeError for None
             item = instance.items[item_id]
             if not item.extra_flags & ExtraFlag.NO_PURGE:
-                cast("Room", ch.in_room).get(item)  # Room: the people loop above read ch.in_room, which raises AttributeError for None
+                cast("Room", ch.in_room).get(
+                    item
+                )  # Room: the people loop above read ch.in_room, which raises AttributeError for None
                 item.extract()
         handler_game.act("$n purges the room!", ch, None, None, merc.TO_ROOM)
         ch.send("Ok.\n")
@@ -56,7 +56,9 @@ def do_purge(ctx: api.CommandCtx) -> None:
         hooks.logged_out(cast("Pc", victim))  # Pc: the not is_npc() test above (see Living.is_npc)
         if victim.level > 1:
             cast("Pc", victim).save(logout=True, force=True)  # Pc: the not is_npc() test above (see Living.is_npc)
-        d = cast("TelnetClient | None", victim.desc)  # a character's desc is the TelnetClient it plays on (Descriptor is the part of that client a character reads; comm.page_to_char)
+        d = cast(
+            "TelnetClient | None", victim.desc
+        )  # a character's desc is the TelnetClient it plays on (Descriptor is the part of that client a character reads; comm.page_to_char)
         victim.extract(True)  # extract_char takes it out of the room itself
         if d:
             comm.close_socket(d)

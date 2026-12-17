@@ -22,8 +22,14 @@ if TYPE_CHECKING:
 
 # KBK tracerah.c no_vanish_area 703-738: the areas where one cannot vanish.
 NO_VANISH_AREAS = (
-    "shadcave.are", "knightcastle.are", "masters.are", "ragervillage.are", "entropy.are", "empire.are",
-    "sylvangrove.are", "bounty.are",
+    "shadcave.are",
+    "knightcastle.are",
+    "masters.are",
+    "ragervillage.are",
+    "entropy.are",
+    "empire.are",
+    "sylvangrove.are",
+    "bounty.are",
 )
 ROOM_NO_VANISH = 1212  # KBK assassin.c do_vanish 612: neither from nor to this room
 
@@ -107,21 +113,61 @@ def do_crescent_kick(ctx: api.CommandCtx) -> None:
         chance = int(chance / 1.4)
         obj = victim.get_eq("main_hand") or state.second_weapon(victim)
         if chance - 30 > game_utils.number_percent() and obj is not None:
-            handler_game.act("As you complete the motions of your crescent kick you aim for $N's weapon.", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("As $n completes the motions of $s crescent kick $m aims for your weapon.", ch, None, victim, merc.TO_VICT)
-            handler_game.act("As $n completes the motions of $s crescent kick $m aims for $n's weapon.", ch, None, victim, merc.TO_NOTVICT)
+            handler_game.act(
+                "As you complete the motions of your crescent kick you aim for $N's weapon.",
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
+            )
+            handler_game.act(
+                "As $n completes the motions of $s crescent kick $m aims for your weapon.",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
+            handler_game.act(
+                "As $n completes the motions of $s crescent kick $m aims for $n's weapon.",
+                ch,
+                None,
+                victim,
+                merc.TO_NOTVICT,
+            )
             if (
                 obj.extra_flags & ExtraFlag.NO_REMOVE
                 or obj.extra_flags & state.flag(ExtraFlag, "no_disarm")
                 or victim.is_affected("spiderhands")
             ):
-                handler_game.act("Your heel makes solid contact with $N's weapon, but it doesn't budge!", ch, None, victim, merc.TO_CHAR)
-                handler_game.act("$n's heel makes solid contact with your weapon, but it doesn't budge!", ch, None, victim, merc.TO_VICT)
-                handler_game.act("$n's heel makes solid contact with $N's weapon, but it doesn't budge!", ch, None, victim, merc.TO_NOTVICT)
+                handler_game.act(
+                    "Your heel makes solid contact with $N's weapon, but it doesn't budge!",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_CHAR,
+                )
+                handler_game.act(
+                    "$n's heel makes solid contact with your weapon, but it doesn't budge!",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_VICT,
+                )
+                handler_game.act(
+                    "$n's heel makes solid contact with $N's weapon, but it doesn't budge!",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_NOTVICT,
+                )
                 return
-            handler_game.act("You strike $N's weapon with your heel and send it flying!", ch, None, victim, merc.TO_CHAR)
+            handler_game.act(
+                "You strike $N's weapon with your heel and send it flying!", ch, None, victim, merc.TO_CHAR
+            )
             handler_game.act("$N strikes your weapon with $s heel and sends it flying!", ch, None, victim, merc.TO_VICT)
-            handler_game.act("$n strikes $N's weapon with $s heel and sends it flying!", ch, None, victim, merc.TO_NOTVICT)
+            handler_game.act(
+                "$n strikes $N's weapon with $s heel and sends it flying!", ch, None, victim, merc.TO_NOTVICT
+            )
             victim.get(obj)
             if obj.extra_flags & ExtraFlag.NO_DROP:
                 victim.put(obj)
@@ -164,32 +210,94 @@ def do_axe_kick(ctx: api.CommandCtx) -> None:
     if _absorbed(ch):
         chance = game_utils.c_div(chance, 2)
     if chance > game_utils.number_percent() and victim.parts & PartFlag.ARMS:
-        handler_game.act("You raise your leg high above $N's shoulder and lower it in a swift strike.", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$n raises $s leg high above your shoulder and lowers it in a swift strike.", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n raises $s leg high above $S's shoulder and lowers it in a swift strike.", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "You raise your leg high above $N's shoulder and lower it in a swift strike.",
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
+        )
+        handler_game.act(
+            "$n raises $s leg high above your shoulder and lowers it in a swift strike.", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n raises $s leg high above $S's shoulder and lowers it in a swift strike.",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         dam = _kick_damage(ch, int(_levels(ch) / 1.5))
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         fight.damage_new(
-            ch, victim, dam, "axe kick", merc.DAM_BASH, True, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT,
+            ch,
+            victim,
+            dam,
+            "axe kick",
+            merc.DAM_BASH,
+            True,
+            fight.HIT_UNBLOCKABLE,
+            fight.HIT_NOADD,
+            fight.HIT_NOMULT,
             "axe kick",
         )
         chance -= (victim.size - ch.size) * 4
         if chance > game_utils.number_percent():
             if not victim.is_affected("axe kick"):
-                handler_game.act("The sound of bones cracking echos from $N's shoulder as you shatter $S shoulder blade.", ch, None, victim, merc.TO_CHAR)
-                handler_game.act("The sound of bones cracking echos from your shoulder as $n shatters your shoulder blade.", ch, None, victim, merc.TO_VICT)
-                handler_game.act("The sound of bones cracking echos from $N's shoulder as $n shatters $S shoulder blade.", ch, None, victim, merc.TO_NOTVICT)
+                handler_game.act(
+                    "The sound of bones cracking echos from $N's shoulder as you shatter $S shoulder blade.",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_CHAR,
+                )
+                handler_game.act(
+                    "The sound of bones cracking echos from your shoulder as $n shatters your shoulder blade.",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_VICT,
+                )
+                handler_game.act(
+                    "The sound of bones cracking echos from $N's shoulder as $n shatters $S shoulder blade.",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_NOTVICT,
+                )
                 af = handler.init_affect(
-                    "axe kick", ch.level, game_utils.c_div(ch.level, 8), location=merc.APPLY_STR,
-                    modifier=-game_utils.c_div(ch.level, 6), aftype=state.AFT_MALADY,
+                    "axe kick",
+                    ch.level,
+                    game_utils.c_div(ch.level, 8),
+                    location=merc.APPLY_STR,
+                    modifier=-game_utils.c_div(ch.level, 6),
+                    aftype=state.AFT_MALADY,
                 )
                 victim.affect_add(af)
                 af.location = merc.APPLY_DEX
                 victim.affect_add(af)
             else:
-                handler_game.act("You hear the shattered bone in $N's shoulder shifting as you strike $S shoulder blade squarely again.", ch, None, victim, merc.TO_CHAR)
-                handler_game.act("You hear the shattered bone in your shoulder shifting as $n strikes your shoulder blade squarely again.", ch, None, victim, merc.TO_VICT)
-                handler_game.act("You hear the shattered bone in $N's shoulder shifting as $n strikes $S shoulder blade squarely again.", ch, None, victim, merc.TO_NOTVICT)
+                handler_game.act(
+                    "You hear the shattered bone in $N's shoulder shifting as you strike $S shoulder blade squarely again.",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_CHAR,
+                )
+                handler_game.act(
+                    "You hear the shattered bone in your shoulder shifting as $n strikes your shoulder blade squarely again.",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_VICT,
+                )
+                handler_game.act(
+                    "You hear the shattered bone in $N's shoulder shifting as $n strikes $S shoulder blade squarely again.",
+                    ch,
+                    None,
+                    victim,
+                    merc.TO_NOTVICT,
+                )
             helpers.check_follow_through(ch, victim, dam)
         state.improve(ch, "axe kick", True, 1)
     else:
@@ -222,16 +330,40 @@ def do_scissor_kick(ctx: api.CommandCtx) -> None:
     if _absorbed(ch):
         chance = game_utils.c_div(chance, 2)
     if chance > game_utils.number_percent():
-        handler_game.act("You leap towards $N in an attempt to wrap your legs around $M.", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$n leaps towards you in an attempt to wrap $s legs around you.", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n leaps towards $N in an attempt to wrap $s legs around $M.", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "You leap towards $N in an attempt to wrap your legs around $M.", ch, None, victim, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$n leaps towards you in an attempt to wrap $s legs around you.", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n leaps towards $N in an attempt to wrap $s legs around $M.", ch, None, victim, merc.TO_NOTVICT
+        )
         dam = int(25 + (chance + state.damroll(ch)) / 1.5)
         fight.damage(ch, victim, dam, "scissor kick", merc.DAM_BASH, True)
         chance -= (victim.size - ch.size) * 10
         if chance > game_utils.number_percent():
-            handler_game.act("Upon successfully enclosing $N's upper body in your legs, you bring $M to the ground!", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("Upon successfully enclosing you in $s legs, $n brings you to the ground!", ch, None, victim, merc.TO_VICT)
-            handler_game.act("Upon successfully enclosing $N in $s legs, $n brings $N to the ground!.", ch, None, victim, merc.TO_NOTVICT)
+            handler_game.act(
+                "Upon successfully enclosing $N's upper body in your legs, you bring $M to the ground!",
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
+            )
+            handler_game.act(
+                "Upon successfully enclosing you in $s legs, $n brings you to the ground!",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
+            handler_game.act(
+                "Upon successfully enclosing $N in $s legs, $n brings $N to the ground!.",
+                ch,
+                None,
+                victim,
+                merc.TO_NOTVICT,
+            )
             state.add_wait_state(victim, merc.PULSE_VIOLENCE * 2)
         state.improve(ch, "scissor kick", True, 1)
         helpers.check_follow_through(ch, victim, dam)
@@ -286,14 +418,30 @@ def do_tigerclaw(ctx: api.CommandCtx) -> None:
     if victim.race.name == "lich":
         chance = 0
     if chance - 20 > game_utils.number_percent():
-        handler_game.act("You tighten your fist with a knuckle extruding and strike at $N's throat.", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$n tightens $s fist with a knuckle extruding and strikes at your throat.", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n tightens $s fist with a knuckle extruding and strikes at $N's throat.", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "You tighten your fist with a knuckle extruding and strike at $N's throat.", ch, None, victim, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$n tightens $s fist with a knuckle extruding and strikes at your throat.", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n tightens $s fist with a knuckle extruding and strikes at $N's throat.",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
         dam = game_utils.number_range(0, victim.level + ch.level)
         fight.damage(ch, victim, dam, "tigerclaw", merc.DAM_BASH, True)
-        handler_game.act("You strike $N's throat, temporarily closing $S vocal passage!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$n strikes your throat, temporarily closing your vocal passage!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n strikes $N's throat, temporarily closing $S vocal passage!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "You strike $N's throat, temporarily closing $S vocal passage!", ch, None, victim, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$n strikes your throat, temporarily closing your vocal passage!", ch, None, victim, merc.TO_VICT
+        )
+        handler_game.act(
+            "$n strikes $N's throat, temporarily closing $S vocal passage!", ch, None, victim, merc.TO_NOTVICT
+        )
         af = handler.init_affect("tigerclaw", ch.level, game_utils.number_range(1, 3), aftype=state.AFT_MALADY)
         victim.affect_add(af)
         state.improve(ch, "tigerclaw", True, 1)
@@ -420,9 +568,7 @@ def do_vanish(ctx: api.CommandCtx) -> None:
         ch.mana -= 10
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
-    candidates = [
-        room for room in instance.rooms.values() if room.vnum <= 30000 and _vanish_room(ch, room)
-    ]
+    candidates = [room for room in instance.rooms.values() if room.vnum <= 30000 and _vanish_room(ch, room)]
     if _no_vanish_area(ch) or not candidates:
         ch.send("You attempt to vanish without trace but fail.\n")
         handler_game.act("$n attempts to slide into the shadows but fails.", ch, None, None, merc.TO_ROOM)
@@ -479,8 +625,12 @@ def do_endure(ctx: api.CommandCtx) -> None:
         ch.send("You prepare yourself for magical encounters.\n")
         ch.mana -= 30
         af = handler.init_affect(
-            "endure", ch.level, game_utils.c_div(ch.level, 2), location=merc.APPLY_SAVING_SPELL,
-            modifier=-game_utils.c_div(ch.level, 4), aftype=state.AFT_SKILL,
+            "endure",
+            ch.level,
+            game_utils.c_div(ch.level, 2),
+            location=merc.APPLY_SAVING_SPELL,
+            modifier=-game_utils.c_div(ch.level, 4),
+            aftype=state.AFT_SKILL,
         )
         ch.affect_add(af)
         state.improve(ch, "endure", True, 1)
@@ -517,8 +667,12 @@ def do_heightened_awareness(ctx: api.CommandCtx) -> None:
         ch.send("You feel more aware of your surroundings.\n")
         ch.mana -= 20
         af = handler.init_affect(
-            "heightened awareness", ch.level, game_utils.c_div(ch.level, 2), bitvector=AffectFlag.DETECT_INVIS,
-            aftype=state.AFT_SKILL, msg="grants the ability to detect the invisible",
+            "heightened awareness",
+            ch.level,
+            game_utils.c_div(ch.level, 2),
+            bitvector=AffectFlag.DETECT_INVIS,
+            aftype=state.AFT_SKILL,
+            msg="grants the ability to detect the invisible",
         )
         ch.affect_add(af)
         af.bitvector = AffectFlag.INFRARED
@@ -600,9 +754,15 @@ def check_owaza(ch: Living, victim: Living | None) -> None:
         ch.affect_strip("owaza")
         return
     ch.affect_strip("owaza")
-    handler_game.act("With $N's defenses open, you deliver a powerful shuto strike to $M!", ch, None, victim, merc.TO_CHAR)
-    handler_game.act("With your defenses open, $n delivers a powerful shuto strike to you!", ch, None, victim, merc.TO_VICT)
-    handler_game.act("With $N's defenses open, $n delivers a powerful shuto strike to $S!", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act(
+        "With $N's defenses open, you deliver a powerful shuto strike to $M!", ch, None, victim, merc.TO_CHAR
+    )
+    handler_game.act(
+        "With your defenses open, $n delivers a powerful shuto strike to you!", ch, None, victim, merc.TO_VICT
+    )
+    handler_game.act(
+        "With $N's defenses open, $n delivers a powerful shuto strike to $S!", ch, None, victim, merc.TO_NOTVICT
+    )
     fight.damage(ch, victim, dam, "shuto strike", merc.DAM_BASH, True)
     dex = ch.stat(merc.STAT_DEX) - victim.stat(merc.STAT_DEX)
     chance = game_utils.c_div(base + dex * 2, 3) * 2
@@ -734,20 +894,92 @@ def do_assassinate(ctx: api.CommandCtx) -> None:
     if game_utils.number_percent() < chance:
         kind = obj.value[0] if obj is not None else None
         if kind == "sword":
-            handler_game.act("The bitter taste of blood fills your mouth as you feel the sharp pain of a blade plunge into your vital organs.", ch, None, victim, merc.TO_VICT)
-            handler_game.act("You deftly slide from the shadows and pierce the underbelly of $N slicing your blade upwards through his innards, spilling them.", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("$N clutches at his abdomen in horror as $S innards spill to the ground in a bloody cascade.", ch, None, victim, merc.TO_NOTVICT)
+            handler_game.act(
+                "The bitter taste of blood fills your mouth as you feel the sharp pain of a blade plunge into your vital organs.",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
+            handler_game.act(
+                "You deftly slide from the shadows and pierce the underbelly of $N slicing your blade upwards through his innards, spilling them.",
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
+            )
+            handler_game.act(
+                "$N clutches at his abdomen in horror as $S innards spill to the ground in a bloody cascade.",
+                ch,
+                None,
+                victim,
+                merc.TO_NOTVICT,
+            )
         elif kind == "dagger":
-            handler_game.act("Your neck jerks involuntarily as you feel a biting pain in the small of your neck. ", ch, None, victim, merc.TO_VICT)
-            handler_game.act("As the unseen blade retracts from your vertabrae your whole body goes numb as you slump to the ground.", ch, None, victim, merc.TO_VICT)
-            handler_game.act("You feel the satisfying grinding of bone on your blade as it slices through $N's spine, rendering $M a writhing mass of spasming muscles upon the ground.", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("$N's mouth opens in a silent scream as $S neck jerks to the side and crumples to the ground as the life drains out of $M.", ch, None, victim, merc.TO_NOTVICT)
+            handler_game.act(
+                "Your neck jerks involuntarily as you feel a biting pain in the small of your neck. ",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
+            handler_game.act(
+                "As the unseen blade retracts from your vertabrae your whole body goes numb as you slump to the ground.",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
+            handler_game.act(
+                "You feel the satisfying grinding of bone on your blade as it slices through $N's spine, rendering $M a writhing mass of spasming muscles upon the ground.",
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
+            )
+            handler_game.act(
+                "$N's mouth opens in a silent scream as $S neck jerks to the side and crumples to the ground as the life drains out of $M.",
+                ch,
+                None,
+                victim,
+                merc.TO_NOTVICT,
+            )
         elif kind == "spear":
-            handler_game.act("You find yourself looking at the sky as the sudden and quick blow to your knees takes you onto your back.", ch, None, victim, merc.TO_VICT)
-            handler_game.act("A breeze of pain whips past you as you feel the searing pain erupt from your chest as your heart is pierced.", ch, None, victim, merc.TO_VICT)
-            handler_game.act("Taking the shaft of your spear, you legsweep your unsuspecting victim bringing him to his back upon the ground.", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("Quickly switching your grip you thrust with every inch of strength in your body in a brutal downward plunge directly at the heart ending in a bloody geyser of triumph.", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("A quick breeze is felt, as a sudden eruption of blood spews from the fatal wound within $N.", ch, None, victim, merc.TO_NOTVICT)
+            handler_game.act(
+                "You find yourself looking at the sky as the sudden and quick blow to your knees takes you onto your back.",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
+            handler_game.act(
+                "A breeze of pain whips past you as you feel the searing pain erupt from your chest as your heart is pierced.",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
+            handler_game.act(
+                "Taking the shaft of your spear, you legsweep your unsuspecting victim bringing him to his back upon the ground.",
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
+            )
+            handler_game.act(
+                "Quickly switching your grip you thrust with every inch of strength in your body in a brutal downward plunge directly at the heart ending in a bloody geyser of triumph.",
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
+            )
+            handler_game.act(
+                "A quick breeze is felt, as a sudden eruption of blood spews from the fatal wound within $N.",
+                ch,
+                None,
+                victim,
+                merc.TO_NOTVICT,
+            )
         else:
             handler_game.act("$n +++ ASSASSINATES +++ $N!", ch, None, victim, merc.TO_NOTVICT)
             handler_game.act("You +++ ASSASSINATE +++ $N!", ch, None, victim, merc.TO_CHAR)
@@ -762,8 +994,12 @@ def do_assassinate(ctx: api.CommandCtx) -> None:
     if not victim.is_affected("assassinate"):
         duration = game_utils.number_range(7, 10)
         af = handler.init_affect(
-            "assassinate", duration=duration, location=merc.APPLY_CON, modifier=-1 * game_utils.number_range(4, 6),
-            aftype=state.AFT_SKILL, owner=state.original_name(ch),
+            "assassinate",
+            duration=duration,
+            location=merc.APPLY_CON,
+            modifier=-1 * game_utils.number_range(4, 6),
+            aftype=state.AFT_SKILL,
+            owner=state.original_name(ch),
         )
         victim.affect_add(af)
         af.location = 0

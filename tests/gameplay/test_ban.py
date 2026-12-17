@@ -8,6 +8,7 @@ round); ``is_permit`` lives in ``login.json`` (Pc.login_file) so BAN_PERMIT
 can be checked before the full pfile loads; ``ban``/``allow`` are L2,
 ``permban`` is L1.
 """
+
 import json
 import os
 import select
@@ -162,9 +163,7 @@ def test_non_banned_site_still_gets_the_greeting(monkeypatch, booted_world):
     assert d.host == "9.9.9.9"
 
 
-def test_ban_all_rejection_survives_the_next_poll_without_crashing(
-    monkeypatch, booted_world, discord
-):
+def test_ban_all_rejection_survives_the_next_poll_without_crashing(monkeypatch, booted_world, discord):
     """(CRITICAL, fix round 1) comm.init_descriptor's BAN_ALL branch used to
     send the refusal and `return` before d.character/d.original/d.snoop_by
     were ever set (those were only set on the normal, not-banned path,
@@ -241,9 +240,7 @@ def test_newbie_ban_does_not_block_an_existing_character(monkeypatch, booted_wor
     monkeypatch.setattr(
         handler_pc.Pc,
         "load_stub",
-        classmethod(
-            lambda cls, name: player_files.LoginFile(format=2, name=name, pwd="", id=1)
-        ),
+        classmethod(lambda cls, name: player_files.LoginFile(format=2, name=name, pwd="", id=1)),
     )
     ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_NEWBIES}))
 
@@ -268,9 +265,7 @@ def _stub(name, is_permit):
 
 
 def test_permit_ban_refuses_character_without_plr_permit(monkeypatch, booted_world):
-    monkeypatch.setattr(
-        handler_pc.Pc, "load_stub", classmethod(lambda cls, name: _stub(name, False))
-    )
+    monkeypatch.setattr(handler_pc.Pc, "load_stub", classmethod(lambda cls, name: _stub(name, False)))
     ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_PERMIT}))
 
     d = _client(monkeypatch)
@@ -286,9 +281,7 @@ def test_permit_ban_refuses_character_without_plr_permit(monkeypatch, booted_wor
 
 
 def test_permit_ban_allows_character_with_plr_permit(monkeypatch, booted_world):
-    monkeypatch.setattr(
-        handler_pc.Pc, "load_stub", classmethod(lambda cls, name: _stub(name, True))
-    )
+    monkeypatch.setattr(handler_pc.Pc, "load_stub", classmethod(lambda cls, name: _stub(name, True)))
     ban.ban_list.append(ban.Ban("127.0.0.1", 10, {ban.BAN_PERMIT}))
 
     d = _client(monkeypatch)

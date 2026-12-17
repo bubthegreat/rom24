@@ -41,7 +41,13 @@ def _stance(ch: Living, level: int, name: str, *applies: tuple[int, int]) -> Non
     for location, modifier in applies:
         ch.affect_add(
             handler.init_affect(
-                "stance", level, -1, location=location, modifier=modifier, aftype=state.AFT_SKILL, name=name,
+                "stance",
+                level,
+                -1,
+                location=location,
+                modifier=modifier,
+                aftype=state.AFT_SKILL,
+                name=name,
             )
         )
 
@@ -103,7 +109,12 @@ def do_stance(ctx: api.CommandCtx) -> None:
     elif prefix(argument, "hawk"):
         _stance(ch, 8, "hawk stance", (state.APPLY_ENHANCED_MOD, 6), (merc.APPLY_HITROLL, 20))
         flight = handler.init_affect(
-            "stance", 8, -1, bitvector=AffectFlag.FLYING, aftype=state.AFT_SKILL, name="hawk stance",
+            "stance",
+            8,
+            -1,
+            bitvector=AffectFlag.FLYING,
+            aftype=state.AFT_SKILL,
+            name="hawk stance",
         )
         state.affect(flight).affect_list_msg = "grants flight"
         ch.affect_add(flight)
@@ -141,14 +152,23 @@ def do_march(ctx: api.CommandCtx) -> None:
     ch.move = min(ch.move + move * game_utils.number_range(1, 1), ch.max_move)
     ch.hit = int(ch.hit - hp * 0.2)
     paf = handler.init_affect(
-        "march", duration=10, location=merc.APPLY_DEX, modifier=2, bitvector=AffectFlag.FLYING, aftype=state.AFT_SKILL,
+        "march",
+        duration=10,
+        location=merc.APPLY_DEX,
+        modifier=2,
+        bitvector=AffectFlag.FLYING,
+        aftype=state.AFT_SKILL,
         name="march of the zephyr",
     )
     state.affect(paf).affect_list_msg = "grants flight and raises dexterity by 2"
     ch.affect_add(paf)
-    handler_game.act("Sacrificing some of your life energy, you summon divine winds to aid you!", ch, None, None, merc.TO_CHAR)
+    handler_game.act(
+        "Sacrificing some of your life energy, you summon divine winds to aid you!", ch, None, None, merc.TO_CHAR
+    )
     handler_game.act("The winds sweep under your feet and you begin marching upon them.", ch, None, None, merc.TO_CHAR)
-    handler_game.act("The wind sweeps under $n's feet and lifts him slightly into the air.", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "The wind sweeps under $n's feet and lifts him slightly into the air.", ch, None, None, merc.TO_ROOM
+    )
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
 
 
@@ -164,7 +184,11 @@ def _lightwalk_fails(ch: Living, victim: Living | None, level: int) -> bool:
     if not ch.can_see_room(room) or room.room_flags & (no_gate | RoomFlag.PRIVATE):
         return True
     cabal = room.packs["kbk"].cabal
-    if (cabal and cabal != state.char(ch).cabal) or room.room_flags & RoomFlag.SOLITARY or here.room_flags & RoomFlag.NO_RECALL:
+    if (
+        (cabal and cabal != state.char(ch).cabal)
+        or room.room_flags & RoomFlag.SOLITARY
+        or here.room_flags & RoomFlag.NO_RECALL
+    ):
         return True
     if victim.level >= level + 4:
         return True
@@ -242,7 +266,11 @@ def do_snare(ctx: api.CommandCtx) -> None:
     if raffects.room_affected(room, "snare"):
         ch.send("There is already a snare here.\n")
         return
-    if (not world.in_wilderness(ch) and not state_checks.IS_IMMORTAL(ch)) or room.vnum == 5700 or room.packs["kbk"].cabal:
+    if (
+        (not world.in_wilderness(ch) and not state_checks.IS_IMMORTAL(ch))
+        or room.vnum == 5700
+        or room.packs["kbk"].cabal
+    ):
         ch.send("You cannot create a snare in this environment.\n")
         return
     raffects.affect_to_room(
@@ -252,7 +280,13 @@ def do_snare(ctx: api.CommandCtx) -> None:
     state.affect(paf).affect_list_msg = "unable to create a snare"
     ch.affect_add(paf)
     ch.send("You lay down vines and plants in a cunningly concealed snare to trap the unwary.\n")
-    handler_game.act("$n lays down vines and plants in a cunningly concealed snare to trap the unwary.\n", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n lays down vines and plants in a cunningly concealed snare to trap the unwary.\n",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
+    )
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
 
 
@@ -389,5 +423,7 @@ def do_dedicate(ctx: api.CommandCtx) -> None:
         return
     for sn in const.group_table[group].spells:
         skill = const.skill_table.get(sn)
-        if skill is not None and cast("const.Guild", pc.guild).level_of(skill) < merc.LEVEL_HERO + 1:  # const.Guild: a paladin's
+        if (
+            skill is not None and cast("const.Guild", pc.guild).level_of(skill) < merc.LEVEL_HERO + 1
+        ):  # const.Guild: a paladin's
             pc.learned[sn] = 1

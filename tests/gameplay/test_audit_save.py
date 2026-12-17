@@ -8,6 +8,7 @@ load_char_obj. The port keeps a JSON pfile (PORT-DESIGN). These tests check
 the meaning of a save and a load, not the file format. Each test names the
 stock lines it follows.
 """
+
 import json
 import os
 
@@ -588,8 +589,10 @@ def test_an_objects_affects_and_extra_descriptions_come_back_reversed(booted_wor
     head first; fread_obj 1432-1455 and 1480-1491 put each at the head."""
     pc = make_pc(name="Auobjrev", level=10)
     sword = spawn_item(3022, pc)
-    sword.affected = [_aff("bless", location=merc.APPLY_HITROLL, modifier=1),
-                      _aff("curse", location=merc.APPLY_SAVES, modifier=1)]
+    sword.affected = [
+        _aff("bless", location=merc.APPLY_HITROLL, modifier=1),
+        _aff("curse", location=merc.APPLY_SAVES, modifier=1),
+    ]
     sword.extra_descr = [
         world_classes.ExtraDescrData(keyword="one", description="first\n"),
         world_classes.ExtraDescrData(keyword="two", description="second\n"),
@@ -612,9 +615,7 @@ def test_an_objects_own_extra_descriptions_reverse_and_the_index_is_read_live(bo
     index = instance.item_templates[3031].extra_descr[0]
     assert index.description.strip() in run(pc, "look %s" % index.keyword.split()[0])
     for keyword in ("own1", "own2"):
-        lamp.extra_descr.insert(
-            0, world_classes.ExtraDescrData(keyword=keyword, description=keyword + "\n")
-        )
+        lamp.extra_descr.insert(0, world_classes.ExtraDescrData(keyword=keyword, description=keyword + "\n"))
     loaded = _reload(pc)
     try:
         keys = [ed.keyword for ed in instance.items[lamp.instance_id].extra_descr]

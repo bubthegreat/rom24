@@ -37,14 +37,24 @@ def fight_prog_gauntlets_striking(ctx: Ctx) -> None:
         return
     if game_utils.number_percent() < 5:
         ch.send("Your hands seem to take on a life of their own unleashing a series of deadly blows!\n")
-        handler_game.act("$n's hands seem to come to life, unleashing a series of deadly blows!", ch, obj, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n's hands seem to come to life, unleashing a series of deadly blows!", ch, obj, None, merc.TO_ROOM
+        )
         fight = _fight()
         for _blow in range(numhits):
             if ch.in_room is not victim.in_room:
                 break
             fight.damage_new(
-                ch, victim, game_utils.number_range(40, 70), merc.TYPE_UNDEFINED, merc.DAM_BASH, True,
-                fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "brutal assault",
+                ch,
+                victim,
+                game_utils.number_range(40, 70),
+                merc.TYPE_UNDEFINED,
+                merc.DAM_BASH,
+                True,
+                fight.HIT_UNBLOCKABLE,
+                fight.HIT_NOADD,
+                fight.HIT_NOMULT,
+                "brutal assault",
             )
 
 
@@ -77,10 +87,24 @@ def brandish_sceptre_dead(ctx: Ctx) -> bool:
             continue
         chance = 65 + (ch.level - victim.level) * 3
         if game_utils.number_percent() > chance:
-            handler_game.act("$n's eyes flicker as the sceptre draws their attention, but then they return to normal.", victim, None, None, merc.TO_ROOM)
+            handler_game.act(
+                "$n's eyes flicker as the sceptre draws their attention, but then they return to normal.",
+                victim,
+                None,
+                None,
+                merc.TO_ROOM,
+            )
             continue
-        handler_game.act("$n is transfixed by the power of the unholy sceptre of the dead and stops still.", victim, None, None, merc.TO_ROOM)
-        handler_game.act("You are transfixed by the unholy power of the sceptre of dead.", victim, None, None, merc.TO_CHAR)
+        handler_game.act(
+            "$n is transfixed by the power of the unholy sceptre of the dead and stops still.",
+            victim,
+            None,
+            None,
+            merc.TO_ROOM,
+        )
+        handler_game.act(
+            "You are transfixed by the unholy power of the sceptre of dead.", victim, None, None, merc.TO_CHAR
+        )
         fight.stop_fighting(victim, True)
         if ch.fighting is victim:
             fight.stop_fighting(ch, True)
@@ -93,13 +117,60 @@ def brandish_sceptre_dead(ctx: Ctx) -> bool:
 
 # recite_libram_conjuration: number_range(0, 53) picks one; 0 and 53 fall to "detect invis".
 _LIBRAM = (
-    "detect invis", "armor", "shield", "bless", "protection good", "protection evil", "protective shield", "detect invis",
-    "detect evil", "detect magic", "fireball", "iceball", "cone of cold", "power word kill", "curse", "blindness",
-    "cure blind", "poison", "cure poison", "plague", "cure disease", "word of recall", "haste", "slow", "absorb",
-    "chain lightning", "lightning bolt", "magic missile", "acid blast", "acid needles", "frostbolt", "grounding", "fly",
-    "passdoor", "chill touch", "create spring", "pox", "charm", "energy drain", "teleport", "deathspell",
-    "enchant weapon", "enchant armor", "invis", "mass invis", "timestop", "earthquake", "firestream", "sanctuary",
-    "forget", "concatenate", "harm", "heal", "detect invis",
+    "detect invis",
+    "armor",
+    "shield",
+    "bless",
+    "protection good",
+    "protection evil",
+    "protective shield",
+    "detect invis",
+    "detect evil",
+    "detect magic",
+    "fireball",
+    "iceball",
+    "cone of cold",
+    "power word kill",
+    "curse",
+    "blindness",
+    "cure blind",
+    "poison",
+    "cure poison",
+    "plague",
+    "cure disease",
+    "word of recall",
+    "haste",
+    "slow",
+    "absorb",
+    "chain lightning",
+    "lightning bolt",
+    "magic missile",
+    "acid blast",
+    "acid needles",
+    "frostbolt",
+    "grounding",
+    "fly",
+    "passdoor",
+    "chill touch",
+    "create spring",
+    "pox",
+    "charm",
+    "energy drain",
+    "teleport",
+    "deathspell",
+    "enchant weapon",
+    "enchant armor",
+    "invis",
+    "mass invis",
+    "timestop",
+    "earthquake",
+    "firestream",
+    "sanctuary",
+    "forget",
+    "concatenate",
+    "harm",
+    "heal",
+    "detect invis",
 )
 
 
@@ -116,11 +187,17 @@ def recite_libram_conjuration(ctx: Ctx) -> bool:
         state.improve(ch, "scrolls", False, 2)
     else:
         for slot in (1, 2, 3):
-            handler_magic.obj_cast_spell(cast("str", scroll.value[slot]), cast("int", scroll.value[0]), ch, ctx.victim, obj)
+            handler_magic.obj_cast_spell(
+                cast("str", scroll.value[slot]), cast("int", scroll.value[0]), ch, ctx.victim, obj
+            )
         state.improve(ch, "scrolls", True, 5)
     if game_utils.number_percent() < 5:
-        handler_game.act("$n's libram of infinite conjuration glows brightly and vanishes!", ch, None, None, merc.TO_ROOM)
-        handler_game.act("Your libram of infinite conjuration glows brightly then vanishes!", ch, None, None, merc.TO_CHAR)
+        handler_game.act(
+            "$n's libram of infinite conjuration glows brightly and vanishes!", ch, None, None, merc.TO_ROOM
+        )
+        handler_game.act(
+            "Your libram of infinite conjuration glows brightly then vanishes!", ch, None, None, merc.TO_CHAR
+        )
         scroll.extract()
         return True
     scroll.value[0] = game_utils.number_range(44, 56)

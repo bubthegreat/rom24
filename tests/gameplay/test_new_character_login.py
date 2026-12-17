@@ -23,6 +23,7 @@ half-made level 0 pfile that kept the name taken. Creation picks lived in
 one module-level dict (and the illegal-name count in one module-level
 number), shared by every connection.
 """
+
 import json
 import os
 import time
@@ -94,10 +95,7 @@ def _held(name):
     """Every Pc named `name` that still holds an instance id, on the char
     list or not. A character still in the nanny is off the char list but
     holds its id until it is freed."""
-    return [
-        o for o in instance.global_instances.values()
-        if isinstance(o, handler_pc.Pc) and o.name == name
-    ]
+    return [o for o in instance.global_instances.values() if isinstance(o, handler_pc.Pc) and o.name == name]
 
 
 def _school():
@@ -186,9 +184,7 @@ def test_drop_mid_creation_leaves_no_character(new_login, discord):
         _gone(ch)
 
 
-def test_autosave_after_login_writes_the_chosen_race_and_class(
-    new_login, monkeypatch, discord
-):
+def test_autosave_after_login_writes_the_chosen_race_and_class(new_login, monkeypatch, discord):
     d = new_login
     try:
         for line in _creation("Nlsaved", race="elf", guild="mage", weapon="dagger"):
@@ -277,9 +273,7 @@ def _pfiles(name):
 
 
 @pytest.mark.parametrize("state", _CREATION_STATES)
-def test_autosave_tick_during_creation_writes_no_pfile(
-    new_login, monkeypatch, discord, state
-):
+def test_autosave_tick_during_creation_writes_no_pfile(new_login, monkeypatch, discord, state):
     d = new_login
     name = _name("Nlautosave", state)
     try:
@@ -300,9 +294,7 @@ def test_autosave_tick_during_creation_writes_no_pfile(
 
 
 @pytest.mark.parametrize("state", _CREATION_STATES)
-def test_autoquit_tick_during_creation_leaves_the_login_alone(
-    new_login, discord, state
-):
+def test_autoquit_tick_during_creation_leaves_the_login_alone(new_login, discord, state):
     d = new_login
     name = _name("Nlautoquit", state)
     try:
@@ -323,9 +315,7 @@ def test_autoquit_tick_during_creation_leaves_the_login_alone(
 
 
 @pytest.mark.parametrize("state", _CREATION_STATES)
-def test_drop_during_creation_leaves_no_pfile_and_no_character(
-    new_login, monkeypatch, discord, state
-):
+def test_drop_during_creation_leaves_no_pfile_and_no_character(new_login, monkeypatch, discord, state):
     """The name must stay free: stock writes nothing for an abandoned
     creation, and close_socket frees the character (free_char)."""
     d = new_login
@@ -473,9 +463,7 @@ def _log_back_in(name):
     return d
 
 
-def test_returning_player_is_off_the_char_list_until_the_motd(
-    new_login, monkeypatch, discord
-):
+def test_returning_player_is_off_the_char_list_until_the_motd(new_login, monkeypatch, discord):
     d = new_login
     try:
         _create_and_quit(d, "Nlreturner")
@@ -821,9 +809,7 @@ def _with_authenticator(d, name, monkeypatch):
     return ch.auth
 
 
-def test_authenticator_login_is_off_the_char_list_until_the_motd(
-    new_login, monkeypatch, discord
-):
+def test_authenticator_login_is_off_the_char_list_until_the_motd(new_login, monkeypatch, discord):
     d = new_login
     try:
         char_auth = _with_authenticator(d, "Nltwofactor", monkeypatch)
@@ -860,9 +846,7 @@ def test_authenticator_login_is_off_the_char_list_until_the_motd(
             comm.close_socket(d)
 
 
-def test_a_connection_at_the_authenticator_prompt_is_not_already_playing(
-    new_login, monkeypatch, discord
-):
+def test_a_connection_at_the_authenticator_prompt_is_not_already_playing(new_login, monkeypatch, discord):
     d1 = new_login
     d2 = None
     try:
@@ -1018,9 +1002,7 @@ def test_race_pick_assigns_form_and_parts(new_login, discord):
 
 
 @pytest.mark.parametrize("command", ["reboot", "shutdown"])
-def test_reboot_saves_real_characters_and_closes_every_socket(
-    new_login, monkeypatch, discord, command
-):
+def test_reboot_saves_real_characters_and_closes_every_socket(new_login, monkeypatch, discord, command):
     from helpers import make_pc, run
 
     monkeypatch.setattr(comm, "done", comm.done)
@@ -1114,9 +1096,7 @@ def _purge(name):
         _gone(imm)
 
 
-def test_password_after_an_unsaved_character_left_enters_with_the_blank_one(
-    new_login, discord
-):
+def test_password_after_an_unsaved_character_left_enters_with_the_blank_one(new_login, discord):
     d1 = new_login
     d2 = None
     try:
@@ -1148,9 +1128,7 @@ def test_password_after_an_unsaved_character_left_enters_with_the_blank_one(
             comm.close_socket(d2)
 
 
-def test_password_after_the_pfile_vanished_goes_back_to_the_name_prompt(
-    new_login, discord
-):
+def test_password_after_the_pfile_vanished_goes_back_to_the_name_prompt(new_login, discord):
     d = new_login
     try:
         _create_and_quit(d, "Nlvanished")
@@ -1194,9 +1172,7 @@ def test_a_new_connection_goes_to_the_front_of_the_descriptor_list(new_login):
             comm.close_socket(d)
 
 
-def test_reboot_keeps_the_real_character_over_a_blank_one_at_its_password(
-    new_login, monkeypatch, discord
-):
+def test_reboot_keeps_the_real_character_over_a_blank_one_at_its_password(new_login, monkeypatch, discord):
     """A blank character waits at the password prompt for an unsaved name.
     Reboot saves both under that one name; the real one, on the older
     connection, is saved last, so its pfile is the one that stays."""
@@ -1238,8 +1214,7 @@ def test_who_lists_the_newest_connection_first(new_login, discord):
 
         out = _play(d1, "who")
 
-        listed = [line.split("] ")[1].split()[0] for line in out.splitlines()
-                  if line.startswith("[")]
+        listed = [line.split("] ")[1].split()[0] for line in out.splitlines() if line.startswith("[")]
         assert listed == ["Nlwhonewer", "Nlwhoolder"]
         assert discord.drain() == []
     finally:
@@ -1327,7 +1302,10 @@ def test_stock_offers_every_class_and_three_alignments(new_login, discord):
 
 @pytest.mark.parametrize(
     "guild, told, alignment",
-    [("warrior", "You may be good or evil.\nWhich alignment (G/E)? ", None), ("thief", "You must be of evil alignment.", -1000)],
+    [
+        ("warrior", "You may be good or evil.\nWhich alignment (G/E)? ", None),
+        ("thief", "You must be of evil alignment.", -1000),
+    ],
 )
 def test_a_pack_says_which_classes_and_alignments_a_race_has(new_login, discord, guild, told, alignment):
     from rom24 import hooks

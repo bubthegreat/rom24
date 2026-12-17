@@ -1,4 +1,5 @@
 """Site ban commands: stock ban.c's do_ban / do_permban."""
+
 from __future__ import annotations
 
 from rom24 import api, ban, merc

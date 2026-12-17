@@ -31,7 +31,9 @@ def spell_cancellation(ctx: api.SpellCtx) -> None:
     on a player."""
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     found = False
     level += 2
     if (

@@ -48,9 +48,7 @@ def spell_summon(ctx: api.SpellCtx) -> None:
         or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
         or (victim.is_npc() and cast("Npc", victim).pShop is not None)  # Npc: is_npc() on the line (see Living.is_npc)
         or (not victim.is_npc() and victim.act & PlrFlag.NOSUMMON)
-        or (
-            victim.is_npc() and handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
-        )
+        or (victim.is_npc() and handler_magic.saves_spell(level, victim, merc.DAM_OTHER))
     ):
         ch.send("You failed.\n")
         return
@@ -59,7 +57,9 @@ def spell_summon(ctx: api.SpellCtx) -> None:
         return
     handler_game.act("$n disappears suddenly.", victim, None, None, merc.TO_ROOM)
     victim.in_room.get(victim)
-    cast("Room", ch.in_room).put(victim)  # Room: the ROOM_SAFE test above read ch.in_room, which raises AttributeError for None
+    cast("Room", ch.in_room).put(
+        victim
+    )  # Room: the ROOM_SAFE test above read ch.in_room, which raises AttributeError for None
     handler_game.act("$n arrives suddenly.", victim, None, None, merc.TO_ROOM)
     handler_game.act("$n has summoned you!", ch, None, victim, merc.TO_VICT)
     victim.do_look("auto")

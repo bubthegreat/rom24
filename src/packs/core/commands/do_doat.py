@@ -21,11 +21,7 @@ def do_at(ctx: api.CommandCtx) -> None:
     if not location:
         ch.send("No such location.\n")
         return
-    if (
-        not ch.is_room_owner(location)
-        and location.is_private()
-        and ch.trust < merc.MAX_LEVEL
-    ):
+    if not ch.is_room_owner(location) and location.is_private() and ch.trust < merc.MAX_LEVEL:
         ch.send("That room is private right now.\n")
         return
     original = ch.in_room

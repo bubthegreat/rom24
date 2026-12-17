@@ -6,6 +6,7 @@ from rom24 import api, handler_game, merc, settings
 
 logger = logging.getLogger(__name__)
 
+
 # RT anti-newbie code
 def do_newlock(ctx: api.CommandCtx) -> None:
     """Stock act_wiz.c do_newlock: toggle the lock that keeps new characters out. Logs to wiznet."""

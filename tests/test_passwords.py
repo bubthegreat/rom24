@@ -1,4 +1,5 @@
 """rom24.passwords: what a pfile keeps for a password."""
+
 import base64
 import hashlib
 

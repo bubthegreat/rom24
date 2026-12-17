@@ -24,7 +24,19 @@ if TYPE_CHECKING:
     from rom24.living import Living
 
 # KBK fight.c do_throw 7476-7499: the damage of a throw, by the levels (drained ones too).
-THROW_DAMAGE = ((18, 30), (22, 35), (25, 40), (28, 45), (32, 48), (35, 52), (38, 56), (40, 60), (43, 64), (45, 68), (48, 70))
+THROW_DAMAGE = (
+    (18, 30),
+    (22, 35),
+    (25, 40),
+    (28, 45),
+    (32, 48),
+    (35, 52),
+    (38, 56),
+    (40, 60),
+    (43, 64),
+    (45, 68),
+    (48, 70),
+)
 
 
 def _neutral(ch: Living) -> bool:
@@ -84,9 +96,13 @@ def do_throw(ctx: api.CommandCtx) -> None:
             return
         levels = helpers.drain(ch) + ch.level
         dam = next((most_dam for most, most_dam in THROW_DAMAGE if levels <= most), 72)
-        handler_game.act("$n grabs $N and throws $M to the ground with stunning force!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n grabs $N and throws $M to the ground with stunning force!", ch, None, victim, merc.TO_NOTVICT
+        )
         handler_game.act("You grab $N and throw $M to the ground with stunning force!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$n grabs you and throws you to the ground with stunning force!", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "$n grabs you and throws you to the ground with stunning force!", ch, None, victim, merc.TO_VICT
+        )
         dam += api.pack_module("kbk/lib/skills_fight_helpers.py").str_todam(ch)
         state.improve(ch, "throw", True, 3)
         state_checks.WAIT_STATE(victim, 2 * merc.PULSE_VIOLENCE)
@@ -119,7 +135,9 @@ def do_palm(ctx: api.CommandCtx) -> None:
         state.improve(ch, "palm", False, 2)
         ch.mana -= 30
         return
-    handler_game.act("$n slowly spreads $s hands and a look of deadly concentration clouds $s eyes.", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n slowly spreads $s hands and a look of deadly concentration clouds $s eyes.", ch, None, None, merc.TO_ROOM
+    )
     ch.send("You feel your mind relax and pass power to your opened hands.\n")
     levels = helpers.drain(ch) + ch.level
     af = handler_game.AFFECT_DATA(
@@ -161,9 +179,15 @@ def do_nerve(ctx: api.CommandCtx) -> None:
     chance += game_utils.c_div(ch.stat(merc.STAT_DEX), 2)
     chance -= game_utils.c_div(victim.stat(merc.STAT_CON), 3)
     if game_utils.number_percent() > chance:
-        handler_game.act("$n grasps $N's arm but fails to apply the right pressure point.", ch, None, victim, merc.TO_NOTVICT)
-        handler_game.act("You grasp $N's arm but fail to apply the right pressure point.", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$n grasps your arm but fails to apply the right pressure point.", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "$n grasps $N's arm but fails to apply the right pressure point.", ch, None, victim, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "You grasp $N's arm but fail to apply the right pressure point.", ch, None, victim, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$n grasps your arm but fails to apply the right pressure point.", ch, None, victim, merc.TO_VICT
+        )
         state.improve(ch, "nerve", False, 3)
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         return
@@ -173,8 +197,12 @@ def do_nerve(ctx: api.CommandCtx) -> None:
     state.improve(ch, "nerve", True, 3)
     levels = helpers.drain(ch) + ch.level
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="nerve", location=merc.APPLY_STR, duration=game_utils.c_div(levels, 5),
-        modifier=-3, level=levels,
+        where=merc.TO_AFFECTS,
+        type="nerve",
+        location=merc.APPLY_STR,
+        duration=game_utils.c_div(levels, 5),
+        modifier=-3,
+        level=levels,
     )
     state.affect(af).aftype = state.AFT_SKILL
     victim.affect_add(af)
@@ -225,10 +253,13 @@ def _dust(ctx: api.CommandCtx, sn: str, kind: str) -> None:
     fighting = ch.fighting is not None
     levels = helpers.drain(ch) + ch.level
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type=sn, level=levels,
+        where=merc.TO_AFFECTS,
+        type=sn,
+        level=levels,
         duration=1 if blind else game_utils.c_div(levels, 5),
         bitvector=AffectFlag.BLIND if blind else AffectFlag.POISON,
-        location=merc.APPLY_HIT if blind else merc.APPLY_STR, modifier=-3,
+        location=merc.APPLY_HIT if blind else merc.APPLY_STR,
+        modifier=-3,
     )
     state.affect(af).aftype = state.AFT_SKILL
     ch.mana -= cost
@@ -291,8 +322,12 @@ def do_warcry(ctx: api.CommandCtx) -> None:
     state.improve(ch, "warcry", True, 2)
     levels = helpers.drain(ch) + ch.level
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="warcry", modifier=game_utils.c_div(levels, 7), location=merc.APPLY_HITROLL,
-        duration=levels, level=levels,
+        where=merc.TO_AFFECTS,
+        type="warcry",
+        modifier=game_utils.c_div(levels, 7),
+        location=merc.APPLY_HITROLL,
+        duration=levels,
+        level=levels,
     )
     state.affect(af).aftype = state.AFT_SKILL
     ch.affect_add(af)
@@ -360,7 +395,12 @@ def do_enlist(ctx: api.CommandCtx) -> None:
     victim.master = ch.instance_id
     levels = helpers.drain(ch) + ch.level
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="enlist", modifier=0, level=levels, bitvector=AffectFlag.CHARM, duration=levels,
+        where=merc.TO_AFFECTS,
+        type="enlist",
+        modifier=0,
+        level=levels,
+        bitvector=AffectFlag.CHARM,
+        duration=levels,
         location=0,
     )
     state.affect(af).aftype = state.AFT_SKILL
@@ -471,7 +511,9 @@ def do_track(ctx: api.CommandCtx) -> None:
     # !IS_NPC test below: for a mob dir stays 0 (KBK's bug, kept).
     direction = state.char(victim).track_dir.get(_here(ch).vnum, 0) if victim is not None and victim.is_pc else 0
     if game_utils.number_percent() > chance or victim is None or victim.is_pc or direction == 0:
-        handler_game.act("$n peers intently at the ground but doesn't seem to find anything.", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n peers intently at the ground but doesn't seem to find anything.", ch, None, None, merc.TO_ROOM
+        )
         ch.send("You peer intently at the ground but uncover nothing new.\n")
         state.improve(ch, sn, False, 2)
         state_checks.WAIT_STATE(ch, 18)

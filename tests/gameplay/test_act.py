@@ -21,6 +21,7 @@ Round 2 (the rest of act_new):
 - A bad code or a trailing "$" prints " <@@@> " and does not raise.
 - The pronoun index is clamped: URANGE(0, sex, 2).
 """
+
 from types import SimpleNamespace
 
 import pytest
@@ -53,7 +54,7 @@ def _viewers(order, room_vnum, tag):
     """Make two viewers in the given recipient order. The seer has detect
     invis; the blind viewer does not."""
     made = {}
-    for who in (("seer", "blind") if order == "seer_first" else ("blind", "seer")):
+    for who in ("seer", "blind") if order == "seer_first" else ("blind", "seer"):
         made[who] = make_pc(name="Act%s%s" % (who.capitalize(), tag), room_vnum=room_vnum)
     made["seer"].affected_by |= AffectFlag.DETECT_INVIS
     return made["seer"], made["blind"]
@@ -388,9 +389,7 @@ def test_min_pos_filters_a_recipient_below_it(booted_world, discord):
     sleeper = make_pc(name="Actminposer", room_vnum=room_vnum)
     sleeper.position = merc.POS_SLEEPING
     try:
-        handler_game.act(
-            "$n does something.", actor, None, None, merc.TO_ROOM, merc.POS_RESTING
-        )
+        handler_game.act("$n does something.", actor, None, None, merc.TO_ROOM, merc.POS_RESTING)
 
         assert _heard(sleeper) == [""], "a sleeping recipient below min_pos must not hear it"
         assert discord.drain() == []
@@ -437,9 +436,7 @@ def test_non_string_dollar_t_prints_the_stock_marker(booted_world, discord):
         _gone(viewer)
 
 
-def test_to_vict_with_a_roomless_victim_sends_nothing_and_does_not_crash(
-    booted_world, discord
-):
+def test_to_vict_with_a_roomless_victim_sends_nothing_and_does_not_crash(booted_world, discord):
     """Task 10 carry-in 9: stock act_new returns immediately when
     `vch->in_room == NULL` (eg. a victim mid-transfer, between rooms).
     No recipient anywhere must hear it, and nothing must raise."""
@@ -448,9 +445,7 @@ def test_to_vict_with_a_roomless_victim_sends_nothing_and_does_not_crash(
     victim = make_pc(name="Actroomlessvictim", room_vnum=room_vnum)
     victim.in_room.get(victim)  # pull the victim out of every room
     try:
-        handler_game.act(
-            "$n sends you something.", actor, None, victim, merc.TO_VICT
-        )
+        handler_game.act("$n sends you something.", actor, None, victim, merc.TO_VICT)
 
         assert victim.captured == []
         assert discord.drain() == []

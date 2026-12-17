@@ -392,6 +392,7 @@ from rom24 import api
 class Fisher(api.Section):
     fish_caught: int = 0
 
+
 # then, in a command, for a player:  ctx.ch.packs["mygame"].fish_caught += 1
 ```
 

@@ -6,6 +6,7 @@ from rom24 import api, game_utils, merc
 
 logger = logging.getLogger(__name__)
 
+
 # 'Wimpy' originally by Dionysos.
 def do_wimpy(ctx: api.CommandCtx) -> None:
     """Stock act_info.c do_wimpy: set the hp below which you flee on your own. Default is one fifth of max

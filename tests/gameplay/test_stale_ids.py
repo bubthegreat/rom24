@@ -17,6 +17,7 @@ port's fix degrades the same way: skip the id, log a warning, and keep going.
   out of ``Pc.__init__`` when a worn or carried item's save file was gone,
   which crashed the whole login instead of leaving that slot empty.
 """
+
 import json
 import logging
 import os
@@ -58,9 +59,7 @@ def test_extract_skips_a_stale_inventory_id(booted_world, discord, caplog):
     assert discord.drain() == []
 
 
-def test_pfile_with_a_missing_worn_item_file_loads_with_an_empty_slot(
-    booted_world, discord, caplog
-):
+def test_pfile_with_a_missing_worn_item_file_loads_with_an_empty_slot(booted_world, discord, caplog):
     pc = make_pc(name="Staleslot", room_vnum=ROOM, level=10)
     sword = spawn_item(LONGSWORD, pc)
     pc.equip(sword, True)
@@ -69,9 +68,7 @@ def test_pfile_with_a_missing_worn_item_file_loads_with_an_empty_slot(
     pc.save(force=True)
     _gone(pc)
 
-    item_file = os.path.join(
-        settings.PLAYER_DIR, "s", "Staleslot", "inventory", "%d-item.json" % sword_id
-    )
+    item_file = os.path.join(settings.PLAYER_DIR, "s", "Staleslot", "inventory", "%d-item.json" % sword_id)
     assert os.path.isfile(item_file)
     os.remove(item_file)
 
@@ -92,9 +89,7 @@ def test_pfile_with_a_missing_worn_item_file_loads_with_an_empty_slot(
 # --- Fix round 1 --------------------------------------------------------------
 
 
-def test_pfile_with_a_missing_item_inside_a_container_drops_only_that_item(
-    booted_world, discord, caplog
-):
+def test_pfile_with_a_missing_item_inside_a_container_drops_only_that_item(booted_world, discord, caplog):
     """A stale id nested inside a container must not drop the whole
     container. ``Items.load_inventory`` used to let the nested
     ``Items.load`` call raise straight out, which ``Pc.__init__``'s
@@ -110,9 +105,7 @@ def test_pfile_with_a_missing_item_inside_a_container_drops_only_that_item(
     pc.save(force=True)
     _gone(pc)
 
-    sword_file = os.path.join(
-        settings.PLAYER_DIR, "s", "Stalebag", "inventory", "%d-item.json" % sword_id
-    )
+    sword_file = os.path.join(settings.PLAYER_DIR, "s", "Stalebag", "inventory", "%d-item.json" % sword_id)
     assert os.path.isfile(sword_file)
     os.remove(sword_file)
 
@@ -131,9 +124,7 @@ def test_pfile_with_a_missing_item_inside_a_container_drops_only_that_item(
         _gone(loaded)
 
 
-def test_pfile_with_stale_ids_at_every_level_of_nesting_drops_only_them(
-    booted_world, discord, caplog
-):
+def test_pfile_with_stale_ids_at_every_level_of_nesting_drops_only_them(booted_world, discord, caplog):
     """Task 10 carry-in 4: a bag holding a pouch holding a sword, with a
     stale (deleted-file) or missing (never-existed) id injected at EVERY
     level -- the top-level inventory, the bag, and the pouch -- must still
@@ -197,9 +188,7 @@ def _append_saved_id(path, missing_id):
         json.dump(data, fp)
 
 
-def test_pfile_with_a_deleted_equipped_item_loads_with_carry_totals_at_zero(
-    booted_world, discord
-):
+def test_pfile_with_a_deleted_equipped_item_loads_with_carry_totals_at_zero(booted_world, discord):
     pc = make_pc(name="Carryzero", room_vnum=ROOM, level=10)
     sword = spawn_item(LONGSWORD, pc)
     pc.equip(sword, True)
@@ -207,9 +196,7 @@ def test_pfile_with_a_deleted_equipped_item_loads_with_carry_totals_at_zero(
     pc.save(force=True)
     _gone(pc)
 
-    item_file = os.path.join(
-        settings.PLAYER_DIR, "c", "Carryzero", "inventory", "%d-item.json" % sword_id
-    )
+    item_file = os.path.join(settings.PLAYER_DIR, "c", "Carryzero", "inventory", "%d-item.json" % sword_id)
     assert os.path.isfile(item_file)
     os.remove(item_file)
 
@@ -224,9 +211,7 @@ def test_pfile_with_a_deleted_equipped_item_loads_with_carry_totals_at_zero(
         _gone(loaded)
 
 
-def test_pfile_with_intact_items_loads_with_the_same_carry_totals_it_saved(
-    booted_world, discord
-):
+def test_pfile_with_intact_items_loads_with_the_same_carry_totals_it_saved(booted_world, discord):
     pc = make_pc(name="Carryintact", room_vnum=ROOM, level=10)
     spawn_item(DAGGER, pc)
     sword = spawn_item(LONGSWORD, pc)
@@ -248,9 +233,7 @@ def test_pfile_with_intact_items_loads_with_the_same_carry_totals_it_saved(
         _gone(loaded)
 
 
-def test_old_pfile_shape_with_a_missing_equipped_only_item_clears_the_slot(
-    booted_world, discord, caplog
-):
+def test_old_pfile_shape_with_a_missing_equipped_only_item_clears_the_slot(booted_world, discord, caplog):
     """The pre-Wave-1 pfile shape: a worn item's id lived only in the slot,
     never duplicated into inventory. If that item's save file is gone too,
     login must still succeed with the slot cleared (Wave 1's "append an

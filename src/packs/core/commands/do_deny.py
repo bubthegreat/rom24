@@ -43,7 +43,9 @@ def do_deny(ctx: api.CommandCtx) -> None:
         0,
     )
     ch.send("OK.\n")
-    cast("Pc", victim).save(logout=True, force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+    cast("Pc", victim).save(
+        logout=True, force=True
+    )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     fight.stop_fighting(victim, True)
     victim.do_quit("")
     return

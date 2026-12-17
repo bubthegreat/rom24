@@ -1,4 +1,5 @@
 """Makes live rooms, mobs and objects from their templates, as stock db.c and handler.c do."""
+
 from __future__ import annotations
 
 import copy
@@ -46,6 +47,7 @@ __author__ = "syn"
 
 logger = logging.getLogger(__name__)
 
+
 def create_room(room_template: Room) -> Room:
     """Make a room instance from its template. Stops the program when given None."""
     if room_template is None:
@@ -82,7 +84,9 @@ def create_mobile(npc_template: Npc) -> Npc:
         npc.silver = 0
         npc.gold = 0
     else:
-        wealth = game_utils.number_range(game_utils.c_div(npc_template.wealth, 2), game_utils.c_div(3 * npc_template.wealth, 2))
+        wealth = game_utils.number_range(
+            game_utils.c_div(npc_template.wealth, 2), game_utils.c_div(3 * npc_template.wealth, 2)
+        )
         npc.gold = game_utils.number_range(game_utils.c_div(wealth, 200), game_utils.c_div(wealth, 100))
         npc.silver = wealth - (npc.gold * 100)
 
@@ -167,9 +171,7 @@ def create_mobile(npc_template: Npc) -> Npc:
         npc.perm_stat[merc.STAT_STR] += npc.size - merc.SIZE_MEDIUM
         # npc.size - SIZE_MEDIUM is negative for SIZE_TINY/SMALL; c_div
         # truncates toward zero like stock's `/` instead of floor `//`.
-        npc.perm_stat[merc.STAT_CON] += game_utils.c_div(
-            npc.size - merc.SIZE_MEDIUM, 2
-        )
+        npc.perm_stat[merc.STAT_CON] += game_utils.c_div(npc.size - merc.SIZE_MEDIUM, 2)
         af = handler_game.AFFECT_DATA()
         # let's get some spell action */
         if npc.is_affected(AffectFlag.SANCTUARY):
@@ -384,11 +386,7 @@ def create_item(item_template: Items, level: int, prev_instance_id: int | None =
     # Stock db.c 1862-1866: the index's cost (already copied) when level is
     # -1 or the index is new format; a fuzzed one only for an old index.
     if level != -1 and not item_template.new_format:
-        item.cost = (
-            game_utils.number_fuzzy(10)
-            * game_utils.number_fuzzy(level)
-            * game_utils.number_fuzzy(level)
-        )
+        item.cost = game_utils.number_fuzzy(10) * game_utils.number_fuzzy(level) * game_utils.number_fuzzy(level)
 
         # Mess with object properties.
     if item.item_type == merc.ITEM_LIGHT:
@@ -436,12 +434,8 @@ def create_item(item_template: Items, level: int, prev_instance_id: int | None =
             item.cost *= 2
     elif item.item_type == merc.ITEM_WEAPON:
         if level != -1 and not item_template.new_format:
-            item.value[1] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(game_utils.c_div(1 * level, 4) + 2)
-            )
-            item.value[2] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(game_utils.c_div(3 * level, 4) + 6)
-            )
+            item.value[1] = game_utils.number_fuzzy(game_utils.number_fuzzy(game_utils.c_div(1 * level, 4) + 2))
+            item.value[2] = game_utils.number_fuzzy(game_utils.number_fuzzy(game_utils.c_div(3 * level, 4) + 6))
     elif item.item_type == merc.ITEM_ARMOR:
         if level != -1 and not item_template.new_format:
             item.value[0] = game_utils.number_fuzzy(game_utils.c_div(level, 5) + 3)
@@ -449,17 +443,12 @@ def create_item(item_template: Items, level: int, prev_instance_id: int | None =
             item.value[2] = game_utils.number_fuzzy(game_utils.c_div(level, 5) + 3)
     elif item.item_type == merc.ITEM_POTION or item.item_type == merc.ITEM_PILL:
         if level != -1 and not item_template.new_format:
-            item.value[0] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(cast(int, item.value[0]))
-            )
+            item.value[0] = game_utils.number_fuzzy(game_utils.number_fuzzy(cast(int, item.value[0])))
     elif item.item_type == merc.ITEM_MONEY:
         if not item_template.new_format:
             item.value[0] = item.cost
     else:
-        logger.error(
-            "Bad item_type objTemplate vnum: %s(%s)"
-            % (item_template.vnum, item.item_type)
-        )
+        logger.error("Bad item_type objTemplate vnum: %s(%s)" % (item_template.vnum, item.item_type))
 
     # Stock db.c create_object 1957-1959: affect_to_obj for each index
     # affect at APPLY_SPELL_AFFECT. equip_char gives those spells only

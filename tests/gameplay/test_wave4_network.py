@@ -24,6 +24,7 @@ Stock comm.c:
   descriptor as it walks. A failed read or write saves a playing
   character, then closes the connection.
 """
+
 import errno
 import json
 import logging
@@ -302,9 +303,7 @@ def _create_and_quit(net, name, password):
     assert d not in merc.descriptor_list
 
 
-def test_password_with_trailing_space_typed_still_logs_in(
-    net, quiet_pulses, discord, monkeypatch
-):
+def test_password_with_trailing_space_typed_still_logs_in(net, quiet_pulses, discord, monkeypatch):
     """miniboa stripped every line before wave 4, so every password made
     then was hashed without spaces at its ends. Now the spaces are kept,
     so the check tries the typed line first (stock), then the line with
@@ -460,9 +459,7 @@ def test_a_single_2kb_line_kicks_with_put_a_lid_on_it(net, quiet_pulses, discord
         _gone(pc)
 
 
-def test_a_lagged_player_with_a_full_inbuf_is_kicked_when_more_comes(
-    net, quiet_pulses, discord, caplog
-):
+def test_a_lagged_player_with_a_full_inbuf_is_kicked_when_more_comes(net, quiet_pulses, discord, caplog):
     """Stock checks a full inbuf at each pass's read, in any lag state: a
     lagged player who pastes more than fits is kicked once more input
     waits (comm.c 1040-1049). The check uses what the last pass left, so
@@ -523,9 +520,7 @@ def test_a_full_inbuf_with_no_more_input_waits_out_the_lag(net, quiet_pulses, di
 # --- telnet subnegotiation, echo and warnings --------------------------------
 
 
-def test_an_endless_subnegotiation_is_cut_at_64_bytes(
-    net, quiet_pulses, discord, monkeypatch
-):
+def test_an_endless_subnegotiation_is_cut_at_64_bytes(net, quiet_pulses, discord, monkeypatch):
     """A subnegotiation (IAC SB ... IAC SE) keeps at most 64 bytes. The
     limit held only for plain bytes, so endless "IAC IAC" pairs (an
     escaped 255) inside one were all kept. unread() stayed 0, so the input
@@ -560,9 +555,7 @@ def test_an_endless_subnegotiation_is_cut_at_64_bytes(
 SB_80 = b"\x18" + (b"pad" * 27)[:79]  # an 80-byte subnegotiation payload
 
 
-def test_a_long_subnegotiation_does_not_leak_into_the_command_line(
-    net, quiet_pulses, discord
-):
+def test_a_long_subnegotiation_does_not_leak_into_the_command_line(net, quiet_pulses, discord):
     """Final review Minor 1. At the 64-byte cap the subnegotiation was
     ended, so the rest of an 80-byte one became typed input:
     "IAC SB <80 bytes> IAC SE look" queued 'dpadpadpadpadpadlook'. Past the
@@ -582,9 +575,7 @@ def test_a_long_subnegotiation_does_not_leak_into_the_command_line(
         _gone(pc)
 
 
-def test_a_capped_subnegotiation_ends_at_iac_se_and_the_next_one_parses(
-    net, quiet_pulses, discord
-):
+def test_a_capped_subnegotiation_ends_at_iac_se_and_the_next_one_parses(net, quiet_pulses, discord):
     """A subnegotiation cut at the cap still ends at IAC SE. Its cut-off
     text is dropped, not decoded. The next subnegotiation after it is
     decoded normally (here a terminal type)."""
@@ -606,9 +597,7 @@ def test_a_capped_subnegotiation_ends_at_iac_se_and_the_next_one_parses(
         _gone(pc)
 
 
-def test_a_subnegotiation_that_never_ends_stays_at_the_cap(
-    net, quiet_pulses, discord, monkeypatch
-):
+def test_a_subnegotiation_that_never_ends_stays_at_the_cap(net, quiet_pulses, discord, monkeypatch):
     """An IAC SB with no IAC SE never grows its buffer past 64 bytes,
     for plain bytes as for escaped 255s. Its bytes never become typed
     input."""
@@ -675,7 +664,6 @@ def test_invalid_telnet_commands_log_one_warning(net, quiet_pulses, discord, cap
         assert discord.drain() == []
     finally:
         _gone(pc)
-
 
 
 TOGGLE = b"\xff\xfd\x03\xff\xfe\x03"  # IAC DO SGA, IAC DONT SGA: each gets a reply
@@ -894,8 +882,9 @@ def test_proxy_v1_header_sets_the_client_address(net, monkeypatch, discord, head
     [
         (_v2(1, 0x11, _inet(socket.AF_INET, "198.51.100.9", "10.0.0.1", 40000, 4000)), "198.51.100.9"),
         (
-            _v2(1, 0x21, _inet(socket.AF_INET6, "2001:db8::9", "2001:db8::1", 40000, 4000)
-                + b"\x04\x00\x01\x00"),  # a NOOP TLV after the addresses
+            _v2(
+                1, 0x21, _inet(socket.AF_INET6, "2001:db8::9", "2001:db8::1", 40000, 4000) + b"\x04\x00\x01\x00"
+            ),  # a NOOP TLV after the addresses
             "2001:db8::9",
         ),
         (_v2(0, 0x00, b""), None),  # LOCAL (a health check): the socket's own address
@@ -917,7 +906,7 @@ def test_proxy_v2_header_sets_the_client_address(net, monkeypatch, discord, head
 
 def _byte_by_byte(net, peer, data):
     for i in range(len(data)):
-        peer.sendall(data[i:i + 1])
+        peer.sendall(data[i : i + 1])
         time.sleep(0.002)
         for _ in range(2):
             net.server.timeout = 0.005
@@ -990,9 +979,7 @@ class _AcceptFails:
         return getattr(self._sock, name)
 
 
-def test_an_accept_error_does_not_stop_the_poll(
-    net, quiet_pulses, discord, caplog, monkeypatch
-):
+def test_an_accept_error_does_not_stop_the_poll(net, quiet_pulses, discord, caplog, monkeypatch):
     """Stock new_descriptor logs a failed accept (perror) and returns
     (comm.c 869-873). The port's handler read err[0] on an OSError, which
     raised TypeError. With EMFILE the listener stays readable, so every
@@ -1076,9 +1063,7 @@ def test_proxy_header_with_the_setting_off_is_a_normal_line(net, quiet_pulses, d
     ],
     ids=["no-header", "bad-address", "short", "bad-port", "no-line-end", "v2-version", "v2-short"],
 )
-def test_malformed_proxy_header_with_the_setting_on_closes_the_connection(
-    net, monkeypatch, discord, caplog, header
-):
+def test_malformed_proxy_header_with_the_setting_on_closes_the_connection(net, monkeypatch, discord, caplog, header):
     """With the setting on, a connection whose first bytes are not a
     well-formed PROXY header is closed before the greeting. It never gets
     a descriptor."""
@@ -1123,9 +1108,7 @@ def test_a_connection_that_sends_no_proxy_header_is_closed_in_time(net, monkeypa
 # --- comm.c game_loop_unix 785-803: the output pass -------------------------
 
 
-def test_a_snooper_walked_after_the_victim_gets_the_snoop_text_in_the_same_pass(
-    net, quiet_pulses, discord
-):
+def test_a_snooper_walked_after_the_victim_gets_the_snoop_text_in_the_same_pass(net, quiet_pulses, discord):
     """Stock checks `d->fcommand || d->outtop > 0` for each descriptor as
     the output pass walks to it (comm.c 789-793). The victim's
     process_output writes the snoop text into the snooper's buffer, so a
@@ -1178,9 +1161,7 @@ def test_a_playing_client_that_hangs_up_is_saved_first(net, quiet_pulses, discor
         _gone(pc)
 
 
-def test_a_playing_client_dropped_by_a_failed_write_is_saved_first(
-    net, quiet_pulses, discord
-):
+def test_a_playing_client_dropped_by_a_failed_write_is_saved_first(net, quiet_pulses, discord):
     """Stock comm.c 795-800: when process_output fails, a playing
     character is saved (save_char_obj), then the connection closes. The
     port only marked the client inactive, so the character went link-dead

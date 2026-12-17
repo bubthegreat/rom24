@@ -1,4 +1,5 @@
 """rom24.hooks: what a pack may listen to, and the rules it may change."""
+
 import pytest
 from helpers import _room, corpse_in_room, make_pc, run, spawn_mob
 
@@ -29,7 +30,10 @@ def pack(booted_world, tmp_path):
 
 def _event(name, parameters, body="told.append((%s))", function="listen"):
     return "@api.hook(api.hooks.%s)\ndef %s(%s):\n    %s\n" % (
-        name, function, parameters, body % (parameters + ",") if "%s" in body else body,
+        name,
+        function,
+        parameters,
+        body % (parameters + ",") if "%s" in body else body,
     )
 
 
@@ -54,7 +58,10 @@ def test_a_decision_is_the_packs_or_else_stocks(pack, discord):
     ch.level, ch.exp = 10, ch.exp_per_level(ch.points) * 10 + 300
     stock = -150  # 2 * -300 / 3 + 50
     assert hooks.exp_change_at_death(ch) == stock
-    told = pack("a/one.py", _event("exp_change_at_death", "victim", "told.append(victim); return {'Hookexp': -5}.get(victim.name)"))
+    told = pack(
+        "a/one.py",
+        _event("exp_change_at_death", "victim", "told.append(victim); return {'Hookexp': -5}.get(victim.name)"),
+    )
     assert hooks.exp_change_at_death(ch) == -5 and told == [ch]
     ch.name = "Other"  # the handler passes
     assert hooks.exp_change_at_death(ch) == stock
@@ -69,7 +76,11 @@ def test_a_decision_is_the_packs_or_else_stocks(pack, discord):
 def test_an_answer_of_the_wrong_type_is_none(pack, discord):
     """A float in a character's experience would spoil every later save."""
     for answer in ("2.5", "'many'", "True"):
-        pack("a/one.py", "@api.hook(api.hooks.exp_for_kill)\ndef answer(ch, victim, group_levels, members):\n    return %s\n" % answer)
+        pack(
+            "a/one.py",
+            "@api.hook(api.hooks.exp_for_kill)\ndef answer(ch, victim, group_levels, members):\n    return %s\n"
+            % answer,
+        )
         ch, mob = make_pc(name="Hookfloat", level=5), spawn_mob(CITYGUARD, _room(merc.ROOM_VNUM_SCHOOL), level=5)
         assert type(hooks.exp_for_kill(ch, mob, 5, 1)) is int
         ch.extract(True)
@@ -89,8 +100,14 @@ def test_one_file_takes_a_decision(pack):
 
 
 def test_a_handler_must_fit_its_hook(pack):
-    for parameters, named in (("victim, corpse", "corpse"), ("victim, killer=None", "killer=None"), ("*victims", "victims")):
-        with pytest.raises(TypeError, match=r"%s' is no parameter of the hook character_died\(victim, killer\)" % named):
+    for parameters, named in (
+        ("victim, corpse", "corpse"),
+        ("victim, killer=None", "killer=None"),
+        ("*victims", "victims"),
+    ):
+        with pytest.raises(
+            TypeError, match=r"%s' is no parameter of the hook character_died\(victim, killer\)" % named
+        ):
             pack("a/one.py", "@api.hook(api.hooks.character_died)\ndef wrong(%s):\n    pass\n" % parameters)
     with pytest.raises(TypeError, match="is no hook of rom24.hooks"):
         pack("a/one.py", "@api.hook(api.damage if hasattr(api, 'damage') else print)\ndef wrong(x):\n    pass\n")
@@ -126,7 +143,9 @@ def test_a_kill_and_a_death(pack, discord):
     told = pack(
         "a/one.py",
         _event("character_died", "victim, killer", "told.append((victim, killer, victim.in_room.vnum))")
-        + _event("exp_for_kill", "ch, victim, group_levels, members", "told.append((group_levels, members)); return 3", "xp")
+        + _event(
+            "exp_for_kill", "ch, victim, group_levels, members", "told.append((group_levels, members)); return 3", "xp"
+        )
         + _event("exp_change_at_death", "victim", "told.append(victim.name); return -1", "loss"),
     )
     ch = make_pc(name="Hookkill", level=20)
@@ -282,7 +301,10 @@ def test_the_stock_weight_of_coins_and_a_pack_that_changes_it(pack):
 
     one = instance.item_templates[merc.OBJ_VNUM_GOLD_ONE].weight
     assert [object_creator.create_money(*coins).weight for coins in ((1, 0), (50, 0), (0, 70), (12, 45))] == [
-        one, 10, 3, 2 + 2,
+        one,
+        10,
+        3,
+        2 + 2,
     ]
     assert hooks.money_weight(50, 0) == 10
     pack("a/one.py", _answer("money_weight", "gold, silver", "return gold // 300"))
@@ -339,8 +361,11 @@ def test_a_pack_says_who_saves_and_what_a_dispel_does(pack, monkeypatch):
     # Stock dispel: 50 + (20 - 10) * 5 = 100, kept at 95; the armor holds and loses a level.
     assert handler_magic.check_dispel(10, ch, "armor") is False
     assert [af.level for af in ch.affected] == [19]
-    told = pack("a/one.py", _answer("saving_throw", "level, victim, dam_type", "told.append(level); return False")
-                + _answer("dispel_save", "dis_level, spell_level, duration", "told.append(spell_level); return True"))
+    told = pack(
+        "a/one.py",
+        _answer("saving_throw", "level, victim, dam_type", "told.append(level); return False")
+        + _answer("dispel_save", "dis_level, spell_level, duration", "told.append(spell_level); return True"),
+    )
     assert handler_magic.saves_spell(10, ch, merc.DAM_FIRE) is False
     assert handler_magic.saves_dispel(10, 20, 5) is True
     # Stock's check_dispel asks the pack's dispel_save.
@@ -361,13 +386,16 @@ def test_a_pack_says_a_skill_learning_affects_and_private_rooms(pack):
     was = room.room_flags
     room.room_flags |= RoomFlag.SOLITARY
     assert room.is_private() is True  # stock: one is here
-    told = pack("a/one.py", _answer("skill_of", "ch, sn", "return 77")
-                + _answer("improve_skill", "ch, sn, success, multiplier", "told.append((sn, success)); return True")
-                + _answer("joined_duration", "old, new", "return old.duration")
-                + _answer("room_private", "room", "return False")
-                + "@api.hook(api.hooks.affect_refused)\ndef no_blessing(ch, paf):\n    return paf.type == 'bless'\n"
-                + "@api.hook(api.hooks.refusal)\ndef no_invoking(ch, deed, target):\n"
-                + "    return 'Not here.' if deed == 'invoke' else None\n")
+    told = pack(
+        "a/one.py",
+        _answer("skill_of", "ch, sn", "return 77")
+        + _answer("improve_skill", "ch, sn, success, multiplier", "told.append((sn, success)); return True")
+        + _answer("joined_duration", "old, new", "return old.duration")
+        + _answer("room_private", "room", "return False")
+        + "@api.hook(api.hooks.affect_refused)\ndef no_blessing(ch, paf):\n    return paf.type == 'bless'\n"
+        + "@api.hook(api.hooks.refusal)\ndef no_invoking(ch, deed, target):\n"
+        + "    return 'Not here.' if deed == 'invoke' else None\n",
+    )
     try:
         assert ch.get_skill("kick") == 77
         ch.check_improve("kick", True, 1)
@@ -412,9 +440,14 @@ def test_a_pack_hears_when_an_affect_leaves_a_character(pack):
     from rom24 import handler_game
 
     ch = make_pc(name="Hookaff", level=10)
-    told = pack("a/one.py", _event("character_affect_ended", "ch, paf", "told.append((paf.type, ch.hitroll, paf in ch.affected))"))
+    told = pack(
+        "a/one.py",
+        _event("character_affect_ended", "ch, paf", "told.append((paf.type, ch.hitroll, paf in ch.affected))"),
+    )
     before = ch.hitroll
-    paf = handler_game.AFFECT_DATA(type="bless", where=merc.TO_AFFECTS, duration=5, location=merc.APPLY_HITROLL, modifier=3)
+    paf = handler_game.AFFECT_DATA(
+        type="bless", where=merc.TO_AFFECTS, duration=5, location=merc.APPLY_HITROLL, modifier=3
+    )
     ch.affect_add(paf)
     ch.affect_strip("bless")
     assert told == [("bless", before, False)]
@@ -441,7 +474,9 @@ def test_followers_at_extract_is_the_one_hook_of_a_leader_who_goes(pack):
     master, pet, friend = _a_leader("Leadone")
     master.extract(True)
     assert pet.instance_id not in instance.characters and friend.master is None
-    told = pack("a/one.py", _answer("followers_at_extract", "ch, pulled", "told.append((ch.name, pulled)); return True"))
+    told = pack(
+        "a/one.py", _answer("followers_at_extract", "ch, pulled", "told.append((ch.name, pulled)); return True")
+    )
     master, pet, friend = _a_leader("Leadtwo")
     master.extract(True)
     assert told == [("Leadtwo", True)]
@@ -466,13 +501,22 @@ def test_the_stock_lag(booted_world):
 def test_a_pack_changes_the_lag_of_one_command_or_of_all(pack, monkeypatch):
     """The pack hears what makes one wait: a skill's, a spell's or a command's
     name, so it may change one stock command and leave the rest."""
-    told = pack("a/one.py", _answer(
-        "wait_pulses", "ch, pulses, what", "told.append((what, pulses)); return {'shout': 2, 'pick lock': 0}.get(what)",
-    ))
+    told = pack(
+        "a/one.py",
+        _answer(
+            "wait_pulses",
+            "ch, pulses, what",
+            "told.append((what, pulses)); return {'shout': 2, 'pick lock': 0}.get(what)",
+        ),
+    )
     pack("a/two.py", _answer("daze_pulses", "ch, pulses, what", "return pulses * 2"))
     monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     ch = make_pc(name="Hooklag", level=20)
-    for command, what, pulses, wait in (("shout hello", "shout", 12, 2), ("pick north", "pick lock", 12, 0), ("recall", None, 0, 0)):
+    for command, what, pulses, wait in (
+        ("shout hello", "shout", 12, 2),
+        ("pick north", "pick lock", 12, 0),
+        ("recall", None, 0, 0),
+    ):
         ch.wait = 0
         told.clear()
         run(ch, command)
@@ -497,9 +541,12 @@ def test_each_stock_lag_says_what_makes_one_wait():
             where = "%s:%d" % (path.relative_to(root), getattr(node, "lineno", 0))
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
                 owner = getattr(node.func.value, "id", "")
-                wants = {("state_checks", "WAIT_STATE"): 3, ("state_checks", "DAZE_STATE"): 3, ("ctx", "wait"): 2, ("ctx", "daze"): 3}.get(
-                    (owner, node.func.attr)
-                )
+                wants = {
+                    ("state_checks", "WAIT_STATE"): 3,
+                    ("state_checks", "DAZE_STATE"): 3,
+                    ("ctx", "wait"): 2,
+                    ("ctx", "daze"): 3,
+                }.get((owner, node.func.attr))
                 if wants:
                     calls += 1
                     if len(node.args) < wants:

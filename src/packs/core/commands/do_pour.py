@@ -37,7 +37,9 @@ def do_pour(ctx: api.CommandCtx) -> None:
         out.value[3] = 0
         handler_game.act(
             "You invert $p, spilling %s all over the ground."
-            % const.liq_table[cast("str", out.value[2])].name,  # a drink container (item type tested above): value[2] is its liquid's name
+            % const.liq_table[
+                cast("str", out.value[2])
+            ].name,  # a drink container (item type tested above): value[2] is its liquid's name
             ch,
             out,
             None,
@@ -45,7 +47,9 @@ def do_pour(ctx: api.CommandCtx) -> None:
         )
         handler_game.act(
             "$n inverts $p, spilling %s all over the ground."
-            % const.liq_table[cast("str", out.value[2])].name,  # a drink container (item type tested above): value[2] is its liquid's name
+            % const.liq_table[
+                cast("str", out.value[2])
+            ].name,  # a drink container (item type tested above): value[2] is its liquid's name
             ch,
             out,
             None,
@@ -78,14 +82,16 @@ def do_pour(ctx: api.CommandCtx) -> None:
     if out.value[1] == 0:
         handler_game.act("There's nothing in $p to pour.", ch, out, None, merc.TO_CHAR)
         return
-    if cast("int", into.value[1]) >= cast("int", into.value[0]):  # a drink container (item type tested above): value[1] is its amount, value[0] its capacity, numbers
-        handler_game.act(
-            "$p is already filled to the top.", ch, into, None, merc.TO_CHAR
-        )
+    if cast("int", into.value[1]) >= cast(
+        "int", into.value[0]
+    ):  # a drink container (item type tested above): value[1] is its amount, value[0] its capacity, numbers
+        handler_game.act("$p is already filled to the top.", ch, into, None, merc.TO_CHAR)
         return
     if hooks.refused(ch, "give", vch) if vch else hooks.refused(ch, "use", into):
         return
-    amount = min(cast("int", out.value[1]), cast("int", into.value[0]) - cast("int", into.value[1]))  # drink containers (item types tested above): value[1] is the amount, value[0] the capacity, numbers
+    amount = min(
+        cast("int", out.value[1]), cast("int", into.value[0]) - cast("int", into.value[1])
+    )  # drink containers (item types tested above): value[1] is the amount, value[0] the capacity, numbers
 
     into.value[1] += amount  # ty: ignore[unsupported-operator] a drink container (item type tested above): value[1] is its amount, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
     out.value[1] -= amount  # ty: ignore[unsupported-operator] a drink container (item type tested above): value[1] is its amount, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
@@ -93,14 +99,20 @@ def do_pour(ctx: api.CommandCtx) -> None:
 
     if not vch:
         handler_game.act(
-            "You pour %s from $p into $P." % const.liq_table[cast("str", out.value[2])].name,  # a drink container (item type tested above): value[2] is its liquid's name
+            "You pour %s from $p into $P."
+            % const.liq_table[
+                cast("str", out.value[2])
+            ].name,  # a drink container (item type tested above): value[2] is its liquid's name
             ch,
             out,
             into,
             merc.TO_CHAR,
         )
         handler_game.act(
-            "$n pours %s from $p into $P." % const.liq_table[cast("str", out.value[2])].name,  # a drink container (item type tested above): value[2] is its liquid's name
+            "$n pours %s from $p into $P."
+            % const.liq_table[
+                cast("str", out.value[2])
+            ].name,  # a drink container (item type tested above): value[2] is its liquid's name
             ch,
             out,
             into,
@@ -108,21 +120,30 @@ def do_pour(ctx: api.CommandCtx) -> None:
         )
     else:
         handler_game.act(
-            "You pour some %s for $N." % const.liq_table[cast("str", out.value[2])].name,  # a drink container (item type tested above): value[2] is its liquid's name
+            "You pour some %s for $N."
+            % const.liq_table[
+                cast("str", out.value[2])
+            ].name,  # a drink container (item type tested above): value[2] is its liquid's name
             ch,
             None,
             vch,
             merc.TO_CHAR,
         )
         handler_game.act(
-            "$n pours you some %s." % const.liq_table[cast("str", out.value[2])].name,  # a drink container (item type tested above): value[2] is its liquid's name
+            "$n pours you some %s."
+            % const.liq_table[
+                cast("str", out.value[2])
+            ].name,  # a drink container (item type tested above): value[2] is its liquid's name
             ch,
             None,
             vch,
             merc.TO_VICT,
         )
         handler_game.act(
-            "$n pours some %s for $N." % const.liq_table[cast("str", out.value[2])].name,  # a drink container (item type tested above): value[2] is its liquid's name
+            "$n pours some %s for $N."
+            % const.liq_table[
+                cast("str", out.value[2])
+            ].name,  # a drink container (item type tested above): value[2] is its liquid's name
             ch,
             None,
             vch,

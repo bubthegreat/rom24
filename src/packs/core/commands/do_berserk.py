@@ -21,10 +21,11 @@ def do_berserk(ctx: api.CommandCtx) -> None:
     chance = ch.get_skill("berserk")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.BERSERK)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
-            not ch.is_npc()
-            and ch.level < ch.guild.level_of(const.skill_table["berserk"])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.BERSERK
+        )  # Npc: is_npc() on the line (see Living.is_npc)
+        or (
+            not ch.is_npc() and ch.level < ch.guild.level_of(const.skill_table["berserk"])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     ):
         ch.send("You turn red in the face, but nothing happens.\n")
@@ -63,9 +64,7 @@ def do_berserk(ctx: api.CommandCtx) -> None:
         ch.hit += ch.level * 2
         ch.hit = min(ch.hit, ch.max_hit)
         ch.send("Your pulse races as you are consumed by rage!\n")
-        handler_game.act(
-            "$n gets a wild look in $s eyes.", ch, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n gets a wild look in $s eyes.", ch, None, None, merc.TO_ROOM)
         if not ch.is_npc():
             if ch.is_pc:
                 cast("Pc", ch).check_improve("berserk", True, 2)  # Pc: is_pc above (see Living.is_npc)
@@ -95,5 +94,6 @@ def do_berserk(ctx: api.CommandCtx) -> None:
         if not ch.is_npc():
             if ch.is_pc:
                 cast("Pc", ch).check_improve("berserk", False, 2)  # Pc: is_pc above (see Living.is_npc)
+
 
 api.register("berserk", do_berserk, pos=merc.POS_FIGHTING, level=0, log=merc.LOG_NORMAL, show=1)

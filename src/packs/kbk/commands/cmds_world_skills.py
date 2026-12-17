@@ -86,7 +86,12 @@ def do_skills(ctx: api.CommandCtx) -> None:
     rows = []
     for sn, skill in const.skill_table.items():
         level = pc.guild.level_of(skill)  # ty: ignore[missing-union-attribute] a Pc has a guild once creation chose one
-        if not (level < merc.LEVEL_HERO + 1 and min_lev <= level <= max_lev and skill.spell_fun is None and pc.learned.get(sn, 0) > 0):
+        if not (
+            level < merc.LEVEL_HERO + 1
+            and min_lev <= level <= max_lev
+            and skill.spell_fun is None
+            and pc.learned.get(sn, 0) > 0
+        ):
             continue
         if name and name.lower() not in skill.name.lower():  # str_infix
             continue
@@ -176,7 +181,11 @@ def do_gain(ctx: api.CommandCtx) -> None:
     if "revert".startswith(arg):
         if pc.train < 1:
             handler_game.act(
-                "$N tells you 'You do not have the training to apply to your skill practices yet.'", ch, None, trainer, merc.TO_CHAR
+                "$N tells you 'You do not have the training to apply to your skill practices yet.'",
+                ch,
+                None,
+                trainer,
+                merc.TO_CHAR,
             )
             return
         handler_game.act("$N helps you apply your training to skills practices.", ch, None, trainer, merc.TO_CHAR)
@@ -192,7 +201,9 @@ api.register("gain", do_gain, pos=merc.POS_STANDING, override=True)
 # --- call: a power --------------------------------------------------------------------
 
 
-def _call_target(ch: Living, sn: const.skill_type, target_name: str, arg2: str) -> tuple[Living | Items | None, int, Living | None] | None:
+def _call_target(
+    ch: Living, sn: const.skill_type, target_name: str, arg2: str
+) -> tuple[Living | Items | None, int, Living | None] | None:
     """KBK skills.c 1063-1176: what the power is called upon. None: the
     caller was told why."""
     victim: Living | None = None
@@ -314,7 +325,9 @@ def do_call(ctx: api.CommandCtx) -> None:
         ch.mana -= game_utils.c_div(mana, 2)
     else:
         ch.mana -= mana
-        if sn.target == merc.TAR_CHAR_OFFENSIVE and fight.is_safe(ch, cast("Living", victim)):  # Living: an offensive power has its victim
+        if sn.target == merc.TAR_CHAR_OFFENSIVE and fight.is_safe(
+            ch, cast("Living", victim)
+        ):  # Living: an offensive power has its victim
             return
         if sn.target == merc.TAR_CHAR_OFFENSIVE:
             hurt = cast("Living", victim)  # Living: as above
@@ -328,11 +341,20 @@ def do_call(ctx: api.CommandCtx) -> None:
         if sn.spell_fun is None:
             ch.send("That's not a spell!\n")  # KBK magic.c spell_null 4358
         else:
-            cast("SpellFun", sn.spell_fun)(sn.name, ch.level, ch, vo, target)  # SpellFun: neither None nor SPELL_FUN_NULL (above)
+            cast("SpellFun", sn.spell_fun)(
+                sn.name, ch.level, ch, vo, target
+            )  # SpellFun: neither None nor SPELL_FUN_NULL (above)
         if ch.is_pc:
             cast("Pc", ch).check_improve(sn.name, True, 1)  # Pc: is_pc
-    if (sn.target == merc.TAR_CHAR_OFFENSIVE or (sn.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR)) and victim is not None:
-        if victim is not ch and victim.master != ch.instance_id and victim.in_room is ch.in_room and victim.fighting is None:
+    if (
+        sn.target == merc.TAR_CHAR_OFFENSIVE or (sn.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR)
+    ) and victim is not None:
+        if (
+            victim is not ch
+            and victim.master != ch.instance_id
+            and victim.in_room is ch.in_room
+            and victim.fighting is None
+        ):
             fight.check_killer(victim, ch)
             fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
 
@@ -343,23 +365,99 @@ api.register("call", do_call, pos=merc.POS_FIGHTING)
 # --- plant explosive ------------------------------------------------------------------
 
 _WORD_ONE = (
-    "a black", "a ruby-laden", "a jade-encrusted", "an ornate", "an exquisite", "a gleaming white", "a glinting",
-    "a heavy", "an ancient", "a dusty", "an intricately-decorated", "a large", "an enormous", "a dull", "a red",
-    "a blue-hued", "a chromatic", "a shining", "a blackened", "a slightly charred", "a finely-crafted",
-    "a grey-tinted", "a glimmering", "a long-forgotten", "a polished", "a battered", "a fiery", "an ice-encrusted",
+    "a black",
+    "a ruby-laden",
+    "a jade-encrusted",
+    "an ornate",
+    "an exquisite",
+    "a gleaming white",
+    "a glinting",
+    "a heavy",
+    "an ancient",
+    "a dusty",
+    "an intricately-decorated",
+    "a large",
+    "an enormous",
+    "a dull",
+    "a red",
+    "a blue-hued",
+    "a chromatic",
+    "a shining",
+    "a blackened",
+    "a slightly charred",
+    "a finely-crafted",
+    "a grey-tinted",
+    "a glimmering",
+    "a long-forgotten",
+    "a polished",
+    "a battered",
+    "a fiery",
+    "an ice-encrusted",
     "a pulsing",
 )
 # KBK skips case 21: its word stays NULL, which glibc's sprintf writes "(null)".
 _WORD_TWO = (
-    "steel", "iron", "wooden", "mithril", "glass", "stone", "silver", "gold", "adamantite", "brass", "bronze",
-    "crystal", "ivory", "diamond", "golden", "wood", "onyx", "bone", "metallic", "metal", "(null)", "obsidian",
+    "steel",
+    "iron",
+    "wooden",
+    "mithril",
+    "glass",
+    "stone",
+    "silver",
+    "gold",
+    "adamantite",
+    "brass",
+    "bronze",
+    "crystal",
+    "ivory",
+    "diamond",
+    "golden",
+    "wood",
+    "onyx",
+    "bone",
+    "metallic",
+    "metal",
+    "(null)",
+    "obsidian",
     "dragonscale",
 )
 _WORD_THREE = (
-    "sword", "axe", "whip", "flail", "pike", "spear", "polearm", "blade", "dagger", "skewer", "double-bladed axe",
-    "cleaver", "bastard sword", "great axe", "poleaxe", "halberd", "mace", "hammer", "double-bladed sword",
-    "breastplate", "helmet", "helm", "shortsword", "longsword", "morning-star", "skull cap", "shortspear",
-    "long spear", "chest harness", "chest-protector", "torso", "cap", "full helm", "dirk", "hand-axe", "large axe",
+    "sword",
+    "axe",
+    "whip",
+    "flail",
+    "pike",
+    "spear",
+    "polearm",
+    "blade",
+    "dagger",
+    "skewer",
+    "double-bladed axe",
+    "cleaver",
+    "bastard sword",
+    "great axe",
+    "poleaxe",
+    "halberd",
+    "mace",
+    "hammer",
+    "double-bladed sword",
+    "breastplate",
+    "helmet",
+    "helm",
+    "shortsword",
+    "longsword",
+    "morning-star",
+    "skull cap",
+    "shortspear",
+    "long spear",
+    "chest harness",
+    "chest-protector",
+    "torso",
+    "cap",
+    "full helm",
+    "dirk",
+    "hand-axe",
+    "large axe",
     "claymore",
 )
 
@@ -408,7 +506,11 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
         return
     chance = game_utils.number_percent()
     af = handler.init_affect(
-        "plant explosive", 60, duration, aftype=state.AFT_POWER, msg="prevents planting of explosives",
+        "plant explosive",
+        60,
+        duration,
+        aftype=state.AFT_POWER,
+        msg="prevents planting of explosives",
     )
     if chance <= 80:
         explosive = object_creator.create_item(instance.item_templates[OBJ_VNUM_THIEF_PLANT_EXPLOSIVE], 55)
@@ -429,7 +531,9 @@ def do_plant_explosive(ctx: api.CommandCtx) -> None:
         ch.affect_add(af)
         ch.send("You failed to plant the explosive, but remained uncaught.\n")
     else:
-        victim.do_yell("%s is attempting to plant something within my possessions!" % (ch.short_descr if ch.is_npc() else ch.name))
+        victim.do_yell(
+            "%s is attempting to plant something within my possessions!" % (ch.short_descr if ch.is_npc() else ch.name)
+        )
         fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
         af.duration = game_utils.c_div(duration, 3)
         ch.affect_add(af)
@@ -597,8 +701,10 @@ def do_specialize(ctx: api.CommandCtx) -> None:
         ch.send("You can't specialize in that.\n")
         return
     pairs = {
-        (specs.WEAPON_STAFF, specs.WEAPON_SPEAR), (specs.WEAPON_SPEAR, specs.WEAPON_STAFF),
-        (specs.WEAPON_WHIP, specs.WEAPON_FLAIL), (specs.WEAPON_FLAIL, specs.WEAPON_WHIP),
+        (specs.WEAPON_STAFF, specs.WEAPON_SPEAR),
+        (specs.WEAPON_SPEAR, specs.WEAPON_STAFF),
+        (specs.WEAPON_WHIP, specs.WEAPON_FLAIL),
+        (specs.WEAPON_FLAIL, specs.WEAPON_WHIP),
     }
     sn = handler_magic.skill_lookup(arg)
     taken = False

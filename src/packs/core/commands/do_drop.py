@@ -31,9 +31,7 @@ def do_drop(ctx: api.CommandCtx) -> None:
         silver = 0
         amount = game_utils.atoi(arg)
         argument, arg = game_utils.read_word(argument)
-        if amount <= 0 or (
-            arg != "coins" and arg != "coin" and arg != "gold" and arg != "silver"
-        ):
+        if amount <= 0 or (arg != "coins" and arg != "coin" and arg != "gold" and arg != "silver"):
             ch.send("Sorry, you can't do that.\n")
             return
         if hooks.refused(ch, "drop coins", None):
@@ -59,17 +57,27 @@ def do_drop(ctx: api.CommandCtx) -> None:
                 gold += 1
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_SILVER_SOME:
-                silver += cast("int", item.value[0])  # money (the vnum test above names a money object): value[0] is its silver, a number
+                silver += cast(
+                    "int", item.value[0]
+                )  # money (the vnum test above names a money object): value[0] is its silver, a number
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_GOLD_SOME:
-                gold += cast("int", item.value[1])  # money (the vnum test above names a money object): value[1] is its gold, a number
+                gold += cast(
+                    "int", item.value[1]
+                )  # money (the vnum test above names a money object): value[1] is its gold, a number
                 item.extract()
             elif item.vnum == merc.OBJ_VNUM_COINS:
-                silver += cast("int", item.value[0])  # money (the vnum test above names a money object): value[0] is its silver, a number
-                gold += cast("int", item.value[1])  # money (the vnum test above names a money object): value[1] is its gold, a number
+                silver += cast(
+                    "int", item.value[0]
+                )  # money (the vnum test above names a money object): value[0] is its silver, a number
+                gold += cast(
+                    "int", item.value[1]
+                )  # money (the vnum test above names a money object): value[1] is its gold, a number
                 item.extract()
         # Stock act_obj.c do_drop 578: obj_to_room(create_money(...)).
-        cast("Room", ch.in_room).put(object_creator.create_money(gold, silver))  # Room: the loop above read ch.in_room's items, which raises AttributeError for None
+        cast("Room", ch.in_room).put(
+            object_creator.create_money(gold, silver)
+        )  # Room: the loop above read ch.in_room's items, which raises AttributeError for None
         handler_game.act("$n drops some coins.", ch, None, None, merc.TO_ROOM)
         ch.send("OK.\n")
         return
@@ -117,22 +125,14 @@ def do_drop(ctx: api.CommandCtx) -> None:
                 if prog_triggers.fire_object("drop", item, ch):
                     continue
                 if item.extra_flags & ExtraFlag.MELT_DROP:
-                    handler_game.act(
-                        "$p dissolves into smoke.", ch, item, None, merc.TO_ROOM
-                    )
-                    handler_game.act(
-                        "$p dissolves into smoke.", ch, item, None, merc.TO_CHAR
-                    )
+                    handler_game.act("$p dissolves into smoke.", ch, item, None, merc.TO_ROOM)
+                    handler_game.act("$p dissolves into smoke.", ch, item, None, merc.TO_CHAR)
                     item.extract()
         if not found:
             if arg == "all":
-                handler_game.act(
-                    "You are not carrying anything.", ch, None, arg, merc.TO_CHAR
-                )
+                handler_game.act("You are not carrying anything.", ch, None, arg, merc.TO_CHAR)
             else:
-                handler_game.act(
-                    "You are not carrying any $T.", ch, None, arg[4:], merc.TO_CHAR
-                )
+                handler_game.act("You are not carrying any $T.", ch, None, arg[4:], merc.TO_CHAR)
 
 
 api.register("drop", do_drop, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

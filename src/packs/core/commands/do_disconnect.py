@@ -33,9 +33,7 @@ def do_disconnect(ctx: api.CommandCtx) -> None:
         ch.send("They aren't here.\n")
         return
     if victim.desc is None:
-        handler_game.act(
-            "$N doesn't have a descriptor.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("$N doesn't have a descriptor.", ch, None, victim, merc.TO_CHAR)
         return
     for d in merc.descriptor_list:
         if d == victim.desc:

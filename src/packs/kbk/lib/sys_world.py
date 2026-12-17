@@ -187,7 +187,20 @@ def un_garrotte(ch: Living) -> None:
 def find_door(ch: Living, arg: str) -> int:
     """KBK act_move.c find_door 759: the door, or -1 (no such keyword), -2 (no
     exit that way) or -3 (no door that way). It says nothing itself."""
-    names = {"n": 0, "north": 0, "e": 1, "east": 1, "s": 2, "south": 2, "w": 3, "west": 3, "u": 4, "up": 4, "d": 5, "down": 5}
+    names = {
+        "n": 0,
+        "north": 0,
+        "e": 1,
+        "east": 1,
+        "s": 2,
+        "south": 2,
+        "w": 3,
+        "west": 3,
+        "u": 4,
+        "up": 4,
+        "d": 5,
+        "down": 5,
+    }
     room = cast("Room", ch.in_room)  # Room: one who looks for a door is somewhere
     door = names.get(arg.lower())
     if door is None:
@@ -208,7 +221,11 @@ def in_wilderness(ch: Living) -> bool:
     """KBK act_move.c isInWilderness 3463-3470."""
     room = ch.in_room
     return room is not None and room.sector_type in (
-        merc.SECT_FIELD, merc.SECT_FOREST, merc.SECT_HILLS, merc.SECT_MOUNTAIN, merc.SECT_DESERT,
+        merc.SECT_FIELD,
+        merc.SECT_FOREST,
+        merc.SECT_HILLS,
+        merc.SECT_MOUNTAIN,
+        merc.SECT_DESERT,
     )
 
 
@@ -303,7 +320,12 @@ def move_char(ch: Living, door: int, follow: bool) -> None:  # noqa: C901, PLR09
     if ch.is_affected(AffectFlag.HIDE) and to_room.sector_type not in OPEN_SECTORS and not creeps:
         un_hide(ch)
     dir_name = merc.dir_name[door]
-    seen = ch.invis_level < merc.LEVEL_HERO and not creeps and not ch.is_affected(AffectFlag.SNEAK) and state.skill(ch, "shadowstep") <= 90
+    seen = (
+        ch.invis_level < merc.LEVEL_HERO
+        and not creeps
+        and not ch.is_affected(AffectFlag.SNEAK)
+        and state.skill(ch, "shadowstep") <= 90
+    )
     if seen:
         un_hide(ch)
         handler_game.act(_leaving(ch, in_room, to_room), ch, None, dir_name, merc.TO_ROOM)
@@ -366,13 +388,27 @@ def _hurricane(ch: Living, room: Room, times: int) -> bool:
         return False
     raf = raffects.room_affect_find(room, "hurricane")
     fight_lib = api.pack_module("kbk/lib/fight.py")
-    handler_game.act("A billowing wind knocks you down, preventing you from heading that way!", ch, None, None, merc.TO_CHAR)
+    handler_game.act(
+        "A billowing wind knocks you down, preventing you from heading that way!", ch, None, None, merc.TO_CHAR
+    )
     handler_game.act("A billowing wind knocks $n down!", ch, None, None, merc.TO_ROOM)
     owner = _state().owner(raf)
     dam = raf.level * times + game_utils.number_range(1, 5)
     fight_lib.damage_newer(
-        owner if owner is not None else ch, ch, dam, merc.TYPE_UNDEFINED, fight_lib.DAM_WIND, True, fight_lib.HIT_UNBLOCKABLE, fight_lib.HIT_NOADD,
-        fight_lib.HIT_NOMULT, "fall", fight_lib.PLURAL, fight_lib.DAM_POSSESSIVE, None, False,
+        owner if owner is not None else ch,
+        ch,
+        dam,
+        merc.TYPE_UNDEFINED,
+        fight_lib.DAM_WIND,
+        True,
+        fight_lib.HIT_UNBLOCKABLE,
+        fight_lib.HIT_NOADD,
+        fight_lib.HIT_NOMULT,
+        "fall",
+        fight_lib.PLURAL,
+        fight_lib.DAM_POSSESSIVE,
+        None,
+        False,
     )
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
     return True
@@ -429,8 +465,12 @@ def _centurions_block(ch: Living, door: int) -> bool:
         if held.empire_prev:
             way = _room(ch).exit[door]
             if way is not None and way.to_room and instance.rooms[way.to_room].vnum == held.empire_prev:
-                handler_game.act("You turn away from the Centurion and return the way you came.", ch, None, None, merc.TO_CHAR)
-                handler_game.act("$n turns away from the Centurion and returns the way $e came.", ch, None, None, merc.TO_ROOM)
+                handler_game.act(
+                    "You turn away from the Centurion and return the way you came.", ch, None, None, merc.TO_CHAR
+                )
+                handler_game.act(
+                    "$n turns away from the Centurion and returns the way $e came.", ch, None, None, merc.TO_ROOM
+                )
                 break
             handler_game.act("An Imperial Centurion blocks the way.", ch, None, None, merc.TO_CHAR)
             return True
@@ -448,13 +488,18 @@ def _pays_the_way(ch: Living, door: int, in_room: Room, to_room: Room, state: An
     if (in_room.sector_type == merc.SECT_WATER_NOSWIM or to_room.sector_type == merc.SECT_WATER_NOSWIM) and not (
         ch.is_affected(AffectFlag.FLYING) or ch.is_affected(state.flag(AffectFlag, "waterbreathing"))
     ):
-        boat = ch.is_immortal() or any(instance.items[i].item_type == merc.ITEM_BOAT for i in ch.inventory if i in instance.items)
+        boat = ch.is_immortal() or any(
+            instance.items[i].item_type == merc.ITEM_BOAT for i in ch.inventory if i in instance.items
+        )
         if not boat:
             ch.send("You need a boat to go there.\n")
             return False
     if prog_triggers.move_stopped(ch, in_room, door):
         return False
-    move = MOVEMENT_LOSS[min(SECT_MAX - 1, max(0, in_room.sector_type))] + MOVEMENT_LOSS[min(SECT_MAX - 1, max(0, to_room.sector_type))]
+    move = (
+        MOVEMENT_LOSS[min(SECT_MAX - 1, max(0, in_room.sector_type))]
+        + MOVEMENT_LOSS[min(SECT_MAX - 1, max(0, to_room.sector_type))]
+    )
     cabals = api.pack_module("kbk/lib/cabals_helpers.py")
     pathfinding = state.skill(ch, "pathfinding")
     if pathfinding > 0 and in_wilderness(ch) and not cabals.cabal_down(ch, "rager", False):
@@ -531,8 +576,20 @@ def _snare(ch: Living, to_room: Room, state: Any) -> bool:  # noqa: ANN401 the m
         or (ch.is_immortal() and not maker.is_immortal())
     ):
         return False
-    handler_game.act("A tangled mass of vines descends upon you, entangling you and rendering you immobile!", ch, None, None, merc.TO_CHAR)
-    handler_game.act("A tangled mass of vines descends upon $n, entangling $m and rendering $m immobile!", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "A tangled mass of vines descends upon you, entangling you and rendering you immobile!",
+        ch,
+        None,
+        None,
+        merc.TO_CHAR,
+    )
+    handler_game.act(
+        "A tangled mass of vines descends upon $n, entangling $m and rendering $m immobile!",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
+    )
     af = handler_game.AFFECT_DATA()
     af.where, af.type, af.level, af.duration = merc.TO_AFFECTS, "snare", ch.level, 1
     af.location, af.modifier, af.bitvector = merc.APPLY_NONE, 0, 0
@@ -551,7 +608,12 @@ def _dragsnare(ch: Living, in_room: Room, to_room: Room) -> bool:
         return False
     owner = _state().owner(raffects.room_affect_find(to_room, "drag snare"))
     # KBK's C reads a maker not in the game (NULL) and would crash: nobody is pulled.
-    if owner is None or not owner.is_affected("drag snare") or ch.is_affected(AffectFlag.FLYING) or owner.in_room is None:
+    if (
+        owner is None
+        or not owner.is_affected("drag snare")
+        or ch.is_affected(AffectFlag.FLYING)
+        or owner.in_room is None
+    ):
         return False
     owner.send("You feel someone step into your snare and give it a sharp pull!\n")
     ch.send("You feel a pull on your foot and suddenly you're somewhere else!\n")

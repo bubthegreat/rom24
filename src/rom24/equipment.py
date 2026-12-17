@@ -11,13 +11,13 @@ from typing import TYPE_CHECKING, cast
 from rom24 import instance, merc, registry
 
 if TYPE_CHECKING:
-
     from rom24.handler_item import Items
 
 
 __author__ = "syn"
 
 logger = logging.getLogger(__name__)
+
 
 @dataclass(frozen=True)
 class WearSlot:
@@ -71,6 +71,7 @@ def wear_label(name: str, where: str) -> None:
 
 class Equipment:
     """A stub base for a character. Its fields are always None, because Living uses Equipped."""
+
     # Always None: Living keeps its worn items in slots (Equipped), and an
     # Items finds its slot through equipped_to. They are still saved.
     _equipped: None
@@ -102,6 +103,7 @@ class Equipment:
 
 class Equipped:
     """The worn items of one character: a slot name to an object id, or None when the slot is empty."""
+
     # Slot name to the worn item's id, or None for an empty slot.
     _equipped: collections.OrderedDict[str, int | None]
 

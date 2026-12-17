@@ -82,6 +82,7 @@ if TYPE_CHECKING:
         after: Sequence[tuple[str, str]]
         until: str | Sequence[str]
 
+
 IMP = "Harnessimp"
 MAGE = "Magus"
 CLERIC = "Clerica"
@@ -338,7 +339,9 @@ def _obj(obj: tuple[int, str], **kw: Unpack[CastOptions]) -> Cast:
 
 def _buffs(target: str) -> list[tuple[str, str]]:
     """Affects on a target, for cancellation and dispel magic."""
-    return [("buff", "cast %s %s" % (quoted(spell), target)) for spell in ("sanctuary", "haste", "bless", "giant strength")]
+    return [
+        ("buff", "cast %s %s" % (quoted(spell), target)) for spell in ("sanctuary", "haste", "bless", "giant strength")
+    ]
 
 
 def _afflict(spell: str) -> list[tuple[str, str]]:
@@ -378,7 +381,11 @@ HEAT_METAL_HITS = (
     "sears your flesh",
     "throws a burning hot",
 )
-STONE = [("imp", "load obj %d" % EMERALD[0]), ("imp", "give %s {caster}" % EMERALD[1]), ("caster", "hold %s" % EMERALD[1])]
+STONE = [
+    ("imp", "load obj %d" % EMERALD[0]),
+    ("imp", "give %s {caster}" % EMERALD[1]),
+    ("caster", "hold %s" % EMERALD[1]),
+]
 
 
 def casts(spell: str, level: int) -> list[Cast]:
@@ -463,8 +470,22 @@ def casts(spell: str, level: int) -> list[Cast]:
         "sleep": [_mob(), Cast(OTHER), Cast("self", after=WAKE), Cast("")],
         "heat metal": [_mob(mob_setup=WIELDS_METAL, until=HEAT_METAL_HITS), Cast(OTHER), Cast("self"), Cast("")],
         "lightning breath": [_mob(), Cast(OTHER), Cast("self", after=[("step", str(DAZE_PASSES))]), Cast("")],
-        "dispel evil": [_mob(mob_setup=EVIL_MOB), _mob(mob_setup=EVIL_MOB + LOW_HP), _mob(), Cast(OTHER), Cast("self"), Cast("")],
-        "dispel good": [_mob(mob_setup=GOOD_MOB), _mob(mob_setup=GOOD_MOB + LOW_HP), _mob(), Cast(OTHER), Cast("self"), Cast("")],
+        "dispel evil": [
+            _mob(mob_setup=EVIL_MOB),
+            _mob(mob_setup=EVIL_MOB + LOW_HP),
+            _mob(),
+            Cast(OTHER),
+            Cast("self"),
+            Cast(""),
+        ],
+        "dispel good": [
+            _mob(mob_setup=GOOD_MOB),
+            _mob(mob_setup=GOOD_MOB + LOW_HP),
+            _mob(),
+            Cast(OTHER),
+            Cast("self"),
+            Cast(""),
+        ],
         "harm": [_mob(), _mob(mob_setup=LOW_HP), Cast(OTHER), Cast("self"), Cast("")],
         "ray of truth": [
             _mob(mob_setup=EVIL_MOB),
@@ -517,7 +538,6 @@ def only_prompt(step: StepRecord | None, who: str) -> bool:
     text = outputs.get(who, {}).get("stock", "")
     lines = [line.replace(BARE_LF, "").strip() for line in text.splitlines()]
     return all(not line or PROMPT_LINE.match(line) for line in lines)
-
 
 
 class Sweep:
@@ -866,9 +886,7 @@ def fight_section(sweep: Sweep) -> None:
         caster = caster_for(spell, sweep.level)
         if caster is None:
             continue
-        sweep.cast(
-            caster, spell, Cast(arg, mob=True, setup=[("imp", "force %s kill {caster}" % MOB_KW)])
-        )
+        sweep.cast(caster, spell, Cast(arg, mob=True, setup=[("imp", "force %s kill {caster}" % MOB_KW)]))
 
 
 IMMUNE_SPELLS = ("charm person", "magic missile", "cause light", "sleep")

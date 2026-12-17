@@ -139,13 +139,13 @@ def _object(row: area_files.ObjectRow, area: str) -> Items:
     from rom24 import handler_game, handler_item
 
     fields = {
-        name: getattr(row, name) for name in type(row).model_fields if name not in ("affects", "extra_descr", "packs", "override")
+        name: getattr(row, name)
+        for name in type(row).model_fields
+        if name not in ("affects", "extra_descr", "packs", "override")
     }
     # Type -1 and duration -1: the object's own, which no spell made and
     # which never ends (stock db2.c load_objects).
-    affected = [
-        handler_game.AFFECT_DATA(type=-1, duration=-1, valid=True, **dict(affect)) for affect in row.affects
-    ]
+    affected = [handler_game.AFFECT_DATA(type=-1, duration=-1, valid=True, **dict(affect)) for affect in row.affects]
     return handler_item.Items(
         **fields,
         area=area,
@@ -250,7 +250,9 @@ def _check_vnums(found: AreaRows) -> None:
                 told.append("%s.json: vnum %d twice" % (file, row.vnum))
             seen.add(row.vnum)
     mobs = {row.vnum for row in found.mobs}
-    told += ["shops.json: keeper %d is no mob of this area" % shop.keeper for shop in found.shops if shop.keeper not in mobs]
+    told += [
+        "shops.json: keeper %d is no mob of this area" % shop.keeper for shop in found.shops if shop.keeper not in mobs
+    ]
     if told:
         raise area_files.AreaFileError("bad area %s: %s" % (found.folder, "\n".join(told)))
 
@@ -266,8 +268,10 @@ def _missing(area: str, found: AreaRows) -> list[str]:
             wants.setdefault("no table has race %r (mobs %%s)" % mob.race, []).append(mob.vnum)
     for row in found.objects:
         for value in (row.value[place] for place in _SPELL_VALUES.get(row.item_type, ())):
-            if isinstance(value, str) and value and (
-                value not in const.skill_table or const.skill_table[value].spell_fun is const.SPELL_FUN_NULL
+            if (
+                isinstance(value, str)
+                and value
+                and (value not in const.skill_table or const.skill_table[value].spell_fun is const.SPELL_FUN_NULL)
             ):
                 wants.setdefault("no loaded code has spell %r (objects %%s)" % value, []).append(row.vnum)
     return ["area %s: %s" % (area, text % ", ".join(str(vnum) for vnum in vnums)) for text, vnums in wants.items()]
@@ -281,7 +285,11 @@ def dropped(found: AreaRows) -> dict[Kind, list[int]]:
         "object": {row.vnum for row in found.objects},
     }
     return {
-        kind: [vnum for vnum, held in layers[kind].items() if vnum not in kept[kind] and found.owner in [one.owner for one in held[1:]]]
+        kind: [
+            vnum
+            for vnum, held in layers[kind].items()
+            if vnum not in kept[kind] and found.owner in [one.owner for one in held[1:]]
+        ]
         for kind in layers
     }
 
@@ -327,7 +335,9 @@ def _put_mob(vnum: int) -> None:
         mob.killed = instance.npc_templates[vnum].killed
     shops = [layer.shop for layer in held if layer.shop]
     if shops:
-        mob.pShop = world_classes.Shop(**shops[-1].model_dump(exclude={"buy_type"}), buy_type=dict(enumerate(shops[-1].buy_type)))
+        mob.pShop = world_classes.Shop(
+            **shops[-1].model_dump(exclude={"buy_type"}), buy_type=dict(enumerate(shops[-1].buy_type))
+        )
     instance.npc_templates[vnum] = mob
 
 

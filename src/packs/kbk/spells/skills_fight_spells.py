@@ -32,9 +32,15 @@ def spell_evil_eye(ctx: api.SpellCtx) -> None:
     if victim is ch:
         ch.send("You can't do such a thing.\n")
         return
-    handler_game.act("$n's eyes turn pitch-black and a surging darkness erupts at $N.", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(
-        "Your eyes turn pitch-black and a stream of pure negative energy streams out at $N.", ch, None, victim, merc.TO_CHAR
+        "$n's eyes turn pitch-black and a surging darkness erupts at $N.", ch, None, victim, merc.TO_NOTVICT
+    )
+    handler_game.act(
+        "Your eyes turn pitch-black and a stream of pure negative energy streams out at $N.",
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
     )
     victim.send("You feel a sudden intense agony burning into your skull.\n")
     if victim.affected_by & AffectFlag.BLIND:
@@ -48,7 +54,9 @@ def spell_evil_eye(ctx: api.SpellCtx) -> None:
         if handler_magic.saves_spell(level, victim, merc.DAM_NEGATIVE):
             saves += 1
     if saves == 0:
-        handler_game.act("$n's surging darkness devestates $N's skull, killing $M instantly!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n's surging darkness devestates $N's skull, killing $M instantly!", ch, None, victim, merc.TO_NOTVICT
+        )
         handler_game.act("Your darkness slays $N!", ch, None, victim, merc.TO_CHAR)
         victim.send("With a violent burning sensation your mind vaporises.\n")
         api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
@@ -87,7 +95,9 @@ def spell_power_word_kill(ctx: api.SpellCtx) -> None:
     if saves == 0:
         handler_game.act("$N shudders in shock as $S heart explodes!", ch, None, victim, merc.TO_NOTVICT)
         victim.send("You feel your heart rupture in a violent explosion of pain!\n")
-        handler_game.act("Your word of power vaporises $N's heart, killing $M instantly!", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "Your word of power vaporises $N's heart, killing $M instantly!", ch, None, victim, merc.TO_CHAR
+        )
         api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         return
     dam = game_utils.c_div(game_utils.dice(level, 14), saves)

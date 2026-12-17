@@ -1,4 +1,5 @@
 """Write the game's tables to JSON files."""
+
 from __future__ import annotations
 
 import json

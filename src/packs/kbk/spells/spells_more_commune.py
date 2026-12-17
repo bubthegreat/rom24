@@ -51,7 +51,9 @@ def spell_healing_sleep(ctx: api.SpellCtx) -> None:
     if victim.is_affected(AffectFlag.SLEEP) or not state_checks.IS_AWAKE(victim):
         handler_game.act("$N is already asleep.", ch, None, victim, merc.TO_CHAR)
         return
-    af = handler.init_affect("healing sleep", ctx.level, 3, merc.APPLY_NONE, 0, bitvector=AffectFlag.SLEEP, aftype=state.AFT_COMMUNE)
+    af = handler.init_affect(
+        "healing sleep", ctx.level, 3, merc.APPLY_NONE, 0, bitvector=AffectFlag.SLEEP, aftype=state.AFT_COMMUNE
+    )
     victim.affect_add(af)
     handler_game.act("You put $N into a deep healing sleep.", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n puts you into a deep healing sleep.", ch, None, victim, merc.TO_VICT)
@@ -126,7 +128,9 @@ def spell_blade_barrier(ctx: api.SpellCtx) -> None:
         dam = game_utils.dice(level, 3)
         spins = game_utils.number_range(4, 5)
     if game_utils.number_percent() > chance or victim is ch:
-        handler_game.act("$n creates a whirlwind of spinning blades which turn and strike $m down!", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n creates a whirlwind of spinning blades which turn and strike $m down!", ch, None, None, merc.TO_ROOM
+        )
         handler_game.act("Your blade barrier turns and strikes you down!", ch, None, None, merc.TO_CHAR)
         dam = game_utils.c_div(dam, 2)
         kbk_fight.damage(ch, ch, dam, ctx.sn, merc.DAM_SLASH, True)

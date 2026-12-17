@@ -26,6 +26,7 @@ from tools.difftest.servers import HarnessError
 
 class Client:
     """One telnet connection to a server (stock or port). It collects what the server sends in `raw` and `text`."""
+
     server: str
     sock: socket.socket
     filter: normalize.IacFilter

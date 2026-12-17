@@ -27,7 +27,9 @@ def do_reply(ctx: api.CommandCtx) -> None:
     if not victim:
         ch.send("They aren't here.\n")
         return
-    victim = cast("Living", victim)  # Living: the test above returned for reply's 0 and None; any other reply is a character (do_tell, do_give, do_buy and the rest store one)
+    victim = cast(
+        "Living", victim
+    )  # Living: the test above returned for reply's 0 and None; any other reply is a character (do_tell, do_give, do_buy and the rest store one)
     if not victim.desc and not victim.is_npc():
         if not channels.keep_tell(ch, victim, argument):
             return
@@ -48,9 +50,7 @@ def do_reply(ctx: api.CommandCtx) -> None:
         and not ch.is_immortal()
         and not state_checks.IS_IMMORTAL(victim)
     ):
-        handler_game.act(
-            "$E is not receiving tells.", ch, None, victim, merc.TO_CHAR, merc.POS_DEAD
-        )
+        handler_game.act("$E is not receiving tells.", ch, None, victim, merc.TO_CHAR, merc.POS_DEAD)
         return
     if not state_checks.IS_IMMORTAL(victim) and not ch.is_awake():
         ch.send("In your dreams, or what?\n")

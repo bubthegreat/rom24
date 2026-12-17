@@ -91,7 +91,9 @@ def do_play(ctx: api.CommandCtx) -> None:
     if is_global:
         full = music.channel_songs[music.MAX_GLOBAL] > -1
     else:
-        full = cast("int", juke.value[4]) > -1  # jukebox value[0..4] are numbers (its line and its queued songs, stock music.c song_update); _find_juke gives only a jukebox
+        full = (
+            cast("int", juke.value[4]) > -1
+        )  # jukebox value[0..4] are numbers (its line and its queued songs, stock music.c song_update); _find_juke gives only a jukebox
     if full:
         ch.send("The jukebox is full up right now.\n")
         return
@@ -117,7 +119,9 @@ def do_play(ctx: api.CommandCtx) -> None:
                 break
     else:
         for i in range(1, 5):
-            if cast("int", juke.value[i]) < 0:  # jukebox value[0..4] are numbers (its line and its queued songs, stock music.c song_update); _find_juke gives only a jukebox
+            if (
+                cast("int", juke.value[i]) < 0
+            ):  # jukebox value[0..4] are numbers (its line and its queued songs, stock music.c song_update); _find_juke gives only a jukebox
                 if i == 1:
                     juke.value[0] = -1
                 juke.value[i] = song_index

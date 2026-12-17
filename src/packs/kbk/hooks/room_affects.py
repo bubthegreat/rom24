@@ -135,9 +135,20 @@ def entered_room(ch: Living, room: Room) -> None:
         if raf.level == 125:
             kbk_fight = _kbk_fight()
             kbk_fight.damage_newer(
-                ch, ch, game_utils.number_range(160, 190), merc.TYPE_UNDEFINED, merc.DAM_BASH, True,
-                kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "The fall", kbk_fight.PLURAL,
-                kbk_fight.DAM_NOT_POSSESSIVE, None, False,
+                ch,
+                ch,
+                game_utils.number_range(160, 190),
+                merc.TYPE_UNDEFINED,
+                merc.DAM_BASH,
+                True,
+                kbk_fight.HIT_UNBLOCKABLE,
+                kbk_fight.HIT_NOADD,
+                kbk_fight.HIT_NOMULT,
+                "The fall",
+                kbk_fight.PLURAL,
+                kbk_fight.DAM_NOT_POSSESSIVE,
+                None,
+                False,
             )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         owner.affect_strip("tripwire")

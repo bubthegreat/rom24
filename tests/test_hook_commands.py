@@ -217,7 +217,9 @@ def test_a_sit_prog_sees_to_it_all(pack, couch):
         assert run(ch, command + " couch") == "It is wet.\n"
         assert told.pop() == (ch, one, command) and not ch.on and ch.position == merc.POS_STANDING
     assert run(ch, "sit couch").startswith("It is wet.\nYou sit") and ch.on == one.instance_id
-    assert run(ch, "stand couch") == "It is wet.\n" and told[-1] == (ch, one, "stand") and ch.position == merc.POS_SITTING
+    assert (
+        run(ch, "stand couch") == "It is wet.\n" and told[-1] == (ch, one, "stand") and ch.position == merc.POS_SITTING
+    )
 
 
 # --- one rule of a command ---------------------------------------------------------
@@ -230,7 +232,9 @@ def test_recall_goes_where_the_hook_says(pack, make):
     assert hooks.recall_room(ch) == merc.ROOM_VNUM_TEMPLE
     run(ch, "recall")
     assert ch.in_room.vnum == merc.ROOM_VNUM_TEMPLE
-    told = pack("@api.hook(api.hooks.recall_room)\ndef home(ch):\n    told.append(ch)\n    return 3054 if ch.level else 99999\n")
+    told = pack(
+        "@api.hook(api.hooks.recall_room)\ndef home(ch):\n    told.append(ch)\n    return 3054 if ch.level else 99999\n"
+    )
     run(ch, "/")
     assert ch.in_room.vnum == 3054 and told == [ch]
     const.skill_table["word of recall"].spell_fun("word of recall", 50, mage, mage, merc.TARGET_CHAR)
@@ -272,7 +276,9 @@ def test_who_may_join_a_fight(pack, make):
         guard.fighting, other.fighting = other, guard
         assert not hooks.may_join_fight(ch, guard, other) and hooks.may_join_fight(ch, guard, None)
         for command in commands:
-            assert run(ch, command + (" cmdfirst" if command == "rescue" else " cityguard")).startswith(words.rstrip("\n")), command
+            assert run(ch, command + (" cmdfirst" if command == "rescue" else " cityguard")).startswith(
+                words.rstrip("\n")
+            ), command
         ch.leader = other.instance_id
         assert hooks.may_join_fight(ch, guard, other)
         ch.leader = None
@@ -368,7 +374,13 @@ def test_the_progs_of_using_one_thing(pack, make):
         run(ch, "get sword")
         text = run(ch, "give sword cmdtaker")
         assert text.startswith("A prog.\n") and sword.in_living is (other if gold else ch)
-        assert told == [(POTION, "", None), (SCROLL, "cmdtaker", other), (SWORD, "", None), (SWORD, "", None), (SWORD, "", other)]
+        assert told == [
+            (POTION, "", None),
+            (SCROLL, "cmdtaker", other),
+            (SWORD, "", None),
+            (SWORD, "", None),
+            (SWORD, "", other),
+        ]
         told.clear()
         for one in (potion, scroll, sword):
             if one.instance_id in instance.items:
@@ -409,7 +421,9 @@ def test_quaff_and_recite_ask(pack, no, make):
 def test_a_pack_takes_over_a_quit(pack, booted_world):
     """hooks.quits: one's own quit, and one that the game makes."""
     ch = make_pc(name="Hookquits")
-    told = pack("@api.hook(api.hooks.quits)\ndef stay(ch):\n    told.append(ch.name)\n    ch.send('You stay.\\n')\n    return True\n")
+    told = pack(
+        "@api.hook(api.hooks.quits)\ndef stay(ch):\n    told.append(ch.name)\n    ch.send('You stay.\\n')\n    return True\n"
+    )
     ch.captured.clear()
     run(ch, "quit")
     ch.do_quit("")

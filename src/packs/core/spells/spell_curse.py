@@ -35,21 +35,15 @@ def spell_curse(ctx: api.SpellCtx) -> None:
     if target == merc.TARGET_ITEM:
         obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
         if obj.extra_flags & ExtraFlag.EVIL:
-            handler_game.act(
-                "$p is already filled with evil.", ch, obj, None, merc.TO_CHAR
-            )
+            handler_game.act("$p is already filled with evil.", ch, obj, None, merc.TO_CHAR)
             return
 
         if obj.extra_flags & ExtraFlag.BLESS:
             paf = state_checks.affect_find(obj.affected, "bless")
-            if not handler_magic.saves_dispel(
-                level, paf.level if paf is not None else obj.level, 0
-            ):
+            if not handler_magic.saves_dispel(level, paf.level if paf is not None else obj.level, 0):
                 if paf:
                     obj.affect_remove(paf)
-                handler_game.act(
-                    "$p glows with a red aura.", ch, obj, None, merc.TO_ALL
-                )
+                handler_game.act("$p glows with a red aura.", ch, obj, None, merc.TO_ALL)
                 obj.extra_flags &= ~ExtraFlag.BLESS
                 return
             else:
@@ -78,8 +72,13 @@ def spell_curse(ctx: api.SpellCtx) -> None:
         return
 
     # character curses */
-    if cast("Living", victim).is_affected(AffectFlag.CURSE) or handler_magic.saves_spell(  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
-        level, cast("Living", victim), merc.DAM_NEGATIVE  # Living: as above
+    if (
+        cast("Living", victim).is_affected(AffectFlag.CURSE)
+        or handler_magic.saves_spell(  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
+            level,
+            cast("Living", victim),
+            merc.DAM_NEGATIVE,  # Living: as above
+        )
     ):
         return
     af = handler_game.AFFECT_DATA()

@@ -7,6 +7,7 @@ skill object instead. Those affects never wore off (``char_update`` crashed
 looking them up), the player could not be saved (the object is not JSON), and
 name checks such as ``cure poison`` missed them.
 """
+
 from helpers import make_pc, run, spawn_item, spawn_mob
 
 from rom24 import (

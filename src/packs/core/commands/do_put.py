@@ -35,7 +35,9 @@ def do_put(ctx: api.CommandCtx) -> None:
     if container.item_type != merc.ITEM_CONTAINER:
         ch.send("That's not a container.\n")
         return
-    if cast("int", container.value[1]) & ContainerFlag.CLOSED:  # a container (item type tested above): value[1] is its flags, a number
+    if (
+        cast("int", container.value[1]) & ContainerFlag.CLOSED
+    ):  # a container (item type tested above): value[1] is its flags, a number
         handler_game.act("The $d is closed.", ch, None, container.name, merc.TO_CHAR)
         return
     if arg1 != "all" and not arg1.startswith("all."):
@@ -56,8 +58,11 @@ def do_put(ctx: api.CommandCtx) -> None:
             ch.send("You have a feeling that would be a bad idea.\n")
             return
         if item.get_weight() + container.true_weight() > (
-            cast("int", container.value[0]) * 10  # a container (item type tested above): value[0] is its capacity, a number
-        ) or item.get_weight() > (cast("int", container.value[3]) * 10):  # a container (item type tested above): value[3] is its largest item's weight, a number
+            cast("int", container.value[0])
+            * 10  # a container (item type tested above): value[0] is its capacity, a number
+        ) or item.get_weight() > (
+            cast("int", container.value[3]) * 10
+        ):  # a container (item type tested above): value[3] is its largest item's weight, a number
             ch.send("It won't fit.\n")
             return
         if container.vnum == merc.OBJ_VNUM_PIT and not container.wear_flags & WearFlag.TAKE:
@@ -68,7 +73,9 @@ def do_put(ctx: api.CommandCtx) -> None:
         ch.get(item)
         container.put(item)
 
-        if cast("int", container.value[1]) & ContainerFlag.PUT_ON:  # a container (item type tested above): value[1] is its flags, a number
+        if (
+            cast("int", container.value[1]) & ContainerFlag.PUT_ON
+        ):  # a container (item type tested above): value[1] is its flags, a number
             handler_game.act("$n puts $p on $P.", ch, item, container, merc.TO_ROOM)
             handler_game.act("You put $p on $P.", ch, item, container, merc.TO_CHAR)
         else:
@@ -87,8 +94,13 @@ def do_put(ctx: api.CommandCtx) -> None:
                 and item != container
                 and ch.can_drop_item(item)
                 and item.get_weight() + container.true_weight()
-                <= (cast("int", container.value[0]) * 10)  # a container (item type tested above): value[0] is its capacity, a number
-                and item.get_weight() < (cast("int", container.value[3]) * 10)  # a container (item type tested above): value[3] is its largest item's weight, a number
+                <= (
+                    cast("int", container.value[0]) * 10
+                )  # a container (item type tested above): value[0] is its capacity, a number
+                and item.get_weight()
+                < (
+                    cast("int", container.value[3]) * 10
+                )  # a container (item type tested above): value[3] is its largest item's weight, a number
                 and not hooks.refusal(ch, "put", item)
             ):
                 if container.vnum == merc.OBJ_VNUM_PIT and not item.wear_flags & WearFlag.TAKE:
@@ -98,20 +110,14 @@ def do_put(ctx: api.CommandCtx) -> None:
                         item.timer = game_utils.number_range(100, 200)
                 ch.get(item)
                 container.put(item)
-                if cast("int", container.value[1]) & ContainerFlag.PUT_ON:  # a container (item type tested above): value[1] is its flags, a number
-                    handler_game.act(
-                        "$n puts $p on $P.", ch, item, container, merc.TO_ROOM
-                    )
-                    handler_game.act(
-                        "You put $p on $P.", ch, item, container, merc.TO_CHAR
-                    )
+                if (
+                    cast("int", container.value[1]) & ContainerFlag.PUT_ON
+                ):  # a container (item type tested above): value[1] is its flags, a number
+                    handler_game.act("$n puts $p on $P.", ch, item, container, merc.TO_ROOM)
+                    handler_game.act("You put $p on $P.", ch, item, container, merc.TO_CHAR)
                 else:
-                    handler_game.act(
-                        "$n puts $p in $P.", ch, item, container, merc.TO_ROOM
-                    )
-                    handler_game.act(
-                        "You put $p in $P.", ch, item, container, merc.TO_CHAR
-                    )
+                    handler_game.act("$n puts $p in $P.", ch, item, container, merc.TO_ROOM)
+                    handler_game.act("You put $p in $P.", ch, item, container, merc.TO_CHAR)
 
 
 api.register("put", do_put, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

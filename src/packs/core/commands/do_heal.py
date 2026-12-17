@@ -34,9 +34,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
     argument, arg = game_utils.read_word(argument)
     if not arg:
         # display price list: stock healer.c 67-78, tabs and all
-        handler_game.act(
-            "$N says 'I offer the following spells:'", ch, None, mob, merc.TO_CHAR
-        )
+        handler_game.act("$N says 'I offer the following spells:'", ch, None, mob, merc.TO_CHAR)
         ch.send("  light: cure light wounds      10 gold\n")
         ch.send("  serious: cure serious wounds  15 gold\n")
         ch.send("  critic: cure critical wounds  25 gold\n")
@@ -104,9 +102,7 @@ def do_heal(ctx: api.CommandCtx) -> None:
         words = "candusima"
         cost = 500
     else:
-        handler_game.act(
-            "$N says 'Type 'heal' for a list of spells.'", ch, None, mob, merc.TO_CHAR
-        )
+        handler_game.act("$N says 'Type 'heal' for a list of spells.'", ch, None, mob, merc.TO_CHAR)
         return
     if cost > (ch.gold * 100 + ch.silver):
         handler_game.act(
@@ -133,7 +129,9 @@ def do_heal(ctx: api.CommandCtx) -> None:
     # value is None, not -1.
     if sn is None:
         return
-    cast("SpellFun", spell)(sn.name, mob.level, mob, ch, merc.TARGET_CHAR)  # SpellFun: each choice above takes a cure or refresh spell's spell_fun (a real spell); mana returned above
+    cast("SpellFun", spell)(
+        sn.name, mob.level, mob, ch, merc.TARGET_CHAR
+    )  # SpellFun: each choice above takes a cure or refresh spell's spell_fun (a real spell); mana returned above
 
 
 api.register("heal", do_heal, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

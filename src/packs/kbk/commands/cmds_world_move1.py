@@ -371,9 +371,16 @@ def do_sneak(ctx: api.CommandCtx) -> None:
         return
     if game_utils.number_percent() < ch.get_skill("sneak"):
         state.improve(ch, "sneak", True, 3)
-        ch.affect_add(handler.init_affect(
-            "sneak", ch.level, ch.level, bitvector=AffectFlag.SNEAK, aftype=state.AFT_SKILL, msg="grants quiet movement",
-        ))
+        ch.affect_add(
+            handler.init_affect(
+                "sneak",
+                ch.level,
+                ch.level,
+                bitvector=AffectFlag.SNEAK,
+                aftype=state.AFT_SKILL,
+                msg="grants quiet movement",
+            )
+        )
         ch.send("You begin sneaking.\n")
     else:
         state.improve(ch, "sneak", False, 3)
@@ -554,7 +561,10 @@ def do_path(ctx: api.CommandCtx) -> None:
             distance[_id(there)] = distance[_id(here)] + 1
             if (area is not None and there.area == destination.area) or there is destination:
                 name = area.name if area is not None else state.get_name(cast("Living", victim))
-                ch.send("Shortest path to %s is %d steps: %s.\n" % (name, distance[_id(there)], _steps(here, door, came_from)))
+                ch.send(
+                    "Shortest path to %s is %d steps: %s.\n"
+                    % (name, distance[_id(there)], _steps(here, door, came_from))
+                )
                 return
             came_from[_id(there)] = here
             queue.append(there)

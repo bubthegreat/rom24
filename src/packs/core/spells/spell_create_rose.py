@@ -34,8 +34,6 @@ def spell_create_rose(ctx: api.SpellCtx) -> None:
         ch.send("You try to create a rose, but nothing happens.\n")
         return
     rose = object_creator.create_item(template, 0)
-    handler_game.act(
-        "$n has created a beautiful red rose.", ch, rose, None, merc.TO_ROOM
-    )
+    handler_game.act("$n has created a beautiful red rose.", ch, rose, None, merc.TO_ROOM)
     ch.send("You create a beautiful red rose.\n")
     ch.put(rose)

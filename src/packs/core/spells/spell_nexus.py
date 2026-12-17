@@ -40,7 +40,8 @@ def spell_nexus(ctx: api.SpellCtx) -> None:
         or not ch.can_see_room(to_room.instance_id)
         or not ch.can_see_room(from_room.instance_id)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_nexus (magic2.c 116) passes the NULL from_room to can_see_room, which reads it
         or to_room.room_flags & RoomFlag.SAFE
-        or cast("Room", from_room).room_flags & RoomFlag.SAFE  # Room: the can_see_room test above read from_room, which raises AttributeError for None
+        or cast("Room", from_room).room_flags
+        & RoomFlag.SAFE  # Room: the can_see_room test above read from_room, which raises AttributeError for None
         or to_room.room_flags & RoomFlag.PRIVATE
         or to_room.room_flags & RoomFlag.SOLITARY
         or to_room.room_flags & RoomFlag.NO_RECALL
@@ -57,27 +58,19 @@ def spell_nexus(ctx: api.SpellCtx) -> None:
         return
 
     stone = ch.slots.held
-    if not ch.is_immortal() and (
-        stone is None or stone.item_type != merc.ITEM_WARP_STONE
-    ):
+    if not ch.is_immortal() and (stone is None or stone.item_type != merc.ITEM_WARP_STONE):
         ch.send("You lack the proper component for this spell.\n")
         return
 
     if stone and stone.item_type == merc.ITEM_WARP_STONE:
-        handler_game.act(
-            "You draw upon the power of $p.", ch, stone, None, merc.TO_CHAR
-        )
-        handler_game.act(
-            "It flares brightly and vanishes!", ch, stone, None, merc.TO_CHAR
-        )
+        handler_game.act("You draw upon the power of $p.", ch, stone, None, merc.TO_CHAR)
+        handler_game.act("It flares brightly and vanishes!", ch, stone, None, merc.TO_CHAR)
         # Stock extract_obj: obj_from_char unequips the stone silently (no
         # "You stop using" line, and NOREMOVE does not hold it).
         stone.extract()
 
     # portal one */
-    portal = object_creator.create_item(
-        instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
-    )
+    portal = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_PORTAL], 0)
     portal.timer = 1 + game_utils.c_div(level, 10)
     # Stock magic2.c spell_nexus: value[3] = the room's vnum (do_enter
     # reads it with get_room_index).
@@ -94,9 +87,7 @@ def spell_nexus(ctx: api.SpellCtx) -> None:
         return
 
     # portal two */
-    portal = object_creator.create_item(
-        instance.item_templates[merc.OBJ_VNUM_PORTAL], 0
-    )
+    portal = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_PORTAL], 0)
     portal.timer = 1 + game_utils.c_div(level, 10)
     portal.value[3] = cast("Room", from_room).vnum  # Room: as above
 
@@ -105,9 +96,5 @@ def spell_nexus(ctx: api.SpellCtx) -> None:
 
     if to_room.people:
         vch = instance.characters[to_room.people[0]]
-        handler_game.act(
-            "$p rises up from the ground.", vch, portal, None, merc.TO_ROOM
-        )
-        handler_game.act(
-            "$p rises up from the ground.", vch, portal, None, merc.TO_CHAR
-        )
+        handler_game.act("$p rises up from the ground.", vch, portal, None, merc.TO_ROOM)
+        handler_game.act("$p rises up from the ground.", vch, portal, None, merc.TO_CHAR)

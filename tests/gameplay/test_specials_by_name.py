@@ -1,5 +1,6 @@
 """A mob holds the name of its special procedure, not the function: a pack
 file that is loaded again then reaches the mobs already in the game."""
+
 import json
 import os
 
@@ -10,14 +11,14 @@ from rom24 import area_loader_json, instance, merc, object_creator, registry, se
 from rom24.flags import ActFlag
 
 CITYGUARD = 3060
-SPEC = '''
+SPEC = """
 from rom24 import api
 
 @api.special("spec_zztest")
 def spec_zztest(mob):
     mob.told.append("%s")
     return True
-'''
+"""
 
 
 @pytest.fixture
@@ -72,8 +73,18 @@ def test_an_area_tells_once_of_each_special_no_code_has(booted_world, tmp_path, 
         area = {**json.load(fp), "name": "zzspecland"}
     folder = tmp_path / "zzspecland"
     folder.mkdir()
-    mobs = [{**row, "vnum": vnum, "spec_fun": spec} for vnum, spec in ((99001, "spec_gone"), (99002, "spec_gone"), (99003, "spec_fido"))]
-    for name, rows in (("area", area), ("mobiles", mobs), ("rooms", []), ("objects", []), ("resets", []), ("shops", [])):
+    mobs = [
+        {**row, "vnum": vnum, "spec_fun": spec}
+        for vnum, spec in ((99001, "spec_gone"), (99002, "spec_gone"), (99003, "spec_fido"))
+    ]
+    for name, rows in (
+        ("area", area),
+        ("mobiles", mobs),
+        ("rooms", []),
+        ("objects", []),
+        ("resets", []),
+        ("shops", []),
+    ):
         (folder / (name + ".json")).write_text(json.dumps(rows))
     area_loader_json.load_area(str(folder))
     told = [record.getMessage() for record in caplog.records if "spec_" in record.getMessage()]

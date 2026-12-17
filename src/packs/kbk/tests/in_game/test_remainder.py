@@ -37,9 +37,17 @@ def mob(booted_world):
 
 
 def affect(ch, name, bit=0, level=30):
-    ch.affect_add(handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type=name, level=level, duration=10, location=merc.APPLY_NONE, modifier=0, bitvector=bit,
-    ))
+    ch.affect_add(
+        handler_game.AFFECT_DATA(
+            where=merc.TO_AFFECTS,
+            type=name,
+            level=level,
+            duration=10,
+            location=merc.APPLY_NONE,
+            modifier=0,
+            bitvector=bit,
+        )
+    )
 
 
 # --- hit -------------------------------------------------------------------------------------
@@ -91,9 +99,7 @@ def test_a_staff_takes_both_hands(players):
     ch.equip(torch, to_loc="light")
     staff = spawn_item(STAFF, ch)
     text = run(ch, "wield staff")
-    assert text == (
-        "You stop using a torch.\nYou wield a wooden staff.\nYou fumble and almost drop a wooden staff.\n"
-    )
+    assert text == ("You stop using a torch.\nYou wield a wooden staff.\nYou fumble and almost drop a wooden staff.\n")
     assert ch.get_eq("main_hand") is staff and ch.get_eq("light") is None
 
 
@@ -169,7 +175,10 @@ def test_info_lists_the_areas_rooms(players):
     assert run(imm, "info").startswith("Syntax:                 Short Description:\n")
     text = run(imm, "info room")
     assert text.startswith("Vnum    Heal  Mana  Room Name\n")
-    assert "[%5d] [%3d] [%3d] %s\n" % (imm.in_room.vnum, imm.in_room.heal_rate, imm.in_room.mana_rate, imm.in_room.name) in text
+    assert (
+        "[%5d] [%3d] [%3d] %s\n" % (imm.in_room.vnum, imm.in_room.heal_rate, imm.in_room.mana_rate, imm.in_room.name)
+        in text
+    )
     assert run(imm, "info nonsense") == "Syntax: info room|rflag|obj|type|mob\n"
     assert run(imm, "info type").startswith("Possible object types are:\n\nlight         scroll")
     assert run(imm, "info type jukebox").endswith("No object of this type found in this area.\n")

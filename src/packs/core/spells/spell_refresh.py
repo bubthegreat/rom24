@@ -25,7 +25,9 @@ def spell_refresh(ctx: api.SpellCtx) -> None:
     """Stock magic.c spell_refresh: restore move points equal to the caster's level, up to the maximum."""
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     victim.move = min(victim.move + level, victim.max_move)
     if victim.max_move == victim.move:
         victim.send("You feel fully refreshed!\n")

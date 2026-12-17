@@ -1,5 +1,6 @@
 """An old SHA-512 password becomes a scrypt hash at the next good login
 (cleanup wave Task 1). Every login here runs the real nanny states."""
+
 import hashlib
 import json
 import os

@@ -30,9 +30,7 @@ api.wear_label("about_body", "<worn on body>      ")
 api.wear_label("waist", "<worn on waist>     ")
 
 # KBK tables.c 1109-1123 sector_table names, by sector.
-SECTORS = (
-    "inside city field forest hills mountains water water unused air desert road underwater".split()
-)
+SECTORS = "inside city field forest hills mountains water water unused air desert road underwater".split()
 
 
 def _state() -> types.ModuleType:
@@ -127,8 +125,10 @@ def char_marks(victim: Living, viewer: Living) -> str:
     ):
         if shown:
             buf += mark
-    if not victim.is_npc() and victim.is_affected("cloak") and (
-        viewer.level > merc.LEVEL_HERO or api.pack_module("kbk/lib/cabals_helpers.py").of(viewer) == "ancient"
+    if (
+        not victim.is_npc()
+        and victim.is_affected("cloak")
+        and (viewer.level > merc.LEVEL_HERO or api.pack_module("kbk/lib/cabals_helpers.py").of(viewer) == "ancient")
     ):
         buf += "[[%s]] " % victim.true_name
     return buf
@@ -146,8 +146,11 @@ def char_line(victim: Living, viewer: Living) -> str:
     # KBK capitalize: the first letter up, the rest down.
     buf += terminal.as_typed(game_utils.capitalize(state_checks.PERS(victim, viewer)))
     if (
-        not viewer.comm & CommFlag.BRIEF and victim.position == merc.POS_STANDING and not viewer.on
-        and not victim.is_affected("cloak") and not disguised
+        not viewer.comm & CommFlag.BRIEF
+        and victim.position == merc.POS_STANDING
+        and not viewer.on
+        and not victim.is_affected("cloak")
+        and not disguised
     ):
         buf += terminal.as_typed(cast("Pc", victim).title)
     if viewer.is_immortal() and disguised:

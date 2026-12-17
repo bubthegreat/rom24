@@ -74,7 +74,9 @@ def do_buy(ctx: api.CommandCtx) -> None:
     items = [obj]
     if not obj.extra_flags & ExtraFlag.INVENTORY:
         carrying = list(keeper.inventory)
-        for t_obj_id in carrying[carrying.index(cast("int", obj.instance_id)) + 1 :]:  # obj is in the keeper's list (get_obj_keeper), so it has an id
+        for t_obj_id in carrying[
+            carrying.index(cast("int", obj.instance_id)) + 1 :
+        ]:  # obj is in the keeper's list (get_obj_keeper), so it has an id
             if len(items) >= number:
                 break
             t_obj = instance.items[t_obj_id]
@@ -142,7 +144,12 @@ def do_list(ctx: api.CommandCtx) -> None:
         item = instance.items[carrying[index]]
         index += 1
         cost = shop_utils.get_cost(keeper, item, True)
-        if item.equipped_to or not ch.can_see_item(item) or cost <= 0 or (arg and not game_utils.is_name(arg, item.name)):
+        if (
+            item.equipped_to
+            or not ch.can_see_item(item)
+            or cost <= 0
+            or (arg and not game_utils.is_name(arg, item.name))
+        ):
             continue
         if not found:
             found = True
@@ -185,7 +192,12 @@ def do_brandish(ctx: api.CommandCtx) -> None:
     hooks/commands.py's."""
     ch = ctx.ch
     staff = ch.get_eq("held")
-    if staff is not None and staff.item_type == merc.ITEM_STAFF and staff.value[4] == 1 and not hooks.refusal(ch, "brandish", staff):
+    if (
+        staff is not None
+        and staff.item_type == merc.ITEM_STAFF
+        and staff.value[4] == 1
+        and not hooks.refusal(ch, "brandish", staff)
+    ):
         _brandish_phylactery(ch, staff)
         return
     api.pack_module("core/commands/do_brandish.py").do_brandish(ctx)
@@ -200,11 +212,29 @@ def _brandish_phylactery(ch: Living, staff: Items) -> None:
 
 
 _RACES_OF = {
-    "human": ("human",), "dwarf": ("dwarf", "duergar"), "elf": ("elf",), "drow": ("dark-elf",),
-    "giant": ("cloud", "storm", "fire"), "centaur": ("centaur",), "troll": ("troll",), "draconian": ("draconian",),
+    "human": ("human",),
+    "dwarf": ("dwarf", "duergar"),
+    "elf": ("elf",),
+    "drow": ("dark-elf",),
+    "giant": ("cloud", "storm", "fire"),
+    "centaur": ("centaur",),
+    "troll": ("troll",),
+    "draconian": ("draconian",),
     "gnome": ("gnome",),
 }
-_CLASSES = ("ranger", "warrior", "assassin", "paladin", "thief", "necromancer", "channeler", "elementalist", "healer", "zealot", "bard")
+_CLASSES = (
+    "ranger",
+    "warrior",
+    "assassin",
+    "paladin",
+    "thief",
+    "necromancer",
+    "channeler",
+    "elementalist",
+    "healer",
+    "zealot",
+    "bard",
+)
 _CABALS = ("ancient", "arcana", "rager", "outlaw", "bounty", "knight", "sylvan")
 _MAGES = ("anti-paladin", "channeler", "necromancer", "elementalist")
 
@@ -283,9 +313,14 @@ def do_drink(ctx: api.CommandCtx) -> None:
     if obj.value[3] != 0:  # the drink was poisoned
         handler_game.act("$n chokes and gags.", ch, None, None, merc.TO_ROOM)
         ch.send("You choke and gag.\n")
-        ch.affect_join(handler.init_affect(
-            "poison", game_utils.number_fuzzy(amount), 3 * amount, bitvector=AffectFlag.POISON,
-        ))
+        ch.affect_join(
+            handler.init_affect(
+                "poison",
+                game_utils.number_fuzzy(amount),
+                3 * amount,
+                bitvector=AffectFlag.POISON,
+            )
+        )
     if cast("int", obj.value[0]) > 0:
         obj.value[1] = cast("int", obj.value[1]) - amount
 
@@ -324,10 +359,14 @@ def do_eat(ctx: api.CommandCtx) -> None:
         if obj.value[3] != 0:  # the food was poisoned
             handler_game.act("$n chokes and gags.", ch, None, None, merc.TO_ROOM)
             ch.send("You choke and gag.\n")
-            ch.affect_join(handler.init_affect(
-                "poison", game_utils.number_fuzzy(cast("int", obj.value[0])), 2 * cast("int", obj.value[0]),
-                bitvector=AffectFlag.POISON,
-            ))
+            ch.affect_join(
+                handler.init_affect(
+                    "poison",
+                    game_utils.number_fuzzy(cast("int", obj.value[0])),
+                    2 * cast("int", obj.value[0]),
+                    bitvector=AffectFlag.POISON,
+                )
+            )
     elif obj.item_type == merc.ITEM_PILL:
         for slot in (1, 2, 3, 4):
             handler_magic.obj_cast_spell(_spell(obj.value[slot]), cast("int", obj.value[0]), ch, ch, None)
@@ -387,10 +426,18 @@ def do_envenom(ctx: api.CommandCtx) -> None:
                 (merc.TO_WEAPON, merc.APPLY_DAMROLL, game_utils.c_div(ch.level, 9), 0),
                 (merc.TO_WEAPON, merc.APPLY_HITROLL, game_utils.c_div(ch.level, 9), 0),
             ):
-                item.affect_add(handler.init_affect(
-                    "poison", level, duration, location=location, modifier=modifier, bitvector=bit, where=where,
-                    aftype=state.AFT_SKILL,
-                ))
+                item.affect_add(
+                    handler.init_affect(
+                        "poison",
+                        level,
+                        duration,
+                        location=location,
+                        modifier=modifier,
+                        bitvector=bit,
+                        where=where,
+                        aftype=state.AFT_SKILL,
+                    )
+                )
             handler_game.act("$n coats $p with deadly venom.", ch, item, None, merc.TO_ROOM)
             handler_game.act("You coat $p with venom.", ch, item, None, merc.TO_CHAR)
             state.improve(ch, "envenom", True, 3)

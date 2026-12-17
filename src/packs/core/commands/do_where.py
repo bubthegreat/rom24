@@ -31,18 +31,27 @@ def do_where(ctx: api.CommandCtx) -> None:
             if (
                 d.is_connected(nanny.con_playing)
                 and victim
-                and not cast("Living", victim).is_npc()  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+                and not cast(
+                    "Living", victim
+                ).is_npc()  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
                 and cast("Living", victim).in_room  # Living: as above
-                and not cast("Room", cast("Living", victim).in_room).room_flags & RoomFlag.NOWHERE  # Living: as above; Room: the in_room test above
+                and not cast("Room", cast("Living", victim).in_room).room_flags
+                & RoomFlag.NOWHERE  # Living: as above; Room: the in_room test above
                 and (
-                    ch.is_room_owner(cast("Room", cast("Living", victim).in_room))  # Living: as above; Room: the in_room test above
-                    or not cast("Room", cast("Living", victim).in_room).is_private()  # Living: as above; Room: the in_room test above
+                    ch.is_room_owner(
+                        cast("Room", cast("Living", victim).in_room)
+                    )  # Living: as above; Room: the in_room test above
+                    or not cast(
+                        "Room", cast("Living", victim).in_room
+                    ).is_private()  # Living: as above; Room: the in_room test above
                 )
                 and cast("Room", cast("Living", victim).in_room).area == ch.in_room.area  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_where (act_info.c 2280) reads the NULL in_room's area; Living: as above; Room: the in_room test above
                 and ch.can_see(cast("Living", victim))  # Living: as above
             ):
                 found = True
-                ch.send("%-28s %s\n" % (victim.name, cast("Room", cast("Living", victim).in_room).name))  # Living: as above; Room: the in_room test above
+                ch.send(
+                    "%-28s %s\n" % (victim.name, cast("Room", cast("Living", victim).in_room).name)
+                )  # Living: as above; Room: the in_room test above
         if not found:
             ch.send("None\n")
 
@@ -62,9 +71,7 @@ def do_where(ctx: api.CommandCtx) -> None:
                 found = True
                 # Stock act_info.c 2305-2306 pads the name as it is; padded
                 # first, then escaped, so its width stays stock's.
-                ch.send(
-                    "%s %s\n" % (terminal.as_typed("%-28s" % state_checks.PERS(victim, ch)), victim.in_room.name)
-                )
+                ch.send("%s %s\n" % (terminal.as_typed("%-28s" % state_checks.PERS(victim, ch)), victim.in_room.name))
                 break
         if not found:
             handler_game.act("You didn't find any $T.", ch, None, arg, merc.TO_CHAR)

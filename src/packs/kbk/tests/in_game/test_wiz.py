@@ -108,9 +108,15 @@ def test_history_of_one_away_asks_finger(imm):
 
 def test_multicheck_lists_the_shared_hosts(imm, players, monkeypatch):
     one, two, three = players("Multione"), players("Multitwo"), players("Multithree")
-    monkeypatch.setattr(merc, "descriptor_list", [
-        FakeDesc(one, "a.home.net", 7), FakeDesc(three, "x.other.org", 9), FakeDesc(two, "b.home.net", 8),
-    ])
+    monkeypatch.setattr(
+        merc,
+        "descriptor_list",
+        [
+            FakeDesc(one, "a.home.net", 7),
+            FakeDesc(three, "x.other.org", 9),
+            FakeDesc(two, "b.home.net", 8),
+        ],
+    )
     assert run(imm, "multicheck") == "[  7  0] Multione@a.home.net\n[  8  0] Multitwo@b.home.net\n2 users\n"
     monkeypatch.setattr(merc, "descriptor_list", [FakeDesc(one, "a.home.net", 7), FakeDesc(two, "b.x.org", 8)])
     assert run(imm, "multicheck") == "No matches were found.\n"
@@ -226,8 +232,22 @@ def room(vnum):
 
 
 def test_the_world_commands_are_kbks(booted_world):
-    for name in ("arealinks", "areset", "arena", "copyover", "raffects", "rastrip", "astrip", "qcrumble",
-                 "brands", "unbrands", "vmstat", "vostat", "otype", "gget"):
+    for name in (
+        "arealinks",
+        "areset",
+        "arena",
+        "copyover",
+        "raffects",
+        "rastrip",
+        "astrip",
+        "qcrumble",
+        "brands",
+        "unbrands",
+        "vmstat",
+        "vostat",
+        "otype",
+        "gget",
+    ):
         assert interp.cmd_table[name].do_fun.__module__ != "rom24", name
     assert "element" not in interp.cmd_table  # KBK has no do_element (interp.c 101 is commented out)
     assert interp.cmd_table["gget"].show == 0 and interp.cmd_table["arena"].level == 54
@@ -334,7 +354,14 @@ def test_otype_lists_objects_of_a_type(players):
     god = players("Wwotype", level=60)
     sword = instance.item_templates[SWORD]
     row = "Area [%-25s] %5d (%3d/%3d) %-12s L%2d - %s\n" % (
-        sword.area, SWORD, api.pack_module("kbk/hooks/limits.py").real_copies(SWORD), sword.packs["kbk"].limit, sword.material, sword.level, sword.short_descr)
+        sword.area,
+        SWORD,
+        api.pack_module("kbk/hooks/limits.py").real_copies(SWORD),
+        sword.packs["kbk"].limit,
+        sword.material,
+        sword.level,
+        sword.short_descr,
+    )
     assert row in run(god, "otype weapon sword")
     assert row not in run(god, "otype weapon dagger")
     assert run(god, "otype weapon spoon") == "No such weapon type.\n"
@@ -458,7 +485,9 @@ def test_sockets_hides_the_address_below_60_and_is_for_59(players, said, monkeyp
     guild = const.guild_table["warrior"].who_name
     imm.trust = imm.level = 59
     run(imm, "sockets")
-    assert said(imm) == "[  7            Playing    0 %5s %s] unknown         Sockbob@unknown\nTotal of 1 user online.\n" % (
+    assert said(
+        imm
+    ) == "[  7            Playing    0 %5s %s] unknown         Sockbob@unknown\nTotal of 1 user online.\n" % (
         race,
         guild,
     )
@@ -472,7 +501,9 @@ def test_sockets_line_at_level_60(players, said, monkeypatch):
     monkeypatch.setattr(merc, "descriptor_list", [_Desc(bob)])
     race = const.pc_race_table["human"].who_name
     guild = const.guild_table["warrior"].who_name
-    assert run(imm, "sockets") == "[  7            Playing    0 %5s %s] 10.0.0.9        Sockann@far.away\nTotal of 1 user online.\n" % (
+    assert run(
+        imm, "sockets"
+    ) == "[  7            Playing    0 %5s %s] 10.0.0.9        Sockann@far.away\nTotal of 1 user online.\n" % (
         race,
         guild,
     )
@@ -669,13 +700,28 @@ class _Playing:
 
 
 def test_the_changed_b_commands_are_kbks(booted_world):
-    for name, level in (("purge", merc.L4), ("restore", merc.L5), ("transfer", merc.L5), ("peace", merc.L6),
-                        ("poofin", merc.L8), ("poofout", merc.L8), ("gecho", merc.L8), ("zecho", merc.L4),
-                        ("mwhere", merc.IM), ("stat", merc.IM), ("vnum", merc.L5), ("string", merc.L5),
-                        ("wiznet", merc.IM)):
+    for name, level in (
+        ("purge", merc.L4),
+        ("restore", merc.L5),
+        ("transfer", merc.L5),
+        ("peace", merc.L6),
+        ("poofin", merc.L8),
+        ("poofout", merc.L8),
+        ("gecho", merc.L8),
+        ("zecho", merc.L4),
+        ("mwhere", merc.IM),
+        ("stat", merc.IM),
+        ("vnum", merc.L5),
+        ("string", merc.L5),
+        ("wiznet", merc.IM),
+    ):
         assert interp.cmd_table[name].level == level, name
         # gecho and vnum are core's under KBK's row; transfer is core's, with hooks/commands.py's refusal
-        here = {"gecho": "kbk/commands/stock_rows.py", "vnum": "kbk/commands/stock_rows.py", "transfer": "core/commands/do_transfer.py"}
+        here = {
+            "gecho": "kbk/commands/stock_rows.py",
+            "vnum": "kbk/commands/stock_rows.py",
+            "transfer": "core/commands/do_transfer.py",
+        }
         assert interp.COMMANDS.source(name) == here.get(name, "kbk/commands/wiz_changed_b.py"), name
 
 
@@ -830,7 +876,13 @@ def test_alist_lists_each_area(players):
     out = run(god, "alist")
     assert out.startswith("[Num] [Area Name                  ] (lvnum-uvnum) [Filename  ] Sec [Builders  ]\n")
     midgaard = next(area for area in instance.areas.values() if area.name == "Midgaard")
-    line = "[%3d] %-29.29s (%-5d-%5d) %-12.12s [9] [None      ]\n" % (midgaard.index, "Midgaard", 3000, 3399, "midgaard.are")
+    line = "[%3d] %-29.29s (%-5d-%5d) %-12.12s [9] [None      ]\n" % (
+        midgaard.index,
+        "Midgaard",
+        3000,
+        3399,
+        "midgaard.are",
+    )
     assert line in out
     assert out.count("\n") == len(instance.areas) + 1
 
@@ -853,12 +905,21 @@ def test_resets_lists_the_rooms_resets(players):
     assert lines[1].startswith(" No.  Loads    Description")
     baker = instance.npc_templates[3100]
     room = instance.room_templates[3106]
-    assert lines[3] == "[ 1] M[ 3100] %-13.13s in room             R[ 3106]  1- 1 %-15.15s" % (baker.short_descr, room.name)
+    assert lines[3] == "[ 1] M[ 3100] %-13.13s in room             R[ 3106]  1- 1 %-15.15s" % (
+        baker.short_descr,
+        room.name,
+    )
     item = instance.item_templates[3100]
-    assert lines[4] == "[ 2] O[ 3100] %-13.13s in the inventory of S[ 3100]       %-15.15s" % (item.short_descr, baker.short_descr)
+    assert lines[4] == "[ 2] O[ 3100] %-13.13s in the inventory of S[ 3100]       %-15.15s" % (
+        item.short_descr,
+        baker.short_descr,
+    )
     # the 7th: the object on the floor of 3106
     floor = instance.item_templates[3200]
-    assert lines[9] == "[ 7] O[ 3200] %-13.13s in room             R[ 3106]       %-15.15s" % (floor.short_descr, room.name)
+    assert lines[9] == "[ 7] O[ 3200] %-13.13s in room             R[ 3106]       %-15.15s" % (
+        floor.short_descr,
+        room.name,
+    )
     assert "Edit it there" in run(god, "resets 1 delete")
 
 

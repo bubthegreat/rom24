@@ -23,10 +23,24 @@ def test_the_pack_in_the_game() -> None:
         env["PYROM_EXTRA_PACKS_DIRS"] = os.pathsep.join([str(PACK.parent), *settings.EXTRA_PACKS_DIRS])
     ran = subprocess.run(
         [
-            sys.executable, "-m", "pytest", "--no-cov", "-q", "-p", "no:cacheprovider", "-p", "no:xdist",
-            str(PACK / "tests"), "--ignore", __file__,
+            sys.executable,
+            "-m",
+            "pytest",
+            "--no-cov",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            "-p",
+            "no:xdist",
+            str(PACK / "tests"),
+            "--ignore",
+            __file__,
         ],
-        cwd=settings.INSTALLED_DIR, capture_output=True, text=True, env=env, check=False,
+        cwd=settings.INSTALLED_DIR,
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
     )
     assert ran.returncode == 0, ran.stdout[-6000:] + ran.stderr[-2000:]
     assert " passed" in ran.stdout and "skipped" not in ran.stdout.splitlines()[-1]

@@ -21,4 +21,5 @@ def do_autosplit(ctx: api.CommandCtx) -> None:
         ch.send("Automatic gold splitting set.\n")
         ch.act |= PlrFlag.AUTOSPLIT
 
+
 api.register("autosplit", do_autosplit, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

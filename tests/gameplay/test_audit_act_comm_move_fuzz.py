@@ -26,6 +26,7 @@ or vanished, and every object that was in the rooms it used is still
 there (both measured before anything is put back). Every exit it touched
 is then put back as booted.
 """
+
 import pytest
 from helpers import _room, make_pc, spawn_item, spawn_mob
 
@@ -52,56 +53,194 @@ BAG = 3032
 
 COMMANDS = [
     # act_comm.c
-    "delet", "delete", "channels", "deaf", "quiet", "afk", "replay",
-    "auction", "gossip", ".", "grats", "quote", "question", "answer",
-    "music", "clan", "immtalk", ":", "say", "'", "shout", "tell", "reply",
-    "yell", "emote", ",", "pmote", "pose", "bug", "typo", "rent", "qui",
-    "quit", "save", "follow", "order", "group", "split", "gtell", ";",
+    "delet",
+    "delete",
+    "channels",
+    "deaf",
+    "quiet",
+    "afk",
+    "replay",
+    "auction",
+    "gossip",
+    ".",
+    "grats",
+    "quote",
+    "question",
+    "answer",
+    "music",
+    "clan",
+    "immtalk",
+    ":",
+    "say",
+    "'",
+    "shout",
+    "tell",
+    "reply",
+    "yell",
+    "emote",
+    ",",
+    "pmote",
+    "pose",
+    "bug",
+    "typo",
+    "rent",
+    "qui",
+    "quit",
+    "save",
+    "follow",
+    "order",
+    "group",
+    "split",
+    "gtell",
+    ";",
     # act_move.c
-    "north", "east", "south", "west", "up", "down", "open", "close", "lock",
-    "unlock", "pick", "stand", "rest", "sit", "sleep", "wake", "sneak",
-    "hide", "visible", "recall", "/", "train",
+    "north",
+    "east",
+    "south",
+    "west",
+    "up",
+    "down",
+    "open",
+    "close",
+    "lock",
+    "unlock",
+    "pick",
+    "stand",
+    "rest",
+    "sit",
+    "sleep",
+    "wake",
+    "sneak",
+    "hide",
+    "visible",
+    "recall",
+    "/",
+    "train",
     # act_enter.c
-    "enter", "go",
+    "enter",
+    "go",
 ]
 ARGS = [
-    "", "x", "nosuchthing", "0", "-1", "99999", "all", "all.x", "2.x",
-    "'a b'", "a" * 300,
+    "",
+    "x",
+    "nosuchthing",
+    "0",
+    "-1",
+    "99999",
+    "all",
+    "all.x",
+    "2.x",
+    "'a b'",
+    "a" * 300,
 ]
 ODD_TEXT = [
-    "$n", "$N $t $T $p $P $d $e $E $m $M $s $S $", "%s %d %% %n", "~",
-    "'", '"', "\\", "{x [[ ]]", "a" * 300, "Fuzzlisten's Fuzzlisten Fuzzlisten'",
-    "FuzzlistenFuzzlisten Fuzzlistens", "  spaced  ",
+    "$n",
+    "$N $t $T $p $P $d $e $E $m $M $s $S $",
+    "%s %d %% %n",
+    "~",
+    "'",
+    '"',
+    "\\",
+    "{x [[ ]]",
+    "a" * 300,
+    "Fuzzlisten's Fuzzlisten Fuzzlisten'",
+    "FuzzlistenFuzzlisten Fuzzlistens",
+    "  spaced  ",
 ]
 CHANNELS = [
-    "auction", "gossip", ".", "grats", "quote", "question", "answer", "music",
-    "clan", "immtalk", ":", "say", "'", "shout", "yell", "emote", ",",
-    "pmote", "gtell", ";", "tell fuzzlisten", "tell fuzzfar", "tell fuzzguard",
-    "reply", "bug", "typo",
+    "auction",
+    "gossip",
+    ".",
+    "grats",
+    "quote",
+    "question",
+    "answer",
+    "music",
+    "clan",
+    "immtalk",
+    ":",
+    "say",
+    "'",
+    "shout",
+    "yell",
+    "emote",
+    ",",
+    "pmote",
+    "gtell",
+    ";",
+    "tell fuzzlisten",
+    "tell fuzzfar",
+    "tell fuzzguard",
+    "reply",
+    "bug",
+    "typo",
 ]
 DOOR_WORDS = [
-    "north", "n", "east", "e", "south", "s", "west", "w", "up", "u", "down",
-    "d", "fuzzdoor", "fuzzgate", "fuzzup", "fuz", "door", "2.fuzzdoor",
-    "fuzzbag", "fuzzportal", "fuzzchair", "fuzzlocked",
+    "north",
+    "n",
+    "east",
+    "e",
+    "south",
+    "s",
+    "west",
+    "w",
+    "up",
+    "u",
+    "down",
+    "d",
+    "fuzzdoor",
+    "fuzzgate",
+    "fuzzup",
+    "fuz",
+    "door",
+    "2.fuzzdoor",
+    "fuzzbag",
+    "fuzzportal",
+    "fuzzchair",
+    "fuzzlocked",
 ]
 PORTALS = [
-    "fuzzportal", "fuzzclosed", "fuzznowhere", "fuzzbadvnum", "fuzzsame",
-    "fuzzrandom", "fuzzminus", "fuzzbuggy", "fuzzgowith", "fuzznormal",
-    "fuzzlast", "fuzzlocked",
+    "fuzzportal",
+    "fuzzclosed",
+    "fuzznowhere",
+    "fuzzbadvnum",
+    "fuzzsame",
+    "fuzzrandom",
+    "fuzzminus",
+    "fuzzbuggy",
+    "fuzzgowith",
+    "fuzznormal",
+    "fuzzlast",
+    "fuzzlocked",
 ]
 EXTRA = {
     "tell": [
-        "fuzzlisten hi", "self hi", "fuzzguard hi", "nosuchthing hi",
-        "fuzzlisten", "fuzzfar hi", "fuzzlisten $n %s ~", "fuzzlinkdead hi",
+        "fuzzlisten hi",
+        "self hi",
+        "fuzzguard hi",
+        "nosuchthing hi",
+        "fuzzlisten",
+        "fuzzfar hi",
+        "fuzzlisten $n %s ~",
+        "fuzzlinkdead hi",
         "fuzzafk hi",
     ],
     "reply": ["hi", "$N"],
     "follow": ["self", "fuzzguard", "fuzzlisten", "fuzzpet", "2.fuzzguard", "fuzzfollow"],
     "order": [
-        "fuzzpet say hi", "all say hi", "fuzzpet delete", "all north",
-        "fuzzguard say hi", "self say hi", "fuzzpet", "all quit",
-        "fuzzlisten say hi", "fuzzpet order fuzzpet say hi", "all enter fuzzportal",
-        "ALL say hi", "fuzzpet follow self",
+        "fuzzpet say hi",
+        "all say hi",
+        "fuzzpet delete",
+        "all north",
+        "fuzzguard say hi",
+        "self say hi",
+        "fuzzpet",
+        "all quit",
+        "fuzzlisten say hi",
+        "fuzzpet order fuzzpet say hi",
+        "all enter fuzzportal",
+        "ALL say hi",
+        "fuzzpet follow self",
     ],
     "group": ["self", "fuzzpet", "fuzzlisten", "fuzzguard", "fuzzfollow"],
     "split": ["5", "5 5", "-5", "0 0", "99999 99999", "5 x", "+5 -5", "5abc"],
@@ -196,8 +335,7 @@ def _move(ch, room):
 
 def _world():
     return {
-        cid: (ch.in_room.instance_id if ch.in_room is not None else None)
-        for cid, ch in instance.characters.items()
+        cid: (ch.in_room.instance_id if ch.in_room is not None else None) for cid, ch in instance.characters.items()
     }
 
 
@@ -206,11 +344,7 @@ def _world_changes(before):
         cid
         for cid, room_id in before.items()
         if cid not in instance.characters
-        or (
-            instance.characters[cid].in_room.instance_id
-            if instance.characters[cid].in_room is not None
-            else None
-        )
+        or (instance.characters[cid].in_room.instance_id if instance.characters[cid].in_room is not None else None)
         != room_id
     )
 
@@ -232,10 +366,7 @@ ROOMS_USED = (ROOM, SQUARE, TEMPLE, HQ, STORE_ROOM)
 
 
 def _objects():
-    return {
-        _room(v).instance_id: set(_room(v).inventory) & set(instance.items)
-        for v in ROOMS_USED
-    }
+    return {_room(v).instance_id: set(_room(v).inventory) & set(instance.items) for v in ROOMS_USED}
 
 
 def _lost_objects(before):
@@ -294,13 +425,19 @@ class _Cast:
                 self.pc = self._switch()
             else:
                 self.pc = make_pc(
-                    name="Fuzzmove%d" % self.level, guild="thief", room_vnum=ROOM,
+                    name="Fuzzmove%d" % self.level,
+                    guild="thief",
+                    room_vnum=ROOM,
                     level=self.level,
                 )
                 self.pc.learned = {"pick lock": 100, "sneak": 100, "hide": 100, "recall": 100}
                 self.made.append(self.pc)
-        for attr, name in (("guard", "fuzzguard"), ("pet", "fuzzpet"),
-                           ("sleeper", "fuzzsleeper"), ("trainer", "fuzztrainer")):
+        for attr, name in (
+            ("guard", "fuzzguard"),
+            ("pet", "fuzzpet"),
+            ("sleeper", "fuzzsleeper"),
+            ("trainer", "fuzztrainer"),
+        ):
             mob = getattr(self, attr)
             if mob is None or mob.instance_id not in instance.characters:
                 mob = spawn_mob(CITYGUARD, room, level=5)
@@ -334,8 +471,17 @@ class _Cast:
         """Back to the fuzz room, standing, rested, not fighting."""
         pc = self.ensure()
         room = _room(ROOM)
-        everyone = [pc, self.listen, self.linkdead, self.afk, self.follower,
-                    self.guard, self.pet, self.sleeper, self.trainer]
+        everyone = [
+            pc,
+            self.listen,
+            self.linkdead,
+            self.afk,
+            self.follower,
+            self.guard,
+            self.pet,
+            self.sleeper,
+            self.trainer,
+        ]
         for ch in everyone:
             # stop_fighting walks every character; only the fuzz's own
             # characters ever fight here.
@@ -376,11 +522,23 @@ class _Cast:
         chair = spawn_item(VEST, room)
         chair.name = "fuzzchair"
         chair.item_type = merc.ITEM_FURNITURE
-        chair.value = [3, 0, FurnitureFlag.STAND_AT | FurnitureFlag.SIT_ON | FurnitureFlag.REST_IN | FurnitureFlag.SLEEP_ON, 0, 0]
+        chair.value = [
+            3,
+            0,
+            FurnitureFlag.STAND_AT | FurnitureFlag.SIT_ON | FurnitureFlag.REST_IN | FurnitureFlag.SLEEP_ON,
+            0,
+            0,
+        ]
         full = spawn_item(VEST, room)
         full.name = "fuzzfull"
         full.item_type = merc.ITEM_FURNITURE
-        full.value = [0, 0, FurnitureFlag.STAND_ON | FurnitureFlag.SIT_AT | FurnitureFlag.REST_AT | FurnitureFlag.SLEEP_IN, 0, 0]
+        full.value = [
+            0,
+            0,
+            FurnitureFlag.STAND_ON | FurnitureFlag.SIT_AT | FurnitureFlag.REST_AT | FurnitureFlag.SLEEP_IN,
+            0,
+            0,
+        ]
         bag = spawn_item(BAG, room)
         bag.name = "fuzzbag " + bag.name
         bag.value[1] = ContainerFlag.CLOSEABLE | ContainerFlag.CLOSED | ContainerFlag.LOCKED

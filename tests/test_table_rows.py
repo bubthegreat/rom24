@@ -15,8 +15,15 @@ from rom24 import const, flags, tables
 from rom24.flags import ActFlag, AffectFlag, FormFlag, ImmFlag, WizFlag
 
 ELF = {
-    "name": "elf", "act": [], "aff": ["infrared"], "off": [], "imm": [],
-    "res": ["charm"], "vuln": ["iron"], "form": ["edible", "sentient"], "parts": ["head"],
+    "name": "elf",
+    "act": [],
+    "aff": ["infrared"],
+    "off": [],
+    "imm": [],
+    "res": ["charm"],
+    "vuln": ["iron"],
+    "form": ["edible", "sentient"],
+    "parts": ["head"],
 }
 
 
@@ -99,9 +106,20 @@ def test_a_row_cannot_be_changed():
 
 def _skill(**change):
     return {
-        "name": "axe", "skill_level": {"mage": 1}, "rating": {"mage": 6}, "spell_fun": None, "target": 0,
-        "minimum_position": 7, "pgsn": None, "slot": 0, "min_mana": 0, "beats": 0, "noun_damage": "",
-        "msg_off": "!Axe!", "msg_obj": "", **change,
+        "name": "axe",
+        "skill_level": {"mage": 1},
+        "rating": {"mage": 6},
+        "spell_fun": None,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": None,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Axe!",
+        "msg_obj": "",
+        **change,
     }
 
 
@@ -126,8 +144,22 @@ def test_a_skills_spell_function():
 def test_each_table_keeps_its_order():
     """Prefix lookups walk the tables in order."""
     ordered = (
-        tables.clan_table, tables.position_table, tables.sex_table, const.race_table, const.pc_race_table,
-        const.skill_table, const.group_table, const.guild_table, const.weapon_table, const.str_app, const.int_app,
-        const.wis_app, const.dex_app, const.con_app, const.attack_table, const.wiznet_table, const.liq_table,
+        tables.clan_table,
+        tables.position_table,
+        tables.sex_table,
+        const.race_table,
+        const.pc_race_table,
+        const.skill_table,
+        const.group_table,
+        const.guild_table,
+        const.weapon_table,
+        const.str_app,
+        const.int_app,
+        const.wis_app,
+        const.dex_app,
+        const.con_app,
+        const.attack_table,
+        const.wiznet_table,
+        const.liq_table,
     )
     assert {type(table) for table in ordered} == {OrderedDict}

@@ -1,4 +1,5 @@
 """KBK's commands that look at the world (commands/cmds_info_look.py)."""
+
 from helpers import _room, pin_range, run, spawn_item, spawn_mob
 
 from rom24 import handler_game, instance, merc
@@ -249,8 +250,9 @@ def test_lore_tells_of_a_weapon(players, monkeypatch):
     sword = spawn_item(SWORD, ch)
     pin_range(monkeypatch, lambda low, high: 1)
     text = run(ch, "lore longsword")
-    assert text.startswith("You ponder a polished steel longsword.\n"
-                           "a polished steel longsword is a weapon, and can be referred to as ")
+    assert text.startswith(
+        "You ponder a polished steel longsword.\na polished steel longsword is a weapon, and can be referred to as "
+    )
     assert "Restrict flags none.\n" in text
     assert "Weapon type is sword.\nAverage damage is " in text
     assert ch.wait == merc.PULSE_VIOLENCE
@@ -296,7 +298,9 @@ def test_eye_of_the_predator(players, monkeypatch):
     )
     assert ch.is_affected(AffectFlag.DETECT_INVIS) and ch.is_affected(AffectFlag.DETECT_HIDDEN)
     assert ch.mana == 60
-    assert [(af.packs["kbk"].aftype, af.packs["kbk"].affect_list_msg) for af in ch.affected] == [  # KBK act_info.c 4179-4192
+    assert [
+        (af.packs["kbk"].aftype, af.packs["kbk"].affect_list_msg) for af in ch.affected
+    ] == [  # KBK act_info.c 4179-4192
         (2, "grants the ability to detect the hidden"),
         (2, "grants the ability to detect the invisible"),
     ]

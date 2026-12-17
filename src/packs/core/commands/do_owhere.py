@@ -30,11 +30,7 @@ def do_owhere(ctx: api.CommandCtx) -> None:
     # Stock walks object_list, newest first (act_wiz.c 1887). The port's
     # instance.items is oldest first.
     for item in reversed(list(instance.items.values())):
-        if (
-            not ch.can_see_item(item)
-            or not game_utils.is_name(argument, item.name)
-            or ch.level < item.level
-        ):
+        if not ch.can_see_item(item) or not game_utils.is_name(argument, item.name) or ch.level < item.level:
             continue
         found = True
         number += 1
@@ -44,13 +40,13 @@ def do_owhere(ctx: api.CommandCtx) -> None:
             in_obj = in_obj.environment
         # Stock in_obj->carried_by and in_obj->in_room: its own holder only.
         holder = in_obj.environment
-        carried_by = cast("Living", holder) if holder is not None and holder.is_living else None  # Living: only a Living sets is_living (the test on the line)
-        in_room = cast("Room", holder) if holder is not None and holder.is_room else None  # Room: only a Room sets is_room (the test on the line)
-        if (
-            carried_by is not None
-            and ch.can_see(carried_by)
-            and carried_by.in_room is not None
-        ):
+        carried_by = (
+            cast("Living", holder) if holder is not None and holder.is_living else None
+        )  # Living: only a Living sets is_living (the test on the line)
+        in_room = (
+            cast("Room", holder) if holder is not None and holder.is_room else None
+        )  # Room: only a Room sets is_room (the test on the line)
+        if carried_by is not None and ch.can_see(carried_by) and carried_by.in_room is not None:
             # Stock act_wiz.c 1901-1909 copies the short descriptions and
             # the name as they are: as typed.
             buf = "%3d) %s is carried by %s [[Room %d]]\n" % (

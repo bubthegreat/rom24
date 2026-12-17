@@ -157,6 +157,7 @@ class Hunk:
 @dataclass
 class Comparison:
     """The two sides' lines, and the hunks where they differ."""
+
     port_lines: list[str]
     stock_lines: list[str]
     hunks: list[Hunk]

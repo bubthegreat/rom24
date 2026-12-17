@@ -40,7 +40,10 @@ def fight_prog_clock_tattoo(ctx: Ctx) -> None:
         act("The clock tattoo on $n's skin ticks suddenly, racing.", ch, obj, None, merc.TO_ROOM)
         act(
             "The clock tattoo on your skin ticks suddenly faster, and the moment opens around you!",
-            ch, obj, None, merc.TO_CHAR,
+            ch,
+            obj,
+            None,
+            merc.TO_CHAR,
         )
         handler_magic.obj_cast_spell("haste", obj.level, ch, ch, obj)
 
@@ -66,7 +69,9 @@ def speech_prog_toller(ctx: Ctx) -> None:
         return
     if "help" in speech or "elia" in speech or "journal" in speech:
         mob.do_say("Then bring me Elia's journal.  He kept it, in the cottage by the pond, in the early years.")
-        mob.do_say("I need to look upon her hand once more, and remember why I follow.  Bring it to me, and I will tell you the rest.")
+        mob.do_say(
+            "I need to look upon her hand once more, and remember why I follow.  Bring it to me, and I will tell you the rest."
+        )
 
 
 def give_prog_toller(ctx: Ctx) -> None:
@@ -140,11 +145,22 @@ def give_prog_midian_end(ctx: Ctx) -> None:
         act(
             "$n takes the assembled work in trembling hands, and for the first time his ancient eyes truly see you --"
             " and then, past you, someone you cannot.",
-            mob, None, ch, merc.TO_VICT,
+            mob,
+            None,
+            ch,
+            merc.TO_VICT,
         )
         mob.do_say("Toller.  It was Toller, all along.  Oh, my friend -- and you carried what he gave.")
-        mob.do_say("Then it can be mended without unmaking me.  Elia lives.  I live.  All of it holds -- all but the one who paid.")
-        act("A vast, gentle unwinding passes through the dark, and the trap comes undone around you both.", mob, None, ch, merc.TO_VICT)
+        mob.do_say(
+            "Then it can be mended without unmaking me.  Elia lives.  I live.  All of it holds -- all but the one who paid."
+        )
+        act(
+            "A vast, gentle unwinding passes through the dark, and the trap comes undone around you both.",
+            mob,
+            None,
+            ch,
+            merc.TO_VICT,
+        )
         watch = next(item for item in state.carrying(ch) if item.vnum == WATCH)
         watch.extract()
         _younger(ch, 100)
@@ -159,12 +175,25 @@ def give_prog_midian_end(ctx: Ctx) -> None:
         return
     act(
         "$n takes the assembled work in trembling hands, and something in his ancient face eases at last.",
-        mob, None, ch, merc.TO_VICT,
+        mob,
+        None,
+        ch,
+        merc.TO_VICT,
     )
-    mob.do_say("It is whole.  I can close the wound the only way left to me -- by taking the hand that made it out of time entirely.")
+    mob.do_say(
+        "It is whole.  I can close the wound the only way left to me -- by taking the hand that made it out of time entirely."
+    )
     mob.do_say("It is a fair price, and mine to pay.  Go now, and be a little less old for the carrying of it.")
-    act("A vast, gentle unwinding passes through the dark, and Midian is simply, mercifully gone.", mob, None, ch, merc.TO_VICT)
+    act(
+        "A vast, gentle unwinding passes through the dark, and Midian is simply, mercifully gone.",
+        mob,
+        None,
+        ch,
+        merc.TO_VICT,
+    )
     _younger(ch, 50)
     ch.perm_stat[merc.STAT_CON] = min(ch.perm_stat[merc.STAT_CON] + 2, ch.get_max_train(merc.STAT_CON))
     _reward(ch, CLOCK)
-    ch.send("Years lift off you like a held breath let go; your body steadies, and a small clock settles warm upon your skin.\n")
+    ch.send(
+        "Years lift off you like a held breath let go; your body steadies, and a small clock settles warm upon your skin.\n"
+    )

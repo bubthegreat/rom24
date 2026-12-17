@@ -102,8 +102,13 @@ def do_berserk(ctx: api.CommandCtx) -> None:
             (merc.APPLY_AC, int(-2 * helpers.AC_PER_ONE_PERCENT_DECREASE_DAMAGE)),
         ):
             af = handler_game.AFFECT_DATA(
-                where=merc.TO_AFFECTS, type="berserk", level=ch.level, duration=duration, location=location,
-                modifier=modifier, bitvector=AffectFlag.BERSERK,
+                where=merc.TO_AFFECTS,
+                type="berserk",
+                level=ch.level,
+                duration=duration,
+                location=location,
+                modifier=modifier,
+                bitvector=AffectFlag.BERSERK,
             )
             state.affect(af).aftype = state.AFT_SKILL
             ch.affect_add(af)
@@ -162,8 +167,12 @@ def do_bash(ctx: api.CommandCtx) -> None:
         return
     if victim.is_affected("preparation"):  # KBK's gsn_asscounter
         handler_game.act("You deftly sidestep $N's bash, throwing them to the ground.", victim, None, ch, merc.TO_CHAR)
-        handler_game.act("$n quickly dodges $N's bash, throwing $s down in the process.", victim, None, ch, merc.TO_NOTVICT)
-        handler_game.act("$n deftly dodges your bash, throwing you to the ground in the process.", victim, None, ch, merc.TO_VICT)
+        handler_game.act(
+            "$n quickly dodges $N's bash, throwing $s down in the process.", victim, None, ch, merc.TO_NOTVICT
+        )
+        handler_game.act(
+            "$n deftly dodges your bash, throwing you to the ground in the process.", victim, None, ch, merc.TO_VICT
+        )
         state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE)
         dam = victim.level * 2 + game_utils.number_percent() * 2 - 50
         fight_k.damage(victim, ch, dam, "throw", merc.DAM_BASH, True)
@@ -172,7 +181,9 @@ def do_bash(ctx: api.CommandCtx) -> None:
     if victim.is_affected("wraithform"):
         handler_game.act("$N's tries to bash you but stumbles through thin air.", victim, None, ch, merc.TO_CHAR)
         handler_game.act("$N's tries to bash $n but stumbles through thin air.", victim, None, ch, merc.TO_NOTVICT)
-        handler_game.act("You stumble as you try to bash $n but stumble through thin air.", victim, None, ch, merc.TO_VICT)
+        handler_game.act(
+            "You stumble as you try to bash $n but stumble through thin air.", victim, None, ch, merc.TO_VICT
+        )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         return
 
@@ -221,7 +232,11 @@ def do_bash(ctx: api.CommandCtx) -> None:
 
 
 _TERRAIN = {
-    merc.SECT_INSIDE: -20, merc.SECT_CITY: -10, merc.SECT_FIELD: 5, merc.SECT_MOUNTAIN: -10, merc.SECT_DESERT: 10,
+    merc.SECT_INSIDE: -20,
+    merc.SECT_CITY: -10,
+    merc.SECT_FIELD: 5,
+    merc.SECT_MOUNTAIN: -10,
+    merc.SECT_DESERT: 10,
 }
 _NO_DIRT = (merc.SECT_WATER_SWIM, merc.SECT_WATER_NOSWIM, merc.SECT_AIR)
 
@@ -273,7 +288,9 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         return
     if victim.is_affected("shield of dust"):
         handler_game.act("Your dirt is blocked by $N's shield of dust!", ch, None, victim, merc.TO_CHAR)
-        handler_game.act("$n kicks dirt at you but it is stoped by your shield of dust!", ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "$n kicks dirt at you but it is stoped by your shield of dust!", ch, None, victim, merc.TO_VICT
+        )
         handler_game.act("$n's dirt is deflected by $N's shield of dust!", ch, None, victim, merc.TO_NOTVICT)
         return
 
@@ -306,8 +323,13 @@ def do_dirt(ctx: api.CommandCtx) -> None:
         state_checks.WAIT_STATE(ch, state.beats("dirt kicking"))
         victim.affect_add(
             handler.init_affect(
-                "dirt kicking", ch.level + helpers.drain(ch), 0, location=merc.APPLY_HITROLL, modifier=-4,
-                bitvector=AffectFlag.BLIND, aftype=state.AFT_MALADY,
+                "dirt kicking",
+                ch.level + helpers.drain(ch),
+                0,
+                location=merc.APPLY_HITROLL,
+                modifier=-4,
+                bitvector=AffectFlag.BLIND,
+                aftype=state.AFT_MALADY,
             )
         )
     else:
@@ -372,10 +394,16 @@ def do_trip(ctx: api.CommandCtx) -> None:
         fight_k.damage(victim, ch, dam, "legbreak", merc.DAM_BASH, True)
         if not ch.is_affected("legbreak"):
             level = victim.level
-            ch.affect_add(handler.init_affect(
-                "legbreak", level, game_utils.c_div(level, 5), location=merc.APPLY_DEX,
-                modifier=1 - game_utils.c_div(level, 5), aftype=state.AFT_MALADY,
-            ))
+            ch.affect_add(
+                handler.init_affect(
+                    "legbreak",
+                    level,
+                    game_utils.c_div(level, 5),
+                    location=merc.APPLY_DEX,
+                    modifier=1 - game_utils.c_div(level, 5),
+                    aftype=state.AFT_MALADY,
+                )
+            )
         victim.affect_strip("preparation")
         return
     if ch.is_affected(AffectFlag.CHARM) and ch.master == victim.instance_id:
@@ -428,7 +456,9 @@ def do_murder(ctx: api.CommandCtx) -> None:
     if not arg:
         ch.send("Murder whom?\n")
         return
-    if (ch.is_affected(AffectFlag.CHARM) or (ch.is_npc() and ch.act & ActFlag.PET)) and state.mob_vnum(ch) != MOB_VNUM_CENTURION:
+    if (ch.is_affected(AffectFlag.CHARM) or (ch.is_npc() and ch.act & ActFlag.PET)) and state.mob_vnum(
+        ch
+    ) != MOB_VNUM_CENTURION:
         return
     victim = ch.get_char_room(arg)
     if victim is None:
@@ -524,8 +554,14 @@ def do_backstab(ctx: api.CommandCtx) -> None:
         if yell:
             _backstab_yell(ch, victim)
         fight_k.one_hit_new(
-            ch, victim, "backstab", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD,
-            fight_k.HIT_NOMULT, None,
+            ch,
+            victim,
+            "backstab",
+            fight_k.HIT_NOSPECIALS,
+            fight_k.HIT_UNBLOCKABLE,
+            fight_k.HIT_NOADD,
+            fight_k.HIT_NOMULT,
+            None,
         )
     else:
         state.improve(ch, "backstab", False, 1)
@@ -548,7 +584,17 @@ def do_backstab(ctx: api.CommandCtx) -> None:
     else:
         dam = game_utils.c_div(game_utils.dice(cast("int", obj.value[1]), cast("int", obj.value[2])) * dual, 100)
         levels = helpers.drain(ch) + ch.level
-        low, high = (2, 4) if levels < 35 else (2, 5) if levels < 40 else (3, 5) if levels < 45 else (10, 25) if levels < 50 else (15, 30)
+        low, high = (
+            (2, 4)
+            if levels < 35
+            else (2, 5)
+            if levels < 40
+            else (3, 5)
+            if levels < 45
+            else (10, 25)
+            if levels < 50
+            else (15, 30)
+        )
         dam *= game_utils.number_range(low, high)
         dam += game_utils.c_div(ch.damroll * dual, 100)
     fight_k.damage(ch, victim, dam, "dual backstab", merc.DAM_NONE, True)
@@ -688,10 +734,16 @@ def do_disarm(ctx: api.CommandCtx) -> None:
         if not ch.is_affected("armbreak"):
             level = victim.level
             for location in (merc.APPLY_DEX, merc.APPLY_STR):
-                ch.affect_add(handler.init_affect(
-                    "armbreak", level, game_utils.c_div(level, 5), location=location,
-                    modifier=1 - game_utils.c_div(level, 5), aftype=state.AFT_MALADY,
-                ))
+                ch.affect_add(
+                    handler.init_affect(
+                        "armbreak",
+                        level,
+                        game_utils.c_div(level, 5),
+                        location=location,
+                        modifier=1 - game_utils.c_div(level, 5),
+                        aftype=state.AFT_MALADY,
+                    )
+                )
         victim.affect_strip("preparation")
         return
     if victim.get_eq("main_hand") is None and state.second_weapon(victim) is None:
@@ -700,7 +752,9 @@ def do_disarm(ctx: api.CommandCtx) -> None:
     if victim.is_affected("spiderhands"):
         handler_game.act("You try to disarm $N, but $s hands stick to his weapon.", ch, None, victim, merc.TO_CHAR)
         handler_game.act("$n tries to disarm you, but your hands stick to your weapon.", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n tries to disarm $N, but their hands stick to their weapon.", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n tries to disarm $N, but their hands stick to their weapon.", ch, None, victim, merc.TO_NOTVICT
+        )
         return
     held = victim.get_eq("main_hand")
     if victim.is_affected("unholy affinity") and held is not None and handler.is_affected_obj(held, "unholy bless"):
@@ -815,8 +869,12 @@ def do_flee(ctx: api.CommandCtx) -> None:
         handler_game.act("$n gasps for breath, attempting to snap out of $s insanity!", ch, None, None, merc.TO_ROOM)
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
     if ch.is_affected("binds"):
-        handler_game.act("$n attempts to flee but his bindings cause $m to trip up and fall!", ch, None, None, merc.TO_ROOM)
-        handler_game.act("You attempt to flee but your bindings cause you to trip up and fall!", ch, None, None, merc.TO_CHAR)
+        handler_game.act(
+            "$n attempts to flee but his bindings cause $m to trip up and fall!", ch, None, None, merc.TO_ROOM
+        )
+        handler_game.act(
+            "You attempt to flee but your bindings cause you to trip up and fall!", ch, None, None, merc.TO_CHAR
+        )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         helpers.check_cheap_shot(victim, ch)
         helpers.check_parting_blow(ch, victim)

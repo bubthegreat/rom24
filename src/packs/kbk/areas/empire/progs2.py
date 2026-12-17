@@ -27,10 +27,19 @@ def greet_prog_centurion(ctx: Ctx) -> None:
     anath = api.pack_module("kbk/lib/cabals_helpers.py").EMPIRE_ANATH
     for number in mob.in_room.people[:]:
         victim = instance.characters.get(number)
-        if victim is None or victim.is_npc() or cast("Pc", victim).packs["kbk"].empire != anath or not mob.can_see(victim):
+        if (
+            victim is None
+            or victim.is_npc()
+            or cast("Pc", victim).packs["kbk"].empire != anath
+            or not mob.can_see(victim)
+        ):
             continue
-        handler_game.act("An Imperial Centurion is infuriated at the sight of you and attacks!", victim, None, None, merc.TO_CHAR)
-        handler_game.act("An Imperial Centurion is infuriated at the sight of $n and attacks!", victim, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "An Imperial Centurion is infuriated at the sight of you and attacks!", victim, None, None, merc.TO_CHAR
+        )
+        handler_game.act(
+            "An Imperial Centurion is infuriated at the sight of $n and attacks!", victim, None, None, merc.TO_ROOM
+        )
         helpers = api.pack_module("kbk/lib/progs_helpers.py")
         helpers.command(mob, "ccb", "empire The anathema %s is here!" % victim.name)
         helpers.command(mob, "murder", victim.name)

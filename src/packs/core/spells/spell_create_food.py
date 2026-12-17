@@ -22,9 +22,7 @@ def spell_create_food(ctx: api.SpellCtx) -> None:
     """
     level = ctx.level
     ch = ctx.ch
-    mushroom = object_creator.create_item(
-        instance.item_templates[merc.OBJ_VNUM_MUSHROOM], 0
-    )
+    mushroom = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_MUSHROOM], 0)
     mushroom.value[0] = game_utils.c_div(level, 2)
     mushroom.value[1] = level
     ch.in_room.put(mushroom)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_create_food (magic.c 1487) passes the NULL in_room to obj_to_room, which reads it

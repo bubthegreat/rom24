@@ -1,6 +1,7 @@
 """The hooks of how things and people are shown (rom24.hooks, "what one
 sees"), and the words of a worn place (api.wear_label): stock's answer with no
 pack, and a pack's answer in stock's own commands."""
+
 import sys
 
 import pytest
@@ -106,7 +107,10 @@ def test_char_marks_and_marks(pack, two):
     pack("@api.hook(api.hooks.marks)\ndef mark(ch):\n    return '(M) '\n")
     assert hooks.char_marks(other, ch) == "(Hide) (White Aura) (KILLER) (M) "
     assert "(Hide) (White Aura) (KILLER) (M) Seetwo is here.\n" in told(ch, "look")
-    pack("@api.hook(api.hooks.char_marks)\ndef m(victim, viewer):\n    return '<%s by %s> ' % (victim.name, viewer.name)\n", "b/two.py")
+    pack(
+        "@api.hook(api.hooks.char_marks)\ndef m(victim, viewer):\n    return '<%s by %s> ' % (victim.name, viewer.name)\n",
+        "b/two.py",
+    )
     assert "<Seetwo by Seeone> Seetwo is here.\n" in told(ch, "look")
 
 
@@ -126,7 +130,9 @@ def test_name_seen_is_what_every_line_calls_one(pack, two, monkeypatch):
     assert hooks.name_seen(other, ch) == state_checks.PERS(other, ch) == "Seetwo"
     other.affected_by |= AffectFlag.INVISIBLE
     assert state_checks.PERS(other, ch) == "someone"
-    pack("@api.hook(api.hooks.name_seen)\ndef n(ch, viewer):\n    return 'a veiled one' if ch.name == 'Seetwo' else None\n")
+    pack(
+        "@api.hook(api.hooks.name_seen)\ndef n(ch, viewer):\n    return 'a veiled one' if ch.name == 'Seetwo' else None\n"
+    )
     assert state_checks.PERS(other, ch) == "a veiled one" and state_checks.PERS(ch, other) == "Seeone"
     said(ch)
     run(other, "say hi")
@@ -143,8 +149,14 @@ def test_a_look_at_one(pack, two, monkeypatch):
     monkeypatch.setattr(game_utils, "number_percent", lambda: 100)
     assert (hooks.description_seen(other, ch), hooks.gear_seen(other, ch)) == ("", True)
     assert [hooks.condition_words(other, n) for n in (100, 99, 89, 74, 49, 29, 14, -1)] == [
-        " is in excellent condition.", " has a few scratches.", " has some small wounds and bruises.", " has quite a few wounds.",
-        " has some big nasty wounds and scratches.", " looks pretty hurt.", " is in awful condition.", " is bleeding to death.",
+        " is in excellent condition.",
+        " has a few scratches.",
+        " has some small wounds and bruises.",
+        " has quite a few wounds.",
+        " has some big nasty wounds and scratches.",
+        " looks pretty hurt.",
+        " is in awful condition.",
+        " is bleeding to death.",
     ]
     text = told(ch, "look seetwo")
     assert text.startswith("You see nothing special about") and "Seetwo has some small wounds and bruises.\n" in text
@@ -180,7 +192,8 @@ def test_too_dark_room_mark_and_room_lines(pack, two, monkeypatch):
         pack("@api.hook(api.hooks.room_lines)\ndef l(room, viewer):\n    return 'Line.\\n'\n", number + "/l.py")
     pack("@api.hook(api.hooks.room_mark)\ndef m(room, viewer):\n    return ' <%d>' % room.vnum\n")
     assert told(ch, "look") == plain.replace(
-        "%s\n  %s" % (room.name, room.description), "%s <%d>\n  %sLine.\nLine.\n" % (room.name, room.vnum, room.description)
+        "%s\n  %s" % (room.name, room.description),
+        "%s <%d>\n  %sLine.\nLine.\n" % (room.name, room.vnum, room.description),
     )
     monkeypatch.setattr(type(room), "is_dark", lambda room: True)
     assert hooks.too_dark(ch, room) and told(ch, "look").startswith("It is pitch black ... \n")
@@ -217,7 +230,10 @@ def test_wear_label(pack, two):
 def test_a_pack_place_and_a_label_go_together_and_come_back(pack, two):
     before = list(merc.eq_slot_strings.items())
     pack("api.wear_slot('tail', 0, '<worn on tail>      ', '')\napi.wear_label('waist', '<girt>              ')\n")
-    assert merc.eq_slot_strings["tail"] == "<worn on tail>      " and merc.eq_slot_strings["waist"] == "<girt>              "
+    assert (
+        merc.eq_slot_strings["tail"] == "<worn on tail>      "
+        and merc.eq_slot_strings["waist"] == "<girt>              "
+    )
     assert "tail" in equipment.PLACES.table
     registry.unload("a/one.py")
     assert list(merc.eq_slot_strings.items()) == before

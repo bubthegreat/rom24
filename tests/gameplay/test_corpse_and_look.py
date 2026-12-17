@@ -34,8 +34,8 @@ def test_look_container_defaults_to_look_in(booted_world, monkeypatch):
     monkeypatch.setattr(settings, "LOOK_CONTAINER_SHOWS_CONTENTS", True)
     pc = make_pc()
     room = pc.in_room
-    pit = spawn_item(3010, room)      # 'pit' container
-    bag = spawn_item(3032, pit)       # a bag inside it
+    pit = spawn_item(3010, room)  # 'pit' container
+    bag = spawn_item(3032, pit)  # a bag inside it
 
     run(pc, "look in pit")
     out_bare = run(pc, "look pit")
@@ -52,10 +52,8 @@ def test_look_corpse_defaults_to_look_in(booted_world, monkeypatch):
     monkeypatch.setattr(settings, "LOOK_CONTAINER_SHOWS_CONTENTS", True)
     pc = make_pc(name="Gravedigger", level=merc.MAX_LEVEL)
     room = pc.in_room
-    spawn_mob(3011, room)                 # Hassan
+    spawn_mob(3011, room)  # Hassan
     run(pc, "slay hassan")
     assert corpse_in_room(room) is not None, "slay left no corpse"
     out = run(pc, "look corpse")
-    assert "holds" in out.lower(), (
-        "'look corpse' did not default to look-in: %r" % out
-    )
+    assert "holds" in out.lower(), "'look corpse' did not default to look-in: %r" % out

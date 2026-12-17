@@ -1,5 +1,6 @@
 """Small helpers shared across the game: argument reading, the stock random-number calls, name matching, C-style
 integer maths and ids."""
+
 from __future__ import annotations
 
 import functools
@@ -23,6 +24,7 @@ if TYPE_CHECKING:
 __author__ = "syn"
 
 logger = logging.getLogger(__name__)
+
 
 def read_word(pstr: str | None, to_lower: bool = True) -> tuple[str, str]:
     """Split the first word off `pstr` and return (remainder, word).

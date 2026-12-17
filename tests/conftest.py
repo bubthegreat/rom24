@@ -4,6 +4,7 @@ The session-scoped ``booted_world`` fixture these depend on is defined in the
 repo-root ``conftest.py`` so it is shared with the per-area tests too (the world
 boots exactly once per session — ``boot_db`` is not idempotent).
 """
+
 import pytest
 
 

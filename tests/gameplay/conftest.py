@@ -1,5 +1,6 @@
 """Fixtures shared by the gameplay tests that drive comm.game_pulse()
 with real TelnetClients (moved here from test_game_pulse.py)."""
+
 import pytest
 from test_new_character_login import _FakeSock
 

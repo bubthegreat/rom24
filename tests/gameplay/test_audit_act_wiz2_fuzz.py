@@ -35,6 +35,7 @@ not make moved, vanished, or changed its gold, silver, hit points or comm
 flags; every object that was in the rooms it touches is still there; and
 no room's flags or sector changed, except the scratch room's.
 """
+
 import pytest
 from helpers import _room, make_pc, spawn_item, spawn_mob
 
@@ -61,17 +62,61 @@ POTION = 105
 DRINK = 303
 
 COMMANDS = [
-    "newlock", "nochannels", "noemote", "noshout", "notell", "ofind",
-    "oload", "oset", "ostat", "outfit", "owhere", "pardon", "peace",
-    "pecho", "prefi", "prefix", "protect", "purge", "reboo", "reboot",
-    "echo", "restore", "return", "rstat", "set", "shutdow", "shutdown",
-    "slookup", "smote", "snoop", "sockets", "sset", "stat", "string",
-    "switch", "transfer", "teleport", "trust", "violate", "vnum",
-    "wizlock", "zecho",
+    "newlock",
+    "nochannels",
+    "noemote",
+    "noshout",
+    "notell",
+    "ofind",
+    "oload",
+    "oset",
+    "ostat",
+    "outfit",
+    "owhere",
+    "pardon",
+    "peace",
+    "pecho",
+    "prefi",
+    "prefix",
+    "protect",
+    "purge",
+    "reboo",
+    "reboot",
+    "echo",
+    "restore",
+    "return",
+    "rstat",
+    "set",
+    "shutdow",
+    "shutdown",
+    "slookup",
+    "smote",
+    "snoop",
+    "sockets",
+    "sset",
+    "stat",
+    "string",
+    "switch",
+    "transfer",
+    "teleport",
+    "trust",
+    "violate",
+    "vnum",
+    "wizlock",
+    "zecho",
 ]
 ARGS = [
-    "", "x", "nosuchthing", "0", "-1", "99999", "all", "all.x", "2.x",
-    "'a b'", "a" * 300,
+    "",
+    "x",
+    "nosuchthing",
+    "0",
+    "-1",
+    "99999",
+    "all",
+    "all.x",
+    "2.x",
+    "'a b'",
+    "a" * 300,
 ]
 TARGETS = ["fuzztarget", "fuzzmob", "fuzzsword", "fuzzcarried", "self"]
 # Two test mobs whose names catch the protocol's "x", "all", "all.x", "2.x"
@@ -84,27 +129,56 @@ EXTRA = {
     "notell": ["fuzztarget", "fuzzmob", "fuzztarget"],
     "ofind": ["sword", "school sword", "fuzzsword"],
     "oload": [
-        "%d" % SWORD, "+%d" % SWORD, "%d 5" % SWORD, "%d -1" % SWORD,
-        "%d 61" % SWORD, "%d x" % SWORD, "%d +3" % SWORD, "%d" % BAG,
+        "%d" % SWORD,
+        "+%d" % SWORD,
+        "%d 5" % SWORD,
+        "%d -1" % SWORD,
+        "%d 61" % SWORD,
+        "%d x" % SWORD,
+        "%d +3" % SWORD,
+        "%d" % BAG,
     ],
     "oset": [
-        "fuzzsword v0 2", "fuzzsword v0 99", "fuzzsword v1 abc",
-        "fuzzsword v3 9999", "fuzzsword v4 1", "fuzzsword extra 1",
-        "fuzzsword wear 0", "fuzzsword wear 8193", "fuzzsword level -1",
-        "fuzzsword weight 5", "fuzzsword cost x", "fuzzsword timer 3",
-        "fuzzsword nosuch 1", "fuzzsword v0", "fuzzbag v1 31",
-        "fuzzbag v4 50", "fuzzpotion v1 9999", "fuzzpotion v2 -5",
-        "fuzzpotion v3 2", "fuzzdrink v2 999", "fuzzdrink v2 3",
-        "fuzzsword ~v1 5", "nosuchthing v1 1",
+        "fuzzsword v0 2",
+        "fuzzsword v0 99",
+        "fuzzsword v1 abc",
+        "fuzzsword v3 9999",
+        "fuzzsword v4 1",
+        "fuzzsword extra 1",
+        "fuzzsword wear 0",
+        "fuzzsword wear 8193",
+        "fuzzsword level -1",
+        "fuzzsword weight 5",
+        "fuzzsword cost x",
+        "fuzzsword timer 3",
+        "fuzzsword nosuch 1",
+        "fuzzsword v0",
+        "fuzzbag v1 31",
+        "fuzzbag v4 50",
+        "fuzzpotion v1 9999",
+        "fuzzpotion v2 -5",
+        "fuzzpotion v3 2",
+        "fuzzdrink v2 999",
+        "fuzzdrink v2 3",
+        "fuzzsword ~v1 5",
+        "nosuchthing v1 1",
     ],
     "ostat": [
-        "fuzzbag", "fuzzinner", "fuzzpotion", "fuzzdrink", "2.fuzzsword",
-        "fuzzsword sword", "notice",
+        "fuzzbag",
+        "fuzzinner",
+        "fuzzpotion",
+        "fuzzdrink",
+        "2.fuzzsword",
+        "fuzzsword sword",
+        "notice",
     ],
     "owhere": ["fuzzsword", "fuzzinner", "fuzzcarried", "sword"],
     "pardon": [
-        "fuzztarget killer", "fuzztarget thief", "fuzztarget x",
-        "fuzzmob killer", "nosuchthing killer",
+        "fuzztarget killer",
+        "fuzztarget thief",
+        "fuzztarget x",
+        "fuzzmob killer",
+        "nosuchthing killer",
     ],
     "pecho": ["fuzztarget hello", "fuzzmob hi", "self hi", "nosuchthing hi"],
     "prefix": ["abc", "", "xyz", ""],
@@ -114,55 +188,107 @@ EXTRA = {
     "restore": ["fuzztarget", "fuzzmob", "room", "all"],
     "rstat": ["%d" % TEMPLE, "+%d" % TEMPLE, "fuzztarget", "fuzzsword", "fuzzcarried"],
     "set": [
-        "obj fuzzsword v0 2", "obj fuzzsword extra 3", "object fuzzbag v1 1",
-        "skill fuzztarget dagger 50", "spell fuzztarget all 3",
-        "skill fuzztarget dagger -1", "skill fuzztarget nosuch 5",
-        "skill fuzzmob dagger 5", "skill fuzztarget dagger x",
-        "room self sector 2", "room self flags 4", "room fuzztarget nosuch 1",
-        "room 99999 flags 1", "room self flags x", "room self",
-        "mob fuzzmob level 5", "char fuzztarget gold 5", "nosuch",
+        "obj fuzzsword v0 2",
+        "obj fuzzsword extra 3",
+        "object fuzzbag v1 1",
+        "skill fuzztarget dagger 50",
+        "spell fuzztarget all 3",
+        "skill fuzztarget dagger -1",
+        "skill fuzztarget nosuch 5",
+        "skill fuzzmob dagger 5",
+        "skill fuzztarget dagger x",
+        "room self sector 2",
+        "room self flags 4",
+        "room fuzztarget nosuch 1",
+        "room 99999 flags 1",
+        "room self flags x",
+        "room self",
+        "mob fuzzmob level 5",
+        "char fuzztarget gold 5",
+        "nosuch",
     ],
     "slookup": ["armor", "zzz", "'cure light'"],
     "smote": [
-        "{me} waves", "{me} pokes Fuzztarget's nose", "Fuzztarget is poked by {me}",
-        "{me} Fuzztarget Fuzztargets Fuzztarget' Fuzztar", "nameless",
+        "{me} waves",
+        "{me} pokes Fuzztarget's nose",
+        "Fuzztarget is poked by {me}",
+        "{me} Fuzztarget Fuzztargets Fuzztarget' Fuzztar",
+        "nameless",
     ],
     "snoop": ["fuzztarget", "fuzztarget", "self", "fuzzmob"],
     "sockets": ["fuzztarget", "{me}"],
     "sset": [
-        "fuzztarget dagger 50", "fuzztarget dagger -1", "fuzztarget dagger +5",
-        "fuzztarget all 3", "fuzztarget x 5", "fuzzmob dagger 5",
-        "fuzztarget dagger x", "fuzztarget dagger 101",
+        "fuzztarget dagger 50",
+        "fuzztarget dagger -1",
+        "fuzztarget dagger +5",
+        "fuzztarget all 3",
+        "fuzztarget x 5",
+        "fuzzmob dagger 5",
+        "fuzztarget dagger x",
+        "fuzztarget dagger 101",
     ],
     "stat": [
-        "obj fuzzsword", "mob fuzzmob", "char fuzztarget", "room %d" % TEMPLE,
-        "room", "obj", "%d" % TEMPLE, "fuzzbag",
+        "obj fuzzsword",
+        "mob fuzzmob",
+        "char fuzztarget",
+        "room %d" % TEMPLE,
+        "room",
+        "obj",
+        "%d" % TEMPLE,
+        "fuzzbag",
     ],
     "string": [
-        "obj fuzzsword name fuzzsword renamed", "obj fuzzsword short a ~tilde~",
-        "obj fuzzsword long it lies here", "obj fuzzsword ed rune a rune",
-        "obj fuzzsword extended mark", "obj fuzzsword nosuch x",
-        "mob fuzzmob name fuzzmob other", "mob fuzzmob short x",
-        "mob fuzzmob long x", "mob fuzzmob desc x", "mob fuzzmob title x",
-        "mob fuzzmob spec spec_cast_mage", "mob fuzzmob spec nosuch",
-        "char fuzztarget title the tester", "char fuzztarget name x",
-        "char fuzztarget spec x", "obj nosuchthing name x", "x y z w",
+        "obj fuzzsword name fuzzsword renamed",
+        "obj fuzzsword short a ~tilde~",
+        "obj fuzzsword long it lies here",
+        "obj fuzzsword ed rune a rune",
+        "obj fuzzsword extended mark",
+        "obj fuzzsword nosuch x",
+        "mob fuzzmob name fuzzmob other",
+        "mob fuzzmob short x",
+        "mob fuzzmob long x",
+        "mob fuzzmob desc x",
+        "mob fuzzmob title x",
+        "mob fuzzmob spec spec_cast_mage",
+        "mob fuzzmob spec nosuch",
+        "char fuzztarget title the tester",
+        "char fuzztarget name x",
+        "char fuzztarget spec x",
+        "obj nosuchthing name x",
+        "x y z w",
     ],
     "switch": ["fuzzmob", "fuzztarget", "fuzzsword"],
     "transfer": [
-        "fuzztarget", "fuzzmob", "fuzztarget %d" % TEMPLE,
-        "fuzzmob %d" % TEMPLE_NORTH, "self %d" % TEMPLE, "all %d" % TEMPLE,
-        "fuzztarget 99999", "fuzztarget x",
+        "fuzztarget",
+        "fuzzmob",
+        "fuzztarget %d" % TEMPLE,
+        "fuzzmob %d" % TEMPLE_NORTH,
+        "self %d" % TEMPLE,
+        "all %d" % TEMPLE,
+        "fuzztarget 99999",
+        "fuzztarget x",
     ],
     "teleport": ["fuzztarget %d" % TEMPLE, "all"],
     "trust": [
-        "fuzztarget 5", "fuzztarget -1", "fuzztarget 61", "fuzztarget +3",
-        "fuzzmob 5", "fuzztarget x", "self 60", "fuzztarget 0",
+        "fuzztarget 5",
+        "fuzztarget -1",
+        "fuzztarget 61",
+        "fuzztarget +3",
+        "fuzzmob 5",
+        "fuzztarget x",
+        "self 60",
+        "fuzztarget 0",
     ],
     "violate": ["%d" % TEMPLE, "fuzztarget", "+%d" % TEMPLE],
     "vnum": [
-        "obj sword", "mob guard", "char guard", "skill armor", "spell armor",
-        "sword", "obj", "skill zzz",
+        "obj sword",
+        "mob guard",
+        "char guard",
+        "skill armor",
+        "spell armor",
+        "sword",
+        "obj",
+        "skill zzz",
     ],
     "wizlock": ["", ""],
     "newlock": ["", ""],
@@ -172,11 +298,20 @@ EXTRA = {
 # Commands that act on a character named by their first word (or, for
 # "protect", by the whole argument). The test checks the name first.
 _CHAR_TARGET = {
-    "nochannels": "first", "noemote": "first", "noshout": "first",
-    "notell": "first", "pardon": "first", "pecho": "first",
-    "protect": "whole", "purge": "first", "restore": "first",
-    "snoop": "first", "switch": "first", "transfer": "first",
-    "teleport": "first", "trust": "first",
+    "nochannels": "first",
+    "noemote": "first",
+    "noshout": "first",
+    "notell": "first",
+    "pardon": "first",
+    "pecho": "first",
+    "protect": "whole",
+    "purge": "first",
+    "restore": "first",
+    "snoop": "first",
+    "switch": "first",
+    "transfer": "first",
+    "teleport": "first",
+    "trust": "first",
 }
 # Words these commands take as a mode rather than a name.
 _MODE_WORDS = {
@@ -373,20 +508,14 @@ class _Targets:
         self.drink = self._item(self.drink, DRINK, self.room, "fuzzdrink")
 
     def ids(self):
-        return {
-            thing.instance_id
-            for thing in [self.pc, self.mob] + self.decoys
-            if thing is not None
-        }
+        return {thing.instance_id for thing in [self.pc, self.mob] + self.decoys if thing is not None}
 
     def remove(self):
         _gone(self.pc)
         _gone(self.mob)
         for decoy in self.decoys:
             _gone(decoy)
-        for item in (
-            self.sword, self.inner, self.bag, self.carried, self.potion, self.drink
-        ):
+        for item in (self.sword, self.inner, self.bag, self.carried, self.potion, self.drink):
             if item is not None and item.instance_id in instance.items:
                 item.extract()
 
@@ -432,9 +561,7 @@ def _reset(actor, room, targets):
         actor.prefix = ""
     targets.ensure()
     merc.descriptor_list[:] = [
-        _FuzzDesc(ch, number)
-        for number, ch in enumerate((actor, targets.pc), start=1)
-        if not ch.is_npc()
+        _FuzzDesc(ch, number) for number, ch in enumerate((actor, targets.pc), start=1) if not ch.is_npc()
     ]
 
 
@@ -446,9 +573,7 @@ def _run_all(actor, targets, room):
             if _reaches_world(actor, line, targets.ids() | {actor.instance_id}):
                 skipped.append(line)
                 continue
-            with boundary.guard(
-                "command", ch=actor, cmd=line[:40], room=actor.in_room.vnum, trips=False
-            ):
+            with boundary.guard("command", ch=actor, cmd=line[:40], room=actor.in_room.vnum, trips=False):
                 actor.interpret(line)
     _reset(actor, room, targets)
     return skipped
@@ -487,9 +612,7 @@ def _check_and_clean(discord, before, objects_before, rooms_before, scratch, tar
 
 
 @pytest.mark.parametrize("level", [1, 60])
-def test_act_wiz_part2_commands_survive_odd_input(
-    discord, booted_world, level, monkeypatch, _no_shutdown
-):
+def test_act_wiz_part2_commands_survive_odd_input(discord, booted_world, level, monkeypatch, _no_shutdown):
     before = _world()
     objects_before = _objects([_room(ROOM), _room(TEMPLE), _room(TEMPLE_NORTH)])
     rooms_before = _rooms()
@@ -514,9 +637,7 @@ def test_act_wiz_part2_commands_survive_odd_input(
         _check_and_clean(discord, before, objects_before, rooms_before, scratch, targets, pc)
 
 
-def test_act_wiz_part2_commands_survive_an_npc_actor(
-    discord, booted_world, monkeypatch, _no_shutdown
-):
+def test_act_wiz_part2_commands_survive_an_npc_actor(discord, booted_world, monkeypatch, _no_shutdown):
     """A mob with an immortal's trust (stock get_trust reads ch->trust
     first) runs every line, so each IS_NPC(ch) path runs."""
     before = _world()

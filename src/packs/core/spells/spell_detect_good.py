@@ -32,9 +32,7 @@ def spell_detect_good(ctx: api.SpellCtx) -> None:
         if victim == ch:
             ch.send("You can already sense good.\n")
         else:
-            handler_game.act(
-                "$N can already detect good.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N can already detect good.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS

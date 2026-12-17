@@ -1,4 +1,5 @@
 """A new version of an area goes into the running game (rom24.reload)."""
+
 import copy
 import json
 import os
@@ -33,7 +34,10 @@ def area(booted_world, tmp_path, monkeypatch):
 
     class Copy:
         path = folder
-        files = {name: json.loads((folder / (name + ".json")).read_text()) for name in ("area", "rooms", "mobiles", "objects", "resets", "shops")}
+        files = {
+            name: json.loads((folder / (name + ".json")).read_text())
+            for name in ("area", "rooms", "mobiles", "objects", "resets", "shops")
+        }
 
         def __getattr__(self, name):
             return self.files[name]
@@ -109,7 +113,12 @@ def test_rooms_come_and_go(area):
     litter = spawn_item(SWORD, gone)
     count = len(instance.rooms)
     area.drop("rooms", BALCONY)  # 7911's south door led there
-    new = {**copy.deepcopy(area.row("rooms", STAIRS)), "vnum": 7950, "name": "The Attic", "exits": {"down": {"to": STAIRS}}}
+    new = {
+        **copy.deepcopy(area.row("rooms", STAIRS)),
+        "vnum": 7950,
+        "name": "The Attic",
+        "exits": {"down": {"to": STAIRS}},
+    }
     area.rooms.append(new)
     area.row("rooms", STAIRS)["exits"]["north"] = {"to": 7950}
     area.save()
@@ -171,16 +180,28 @@ def test_resets_and_shops_are_the_new_ones(area):
 @pytest.mark.parametrize(
     "change, why",
     [
-        ("area.area.update(name='Redfern')", "the area's name was \"Redferne's\" and is 'Redfern'; that takes a restart"),
+        (
+            "area.area.update(name='Redfern')",
+            "the area's name was \"Redferne's\" and is 'Redfern'; that takes a restart",
+        ),
         ("area.row('rooms', 7914).update(vnum=3001)", "rooms.json: vnum 3001 is in area 'Midgaard' already"),
         ("area.drop('rooms', 7902)", "Areastays is in room 7902, which is gone"),
         ("area.drop('mobiles', 7900)", "mob 7900 is gone, and the game has 1 of it"),
         ("area.drop('objects', 7910)", "object 7910 is gone, and the game has 1 of it"),
         ("area.row('rooms', 7902).update(sector='x')", "row 7902, field 'sector'"),
-        ("area.resets.append({'command': 'D', 'arg1': 7901, 'arg2': 9, 'arg3': 1})", "arg2 of a 'D' reset is 9, which is no door"),
-        ("area.resets.append({'command': 'R', 'arg1': 7901, 'arg2': 7, 'arg3': 0})", "arg2 of a 'R' reset is 7, which is no door"),
+        (
+            "area.resets.append({'command': 'D', 'arg1': 7901, 'arg2': 9, 'arg3': 1})",
+            "arg2 of a 'D' reset is 9, which is no door",
+        ),
+        (
+            "area.resets.append({'command': 'R', 'arg1': 7901, 'arg2': 7, 'arg3': 0})",
+            "arg2 of a 'R' reset is 7, which is no door",
+        ),
         ("area.resets.append({'command': 'X', 'arg1': 7901, 'arg2': 1, 'arg3': 0})", "field 'command'"),
-        ("area.shops.append({'keeper': 3000, 'profit_buy': 1, 'profit_sell': 1, 'open_hour': 0, 'close_hour': 23})", "keeper 3000 is no mob of this area"),
+        (
+            "area.shops.append({'keeper': 3000, 'profit_buy': 1, 'profit_sell': 1, 'open_hour': 0, 'close_hour': 23})",
+            "keeper 3000 is no mob of this area",
+        ),
     ],
 )
 def test_what_cannot_be_done_changes_nothing(area, change, why):
@@ -255,7 +276,9 @@ def test_a_live_keeper_opens_its_shop(area):
     db.reset_area(_live(HALL).in_area)
     knight = instance.npcs[instance.instances_by_npc[KNIGHT][0]]
     assert knight.pShop is None
-    area.files["shops"] = [{"keeper": KNIGHT, "buy_type": [5], "profit_buy": 1, "profit_sell": 1, "open_hour": 0, "close_hour": 23}]
+    area.files["shops"] = [
+        {"keeper": KNIGHT, "buy_type": [5], "profit_buy": 1, "profit_sell": 1, "open_hour": 0, "close_hour": 23}
+    ]
     area.save()
     reload.reload("redferne_s")
     assert knight.pShop is instance.npc_templates[KNIGHT].pShop is not None
@@ -328,7 +351,11 @@ def test_an_area_that_was_not_there_comes_in(area):
             reload._drop_room(vnum)
         live = instance.areas[instance.instances_by_area["Zzredferne"][0]]
         live.instance_destructor()
-        del instance.area_templates["Zzredferne"], area_loader_json.loaded["areas/zznew"], instance.instances_by_area["Zzredferne"]
+        del (
+            instance.area_templates["Zzredferne"],
+            area_loader_json.loaded["areas/zznew"],
+            instance.instances_by_area["Zzredferne"],
+        )
         # the copied area must be as it was for the fixture's last reload
         shutil.rmtree(other)
 
@@ -340,7 +367,9 @@ def test_reload_with_no_change_changes_nothing(area):
         found = {}
         for room in [*instance.rooms.values(), *instance.room_templates.values()]:
             found[room.instance_id, room.vnum] = {
-                key: [vars(one) if hasattr(one, "__dict__") else one for one in value] if isinstance(value, list) else value
+                key: [vars(one) if hasattr(one, "__dict__") else one for one in value]
+                if isinstance(value, list)
+                else value
                 for key, value in vars(room).items()
             }
         return copy.deepcopy(found)

@@ -34,9 +34,7 @@ def spell_floating_disc(ctx: api.SpellCtx) -> None:
     disc.value[3] = ch.level * 5  # 5 pounds per level max per item */
     disc.timer = ch.level * 2 - game_utils.number_range(0, game_utils.c_div(level, 2))
 
-    handler_game.act(
-        "$n has created a floating black disc.", ch, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n has created a floating black disc.", ch, None, None, merc.TO_ROOM)
     ch.send("You create a floating disc.\n")
     ch.put(disc)
     # Stock: wear_obj(ch, disc, TRUE), which prints the float wear lines

@@ -1,6 +1,7 @@
 """The login's hooks (rom24.hooks): name_denied, tell_login,
 tell_reconnect, tell_link_lost, unread_before_room and entering. With no pack, a login is
 stock's (comm.c nanny); a pack's answers change only what they say."""
+
 import pytest
 from test_diff_creation import PASSWORD, _to
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
@@ -147,11 +148,7 @@ def test_a_pack_has_its_words_at_a_lost_link(new_login, heard, pack, discord):
 
 
 def test_a_pack_may_deny_a_name(new_login, pack, discord):
-    pack(
-        "@api.hook(api.hooks.name_denied)\n"
-        "def denied(name):\n"
-        "    return True if name == 'Denyme' else None\n"
-    )
+    pack("@api.hook(api.hooks.name_denied)\ndef denied(name):\n    return True if name == 'Denyme' else None\n")
     d = new_login
     assert _type(d, "Denyme").endswith("You are denied access.\n")
     assert discord.drain() == []

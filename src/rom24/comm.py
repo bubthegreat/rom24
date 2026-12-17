@@ -1,5 +1,6 @@
 """The game's main loop and its connections: accepts players, reads and writes their sockets, runs the prompt, and
 ports stock comm.c."""
+
 from __future__ import annotations
 
 import contextlib
@@ -189,11 +190,7 @@ def process_output_pass(out_set: set[TelnetClient] | None = None) -> None:
     if out_set is None:
         writable = {id(d) for d in _writable(walk)}
     else:
-        writable = {
-            id(d)
-            for d in walk
-            if not isinstance(getattr(d, "sock", None), socket.socket) or d in out_set
-        }
+        writable = {id(d) for d in walk if not isinstance(getattr(d, "sock", None), socket.socket) or d in out_set}
     for d in walk:
         if not d.active or d not in merc.descriptor_list:
             continue  # an earlier descriptor's output closed this one
@@ -316,11 +313,19 @@ def read_from_buffer(d: TelnetClient, line: str) -> str:
                 # lasts only until the password).
                 handler_game.wiznet(
                     "Spam spam spam $N spam spam spam spam spam!",
-                    cast("Living", ch), None, WizFlag.SPAM, 0, cast("Living", ch).trust,
+                    cast("Living", ch),
+                    None,
+                    WizFlag.SPAM,
+                    0,
+                    cast("Living", ch).trust,
                 )
                 handler_game.wiznet(
                     inlast if text[0] == "!" else text,
-                    cast("Living", ch), None, WizFlag.SPAM, 0, cast("Living", ch).trust,
+                    cast("Living", ch),
+                    None,
+                    WizFlag.SPAM,
+                    0,
+                    cast("Living", ch).trust,
                 )
                 d.repeat = 0
 
@@ -502,12 +507,7 @@ def stop_idling(ch: Living | CharDummy | None) -> None:
     into limbo (update.c char_update) goes back to was_in_room."""
     desc = getattr(ch, "desc", None)
     was_in_room = getattr(ch, "was_in_room", None)
-    if (
-        ch is None
-        or desc is None
-        or not desc.is_connected(nanny.con_playing)
-        or was_in_room is None
-    ):
+    if ch is None or desc is None or not desc.is_connected(nanny.con_playing) or was_in_room is None:
         return
     # Only a Living has was_in_room: a nanny.CharDummy has none, so
     # getattr gave None for one, and the test above returned.
@@ -578,11 +578,7 @@ def _process_descriptor(d: TelnetClient) -> None:
         # Drop it, or it would fail again on every loop iteration. The length
         # check matters: CPython shares one object per one-character string,
         # so an identical next line ("n", "n") would also pass the `is` check.
-        if (
-            d.command_list
-            and len(d.command_list) == queued
-            and d.command_list[0] is head
-        ):
+        if d.command_list and len(d.command_list) == queued and d.command_list[0] is head:
             d.command_list.pop(0)
             d.cmd_ready = bool(d.command_list)
         d.send(APOLOGY)
@@ -880,7 +876,8 @@ def check_reconnect(d: TelnetClient, name: str, fConn: bool) -> bool:
             and (not fConn or not ch.desc)
             # d.character is what con_get_name made: a CharDummy, or the
             # new Pc of a name with no pfile.
-            and cast("Pc | CharDummy", d.character).name.lower() == ch.true_name.lower()  # stock str_cmp (comm.c 2251-2255)
+            and cast("Pc | CharDummy", d.character).name.lower()
+            == ch.true_name.lower()  # stock str_cmp (comm.c 2251-2255)
         ):
             if not fConn:
                 cast("Pc | CharDummy", d.character).pwd = ch.pwd
@@ -1227,17 +1224,12 @@ def _prompt_exits(ch: Living) -> str:
         if pexit is None:
             continue
         target = pexit.to_room
-        exists = target is not None and (
-            getattr(target, "is_room", False) or target in instance.rooms
-        )
+        exists = target is not None and (getattr(target, "is_room", False) or target in instance.rooms)
         if (
             exists
             and (
                 ch.can_see_room(target)
-                or (
-                    ch.is_affected(AffectFlag.INFRARED)
-                    and not ch.is_affected(AffectFlag.BLIND)
-                )
+                or (ch.is_affected(AffectFlag.INFRARED) and not ch.is_affected(AffectFlag.BLIND))
             )
             and not pexit.exit_info & ExitFlag.CLOSED
         ):

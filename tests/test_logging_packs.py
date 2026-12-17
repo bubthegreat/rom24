@@ -27,4 +27,3 @@ def test_a_pack_files_logger_reaches_the_log_files() -> None:
     for name in ("info", "error"):
         assert logging.getHandlerByName(name) in held
     assert logger.getEffectiveLevel() <= logging.INFO
-

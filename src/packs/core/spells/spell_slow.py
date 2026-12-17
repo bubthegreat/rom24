@@ -30,14 +30,14 @@ def spell_slow(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if state_checks.is_affected(victim, sn) or victim.is_affected(AffectFlag.SLOW):
         if victim == ch:
             ch.send("You can't move any slower!\n")
         else:
-            handler_game.act(
-                "$N can't get any slower than that.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N can't get any slower than that.", ch, None, victim, merc.TO_CHAR)
         return
 
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.imm_flags & ImmFlag.MAGIC:
@@ -65,6 +65,4 @@ def spell_slow(ctx: api.SpellCtx) -> None:
     af.bitvector = AffectFlag.SLOW
     ctx.put_affect(victim, af)
     victim.send("You feel yourself slowing d o w n...\n")
-    handler_game.act(
-        "$n starts to move in slow motion.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n starts to move in slow motion.", victim, None, None, merc.TO_ROOM)

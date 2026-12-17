@@ -17,6 +17,7 @@ convention): make_pc's default room is shared across the whole test
 session, so a generic name could collide with a leftover character from
 another test file.
 """
+
 import tempfile
 import time as time_mod
 
@@ -52,9 +53,7 @@ def test_tick_clock_sets_current_time_to_wall_clock(monkeypatch):
     assert result == merc.current_time
 
 
-def test_login_stamps_logon_and_save_played_time_grows_with_real_time(
-    booted_world, monkeypatch
-):
+def test_login_stamps_logon_and_save_played_time_grows_with_real_time(booted_world, monkeypatch):
     """Plyd (save.c fwrite_char) is ``played + (current_time - logon)``,
     recomputed fresh on every save without mutating ``ch->played`` itself.
     ``ch->logon`` is stamped from the live current_time at the moment a
@@ -78,9 +77,7 @@ def test_login_stamps_logon_and_save_played_time_grows_with_real_time(
         monkeypatch.setattr(merc, "current_time", 53_600)
         loaded = handler_pc.Pc.load("Taskclockwatcher")
         assert loaded is not None, "load returned nothing"
-        assert loaded.logon == 53_600, (
-            "login did not stamp logon from the live current_time"
-        )
+        assert loaded.logon == 53_600, "login did not stamp logon from the live current_time"
 
         # An hour passes in this new session, then the session saves again.
         monkeypatch.setattr(merc, "current_time", 53_600 + 3600)
@@ -89,8 +86,7 @@ def test_login_stamps_logon_and_save_played_time_grows_with_real_time(
         reloaded = handler_pc.Pc.load("Taskclockwatcher")
         assert reloaded is not None, "second load returned nothing"
         assert reloaded.played >= 3600, (
-            "played time saved by save() did not grow with real time "
-            f"elapsed since logon (got {reloaded.played})"
+            f"played time saved by save() did not grow with real time elapsed since logon (got {reloaded.played})"
         )
     finally:
         settings.PLAYER_DIR = orig_dir
@@ -116,9 +112,7 @@ def test_xp_compute_reduces_for_low_played_time(booted_world, monkeypatch):
     fresh.played = 0
     fresh.logon = current  # just logged on: current_time - logon == 0
 
-    seasoned = make_pc(
-        name="Taskxpseasoned", level=20, room_vnum=fresh.in_room.vnum
-    )
+    seasoned = make_pc(name="Taskxpseasoned", level=20, room_vnum=fresh.in_room.vnum)
     seasoned.alignment = 0
     seasoned.played = 0
     # Logged on 60 real hours ago: current_time - logon == 216_000s, well

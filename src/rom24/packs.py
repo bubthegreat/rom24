@@ -5,6 +5,7 @@ A pack is a directory under ``settings.PACKS_DIR`` (or under a folder of
 tables (races, classes, skills, ...), code that registers commands, spells and
 the rest (rom24.registry), and areas.
 """
+
 from __future__ import annotations
 
 import graphlib
@@ -95,7 +96,9 @@ def resolve_load_order(packs: list[Pack]) -> list[Pack]:
         return [by_name[name] for name in order]
     except KeyError as exc:
         needs = next(pack.name for pack in packs if exc.args[0] in pack.depends)
-        raise ValueError("pack %r needs pack %r, and there is none (or its pack.json is wrong)" % (needs, exc.args[0])) from None
+        raise ValueError(
+            "pack %r needs pack %r, and there is none (or its pack.json is wrong)" % (needs, exc.args[0])
+        ) from None
 
 
 def active() -> list[Pack]:
@@ -118,7 +121,8 @@ def active() -> list[Pack]:
     for name in settings.PACKS:
         if name not in found:
             raise ValueError(
-                "PYROM_PACKS names the pack %r, and %s has none (or its pack.json is wrong)" % (name, " or ".join(roots()))
+                "PYROM_PACKS names the pack %r, and %s has none (or its pack.json is wrong)"
+                % (name, " or ".join(roots()))
             )
     files = {"areas": "areas", **ORDER_FILES, **{tok.name: tok.name + settings.DATA_EXTN for tok in tables}}
     for pack in chosen.values():

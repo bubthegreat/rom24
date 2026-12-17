@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 def do_return(ctx: api.CommandCtx) -> None:
     """Stock act_wiz.c do_return: leave a mob you switched into and go back to your own body. Tells wiznet."""
     ch = ctx.ch
@@ -27,7 +28,9 @@ def do_return(ctx: api.CommandCtx) -> None:
     # ch is the switched-into mob here, which the port never gives a
     # `.prompt` attribute unless do_switch copied one onto it.
     if getattr(ch, "prompt", None):
-        cast("Pc | Npc", ch).prompt = ""  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
+        cast(
+            "Pc | Npc", ch
+        ).prompt = ""  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
     handler_game.wiznet(
         # Stock act_wiz.c 2271: the short description as typed.
         "$N returns from %s." % terminal.as_typed(ch.short_descr),
@@ -38,7 +41,9 @@ def do_return(ctx: api.CommandCtx) -> None:
         ch.trust,
     )
     d = ch.desc
-    original = cast("Living", d.original)  # Living: the `not ch.desc.original` test above returned when ch is not switched, and d is ch.desc
+    original = cast(
+        "Living", d.original
+    )  # Living: the `not ch.desc.original` test above returned when ch is not switched, and d is ch.desc
     d.character = original
     d.original = None
     original.desc = d

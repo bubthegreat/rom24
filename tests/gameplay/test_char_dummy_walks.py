@@ -19,6 +19,7 @@ tests/gameplay/test_diff_connections.py). do_restore ("restore all") is
 unrelated behavior (spec item 2 names only do_sockets), so it still skips
 the CharDummy.
 """
+
 from helpers import make_pc, run
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _connect,

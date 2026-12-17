@@ -28,15 +28,15 @@ def do_quit(ctx: api.CommandCtx) -> None:
     ch.send("Alas, all good things must come to an end.\n")
     handler_game.act("$n has left the game.", ch, None, None, merc.TO_ROOM)
     logger.info("%s has quit.", ch.name)
-    handler_game.wiznet(
-        "$N rejoins the real world.", ch, None, WizFlag.LOGINS, 0, ch.trust
-    )
+    handler_game.wiznet("$N rejoins the real world.", ch, None, WizFlag.LOGINS, 0, ch.trust)
     hooks.logged_out(cast("Pc", ch))  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     # After extract_char the ch is no longer valid!
     cast("Pc", ch).save(logout=True, force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     # save.legacy_save_char_obj(ch)
     id = ch.id
-    d = cast("TelnetClient | None", ch.desc)  # a character's desc is the TelnetClient it plays on (Descriptor is the part of that client a character reads; comm.page_to_char)
+    d = cast(
+        "TelnetClient | None", ch.desc
+    )  # a character's desc is the TelnetClient it plays on (Descriptor is the part of that client a character reads; comm.page_to_char)
     ch.extract(True)
     if d is not None:
         comm.close_socket(d)
@@ -50,7 +50,9 @@ def do_quit(ctx: api.CommandCtx) -> None:
     for d in merc.descriptor_list[:]:
         tch = handler_ch.CH(d)
         if tch and getattr(tch, "id", None) == id:
-            cast("Living", tch).extract(True)  # Living: a CharDummy has no id (the getattr above gives None, and a Living's id is an int), so only a Living with this id gets here
+            cast("Living", tch).extract(
+                True
+            )  # Living: a CharDummy has no id (the getattr above gives None, and a Living's id is an int), so only a Living with this id gets here
             comm.close_socket(d)
     return
 

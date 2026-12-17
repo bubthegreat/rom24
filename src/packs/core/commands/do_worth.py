@@ -25,7 +25,8 @@ def do_worth(ctx: api.CommandCtx) -> None:
             ch.gold,
             ch.silver,
             ch.exp,
-            hooks.exp_for_level(cast("Pc", ch), ch.level + 1) - ch.exp,  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+            hooks.exp_for_level(cast("Pc", ch), ch.level + 1)
+            - ch.exp,  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         )
     )
 

@@ -58,10 +58,18 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
         state.improve(ch, "serpent strike", True, 1)
         state_checks.WAIT_STATE(ch, beats)
         handler_game.act("$n strikes forward suddenly, piercing through your defenses!", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n strikes forward suddenly, piercing through $N's defenses!", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n strikes forward suddenly, piercing through $N's defenses!", ch, None, victim, merc.TO_NOTVICT
+        )
         handler_game.act("With the speed of an Anaconda, you penetrate $N's defenses!", ch, None, victim, merc.TO_CHAR)
         fight.one_hit_new(
-            ch, victim, merc.TYPE_UNDEFINED, fight.HIT_NOSPECIALS, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, 150,
+            ch,
+            victim,
+            merc.TYPE_UNDEFINED,
+            fight.HIT_NOSPECIALS,
+            fight.HIT_UNBLOCKABLE,
+            fight.HIT_NOADD,
+            150,
             "serpent strike",
         )
         venom = handler_game.AFFECT_DATA(where=merc.TO_AFFECTS, type="poison")
@@ -71,14 +79,18 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
             level = min(poison.level + 2, 100)
             duration = min(poison.duration + 3 if poison.duration < 10 else poison.duration, 100)
             str_loss = min(poison.modifier - 1, 100)
-            handler_game.act("You feel your body tingle as poison seeps into your veins.", ch, None, victim, merc.TO_VICT)
+            handler_game.act(
+                "You feel your body tingle as poison seeps into your veins.", ch, None, victim, merc.TO_VICT
+            )
             handler_game.act("$N looks very sick.", ch, None, victim, merc.TO_NOTVICT)
             handler_game.act("You release poison into $N's veins!", ch, None, victim, merc.TO_CHAR)
             victim.affect_remove(poison)
             venom.location = merc.APPLY_STR
             venom.bitvector = AffectFlag.POISON
         else:
-            handler_game.act("You feel your body tingle as poison seeps into your veins.", ch, None, victim, merc.TO_VICT)
+            handler_game.act(
+                "You feel your body tingle as poison seeps into your veins.", ch, None, victim, merc.TO_VICT
+            )
             handler_game.act("$N looks very sick.", ch, None, victim, merc.TO_ROOM)
             handler_game.act("You release poison into $N's veins!", ch, None, victim, merc.TO_CHAR)
         venom.level, venom.duration, venom.modifier = level, duration, str_loss
@@ -91,10 +103,19 @@ def do_serpent_strike(ctx: api.CommandCtx) -> None:
     state.improve(ch, "serpent strike", False, 1)
     state_checks.WAIT_STATE(ch, beats)
     handler_game.act("$n strikes forward suddenly, but cannot penetrate your defenses!", ch, None, victim, merc.TO_VICT)
-    handler_game.act("$n strikes forward suddenly, but cannot penetrate through $N's defenses!", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act(
+        "$n strikes forward suddenly, but cannot penetrate through $N's defenses!", ch, None, victim, merc.TO_NOTVICT
+    )
     handler_game.act("Your serpent strike is blocked by $N's defenses!", ch, None, victim, merc.TO_CHAR)
     fight.one_hit_new(
-        ch, victim, merc.TYPE_UNDEFINED, fight.HIT_NOSPECIALS, fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, 0, "serpent strike",
+        ch,
+        victim,
+        merc.TYPE_UNDEFINED,
+        fight.HIT_NOSPECIALS,
+        fight.HIT_UNBLOCKABLE,
+        fight.HIT_NOADD,
+        0,
+        "serpent strike",
     )
 
 
@@ -115,13 +136,19 @@ def _clearing(room: Room, door: int) -> Room:
     game stops."""
     droom = instance.room_templates[ROOM_VNUM_CLEARING]
     template = handler_room.Room(
-        vnum=room.vnum + 10000, area=room.area, name=droom.name, description=droom.description, sector_type=merc.SECT_FOREST
+        vnum=room.vnum + 10000,
+        area=room.area,
+        name=droom.name,
+        description=droom.description,
+        sector_type=merc.SECT_FOREST,
     )
     made = object_creator.create_room(template)
     area = room.in_area
     made.environment = area.instance_id if area is not None else None  # its area (Room.in_area)
     hidden = api.pack_module("kbk/lib/state.py").flag(api.ExitFlag, "nonobvious")
-    made.exit[merc.rev_dir[door]] = world_classes.Exit(to_room=room.instance_id, to_room_vnum=room.vnum, exit_info=hidden)
+    made.exit[merc.rev_dir[door]] = world_classes.Exit(
+        to_room=room.instance_id, to_room_vnum=room.vnum, exit_info=hidden
+    )
     room.exit[door] = world_classes.Exit(to_room=made.instance_id, to_room_vnum=made.vnum, exit_info=hidden)
     return made
 
@@ -225,7 +252,10 @@ def do_dragsnare(ctx: api.CommandCtx) -> None:
     raffects.affect_to_room(room, raffects.new_affect("drag snare", 0, 6, aftype=state.AFT_SKILL, owner=name))
     handler_game.act(
         "You carefully lay down a snare to catch the foot of the next passerby and step back to catch them.",
-        ch, None, None, merc.TO_CHAR,
+        ch,
+        None,
+        None,
+        merc.TO_CHAR,
     )
     room.get(ch)
     instance.rooms[pexit.to_room].put(ch)

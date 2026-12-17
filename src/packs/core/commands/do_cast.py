@@ -131,14 +131,20 @@ def do_cast(ctx: api.CommandCtx) -> None:
                 target = merc.TARGET_CHAR
         if target == merc.TARGET_CHAR:
             # check the sanity of the attack
-            if fight.is_safe_spell(ch, cast("Living", victim), False) and victim != ch:  # Living: target is TARGET_CHAR only when victim was found above
+            if (
+                fight.is_safe_spell(ch, cast("Living", victim), False) and victim != ch
+            ):  # Living: target is TARGET_CHAR only when victim was found above
                 ch.send("Not on that target.\n")
                 return
-            if ch.is_affected(AffectFlag.CHARM) and ch.master == cast("Living", victim).instance_id:  # Living: target is TARGET_CHAR only when victim was found above
+            if (
+                ch.is_affected(AffectFlag.CHARM) and ch.master == cast("Living", victim).instance_id
+            ):  # Living: target is TARGET_CHAR only when victim was found above
                 ch.send("You can't do that on your own follower.\n")
                 return
             if not ch.is_npc():
-                fight.check_killer(ch, cast("Living", victim))  # Living: target is TARGET_CHAR only when victim was found above
+                fight.check_killer(
+                    ch, cast("Living", victim)
+                )  # Living: target is TARGET_CHAR only when victim was found above
             vo = victim
         else:
             obj = ch.get_item_here(handler_magic.target_name)
@@ -188,16 +194,18 @@ def do_cast(ctx: api.CommandCtx) -> None:
         ch.mana -= mana
         if ch.is_npc() or ch.guild.fMana:  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             # class has spells
-            cast("SpellFun", sn.spell_fun)(sn.name, ch.level, ch, vo, target)  # SpellFun: the `not sn.spell_fun` test above returned for spell_null (None) and SPELL_FUN_NULL
+            cast("SpellFun", sn.spell_fun)(
+                sn.name, ch.level, ch, vo, target
+            )  # SpellFun: the `not sn.spell_fun` test above returned for spell_null (None) and SPELL_FUN_NULL
         else:
-            cast("SpellFun", sn.spell_fun)(sn.name, game_utils.c_div(3 * ch.level, 4), ch, vo, target)  # SpellFun: the `not sn.spell_fun` test above returned for spell_null (None) and SPELL_FUN_NULL
+            cast("SpellFun", sn.spell_fun)(
+                sn.name, game_utils.c_div(3 * ch.level, 4), ch, vo, target
+            )  # SpellFun: the `not sn.spell_fun` test above returned for spell_null (None) and SPELL_FUN_NULL
         if ch.is_pc:
             cast("Pc", ch).check_improve(sn, True, 1)  # Pc: is_pc above (see Living.is_npc)
 
     # Stock magic.c 556-571.
-    if sn.target == merc.TAR_CHAR_OFFENSIVE or (
-        sn.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR
-    ):
+    if sn.target == merc.TAR_CHAR_OFFENSIVE or (sn.target == merc.TAR_OBJ_CHAR_OFF and target == merc.TARGET_CHAR):
         # Both target kinds set victim above, or returned. Reading
         # victim.master on None raised this same error.
         if victim is None:
@@ -210,5 +218,6 @@ def do_cast(ctx: api.CommandCtx) -> None:
                     fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
                     break
     return
+
 
 api.register("cast", do_cast, pos=merc.POS_FIGHTING, level=0, log=merc.LOG_NORMAL, show=1)

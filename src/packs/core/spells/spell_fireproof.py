@@ -30,9 +30,7 @@ def spell_fireproof(ctx: api.SpellCtx) -> None:
     victim = ctx.target
     obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.extra_flags & ExtraFlag.BURN_PROOF:
-        handler_game.act(
-            "$p is already protected from burning.", ch, obj, None, merc.TO_CHAR
-        )
+        handler_game.act("$p is already protected from burning.", ch, obj, None, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_OBJECT
@@ -46,6 +44,4 @@ def spell_fireproof(ctx: api.SpellCtx) -> None:
     ctx.put_affect(obj, af)
 
     handler_game.act("You protect $p from fire.", ch, obj, None, merc.TO_CHAR)
-    handler_game.act(
-        "$p is surrounded by a protective aura.", ch, obj, None, merc.TO_ROOM
-    )
+    handler_game.act("$p is surrounded by a protective aura.", ch, obj, None, merc.TO_ROOM)

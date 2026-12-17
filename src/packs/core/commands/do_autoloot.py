@@ -21,4 +21,5 @@ def do_autoloot(ctx: api.CommandCtx) -> None:
         ch.send("Automatic corpse looting set.\n")
         ch.act |= PlrFlag.AUTOLOOT
 
+
 api.register("autoloot", do_autoloot, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

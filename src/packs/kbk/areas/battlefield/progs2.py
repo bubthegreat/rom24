@@ -18,7 +18,9 @@ SOLDIER, TROLL, GOBLIN = 23100, 23102, 23103
 def _murder(ctx: Ctx, hated: bool) -> None:
     """KBK do_murder(mob, ch->name) when the newcomer is of the hated side."""
     if hated:
-        api.pack_module("kbk/lib/progs_helpers.py").command(cast("Npc", ctx.mob), "murder", cast("Living", ctx.actor).name)
+        api.pack_module("kbk/lib/progs_helpers.py").command(
+            cast("Npc", ctx.mob), "murder", cast("Living", ctx.actor).name
+        )
 
 
 @api.on_greet(SOLDIER)

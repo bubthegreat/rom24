@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 # RT spells and skills show the players spells (or skills)
 def do_spells(ctx: api.CommandCtx) -> None:
     """Stock skills.c do_spells: list the spells you know with their mana cost, by level. A level range, or
@@ -68,7 +69,8 @@ def do_spells(ctx: api.CommandCtx) -> None:
             and level >= min_lev
             and level <= max_lev
             and skill.spell_fun is not None
-            and cast("Pc", ch).learned.get(sn, 0) > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+            and cast("Pc", ch).learned.get(sn, 0)
+            > 0  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         ):
             found = True
             level = ch.guild.level_of(skill)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before

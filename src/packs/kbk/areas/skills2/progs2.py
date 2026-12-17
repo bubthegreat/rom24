@@ -25,19 +25,59 @@ MAX_SKILL = 640  # KBK merc.h 190
 # Each quest reward: what it teaches while worn, and its words (KBK iprog.c
 # 3735-3960): (vnum, skill, the words on wearing it, the words on taking it off).
 TEACHERS = (
-    (209, "mana conduit", "You feel a rush of insight into the Mana Conduit skill!", "You lose your Mana Conduit ability!"),
-    (210, "mental clarity", "You feel a rush of insight into the Mental Clarity skill!", "You lose your Mental Clarity ability!"),
-    (212, "mana disruption", "You feel a rush of insight into the Mana Disruption spell!", "You lose your Mana Disruption ability!"),
-    (214, "advanced tripwire", "You feel a rush of insight into Advanced Tripwire!", "You lose your Advanced Tripwire ability!"),
+    (
+        209,
+        "mana conduit",
+        "You feel a rush of insight into the Mana Conduit skill!",
+        "You lose your Mana Conduit ability!",
+    ),
+    (
+        210,
+        "mental clarity",
+        "You feel a rush of insight into the Mental Clarity skill!",
+        "You lose your Mental Clarity ability!",
+    ),
+    (
+        212,
+        "mana disruption",
+        "You feel a rush of insight into the Mana Disruption spell!",
+        "You lose your Mana Disruption ability!",
+    ),
+    (
+        214,
+        "advanced tripwire",
+        "You feel a rush of insight into Advanced Tripwire!",
+        "You lose your Advanced Tripwire ability!",
+    ),
     (215, "shadowstep", "You feel a rush of insight into Shadowstep!", "You lose your Shadowstep ability!"),
-    (217, "plant explosive", "You feel a rush of insight into Plant Explosive!", "You lose your ability to Plant Explosives!"),
+    (
+        217,
+        "plant explosive",
+        "You feel a rush of insight into Plant Explosive!",
+        "You lose your ability to Plant Explosives!",
+    ),
     # KBK names "resurrection", which is no skill of its: the words come, and nothing is learned.
     (246, "resurrection", "You feel a rush of insight into Resurrect!", "You lose your ability to Resurrect!"),
-    (247, "divine transferrance", "You feel a rush of insight into Divine Transferrance!", "You lose your Divine Transferrance ability!"),
-    (248, "greater regeneration", "You feel a rush of insight into Greater Regeneration!", "You lose your Greater Regeneration ability!"),
+    (
+        247,
+        "divine transferrance",
+        "You feel a rush of insight into Divine Transferrance!",
+        "You lose your Divine Transferrance ability!",
+    ),
+    (
+        248,
+        "greater regeneration",
+        "You feel a rush of insight into Greater Regeneration!",
+        "You lose your Greater Regeneration ability!",
+    ),
     (250, "hurricane", "You feel a rush of insight into Hurricane!", "You lose your Hurricane ability!"),
     (251, "shatter armor", "You feel a rush of insight into Shatter Armor!", "You lose your Shatter Armor ability!"),
-    (252, "elemental affinity", "You feel a rush of insight into Elemental Affinity!", "You lose your Elemental Affinity ability!"),
+    (
+        252,
+        "elemental affinity",
+        "You feel a rush of insight into Elemental Affinity!",
+        "You lose your Elemental Affinity ability!",
+    ),
 )
 ANKH, THIEF_ROBE, STATUE = 211, 215, 249
 IVORY, EARTHEN, DRAGONBONE = 258, 259, 260
@@ -91,11 +131,21 @@ def invoke_prog_quest_reward_channeler_ankh(ctx: Ctx) -> None:
         return
     ch.affect_add(
         handler.init_affect(
-            "displacement", 55, 10, aftype=state.AFT_POWER, msg="grants a chance to completely avoid attacks",
+            "displacement",
+            55,
+            10,
+            aftype=state.AFT_POWER,
+            msg="grants a chance to completely avoid attacks",
         )
     )
     act("You hold $p into the air and invoke its magic!", ch, obj, None, merc.TO_CHAR)
-    act("You feel a strange sensation as you pass between two dimensions, displacing yourself.", ch, None, None, merc.TO_CHAR)
+    act(
+        "You feel a strange sensation as you pass between two dimensions, displacing yourself.",
+        ch,
+        None,
+        None,
+        merc.TO_CHAR,
+    )
     act("$n holds $p into the air and invokes its magic!", ch, obj, None, merc.TO_ROOM)
     act("$n fades slightly out of existence.", ch, None, None, merc.TO_ROOM)
 
@@ -118,7 +168,11 @@ def pulse_prog_quest_reward_thief_robe(ctx: Ctx) -> None:
         for location, modifier in ((merc.APPLY_DAMROLL, 5), (merc.APPLY_HITROLL, 35)):
             ch.affect_add(
                 handler.init_affect(
-                    "shadowfeed", duration=3, location=location, modifier=modifier, aftype=state.AFT_POWER,
+                    "shadowfeed",
+                    duration=3,
+                    location=location,
+                    modifier=modifier,
+                    aftype=state.AFT_POWER,
                 )
             )
         if game_utils.number_percent() < 50 and ch.hit < ch.max_hit:
@@ -143,11 +197,20 @@ def invoke_prog_quest_reward_healer_statue(ctx: Ctx) -> None:
     if ch.fighting is not None:
         fight.stop_fighting(ch, True)
     state.move(ch, state.room(ROOM_VNUM_STATUE_SACRIFICE))
-    act("Your sacrifice delivers you into the sanctum of the gods, but has taken its toll.", ch, None, None, merc.TO_CHAR)
+    act(
+        "Your sacrifice delivers you into the sanctum of the gods, but has taken its toll.",
+        ch,
+        None,
+        None,
+        merc.TO_CHAR,
+    )
     act("$n arrives and collapses in shock.", ch, None, None, merc.TO_ROOM)
     ch.affect_add(
         handler.init_affect(
-            "sacrifice", duration=60, aftype=state.AFT_POWER, msg="unable to invoke the power of Sacrifice",
+            "sacrifice",
+            duration=60,
+            aftype=state.AFT_POWER,
+            msg="unable to invoke the power of Sacrifice",
         )
     )
     ch.hit, ch.mana, ch.move = -2, -100, -100
@@ -213,7 +276,12 @@ def invoke_prog_charm_earthen_vitality(ctx: Ctx) -> None:
     ch, obj = _who(ctx)
     ch.affect_add(
         handler.init_affect(
-            "vitality", ch.level, -1, location=merc.APPLY_HIT, modifier=int(ch.max_hit * 0.15), aftype=state.AFT_SKILL,
+            "vitality",
+            ch.level,
+            -1,
+            location=merc.APPLY_HIT,
+            modifier=int(ch.max_hit * 0.15),
+            aftype=state.AFT_SKILL,
         )
     )
     ch.send("You will be more healthy until your next death.\n")
@@ -284,7 +352,13 @@ def fight_prog_sequestered(ctx: Ctx) -> None:
         act("$n rakes its bony claw across $N's face!", mob, None, ch, merc.TO_NOTVICT)
         kbk_fight = api.pack_module("kbk/lib/fight.py")
         kbk_fight.one_hit_new(
-            mob, ch, merc.TYPE_UNDEFINED, kbk_fight.HIT_NOSPECIALS, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD, 300,
+            mob,
+            ch,
+            merc.TYPE_UNDEFINED,
+            kbk_fight.HIT_NOSPECIALS,
+            kbk_fight.HIT_UNBLOCKABLE,
+            kbk_fight.HIT_NOADD,
+            300,
             "savage clawing",
         )
     elif mob.vnum == APPARITION:
@@ -308,9 +382,15 @@ def quaff_lich_elixir(ctx: Ctx) -> bool:
     affect: 59 is the right elixir, 60 the wrong."""
     state = api.pack_module("kbk/lib/state.py")
     obj = cast("Items", ctx.obj)
-    cast("Living", ctx.actor).affect_add(api.pack_module("kbk/lib/sys_handler.py").init_affect(
-        "lich elixir affect", 59 if obj.vnum == RIGHT_ELIXIR else 60, -1, location=APPLY_ENHANCED_MOD, modifier=8,
-        aftype=state.AFT_INVIS,
-    ))
+    cast("Living", ctx.actor).affect_add(
+        api.pack_module("kbk/lib/sys_handler.py").init_affect(
+            "lich elixir affect",
+            59 if obj.vnum == RIGHT_ELIXIR else 60,
+            -1,
+            location=APPLY_ENHANCED_MOD,
+            modifier=8,
+            aftype=state.AFT_INVIS,
+        )
+    )
     obj.extract()
     return True

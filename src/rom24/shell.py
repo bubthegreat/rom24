@@ -2,6 +2,7 @@
 # I'm setting up a small environment for testing.
 
 """A developer shell: boots the game and opens a Python prompt in it."""
+
 from __future__ import annotations
 
 import code

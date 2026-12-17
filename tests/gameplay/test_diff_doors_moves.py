@@ -9,6 +9,7 @@ array there. Global Constraints, "Out-of-range sector": the port treats a
 negative sector as SECT_INSIDE (move cost 1); a sector above the table
 keeps stock's clamp to desert.
 """
+
 import pytest
 from helpers import _room, make_pc, run
 
@@ -32,9 +33,7 @@ SECTOR_MINUS_ONE = [
 
 
 @pytest.mark.parametrize("start, direction, end, other_sector", SECTOR_MINUS_ONE)
-def test_a_negative_sector_costs_as_inside(
-    discord, booted_world, start, direction, end, other_sector
-):
+def test_a_negative_sector_costs_as_inside(discord, booted_world, start, direction, end, other_sector):
     """Before the fix the port's Python index -1 read the last entry
     (desert, 6): (2 + 6) / 2 = 4 move points, so 196 were left. Each case
     checks its own two rooms: one has sector -1, the other the city or

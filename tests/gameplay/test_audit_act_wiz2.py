@@ -8,6 +8,7 @@ run() where it can.
 
 Raw output keeps the port's colour escapes: "[[" prints as "[".
 """
+
 import types
 
 import pytest
@@ -239,9 +240,7 @@ def test_slookup_prints_the_sn_number(discord, booted_world):
     field."""
     imm = make_pc(name="Slookupimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
     try:
-        assert run(imm, "slookup armor") == (
-            "Sn:   2  Slot:   1  Skill/spell: 'armor'\n"
-        )
+        assert run(imm, "slookup armor") == ("Sn:   2  Slot:   1  Skill/spell: 'armor'\n")
         out = run(imm, "slookup all")
         assert out.startswith("Sn:   0  Slot:   0  Skill/spell: 'reserved'\n")
         assert "Sn:   2  Slot:   1  Skill/spell: 'armor'\n" in out
@@ -262,12 +261,7 @@ def test_set_room_runs_stock_rset(discord, booted_world):
     imm = make_pc(name="Rsetimm", level=merc.MAX_LEVEL, room_vnum=ROOM)
     room = _room(ROOM)
     flags, sector = room.room_flags, room.sector_type
-    syntax = (
-        "Syntax:\n"
-        "  set room <location> <field> <value>\n"
-        "  Field being one of:\n"
-        "    flags sector\n"
-    )
+    syntax = "Syntax:\n  set room <location> <field> <value>\n  Field being one of:\n    flags sector\n"
     try:
         assert run(imm, "set room") == syntax
         assert run(imm, "set room %d sector" % ROOM) == syntax
@@ -449,7 +443,6 @@ def test_oset_extra_and_wear_set_the_flags(discord, booted_world):
         _gone(imm, item)
 
 
-
 SHOP_ITEM = 600  # given by a 'G' reset to a New Ofcol shopkeeper
 
 
@@ -504,6 +497,7 @@ def test_oset_and_rset_smash_tildes_first(discord, booted_world):
     finally:
         room.sector_type = sector
         _gone(imm, item, mob)
+
 
 # --- do_ostat (act_wiz.c 1204-1520) -----------------------------------------
 
@@ -623,8 +617,7 @@ def test_ostat_extra_descriptions_and_unknown_affect(discord, booted_world):
         assert "Extra description keywords: 'mark runesword'\n" in out
         # The object's own affects with their duration, then the index's.
         assert out.endswith(
-            "Affects hit roll by 2, level 5, 3 hours.\nUnknown bit 99: 4\n"
-            "Affects hit roll by 1, level 1.\n"
+            "Affects hit roll by 2, level 5, 3 hours.\nUnknown bit 99: 4\nAffects hit roll by 1, level 1.\n"
         )
         assert discord.drain() == []
     finally:
@@ -664,10 +657,7 @@ def test_rstat_keywords_and_text_lines(discord, booted_world):
     try:
         out = run(imm, "rstat %d" % TEMPLE)
         assert "A small plaque is on this wall.\nExtra description keywords: 'plaque'.\n" in out
-        assert (
-            "Description: At the northern end of the temple hall is a statue and a huge altar.\nDoor: "
-            in out
-        )
+        assert "Description: At the northern end of the temple hall is a statue and a huge altar.\nDoor: " in out
         assert out.endswith("Description: You see the entrance to Mud School.\n")
         assert discord.drain() == []
     finally:
@@ -716,8 +706,7 @@ def test_owhere_walks_newest_first_and_hides_an_unseen_carrier(discord, booted_w
         out = run(imm, "owhere owherething")
         assert out == (
             "  1) %s is somewhere\n"
-            "  2) %s is in %s [[Room %d]]\n"
-            % (carried.short_descr, floor.short_descr, _room(ROOM).name, ROOM)
+            "  2) %s is in %s [[Room %d]]\n" % (carried.short_descr, floor.short_descr, _room(ROOM).name, ROOM)
         )
         assert discord.drain() == []
     finally:

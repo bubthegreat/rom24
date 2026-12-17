@@ -31,12 +31,16 @@ def spell_haste(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     # RT haste spell */
     if (
         state_checks.is_affected(victim, sn)
         or victim.is_affected(AffectFlag.HASTE)
-        or (victim.is_npc() and cast("Npc", victim).off_flags & OffFlag.FAST)  # Npc: is_npc() on the line (see Living.is_npc)
+        or (
+            victim.is_npc() and cast("Npc", victim).off_flags & OffFlag.FAST
+        )  # Npc: is_npc() on the line (see Living.is_npc)
     ):
         if victim == ch:
             ch.send("You can't move any faster!\n")

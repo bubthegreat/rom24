@@ -575,7 +575,9 @@ def spell_shadowstrike(ctx: api.SpellCtx) -> None:
         handler.init_affect("shadowstrike", level, level // 10, merc.APPLY_DEX, -2, aftype=state.AFT_SPELL, owner=owner)
     )
     victim.affect_add(
-        handler.init_affect("shadowstrike", level, level // 10, aftype=state.AFT_SPELL, msg="restricts motion", owner=owner)
+        handler.init_affect(
+            "shadowstrike", level, level // 10, aftype=state.AFT_SPELL, msg="restricts motion", owner=owner
+        )
     )
     handler_game.act("A pair of intangible arms form beside $n and embrace him.", victim, None, None, merc.TO_ROOM)
     handler_game.act("A pair of intangible arms form beside you and embrace you!", victim, None, None, merc.TO_CHAR)

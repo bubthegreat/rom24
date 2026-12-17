@@ -3,6 +3,7 @@ pack may change there, and that stock's steps stay as they were without one.
 
 legal_name, password_too_short, creation_begins, welcome and first_login
 are decisions; wrong_password is an event."""
+
 import os
 
 import pytest

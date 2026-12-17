@@ -6,6 +6,7 @@ through the same boundary.guard("command") the live comm loop uses, and
 each fighting step also runs one violence_update round, so a crash anywhere
 reaches discord. The test asserts discord stays empty.
 """
+
 import pytest
 from helpers import _room, make_pc, spawn_item, spawn_mob
 
@@ -16,17 +17,52 @@ CITYGUARD = 3068
 SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 
 COMMANDS = [
-    "berserk", "bash", "dirt", "trip", "kill", "hit", "murde", "murder",
-    "backstab", "bs", "flee", "rescue", "kick", "disarm", "sla", "slay",
+    "berserk",
+    "bash",
+    "dirt",
+    "trip",
+    "kill",
+    "hit",
+    "murde",
+    "murder",
+    "backstab",
+    "bs",
+    "flee",
+    "rescue",
+    "kick",
+    "disarm",
+    "sla",
+    "slay",
 ]
 ARGS = [
-    "", "x", "nosuchthing", "0", "-1", "99999", "all", "all.x", "2.x",
-    "'a b'", "a" * 300,
+    "",
+    "x",
+    "nosuchthing",
+    "0",
+    "-1",
+    "99999",
+    "all",
+    "all.x",
+    "2.x",
+    "'a b'",
+    "a" * 300,
 ]
 SKILLS = [
-    "bash", "berserk", "dirt kicking", "trip", "backstab", "rescue", "kick",
-    "disarm", "hand to hand", "second attack", "third attack",
-    "enhanced damage", "parry", "dodge", "sword",
+    "bash",
+    "berserk",
+    "dirt kicking",
+    "trip",
+    "backstab",
+    "rescue",
+    "kick",
+    "disarm",
+    "hand to hand",
+    "second attack",
+    "third attack",
+    "enhanced damage",
+    "parry",
+    "dodge",
+    "sword",
 ]
 
 

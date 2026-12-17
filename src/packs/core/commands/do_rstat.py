@@ -39,10 +39,7 @@ def do_rstat(ctx: api.CommandCtx) -> None:
     )
     # Stock prints the description as it is; area text ends in its own
     # newline (db.c fread_string keeps it).
-    ch.send(
-        "Room flags: %d.\nDescription:\n%s"
-        % (location.room_flags, location.description)
-    )
+    ch.send("Room flags: %d.\nDescription:\n%s" % (location.room_flags, location.description))
     if location.extra_descr:
         # Stock: a space between the keywords, none after the last.
         ch.send("Extra description keywords: '")

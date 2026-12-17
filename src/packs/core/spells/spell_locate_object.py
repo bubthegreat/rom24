@@ -57,7 +57,9 @@ def spell_locate_object(ctx: api.SpellCtx) -> None:
         # 1773-1781), so it is NULL for an object a character carries; the
         # port's in_room walks up through the carrier to its room.
         holder = in_item.environment
-        room = cast("Room | None", holder if holder is not None and holder.is_room else None)  # Room: only a Room sets is_room (the test on this line)
+        room = cast(
+            "Room | None", holder if holder is not None and holder.is_room else None
+        )  # Room: only a Room sets is_room (the test on this line)
         if in_item.in_living and ch.can_see(in_item.in_living):
             # Stock magic.c 3614-3615: the name as typed.
             buf = "one is carried by %s\n" % terminal.as_typed(state_checks.PERS(in_item.in_living, ch))

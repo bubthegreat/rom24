@@ -31,9 +31,7 @@ def do_protect(ctx: api.CommandCtx) -> None:
         victim.send("Your snoop-proofing was just removed.\n")
         victim.comm &= ~CommFlag.SNOOP_PROOF
     else:
-        handler_game.act(
-            "$N is now snoop-proof.", ch, None, victim, merc.TO_CHAR, merc.POS_DEAD
-        )
+        handler_game.act("$N is now snoop-proof.", ch, None, victim, merc.TO_CHAR, merc.POS_DEAD)
         victim.send("You are now immune to snooping.\n")
         victim.comm |= CommFlag.SNOOP_PROOF
 

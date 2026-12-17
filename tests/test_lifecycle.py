@@ -1,4 +1,5 @@
 """Boot / shutdown notices, the run marker, and shutdown reasons."""
+
 import json
 import signal
 
@@ -26,8 +27,7 @@ def test_stale_marker_reports_recovery_first(tmp_path, discord):
     _boot(marker)
     posts = discord.drain()
     assert posts[0] == (
-        "🟠 pyrom 9.9.9 (test) recovered from an unclean exit"
-        " — previous run started 2026-10-06T12:00:00Z"
+        "🟠 pyrom 9.9.9 (test) recovered from an unclean exit — previous run started 2026-10-06T12:00:00Z"
     )
     assert posts[1].startswith("🟢")
 

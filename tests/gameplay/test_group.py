@@ -10,6 +10,7 @@ other gameplay test files), so a common name like "leader" or "guard" could
 match a leftover character from elsewhere in the suite instead of the one
 this test just spawned.
 """
+
 import tempfile
 
 from helpers import make_pc, run, spawn_mob
@@ -68,9 +69,7 @@ def test_gtell_does_not_echo_to_sender_or_scold_a_solo_sender(booted_world):
 
     solo = make_pc(name="Taskgtellsolo", level=10)
     solo_out = run(solo, "gtell anyone there")
-    assert solo_out == "", (
-        "stock has no 'You do not have a group.' message for gtell: %r" % solo_out
-    )
+    assert solo_out == "", "stock has no 'You do not have a group.' message for gtell: %r" % solo_out
 
 
 def test_group_kill_splits_xp(booted_world):

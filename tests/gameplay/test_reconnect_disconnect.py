@@ -12,6 +12,7 @@ Stock reference: comm.c init_descriptor (sets d->host), check_reconnect
 (logs "%s@%s reconnected.", ch->name, d->host), close_socket (flushes outbuf
 with write_to_descriptor before the descriptor goes away).
 """
+
 import select
 import sys
 from types import MethodType, SimpleNamespace
@@ -522,9 +523,7 @@ def _server(monkeypatch, *clients):
     return server, calls
 
 
-def test_break_connect_then_next_poll_keeps_the_new_session(
-    monkeypatch, booted_world, discord, caplog
-):
+def test_break_connect_then_next_poll_keeps_the_new_session(monkeypatch, booted_world, discord, caplog):
     """(CRITICAL) con_break_connect's "Y" branch closes d_old, then
     check_reconnect binds the character to d_new. close_socket only marked
     d_old inactive: d_old kept .character = pc, still CON_PLAYING. The next
@@ -792,9 +791,7 @@ def test_disconnect_failure_is_reported_to_discord(monkeypatch, booted_world, di
 # --- branch locked the player out until reboot. ---
 
 
-def test_drop_failure_in_playing_branch_still_lets_the_player_reconnect(
-    monkeypatch, booted_world, discord
-):
+def test_drop_failure_in_playing_branch_still_lets_the_player_reconnect(monkeypatch, booted_world, discord):
     """close_socket's playing branch cleared ch.desc only AFTER act and
     wiznet. If either raised, the finally still unlisted d, but pc.desc
     stayed bound to the dead d. Then on relogin check_playing found no

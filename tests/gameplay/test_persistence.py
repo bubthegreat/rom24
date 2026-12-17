@@ -5,6 +5,7 @@ likely to break the JSON codec survive: coin, experience, permanent stats,
 carried inventory, and an equipped weapon. Death/respawn checks a slain player
 lands at the altar, stays alive, and leaves a corpse behind.
 """
+
 import builtins
 import json
 import os
@@ -27,8 +28,8 @@ def test_deep_save_load_roundtrip(booted_world):
         pc.exp = 12345
         for i in range(merc.MAX_STATS):
             pc.perm_stat[i] = 17
-        spawn_item(3032, pc)                       # a bag in inventory
-        sword = spawn_item(3022, pc)               # a long sword, wielded
+        spawn_item(3032, pc)  # a bag in inventory
+        sword = spawn_item(3022, pc)  # a long sword, wielded
         pc.equip(sword, True)
         inv_before = len(list(pc.inventory))
 
@@ -54,9 +55,7 @@ def test_pc_death_respawns_at_altar(booted_world):
     pc.hit = 1
     fight.raw_kill(pc)
 
-    assert pc.in_room.vnum == merc.ROOM_VNUM_ALTAR, (
-        "did not respawn at altar (in room %s)" % pc.in_room.vnum
-    )
+    assert pc.in_room.vnum == merc.ROOM_VNUM_ALTAR, "did not respawn at altar (in room %s)" % pc.in_room.vnum
     assert pc.position > merc.POS_DEAD and pc.hit > 0, "player did not survive death"
     assert corpse_in_room(death_room) is not None, "no corpse left where the player died"
 
@@ -124,9 +123,7 @@ def test_failed_pfile_write_leaves_the_old_file_intact(booted_world, target_name
     with open(path) as fp:
         assert fp.read() == before
     json.loads(before)  # still a whole pfile
-    assert sorted(os.listdir(folder)) == sorted(
-        n for n in os.listdir(folder) if not n.endswith(".tmp")
-    )
+    assert sorted(os.listdir(folder)) == sorted(n for n in os.listdir(folder) if not n.endswith(".tmp"))
 
 
 # --- Wave 3 Task 4 item 1: item files are written atomically too. ------------
@@ -155,6 +152,4 @@ def test_failed_item_write_leaves_the_old_file_intact(booted_world):
     with open(path) as fp:
         assert fp.read() == before
     json.loads(before)  # still a whole item file
-    assert sorted(os.listdir(folder)) == sorted(
-        n for n in os.listdir(folder) if not n.endswith(".tmp")
-    )
+    assert sorted(os.listdir(folder)) == sorted(n for n in os.listdir(folder) if not n.endswith(".tmp"))

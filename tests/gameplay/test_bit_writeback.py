@@ -5,6 +5,7 @@ player would.
 Stock references: act_move.c do_lock / do_unlock / do_pick / has_key,
 act_wiz.c do_freeze, interp.c interpret (the PLR_FREEZE check).
 """
+
 import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 

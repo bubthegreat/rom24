@@ -428,6 +428,7 @@ class Session:
     """A run of a scenario against both servers: the players' connections, the current step and the marks of what
     was already read. Scenario code calls its methods.
     """
+
     servers: dict[str, StockServer | PortServer]
     run: RunRecord
     timeout: float
@@ -523,9 +524,7 @@ class Session:
         # The casts type the empty literals: ty does not carry a declared type into a tuple assignment.
         lines, starts = cast("dict[str, list[str]]", {}), cast("dict[str, list[int]]", {})
         for side in SIDES:
-            lines[side], starts[side], self._trace_read[side] = _read_trace(
-                paths[side], self._trace_read[side], side
-            )
+            lines[side], starts[side], self._trace_read[side] = _read_trace(paths[side], self._trace_read[side], side)
         found = compare_traces(lines["stock"], lines["port"])
         where: dict[str, str] | None
         callers_error: str | None

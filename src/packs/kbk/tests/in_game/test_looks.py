@@ -1,5 +1,6 @@
 """How KBK shows things and people (hooks/looks.py): its marks, its lines and
 its words, in stock's own commands too."""
+
 from helpers import pin_range, run, spawn_item
 
 from rom24 import api, handler_game, merc
@@ -113,4 +114,8 @@ def test_a_globe_of_darkness(players, monkeypatch):
     seer.affected_by |= AffectFlag.INFRARED
     assert run(ch, "look") == "It is pitch black ... \nYou see glowing red eyes watching YOU!\n"
     text = run(imm, "look")
-    assert text.startswith(ch.in_room.name) and text.endswith("You see glowing red eyes watching YOU!\n") and "Lkglobed" not in text
+    assert (
+        text.startswith(ch.in_room.name)
+        and text.endswith("You see glowing red eyes watching YOU!\n")
+        and "Lkglobed" not in text
+    )

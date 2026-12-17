@@ -125,11 +125,19 @@ def spell_affects(ch: Living, sn: str, target: Living | Items, paf: AFFECT_DATA)
         paf.modifier = 150
     elif sn == "giant strength":
         handler = api.pack_module("kbk/lib/sys_handler.py")
-        return [paf, handler.init_affect(sn, paf.level, paf.duration, location=state.APPLY_ENHANCED_MOD, modifier=2, aftype=held.aftype)]
+        return [
+            paf,
+            handler.init_affect(
+                sn, paf.level, paf.duration, location=state.APPLY_ENHANCED_MOD, modifier=2, aftype=held.aftype
+            ),
+        ]
     elif sn in ("protection evil", "protection good"):
         handler = api.pack_module("kbk/lib/sys_handler.py")
         msg = "reduces damage from %s opponents by 25%%" % sn.split()[1]
-        return [paf, handler.init_affect(sn, paf.level, paf.duration, bitvector=paf.bitvector, aftype=held.aftype, msg=msg)]
+        return [
+            paf,
+            handler.init_affect(sn, paf.level, paf.duration, bitvector=paf.bitvector, aftype=held.aftype, msg=msg),
+        ]
     return [paf]
 
 
@@ -154,9 +162,15 @@ def spell_damage(ch: Living, victim: Living, sn: str, level: int, roll: Callable
         most = _GRASP.get(level)
         return game_utils.number_range(most // 2, most * 2) if most else roll()
     if sn == "acid blast":
-        return cast("int", magic.spellcraft_dam(level, 9)) if magic.check_spellcraft(ch, sn) else game_utils.dice(level, 8)
+        return (
+            cast("int", magic.spellcraft_dam(level, 9)) if magic.check_spellcraft(ch, sn) else game_utils.dice(level, 8)
+        )
     if sn == "flamestrike":
-        return cast("int", magic.spellcraft_dam(6 + game_utils.c_div(level, 2), 8)) if magic.check_spellcraft(ch, sn) else roll()
+        return (
+            cast("int", magic.spellcraft_dam(6 + game_utils.c_div(level, 2), 8))
+            if magic.check_spellcraft(ch, sn)
+            else roll()
+        )
     if sn in ("acid breath", "lightning breath"):
         return min(ch.hit // 9 + game_utils.dice(level, 4 if sn == "acid breath" else 5), ch.hit)
     return None

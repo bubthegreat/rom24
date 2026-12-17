@@ -70,7 +70,11 @@ def log_naughty(ch: Living, argument: str, logtype: int) -> None:
     load (1), set (2) and string (3). KBK's file is /kbk/sys/glog.txt; here
     glog.txt in the system folder. KBK crashes when it cannot open it; here
     nothing is written."""
-    what = {LOG_LOAD: "LOAD: %s is loading %s.\n", LOG_SET: "SET: %s is setting %s.\n", LOG_STRING: "STRING: %s is stringing %s.\n"}
+    what = {
+        LOG_LOAD: "LOAD: %s is loading %s.\n",
+        LOG_SET: "SET: %s is setting %s.\n",
+        LOG_STRING: "STRING: %s is stringing %s.\n",
+    }
     if logtype not in what:
         return
     try:

@@ -57,30 +57,63 @@ def do_drive(ctx: api.CommandCtx) -> None:
     if not arg:
         ch.send("Drive in which direction?\n")
         return
-    order = (("east", merc.DIR_EAST), ("west", merc.DIR_WEST), ("north", merc.DIR_NORTH),
-             ("south", merc.DIR_SOUTH), ("up", merc.DIR_UP), ("down", merc.DIR_DOWN))
+    order = (
+        ("east", merc.DIR_EAST),
+        ("west", merc.DIR_WEST),
+        ("north", merc.DIR_NORTH),
+        ("south", merc.DIR_SOUTH),
+        ("up", merc.DIR_UP),
+        ("down", merc.DIR_DOWN),
+    )
     direction = next((door for word, door in order if extra.prefix(arg, word)), -1)
     if direction == -1:
         ch.send("That is not a valid direction.")
         return
     him = HIM_HER[max(0, min(victim.sex, 2))]
-    where = "%swards" % merc.dir_name[direction] if direction in (merc.DIR_UP, merc.DIR_DOWN) else "to the %s" % merc.dir_name[direction]
+    where = (
+        "%swards" % merc.dir_name[direction]
+        if direction in (merc.DIR_UP, merc.DIR_DOWN)
+        else "to the %s" % merc.dir_name[direction]
+    )
     if game_utils.number_percent() < state.skill(ch, "drive") * 0.75:
         extra.myell(victim, "Help! %s is driving me away!" % ch.name)
-        handler_game.act("You charge at %s and drive %s %s!" % (state.get_name(victim), him, where), ch, None, victim, merc.TO_CHAR)
         handler_game.act(
-            "%s charges at %s, driving %s %s!" % (state.get_name(ch), state.get_name(victim), him, where), ch, None, victim, merc.TO_NOTVICT
+            "You charge at %s and drive %s %s!" % (state.get_name(victim), him, where), ch, None, victim, merc.TO_CHAR
         )
-        handler_game.act("%s charges at you, driving you %s!" % (state.get_name(ch), where), ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "%s charges at %s, driving %s %s!" % (state.get_name(ch), state.get_name(victim), him, where),
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
+        handler_game.act(
+            "%s charges at you, driving you %s!" % (state.get_name(ch), where), ch, None, victim, merc.TO_VICT
+        )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
     else:
         extra.myell(victim, "Help! %s is trying to drive me away!" % ch.name)
-        handler_game.act("You charge at %s, but fail to drive %s %s!" % (state.get_name(victim), him, where), ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "You charge at %s, but fail to drive %s %s!" % (state.get_name(victim), him, where),
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
+        )
         handler_game.act(
             "%s charges at %s, but fails to drive %s %s!" % (state.get_name(ch), state.get_name(victim), him, where),
-            ch, None, victim, merc.TO_NOTVICT,
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
         )
-        handler_game.act("%s charges at you, but fails to drive you %s!" % (state.get_name(ch), where), ch, None, victim, merc.TO_VICT)
+        handler_game.act(
+            "%s charges at you, but fails to drive you %s!" % (state.get_name(ch), where),
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     fight.stop_fighting(ch, True)
@@ -131,14 +164,23 @@ def do_bind(ctx: api.CommandCtx) -> None:
         chance -= 20
     if game_utils.number_percent() < chance:
         af = handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="binds", level=ch.level, duration=-1, bitvector=AffectFlag.BLIND,
-            modifier=-5, location=merc.APPLY_DEX,
+            where=merc.TO_AFFECTS,
+            type="binds",
+            level=ch.level,
+            duration=-1,
+            bitvector=AffectFlag.BLIND,
+            modifier=-5,
+            location=merc.APPLY_DEX,
         )
         state.affect(af).aftype = state.AFT_SKILL
         victim.affect_add(af)
-        handler_game.act("$n puts a sack over $N's head and ties a rope around his legs tightly.", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n puts a sack over $N's head and ties a rope around his legs tightly.", ch, None, victim, merc.TO_NOTVICT
+        )
         victim.send("You feel someone putting something over your head and legs.")
-        handler_game.act("You put a sack over $N's head and tie a rope around his legs tightly.", ch, None, victim, merc.TO_CHAR)
+        handler_game.act(
+            "You put a sack over $N's head and tie a rope around his legs tightly.", ch, None, victim, merc.TO_CHAR
+        )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         state.improve(ch, "binds", True, 1)
     else:
@@ -256,9 +298,15 @@ def do_blitz(ctx: api.CommandCtx) -> None:
         ("wraithform", ch.level - 2, "The body of $n fades back into the Prime Material Plane!"),
         ("shroud", ch.level, "The black aura about $n vanishes!"),
     ):
-        if victim.is_affected(name) and game_utils.number_percent() < chance - imod and api.pack_module("kbk/lib/sys_handler.py").check_dispel(level, victim, name):
+        if (
+            victim.is_affected(name)
+            and game_utils.number_percent() < chance - imod
+            and api.pack_module("kbk/lib/sys_handler.py").check_dispel(level, victim, name)
+        ):
             handler_game.act("$n looks stunned as $s mind wanders from $s spells.", victim, None, None, merc.TO_ROOM)
-            handler_game.act("Your head throbs with pain as you lose control over your spells.", victim, None, None, merc.TO_CHAR)
+            handler_game.act(
+                "Your head throbs with pain as you lose control over your spells.", victim, None, None, merc.TO_CHAR
+            )
             handler_game.act(gone, victim, None, None, merc.TO_ROOM)
             return
 
@@ -343,7 +391,12 @@ def _shatter(victim: Living, duration: int, modifier: int) -> None:
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
     af = handler.init_affect(
-        "boneshatter", 51, duration, location=merc.APPLY_DEX, modifier=modifier, aftype=state.AFT_SKILL,
+        "boneshatter",
+        51,
+        duration,
+        location=merc.APPLY_DEX,
+        modifier=modifier,
+        aftype=state.AFT_SKILL,
     )
     victim.affect_add(af)
     af.location = merc.APPLY_STR
@@ -357,9 +410,16 @@ def _soften(ch: Living, victim: Living, wield: Items | None, modifier: int) -> N
     handler_game.act("You feel frail.", ch, wield, victim, merc.TO_VICT)
     handler_game.act("$N seems more frail.", ch, wield, victim, merc.TO_NOTVICT)
     handler_game.act("$N seems more frail.", ch, wield, victim, merc.TO_CHAR)
-    victim.affect_add(handler.init_affect(
-        "soften", 51, 3, location=state.APPLY_DAM_MOD, modifier=modifier, aftype=state.AFT_SKILL,
-    ))
+    victim.affect_add(
+        handler.init_affect(
+            "soften",
+            51,
+            3,
+            location=state.APPLY_DAM_MOD,
+            modifier=modifier,
+            aftype=state.AFT_SKILL,
+        )
+    )
 
 
 def _bones_message(ch: Living, victim: Living, wield: Items | None) -> None:
@@ -373,13 +433,38 @@ def _bones_message(ch: Living, victim: Living, wield: Items | None) -> None:
 _COMBOS = {
     5: ("glows softly.", "a powerful slice!", "You slash $N with great force!", 300, "slice", ""),
     10: ("glows faintly.", "a powerful slice!", "You slash $N with great force!", 500, "slice", "cure light"),
-    15: ("hums loudly.", "a powerful strike of faith!", "You slash $N with immense force!", 700, "strike of faith", "cure serious"),
-    20: ("glows with radiant light.", "a powerful strike of fervor!", "You slash $N with immense force!", 850,
-         "strike of fervor", "cure critical"),
-    25: ("shines brightly.", "a powerful strike of conviction!", "You slash $N with immense force!", 1000,
-         "strike of conviction", "heal"),
-    30: ("pulses with power!", "a powerful strike of virtue!", "You slash $N with immense force!", 1200,
-         "strike of divine virtue", "rejuvenate"),
+    15: (
+        "hums loudly.",
+        "a powerful strike of faith!",
+        "You slash $N with immense force!",
+        700,
+        "strike of faith",
+        "cure serious",
+    ),
+    20: (
+        "glows with radiant light.",
+        "a powerful strike of fervor!",
+        "You slash $N with immense force!",
+        850,
+        "strike of fervor",
+        "cure critical",
+    ),
+    25: (
+        "shines brightly.",
+        "a powerful strike of conviction!",
+        "You slash $N with immense force!",
+        1000,
+        "strike of conviction",
+        "heal",
+    ),
+    30: (
+        "pulses with power!",
+        "a powerful strike of virtue!",
+        "You slash $N with immense force!",
+        1200,
+        "strike of divine virtue",
+        "rejuvenate",
+    ),
 }
 
 
@@ -403,8 +488,14 @@ def check_paladin_combo(ch: Living, victim: Living) -> None:
         handler_game.act("$n delivers " + strike, ch, wield, victim, merc.TO_NOTVICT)
         handler_game.act(mine, ch, wield, victim, merc.TO_CHAR)
         kbk_fight.one_hit_new(
-            ch, victim, merc.TYPE_UNDEFINED, kbk_fight.HIT_NOSPECIALS, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD,
-            multiplier, noun,
+            ch,
+            victim,
+            merc.TYPE_UNDEFINED,
+            kbk_fight.HIT_NOSPECIALS,
+            kbk_fight.HIT_UNBLOCKABLE,
+            kbk_fight.HIT_NOADD,
+            multiplier,
+            noun,
         )
         if spell:
             handler_magic.obj_cast_spell(spell, 51, ch, ch, wield)
@@ -429,7 +520,11 @@ def check_paladin_combo(ch: Living, victim: Living) -> None:
         return
     if level > 30:
         handler_game.act(
-            "The power running through your veins becomes too much to bare and you lose your focus!", ch, None, None, merc.TO_CHAR
+            "The power running through your veins becomes too much to bare and you lose your focus!",
+            ch,
+            None,
+            None,
+            merc.TO_CHAR,
         )
         ch.affect_strip(COMBO)
 
@@ -471,7 +566,13 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
         ch.send("Which technique (Jab, Slash, Charge, Thrust, Downslash, Doubleslash, Whirl)?\n")
         return
     if game_utils.number_percent() > state.skill(ch, "swordplay"):
-        handler_game.act("$n attempts to execute a complex maneuver with $s sword, but botches it and fails.", ch, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n attempts to execute a complex maneuver with $s sword, but botches it and fails.",
+            ch,
+            None,
+            None,
+            merc.TO_ROOM,
+        )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
         ch.send("You attempt to execute a swordplay maneuver, but botch it.\n")
         return
@@ -483,8 +584,14 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
 
     def strike(multiplier: int, noun: str, target: Living = victim) -> None:
         kbk_fight.one_hit_new(
-            ch, target, merc.TYPE_UNDEFINED, kbk_fight.HIT_NOSPECIALS, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD,
-            multiplier, noun,
+            ch,
+            target,
+            merc.TYPE_UNDEFINED,
+            kbk_fight.HIT_NOSPECIALS,
+            kbk_fight.HIT_UNBLOCKABLE,
+            kbk_fight.HIT_NOADD,
+            multiplier,
+            noun,
         )
 
     def gain(points: int, wait: int) -> None:
@@ -496,7 +603,9 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
 
     if extra.prefix(argument, "slash"):
         handler_game.act("Bringing $p around, $n slashes you across the stomach!", ch, wield, victim, merc.TO_VICT)
-        handler_game.act("Bringing $p sword around, $n slashes $N across the stomach!", ch, wield, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "Bringing $p sword around, $n slashes $N across the stomach!", ch, wield, victim, merc.TO_NOTVICT
+        )
         handler_game.act("Bringing $p around, you slash $N across the stomach!", ch, wield, victim, merc.TO_CHAR)
         if game_utils.number_percent() < 20 and not victim.is_affected("crossslice"):
             handler_game.act("$n's slash leaves a deep wound within you!", ch, None, victim, merc.TO_VICT)
@@ -510,18 +619,38 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
         gain(3, merc.PULSE_VIOLENCE)
     elif extra.prefix(argument, "charge"):
         handler_game.act(
-            "Yelling a cry, $n charges towards you and uses $s momentum to deliver a powerful slice!", ch, None, victim, merc.TO_VICT
+            "Yelling a cry, $n charges towards you and uses $s momentum to deliver a powerful slice!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
         )
         handler_game.act(
-            "Yelling a cry, $n charges towards $N and uses $s momentum to deliver a powerful slice!", ch, None, victim, merc.TO_NOTVICT
+            "Yelling a cry, $n charges towards $N and uses $s momentum to deliver a powerful slice!",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
         )
         handler_game.act(
-            "Yelling a cry, you charge towards $N and use your momentum to deliver a powerful slice!", ch, None, victim, merc.TO_CHAR
+            "Yelling a cry, you charge towards $N and use your momentum to deliver a powerful slice!",
+            ch,
+            None,
+            victim,
+            merc.TO_CHAR,
         )
         if game_utils.number_percent() < 30:
-            handler_game.act("$n sees an opening in your defenses and charges into you, sending you flying!", ch, None, victim, merc.TO_VICT)
+            handler_game.act(
+                "$n sees an opening in your defenses and charges into you, sending you flying!",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
             handler_game.act("$n charges into $N, sending $S flying!", ch, None, victim, merc.TO_NOTVICT)
-            handler_game.act("Seizing a moment of weakness, you charge into $N, sending $M flying!", ch, None, victim, merc.TO_CHAR)
+            handler_game.act(
+                "Seizing a moment of weakness, you charge into $N, sending $M flying!", ch, None, victim, merc.TO_CHAR
+            )
             state_checks.WAIT_STATE(victim, int(merc.PULSE_VIOLENCE * 1.5))
         strike(170, "charge")
         gain(6, merc.PULSE_VIOLENCE * 2)
@@ -538,7 +667,9 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
             ):
                 handler_game.act("$n twists $p gracefully, but cannot disarm you! ", ch, wield, victim, merc.TO_VICT)
                 handler_game.act("$n twists $p gracefully, but cannot disarm $N!", ch, wield, victim, merc.TO_NOTVICT)
-                handler_game.act("Finding an opening, you twist $p, but cannot disarm $N!", ch, wield, victim, merc.TO_CHAR)
+                handler_game.act(
+                    "Finding an opening, you twist $p, but cannot disarm $N!", ch, wield, victim, merc.TO_CHAR
+                )
             else:
                 handler_game.act("$n twists $p gracefully and disarms you! ", ch, wield, victim, merc.TO_VICT)
                 handler_game.act("$n twists $p gracefully and disarms $N!", ch, wield, victim, merc.TO_NOTVICT)
@@ -551,7 +682,9 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
         handler_game.act("$n swings $p diagonally across $N's legs!", ch, wield, victim, merc.TO_NOTVICT)
         handler_game.act("You swing $p diagonally across $N's legs!", ch, wield, victim, merc.TO_CHAR)
         if game_utils.number_percent() < 20 and not victim.is_affected("hobble"):
-            handler_game.act("A shooting pain runs through your thigh and you find yourself limping!", ch, None, victim, merc.TO_VICT)
+            handler_game.act(
+                "A shooting pain runs through your thigh and you find yourself limping!", ch, None, victim, merc.TO_VICT
+            )
             handler_game.act("$N's eyes widen as $S thigh begins pouring blood!", ch, None, victim, merc.TO_NOTVICT)
             handler_game.act("$N's eyes widen as $S thigh begins pouring blood!", ch, None, victim, merc.TO_CHAR)
             hobble = handler.init_affect("hobble", 51, game_utils.number_range(1, 3), aftype=state.AFT_SKILL)
@@ -578,7 +711,13 @@ def do_swordplay(ctx: api.CommandCtx) -> None:
         line = "quickly spins and brings $p around a second time, slamming its flat into $N's head!"
         handler_game.act("$n " + line, ch, wield, victim, merc.TO_VICT)
         handler_game.act("$n " + line, ch, wield, victim, merc.TO_NOTVICT)
-        handler_game.act("You quickly spin and bring $p around a second time, slamming its flat into $N's head!", ch, wield, victim, merc.TO_CHAR)
+        handler_game.act(
+            "You quickly spin and bring $p around a second time, slamming its flat into $N's head!",
+            ch,
+            wield,
+            victim,
+            merc.TO_CHAR,
+        )
         strike(150, "smash")
         gain(7, merc.PULSE_VIOLENCE * 2)
     elif extra.prefix(argument, "whirl"):

@@ -48,7 +48,10 @@ def _bracelet(ctx: Ctx, side: str, spell: str, room: str, you: str) -> None:
 def fight_prog_blood_bracelet(ctx: Ctx) -> None:
     """KBK iprog.c 745-770."""
     _bracelet(
-        ctx, "good", "dispel good", "The blood on $n's bracelet hisses and steams.",
+        ctx,
+        "good",
+        "dispel good",
+        "The blood on $n's bracelet hisses and steams.",
         "The blood on your bracelet hisses and steams.",
     )
 
@@ -57,7 +60,10 @@ def fight_prog_blood_bracelet(ctx: Ctx) -> None:
 def fight_prog_hair_bracelet(ctx: Ctx) -> None:
     """KBK iprog.c 772-797."""
     _bracelet(
-        ctx, "evil", "dispel evil", "The hair on $n's bracelet shimmers softly.",
+        ctx,
+        "evil",
+        "dispel evil",
+        "The hair on $n's bracelet shimmers softly.",
         "The hair on your bracelet shimmers softly.",
     )
 
@@ -78,8 +84,16 @@ def fight_prog_shredded_wings(ctx: Ctx) -> None:
         fight = api.pack_module("kbk/lib/fight.py")
         wind = api.pack_module("kbk/lib/fight.py").DAM_WIND
         fight.damage_new(
-            ch, victim, dam, merc.TYPE_UNDEFINED, wind, True,
-            fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "savage buffet",
+            ch,
+            victim,
+            dam,
+            merc.TYPE_UNDEFINED,
+            wind,
+            True,
+            fight.HIT_UNBLOCKABLE,
+            fight.HIT_NOADD,
+            fight.HIT_NOMULT,
+            "savage buffet",
         )
         if victim.check_immune(wind) != merc.IS_IMMUNE:
             state_checks.WAIT_STATE(victim, 1 * merc.PULSE_VIOLENCE)
@@ -89,7 +103,16 @@ def _horn_count(ch: Living) -> int:
     """KBK act_obj.c obj_brandish_horn_valere: how many knights answer each
     class."""
     name = cast("Guild", ch.guild).name if ch.guild else ""
-    return {"warrior": 3, "paladin": 3, "ranger": 2, "healer": 2, "monk": 3, "anti-paladin": 0, "assassin": 0, "necromancer": 0}.get(name, 1)
+    return {
+        "warrior": 3,
+        "paladin": 3,
+        "ranger": 2,
+        "healer": 2,
+        "monk": 3,
+        "anti-paladin": 0,
+        "assassin": 0,
+        "necromancer": 0,
+    }.get(name, 1)
 
 
 def _horn_used(ch: Living, horn: Items) -> bool:
@@ -107,9 +130,15 @@ def brandish_horn_valere(ctx: Ctx) -> bool:
     """KBK act_obj.c obj_brandish_horn_valere 3688-3788: against Bane, the
     knights of Drannor come."""
     ch, horn = _who(ctx)
-    people = [instance.characters[number] for number in cast("Room", ch.in_room).people]  # Room: one who does this is in a room, as in KBK's C
+    people = [
+        instance.characters[number] for number in cast("Room", ch.in_room).people
+    ]  # Room: one who does this is in a room, as in KBK's C
     bane = next(
-        (mob for mob in people if mob.is_npc() and getattr(mob, "vnum", 0) == BANE and (mob.fighting is ch or ch.fighting is mob)),
+        (
+            mob
+            for mob in people
+            if mob.is_npc() and getattr(mob, "vnum", 0) == BANE and (mob.fighting is ch or ch.fighting is mob)
+        ),
         None,
     )
     num = _horn_count(ch)

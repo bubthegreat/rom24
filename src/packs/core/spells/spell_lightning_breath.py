@@ -27,18 +27,15 @@ def spell_lightning_breath(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    handler_game.act(
-        "$n breathes a bolt of lightning at $N.", ch, None, victim, merc.TO_NOTVICT
-    )
-    handler_game.act(
-        "$n breathes a bolt of lightning at you!", ch, None, victim, merc.TO_VICT
-    )
-    handler_game.act(
-        "You breathe a bolt of lightning at $N.", ch, None, victim, merc.TO_CHAR
-    )
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    handler_game.act("$n breathes a bolt of lightning at $N.", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act("$n breathes a bolt of lightning at you!", ch, None, victim, merc.TO_VICT)
+    handler_game.act("You breathe a bolt of lightning at $N.", ch, None, victim, merc.TO_CHAR)
 
     hpch = max(10, ch.hit)
+
     def breath() -> int:
         hp_dam = game_utils.number_range(game_utils.c_div(hpch, 9) + 1, game_utils.c_div(hpch, 5))
         dice_dam = game_utils.dice(level, 20)

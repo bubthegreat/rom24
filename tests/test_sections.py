@@ -102,7 +102,11 @@ def test_every_kind_of_value_survives_a_file():
 
     held = {
         "kbk": Rich(
-            marks={"a", "b"}, home=(1, 2), kills={3000: 2}, aff=AffectFlag.HASTE, named=AffectFlag.SLOW,
+            marks={"a", "b"},
+            home=(1, 2),
+            kills={3000: 2},
+            aff=AffectFlag.HASTE,
+            named=AffectFlag.SLOW,
             since=datetime.datetime(2026, 12, 12, 8, 30),
         )
     }

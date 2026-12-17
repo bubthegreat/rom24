@@ -16,6 +16,7 @@ helpers.tick_only (instance.characters is in insertion order, oldest
 first; stock's char_list is that order reversed, newest first). Every test that ticks
 asserts discord stays empty.
 """
+
 import logging
 import os
 import time
@@ -109,9 +110,7 @@ def test_mobile_update_walks_char_list_newest_first(booted_world, monkeypatch, d
         _gone(older, newer)
 
 
-def test_mobile_update_rolls_for_scavenging_only_when_the_floor_has_objects(
-    booted_world, monkeypatch, discord
-):
+def test_mobile_update_rolls_for_scavenging_only_when_the_floor_has_objects(booted_world, monkeypatch, discord):
     """update.c 412-414: `IS_SET(ch->act, ACT_SCAVENGER) &&
     ch->in_room->contents != NULL && number_bits(6) == 0`. On an empty floor
     stock never draws number_bits(6). The port tested `items is not None`,
@@ -135,9 +134,7 @@ def test_mobile_update_rolls_for_scavenging_only_when_the_floor_has_objects(
         _gone(mob)
 
 
-def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
-    booted_world, monkeypatch, discord
-):
+def test_mobile_update_scavenger_takes_the_first_most_valuable_object(booted_world, monkeypatch, discord):
     """update.c 412-436: on number_bits(6) == 0 a scavenger walks the floor
     (newest first) and keeps the first takeable, lootable object whose cost
     beats the best so far (`obj->cost > max`, max starting at 1). Then
@@ -163,7 +160,9 @@ def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
     try:
         update.npc_update()
 
-        assert draws == [6]  # only the scavenge roll, number_bits(6) (update.c 412); the mob is SENTINEL, so no wander roll
+        assert draws == [
+            6
+        ]  # only the scavenge roll, number_bits(6) (update.c 412); the mob is SENTINEL, so no wander roll
         assert newer.instance_id in mob.inventory
         assert older.instance_id in room.items
         assert "The cityguard gets the newer loaf." in _text(watcher)
@@ -179,9 +178,7 @@ def test_mobile_update_scavenger_takes_the_first_most_valuable_object(
         (LIMBO, merc.DIR_UP, LIMBO),  # up leads to the Temple of Mota: NO_MOB
     ],
 )
-def test_mobile_update_wanders_through_an_open_exit(
-    booted_world, monkeypatch, discord, start, door, end
-):
+def test_mobile_update_wanders_through_an_open_exit(booted_world, monkeypatch, discord, start, door, end):
     """update.c 440-457: a mob that is not SENTINEL, on number_bits(3) == 0,
     takes door = number_bits(5) when it is 0-5 and its exit is open, not
     into a NO_MOB room, and allowed by STAY_AREA, OUTDOORS and INDOORS:
@@ -259,9 +256,7 @@ def test_char_update_sends_a_mob_out_of_its_zone_home(booted_world, monkeypatch,
         (merc.POS_STUNNED, -1, True),
     ],
 )
-def test_char_update_regains_only_at_stunned_or_better(
-    booted_world, monkeypatch, discord, position, hit, regains
-):
+def test_char_update_regains_only_at_stunned_or_better(booted_world, monkeypatch, discord, position, hit, regains):
     """update.c 631-657: the hit, mana and move gains sit inside
     `if (ch->position >= POS_STUNNED)`. The port ran them for every
     position, so an incapacitated or mortally wounded character healed."""
@@ -293,9 +288,7 @@ def test_char_update_regains_only_at_stunned_or_better(
         ((0, -1), 0),  # the next one of the type is permanent: no word
     ],
 )
-def test_char_update_wear_off_message_follows_paf_next(
-    booted_world, monkeypatch, discord, durations, messages
-):
+def test_char_update_wear_off_message_follows_paf_next(booted_world, monkeypatch, discord, durations, messages):
     """update.c 720-730: the msg_off goes out when `paf_next == NULL ||
     paf_next->type != paf->type || paf_next->duration > 0`. It reads only
     the NEXT affect in the list. The port instead looked for any other
@@ -322,9 +315,7 @@ def test_char_update_wear_off_message_follows_paf_next(
     "fileno, save_number, saved",
     [(7, 6, True), (37, 6, True), (7, 27, False), (8, 6, False)],
 )
-def test_char_update_autosaves_on_the_descriptors_turn(
-    booted_world, monkeypatch, discord, fileno, save_number, saved
-):
+def test_char_update_autosaves_on_the_descriptors_turn(booted_world, monkeypatch, discord, fileno, save_number, saved):
     """update.c 824-836: `if (ch->desc != NULL && ch->desc->descriptor % 30
     == save_number) save_char_obj(ch);` after save_number moves on. Each
     connection saves on its own tick of thirty. The port saved every player
@@ -344,9 +335,7 @@ def test_char_update_autosaves_on_the_descriptors_turn(
         _gone(pc)
 
 
-def test_char_update_keeps_one_characters_autosave_trouble_inside_its_guard(
-    booted_world, monkeypatch, discord
-):
+def test_char_update_keeps_one_characters_autosave_trouble_inside_its_guard(booted_world, monkeypatch, discord):
     """The closing walk (update.c 824-836) reads each character's descriptor.
     A failure there for one character is caught by that character's
     boundary.guard, so the walk goes on: the next character still saves
@@ -420,9 +409,7 @@ def test_a_mob_killed_by_its_own_poison_tick_leaves_cleanly(booted_world, monkey
     extracted mob, so AttributeError (found by the Task 15 tick fuzz)."""
     room = _room(VOID)
     mob = spawn_mob(CITYGUARD, room, level=10)
-    mob.affect_add(
-        _af(type="poison", level=20, bitvector=AffectFlag.POISON, location=merc.APPLY_STR, modifier=-1)
-    )
+    mob.affect_add(_af(type="poison", level=20, bitvector=AffectFlag.POISON, location=merc.APPLY_STR, modifier=-1))
     mob.position, mob.hit = merc.POS_MORTAL, -9
     monkeypatch.setattr(update, "save_number", 5)
     _only(monkeypatch, mob)
@@ -469,9 +456,7 @@ def test_obj_update_walks_object_list_newest_first(booted_world, discord):
 
 
 @pytest.mark.parametrize("bag_is_newer", [False, True])
-def test_obj_update_skips_an_object_its_container_took_with_it(
-    booted_world, discord, bag_is_newer
-):
+def test_obj_update_skips_an_object_its_container_took_with_it(booted_world, discord, bag_is_newer):
     """update.c 855-860 and 981: extract_obj takes a container's contents
     with it, and they leave object_list, so the walk never reaches them.
     A bag and the loaf in it both decay on one tick. The port reached the
@@ -643,9 +628,7 @@ def _clock(monkeypatch):
             monkeypatch.setattr(info, field, value)
 
 
-def test_weather_reaches_a_switched_immortal_through_the_descriptor(
-    booted_world, monkeypatch, discord, _clock
-):
+def test_weather_reaches_a_switched_immortal_through_the_descriptor(booted_world, monkeypatch, discord, _clock):
     """update.c 590-596: the message goes to each playing descriptor's
     d->character. A switched immortal's descriptor holds the mob, so the
     mob (outdoors and awake) hears it. The port walked instance.players
@@ -733,7 +716,9 @@ def test_spec_thief_rolls_twice_when_the_first_roll_is_smaller(booted_world, mon
     thief = spawn_mob(CITYGUARD, room, level=20)
     thief.gold = thief.silver = 0
     draws = []
-    pin_bits(monkeypatch, lambda width: draws.append(width) or 0)  # number_bits(5) == 0: try this victim (special.c 1014)
+    pin_bits(
+        monkeypatch, lambda width: draws.append(width) or 0
+    )  # number_bits(5) == 0: try this victim (special.c 1014)
     rolls = {
         (0, 20): [5],  # not caught
         (1, 20): [3, 15, 4, 12],  # gold: 3 < 10, so roll again: 15; silver: 4, 12
@@ -758,9 +743,7 @@ def test_spec_thief_rolls_twice_when_the_first_roll_is_smaller(booted_world, mon
         ("spec_ogre_member", OGRE, TROLL),  # special.c 204
     ],
 )
-def test_spec_gang_member_reads_the_index_group(
-    booted_world, monkeypatch, discord, spec, attacker_vnum, target_vnum
-):
+def test_spec_gang_member_reads_the_index_group(booted_world, monkeypatch, discord, spec, attacker_vnum, target_vnum):
     """special.c 145 and 204: `vch->pIndexData->group == GROUP_VNUM_OGRES`
     (TROLLS for an ogre). The index group, not the mob's own: `mset <mob>
     group` changes only the mob's. The port read the mob's own group."""

@@ -8,26 +8,63 @@ import pytest
 from rom24 import area_files, area_loader_json, flags, handler_item, handler_npc, instance, object_creator, sections
 from rom24.flags import AffectFlag, ExitFlag, ExtraFlag, RoomFlag, WearFlag
 
-AREA = {"name": "Testland", "credits": "Testland", "file_name": "test.are", "index": 99, "min_vnum": 99000, "max_vnum": 99099}
+AREA = {
+    "name": "Testland",
+    "credits": "Testland",
+    "file_name": "test.are",
+    "index": 99,
+    "min_vnum": 99000,
+    "max_vnum": 99099,
+}
 ROOM = {
-    "vnum": 99001, "name": "A Test Room", "description": "Bare.\n", "sector_type": 1, "room_flags": ["dark", "law"],
+    "vnum": 99001,
+    "name": "A Test Room",
+    "description": "Bare.\n",
+    "sector_type": 1,
+    "room_flags": ["dark", "law"],
     "exits": {
-        "north": {"to": 99002, "description": "A door.\n", "keyword": "door", "key": 99003,
-                  "flags": ["isdoor", "closed", "locked"]},
+        "north": {
+            "to": 99002,
+            "description": "A door.\n",
+            "keyword": "door",
+            "key": 99003,
+            "flags": ["isdoor", "closed", "locked"],
+        },
         "down": {"to": None},
     },
     "extra_descr": [{"keyword": "wall", "description": "It is bare.\n"}],
 }
 MOB = {
-    "vnum": 99001, "name": "tester", "short_descr": "the tester", "long_descr": "A tester is here.\n",
-    "description": "Dull.\n", "race": "human", "sex": 1, "level": 10, "act": ["npc", "sentinel"],
-    "hit_dice": [1, 1, 99], "mana_dice": [1, 1, 99], "dam_dice": [1, 2, 3], "dam_type": 3, "armor": [10, 10, 10, 10],
-    "start_pos": 8, "default_pos": 8, "size": 2,
+    "vnum": 99001,
+    "name": "tester",
+    "short_descr": "the tester",
+    "long_descr": "A tester is here.\n",
+    "description": "Dull.\n",
+    "race": "human",
+    "sex": 1,
+    "level": 10,
+    "act": ["npc", "sentinel"],
+    "hit_dice": [1, 1, 99],
+    "mana_dice": [1, 1, 99],
+    "dam_dice": [1, 2, 3],
+    "dam_type": 3,
+    "armor": [10, 10, 10, 10],
+    "start_pos": 8,
+    "default_pos": 8,
+    "size": 2,
 }
 OBJECT = {
-    "vnum": 99001, "name": "probe", "short_descr": "a probe", "description": "A probe lies here.",
-    "item_type": "weapon", "value": ["dagger", 1, 4, 2, 0], "level": 5, "weight": 10, "cost": 7,
-    "extra_flags": ["glow", "no_drop"], "wear_flags": ["take", "wield"],
+    "vnum": 99001,
+    "name": "probe",
+    "short_descr": "a probe",
+    "description": "A probe lies here.",
+    "item_type": "weapon",
+    "value": ["dagger", 1, 4, 2, 0],
+    "level": 5,
+    "weight": 10,
+    "cost": 7,
+    "extra_flags": ["glow", "no_drop"],
+    "wear_flags": ["take", "wield"],
     "affects": [{"location": 18, "modifier": 1, "level": 5}],
 }
 
@@ -57,8 +94,11 @@ def templates(booted_world, monkeypatch):
         ("rooms", {**ROOM, "exits": {"nroth": {"to": 1}}}, "row 99001, field 'exits"),
         ("mobiles", {k: v for k, v in MOB.items() if k != "race"}, "row 99001, field 'race': Field required"),
         ("mobiles", {**MOB, "hit_dice": [1, 1]}, "row 99001, field 'hit_dice': "),
-        ("objects", {**OBJECT, "affects": [{"location": "x", "modifier": 1, "level": 5}]},
-         "row 99001, field 'affects.0.location': "),
+        (
+            "objects",
+            {**OBJECT, "affects": [{"location": "x", "modifier": 1, "level": 5}]},
+            "row 99001, field 'affects.0.location': ",
+        ),
         ("resets", {"command": "M", "arg1": 1}, "row 0, field 'arg2': Field required"),
     ],
 )
@@ -74,9 +114,22 @@ def test_a_mistake_names_the_file_the_row_and_the_field(templates, tmp_path, fil
 
 
 def test_a_whole_area_loads(templates, tmp_path):
-    folder = _write(tmp_path / "testland", rooms=[ROOM], mobiles=[MOB], objects=[OBJECT],
-                    shops=[{"keeper": 99001, "buy_type": [2, 3], "profit_buy": 120, "profit_sell": 80,
-                            "open_hour": 0, "close_hour": 23}])
+    folder = _write(
+        tmp_path / "testland",
+        rooms=[ROOM],
+        mobiles=[MOB],
+        objects=[OBJECT],
+        shops=[
+            {
+                "keeper": 99001,
+                "buy_type": [2, 3],
+                "profit_buy": 120,
+                "profit_sell": 80,
+                "open_hour": 0,
+                "close_hour": 23,
+            }
+        ],
+    )
     area_loader_json.load_area(folder)
     room, mob, item = (getattr(instance, name)[99001] for name in ("room_templates", "npc_templates", "item_templates"))
     assert (room.area, mob.area, item.area) == ("Testland",) * 3
@@ -116,9 +169,7 @@ def test_a_packs_flag_and_an_overridden_core_flag_load(templates, tmp_path, monk
     monkeypatch.setattr(flags, "_names", {family: dict(known) for family, known in flags._names.items()})
     camouflage = flags.flag(AffectFlag, "camouflage", 1 << 30)
     water = flags.flag(AffectFlag, "waterbreathing", 1 << 27, override=True)
-    area_loader_json.load_area(
-        _write(tmp_path / "testland", mobiles=[{**MOB, "affected_by": ["camouflage", "swim"]}])
-    )
+    area_loader_json.load_area(_write(tmp_path / "testland", mobiles=[{**MOB, "affected_by": ["camouflage", "swim"]}]))
     assert instance.npc_templates[99001].affected_by == camouflage | water
 
 
@@ -162,7 +213,11 @@ def test_a_room_and_its_area_hold_sections(templates, tmp_path, monkeypatch):
         altar: bool = False
 
     area_loader_json.load_area(
-        _write(tmp_path / "testland", area={**AREA, "packs": {"off": 1}}, rooms=[{**ROOM, "packs": {"kbk": {"altar": True}}}])
+        _write(
+            tmp_path / "testland",
+            area={**AREA, "packs": {"off": 1}},
+            rooms=[{**ROOM, "packs": {"kbk": {"altar": True}}}],
+        )
     )
     (live,) = (instance.rooms[i] for i in instance.instances_by_room[99001])
     assert live.packs["kbk"].altar is True
@@ -204,4 +259,3 @@ def test_a_clone_has_its_parents_section(templates, tmp_path, monkeypatch):
         finally:
             for thing in (parent, copied):
                 thing.extract(True) if isinstance(thing, handler_npc.Npc) else thing.extract()
-

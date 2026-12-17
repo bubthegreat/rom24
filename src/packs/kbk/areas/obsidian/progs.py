@@ -39,7 +39,10 @@ def wear(ctx: Ctx) -> None:
     ch, sword, _room = _who(ctx)
     handler_game.act(
         "$p glows blazing white as the memories of those who have fought evil for centuries surge through you!",
-        ch, sword, None, merc.TO_CHAR,
+        ch,
+        sword,
+        None,
+        merc.TO_CHAR,
     )
     handler_game.act("$p begins to glow blazing white!", ch, sword, None, merc.TO_ROOM)
 
@@ -58,9 +61,7 @@ def get(ctx: Ctx) -> None:
     ch, sword, room = _who(ctx)
     if ch.is_good():
         return
-    handler_game.act(
-        "Sensing your impurity, a holy sword named 'Infinity' rejects you!", ch, None, None, merc.TO_CHAR
-    )
+    handler_game.act("Sensing your impurity, a holy sword named 'Infinity' rejects you!", ch, None, None, merc.TO_CHAR)
     handler_game.act("Sensing $n's impurity, a holy sword named 'Infinity' rejects $m!", ch, None, None, merc.TO_ROOM)
     fight.damage(ch, ch, 1000, "zealotism", merc.DAM_OTHER, True)
     if sword.in_living is ch:  # it may have killed them, and lie in the corpse
@@ -76,9 +77,7 @@ def sacrifice(ctx: Ctx) -> bool:
     handler_game.act(
         "$p glows blinding white and unleashes its heavenly wrath upon you!", ch, sword, None, merc.TO_CHAR
     )
-    handler_game.act(
-        "$p glows blinding white and unleashes its heavenly wrath upon $n!", ch, sword, None, merc.TO_ROOM
-    )
+    handler_game.act("$p glows blinding white and unleashes its heavenly wrath upon $n!", ch, sword, None, merc.TO_ROOM)
     fight.damage(ch, ch, 1000, "zealotism", merc.DAM_OTHER, True)
     return True
 
@@ -93,7 +92,10 @@ def death(ctx: Ctx) -> bool:
     if not sword.equipped_to or ch.is_npc():
         return False
     for text, to in (
-        ("As $n's lifeless body falls to the ground, $p begins to glow with a soft white light that gradually envelops him.", merc.TO_ROOM),
+        (
+            "As $n's lifeless body falls to the ground, $p begins to glow with a soft white light that gradually envelops him.",
+            merc.TO_ROOM,
+        ),
         ("As your body dies, $p begins to glow with a soft white light that gradually envelops you.", merc.TO_CHAR),
         ("$n vanishes in a blinding flash of light, leaving only the ashes of $p remaining!", merc.TO_ROOM),
         ("You feel yourself transported, as $p slips from your grasp.", merc.TO_CHAR),
@@ -120,12 +122,20 @@ def speech(ctx: Ctx) -> None:
         "$p glows blinding white, enveloping $n. When your eyes recover, $e is gone!", ch, sword, None, merc.TO_ROOM
     )
     handler_game.act(
-        "You feel yourself transported to the ancestral home of those who forged Infinity.", ch, sword, None, merc.TO_CHAR
+        "You feel yourself transported to the ancestral home of those who forged Infinity.",
+        ch,
+        sword,
+        None,
+        merc.TO_CHAR,
     )
     room.get(ch)
     state.room(ANCESTORS).put(ch)
     handler_game.act(
-        "Your journey causes you to contemplate on the lives of your ancestors for some time.", ch, None, None, merc.TO_CHAR
+        "Your journey causes you to contemplate on the lives of your ancestors for some time.",
+        ch,
+        None,
+        None,
+        merc.TO_CHAR,
     )
     handler_game.act("$n arrives in a blaze of light, $p burning brightly!", ch, sword, None, merc.TO_ROOM)
     ch.hit //= 2
@@ -152,7 +162,9 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
     if game_utils.number_percent() < 40 and victim is not None:
         infchance = game_utils.number_percent()
         if victim.is_evil() and infchance > 50:
-            act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_NOTVICT)
+            act(
+                "The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_NOTVICT
+            )
             act("The holy sword Infinity glows a blinding white as it bites into $N!", ch, None, victim, merc.TO_CHAR)
             act("The holy sword Infinity glows a blinding white as it bites into you!", ch, None, victim, merc.TO_VICT)
             magic.cast_spell("wrath", 58, ch, victim)
@@ -165,7 +177,13 @@ def fight_prog_sword_infinity(ctx: Ctx) -> None:
             text = "The holy sword Infinity blazes brightly as it lays $N open to righteous vengeance!"
             act(text, ch, None, victim, merc.TO_CHAR)
             act(text, ch, None, victim, merc.TO_NOTVICT)
-            act("The holy sword Infinity blazes brightly as it lays you open to righteous vengeance!", ch, None, victim, merc.TO_VICT)
+            act(
+                "The holy sword Infinity blazes brightly as it lays you open to righteous vengeance!",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
             magic.cast_spell("dispel magic", 53, ch, victim)
 
 
@@ -199,12 +217,42 @@ def entry_prog_sword_infinity(ctx: Ctx) -> None:
 
 # The key's vnum, the room it works in, where it takes them, and what is said.
 KEYS = (
-    (28000, 28009, 28010, "As Be'lal falls to the ground, his corpse a lifeless husk, another platform appears, beckoning you onwards."),
-    (28001, 28010, 28011, "As Ishmael falls to the ground, his corpse a lifeless husk, another platform appears, beckoning you onwards."),
-    (28002, 28011, 28012, "As Agamemnon falls to the ground, his corpse a lifeless husk, another platform appears, beckoning you onwards."),
-    (28003, 28012, 28013, "As Mephistopheles falls to the ground, his corpse a lifeless husk, another platform appears, beckoning you onwards."),
-    (28004, 28013, 28014, "As Baalzebub falls to the ground, his corpse a lifeless husk, you travel upwards, escaping this hell."),
-    (28006, 28014, 28015, "As Necruvian falls to the ground, his corpse a lifeless husk, you step through the shimmering portal, downwards to..."),
+    (
+        28000,
+        28009,
+        28010,
+        "As Be'lal falls to the ground, his corpse a lifeless husk, another platform appears, beckoning you onwards.",
+    ),
+    (
+        28001,
+        28010,
+        28011,
+        "As Ishmael falls to the ground, his corpse a lifeless husk, another platform appears, beckoning you onwards.",
+    ),
+    (
+        28002,
+        28011,
+        28012,
+        "As Agamemnon falls to the ground, his corpse a lifeless husk, another platform appears, beckoning you onwards.",
+    ),
+    (
+        28003,
+        28012,
+        28013,
+        "As Mephistopheles falls to the ground, his corpse a lifeless husk, another platform appears, beckoning you onwards.",
+    ),
+    (
+        28004,
+        28013,
+        28014,
+        "As Baalzebub falls to the ground, his corpse a lifeless husk, you travel upwards, escaping this hell.",
+    ),
+    (
+        28006,
+        28014,
+        28015,
+        "As Necruvian falls to the ground, his corpse a lifeless husk, you step through the shimmering portal, downwards to...",
+    ),
 )
 
 
@@ -248,7 +296,13 @@ def fight_prog_sword_baalzebub(ctx: Ctx) -> None:
         text = "The unholy sword of Baalzebub pulses with dark energy as it siphons the life from $N!"
         act(text, ch, None, victim, merc.TO_NOTVICT)
         act(text, ch, None, victim, merc.TO_CHAR)
-        act("The unholy sword of Baalzebub pulses with dark energy as it siphons the life from you!", ch, None, victim, merc.TO_VICT)
+        act(
+            "The unholy sword of Baalzebub pulses with dark energy as it siphons the life from you!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
         magic.cast_spell("vampiric touch", 56, ch, victim)
 
 
@@ -312,7 +366,13 @@ def fight_prog_crown_prince(ctx: Ctx) -> None:
         if not victim.is_affected("hold person") and not handler_magic.saves_spell(ch.level, victim, merc.DAM_OTHER):
             victim.affect_add(handler.init_affect("hold person", level=ch.level))
             victim.send("Your muscles stop responding as the terror of the Abyss strikes you!\n")
-            act("$n suddenly stiffens up, $s face the only sign of the terrors $e faces.", victim, None, None, merc.TO_ROOM)
+            act(
+                "$n suddenly stiffens up, $s face the only sign of the terrors $e faces.",
+                victim,
+                None,
+                None,
+                merc.TO_ROOM,
+            )
     if 60 < infchance < 90:
         text = "The right-hand emerald in the spiked crown of the Obsidian Prince begins to glow with a sickly green light!"
         act(text, ch, None, victim, merc.TO_ROOM)
@@ -341,7 +401,13 @@ def speech_prog_crown_prince(ctx: Ctx) -> None:
         return
     if ctx.arg.lower() != "suffer!" or victim.is_affected("stun"):
         return
-    act("Your body stiffens up as something alien takes over, as you glare at $N with unholy might!", ch, None, victim, merc.TO_CHAR)
+    act(
+        "Your body stiffens up as something alien takes over, as you glare at $N with unholy might!",
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
+    )
     act("$n's glares at $N with unholy might!", ch, None, victim, merc.TO_NOTVICT)
     act("$n's glares at you with unholy might!", ch, None, victim, merc.TO_VICT)
     if game_utils.number_percent() > 75:
@@ -355,7 +421,9 @@ def speech_prog_crown_prince(ctx: Ctx) -> None:
     act("$n's wrath crushes you into submission!", ch, None, victim, merc.TO_VICT)
     fight.stop_fighting(victim, True)
     victim.position = merc.POS_SLEEPING
-    victim.affect_add(handler.init_affect("stun", obj.level, 2, bitvector=api.AffectFlag.SLEEP, aftype=state.AFT_MALADY))
+    victim.affect_add(
+        handler.init_affect("stun", obj.level, 2, bitvector=api.AffectFlag.SLEEP, aftype=state.AFT_MALADY)
+    )
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 3)
 
 
@@ -427,9 +495,21 @@ def fight_prog_devil_shield(ctx: Ctx) -> None:
     if game_utils.number_percent() < 95:
         return
     if game_utils.number_percent() > 94:
-        act("As your weapon nears $p, it shifts into a gaping maw, poised to devour you AND your weapon!", ch, obj, victim, merc.TO_VICT)
+        act(
+            "As your weapon nears $p, it shifts into a gaping maw, poised to devour you AND your weapon!",
+            ch,
+            obj,
+            victim,
+            merc.TO_VICT,
+        )
         act("The mouth of $p shifts into a gaping maw and DEVOURS $n!", victim, obj, ch, merc.TO_ROOM)
-        act("The world goes permanently black as the shield closes its maw around you.", victim, None, None, merc.TO_CHAR)
+        act(
+            "The world goes permanently black as the shield closes its maw around you.",
+            victim,
+            None,
+            None,
+            merc.TO_CHAR,
+        )
         api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         return
     if wield.extra_flags & api.ExtraFlag.NO_REMOVE and game_utils.number_percent() < 5 and wield.level < 54:
@@ -467,10 +547,19 @@ def speech_prog_elthian(ctx: Ctx) -> None:
         return
     act("Elthian steps forward, muttering something under his breath about brave fools.", ch, None, None, merc.TO_ALL)
     act("Elthian the Wizard utters the words, 'xvhahatq'.", ch, None, None, merc.TO_ALL)
-    act("A shimmering white platform suddenly appears, speeding $n away to an unknown destination.", ch, None, None, merc.TO_ROOM)
+    act(
+        "A shimmering white platform suddenly appears, speeding $n away to an unknown destination.",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
+    )
     act(
         "A shimmering white platform suddenly appears, and as you step on it, it speeds you away over the fire below you to..",
-        ch, None, None, merc.TO_CHAR,
+        ch,
+        None,
+        None,
+        merc.TO_CHAR,
     )
     api.pack_module("kbk/lib/state.py").char(ch).ghost_timer = 0
     state.move(ch, state.room(28009))
@@ -480,7 +569,10 @@ def speech_prog_elthian(ctx: Ctx) -> None:
             continue
         act(
             "The Devil Be'lal throws his horned head back, laughing mockingly, his voice booming with infernal majesty.",
-            ch, None, None, merc.TO_CHAR,
+            ch,
+            None,
+            None,
+            merc.TO_CHAR,
         )
         act("The Devil Be'lal says 'You're the best they've got to send against me?'", ch, None, None, merc.TO_CHAR)
 
@@ -495,7 +587,13 @@ def death_prog_obsidian_prince(ctx: Ctx) -> bool:
     rec = next((person for person in state.people(room) if not person.is_npc()), None)
     if rec is None:
         return False
-    act("A cloud of crimson mist descends over the room, and when it disperses, $n is gone!", mob, None, None, merc.TO_ALL)
+    act(
+        "A cloud of crimson mist descends over the room, and when it disperses, $n is gone!",
+        mob,
+        None,
+        None,
+        merc.TO_ALL,
+    )
     if mob.inventory:
         act("Upon the Throne of the Obsidian Prince $n finds $N's items of power!", rec, None, mob, merc.TO_ROOM)
         act("Upon the Throne of the Obsidian Prince you find $N's items of power!", rec, None, mob, merc.TO_CHAR)
@@ -506,7 +604,13 @@ def death_prog_obsidian_prince(ctx: Ctx) -> bool:
     mob.extract(True)
     act("Behind the Throne, you find a shimmering portal that seems the only way out.", rec, None, None, merc.TO_ALL)
     for looper in state.people(cast("Room", rec.in_room)):
-        act("You step through the shimmering portal to find yourself back on your home plane.", looper, None, None, merc.TO_CHAR)
+        act(
+            "You step through the shimmering portal to find yourself back on your home plane.",
+            looper,
+            None,
+            None,
+            merc.TO_CHAR,
+        )
         act("$n passes through the shimmering portal.", looper, None, None, merc.TO_NOTVICT)
         state.move(looper, state.room(3005))
         looper.do_look("auto")

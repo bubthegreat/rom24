@@ -6,6 +6,7 @@ Each test drives the real nanny through comm.process_input with a
 TelnetClient, as test_new_character_login.py does, and checks the text
 stock comm.c nanny sends (1543-2134).
 """
+
 from helpers import make_pc
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)
     _connect,
@@ -193,7 +194,9 @@ def test_a_snooper_sees_the_last_output_of_a_quitting_victim(new_login, discord)
         di.send_buffer = ""
         _type(d, "quit")
         heard = di.send_buffer.replace("\r\n", "\n")
-        assert "\n% quit\n> Alas, all good things must come to an end.\nYour victim has left the game.\n" in heard, heard
+        assert "\n% quit\n> Alas, all good things must come to an end.\nYour victim has left the game.\n" in heard, (
+            heard
+        )
         assert discord.drain() == []
     finally:
         comm.close_socket(di)

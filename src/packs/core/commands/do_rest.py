@@ -31,14 +31,22 @@ def do_rest(ctx: api.CommandCtx) -> None:
         obj = instance.items.get(ch.on) if ch.on else None
 
     if obj:
-        if obj.item_type != merc.ITEM_FURNITURE or (
-            not cast("int", obj.value[2]) & FurnitureFlag.REST_ON  # furniture (item type tested first on the line above): value[2] is its rest flags, a number
-            and not cast("int", obj.value[2]) & FurnitureFlag.REST_IN  # furniture (item type tested first, above): value[2] is its rest flags, a number
-            and not cast("int", obj.value[2]) & FurnitureFlag.REST_AT  # furniture (item type tested first, above): value[2] is its rest flags, a number
+        if (
+            obj.item_type != merc.ITEM_FURNITURE
+            or (
+                not cast("int", obj.value[2])
+                & FurnitureFlag.REST_ON  # furniture (item type tested first on the line above): value[2] is its rest flags, a number
+                and not cast("int", obj.value[2])
+                & FurnitureFlag.REST_IN  # furniture (item type tested first, above): value[2] is its rest flags, a number
+                and not cast("int", obj.value[2])
+                & FurnitureFlag.REST_AT  # furniture (item type tested first, above): value[2] is its rest flags, a number
+            )
         ):
             ch.send("You can't rest on that.\n")
             return
-        if ch.on != obj.instance_id and obj.count_users() >= cast("int", obj.value[0]):  # furniture (item type tested above): value[0] is how many it holds, a number
+        if ch.on != obj.instance_id and obj.count_users() >= cast(
+            "int", obj.value[0]
+        ):  # furniture (item type tested above): value[0] is how many it holds, a number
             handler_game.act(
                 "There's no more room on $p.",
                 ch,
@@ -61,10 +69,10 @@ def do_rest(ctx: api.CommandCtx) -> None:
         hooks.wakes(ch, merc.POS_RESTING, obj)
         if not obj:
             ch.send("You wake up and start resting.\n")
-            handler_game.act(
-                "$n wakes up and starts resting.", ch, None, None, merc.TO_ROOM
-            )
-        elif cast("int", obj.value[2]) & FurnitureFlag.REST_AT:  # furniture (item type tested above): value[2] is its rest flags, a number
+            handler_game.act("$n wakes up and starts resting.", ch, None, None, merc.TO_ROOM)
+        elif (
+            cast("int", obj.value[2]) & FurnitureFlag.REST_AT
+        ):  # furniture (item type tested above): value[2] is its rest flags, a number
             handler_game.act(
                 "You wake up and rest at $p.",
                 ch,
@@ -73,10 +81,10 @@ def do_rest(ctx: api.CommandCtx) -> None:
                 merc.TO_CHAR,
                 merc.POS_SLEEPING,
             )
-            handler_game.act(
-                "$n wakes up and rests at $p.", ch, obj, None, merc.TO_ROOM
-            )
-        elif cast("int", obj.value[2]) & FurnitureFlag.REST_ON:  # furniture (item type tested above): value[2] is its rest flags, a number
+            handler_game.act("$n wakes up and rests at $p.", ch, obj, None, merc.TO_ROOM)
+        elif (
+            cast("int", obj.value[2]) & FurnitureFlag.REST_ON
+        ):  # furniture (item type tested above): value[2] is its rest flags, a number
             handler_game.act(
                 "You wake up and rest on $p.",
                 ch,
@@ -85,9 +93,7 @@ def do_rest(ctx: api.CommandCtx) -> None:
                 merc.TO_CHAR,
                 merc.POS_SLEEPING,
             )
-            handler_game.act(
-                "$n wakes up and rests on $p.", ch, obj, None, merc.TO_ROOM
-            )
+            handler_game.act("$n wakes up and rests on $p.", ch, obj, None, merc.TO_ROOM)
         else:
             handler_game.act(
                 "You wake up and rest in $p.",
@@ -97,9 +103,7 @@ def do_rest(ctx: api.CommandCtx) -> None:
                 merc.TO_CHAR,
                 merc.POS_SLEEPING,
             )
-            handler_game.act(
-                "$n wakes up and rests in $p.", ch, obj, None, merc.TO_ROOM
-            )
+            handler_game.act("$n wakes up and rests in $p.", ch, obj, None, merc.TO_ROOM)
         ch.position = merc.POS_RESTING
         return
     elif ch.position == merc.POS_RESTING:
@@ -109,14 +113,14 @@ def do_rest(ctx: api.CommandCtx) -> None:
         if obj is None:
             ch.send("You rest.\n")
             handler_game.act("$n sits down and rests.", ch, None, None, merc.TO_ROOM)
-        elif cast("int", obj.value[2]) & FurnitureFlag.REST_AT:  # furniture (item type tested above): value[2] is its rest flags, a number
-            handler_game.act(
-                "You sit down at $p and rest.", ch, obj, None, merc.TO_CHAR
-            )
-            handler_game.act(
-                "$n sits down at $p and rests.", ch, obj, None, merc.TO_ROOM
-            )
-        elif cast("int", obj.value[2]) & FurnitureFlag.REST_ON:  # furniture (item type tested above): value[2] is its rest flags, a number
+        elif (
+            cast("int", obj.value[2]) & FurnitureFlag.REST_AT
+        ):  # furniture (item type tested above): value[2] is its rest flags, a number
+            handler_game.act("You sit down at $p and rest.", ch, obj, None, merc.TO_CHAR)
+            handler_game.act("$n sits down at $p and rests.", ch, obj, None, merc.TO_ROOM)
+        elif (
+            cast("int", obj.value[2]) & FurnitureFlag.REST_ON
+        ):  # furniture (item type tested above): value[2] is its rest flags, a number
             handler_game.act("You sit on $p and rest.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n sits on $p and rests.", ch, obj, None, merc.TO_ROOM)
         else:
@@ -128,10 +132,14 @@ def do_rest(ctx: api.CommandCtx) -> None:
         if not obj:
             ch.send("You rest.\n")
             handler_game.act("$n rests.", ch, None, None, merc.TO_ROOM)
-        elif cast("int", obj.value[2]) & FurnitureFlag.REST_AT:  # furniture (item type tested above): value[2] is its rest flags, a number
+        elif (
+            cast("int", obj.value[2]) & FurnitureFlag.REST_AT
+        ):  # furniture (item type tested above): value[2] is its rest flags, a number
             handler_game.act("You rest at $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n rests at $p.", ch, obj, None, merc.TO_ROOM)
-        elif cast("int", obj.value[2]) & FurnitureFlag.REST_ON:  # furniture (item type tested above): value[2] is its rest flags, a number
+        elif (
+            cast("int", obj.value[2]) & FurnitureFlag.REST_ON
+        ):  # furniture (item type tested above): value[2] is its rest flags, a number
             handler_game.act("You rest on $p.", ch, obj, None, merc.TO_CHAR)
             handler_game.act("$n rests on $p.", ch, obj, None, merc.TO_ROOM)
         else:

@@ -53,18 +53,15 @@ def do_tell(ctx: api.CommandCtx) -> None:
         handler_game.act("$E can't hear you.", ch, None, victim, merc.TO_CHAR)  # stock act_comm.c 865 passes 0 (NULL)
         return
 
-    if (
-        victim.comm & CommFlag.QUIET
-        or victim.comm & CommFlag.DEAF
-    ) and not state_checks.IS_IMMORTAL(ch):
-        handler_game.act("$E is not receiving tells.", ch, None, victim, merc.TO_CHAR)  # stock act_comm.c 872 passes 0 (NULL)
+    if (victim.comm & CommFlag.QUIET or victim.comm & CommFlag.DEAF) and not state_checks.IS_IMMORTAL(ch):
+        handler_game.act(
+            "$E is not receiving tells.", ch, None, victim, merc.TO_CHAR
+        )  # stock act_comm.c 872 passes 0 (NULL)
         return
 
     if victim.comm & CommFlag.AFK:
         if victim.is_npc():
-            handler_game.act(
-                "$E is AFK, and not receiving tells.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$E is AFK, and not receiving tells.", ch, None, victim, merc.TO_CHAR)
             return
         if not channels.keep_tell(ch, victim, argument):
             return

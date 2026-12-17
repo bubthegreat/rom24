@@ -1,4 +1,4 @@
-""""The Earthsplitter" (KBK iprog.c 1646-1684)."""
+""" "The Earthsplitter" (KBK iprog.c 1646-1684)."""
 
 from __future__ import annotations
 
@@ -55,18 +55,38 @@ def fight_prog_earthsplitter(ctx: Ctx) -> None:
     act("$n suddenly begins pulsing with newfound energy and strength.", ch, obj, victim, merc.TO_ROOM)
     act(
         "With a grunt, $n hurls $p powerfully into the ground at $N's feet, splitting the earth around $M!",
-        ch, obj, victim, merc.TO_NOTVICT,
+        ch,
+        obj,
+        victim,
+        merc.TO_NOTVICT,
     )
-    act("You hurl $p into the ground near $N with incredible force, splitting the earth around $M!", ch, obj, victim, merc.TO_CHAR)
+    act(
+        "You hurl $p into the ground near $N with incredible force, splitting the earth around $M!",
+        ch,
+        obj,
+        victim,
+        merc.TO_CHAR,
+    )
     act(
         "You feel engulfed in pain as $n hurls $p into the ground at your feet, splitting the very earth beneath you"
         " with terrifying might!",
-        ch, obj, victim, merc.TO_VICT,
+        ch,
+        obj,
+        victim,
+        merc.TO_VICT,
     )
     fight = api.pack_module("kbk/lib/fight.py")
     fight.damage_new(
-        ch, victim, game_utils.number_range(low, high), merc.TYPE_UNDEFINED, merc.DAM_BASH, True,
-        fight.HIT_UNBLOCKABLE, fight.HIT_NOADD, fight.HIT_NOMULT, "earthshattering blow",
+        ch,
+        victim,
+        game_utils.number_range(low, high),
+        merc.TYPE_UNDEFINED,
+        merc.DAM_BASH,
+        True,
+        fight.HIT_UNBLOCKABLE,
+        fight.HIT_NOADD,
+        fight.HIT_NOMULT,
+        "earthshattering blow",
     )
     act(back, ch, obj, victim, merc.TO_CHAR)
     act(back_room, ch, obj, victim, merc.TO_ROOM)

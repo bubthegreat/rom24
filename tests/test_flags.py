@@ -116,8 +116,10 @@ def test_each_member_has_its_bit(family):
 
 def test_the_flags_the_flag_command_leaves_alone_are_stocks():
     """tables.c marks these FALSE."""
-    fixed = {family.__name__: [name for name, flag in flags.names(family).items() if not flags.is_settable(flag)]
-             for family in FAMILIES}
+    fixed = {
+        family.__name__: [name for name, flag in flags.names(family).items() if not flags.is_settable(flag)]
+        for family in FAMILIES
+    }
     assert {family: found for family, found in fixed.items() if found} == {
         "ActFlag": ["npc"],
         "PlrFlag": [name for name in flags.names(PlrFlag) if name != "permit"],

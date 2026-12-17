@@ -35,9 +35,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
         return
 
     if victim.is_npc() and victim.position == merc.POS_FIGHTING:
-        ch.send(
-            "Kill stealing is not permitted.\nYou'd better not -- you might get hit.\n"
-        )
+        ch.send("Kill stealing is not permitted.\nYou'd better not -- you might get hit.\n")
         return
     state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats, "steal")
     percent = game_utils.number_percent()
@@ -50,11 +48,7 @@ def do_steal(ctx: api.CommandCtx) -> None:
         percent += 50
 
     if (
-        (
-            (ch.level + 7 < victim.level or ch.level - 7 > victim.level)
-            and not victim.is_npc()
-            and not ch.is_npc()
-        )
+        ((ch.level + 7 < victim.level or ch.level - 7 > victim.level) and not victim.is_npc() and not ch.is_npc())
         or (not ch.is_npc() and percent > hooks.skill_chance(ch, victim, "steal", ch.get_skill("steal")))
         or (not ch.is_npc() and not ch.is_clan())
     ):
@@ -62,12 +56,8 @@ def do_steal(ctx: api.CommandCtx) -> None:
         ch.send("Oops.\n")
         ch.affect_strip("sneak")
         ch.affected_by &= ~AffectFlag.SNEAK
-        handler_game.act(
-            "$n tried to steal from you.\n", ch, None, victim, merc.TO_VICT
-        )
-        handler_game.act(
-            "$n tried to steal from $N.\n", ch, None, victim, merc.TO_NOTVICT
-        )
+        handler_game.act("$n tried to steal from you.\n", ch, None, victim, merc.TO_VICT)
+        handler_game.act("$n tried to steal from $N.\n", ch, None, victim, merc.TO_NOTVICT)
         outcome = game_utils.number_range(0, 3)
         buf = ""
         if outcome == 0:

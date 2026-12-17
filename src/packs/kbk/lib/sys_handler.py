@@ -97,8 +97,18 @@ def check_dispel(dis_level: int, victim: Living, sn: str) -> bool:
 # --- a skill's value (handler.c get_skill) ------------------------------------------------
 
 # KBK const.c weapon_table: each weapon type's number (merc.h WEAPON_*) and name.
-WEAPON_NAMES = {1: "sword", 2: "dagger", 3: "spear", 4: "mace", 5: "axe", 6: "flail", 7: "whip", 8: "polearm",
-                9: "staff", 10: "hand to hand"}
+WEAPON_NAMES = {
+    1: "sword",
+    2: "dagger",
+    3: "spear",
+    4: "mace",
+    5: "axe",
+    6: "flail",
+    7: "whip",
+    8: "polearm",
+    9: "staff",
+    10: "hand to hand",
+}
 WEAPON_SPEAR, WEAPON_FLAIL, WEAPON_WHIP, WEAPON_STAFF = 3, 6, 7, 9
 MAX_SPEC_SKILLS = 1  # merc.h: is_spec_skill reads spells 0 and 1 of each "ws" group
 # KBK's groups GROUP_SWORD (25) to GROUP_POLEARM (32), in order, and the mob's
@@ -150,8 +160,12 @@ def is_specced(ch: Living, spec: int | str) -> bool:
     if ch.is_npc():
         flag = dict(MOB_SPEC_GROUPS).get(cast("str", spec), "")
         return bool(flag) and flag in _state().char(ch).specs
-    pairs = {(WEAPON_STAFF, WEAPON_SPEAR), (WEAPON_SPEAR, WEAPON_STAFF), (WEAPON_WHIP, WEAPON_FLAIL),
-             (WEAPON_FLAIL, WEAPON_WHIP)}
+    pairs = {
+        (WEAPON_STAFF, WEAPON_SPEAR),
+        (WEAPON_SPEAR, WEAPON_STAFF),
+        (WEAPON_WHIP, WEAPON_FLAIL),
+        (WEAPON_FLAIL, WEAPON_WHIP),
+    }
     return any(chosen == spec or (chosen, spec) in pairs for chosen in _state().char(ch).warrior_specs)
 
 
@@ -240,7 +254,11 @@ def get_skill(ch: Living, sn: str | int) -> int:
     if ch.daze > 0:
         # sn -1 counts as a skill, as in the engine's (KBK reads past the table).
         entry = const.skill_table.get(sn) if isinstance(sn, str) else None
-        skill = game_utils.c_div(skill, 2) if entry is not None and entry.spell_fun is not None else game_utils.c_div(2 * skill, 3)
+        skill = (
+            game_utils.c_div(skill, 2)
+            if entry is not None and entry.spell_fun is not None
+            else game_utils.c_div(2 * skill, 3)
+        )
     if ch.is_pc and cast("Pc", ch).condition[merc.COND_DRUNK] > 10:
         skill = game_utils.c_div(9 * skill, 10)
     if ch.is_affected("forget") and game_utils.number_percent() > game_utils.c_div(skill, 2):

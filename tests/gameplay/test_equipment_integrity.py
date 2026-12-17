@@ -10,6 +10,7 @@ extract_char, extract_obj, get_obj_carry, get_obj_type; act_info.c
 show_list_to_char; act_obj.c do_wear; act_comm.c nuke_pets; act_wiz.c
 do_mstat; db.c number_fuzzy.
 """
+
 import json
 from types import SimpleNamespace
 
@@ -145,9 +146,7 @@ def _death_room(pc):
     return instance.rooms[instance.instances_by_room[pc.clan.hall][0]]
 
 
-def test_pet_owner_killed_respawns_in_the_death_room_without_the_pet(
-    booted_world, player_dir, discord
-):
+def test_pet_owner_killed_respawns_in_the_death_room_without_the_pet(booted_world, player_dir, discord):
     """Stock raw_kill leaves the victim in its room for extract_char, which
     nukes the pet before char_from_room."""
     pc = make_pc(name="Eqpetdier", room_vnum=3001, level=20)
@@ -195,17 +194,13 @@ def _restore_characters(monkeypatch, *chars):
             instance.characters.pop(ch.instance_id, None)
 
 
-def test_char_update_survives_a_pet_owner_dying_mid_tick(
-    booted_world, player_dir, monkeypatch, discord
-):
+def test_char_update_survives_a_pet_owner_dying_mid_tick(booted_world, player_dir, monkeypatch, discord):
     pc = make_pc(name="Eqtickdier", room_vnum=3001, level=20)
     pet = _give_pet(pc)
     pc.position, pc.hit = merc.POS_MORTAL, -10  # the tick's damage(ch, ch, 1) kills
     monkeypatch.setattr(update, "hit_gain", lambda ch: 0)
     monkeypatch.setattr(update, "save_number", 0)
-    monkeypatch.setattr(
-        instance, "characters", {pc.instance_id: pc, pet.instance_id: pet}
-    )
+    monkeypatch.setattr(instance, "characters", {pc.instance_id: pc, pet.instance_id: pet})
     try:
         update.char_update()
 
@@ -216,14 +211,11 @@ def test_char_update_survives_a_pet_owner_dying_mid_tick(
         _restore_characters(monkeypatch, pet, pc)
 
 
-def test_aggr_update_survives_a_pet_owner_killed_mid_loop(
-    booted_world, player_dir, monkeypatch, discord
-):
+def test_aggr_update_survives_a_pet_owner_killed_mid_loop(booted_world, player_dir, monkeypatch, discord):
     empty = next(
-        room.vnum for room in instance.rooms.values()
-        if 3000 <= room.vnum < 3100
-        and not room.people
-        and not room.room_flags & RoomFlag.SAFE
+        room.vnum
+        for room in instance.rooms.values()
+        if 3000 <= room.vnum < 3100 and not room.people and not room.room_flags & RoomFlag.SAFE
     )
     # Newest-first people list: arrive in the reverse of the wanted order,
     # so the pet sorts after the brute.
@@ -239,9 +231,7 @@ def test_aggr_update_survives_a_pet_owner_killed_mid_loop(
     pin_range(monkeypatch, lambda a, b: b)
     pin_bits(monkeypatch, lambda width: (1 << width) - 1)  # always attack: number_bits(1) != 0 (update.c 1037)
     monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: fight.raw_kill(victim))
-    monkeypatch.setattr(
-        instance, "characters", {c.instance_id: c for c in (pc, brute, pet)}
-    )
+    monkeypatch.setattr(instance, "characters", {c.instance_id: c for c in (pc, brute, pet)})
     try:
         update.aggr_update()
 
@@ -309,12 +299,8 @@ def test_wearing_a_third_ring_replaces_the_left_finger_first(booted_world, disco
 
         run(pc, "wear ring")
 
-        assert pc.equipped["left_finger"] == ring3.instance_id, (
-            "the third ring should have replaced the LEFT ring"
-        )
-        assert pc.equipped["right_finger"] == ring2.instance_id, (
-            "the right ring should not have been touched"
-        )
+        assert pc.equipped["left_finger"] == ring3.instance_id, "the third ring should have replaced the LEFT ring"
+        assert pc.equipped["right_finger"] == ring2.instance_id, "the right ring should not have been touched"
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -374,8 +360,7 @@ def test_old_unordered_pick_is_hash_seed_dependent_new_pick_is_not(booted_world)
         "hash seeds (proving it was never reliable), got %r" % old_picks
     )
     assert new_picks == {"left_finger"}, (
-        "the fixed, ordered pick must return left_finger on every seed, got %r"
-        % new_picks
+        "the fixed, ordered pick must return left_finger on every seed, got %r" % new_picks
     )
 
 
@@ -426,18 +411,14 @@ def test_old_unordered_free_slot_pick_is_hash_seed_dependent_new_pick_is_not(
         new_picks.add(new_pick)
 
     assert old_picks == {"left_finger", "right_finger"}, (
-        "expected the old unordered free-slot pick to disagree with "
-        "itself across hash seeds, got %r" % old_picks
+        "expected the old unordered free-slot pick to disagree with itself across hash seeds, got %r" % old_picks
     )
     assert new_picks == {"left_finger"}, (
-        "the fixed, ordered free-slot pick must return left_finger on "
-        "every seed, got %r" % new_picks
+        "the fixed, ordered free-slot pick must return left_finger on every seed, got %r" % new_picks
     )
 
 
-def test_wearing_first_ring_with_both_fingers_free_uses_left_finger(
-    booted_world, discord
-):
+def test_wearing_first_ring_with_both_fingers_free_uses_left_finger(booted_world, discord):
     """Fix round 1, item 2: stock wear_obj's CAN_WEAR(ITEM_WEAR_FINGER)
     branch checks WEAR_FINGER_L before WEAR_FINGER_R; with both empty,
     the ring must land in the LEFT finger, not whichever the unordered
@@ -456,9 +437,7 @@ def test_wearing_first_ring_with_both_fingers_free_uses_left_finger(
         _gone(pc)
 
 
-def test_replace_tries_the_right_finger_when_the_left_is_noremove(
-    booted_world, discord
-):
+def test_replace_tries_the_right_finger_when_the_left_is_noremove(booted_world, discord):
     """Fix round 1, item 3: stock wear_obj's full condition is
     `get_eq_char(L) != NULL && get_eq_char(R) != NULL &&
     !remove_obj(ch, L, fReplace) && !remove_obj(ch, R, fReplace)` -- if
@@ -478,12 +457,8 @@ def test_replace_tries_the_right_finger_when_the_left_is_noremove(
 
         out = run(pc, "wear ring")
 
-        assert "can't remove" in out.lower(), (
-            "expected the stock NOREMOVE message for the left ring: %r" % out
-        )
-        assert pc.equipped["left_finger"] == ring_left.instance_id, (
-            "the NOREMOVE left ring must stay put"
-        )
+        assert "can't remove" in out.lower(), "expected the stock NOREMOVE message for the left ring: %r" % out
+        assert pc.equipped["left_finger"] == ring_left.instance_id, "the NOREMOVE left ring must stay put"
         assert pc.equipped["right_finger"] == ring3.instance_id, (
             "the third ring should have replaced the (removable) right ring"
         )
@@ -640,9 +615,7 @@ def test_old_pfile_with_a_duplicate_loads_without_it(booted_world, player_dir, d
         _gone(loaded)
 
 
-def test_old_pfile_with_a_slot_missing_from_inventory_carries_it(
-    booted_world, player_dir, discord
-):
+def test_old_pfile_with_a_slot_missing_from_inventory_carries_it(booted_world, player_dir, discord):
     """The old drop/put/sell-a-worn-item bug saved a slot for an item no
     longer in the inventory. Stock wears only what it carries, so the
     worn item is carried again on load, once, and extract frees it."""
@@ -709,9 +682,7 @@ def test_make_corpse_takes_each_worn_and_carried_item_once(booted_world, discord
         assert discord.drain() == []
     finally:
         _gone(victim)
-        if room.items and instance.items[room.items[0]].item_type in (
-            merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC
-        ):
+        if room.items and instance.items[room.items[0]].item_type in (merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC):
             instance.items[room.items[0]].extract()
 
 
@@ -738,16 +709,17 @@ def test_extracting_a_container_with_no_environment_extracts_its_contents(booted
 
 def _unused_mob_vnum():
     return next(
-        vnum for vnum, tpl in instance.npc_templates.items()
+        vnum
+        for vnum, tpl in instance.npc_templates.items()
         if not instance.instances_by_npc.get(vnum) and not tpl.pShop
     )
 
 
 def _unused_item_vnum(item_type=None):
     return next(
-        vnum for vnum, tpl in instance.item_templates.items()
-        if not instance.instances_by_item.get(vnum)
-        and (item_type is None or tpl.item_type == item_type)
+        vnum
+        for vnum, tpl in instance.item_templates.items()
+        if not instance.instances_by_item.get(vnum) and (item_type is None or tpl.item_type == item_type)
     )
 
 
@@ -787,15 +759,18 @@ def test_p_reset_fills_the_newest_container(booted_world, discord):
         newer.extract()
 
 
-@pytest.mark.parametrize("bits, number, expected", [
-    (0, 10, 9),
-    (1, 10, 10),
-    (2, 10, 10),
-    (3, 10, 11),
-    (0, 1, 1),   # UMAX(1, number)
-    (0, 0, 1),
-    (1, -5, 1),
-])
+@pytest.mark.parametrize(
+    "bits, number, expected",
+    [
+        (0, 10, 9),
+        (1, 10, 10),
+        (2, 10, 10),
+        (3, 10, 11),
+        (0, 1, 1),  # UMAX(1, number)
+        (0, 0, 1),
+        (1, -5, 1),
+    ],
+)
 def test_number_fuzzy_follows_stock_number_bits_2(monkeypatch, bits, number, expected):
     widths = []
 

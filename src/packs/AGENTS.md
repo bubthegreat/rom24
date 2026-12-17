@@ -57,8 +57,8 @@ It must never name another pack (`tests/test_engine_pack_line.py` checks).
   the pack on. Write the test first.
 - Run them: `PYROM_PACKS=<pack> uv run --no-sync pytest
   src/packs/<pack>/tests/in_game --no-cov -p no:cacheprovider`.
-- `make check` must pass: ruff (with a docstring on each public function) and
-  ty read every pack in this folder.
+- `make check` must pass: ruff (the format, and a docstring on each public
+  function) and ty read every pack in this folder. Run `make format` first.
 - Then play it: `uv run --no-sync python tools/play_check.py <pack>` for
   `kbk`; for other packs see `AGENTS.md`, "Proving it".
 

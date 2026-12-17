@@ -44,14 +44,22 @@ def do_buy(ctx: api.CommandCtx) -> None:
         argument, arg = game_utils.read_word(argument)
         pRoomIndexNext = None
         # hack to make new thalos pets work
-        if cast("Room", ch.in_room).vnum == 9621:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
+        if (
+            cast("Room", ch.in_room).vnum == 9621
+        ):  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
             if 9706 in instance.room_templates:
                 pRoomIndexNext = handler_room.get_room_by_vnum(9706)
         else:
-            if cast("Room", ch.in_room).vnum + 1 in instance.room_templates:  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
-                pRoomIndexNext = handler_room.get_room_by_vnum(cast("Room", ch.in_room).vnum + 1)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
+            if (
+                cast("Room", ch.in_room).vnum + 1 in instance.room_templates
+            ):  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
+                pRoomIndexNext = handler_room.get_room_by_vnum(
+                    cast("Room", ch.in_room).vnum + 1
+                )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
         if not pRoomIndexNext:
-            logger.warning("BUG: Do_buy: bad pet shop at vnum %d.", cast("Room", ch.in_room).vnum)  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
+            logger.warning(
+                "BUG: Do_buy: bad pet shop at vnum %d.", cast("Room", ch.in_room).vnum
+            )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
             ch.send("Sorry, you can't buy that here.\n")
             return
         old_environment = ch._environment
@@ -83,7 +91,9 @@ def do_buy(ctx: api.CommandCtx) -> None:
             if ch.is_pc:
                 cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
         ch.deduct_cost(cost)
-        pet = object_creator.create_mobile(instance.npc_templates[cast("Npc", pet).vnum])  # Npc: only a mob holds ACT_PET (tested above; bit I is no plr flag)
+        pet = object_creator.create_mobile(
+            instance.npc_templates[cast("Npc", pet).vnum]
+        )  # Npc: only a mob holds ACT_PET (tested above; bit I is no plr flag)
         pet.act |= ActFlag.PET
         pet.affected_by |= AffectFlag.CHARM
         pet.comm |= CommFlag.NOTELL | CommFlag.NOSHOUT | CommFlag.NOCHANNELS
@@ -122,7 +132,9 @@ def do_buy(ctx: api.CommandCtx) -> None:
             )
             ch.reply = keeper
             return
-        obj = cast("Items", obj)  # shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        obj = cast(
+            "Items", obj
+        )  # shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
         if hooks.refused(ch, "buy", obj) or number > 1 and hooks.refused(ch, "buy many", obj):
             return
         items = [obj]
@@ -132,7 +144,9 @@ def do_buy(ctx: api.CommandCtx) -> None:
             # str_cmp short description); the first other object ends it.
             # The hand-over (2719-2728) takes obj and those twins.
             carrying = list(keeper.inventory)
-            for t_obj_id in carrying[carrying.index(cast("int", obj.instance_id)) + 1 :]:  # obj is in the keeper's inventory (get_obj_keeper walks it), so it has an id
+            for t_obj_id in carrying[
+                carrying.index(cast("int", obj.instance_id)) + 1 :
+            ]:  # obj is in the keeper's inventory (get_obj_keeper walks it), so it has an id
                 if len(items) >= number:
                     break
                 t_obj = instance.items[t_obj_id]
@@ -170,9 +184,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
             ch.reply = keeper
             return
         if obj.level > ch.level:
-            handler_game.act(
-                "$n tells you 'You can't use $p yet'.", keeper, obj, ch, merc.TO_VICT
-            )
+            handler_game.act("$n tells you 'You can't use $p yet'.", keeper, obj, ch, merc.TO_VICT)
             ch.reply = keeper
             return
         if ch.carry_number + number * obj.get_number() > ch.can_carry_n():
@@ -200,9 +212,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
             )
         else:
             handler_game.act("$n buys $p.", ch, obj, None, merc.TO_ROOM)
-            handler_game.act(
-                "You buy $p for %d silver." % cost, ch, obj, None, merc.TO_CHAR
-            )
+            handler_game.act("You buy $p for %d silver." % cost, ch, obj, None, merc.TO_CHAR)
 
         ch.deduct_cost(cost * number)
         keeper.gold += game_utils.c_div(cost * number, 100)
@@ -210,10 +220,7 @@ def do_buy(ctx: api.CommandCtx) -> None:
         if obj.extra_flags & ExtraFlag.INVENTORY:
             # Stock act_obj.c do_buy 2721-2722: unlimited stock is never
             # handed over; each copy is a new object.
-            items = [
-                object_creator.create_item(instance.item_templates[obj.vnum], obj.level)
-                for _ in range(number)
-            ]
+            items = [object_creator.create_item(instance.item_templates[obj.vnum], obj.level) for _ in range(number)]
         for t_obj in items:
             if not obj.extra_flags & ExtraFlag.INVENTORY:
                 keeper.get(t_obj)

@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 
 class Immortal:
     """The immortal part of a character, mixed into Living: trust, wizinvis and incognito levels and wiznet."""
+
     _trust: int
     invis_level: int
     incog_level: int

@@ -17,6 +17,7 @@ with stock:
 - ``do_recite`` only showed the recite messages when a target argument was
   given; stock always shows them.
 """
+
 from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
 
 from rom24 import fight, handler_game, handler_magic, instance, merc, special

@@ -31,6 +31,7 @@ that an earlier step in the very same loop already extracted.
    port's Task 20 model is ``victim.inventory``/``victim.items``, and the
    port's objects expose ``.inventory``, not ``.contents``.
 """
+
 from helpers import _room, make_pc, pin_bits, pin_range, run, spawn_item, spawn_mob
 
 from rom24 import const, fight, handler_ch, handler_magic, instance, merc
@@ -50,10 +51,7 @@ def _empty_room():
     return next(
         room.vnum
         for room in instance.rooms.values()
-        if 3000 <= room.vnum < 3100
-        and not room.people
-        and not room.items
-        and not room.room_flags & RoomFlag.SAFE
+        if 3000 <= room.vnum < 3100 and not room.people and not room.items and not room.room_flags & RoomFlag.SAFE
     )
 
 
@@ -80,9 +78,7 @@ def _give_pet(pc, pet=None):
 # --- 1. room.people loops that can kill/extract mid-loop -------------------
 
 
-def test_check_assist_survives_an_assister_killing_a_pet_owner_mid_loop(
-    booted_world, discord, monkeypatch
-):
+def test_check_assist_survives_an_assister_killing_a_pet_owner_mid_loop(booted_world, discord, monkeypatch):
     """Stock fight.c check_assist: an NPC with ASSIST_ALL can kill the
     character its ally is fighting. If that victim's pet sorts later in the
     room's people snapshot than the assister, the next iteration's
@@ -263,13 +259,9 @@ def test_earthquake_survives_a_pet_owner_dying_mid_loop(booted_world, monkeypatc
         "damage",
         lambda a, v, dam, sn, dtype, show: fight.raw_kill(v) if v is victim else True,
     )
-    monkeypatch.setattr(
-        instance, "characters", {c.instance_id: c for c in (caster, victim, pet)}
-    )
+    monkeypatch.setattr(instance, "characters", {c.instance_id: c for c in (caster, victim, pet)})
     try:
-        const.skill_table["earthquake"].spell_fun(
-            "earthquake", 53, caster, None, merc.TARGET_NONE
-        )
+        const.skill_table["earthquake"].spell_fun("earthquake", 53, caster, None, merc.TARGET_NONE)
 
         assert pet.instance_id not in instance.characters
     finally:
@@ -315,9 +307,7 @@ def test_remove_curse_on_a_character_uncurses_a_carried_item(booted_world, monke
 
     monkeypatch.setattr(handler_magic, "saves_dispel", lambda *a, **k: False)
     try:
-        const.skill_table["remove curse"].spell_fun(
-            "remove curse", 30, caster, target, merc.TARGET_CHAR
-        )
+        const.skill_table["remove curse"].spell_fun("remove curse", 30, caster, target, merc.TARGET_CHAR)
 
         assert not item.extra_flags & ExtraFlag.NO_DROP
     finally:

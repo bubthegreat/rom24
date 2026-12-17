@@ -33,8 +33,12 @@ def speech_prog_enforcer(ctx: Ctx) -> None:
             vnum = room
     if vnum == 0:
         return
-    handler_game.act("A portal of pure gray energy opens on the western wall, and $n steps through.", ch, None, None, merc.TO_ROOM)
-    handler_game.act("A portal of pure gray energy opens on the western wall, and you step through it.", ch, None, None, merc.TO_CHAR)
+    handler_game.act(
+        "A portal of pure gray energy opens on the western wall, and $n steps through.", ch, None, None, merc.TO_ROOM
+    )
+    handler_game.act(
+        "A portal of pure gray energy opens on the western wall, and you step through it.", ch, None, None, merc.TO_CHAR
+    )
     state.move(ch, state.room(vnum))
     handler_game.act("$n appears.", ch, None, None, merc.TO_ROOM)
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)

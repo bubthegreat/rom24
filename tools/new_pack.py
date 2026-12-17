@@ -84,7 +84,9 @@ def copy_stock_globals(folder: pathlib.Path) -> None:
     own = json.loads(helps.read_text(encoding="utf-8"))
     keywords = {row["keyword"] for row in own}
     stock = json.loads((STOCK_GLOBALS / "helps.json").read_text(encoding="utf-8"))
-    helps.write_text(json.dumps(own + [row for row in stock if row["keyword"] not in keywords], indent=1) + "\n", encoding="utf-8")
+    helps.write_text(
+        json.dumps(own + [row for row in stock if row["keyword"] not in keywords], indent=1) + "\n", encoding="utf-8"
+    )
     (folder / "socials.json").write_text((STOCK_GLOBALS / "socials.json").read_text(encoding="utf-8"), encoding="utf-8")
 
 

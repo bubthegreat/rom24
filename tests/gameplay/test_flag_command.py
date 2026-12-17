@@ -12,6 +12,7 @@ Stock reference: flags.c do_flag. Two bugs:
    ``str_prefix(arg3, "resist")`` direction, where the typed word must be
    a PREFIX of the field name. That broke abbreviations like "res"/"imm".
 """
+
 from helpers import make_pc, run, spawn_mob
 
 from rom24 import merc

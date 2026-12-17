@@ -8,6 +8,7 @@ only under PYROM_HARNESS=1 (settings.harness_on). Level 60 (ML),
 POS_DEAD, LOG_NORMAL, shown, ranked after every stock command
 (tools/stock_c/README.md "Harness commands").
 """
+
 from __future__ import annotations
 
 import logging

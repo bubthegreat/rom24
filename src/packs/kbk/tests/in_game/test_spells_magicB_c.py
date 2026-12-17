@@ -115,7 +115,9 @@ def test_harm_never_deals_past_100(players, monkeypatch, no_saves):
     guard.hit = guard.max_hit = 5000
     dealt = []
     fight_lib = __import__("rom24").api.pack_module("kbk/lib/fight.py")
-    monkeypatch.setattr(fight_lib, "damage", lambda ch, victim, dam, dt, dam_type, show=True: dealt.append((dam, dt, dam_type)))
+    monkeypatch.setattr(
+        fight_lib, "damage", lambda ch, victim, dam, dt, dam_type, show=True: dealt.append((dam, dt, dam_type))
+    )
     cast_on("harm", ch, guard)
     assert dealt == [(100, "harm", merc.DAM_HARM)]
     gone(guard)
@@ -131,7 +133,9 @@ def test_haste_takes_slow_off_first(players, said):
     cast_on("haste", ch, ch)
     paf = ch.affected[-1]
     assert (paf.modifier, paf.duration, paf.packs["kbk"].affect_list_msg) == (
-        4, 16, "increases likelihood of attacks and dexterity by 4",
+        4,
+        16,
+        "increases likelihood of attacks and dexterity by 4",
     )
     assert "You feel yourself moving more quickly." in said(ch)
     cast_on("haste", ch, ch)
@@ -211,7 +215,9 @@ def test_lightning_bolt_and_grounding(players, said, monkeypatch, no_saves):
     guard = spawn_mob(CITYGUARD, ch.in_room)
     dealt = []
     fight_lib = __import__("rom24").api.pack_module("kbk/lib/fight.py")
-    monkeypatch.setattr(fight_lib, "damage", lambda ch, victim, dam, dt, dam_type, show=True: dealt.append((dam, dam_type)))
+    monkeypatch.setattr(
+        fight_lib, "damage", lambda ch, victim, dam, dt, dam_type, show=True: dealt.append((dam, dam_type))
+    )
     pin_range(monkeypatch, lambda low, high: high)
     cast_on("lightning bolt", ch, guard)
     assert dealt == [(88, merc.DAM_LIGHTNING)]  # 2 * dam_each[20]; no spellcraft
@@ -226,7 +232,9 @@ def test_magic_missile(players, monkeypatch):
     guard = spawn_mob(CITYGUARD, ch.in_room)
     dealt = []
     fight_lib = __import__("rom24").api.pack_module("kbk/lib/fight.py")
-    monkeypatch.setattr(fight_lib, "damage", lambda ch, victim, dam, dt, dam_type, show=True: dealt.append((dam, dam_type)))
+    monkeypatch.setattr(
+        fight_lib, "damage", lambda ch, victim, dam, dt, dam_type, show=True: dealt.append((dam, dam_type))
+    )
     monkeypatch.setattr(handler_magic, "saves_spell", lambda *a: True)
     pin_range(monkeypatch, lambda low, high: low)
     cast_on("magic missile", ch, guard)
@@ -323,7 +331,6 @@ def test_poison_envenoms_a_weapon_only_by_kbks_object_target(players, said):
 
 def test_the_stock_spells_here_are_kbks():
     names = (
-        "gate|haste|heat metal|identify|infravision|know alignment|locate object|mass healing|mass invis|"
-        "plague|poison"
+        "gate|haste|heat metal|identify|infravision|know alignment|locate object|mass healing|mass invis|plague|poison"
     ).split("|")
     assert all(const.SPELLS.source(name).startswith("kbk/spells/") for name in names)

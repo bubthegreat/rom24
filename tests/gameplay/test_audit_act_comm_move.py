@@ -11,6 +11,7 @@ side's exit) and restores both, so the shared world is left as booted.
 
 Raw output keeps the port's colour escapes: "[[" prints as "[".
 """
+
 import contextlib
 import json
 import os
@@ -314,9 +315,7 @@ def test_die_follower_stops_the_newest_follower_first(discord, booted_world):
         older.master = newer.master = leader.instance_id
         start = len(leader.captured)
         handler_ch.die_follower(leader)
-        assert "".join(leader.captured[start:]) == (
-            "Dienewer stops following you.\nDieolder stops following you.\n"
-        )
+        assert "".join(leader.captured[start:]) == ("Dienewer stops following you.\nDieolder stops following you.\n")
         assert discord.drain() == []
     finally:
         _gone(leader, older, newer)
@@ -350,7 +349,7 @@ def test_group_list_is_newest_first_and_capitalizes_each_name(discord, booted_wo
         out = run(leader, "group")
         lines = out.splitlines()
         assert lines[0] == "Grplister's group:"
-        assert [line[line.index("]]") + 3:][:16].rstrip() for line in lines[1:]] == [
+        assert [line[line.index("]]") + 3 :][:16].rstrip() for line in lines[1:]] == [
             "A fuzzy helper",
             "Grpmember",
             "Grplister",
@@ -492,9 +491,7 @@ def test_open_and_close_a_door_that_leads_nowhere(discord, booted_world, command
         ("pick", "It can't be picked.\n"),
     ],
 )
-def test_a_keyless_door_cannot_be_locked_unlocked_or_picked(
-    monkeypatch, discord, booted_world, command, expected, key
-):
+def test_a_keyless_door_cannot_be_locked_unlocked_or_picked(monkeypatch, discord, booted_world, command, expected, key):
     """act_move.c do_lock (607), do_unlock (715), do_pick (844): an exit
     whose key is below 0 (the area file's -1) can't be locked. The port's
     Exit turned every key <= 0 into None, and `None < 0` raised TypeError.
@@ -668,14 +665,12 @@ def test_enter_a_portal_goes_to_the_room_vnum_in_value3(discord, booted_world):
     """act_enter.c do_enter (111): location = get_room_index(value[3]),
     a room vnum. The port read value[3] as a room instance id. The walk
     line is "You walk through $p and find yourself somewhere else..."
-    (134-135); the port had "else:...". """
+    (134-135); the port had "else:..."."""
     pc = make_pc(name="Enterer", room_vnum=ROOM)
     portal = _portal(_room(ROOM), SQUARE)
     try:
         out = run(pc, "enter gate")
-        assert out.startswith(
-            "You walk through a shimmering gate and find yourself somewhere else...\n"
-        )
+        assert out.startswith("You walk through a shimmering gate and find yourself somewhere else...\n")
         assert pc.in_room is _room(SQUARE)
         assert discord.drain() == []
     finally:
@@ -727,9 +722,7 @@ def test_enter_the_last_charge_fades_for_the_room_left_behind(discord, booted_wo
         out = run(pc, "enter gate")
         assert out.endswith("A shimmering gate fades out of existence.\n")
         for ch, start in ((watcher, start_w), (other, start_o)):
-            assert "".join(ch.captured[start:]).endswith(
-                "A shimmering gate fades out of existence.\n"
-            )
+            assert "".join(ch.captured[start:]).endswith("A shimmering gate fades out of existence.\n")
         assert portal.instance_id not in instance.items
         assert discord.drain() == []
     finally:
@@ -806,9 +799,7 @@ def test_input_brings_an_idle_player_back_from_the_void(new_login, discord):
         assert ch.in_room is _school()
         assert ch.was_in_room is None
         assert ch.timer == 0
-        assert "".join(watcher.captured[start:]) == (
-            "Voidreturner has returned from the void.\n"
-        )
+        assert "".join(watcher.captured[start:]) == ("Voidreturner has returned from the void.\n")
         assert discord.drain() == []
     finally:
         if d.character is not None:

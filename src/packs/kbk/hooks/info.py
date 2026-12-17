@@ -17,9 +17,18 @@ if TYPE_CHECKING:
 LINE = "-" * 79 + "\n"
 # KBK act_info.c do_score 2112-2142: armor, a hundredth of it in 75s, to words.
 ARMOR_WORDS = (
-    (-2, "Hopelessly vulnerable"), (-1, "Defenseless"), (0, "Barely protected"), (1, "Slightly armored"),
-    (3, "Somewhat armored"), (6, "Armored"), (10, "Well-armored"), (15, "Very well-armored"),
-    (21, "Heavily armored"), (28, "Superbly armored"), (36, "Supremely armored"), (45, "Almost invulnerable"),
+    (-2, "Hopelessly vulnerable"),
+    (-1, "Defenseless"),
+    (0, "Barely protected"),
+    (1, "Slightly armored"),
+    (3, "Somewhat armored"),
+    (6, "Armored"),
+    (10, "Well-armored"),
+    (15, "Very well-armored"),
+    (21, "Heavily armored"),
+    (28, "Superbly armored"),
+    (36, "Supremely armored"),
+    (45, "Almost invulnerable"),
 )
 AGE_WORDS = ((20, "young"), (120, "mature"), (220, "middle aged"), (300, "old"), (350, "very old"), (1000, "ancient"))
 
@@ -33,7 +42,12 @@ def armor_words(ac: int) -> str:
 
 def save_words(save: int) -> str:
     """KBK act_info.c do_score 2215-2224."""
-    for most, words in ((-30, "Highly protected"), (-20, "Well protected"), (-10, "Somewhat protected"), (-5, "Barely protected")):
+    for most, words in (
+        (-30, "Highly protected"),
+        (-20, "Well protected"),
+        (-10, "Somewhat protected"),
+        (-5, "Barely protected"),
+    ):
         if save <= most:
             return words
     return "Unprotected"
@@ -78,12 +92,26 @@ def do_score(ctx: api.CommandCtx) -> None:
     if ch.level >= 20:
         send(
             "Str      : %d(%d)       Int      : %d(%d)         Wis      : %d(%d)  \n"
-            % (perm[merc.STAT_STR], stat(merc.STAT_STR), perm[merc.STAT_INT], stat(merc.STAT_INT), perm[merc.STAT_WIS], stat(merc.STAT_WIS))
+            % (
+                perm[merc.STAT_STR],
+                stat(merc.STAT_STR),
+                perm[merc.STAT_INT],
+                stat(merc.STAT_INT),
+                perm[merc.STAT_WIS],
+                stat(merc.STAT_WIS),
+            )
         )
         # KBK shows strength where its charisma would be.
         send(
             "Dex      : %d(%d)       Con      : %d(%d)         Chr      : %d(%d)  \n"
-            % (perm[merc.STAT_DEX], stat(merc.STAT_DEX), perm[merc.STAT_CON], stat(merc.STAT_CON), perm[merc.STAT_STR], stat(merc.STAT_STR))
+            % (
+                perm[merc.STAT_DEX],
+                stat(merc.STAT_DEX),
+                perm[merc.STAT_CON],
+                stat(merc.STAT_CON),
+                perm[merc.STAT_STR],
+                stat(merc.STAT_STR),
+            )
         )
     else:
         send(
@@ -106,8 +134,14 @@ def do_score(ctx: api.CommandCtx) -> None:
         )
     if ch.level >= 25:
         ac = [state_checks.GET_AC(ch, kind) for kind in (merc.AC_PIERCE, merc.AC_BASH, merc.AC_SLASH, merc.AC_EXOTIC)]
-        send("AC pierce : %-4d  %-20s  AC bash   : %-4d  %-20s\n" % (ac[0], armor_words(ac[0]), ac[1], armor_words(ac[1])))
-        send("AC slash  : %-4d  %-20s  AC magic  : %-4d  %-20s\n" % (ac[2], armor_words(ac[2]), ac[3], armor_words(ac[3])))
+        send(
+            "AC pierce : %-4d  %-20s  AC bash   : %-4d  %-20s\n"
+            % (ac[0], armor_words(ac[0]), ac[1], armor_words(ac[1]))
+        )
+        send(
+            "AC slash  : %-4d  %-20s  AC magic  : %-4d  %-20s\n"
+            % (ac[2], armor_words(ac[2]), ac[3], armor_words(ac[3]))
+        )
         save, words = ch.saving_throw, save_words(ch.saving_throw)
         send("vs Spell    : %-3d  %-20s  vs Paralysis: %-3d  %-20s\n" % (save, words, save, words))
         send("vs Breath   : %-3d  %-20s  vs Mental   : %-3d  %-20s\n" % (save, words, save, words))
@@ -119,8 +153,20 @@ def do_score(ctx: api.CommandCtx) -> None:
     send("Trust      : You trust your group and your cabal with questionable spells/supplications.\n")
     send("Follow     : You accept followers.\n")
     thirst, full = ch.condition[merc.COND_THIRST], ch.condition[merc.COND_FULL]
-    send("You are not thirsty.\n" if thirst > 20 else "You are slightly thirsty.\n" if thirst > 10 else "You are very thirsty.\n")
-    send("You are not hungry.\n" if full > 20 else "You are slightly hungry.\n" if full > 10 else "You are very hungry.\n")
+    send(
+        "You are not thirsty.\n"
+        if thirst > 20
+        else "You are slightly thirsty.\n"
+        if thirst > 10
+        else "You are very thirsty.\n"
+    )
+    send(
+        "You are not hungry.\n"
+        if full > 20
+        else "You are slightly hungry.\n"
+        if full > 10
+        else "You are very hungry.\n"
+    )
     send(LINE)
     if ch.comm & CommFlag.SHOW_AFFECTS:
         do_affects(ctx)
@@ -140,7 +186,9 @@ def do_score(ctx: api.CommandCtx) -> None:
         send("All damage received %s by %d%%.%s\n" % ("increased" if more else "decreased", min(shown, 80), capped))
         dealt = held.enhanced_dam_mod
         send("All damage dealt %s by %.0f%%.\n" % ("increased" if dealt - 100 >= 0 else "decreased", abs(dealt - 100)))
-        send("Number of attacks %s by %d.\n" % ("increased" if held.num_attacks >= 0 else "decreased", held.num_attacks))
+        send(
+            "Number of attacks %s by %d.\n" % ("increased" if held.num_attacks >= 0 else "decreased", held.num_attacks)
+        )
         send("Regenerating up to %d hit points at a constant rate.\n" % held.regen_rate)
     if guild == "paladin" and held.dedication == state.DED_TWOHAND:
         send("You have dedicated yourself to the Two-Handed Sword.\n")
@@ -150,7 +198,12 @@ def do_score(ctx: api.CommandCtx) -> None:
         for kind in held.warrior_specs:
             if 0 < kind <= 10:
                 name = state.WEAPON_NAMES[kind]
-                name = {"whip": "whip/flail", "flail": "whip/flail", "staff": "staff/spear", "spear": "staff/spear"}.get(name, name)
+                name = {
+                    "whip": "whip/flail",
+                    "flail": "whip/flail",
+                    "staff": "staff/spear",
+                    "spear": "staff/spear",
+                }.get(name, name)
                 send("You are specialized in %s.\n" % name)
     if held.pause != 0:
         send("Your adrenaline is gushing.\n")
@@ -179,7 +232,9 @@ def do_affects(ctx: api.CommandCtx) -> None:
         else:
             name = held.name or str(paf.type)
             kind = {
-                state.AFT_SKILL: "Skill: %-20s", state.AFT_POWER: "Power: %-20s", state.AFT_MALADY: "Malady: %-19s",
+                state.AFT_SKILL: "Skill: %-20s",
+                state.AFT_POWER: "Power: %-20s",
+                state.AFT_MALADY: "Malady: %-19s",
                 state.AFT_COMMUNE: "Commune: %-18s",
             }.get(held.aftype, "Spell: %-20s")
             ch.send(kind % name)
@@ -188,7 +243,8 @@ def do_affects(ctx: api.CommandCtx) -> None:
                 ch.send(": %s " % held.affect_list_msg)
             elif paf.where in (merc.TO_IMMUNE, merc.TO_RESIST, merc.TO_VULN):
                 grants = {
-                    merc.TO_IMMUNE: "grants immunity to", merc.TO_RESIST: "grants resistance to",
+                    merc.TO_IMMUNE: "grants immunity to",
+                    merc.TO_RESIST: "grants resistance to",
                 }.get(paf.where, "induces a vulnerability to")
                 ch.send(": %s %s attacks " % (grants, text(ImmFlag(paf.bitvector))))
             else:

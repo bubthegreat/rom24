@@ -132,14 +132,22 @@ def spell_electric_storm(ctx: api.SpellCtx) -> None:
     if game_utils.number_percent() > state.learned(ch, sn):
         ch.send("You call to the storm but it does not heed your summons.\n")
         state_checks.WAIT_STATE(ch, merc.PULSE_TICK // 2)
-    ch.affect_add(handler.init_affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="unable to summon an electrical storm"))
+    ch.affect_add(
+        handler.init_affect(sn, ch.level, 48, aftype=state.AFT_SPELL, msg="unable to summon an electrical storm")
+    )
     raffects.affect_to_room(
         ch.in_room,
-        raffects.new_affect(sn, ch.level, level // 10, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_ELECTRIC_STORM),
+        raffects.new_affect(
+            sn, ch.level, level // 10, aftype=state.AFT_SPELL, bitvector=raffects.AFF_ROOM_ELECTRIC_STORM
+        ),
     )
     ch.send("The storm heads your summons as a massive electric storm begins to brew overhead!\n")
     handler_game.act(
-        "$n raises their arms to the sky and a massive storm cloud begins to form overhead.", ch, None, None, merc.TO_ROOM
+        "$n raises their arms to the sky and a massive storm cloud begins to form overhead.",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
     )
     state_checks.WAIT_STATE(ch, merc.PULSE_TICK)
 
@@ -173,4 +181,6 @@ def spell_globe_of_darkness(ctx: api.SpellCtx) -> None:
     )
     ch.send("You utter a word of drow power and darkness enshrouds the room!\n")
     raffects.affect_to_room(ch.in_room, raffects.new_affect(sn, level, 6, aftype=state.AFT_SPELL))
-    ch.affect_add(handler.init_affect(sn, level, 24, aftype=state.AFT_SPELL, msg="unable to call another globe of darkness"))
+    ch.affect_add(
+        handler.init_affect(sn, level, 24, aftype=state.AFT_SPELL, msg="unable to call another globe of darkness")
+    )

@@ -26,7 +26,9 @@ def spell_acid_blast(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(level, 12))
     if handler_magic.saves_spell(level, victim, merc.DAM_ACID):
         dam = game_utils.c_div(dam, 2)

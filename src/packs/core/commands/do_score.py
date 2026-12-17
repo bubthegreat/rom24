@@ -26,7 +26,9 @@ def do_score(ctx: api.CommandCtx) -> None:
             # they are. A switched immortal's ch is the mob, whose name
             # `string` can set.
             terminal.as_typed(ch.name),
-            "" if ch.is_npc() else terminal.as_typed(cast("Pc", ch).title),  # Pc: is_npc() on the line (see Living.is_npc)
+            ""
+            if ch.is_npc()
+            else terminal.as_typed(cast("Pc", ch).title),  # Pc: is_npc() on the line (see Living.is_npc)
             ch.level,
             hooks.age_of(ch),
             game_utils.c_div(played + (merc.current_time - logon), 3600),
@@ -77,10 +79,7 @@ def do_score(ctx: api.CommandCtx) -> None:
         )
     )
 
-    ch.send(
-        "You have scored %d exp, and have %ld gold and %ld silver coins.\n"
-        % (ch.exp, ch.gold, ch.silver)
-    )
+    ch.send("You have scored %d exp, and have %ld gold and %ld silver coins.\n" % (ch.exp, ch.gold, ch.silver))
     # RT shows exp to level
     if not ch.is_npc() and ch.level < merc.LEVEL_HERO:
         ch.send(
@@ -88,11 +87,17 @@ def do_score(ctx: api.CommandCtx) -> None:
             % (hooks.exp_for_level(cast("Pc", ch), ch.level + 1) - ch.exp)  # Pc: not is_npc() above (see Living.is_npc)
         )
     ch.send("Wimpy set to %d hit points.\n" % ch.wimpy)
-    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_DRUNK] > 10:  # Pc: is_npc() on the line (see Living.is_npc)
+    if (
+        not ch.is_npc() and cast("Pc", ch).condition[merc.COND_DRUNK] > 10
+    ):  # Pc: is_npc() on the line (see Living.is_npc)
         ch.send("You are drunk.\n")
-    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_THIRST] == 0:  # Pc: is_npc() on the line (see Living.is_npc)
+    if (
+        not ch.is_npc() and cast("Pc", ch).condition[merc.COND_THIRST] == 0
+    ):  # Pc: is_npc() on the line (see Living.is_npc)
         ch.send("You are thirsty.\n")
-    if not ch.is_npc() and cast("Pc", ch).condition[merc.COND_HUNGER] == 0:  # Pc: is_npc() on the line (see Living.is_npc)
+    if (
+        not ch.is_npc() and cast("Pc", ch).condition[merc.COND_HUNGER] == 0
+    ):  # Pc: is_npc() on the line (see Living.is_npc)
         ch.send("You are hungry.\n")
 
     if ch.position == merc.POS_DEAD:
@@ -178,10 +183,7 @@ def do_score(ctx: api.CommandCtx) -> None:
         ch.send("\n")
 
     if ch.level >= 15:
-        ch.send(
-            "Hitroll: %d  Damroll: %d.\n"
-            % (state_checks.GET_HITROLL(ch), state_checks.GET_DAMROLL(ch))
-        )
+        ch.send("Hitroll: %d  Damroll: %d.\n" % (state_checks.GET_HITROLL(ch), state_checks.GET_DAMROLL(ch)))
     if ch.level >= 10:
         ch.send("Alignment: %d.  " % ch.alignment)
     ch.send("You are ")

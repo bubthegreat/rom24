@@ -42,7 +42,9 @@ def do_prompt(ctx: api.CommandCtx) -> None:
         # UNLESS buf already ends in "%c". This was backwards.
         if not buf.lower().endswith("%c"):
             buf += " "
-    cast("Pc | Npc", ch).prompt = buf  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
+    cast(
+        "Pc | Npc", ch
+    ).prompt = buf  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
     # Stock act_info.c 896 shows the prompt as typed.
     ch.send("Prompt set to %s\n" % terminal.as_typed(cast("Pc | Npc", ch).prompt))  # Pc | Npc: as above
     return

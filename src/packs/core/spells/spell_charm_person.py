@@ -29,7 +29,9 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if fight.is_safe(ch, victim):
         return
 
@@ -65,6 +67,4 @@ def spell_charm_person(ctx: api.SpellCtx) -> None:
     ctx.put_affect(victim, af)
     handler_game.act("Isn't $n just so nice?", ch, None, victim, merc.TO_VICT)
     if ch is not victim:
-        handler_game.act(
-            "$N looks at you with adoring eyes.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("$N looks at you with adoring eyes.", ch, None, victim, merc.TO_CHAR)

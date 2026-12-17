@@ -14,6 +14,7 @@ room 3008 holds only characters the test made. summon is the one spell
 here that reaches across the world (get_char_world), so its targets are
 limited to ones that cannot name a boot mob.
 """
+
 import pytest
 from helpers import _room, make_pc, spawn_item, spawn_mob
 
@@ -25,17 +26,49 @@ SWORD = merc.OBJ_VNUM_SCHOOL_SWORD
 VEST = merc.OBJ_VNUM_SCHOOL_VEST
 
 SPELLS = [
-    "magic missile", "mass healing", "mass invis", "pass door", "plague",
-    "poison", "protection evil", "protection good", "ray of truth",
-    "recharge", "refresh", "remove curse", "sanctuary", "shield",
-    "shocking grasp", "sleep", "slow", "stone skin", "summon", "teleport",
-    "ventriloquate", "weaken", "word of recall", "acid breath",
-    "fire breath", "frost breath", "gas breath", "lightning breath",
-    "general purpose", "high explosive",
+    "magic missile",
+    "mass healing",
+    "mass invis",
+    "pass door",
+    "plague",
+    "poison",
+    "protection evil",
+    "protection good",
+    "ray of truth",
+    "recharge",
+    "refresh",
+    "remove curse",
+    "sanctuary",
+    "shield",
+    "shocking grasp",
+    "sleep",
+    "slow",
+    "stone skin",
+    "summon",
+    "teleport",
+    "ventriloquate",
+    "weaken",
+    "word of recall",
+    "acid breath",
+    "fire breath",
+    "frost breath",
+    "gas breath",
+    "lightning breath",
+    "general purpose",
+    "high explosive",
 ]
 ARGS = [
-    "", "x", "nosuchthing", "0", "-1", "99999", "all", "all.x", "2.x",
-    "'a b'", "a" * 300,
+    "",
+    "x",
+    "nosuchthing",
+    "0",
+    "-1",
+    "99999",
+    "all",
+    "all.x",
+    "2.x",
+    "'a b'",
+    "a" * 300,
 ]
 
 
@@ -63,8 +96,7 @@ def _world():
     """{id: room id} for every character alive now (the boot mobs, and
     anything earlier tests left)."""
     return {
-        cid: (ch.in_room.instance_id if ch.in_room is not None else None)
-        for cid, ch in instance.characters.items()
+        cid: (ch.in_room.instance_id if ch.in_room is not None else None) for cid, ch in instance.characters.items()
     }
 
 
@@ -75,11 +107,7 @@ def _world_changes(before):
         cid
         for cid, room_id in before.items()
         if cid not in instance.characters
-        or (
-            instance.characters[cid].in_room.instance_id
-            if instance.characters[cid].in_room is not None
-            else None
-        )
+        or (instance.characters[cid].in_room.instance_id if instance.characters[cid].in_room is not None else None)
         != room_id
     )
     strangers = sorted(cid for cid in _room(ROOM).people if cid in before)
@@ -172,8 +200,16 @@ def test_cast_spell_survives_every_target(discord, booted_world, spell, level):
     mob = None
     try:
         targets = [
-            "", "nosuchthing", "self", name.lower(), "sword", "vest",
-            "fuzzscroll", "fuzzwand", "fuzzstaff", "guard",
+            "",
+            "nosuchthing",
+            "self",
+            name.lower(),
+            "sword",
+            "vest",
+            "fuzzscroll",
+            "fuzzwand",
+            "fuzzstaff",
+            "guard",
         ]
         targets += ARGS
         if spell == "summon":
@@ -231,11 +267,11 @@ def test_obj_cast_spell_survives_every_caster(discord, booted_world, spell):
                 mob = spawn_mob(CITYGUARD, room, level=1)
                 mob.hit = mob.max_hit = 1
                 sword = next(
-                    instance.items[i] for i in pc.inventory
-                    if i in instance.items and "sword" in instance.items[i].name
+                    instance.items[i] for i in pc.inventory if i in instance.items and "sword" in instance.items[i].name
                 )
                 wand = next(
-                    instance.items[i] for i in pc.inventory
+                    instance.items[i]
+                    for i in pc.inventory
                     if i in instance.items and instance.items[i].name == "fuzzwand"
                 )
                 for victim, obj in ((None, None), (pc, None), (mob, None), (None, sword), (None, wand)):

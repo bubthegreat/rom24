@@ -13,7 +13,31 @@ from tools.difftest.scenarios import _census
 if TYPE_CHECKING:
     from tools.difftest.scenario import Session
 
-AREAS = ['hood.are', 'limbo.are', 'mahntor.are', 'marsh.are', 'mega1.are', 'midennir.are', 'mirror.are', 'mobfact.are', 'moria.are', 'newthalos.are', 'nirvana.are', 'ofcol.are', 'olympus.are', 'pyramid.are', 'quifael.are', 'sewer.are', 'redferne.are', 'school.are', 'smurf.are', 'tohell.are', 'trollden.are', 'valley.are', 'wyvern.are']
+AREAS = [
+    "hood.are",
+    "limbo.are",
+    "mahntor.are",
+    "marsh.are",
+    "mega1.are",
+    "midennir.are",
+    "mirror.are",
+    "mobfact.are",
+    "moria.are",
+    "newthalos.are",
+    "nirvana.are",
+    "ofcol.are",
+    "olympus.are",
+    "pyramid.are",
+    "quifael.are",
+    "sewer.are",
+    "redferne.are",
+    "school.are",
+    "smurf.are",
+    "tohell.are",
+    "trollden.are",
+    "valley.are",
+    "wyvern.are",
+]
 
 
 def steps(s: Session) -> None:

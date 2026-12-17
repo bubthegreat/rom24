@@ -1,5 +1,6 @@
 """Fixes from a review of the engine's extension points: each one keeps stock
 play as it was and makes a pack's answer behave as its docstring says."""
+
 import os
 import sys
 
@@ -42,8 +43,10 @@ def test_contents_counted_per_container_keeps_carry_number_true(pack):
     get_number(backpack) stops at the backpack, so a sword put in the pouch
     inside it must not be charged to the carrier: dropping the backpack
     would leave the 1 behind."""
-    pack("a/one.py", "@api.hook(api.hooks.contents_counted)\ndef counted(container):\n"
-                     "    return container.vnum != %d\n" % BACKPACK)
+    pack(
+        "a/one.py",
+        "@api.hook(api.hooks.contents_counted)\ndef counted(container):\n    return container.vnum != %d\n" % BACKPACK,
+    )
     pc = make_pc(name="Bagdrift", room_vnum=ROOM)
     bag, pouch, sword = spawn_item(BACKPACK, pc), spawn_item(POUCH, pc), spawn_item(SWORD, pc)
     try:
@@ -79,8 +82,9 @@ def test_reload_renews_the_sections_of_a_rooms_affects(booted_world):
 
 
 def test_a_pack_is_asked_whether_a_holylight_viewer_sees_an_object(pack):
-    told = pack("a/one.py", "@api.hook(api.hooks.sees_object)\ndef sees(ch, item):\n"
-                            "    told.append(item)\n    return False\n")
+    told = pack(
+        "a/one.py", "@api.hook(api.hooks.sees_object)\ndef sees(ch, item):\n    told.append(item)\n    return False\n"
+    )
     pc = make_pc(name="Holysees", room_vnum=ROOM, level=merc.MAX_LEVEL)
     pc.act |= PlrFlag.HOLYLIGHT
     sword = spawn_item(SWORD, pc)
@@ -153,8 +157,11 @@ def test_raw_kill_takes_cry_and_killer_by_name():
 
 
 def test_a_room_affect_join_asks_the_join_rule(pack, booted_world):
-    told = pack("a/one.py", "@api.hook(api.hooks.joined_duration)\ndef join(old, new, holder):\n"
-                            "    told.append(holder)\n    return old.duration\n")
+    told = pack(
+        "a/one.py",
+        "@api.hook(api.hooks.joined_duration)\ndef join(old, new, holder):\n"
+        "    told.append(holder)\n    return old.duration\n",
+    )
     room = _room(merc.ROOM_VNUM_TEMPLE)
     try:
         room.affect_join(handler_game.AFFECT_DATA(type="zzfog", duration=5))
@@ -175,7 +182,9 @@ def test_stock_room_join_adds_the_durations(booted_world):
 
 
 def test_an_affect_the_room_lacks_does_not_end(pack, booted_world):
-    told = pack("a/one.py", "@api.hook(api.hooks.room_affect_ended)\ndef ended(room, paf):\n    told.append(paf.type)\n")
+    told = pack(
+        "a/one.py", "@api.hook(api.hooks.room_affect_ended)\ndef ended(room, paf):\n    told.append(paf.type)\n"
+    )
     room = _room(merc.ROOM_VNUM_TEMPLE)
     room.affect_add(handler_game.AFFECT_DATA(type="zzfog", duration=5))
     try:
@@ -195,8 +204,9 @@ def test_an_affect_the_room_lacks_does_not_end(pack, booted_world):
 def test_no_assist_after_a_fight_prog_ends_the_fight(booted_world, monkeypatch):
     ch = make_pc(name="Fightend", level=20)
     mob = spawn_mob(CITYGUARD, ch.in_room, level=1)
-    monkeypatch.setitem(prog_triggers.PROGS.table, ("fight", CITYGUARD),
-                        [(None, lambda ctx: fight.stop_fighting(ctx.mob, False))])
+    monkeypatch.setitem(
+        prog_triggers.PROGS.table, ("fight", CITYGUARD), [(None, lambda ctx: fight.stop_fighting(ctx.mob, False))]
+    )
     monkeypatch.setattr(fight, "multi_hit", lambda ch, victim, dt: None)
     assisted = []
     monkeypatch.setattr(fight, "check_assist", lambda ch, victim: assisted.append((ch, victim)))

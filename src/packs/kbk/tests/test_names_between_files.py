@@ -77,7 +77,10 @@ def missing(trees: dict[str, ast.Module]) -> tuple[list[str], int]:
     names = {file: _names(tree) for file, tree in trees.items()}
     accessors = {file: _accessors(tree) for file, tree in trees.items()}
     functions = {
-        (file, node.name): node for file, tree in trees.items() for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)
+        (file, node.name): node
+        for file, tree in trees.items()
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef)
     }
     given: dict[tuple[str, str], Env] = {key: {} for key in functions}
     changed = True
@@ -98,7 +101,10 @@ def missing(trees: dict[str, ast.Module]) -> tuple[list[str], int]:
                     if key not in functions:
                         continue
                     parameters = [one.arg for one in functions[key].args.args + functions[key].args.kwonlyargs]
-                    passed = [*zip(parameters, node.args, strict=False), *((one.arg, one.value) for one in node.keywords if one.arg)]
+                    passed = [
+                        *zip(parameters, node.args, strict=False),
+                        *((one.arg, one.value) for one in node.keywords if one.arg),
+                    ]
                     for parameter, value in passed:
                         held = given[key].setdefault(parameter, set())
                         files = _target(value, env, accessors[file]) - held

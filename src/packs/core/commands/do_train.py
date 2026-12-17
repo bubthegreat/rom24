@@ -34,7 +34,9 @@ def do_train(ctx: api.CommandCtx) -> None:
         ch.send("You can't do that here.\n")
         return
     if not argument:
-        ch.send("You have %d training sessions.\n" % cast("Pc", ch).train)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        ch.send(
+            "You have %d training sessions.\n" % cast("Pc", ch).train
+        )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         argument = "foo"
     # Stock compares the stat name with str_cmp, which ignores case.
     argument = argument.lower()
@@ -106,9 +108,7 @@ def do_train(ctx: api.CommandCtx) -> None:
         ch.send(" hp mana.\n")
         return
     if ch.perm_stat[stat] >= ch.get_max_train(stat):
-        handler_game.act(
-            "Your $T is already at maximum.", ch, None, pOutput, merc.TO_CHAR
-        )
+        handler_game.act("Your $T is already at maximum.", ch, None, pOutput, merc.TO_CHAR)
         return
     if cost > cast("Pc", ch).train:  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
         ch.send("You don't have enough training sessions.\n")

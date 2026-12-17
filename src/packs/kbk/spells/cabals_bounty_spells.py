@@ -11,7 +11,6 @@ from rom24 import api, fight, game_utils, handler_ch, handler_game, handler_magi
 from rom24.flags import AffectFlag
 
 if TYPE_CHECKING:
-
     from rom24.handler_room import Room
     from rom24.living import Living
 
@@ -22,7 +21,9 @@ MOB_VNUM_ASSASSIN_MERCENARY, MOB_VNUM_SHAMAN_MERCENARY = 8807, 8808
 
 def _ranks() -> tuple[int, ...]:
     """bounty_table's credits_required (hooks/cabals_bounty.py)."""
-    return tuple(cast("int", rank.credits_required) for rank in api.pack_module("kbk/hooks/cabals_bounty.py").BOUNTY_TABLE)
+    return tuple(
+        cast("int", rank.credits_required) for rank in api.pack_module("kbk/hooks/cabals_bounty.py").BOUNTY_TABLE
+    )
 
 
 @api.spell(
@@ -105,9 +106,7 @@ def spell_hire_mercenary(ctx: api.SpellCtx) -> None:
     hired.affected_by |= AffectFlag.CHARM
     state.do(hired, "gtell", "Reporting for duty.")
     ch.affect_add(
-        handler.init_affect(
-            ctx.sn, level, 50, aftype=state.AFT_POWER, msg="unable to hire another mercenary"
-        )
+        handler.init_affect(ctx.sn, level, 50, aftype=state.AFT_POWER, msg="unable to hire another mercenary")
     )
 
 
@@ -141,7 +140,9 @@ def spell_hunters_strength(ctx: api.SpellCtx) -> None:
     )
     damroll = 10 + cast("int", state.char(ch).bounty_credits) // 40
     ch.affect_add(
-        handler.init_affect(ctx.sn, level, duration, location=merc.APPLY_DAMROLL, modifier=damroll, aftype=state.AFT_POWER)
+        handler.init_affect(
+            ctx.sn, level, duration, location=merc.APPLY_DAMROLL, modifier=damroll, aftype=state.AFT_POWER
+        )
     )
     ch.send("You feel your body surge with the newfound strength of a hunter seeking his prey!\n")
     handler_game.act("$n seems to move with a newfound strength and agility.", ch, None, None, merc.TO_ROOM)
@@ -172,9 +173,13 @@ def spell_web(ctx: api.SpellCtx) -> None:
         return
     if fight.is_safe(ch, victim):
         return
-    if handler_magic.saves_spell(level + 5, victim, merc.DAM_OTHER) or game_utils.number_range(20, 35) < victim.stat(merc.STAT_DEX):
+    if handler_magic.saves_spell(level + 5, victim, merc.DAM_OTHER) or game_utils.number_range(20, 35) < victim.stat(
+        merc.STAT_DEX
+    ):
         handler_game.act("$n tries to entangle you in a sticky web, but you avoid it.", ch, None, victim, merc.TO_VICT)
-        handler_game.act("$n tries to entangle $N in a sticky web, but $E avoids it.", ch, None, victim, merc.TO_NOTVICT)
+        handler_game.act(
+            "$n tries to entangle $N in a sticky web, but $E avoids it.", ch, None, victim, merc.TO_NOTVICT
+        )
         handler_game.act("You try to entangle $N, but $E avoids it.", ch, None, victim, merc.TO_CHAR)
         return
     handler_game.act("$n releases a sticky web at you, impeding your mobility!", ch, None, victim, merc.TO_VICT)

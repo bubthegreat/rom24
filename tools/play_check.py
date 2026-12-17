@@ -146,7 +146,9 @@ class Server:
         """Fail with PlayError if the log has a problem line or the server process has died."""
         problems = self.log_problems()
         if problems:
-            raise PlayError("%s: the server log has %d problem(s):\n%s" % (self.name, len(problems), "\n".join(problems[:5])))
+            raise PlayError(
+                "%s: the server log has %d problem(s):\n%s" % (self.name, len(problems), "\n".join(problems[:5]))
+            )
         if self.proc.poll() is not None:
             raise PlayError("%s: the server died (code %s):\n%s" % (self.name, self.proc.returncode, self.log_tail()))
 
@@ -212,7 +214,9 @@ class Player:
     def fail(self, why: str) -> PlayError:
         """Make a PlayError that names the server and player and shows the last 2500 characters this player saw."""
         tail = self.text[-2500:]
-        return PlayError("%s/%s: %s\n--- what %s saw last ---\n%s" % (self.server.name, self.label, why, self.label, tail))
+        return PlayError(
+            "%s/%s: %s\n--- what %s saw last ---\n%s" % (self.server.name, self.label, why, self.label, tail)
+        )
 
     def wait_for(self, pattern: str, timeout: float = 15.0, what: str = "") -> re.Match[str]:
         """Read until ``pattern`` is in the reply. A "Hit Return" prompt that
@@ -433,7 +437,10 @@ def hunt_the_enforcer(a: Player, deadline: float, start: int) -> int:
             if not ENFORCER.search(a.reply):
                 continue
             for _ in range(5):
-                a.cmd("cast iceball", expect=r"You conjure a shattering iceball into the room!|You lost your concentration")
+                a.cmd(
+                    "cast iceball",
+                    expect=r"You conjure a shattering iceball into the room!|You lost your concentration",
+                )
                 if "iceball into the room" in a.reply:
                     return vnum
             raise a.fail("five casts of iceball, and none came off")
@@ -621,7 +628,10 @@ def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
         a.cmd("practice", expect=r"You have \d+ practice sessions left")
         for skill in ("lunge", "iceball"):
             for _ in range(10):
-                a.cmd("practice " + skill, expect=r"You practice %s|You are now learned at %s|You are already learned" % (skill, skill))
+                a.cmd(
+                    "practice " + skill,
+                    expect=r"You practice %s|You are now learned at %s|You are already learned" % (skill, skill),
+                )
                 if re.search(r"You are now learned|You are already learned", a.reply):
                     break
         walk(a, "west:The Room of Passage,west:Training Room")

@@ -76,7 +76,9 @@ def do_sset(ctx: api.CommandCtx) -> None:
         for sn in const.skill_table.keys():
             cast("Pc", victim).learned[sn] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     else:
-        cast("Pc", victim).learned[cast("skill_type", sn).name] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc); skill_type: the `not fAll and not sn` test above returned on a None sn
+        cast("Pc", victim).learned[cast("skill_type", sn).name] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc); skill_type: the `not fAll and not sn` test above returned on a None sn
+        )
     # Stock returns with no message.
 
 

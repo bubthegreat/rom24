@@ -23,13 +23,18 @@ def do_bamfout(ctx: api.CommandCtx) -> None:
         argument = game_utils.smash_tilde(argument)
         # Stock act_wiz.c 476 and 490 show the text as typed.
         if not argument:
-            ch.send("Your poofout is %s\n" % terminal.as_typed(cast("Pc", ch).bamfout))  # Pc: the not is_npc() test above (see Living.is_npc)
+            ch.send(
+                "Your poofout is %s\n" % terminal.as_typed(cast("Pc", ch).bamfout)
+            )  # Pc: the not is_npc() test above (see Living.is_npc)
             return
         if ch.name not in argument:
             ch.send("You must include your name.\n")
             return
         cast("Pc", ch).bamfout = argument  # Pc: the not is_npc() test above (see Living.is_npc)
-        ch.send("Your poofout is now %s\n" % terminal.as_typed(cast("Pc", ch).bamfout))  # Pc: the not is_npc() test above (see Living.is_npc)
+        ch.send(
+            "Your poofout is now %s\n" % terminal.as_typed(cast("Pc", ch).bamfout)
+        )  # Pc: the not is_npc() test above (see Living.is_npc)
     return
+
 
 api.register("poofout", do_bamfout, pos=merc.POS_DEAD, level=merc.L8, log=merc.LOG_NORMAL, show=1)

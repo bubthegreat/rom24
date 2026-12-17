@@ -16,6 +16,7 @@ against — engine internals can change behind it.
 - ``api.pack_module("mypack/lib/helpers.py")``: a pack's shared code, the module of
   another of its files, as it is now (see pack_module).
 """
+
 from __future__ import annotations
 
 # typing.cast, not a bare cast: BaseCtx.cast (a spell) is a ctx method.
@@ -337,7 +338,9 @@ class BaseCtx:
         if sk and getattr(sk, "spell_fun", None):
             # A truthy spell_fun is a spell: None is spell_null, SPELL_FUN_NULL
             # is falsy, and read_tables never builds a skill with the "NULL" text.
-            typing.cast("SpellFun", sk.spell_fun)(spell_name, self.ch.level, self.ch, target or self.ch, merc.TARGET_CHAR)
+            typing.cast("SpellFun", sk.spell_fun)(
+                spell_name, self.ch.level, self.ch, target or self.ch, merc.TARGET_CHAR
+            )
 
     # --- timing ---
     def wait(self, beats: int, what: str = "") -> None:
@@ -367,6 +370,7 @@ class BaseCtx:
 class CommandCtx(BaseCtx):
     """The ctx of a command: ``ch`` is who types it, and ``arg`` is what they typed after the command's name.
     Read it with ``word()`` or ``rest``."""
+
     arg: str  # the argument not read yet
 
     def __init__(self, ch: Living, argument: str | None) -> None:
@@ -388,6 +392,7 @@ class CommandCtx(BaseCtx):
 class SpellCtx(BaseCtx):
     """The ctx of a spell: ``sn`` the spell, ``level`` the casting level, ``ch`` the caster, and ``target`` what it
     was cast at (see ``target_type``)."""
+
     sn: str  # the spell's name (a skill_table key)
     level: int  # the casting level
     # What do_cast / obj_cast_spell found (stock's vo): a character for
@@ -438,6 +443,7 @@ def _command_shim(func: CommandFunc) -> DoFun:
     """One ctx shim per command func (shared across all its registered names)."""
     shim = typing.cast("DoFun | None", getattr(func, "_ctx_shim", None))  # only this function sets _ctx_shim, to a shim
     if shim is None:
+
         def shim(ch: Living, argument: str) -> None:
             func(CommandCtx(ch, argument))
 
@@ -622,7 +628,9 @@ def special(name: str, *, override: bool = False) -> Callable[[_SpecialF], _Spec
     return deco
 
 
-def _row_class[R: Row](kind: Kind[str, type[R]], name: str, base: type[R], override: bool) -> Callable[[type[R]], type[R]]:
+def _row_class[R: Row](
+    kind: Kind[str, type[R]], name: str, base: type[R], override: bool
+) -> Callable[[type[R]], type[R]]:
     def deco(cls: type[R]) -> type[R]:
         if not (isinstance(cls, type) and issubclass(cls, base)):
             raise TypeError("a %s needs a subclass of api.%s, not %r" % (kind.name, base.__name__, cls))

@@ -3,6 +3,7 @@
 Loads real ``packs/core`` data plus a tiny throwaway addon pack into a fresh
 race table (never the global ``const.race_table``) so the session stays clean.
 """
+
 import json
 import os
 import shutil
@@ -159,5 +160,7 @@ def test_a_skill_row_cannot_hide_a_spell(booted_world, tmp_path, monkeypatch):
     locs = _assemble_root(tmp_path, "zzskill", {})
     with open(os.path.join(locs[1], "skill_table.json"), "w") as fp:
         json.dump({"fireball": {**kick, "name": "fireball"}}, fp)
-    with pytest.raises(ValueError, match="row 'fireball': core/spells/spell_fireball.py registers a spell of that name"):
+    with pytest.raises(
+        ValueError, match="row 'fireball': core/spells/spell_fireball.py registers a spell of that name"
+    ):
         rt.read_tables(locs=locs)

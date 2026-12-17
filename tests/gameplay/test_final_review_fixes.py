@@ -10,6 +10,7 @@ obj->in_room->people, the room's first occupant); magic.c
 spell_enchant_weapon / spell_enchant_armor (disenchant clears extra_flags
 only; ITEM_TAKE and ITEM_NO_SAC are wear flags).
 """
+
 import logging
 import os
 
@@ -27,9 +28,7 @@ SCROLL = 1362  # an old scroll: level 0, not burn-proof
 # --- C1: an expiring affect on a worn item --------------------------------------
 
 
-def test_expiring_affect_on_a_worn_item_leaves_item_and_wearer(
-    booted_world, monkeypatch, discord
-):
+def test_expiring_affect_on_a_worn_item_leaves_item_and_wearer(booted_world, monkeypatch, discord):
     """Stock affect_remove_obj takes a worn object's affect off its carrier.
 
     The port indexed instance.characters with the wearer object itself, so
@@ -138,9 +137,7 @@ def _burn_everything(monkeypatch):
     pin_range(monkeypatch, lambda a, b: max(a, 1))
 
 
-def test_fire_on_a_floor_scroll_burns_it_in_an_occupied_room(
-    booted_world, monkeypatch, discord
-):
+def test_fire_on_a_floor_scroll_burns_it_in_an_occupied_room(booted_world, monkeypatch, discord):
     """Stock acts to obj->in_room->people; the port passed the id tuple as ch."""
     pc = make_pc(name="Finalwatcher", level=30, room_vnum=3001)
     scroll = spawn_item(SCROLL, pc.in_room)
@@ -156,9 +153,7 @@ def test_fire_on_a_floor_scroll_burns_it_in_an_occupied_room(
         pc.extract(True)
 
 
-def test_dragon_fire_breath_over_a_floor_scroll_damages_the_player(
-    booted_world, monkeypatch, discord
-):
+def test_dragon_fire_breath_over_a_floor_scroll_damages_the_player(booted_world, monkeypatch, discord):
     room = _room(3001)
     dragon = spawn_mob(3068, room, level=60)
     dragon.position = merc.POS_FIGHTING
@@ -170,9 +165,7 @@ def test_dragon_fire_breath_over_a_floor_scroll_damages_the_player(
     scroll = spawn_item(SCROLL, room)
     _burn_everything(monkeypatch)
     try:
-        const.skill_table["fire breath"].spell_fun(
-            "fire breath", dragon.level, dragon, pc, merc.TARGET_CHAR
-        )
+        const.skill_table["fire breath"].spell_fun("fire breath", dragon.level, dragon, pc, merc.TARGET_CHAR)
 
         assert discord.drain() == []
         assert pc.hit < 300
@@ -187,9 +180,7 @@ def test_dragon_fire_breath_over_a_floor_scroll_damages_the_player(
 
 
 @pytest.mark.parametrize("spell, vnum", [("enchant weapon", SWORD), ("enchant armor", VEST)])
-def test_disenchant_clears_extra_flags_but_keeps_take_and_no_sac(
-    booted_world, monkeypatch, discord, spell, vnum
-):
+def test_disenchant_clears_extra_flags_but_keeps_take_and_no_sac(booted_world, monkeypatch, discord, spell, vnum):
     """Stock clears obj->extra_flags; the port's take/no_sac are stock wear flags."""
     keyword = "finaldis%d" % vnum
     pc = make_pc(name="Finaldis%d" % vnum, level=10, room_vnum=3001)

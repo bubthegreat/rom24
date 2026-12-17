@@ -171,7 +171,11 @@ def test_the_libram_finds_a_spell_by_its_start(players, monkeypatch):
     ch = players("Libramist")
     scroll = spawn_item(lib.LIBRAM, ch)
     for word, name in (("cure blind", "cure blindness"), ("charm", "charm person"), ("invis", "invisibility")):
-        monkeypatch.setattr(game_utils, "number_range", lambda low, high, at=lib._LIBRAM.index(word): at if (low, high) == (0, 53) else low)
+        monkeypatch.setattr(
+            game_utils,
+            "number_range",
+            lambda low, high, at=lib._LIBRAM.index(word): at if (low, high) == (0, 53) else low,
+        )
         monkeypatch.setattr(game_utils, "number_percent", lambda: 50)
         ch.learned["scrolls"] = 0
         run(ch, "recite %s" % scroll.name.split()[0])

@@ -27,14 +27,14 @@ def spell_fly(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if victim.is_affected(AffectFlag.FLYING):
         if victim == ch:
             ch.send("You are already airborne.\n")
         else:
-            handler_game.act(
-                "$N doesn't need your help to fly.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N doesn't need your help to fly.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS

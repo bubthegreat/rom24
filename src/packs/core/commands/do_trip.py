@@ -23,10 +23,11 @@ def do_trip(ctx: api.CommandCtx) -> None:
     chance = ch.get_skill("trip")
     if (
         chance == 0
-        or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.TRIP)  # Npc: is_npc() on the line (see Living.is_npc)
         or (
-            not ch.is_npc()
-            and ch.level < ch.guild.level_of(const.skill_table["trip"])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.TRIP
+        )  # Npc: is_npc() on the line (see Living.is_npc)
+        or (
+            not ch.is_npc() and ch.level < ch.guild.level_of(const.skill_table["trip"])  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
         )
     ):
         ch.send("Tripping?  What's that?\n\r")
@@ -47,9 +48,7 @@ def do_trip(ctx: api.CommandCtx) -> None:
         ch.send("Kill stealing is not permitted.\n\r")
         return
     if victim.is_affected(AffectFlag.FLYING):
-        handler_game.act(
-            "$S feet aren't on the ground.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("$S feet aren't on the ground.", ch, None, victim, merc.TO_CHAR)
         return
     if victim.position < merc.POS_FIGHTING:
         handler_game.act("$N is already down.", ch, None, victim, merc.TO_CHAR)
@@ -73,12 +72,15 @@ def do_trip(ctx: api.CommandCtx) -> None:
     chance -= game_utils.c_div(victim.stat(merc.STAT_DEX) * 3, 2)
 
     # speed */
-    if (ch.is_npc() and cast("Npc", ch).off_flags & OffFlag.FAST) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
+    if (
+        ch.is_npc() and cast("Npc", ch).off_flags & OffFlag.FAST
+    ) or ch.is_affected(  # Npc: is_npc() on the line (see Living.is_npc)
         AffectFlag.HASTE
     ):
         chance += 10
     if (
-        victim.is_npc() and cast("Npc", victim).off_flags & OffFlag.FAST  # Npc: is_npc() on the line (see Living.is_npc)
+        victim.is_npc()
+        and cast("Npc", victim).off_flags & OffFlag.FAST  # Npc: is_npc() on the line (see Living.is_npc)
     ) or victim.is_affected(AffectFlag.HASTE):
         chance -= 20
     # level */
@@ -86,15 +88,9 @@ def do_trip(ctx: api.CommandCtx) -> None:
     chance = hooks.skill_chance(ch, victim, "trip", chance)
     # now the attack */
     if game_utils.number_percent() < chance:
-        handler_game.act(
-            "$n trips you and you go down!", ch, None, victim, merc.TO_VICT
-        )
-        handler_game.act(
-            "You trip $N and $N goes down!", ch, None, victim, merc.TO_CHAR
-        )
-        handler_game.act(
-            "$n trips $N, sending $M to the ground.", ch, None, victim, merc.TO_NOTVICT
-        )
+        handler_game.act("$n trips you and you go down!", ch, None, victim, merc.TO_VICT)
+        handler_game.act("You trip $N and $N goes down!", ch, None, victim, merc.TO_CHAR)
+        handler_game.act("$n trips $N, sending $M to the ground.", ch, None, victim, merc.TO_NOTVICT)
         if ch.is_pc:
             cast("Pc", ch).check_improve("trip", True, 1)  # Pc: is_pc above (see Living.is_npc)
         state_checks.DAZE_STATE(victim, 2 * merc.PULSE_VIOLENCE, "trip")

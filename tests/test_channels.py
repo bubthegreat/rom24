@@ -1,5 +1,6 @@
 """Talk (rom24.channels): the hooks speech, hears, talk_line and spoke in each
 of stock's commands, and the registry of channels (api.channel)."""
+
 import sys
 
 import pytest
@@ -112,15 +113,23 @@ def test_speech_hears_talk_line_and_spoke(pack, ready, command, channel, own, he
         "@api.hook(api.hooks.spoke)\ndef spoke(ch, text, channel):\n    told.append((ch.name, text, channel))\n"
     )
     run(ch, command)
-    assert (said(ch), said(other)) == (own.replace("'hi'", "'HI'").replace(" hi\n", " HI\n"), heard.replace("'hi'", "'HI'").replace(" hi\n", " HI\n"))
+    assert (said(ch), said(other)) == (
+        own.replace("'hi'", "'HI'").replace(" hi\n", " HI\n"),
+        heard.replace("'hi'", "'HI'").replace(" hi\n", " HI\n"),
+    )
     assert told == [("Talkone", "HI", channel)]
     registry.unload("a/one.py")
-    told = pack("@api.hook(api.hooks.talk_line)\ndef line(ch, listener, line, channel):\n    told.append((channel, listener.name))\n"
-                "    return line.replace('$n', 'A voice')\n")
+    told = pack(
+        "@api.hook(api.hooks.talk_line)\ndef line(ch, listener, line, channel):\n    told.append((channel, listener.name))\n"
+        "    return line.replace('$n', 'A voice')\n"
+    )
     run(ch, command)
     assert said(other) == heard.replace("Talkone", "A voice") and set(told) == {(channel, "Talktwo")}
     said(ch)
-    asked = pack("@api.hook(api.hooks.hears)\ndef hears(ch, listener, channel):\n    told.append((channel, listener.name))\n    return False\n", "b/two.py")
+    asked = pack(
+        "@api.hook(api.hooks.hears)\ndef hears(ch, listener, channel):\n    told.append((channel, listener.name))\n    return False\n",
+        "b/two.py",
+    )
     run(ch, command)
     assert said(other) == "" and asked == [(channel, "Talktwo")]
     assert said(ch) == ("It can't hear you.\n" if channel in ("tell", "reply") else own)
@@ -170,8 +179,12 @@ def test_stocks_channels(two):
     run(ch, "channels")
     assert said(ch) == STOCK
     for name, title, flag in (
-        ("gossip", "Gossip", CommFlag.NOGOSSIP), ("auction", "Auction", CommFlag.NOAUCTION), ("music", "Music", CommFlag.NOMUSIC),
-        ("question", "Q/A", CommFlag.NOQUESTION), ("answer", "Q/A", CommFlag.NOQUESTION), ("quote", "Quote", CommFlag.NOQUOTE),
+        ("gossip", "Gossip", CommFlag.NOGOSSIP),
+        ("auction", "Auction", CommFlag.NOAUCTION),
+        ("music", "Music", CommFlag.NOMUSIC),
+        ("question", "Q/A", CommFlag.NOQUESTION),
+        ("answer", "Q/A", CommFlag.NOQUESTION),
+        ("quote", "Quote", CommFlag.NOQUOTE),
         ("grats", "Grats", CommFlag.NOGRATS),
     ):
         run(ch, name)
@@ -185,7 +198,8 @@ def test_who_hears_a_stock_channel(two):
     other.in_room.get(other)
     _room(TEMPLE).put(other)
     for position, channel, heard in (
-        (merc.POS_STUNNED, "gossip", ""), (merc.POS_STUNNED, "auction", "Talkone auctions 'x'\n"),
+        (merc.POS_STUNNED, "gossip", ""),
+        (merc.POS_STUNNED, "auction", "Talkone auctions 'x'\n"),
         (merc.POS_SLEEPING, "gossip", "Talkone gossips 'x'\n"),
     ):
         other.position = position
@@ -206,9 +220,7 @@ def test_who_hears_a_stock_channel(two):
     assert said(ch) == "The gods have revoked your channel priviliges.\n" and said(other) == ""
 
 
-NEWBIE = (
-    "api.channel('newbie', off=api.CommFlag.NOCLAN, to_others=\"[[NEWBIE]] $n: $t\", scope=%s)\n"
-)
+NEWBIE = "api.channel('newbie', off=api.CommFlag.NOCLAN, to_others=\"[[NEWBIE]] $n: $t\", scope=%s)\n"
 
 
 def test_a_pack_adds_a_channel(pack, two):
@@ -240,7 +252,9 @@ def test_a_pack_takes_a_stock_channels_place_and_gives_it_back(pack, two):
     ch, other = two
     with pytest.raises(registry.CollisionError):
         pack("api.channel('gossip', off=api.CommFlag.NOGOSSIP)\n", "b/clash.py")
-    pack("api.channel('gossip', off=api.CommFlag.NOGOSSIP, to_self=\"You chat: $t\", to_others=\"$n chats: $t\", level=45, override=True)\n")
+    pack(
+        'api.channel(\'gossip\', off=api.CommFlag.NOGOSSIP, to_self="You chat: $t", to_others="$n chats: $t", level=45, override=True)\n'
+    )
     run(ch, "gossip $t hi")
     assert (said(ch), said(other)) == ("You chat: $t hi\n", "Talkone chats: $t hi\n")
     run(ch, ". hi")  # an alias of stock's stays stock's

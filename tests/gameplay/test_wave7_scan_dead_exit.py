@@ -25,6 +25,7 @@ New Thalos: 9512 (the Southern Bridge) south is 9513, then 9511, then an
 exit to no room. Miden'nir 3518 (the Fading Trail) east is an exit to no
 room.
 """
+
 import pytest
 
 from rom24 import instance

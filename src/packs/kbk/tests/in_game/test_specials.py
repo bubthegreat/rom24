@@ -106,9 +106,13 @@ def specs(monkeypatch):
 def done(monkeypatch):
     """What the specials have mobs do (do_x), say and yell, as (kind, who, text)."""
     seen = []
-    monkeypatch.setattr(api.pack_module("kbk/lib/state.py"), "do", lambda ch, command, argument="": seen.append((command, ch, argument)))
+    monkeypatch.setattr(
+        api.pack_module("kbk/lib/state.py"), "do", lambda ch, command, argument="": seen.append((command, ch, argument))
+    )
     monkeypatch.setattr(helpers(), "say", lambda ch, text: seen.append(("say", ch, text)))
-    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: seen.append(("myell", ch, text)))
+    monkeypatch.setattr(
+        api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: seen.append(("myell", ch, text))
+    )
     return seen
 
 
@@ -117,11 +121,17 @@ def no_blows(monkeypatch):
     """KBK's blows and damage only note themselves: (kind, ch, victim, dam or dt, noun)."""
     seen = []
     f = kfight()
-    monkeypatch.setattr(f, "one_hit_new", lambda ch, v, dt, sp, bl, add, mult, noun: seen.append(("hit", ch, v, dt, mult, noun)))
-    monkeypatch.setattr(f, "one_hit", lambda ch, v, dt: seen.append(("hit", ch, v, dt, 1, None)))
-    monkeypatch.setattr(f, "damage", lambda ch, v, dam, dt, kind, show=True: seen.append(("damage", ch, v, dam, dt)) or True)
     monkeypatch.setattr(
-        f, "damage_new", lambda ch, v, dam, dt, kind, show, bl, add, mult, noun: seen.append(("new", ch, v, dam, noun)) or True
+        f, "one_hit_new", lambda ch, v, dt, sp, bl, add, mult, noun: seen.append(("hit", ch, v, dt, mult, noun))
+    )
+    monkeypatch.setattr(f, "one_hit", lambda ch, v, dt: seen.append(("hit", ch, v, dt, 1, None)))
+    monkeypatch.setattr(
+        f, "damage", lambda ch, v, dam, dt, kind, show=True: seen.append(("damage", ch, v, dam, dt)) or True
+    )
+    monkeypatch.setattr(
+        f,
+        "damage_new",
+        lambda ch, v, dam, dt, kind, show, bl, add, mult, noun: seen.append(("new", ch, v, dam, noun)) or True,
     )
     return seen
 
@@ -426,7 +436,9 @@ def test_goodie_slays_the_saintly(players, mob, monkeypatch):
     it = mob(ch, "spec_goodie")
     fight_each_other(ch, it)
     died = []
-    monkeypatch.setattr(api.pack_module("kbk/lib/fight.py"), "raw_kill", lambda killer, victim: died.append((killer, victim)))
+    monkeypatch.setattr(
+        api.pack_module("kbk/lib/fight.py"), "raw_kill", lambda killer, victim: died.append((killer, victim))
+    )
     ch.alignment = 999
     assert spec("spec_goodie")(it) is True and died == []
     ch.alignment = 1000
@@ -479,7 +491,9 @@ def test_destructorrage_strikes_and_is_struck_back(players, mob, no_blows, monke
     rolls(monkeypatch, 61, 62, 110, percent=[59])
     assert spec("spec_destructorrage")(it) is True
     assert [(b[1], b[3], b[4]) for b in no_blows] == [
-        (it, 61, "berserker fury"), (it, 62, "berserker fury"), (ch, 110, "reprisal"),
+        (it, 61, "berserker fury"),
+        (it, 62, "berserker fury"),
+        (ch, 110, "reprisal"),
     ]
     assert "begins attacking you in a berserker rage!" in text(ch)
 
@@ -1049,7 +1063,9 @@ def test_red_dragon_lightning_from_its_claw(players, mob, said, monkeypatch):
     pin_range(monkeypatch, lambda low, high: low if high != 100 else 100)
     hit = ch.hit
     assert spec("spec_red_dragon")(it) is True
-    assert "leaps from %s's claw and hits you!" % it.short_descr in said(ch) or "claw and hits you!" in "".join(ch.captured)
+    assert "leaps from %s's claw and hits you!" % it.short_descr in said(ch) or "claw and hits you!" in "".join(
+        ch.captured
+    )
     assert ch.hit < hit
 
 

@@ -13,6 +13,7 @@ original room. The port raised AttributeError at `original.get(ch)`.
 No known path runs a command for a character in no room, so these tests
 take the character out of its room by hand.
 """
+
 import logging
 
 from rom24 import instance, merc

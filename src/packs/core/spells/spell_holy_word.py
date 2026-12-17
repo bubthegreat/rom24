@@ -34,7 +34,6 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
     ch.send("You utter a word of divine power.\n")
 
     for vch_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_holy_word (magic.c 3186) reads the NULL in_room's people
-
         vch = instance.characters.get(vch_id)
         if vch is None:  # extracted by an earlier strike in this loop
             continue
@@ -44,17 +43,21 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
             or (ch.is_neutral() and vch.is_neutral())
         ):
             vch.send("You feel full more powerful.\n")
-            cast("SpellFun", const.skill_table["frenzy"].spell_fun)(  # SpellFun: frenzy is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+            cast(
+                "SpellFun", const.skill_table["frenzy"].spell_fun
+            )(  # SpellFun: frenzy is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
                 "frenzy", level, ch, vch, merc.TARGET_CHAR
             )
-            cast("SpellFun", const.skill_table["bless"].spell_fun)(  # SpellFun: bless is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+            cast(
+                "SpellFun", const.skill_table["bless"].spell_fun
+            )(  # SpellFun: bless is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
                 "bless", level, ch, vch, merc.TARGET_CHAR
             )
-        elif (ch.is_good() and state_checks.IS_EVIL(vch)) or (
-            ch.is_evil() and state_checks.IS_GOOD(vch)
-        ):
+        elif (ch.is_good() and state_checks.IS_EVIL(vch)) or (ch.is_evil() and state_checks.IS_GOOD(vch)):
             if not fight.is_safe_spell(ch, vch, True):
-                cast("SpellFun", const.skill_table["curse"].spell_fun)(  # SpellFun: curse is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+                cast(
+                    "SpellFun", const.skill_table["curse"].spell_fun
+                )(  # SpellFun: curse is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
                     "curse", level, ch, vch, merc.TARGET_CHAR
                 )
                 vch.send("You are struck down!\n")
@@ -62,7 +65,9 @@ def spell_holy_word(ctx: api.SpellCtx) -> None:
                 fight.damage(ch, vch, dam, sn, merc.DAM_ENERGY, True)
         elif state_checks.IS_NEUTRAL(ch):
             if not fight.is_safe_spell(ch, vch, True):
-                cast("SpellFun", const.skill_table["curse"].spell_fun)(  # SpellFun: curse is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+                cast(
+                    "SpellFun", const.skill_table["curse"].spell_fun
+                )(  # SpellFun: curse is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
                     "curse", game_utils.c_div(level, 2), ch, vch, merc.TARGET_CHAR
                 )
                 vch.send("You are struck down!\n")

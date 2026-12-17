@@ -7,6 +7,7 @@ command dispatcher directly (not through ``comm.process_input()``), so a
 crashing command raises its exception straight into the test instead of being
 swallowed by ``boundary.guard``.
 """
+
 from types import SimpleNamespace
 
 from helpers import make_pc, run, spawn_item, spawn_mob
@@ -72,7 +73,7 @@ def test_compare_single_item_against_worn(booted_world):
     """do_compare: the no-second-arg branch looped over ch.inventory (ids,
     not Items) and mixed a set with an int bitmask, crashing on any item."""
     pc = make_pc(name="Comparer")
-    vest_worn = spawn_item(616, pc)   # a leather vest (ITEM_ARMOR, body)
+    vest_worn = spawn_item(616, pc)  # a leather vest (ITEM_ARMOR, body)
     vest_carried = spawn_item(616, pc)
     run(pc, "wear vest")
     assert vest_worn.equipped_to or vest_carried.equipped_to
@@ -119,16 +120,16 @@ def test_practice_multiword_skill_without_quotes(booted_world):
     truncated lookup silently practiced the wrong skill. Quoting the full
     name ('cure light') was the only way to avoid the truncation."""
     pc = make_pc(name="Practicer", guild="cleric", level=20)
-    spawn_mob(3020, pc.in_room)   # a practice-giver (ACT_PRACTICE)
+    spawn_mob(3020, pc.in_room)  # a practice-giver (ACT_PRACTICE)
     pc.learned["cure light"] = 1
     pc.learned["cure blindness"] = 1
     pc.practice = 5
 
     run(pc, "practice cure light")
 
-    assert pc.learned["cure light"] > 1, (
-        "practiced the wrong (shadowed) skill: cure light=%r cure blindness=%r"
-        % (pc.learned["cure light"], pc.learned["cure blindness"])
+    assert pc.learned["cure light"] > 1, "practiced the wrong (shadowed) skill: cure light=%r cure blindness=%r" % (
+        pc.learned["cure light"],
+        pc.learned["cure blindness"],
     )
     assert pc.learned["cure blindness"] == 1
 
@@ -174,10 +175,10 @@ def test_get_furniture_guard_blocks_only_the_occupied_item(booted_world):
     sitter = make_pc(name="FurnSitter14")
     getter = make_pc(name="FurnGetter14")
     room = sitter.in_room
-    seat = spawn_item(3032, room)     # stand-in "chair": a bag, renamed unique
+    seat = spawn_item(3032, room)  # stand-in "chair": a bag, renamed unique
     seat.name = "chairmisc14"
     seat.short_descr = "a stand-in chair"
-    other = spawn_item(3031, room)    # unrelated item: a lantern, renamed unique
+    other = spawn_item(3031, room)  # unrelated item: a lantern, renamed unique
     other.name = "trinketmisc14"
     other.short_descr = "a stand-in trinket"
     sitter.on = seat.instance_id

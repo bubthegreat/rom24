@@ -1,5 +1,6 @@
 """Login and character creation (stock comm.c nanny): one function for each connection state,
 from the name prompt to the motd and play."""
+
 from __future__ import annotations
 
 import logging
@@ -225,8 +226,7 @@ def _old_port_name_ok(name: str) -> bool:
     """The name rules the port used before Task 18: not one of ten reserved
     names, 2 to 12 letters (str.isalpha), and not only i and l. A character
     made under them keeps logging in (con_get_name)."""
-    if name in ("All", "Auto", "Immortal", "Self", "Someone", "Something",
-                "The", "You", "Loner", "Alander"):
+    if name in ("All", "Auto", "Immortal", "Self", "Someone", "Something", "The", "You", "Loner", "Alander"):
         return False
     if len(name) < 2 or len(name) > 12 or not name.isalpha():
         return False
@@ -317,7 +317,11 @@ def con_get_name(self: TelnetClient) -> None:
     if comm.check_reconnect(self, name, False):
         found = True
     elif settings.WIZLOCK and not (
-        stub.is_immortal if stub else cast("handler_pc.Pc", ch_dummy).is_immortal()  # Pc: with no stub, ch_dummy is the new Pc save.legacy_load_char_obj made above
+        stub.is_immortal
+        if stub
+        else cast(
+            "handler_pc.Pc", ch_dummy
+        ).is_immortal()  # Pc: with no stub, ch_dummy is the new Pc save.legacy_load_char_obj made above
     ):
         self.send("The game is wizlocked.\n")  # stock comm.c 1601-1610
         comm.close_socket(self)
@@ -568,9 +572,7 @@ def _alignment_chosen(ch: handler_pc.Pc) -> None:
     ch.group_add(ch.guild.base_group, False)  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
     ch.learned["recall"] = 50
     ch.send("Do you wish to customize this character?\n")
-    ch.send(
-        "Customization takes time, but allows a wider range of skills and abilities.\n"
-    )
+    ch.send("Customization takes time, but allows a wider range of skills and abilities.\n")
     ch.send("Customize (Y/N)? ")
 
 
@@ -603,11 +605,7 @@ def con_default_choice(self: TelnetClient) -> None:
 
 def _weapon_choices(ch: handler_pc.Pc) -> str:
     """Stock's weapon list: each weapon learned above 0, then the prompt."""
-    names = [
-        weapon.name
-        for weapon in const.weapon_table.values()
-        if ch.learned.get(weapon.gsn, 0) > 0
-    ]
+    names = [weapon.name for weapon in const.weapon_table.values() if ch.learned.get(weapon.gsn, 0) > 0]
     return "".join("%s " % name for name in names) + "\nYour choice? "
 
 
@@ -673,7 +671,9 @@ def con_get_old_password(self: TelnetClient) -> None:
     """State CON_GET_OLD_PASSWORD (stock comm.c nanny): the password of a saved character. A wrong one closes
     the connection. A right one goes on to the authenticator code if the character has one, else in."""
     argument = self.get_command() or ""
-    ch_dummy = cast("CharDummy | handler_pc.Pc", self.character)  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
+    ch_dummy = cast(
+        "CharDummy | handler_pc.Pc", self.character
+    )  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
     # Stock comm.c 1648-1650: "\n\r" first (the typed password was not
     # echoed); echo_on_str only after a right password (1659).
     ch_dummy.send("\n")
@@ -715,7 +715,9 @@ def con_get_old_password(self: TelnetClient) -> None:
 def con_get_timecode(self: TelnetClient) -> None:
     """The port's authenticator code, asked after a right password."""
     argument = cast("str", self.get_command())  # a nanny state runs only with a line waiting
-    ch_dummy = cast("CharDummy | handler_pc.Pc", self.character)  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
+    ch_dummy = cast(
+        "CharDummy | handler_pc.Pc", self.character
+    )  # con_get_name made it: a CharDummy, or a new Pc (no pfile)
 
     # con_get_old_password comes to this state only when auth is set.
     if not cast("TwoFactorAuth", ch_dummy.auth).verify(argument):
@@ -745,7 +747,9 @@ def _password_accepted(self: TelnetClient, ch_dummy: CharDummy | handler_pc.Pc) 
     ch = handler_pc.Pc.load(ch_dummy.name)
     if ch is not None:
         if passwords.needs_upgrade(ch.pwd):
-            ch.pwd = cast("str", ch_dummy.pwd)  # str: con_get_old_password checked it, and put a new hash there for an old one
+            ch.pwd = cast(
+                "str", ch_dummy.pwd
+            )  # str: con_get_old_password checked it, and put a new hash there for an old one
         # Free what CON_GET_NAME made instead: a CharDummy, or the blank Pc
         # of a name whose character had no pfile yet.
         comm._free_unplaced_character(ch_dummy)
@@ -794,9 +798,7 @@ def con_break_connect(self: TelnetClient) -> None:
         for d_old in merc.descriptor_list[:]:
             if d_old == self or not d_old.character:
                 continue
-            chname = (
-                d_old.original.true_name if d_old.original else d_old.character.true_name
-            )
+            chname = d_old.original.true_name if d_old.original else d_old.character.true_name
             if ch.name.lower() != chname.lower():  # stock str_cmp
                 continue
             comm.close_socket(d_old)
@@ -925,17 +927,18 @@ def stock_first_login(ch: handler_pc.Pc) -> None:
     ch.move = ch.max_move
     ch.train = 3
     ch.practice = 5
-    buf = "the %s" % ch.guild.titles[ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
-        1 if ch.sex == merc.SEX_FEMALE else 0
-    ]
+    buf = (
+        "the %s"
+        % ch.guild.titles[ch.level][  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
+            1 if ch.sex == merc.SEX_FEMALE else 0
+        ]
+    )
     ch.title = buf
     # ch.prompt = "<%hhp %mm %vmv> "
     # Stock do_outfit("") takes the weapon the character knows best:
     # CON_PICK_WEAPON set the picked one to 40.
     ch.do_outfit("")
-    ch.put(
-        object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_MAP], 0)
-    )
+    ch.put(object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_MAP], 0))
     school_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
     school = instance.rooms[school_id]
     school.put(ch)

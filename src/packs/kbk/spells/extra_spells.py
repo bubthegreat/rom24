@@ -202,14 +202,15 @@ def spell_barrier(ctx: api.SpellCtx) -> None:
         ch.send("The interference of your sanctuary causes the magical barrier to flicker and fade away.\n")
         handler_game.act(
             "The interference of $n's sanctuary causes $s magical barrier to flicker and fade away.",
-            ch, None, None, merc.TO_ROOM,
+            ch,
+            None,
+            None,
+            merc.TO_ROOM,
         )
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         ch.mana -= 20
         return
-    victim.affect_add(
-        handler.init_affect("barrier", ctx.level, 8, location=merc.APPLY_AC, modifier=-50)
-    )
+    victim.affect_add(handler.init_affect("barrier", ctx.level, 8, location=merc.APPLY_AC, modifier=-50))
     handler_game.act("$n is surrounded by a mystical barrier.", victim, None, None, merc.TO_ROOM)
     victim.send("You are surrounded by a mystical barrier.\n")
 

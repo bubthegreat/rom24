@@ -5,6 +5,7 @@ ran outside the victim-match check, and obj_cast_spell's killer-flag loop
 compared a Living object to a raw instance id (always False), so it never
 retaliated.
 """
+
 import pytest
 from helpers import _room, make_pc, spawn_mob
 

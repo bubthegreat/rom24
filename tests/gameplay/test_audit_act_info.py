@@ -5,6 +5,7 @@ act_info.c line, and drives the real command through run().
 Raw output keeps the port's colour escapes: "[[" prints as "[", and "]]"
 prints as "]".
 """
+
 import time
 from types import SimpleNamespace
 
@@ -38,9 +39,7 @@ def _gone(*chars):
 
 def _playing(character, original=None):
     """A descriptor stand-in at CON_PLAYING for who/where/count."""
-    return SimpleNamespace(
-        character=character, original=original, is_connected=lambda *a: True
-    )
+    return SimpleNamespace(character=character, original=original, is_connected=lambda *a: True)
 
 
 def _switch(imm, mob):
@@ -356,8 +355,7 @@ def test_look_in_drink_container_stock_text(booted_world):
     beer.value[1] = 100  # 75 <= 100 < 225: about half
     try:
         assert run(pc, "look in beer") == (
-            "It's about half-filled with  a %s liquid.\n"
-            % const.liq_table[beer.value[2]].color
+            "It's about half-filled with  a %s liquid.\n" % const.liq_table[beer.value[2]].color
         )
     finally:
         _gone(pc)
@@ -369,9 +367,7 @@ def test_look_direction_shows_the_exit_description(booted_world):
     direction said "Nothing special there."."""
     pc = make_pc(name="Auditlookdir", room_vnum=TEMPLE)
     try:
-        assert run(pc, "look north") == (
-            "At the northern end of the temple hall is a statue and a huge altar.\n"
-        )
+        assert run(pc, "look north") == ("At the northern end of the temple hall is a statue and a huge altar.\n")
         assert run(pc, "look n") == run(pc, "look north")
     finally:
         _gone(pc)
@@ -534,8 +530,7 @@ def test_time_keeps_stocks_ctime_newlines(booted_world, monkeypatch):
     try:
         out = run(pc, "time")
         assert out.split("\n", 1)[1] == (
-            "ROM started up at %s\n\nThe system time is %s\n.\n"
-            % (time.ctime(999_000), time.ctime(1_000_000))
+            "ROM started up at %s\n\nThe system time is %s\n.\n" % (time.ctime(999_000), time.ctime(1_000_000))
         )
     finally:
         _gone(pc)
@@ -726,7 +721,7 @@ def test_description_plus_checks_only_the_old_length(booted_world):
 
 def test_description_shows_empty_text_not_none(booted_world):
     """Stock 2484: ch->description is never NULL (it is "" when empty), so
-    stock prints nothing after the header, never "(None).". """
+    stock prints nothing after the header, never "(None)."."""
     pc = make_pc(name="Auditdesce", room_vnum=ROOM)
     pc.description = ""
     try:

@@ -8,6 +8,7 @@ only when ROM_HARNESS is set; this one only under PYROM_HARNESS=1
 not in command_order.json, so it ranks after every stock command and no
 stock abbreviation changes (tools/stock_c/README.md "Harness commands").
 """
+
 from __future__ import annotations
 
 import logging

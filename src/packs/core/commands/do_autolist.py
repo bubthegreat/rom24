@@ -85,4 +85,5 @@ def do_autolist(ctx: api.CommandCtx) -> None:
     else:
         ch.send("You accept followers.\n")
 
+
 api.register("autolist", do_autolist, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

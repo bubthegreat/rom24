@@ -27,7 +27,9 @@ LIVES: dict[str, tuple[float, int, int, int]] = {
 OTHERS = (7, 18, 60, 3)
 # The dice of the years that one lives less.
 LESS = {
-    "human": ((2, 6),), "dwarf": ((5, 6),), "gnome": ((6, 8), (10, 11)),
+    "human": ((2, 6),),
+    "dwarf": ((5, 6),),
+    "gnome": ((6, 8), (10, 11)),
     **dict.fromkeys(("elf", "dark-elf", "svirfnebli"), ((6, 8), (6, 10))),
 }
 LESS_FOR_OTHERS = ((4, 5),)

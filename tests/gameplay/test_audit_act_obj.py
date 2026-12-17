@@ -10,6 +10,7 @@ found matching (find_keeper, get_cost, haggle, unlimited stock).
 Raw output keeps the port's colour escapes: "[[" prints as "[", and "]]"
 prints as "]".
 """
+
 import pytest
 from helpers import _room, make_pc, run, spawn_item, spawn_mob
 
@@ -64,10 +65,7 @@ def _cap(text):
 
 
 def _grocer():
-    return next(
-        instance.characters[c] for c in _room(SHOP).people
-        if instance.characters[c].is_npc()
-    )
+    return next(instance.characters[c] for c in _room(SHOP).people if instance.characters[c].is_npc())
 
 
 # --- can_loot (act_obj.c 58-86) ---------------------------------------------
@@ -269,10 +267,7 @@ def test_drop_coins(discord, booted_world, line, expected, silver_after, coins):
 
         assert out == expected
         assert pc.silver == silver_after
-        money = [
-            instance.items[i] for i in room.items
-            if instance.items[i].item_type == merc.ITEM_MONEY
-        ]
+        money = [instance.items[i] for i in room.items if instance.items[i].item_type == merc.ITEM_MONEY]
         assert sum(m.value[0] for m in money) == coins
         assert discord.drain() == []
     finally:
@@ -463,10 +458,7 @@ def test_wear_a_light_replaces_the_lit_light(discord, booted_world):
     try:
         out = run(pc, "wear aocandle")
 
-        assert out == (
-            "You stop using %s.\nYou light %s and hold it.\n"
-            % (torch.short_descr, candle.short_descr)
-        )
+        assert out == ("You stop using %s.\nYou light %s and hold it.\n" % (torch.short_descr, candle.short_descr))
         assert pc.equipped["light"] == candle.instance_id
         assert pc.equipped["held"] is None
         assert discord.drain() == []
@@ -488,10 +480,7 @@ def test_wear_a_neck_item_replaces_a_neck_item_before_holding_it(discord, booted
     try:
         out = run(pc, "wear aosymbol")
 
-        assert out == (
-            "You stop using %s.\nYou wear %s around your neck.\n"
-            % (first.short_descr, symbol.short_descr)
-        )
+        assert out == ("You stop using %s.\nYou wear %s around your neck.\n" % (first.short_descr, symbol.short_descr))
         assert pc.equipped["neck"] == symbol.instance_id
         assert pc.equipped["collar"] == second.instance_id
         assert pc.equipped["held"] is None
@@ -532,9 +521,7 @@ def test_wear_shows_its_message_before_the_zap(discord, booted_world, what):
     pc.alignment = 1000
     item = _item(VEST if what == "vest" else SWORD, pc, "aozap%s %s" % (what, what))
     item.extra_flags |= ExtraFlag.ANTI_GOOD
-    first = (
-        "You wear %s on your torso.\n" if what == "vest" else "You wield %s.\n"
-    ) % item.short_descr
+    first = ("You wear %s on your torso.\n" if what == "vest" else "You wield %s.\n") % item.short_descr
     try:
         out = run(pc, "wear aozap%s" % what)
 
@@ -567,9 +554,7 @@ def test_remove_something_not_worn_says_you_do_not_have_it(discord, booted_world
 
 
 @pytest.mark.parametrize("command", ["recite", "zap"])
-def test_a_character_target_leaves_the_object_target_empty(
-    discord, booted_world, monkeypatch, command
-):
+def test_a_character_target_leaves_the_object_target_empty(discord, booted_world, monkeypatch, command):
     """act_obj.c 1920-1925 and 2081-2086: `if ((victim = get_char_room(ch,
     arg)) == NULL && (obj = get_obj_here(ch, arg)) == NULL)`. When a
     character matches, get_obj_here never runs, so obj stays NULL. The
@@ -586,12 +571,10 @@ def test_a_character_target_leaves_the_object_target_empty(
     mob.name = "aoguard"
     food = _item(BREAD, room, "aoguard bread")
     if command == "recite":
-        _item(VEST, pc, "aoscroll scroll", item_type=merc.ITEM_SCROLL,
-              value=[10, "detect poison", "", "", ""], level=0)
+        _item(VEST, pc, "aoscroll scroll", item_type=merc.ITEM_SCROLL, value=[10, "detect poison", "", "", ""], level=0)
         line = "recite aoscroll aoguard"
     else:
-        wand = _item(VEST, pc, "aowand wand", item_type=merc.ITEM_WAND,
-                     value=[10, 5, 5, "detect poison", 0], level=0)
+        wand = _item(VEST, pc, "aowand wand", item_type=merc.ITEM_WAND, value=[10, 5, 5, "detect poison", 0], level=0)
         pc.equip(wand, to_loc="held")
         line = "zap aoguard"
     try:
@@ -618,8 +601,7 @@ def test_brandish_a_staff_holding_a_skill_invokes_it(discord, booted_world, monk
     monkeypatch.setattr(game_utils, "number_percent", lambda: 1)
     pc = make_pc(name="Aobrandskill", guild="mage", room_vnum=ROOM, level=30)
     pc.learned = {"staves": 100}
-    staff = _item(VEST, pc, "aostaff staff", item_type=merc.ITEM_STAFF,
-                  value=[10, 5, 5, "hide", 0], level=0)
+    staff = _item(VEST, pc, "aostaff staff", item_type=merc.ITEM_STAFF, value=[10, 5, 5, "hide", 0], level=0)
     pc.equip(staff, to_loc="held")
     try:
         out = run(pc, "brandish")
@@ -637,8 +619,7 @@ def test_brandish_a_staff_with_a_bad_sn_does_nothing(discord, booted_world, sn):
     lag and before a charge is used. The port raised KeyError for a name
     that is no skill at all."""
     pc = make_pc(name="Aobrandbad", guild="mage", room_vnum=ROOM, level=30)
-    staff = _item(VEST, pc, "aostaff staff", item_type=merc.ITEM_STAFF,
-                  value=[10, 5, 5, sn, 0], level=0)
+    staff = _item(VEST, pc, "aostaff staff", item_type=merc.ITEM_STAFF, value=[10, 5, 5, sn, 0], level=0)
     pc.equip(staff, to_loc="held")
     try:
         out = run(pc, "brandish")
@@ -661,8 +642,7 @@ def test_zap_with_no_argument_while_fighting_lags(discord, booted_world, monkeyp
     room = _room(ROOM)
     pc = make_pc(name="Aozapfight", guild="mage", room_vnum=ROOM, level=30)
     mob = spawn_mob(CITYGUARD, room, level=5)
-    wand = _item(VEST, pc, "aowand wand", item_type=merc.ITEM_WAND,
-                 value=[10, 5, 5, "magic missile", 0], level=0)
+    wand = _item(VEST, pc, "aowand wand", item_type=merc.ITEM_WAND, value=[10, 5, 5, "magic missile", 0], level=0)
     pc.equip(wand, to_loc="held")
     pc.fighting = mob
     mob.fighting = pc
@@ -814,7 +794,9 @@ def test_buy_resets_a_timer_the_shop_gave(discord, booted_world, had_timer, time
     pc = make_pc(name="Aobuytimer%d" % had_timer, room_vnum=SHOP, level=10)
     pc.gold = 100
     bread = _bread(keeper, timer=30)
-    bread.extra_flags = bread.extra_flags | ExtraFlag.HAD_TIMER if had_timer else bread.extra_flags & ~ExtraFlag.HAD_TIMER
+    bread.extra_flags = (
+        bread.extra_flags | ExtraFlag.HAD_TIMER if had_timer else bread.extra_flags & ~ExtraFlag.HAD_TIMER
+    )
     try:
         out = run(pc, "buy aoxbread")
 
@@ -873,11 +855,7 @@ def test_list_counts_only_twins_that_are_together(discord, booted_world):
     try:
         out = run(pc, "list aoxbread")
 
-        assert out == (
-            "[[Lv Price Qty]] Item\n"
-            "[[ 0   150  1 ]] a aox bread\n"
-            "[[ 0   150  1 ]] a aox bread\n"
-        )
+        assert out == ("[[Lv Price Qty]] Item\n[[ 0   150  1 ]] a aox bread\n[[ 0   150  1 ]] a aox bread\n")
         assert discord.drain() == []
     finally:
         _gone(pc)
@@ -988,7 +966,8 @@ def test_buy_haggles_and_unlimited_stock_stays(discord, booted_world, monkeypatc
     monkeypatch.setattr(game_utils, "number_percent", lambda: 50)  # roll 50
     keeper = _grocer()
     lantern = next(
-        instance.items[i] for i in keeper.inventory
+        instance.items[i]
+        for i in keeper.inventory
         if instance.items[i].vnum == LANTERN and instance.items[i].extra_flags & ExtraFlag.INVENTORY
     )
     pc = make_pc(name="Aohaggle", guild="thief", room_vnum=SHOP, level=50)

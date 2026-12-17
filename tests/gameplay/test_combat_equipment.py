@@ -10,6 +10,7 @@ once; a slot in ``ch.equipped`` holding its id marks it worn.
 ``item.equipped_to`` reads the slot back from the character. Unequipping
 only clears the slot.
 """
+
 import logging
 
 import pytest
@@ -274,9 +275,7 @@ def test_heat_metal_does_not_crash_on_an_empty_equipment_slot(booted_world, disc
 # --- 9. Task 17: check_parry / check_shield_block audited against fight.c -------
 
 
-def test_check_shield_block_uses_the_victims_shield_not_the_attackers(
-    booted_world, discord, monkeypatch
-):
+def test_check_shield_block_uses_the_victims_shield_not_the_attackers(booted_world, discord, monkeypatch):
     """fight.c check_shield_block: get_eq_char(victim, WEAR_SHIELD). The
     port read ch (the attacker)'s shield instead."""
     attacker = spawn_mob(FIDO, _room(3001), level=20)
@@ -292,9 +291,7 @@ def test_check_shield_block_uses_the_victims_shield_not_the_attackers(
         _gone(victim)
 
 
-def test_check_shield_block_blocks_when_the_victim_has_a_shield(
-    booted_world, discord, monkeypatch
-):
+def test_check_shield_block_blocks_when_the_victim_has_a_shield(booted_world, discord, monkeypatch):
     attacker = spawn_mob(FIDO, _room(3001), level=20)
     victim = spawn_mob(FIDO, _room(3001), level=20)
     shield = spawn_item(SHIELD, victim)
@@ -340,9 +337,7 @@ def test_check_parry_allows_an_awake_victim_to_parry(booted_world, discord, monk
         _gone(victim)
 
 
-def test_check_parry_checks_the_victims_weapon_not_the_attackers(
-    booted_world, discord, monkeypatch
-):
+def test_check_parry_checks_the_victims_weapon_not_the_attackers(booted_world, discord, monkeypatch):
     """fight.c check_parry: get_eq_char(victim, WEAR_WIELD). The port read
     ch (the attacker)'s weapon instead."""
     attacker = spawn_mob(FIDO, _room(3001), level=1)

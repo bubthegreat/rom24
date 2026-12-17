@@ -1,4 +1,5 @@
 """Permanent ghosts (hooks/ghosts.py, hooks/aging.py)."""
+
 import os
 
 import pytest
@@ -96,7 +97,13 @@ def test_years_make_a_ghost(players, said):
 
 @pytest.mark.parametrize(
     "race, hours, age, con, dies",
-    [("human", 70, 28, 18, 88), ("elf", 100, 150, 18, 680), ("dwarf", 10, 48, 18, 450), ("lich", 70, 28, 25, 1625), ("centaur", 70, 28, 18, 114)],
+    [
+        ("human", 70, 28, 18, 88),
+        ("elf", 100, 150, 18, 680),
+        ("dwarf", 10, 48, 18, 450),
+        ("lich", 70, 28, 25, 1625),
+        ("centaur", 70, 28, 18, 114),
+    ],
 )
 def test_kbks_years(players, race, hours, age, con, dies):
     """update.c get_age_new, get_death_age_new."""
@@ -104,7 +111,11 @@ def test_kbks_years(players, race, hours, age, con, dies):
 
     ch = players("Ghostyears", race=race)
     ch.played, ch.perm_stat[merc.STAT_CON] = hours * HOUR, con
-    aging = next(module for name, module in sys.modules.items() if getattr(module, "__file__", "") and module.__file__.endswith("kbk/hooks/aging.py"))
+    aging = next(
+        module
+        for name, module in sys.modules.items()
+        if getattr(module, "__file__", "") and module.__file__.endswith("kbk/hooks/aging.py")
+    )
     assert (ch.get_age(), aging.last_year(ch)) == (age, dies)
 
 
@@ -126,12 +137,24 @@ PASSES = "Your hand passes through the ghost.\n"
 
 
 @pytest.mark.parametrize(
-    "command", ["murder %s", "follow %s", "give sword %s", "give 5 gold %s", "cast armor %s", "cast 'magic missile' %s", "backstab %s", "steal sword %s"]
+    "command",
+    [
+        "murder %s",
+        "follow %s",
+        "give sword %s",
+        "give 5 gold %s",
+        "cast armor %s",
+        "cast 'magic missile' %s",
+        "backstab %s",
+        "steal sword %s",
+    ],
 )
 @pytest.mark.parametrize("ghost_first", [True, False])
 def test_the_living_and_the_ghosts_are_apart(players, said, command, ghost_first):
     ch, other = players("Ghosta", ghost=ghost_first), players("Ghostb", ghost=not ghost_first)
-    ch.clan = other.clan = next(clan for clan in __import__("rom24").tables.clan_table.values() if clan.name and not clan.independent)
+    ch.clan = other.clan = next(
+        clan for clan in __import__("rom24").tables.clan_table.values() if clan.name and not clan.independent
+    )
     # KBK's cast is a caster's (magic.c do_cast 452): a channeler's armor and magic missile.
     ch.guild = other.guild = const.guild_table["channeler" if "cast" in command else "thief"]
     ch.learned = dict.fromkeys(const.skill_table, 100)
@@ -254,7 +277,11 @@ def test_delete_is_no_way_round_the_light(players, said):
 
 def test_cabals(players, said):
     ghost, living = players("Ghosta", ghost=True), players("Ghostb")
-    guard, relic, room = spawn_mob(CITYGUARD, ghost.in_room), spawn_item(SWORD, ghost.in_room), _room(merc.ROOM_VNUM_TEMPLE)
+    guard, relic, room = (
+        spawn_mob(CITYGUARD, ghost.in_room),
+        spawn_item(SWORD, ghost.in_room),
+        _room(merc.ROOM_VNUM_TEMPLE),
+    )
     kbk(guard).cabal, kbk(relic).cabal, kbk(room).cabal = "knight", 2, "knight"
     try:
         for command in ("kill cityguard", "get sword"):

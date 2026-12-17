@@ -76,7 +76,9 @@ def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
     if not victim.is_evil():
         dam //= 2
     kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_HOLY, True)
-    blindness = cast("SpellFun", const.skill_table["blindness"].spell_fun)  # SpellFun: blindness has code (core's or KBK's)
+    blindness = cast(
+        "SpellFun", const.skill_table["blindness"].spell_fun
+    )  # SpellFun: blindness has code (core's or KBK's)
     blindness("blindness", 3 * level // 4, ch, victim, merc.TARGET_CHAR)
 
 
@@ -161,7 +163,11 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
         return
     if 50 < state.skill(ch, "shroud") and not cabals.cabal_down(ch, "empire", True) and ch.is_evil():
         af = handler.init_affect(
-            "shroud", level, level // 6, bitvector=AffectFlag.SANCTUARY, aftype=state.AFT_POWER,
+            "shroud",
+            level,
+            level // 6,
+            bitvector=AffectFlag.SANCTUARY,
+            aftype=state.AFT_POWER,
             msg="reduces damage taken by %d%%" % DAM_REDUX_BLACK_SANC,
         )
         victim.affect_add(af)
@@ -170,7 +176,11 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
         victim.send("You are surrounded by a black aura.\n")
         return
     af = handler.init_affect(
-        ctx.sn, level, level // 6, bitvector=AffectFlag.SANCTUARY, aftype=state.spell_aftype(ch),
+        ctx.sn,
+        level,
+        level // 6,
+        bitvector=AffectFlag.SANCTUARY,
+        aftype=state.spell_aftype(ch),
         msg="reduces damage taken by %d%%" % DAM_REDUX_SANC,
     )
     victim.affect_add(af)
@@ -179,6 +189,7 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
 
 
 # --- shocking grasp, sleep, slow, weaken ------------------------------------------------
+
 
 @api.spell(
     "sleep",
@@ -260,7 +271,9 @@ def spell_slow(ctx: api.SpellCtx) -> None:
         else:
             handler_game.act("$N can't get any slower than that.", ch, None, victim, merc.TO_CHAR)
         return
-    if victim is not ch and (handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.imm_flags & ImmFlag.MAGIC):
+    if victim is not ch and (
+        handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.imm_flags & ImmFlag.MAGIC
+    ):
         ch.send("Nothing seemed to happen.\n")
         victim.send("You feel momentarily lethargic.\n")
         return
@@ -272,8 +285,14 @@ def spell_slow(ctx: api.SpellCtx) -> None:
         return
     modifier = -1 - (level >= 18) - (level >= 25) - (level >= 32)
     af = handler.init_affect(
-        ctx.sn, level, level // 4, location=merc.APPLY_DEX, modifier=modifier, bitvector=AffectFlag.SLOW,
-        aftype=state.AFT_SPELL, msg="reduces likelihood of attacks and decreases dexterity by %d" % modifier,
+        ctx.sn,
+        level,
+        level // 4,
+        location=merc.APPLY_DEX,
+        modifier=modifier,
+        bitvector=AffectFlag.SLOW,
+        aftype=state.AFT_SPELL,
+        msg="reduces likelihood of attacks and decreases dexterity by %d" % modifier,
     )
     victim.affect_add(af)
     victim.send("You feel yourself moving more slowly.\n")
@@ -308,7 +327,12 @@ def spell_weaken(ctx: api.SpellCtx) -> None:
         ch.send("You failed to weaken them.\n")
         return
     af = handler.init_affect(
-        ctx.sn, level, level // 2, location=merc.APPLY_STR, modifier=-1 * (level // 8), bitvector=AffectFlag.WEAKEN,
+        ctx.sn,
+        level,
+        level // 2,
+        location=merc.APPLY_STR,
+        modifier=-1 * (level // 8),
+        bitvector=AffectFlag.WEAKEN,
         aftype=state.spell_aftype(ch),
     )
     victim.affect_add(af)
@@ -407,7 +431,11 @@ def spell_teleport(ctx: api.SpellCtx) -> None:
         return
     while True:
         destination = world.random_room(victim)
-        if not destination.room_flags & RoomFlag.NO_RECALL and not api.pack_module("kbk/lib/state.py").is_explore(destination) and not api.pack_module("kbk/lib/cabals_helpers.py").of(destination):
+        if (
+            not destination.room_flags & RoomFlag.NO_RECALL
+            and not api.pack_module("kbk/lib/state.py").is_explore(destination)
+            and not api.pack_module("kbk/lib/cabals_helpers.py").of(destination)
+        ):
             break
     if victim is not ch:
         victim.send("You have been teleported!\n")
@@ -460,7 +488,10 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
     ):
         victim.send("Spell failed.\n")
         return
-    if api.pack_module("kbk/lib/cabals_helpers.py").of(room) and api.pack_module("kbk/lib/cabals_helpers.py").of(room) != state.char(victim).cabal:
+    if (
+        api.pack_module("kbk/lib/cabals_helpers.py").of(room)
+        and api.pack_module("kbk/lib/cabals_helpers.py").of(room) != state.char(victim).cabal
+    ):
         victim.send("Spell failed.\n")
         return
     if victim.fighting is not None:
@@ -481,7 +512,11 @@ def spell_word_of_recall(ctx: api.SpellCtx) -> None:
 
 
 def _cone(
-    ctx: api.SpellCtx, dam: int, dam_type: int, effect: Callable[[Target, int, int, int], None], skip: Callable[[Living], bool]
+    ctx: api.SpellCtx,
+    dam: int,
+    dam_type: int,
+    effect: Callable[[Target, int, int, int], None],
+    skip: Callable[[Living], bool],
 ) -> None:
     """KBK magic.c spell_fire_breath 5428-5465 and spell_frost_breath
     5495-5532: the victim takes it all, each other one in its room a half
@@ -533,8 +568,12 @@ def spell_fire_breath(ctx: api.SpellCtx) -> None:
     hpch = ch.hit // 9
     dam = min(hpch + game_utils.dice(level, 5), ch.hit)
     game_utils.number_range(hpch // 9 + 1, hpch // 5)  # KBK's hp_dam: drawn, then never used
-    effects.fire_effect(cast("Room", victim.in_room), level, dam // 2, merc.TARGET_ROOM)  # Room: the victim stands somewhere
-    _cone(ctx, dam, merc.DAM_FIRE, effects.fire_effect, lambda vch: vch.is_same_group(ch) or state_checks.IS_IMMORTAL(vch))
+    effects.fire_effect(
+        cast("Room", victim.in_room), level, dam // 2, merc.TARGET_ROOM
+    )  # Room: the victim stands somewhere
+    _cone(
+        ctx, dam, merc.DAM_FIRE, effects.fire_effect, lambda vch: vch.is_same_group(ch) or state_checks.IS_IMMORTAL(vch)
+    )
 
 
 @api.spell(

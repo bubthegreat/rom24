@@ -25,6 +25,7 @@ Which guards trip the breaker:
   command, or one broken spec_fun shared by many mobs, would halt the live
   server for everyone.
 """
+
 from __future__ import annotations
 
 import collections
@@ -85,11 +86,7 @@ def describe(entity: Living | Items | None) -> str | None:
     if entity is None:
         return None
     try:
-        name = (
-            getattr(entity, "short_descr", None)
-            or getattr(entity, "name", None)
-            or type(entity).__name__
-        )
+        name = getattr(entity, "short_descr", None) or getattr(entity, "name", None) or type(entity).__name__
         vnum = getattr(entity, "vnum", None)
         return "%s (vnum %s)" % (name, vnum) if vnum else str(name)
     except Exception:  # noqa: BLE001 - a half-extracted entity must not break reporting

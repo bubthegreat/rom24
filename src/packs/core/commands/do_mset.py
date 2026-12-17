@@ -43,17 +43,13 @@ def do_mset(ctx: api.CommandCtx) -> None:
     # Set something.
     if arg2 == "str":
         if value < 3 or value > victim.get_max_train(merc.STAT_STR):
-            ch.send(
-                "Strength range is 3 to %d\n." % victim.get_max_train(merc.STAT_STR)
-            )
+            ch.send("Strength range is 3 to %d\n." % victim.get_max_train(merc.STAT_STR))
             return
         victim.perm_stat[merc.STAT_STR] = value
         return
     if arg2 == "int":
         if value < 3 or value > victim.get_max_train(merc.STAT_INT):
-            ch.send(
-                "Intelligence range is 3 to %d.\n" % victim.get_max_train(merc.STAT_INT)
-            )
+            ch.send("Intelligence range is 3 to %d.\n" % victim.get_max_train(merc.STAT_INT))
             return
         victim.perm_stat[merc.STAT_INT] = value
         return
@@ -65,17 +61,13 @@ def do_mset(ctx: api.CommandCtx) -> None:
         return
     if arg2 == "dex":
         if value < 3 or value > victim.get_max_train(merc.STAT_DEX):
-            ch.send(
-                "Dexterity range is 3 to %d.\n" % victim.get_max_train(merc.STAT_DEX)
-            )
+            ch.send("Dexterity range is 3 to %d.\n" % victim.get_max_train(merc.STAT_DEX))
             return
         victim.perm_stat[merc.STAT_DEX] = value
         return
     if arg2 == "con":
         if value < 3 or value > victim.get_max_train(merc.STAT_CON):
-            ch.send(
-                "Constitution range is 3 to %d.\n" % victim.get_max_train(merc.STAT_CON)
-            )
+            ch.send("Constitution range is 3 to %d.\n" % victim.get_max_train(merc.STAT_CON))
             return
         victim.perm_stat[merc.STAT_CON] = value
         return
@@ -94,9 +86,7 @@ def do_mset(ctx: api.CommandCtx) -> None:
         guild = state_checks.prefix_lookup(const.guild_table, arg3)
         if not guild:
             # Stock act_wiz.c 3468-3478: one line, the names joined by single spaces.
-            ch.send(
-                "Possible classes are: %s.\n" % " ".join(const.guild_table.keys())
-            )
+            ch.send("Possible classes are: %s.\n" % " ".join(const.guild_table.keys()))
             return
         victim.guild = guild
         return
@@ -164,7 +154,9 @@ def do_mset(ctx: api.CommandCtx) -> None:
         if value < -1 or value > 100:
             ch.send("Thirst range is -1 to 100.\n")
             return
-        cast("Pc", victim).condition[merc.COND_THIRST] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        cast("Pc", victim).condition[merc.COND_THIRST] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        )
         return
     if "drunk".startswith(arg2):
         if victim.is_npc():
@@ -173,7 +165,9 @@ def do_mset(ctx: api.CommandCtx) -> None:
         if value < -1 or value > 100:
             ch.send("Drunk range is -1 to 100.\n")
             return
-        cast("Pc", victim).condition[merc.COND_DRUNK] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        cast("Pc", victim).condition[merc.COND_DRUNK] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        )
         return
     if "full".startswith(arg2):
         if victim.is_npc():
@@ -182,7 +176,9 @@ def do_mset(ctx: api.CommandCtx) -> None:
         if value < -1 or value > 100:
             ch.send("Full range is -1 to 100.\n")
             return
-        cast("Pc", victim).condition[merc.COND_FULL] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        cast("Pc", victim).condition[merc.COND_FULL] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        )
         return
     if "hunger".startswith(arg2):
         if victim.is_npc():
@@ -191,7 +187,9 @@ def do_mset(ctx: api.CommandCtx) -> None:
         if value < -1 or value > 100:
             ch.send("Full range is -1 to 100.\n")
             return
-        cast("Pc", victim).condition[merc.COND_HUNGER] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        cast("Pc", victim).condition[merc.COND_HUNGER] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        )
         return
     if "race".startswith(arg2):
         race = state_checks.prefix_lookup(const.race_table, arg3)

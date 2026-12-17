@@ -27,14 +27,14 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if victim.is_affected(AffectFlag.SANCTUARY):
         if victim == ch:
             ch.send("You are already in sanctuary.\n")
         else:
-            handler_game.act(
-                "$N is already in sanctuary.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N is already in sanctuary.", ch, None, victim, merc.TO_CHAR)
         return
 
     af = handler_game.AFFECT_DATA()
@@ -46,7 +46,5 @@ def spell_sanctuary(ctx: api.SpellCtx) -> None:
     af.modifier = 0
     af.bitvector = AffectFlag.SANCTUARY
     ctx.put_affect(victim, af)
-    handler_game.act(
-        "$n is surrounded by a white aura.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n is surrounded by a white aura.", victim, None, None, merc.TO_ROOM)
     victim.send("You are surrounded by a white aura.\n")

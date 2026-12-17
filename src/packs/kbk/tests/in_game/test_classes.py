@@ -482,9 +482,27 @@ def test_darkshout_baalzebub_sends_a_nightwalker(players, monkeypatch):
 
 def test_each_name_finds_its_command(players):
     names = (
-        "crescent", "dent", "weapontrip", "chop", "garrotte", "kotegaeshi", "blackjack", "impale", "risingphoenixkick",
-        "doublespinkick", "entwine", "tripwire", "charge", "throwdown", "darkshout", "barkskin", "cranial", "legsweep",
-        "pummel", "intercept", "jinx",
+        "crescent",
+        "dent",
+        "weapontrip",
+        "chop",
+        "garrotte",
+        "kotegaeshi",
+        "blackjack",
+        "impale",
+        "risingphoenixkick",
+        "doublespinkick",
+        "entwine",
+        "tripwire",
+        "charge",
+        "throwdown",
+        "darkshout",
+        "barkskin",
+        "cranial",
+        "legsweep",
+        "pummel",
+        "intercept",
+        "jinx",
     )
     for name in names:
         found = interp.find_command(name, merc.MAX_LEVEL)
@@ -549,8 +567,7 @@ def ne_mobs():
 
 def ne_followers(ch, vnum=None):
     return [
-        mob for mob in instance.npcs.values()
-        if mob.master == ch.instance_id and (vnum is None or mob.vnum == vnum)
+        mob for mob in instance.npcs.values() if mob.master == ch.instance_id and (vnum is None or mob.vnum == vnum)
     ]
 
 
@@ -575,11 +592,33 @@ def ne_corpse(room, vnum, whose, level=30):
 
 
 def test_ne_spells_and_commands_are_here(booted_world):
-    tracerah = ("true sight", "resistance", "charge weapon", "chromatic fire", "blizzard", "sequester demon", "sigil of pain")
+    tracerah = (
+        "true sight",
+        "resistance",
+        "charge weapon",
+        "chromatic fire",
+        "blizzard",
+        "sequester demon",
+        "sigil of pain",
+    )
     necro = (
-        "hex", "dark summons", "banshee call", "minion tactics", "minion sanc", "minion flight", "minion sneak",
-        "minion haste", "minion recall", "minion trans", "maledict corpse", "decay corpse", "preserve",
-        "lesser golem", "greater golem", "mummify", "animate skeleton",
+        "hex",
+        "dark summons",
+        "banshee call",
+        "minion tactics",
+        "minion sanc",
+        "minion flight",
+        "minion sneak",
+        "minion haste",
+        "minion recall",
+        "minion trans",
+        "maledict corpse",
+        "decay corpse",
+        "preserve",
+        "lesser golem",
+        "greater golem",
+        "mummify",
+        "animate skeleton",
     )
     for name in tracerah:
         assert const.SPELLS.source(name) == "kbk/spells/classes_tracerah.py", name
@@ -696,7 +735,10 @@ def test_ne_hex_at_full_power(players, said, ne_mobs, monkeypatch):
     pin_range(monkeypatch, lambda low, high: high)
     ne_cast("hex", ch, mob)
     text = said(ch)
-    assert "unleashing a hex upon the cityguard!" in text.lower() and "You feel drained from the power of your hex." in text
+    assert (
+        "unleashing a hex upon the cityguard!" in text.lower()
+        and "You feel drained from the power of your hex." in text
+    )
     assert mob.affected_by & AffectFlag.CURSE and mob.affected_by & AffectFlag.BLIND
     assert mob.affected_by & AffectFlag.PLAGUE and mob.affected_by & AffectFlag.POISON
     assert ch.hit == int(1000 * ((98 - 12.0) / 100.1))
@@ -1107,7 +1149,9 @@ def test_tigerclaw_needs_an_open_hand(players, as_mob, monkeypatch):
 def test_bindwounds_heals_and_cures_blindness(players, monkeypatch):
     ch = as_assassin(players, "Asbind", "bindwounds", level=40)
     ch.hit = 100
-    ch.affect_add(handler_game.AFFECT_DATA(type="blindness", duration=5, bitvector=AffectFlag.BLIND, where=merc.TO_AFFECTS))
+    ch.affect_add(
+        handler_game.AFFECT_DATA(type="blindness", duration=5, bitvector=AffectFlag.BLIND, where=merc.TO_AFFECTS)
+    )
     as_percents(monkeypatch)
     out = run(ch, "bindwounds")
     assert "You focus on your injuries and bind your wounds.\nYou feel better.\n" in out
@@ -1134,9 +1178,13 @@ def test_vanish_moves_to_another_room_of_the_area(players, monkeypatch):
     here = ch.in_room
     monkeypatch.setattr(here.in_area.packs["kbk"], "explore", False)
     there = next(
-        room for room in instance.rooms.values()
-        if room.in_area is here.in_area and room is not here and room.vnum != 1212
-        and not room.room_flags & (RoomFlag.PRIVATE | RoomFlag.SOLITARY) and ch.can_see_room(room)
+        room
+        for room in instance.rooms.values()
+        if room.in_area is here.in_area
+        and room is not here
+        and room.vnum != 1212
+        and not room.room_flags & (RoomFlag.PRIVATE | RoomFlag.SOLITARY)
+        and ch.can_see_room(room)
     )
     pin_range(monkeypatch, lambda a, b: there.vnum if (a, b) == (0, 30000) else a)
     out = run(ch, "vanish")
@@ -1322,7 +1370,10 @@ def test_clearbrush_cuts_a_way_to_a_new_clearing(players, said):
         made = ch.in_room
         assert made is not room and made.instance_id in instance.rooms and made.in_area is room.in_area
         assert (made.vnum, made.name, made.sector_type, made.room_flags) == (
-            room.vnum + 10000, "A Clearing in the Wilderness", merc.SECT_FOREST, 0,
+            room.vnum + 10000,
+            "A Clearing in the Wilderness",
+            merc.SECT_FOREST,
+            0,
         )
         assert made.description == instance.room_templates[1299].description
         back = merc.rev_dir[door]

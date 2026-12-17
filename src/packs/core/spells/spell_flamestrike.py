@@ -26,7 +26,9 @@ def spell_flamestrike(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(6 + game_utils.c_div(level, 2), 8))
     if handler_magic.saves_spell(level, victim, merc.DAM_FIRE):
         dam = game_utils.c_div(dam, 2)

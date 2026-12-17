@@ -18,4 +18,5 @@ def do_brief(ctx: api.CommandCtx) -> None:
         ch.send("Short descriptions activated.\n")
         ch.comm |= CommFlag.BRIEF
 
+
 api.register("brief", do_brief, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

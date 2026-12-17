@@ -23,7 +23,9 @@ def do_echo(ctx: api.CommandCtx) -> None:
     # Stock act_wiz.c 671 sends the text as typed.
     for d in merc.descriptor_list:
         if d.is_connected(nanny.con_playing):
-            if cast("Living", d.character).trust >= ch.trust:  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
+            if (
+                cast("Living", d.character).trust >= ch.trust
+            ):  # Living: the con_playing test above (a playing descriptor holds its character; a nanny CharDummy lasts only until the password)
                 d.send("global> ")
             d.send(terminal.as_typed(argument) + "\n")
     return

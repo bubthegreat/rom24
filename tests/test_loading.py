@@ -1,4 +1,5 @@
 """A wrong area or code file is left out, and one report tells what loaded."""
+
 import json
 import os
 import shutil
@@ -47,7 +48,10 @@ def boot(tmp_path):
             (pack / path).parent.mkdir(parents=True, exist_ok=True)
             (pack / path).write_text(text if isinstance(text, str) else json.dumps(text))
         env = {
-            **os.environ, "PYROM_PACKS_DIR": str(root), "PYROM_AREAS_DIR": str(areas), "PYROM_PACKS": "zz",
+            **os.environ,
+            "PYROM_PACKS_DIR": str(root),
+            "PYROM_AREAS_DIR": str(areas),
+            "PYROM_PACKS": "zz",
             "PYTHONPATH": os.path.dirname(os.path.dirname(registry.__file__)),
         }
         for folder in ("PLAYER", "WORLD", "SYSTEM", "DOC"):
@@ -74,20 +78,30 @@ def test_the_boot_goes_on_and_tells(boot):
         room = {key: value for key, value in json.load(fp)[0].items() if key != "exits"}
     empty = {"mobiles": [], "objects": [], "resets": [], "shops": []}
     broken = {"area": {**area, "name": "Broken"}, "rooms": [{**room, "vnum": 9001, "sektor": 1}], **empty}
-    good = {"area": {**area, "name": "Good"}, "rooms": [
-        {**room, "vnum": 9100, "exits": {"north": {"to": 9001}, "east": {"to": 9101}}}, {**room, "vnum": 9101},
-    ], **empty}
-    told = boot({
-        **_files("broken", broken), "areas/broken/code.py": COMMAND % ("zzlost", "zzlost"),
-        **_files("good", good), "areas/good/code.py": COMMAND % ("zzgood", "zzgood"),
-        "commands/bad.py": "import nothing_like_it\n",
-        "commands/look.py": "from rom24 import api\n@api.command('look', pos=api.POS_DEAD, override=True)\ndef do_look(ctx):\n    pass\n",
-    })
+    good = {
+        "area": {**area, "name": "Good"},
+        "rooms": [
+            {**room, "vnum": 9100, "exits": {"north": {"to": 9001}, "east": {"to": 9101}}},
+            {**room, "vnum": 9101},
+        ],
+        **empty,
+    }
+    told = boot(
+        {
+            **_files("broken", broken),
+            "areas/broken/code.py": COMMAND % ("zzlost", "zzlost"),
+            **_files("good", good),
+            "areas/good/code.py": COMMAND % ("zzgood", "zzgood"),
+            "commands/bad.py": "import nothing_like_it\n",
+            "commands/look.py": "from rom24 import api\n@api.command('look', pos=api.POS_DEAD, override=True)\ndef do_look(ctx):\n    pass\n",
+        }
+    )
     assert told["rooms"] == [3001, 3014, 9100, 9101]
     assert told["commands"] == ["zzgood"]
     assert told["exits"][:2] == [False, True]
     assert sorted(subsystem for subsystem, _text in told["reported"]) == [
-        "load_area zz/areas/broken", "load_pack_code zz/commands/bad.py",
+        "load_area zz/areas/broken",
+        "load_pack_code zz/commands/bad.py",
     ]
     lines = told["report"].splitlines()
     assert lines[0] == "Loaded:" and lines[1].startswith("  core: ")
@@ -104,7 +118,10 @@ def test_the_boot_goes_on_and_tells(boot):
     ]
     failed = lines[lines.index("Failed:") + 1 :]
     assert failed[0] == "  zz/commands/bad.py: ModuleNotFoundError: No module named 'nothing_like_it'"
-    assert failed[1].startswith("  zz/areas/broken: AreaFileError: bad area file ") and "row 9001, field 'sektor'" in failed[1]
+    assert (
+        failed[1].startswith("  zz/areas/broken: AreaFileError: bad area file ")
+        and "row 9001, field 'sektor'" in failed[1]
+    )
 
 
 @pytest.mark.parametrize("file, text", [("rooms", None), ("area", None), ("area", "[]"), ("shops", "{")])

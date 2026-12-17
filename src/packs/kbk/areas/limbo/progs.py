@@ -66,7 +66,11 @@ def invoke_prog_tattoo_detlef(ctx: Ctx) -> None:
     for location in (merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
         ch.affect_add(
             handler.init_affect(
-                "phat blunt", ch.level, ch.level // 4, location=location, modifier=ch.level // 3,
+                "phat blunt",
+                ch.level,
+                ch.level // 4,
+                location=location,
+                modifier=ch.level // 3,
                 aftype=state.AFT_SKILL,
             )
         )
@@ -101,22 +105,37 @@ def fight_prog_tattoo_kat(ctx: Ctx) -> None:
         if not victim.is_affected("plague"):
             victim.affect_add(
                 handler.init_affect(
-                    "plague", ch.level, ch.level // 4, location=merc.APPLY_STR, modifier=-7,
-                    bitvector=api.AffectFlag.PLAGUE, owner=ch.true_name,
+                    "plague",
+                    ch.level,
+                    ch.level // 4,
+                    location=merc.APPLY_STR,
+                    modifier=-7,
+                    bitvector=api.AffectFlag.PLAGUE,
+                    owner=ch.true_name,
                 )
             )
         if not victim.is_affected("poison"):
             victim.affect_add(
                 handler.init_affect(
-                    "poison", ch.level, ch.level // 4, location=merc.APPLY_STR, modifier=-5,
-                    bitvector=api.AffectFlag.POISON, owner=ch.true_name,
+                    "poison",
+                    ch.level,
+                    ch.level // 4,
+                    location=merc.APPLY_STR,
+                    modifier=-5,
+                    bitvector=api.AffectFlag.POISON,
+                    owner=ch.true_name,
                 )
             )
         if not victim.is_affected("haunting"):
             victim.affect_add(
                 handler.init_affect(
-                    "haunting", ch.level, ch.level // 4, location=merc.APPLY_SAVES, modifier=ch.level // 2,
-                    bitvector=api.AffectFlag.CURSE, owner=ch.true_name,
+                    "haunting",
+                    ch.level,
+                    ch.level // 4,
+                    location=merc.APPLY_SAVES,
+                    modifier=ch.level // 2,
+                    bitvector=api.AffectFlag.CURSE,
+                    owner=ch.true_name,
                 )
             )
         victim.send("You lurch forward and feel very sick.\n")
@@ -135,13 +154,20 @@ def invoke_prog_tattoo_daed(ctx: Ctx) -> None:
         return
     ch.affect_add(
         handler.init_affect(
-            "haste", duration=5, location=merc.APPLY_DEX, modifier=15, bitvector=api.AffectFlag.HASTE,
+            "haste",
+            duration=5,
+            location=merc.APPLY_DEX,
+            modifier=15,
+            bitvector=api.AffectFlag.HASTE,
             aftype=state.AFT_POWER,
         )
     )
     act(
         "Your blood races as $p glows briefly...hey, keep that in your pants!\nYour blood shouldn't be racing there...",
-        ch, obj, None, merc.TO_CHAR,
+        ch,
+        obj,
+        None,
+        merc.TO_CHAR,
     )
     act("$n's pants seem to move slightly as $p glows.", ch, obj, None, merc.TO_ROOM)
 
@@ -169,8 +195,13 @@ def fight_prog_tattoo_daed(ctx: Ctx) -> None:
     act("$N appears to be blinded.", ch, None, victim, merc.TO_NOTVICT)
     victim.affect_add(
         handler.init_affect(
-            "blindness", duration=ch.level // 7, location=merc.APPLY_HITROLL, modifier=-10,
-            bitvector=api.AffectFlag.BLIND, aftype=state.AFT_MALADY, owner=ch.true_name,
+            "blindness",
+            duration=ch.level // 7,
+            location=merc.APPLY_HITROLL,
+            modifier=-10,
+            bitvector=api.AffectFlag.BLIND,
+            aftype=state.AFT_MALADY,
+            owner=ch.true_name,
         )
     )
 
@@ -212,9 +243,27 @@ def invoke_prog_tattoo_ormthrak(ctx: Ctx) -> None:
         return
     act("You call the power of your lord, Ormthrak, upon $N!", ch, None, victim, merc.TO_CHAR)
     _kbk().command(ch, "whisper", ORMTHRAK_WORDS)
-    act("Shadowy arms fade into existence and grasp your body, restricting your movement!", ch, None, victim, merc.TO_VICT)
-    act("Shadowy arms fade into existence and grasp $N's body, restricting his movement!", ch, None, victim, merc.TO_NOTVICT)
-    act("Shadowy arms fade into existence and grasp $N's body, restricting his movement!", ch, None, victim, merc.TO_CHAR)
+    act(
+        "Shadowy arms fade into existence and grasp your body, restricting your movement!",
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
+    )
+    act(
+        "Shadowy arms fade into existence and grasp $N's body, restricting his movement!",
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
+    )
+    act(
+        "Shadowy arms fade into existence and grasp $N's body, restricting his movement!",
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
+    )
     victim.affect_add(handler.init_affect("shadowstrike", ch.level, 5, aftype=state.AFT_POWER, name="dark embrace"))
     ch.affect_add(handler.init_affect("dark embrace", ch.level, 5, aftype=state.AFT_POWER))
     state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
@@ -234,11 +283,20 @@ def _channel(ch: Living, level: int, damroll: int) -> None:
     """Zornath's power, at its level: KBK's two affects of "omnipotent wrath"."""
     state = api.pack_module("kbk/lib/state.py")
     handler = api.pack_module("kbk/lib/sys_handler.py")
-    for aftype, location, modifier in ((state.AFT_POWER, merc.APPLY_NONE, 0), (state.AFT_INVIS, merc.APPLY_DAMROLL, damroll)):
+    for aftype, location, modifier in (
+        (state.AFT_POWER, merc.APPLY_NONE, 0),
+        (state.AFT_INVIS, merc.APPLY_DAMROLL, damroll),
+    ):
         ch.affect_add(
             handler.init_affect(
-                "omnipotent wrath", level, 1, location=location, modifier=modifier, aftype=aftype,
-                name="omnipotent wrath", msg="channeling Zornath's might",
+                "omnipotent wrath",
+                level,
+                1,
+                location=location,
+                modifier=modifier,
+                aftype=aftype,
+                name="omnipotent wrath",
+                msg="channeling Zornath's might",
             )
         )
 
@@ -253,12 +311,24 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
     if not _kbk().is_worn(obj) or victim is None:
         return
     if not ch.is_affected("omnipotent wrath"):
-        act("$n's body begins shimmering softly as Zornath's power channels through $m.", ch, None, victim, merc.TO_NOTVICT)
-        act("$n's body begins shimmering softly as Zornath's power channels through $m.", ch, None, victim, merc.TO_VICT)
-        act("Your body begins shimmering softly as Zornath's power channels through it.", ch, None, victim, merc.TO_CHAR)
+        act(
+            "$n's body begins shimmering softly as Zornath's power channels through $m.",
+            ch,
+            None,
+            victim,
+            merc.TO_NOTVICT,
+        )
+        act(
+            "$n's body begins shimmering softly as Zornath's power channels through $m.", ch, None, victim, merc.TO_VICT
+        )
+        act(
+            "Your body begins shimmering softly as Zornath's power channels through it.", ch, None, victim, merc.TO_CHAR
+        )
         _channel(ch, 1, 4)
         return
-    counter = cast("AFFECT_DATA", state_checks.affect_find(ch.affected, "omnipotent wrath")).level  # AFFECT_DATA: is_affected above
+    counter = cast(
+        "AFFECT_DATA", state_checks.affect_find(ch.affected, "omnipotent wrath")
+    ).level  # AFFECT_DATA: is_affected above
     if counter >= 4:
         act("A bolt of energy explodes from within $n towards $N!", ch, None, victim, merc.TO_NOTVICT)
         act("A bolt of energy explodes from within $n towards you!", ch, None, victim, merc.TO_VICT)
@@ -277,14 +347,26 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
         act("$n is lifted into the air, arms towards the sky.", ch, None, victim, merc.TO_VICT)
         act("You are lifted into the air, your arms spread towards the sky.", ch, None, victim, merc.TO_CHAR)
         _kbk().command(ch, "yell", "Zornath! Grant me your divine assistance to crush he who would oppose you!")
-        _kbk().command(ch, "zecho", "The sky darkens as countless lightning bolts of immense strength begin to plummet to the earth!")
+        _kbk().command(
+            ch,
+            "zecho",
+            "The sky darkens as countless lightning bolts of immense strength begin to plummet to the earth!",
+        )
         act("Zornath's lightning bolts obliterate $N completely!", ch, None, victim, merc.TO_NOTVICT)
-        act("You feel an immense pain and a charge of electricity, and everything goes black.", ch, None, victim, merc.TO_VICT)
+        act(
+            "You feel an immense pain and a charge of electricity, and everything goes black.",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
         act("Zornath's lightning bolts obliterate $N completely!", ch, None, victim, merc.TO_CHAR)
         if not victim.is_npc():
             api.pack_module("kbk/lib/fight.py").raw_kill(ch, victim)
         else:
-            kbk_fight.named_blow(ch, victim, game_utils.number_range(100, 150), merc.DAM_SLASH, "wrath of Zornath", 1500)
+            kbk_fight.named_blow(
+                ch, victim, game_utils.number_range(100, 150), merc.DAM_SLASH, "wrath of Zornath", 1500
+            )
         ch.affect_strip("omnipotent wrath")
         return
     if chance <= 100 - counter * 5:
@@ -300,7 +382,13 @@ def fight_prog_tattoo_zornath(ctx: Ctx) -> None:
             text = "$n's body is surrounded by a flaming aura as Zornath's power channels through $m!"
             act(text, ch, None, victim, merc.TO_NOTVICT)
             act(text, ch, None, victim, merc.TO_VICT)
-            act("Your body is surrounded by a flaming aura as Zornath's power channels through it!", ch, None, victim, merc.TO_CHAR)
+            act(
+                "Your body is surrounded by a flaming aura as Zornath's power channels through it!",
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
+            )
         ch.affect_strip("omnipotent wrath")
         _channel(ch, counter + 1, (counter + 1) * 4)
         return
@@ -323,12 +411,23 @@ def fight_prog_tattoo_tracerah(ctx: Ctx) -> None:
     if game_utils.number_percent() > 96:
         if victim.is_affected("confuse"):
             return
-        act("Your heart races and you begin to panic as an intense feeling of delirium overcomes you!", ch, None, victim, merc.TO_VICT)
+        act(
+            "Your heart races and you begin to panic as an intense feeling of delirium overcomes you!",
+            ch,
+            None,
+            victim,
+            merc.TO_VICT,
+        )
         act("An expression of panic overcomes $N.", ch, None, victim, merc.TO_NOTVICT)
         act("An expression of panic overcomes $N.", ch, None, victim, merc.TO_CHAR)
         victim.affect_add(
             handler.init_affect(
-                "confuse", ch.level, 12, bitvector=_kbk().LOOKING_GLASS, aftype=state.AFT_MALADY, name="delirium",
+                "confuse",
+                ch.level,
+                12,
+                bitvector=_kbk().LOOKING_GLASS,
+                aftype=state.AFT_MALADY,
+                name="delirium",
             )
         )
         if not victim.is_affected("deafen"):
@@ -354,7 +453,13 @@ def graeliks_throne(ctx: Ctx) -> bool:
         act("$n %ssits on $p and rests." % wakes, ch, throne, None, merc.TO_ROOM)
     else:
         act("The mere touch of $p burns you to a crisp.", ch, throne, None, merc.TO_CHAR)
-        act("$n %stries to sit on $p, but merely touching it burns them to a crisp." % wakes, ch, throne, None, merc.TO_ROOM)
+        act(
+            "$n %stries to sit on $p, but merely touching it burns them to a crisp." % wakes,
+            ch,
+            throne,
+            None,
+            merc.TO_ROOM,
+        )
         api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
     ch.position = merc.POS_SITTING
     return True

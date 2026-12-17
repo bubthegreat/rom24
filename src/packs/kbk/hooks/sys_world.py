@@ -92,4 +92,8 @@ def kbk_names(name: str) -> Literal[True] | None:
     letters, and none that starts one of KBK's reserved words. (Stock's
     other refusals stay: KBK has no clan names and no test of capitals or
     of "Alan", but the engine asks for refusals only.)"""
-    return True if len(name) < 3 or game_utils.is_name(name, api.pack_module("kbk/lib/creation_helpers.py").RESERVED) else None  # None: the other answers count
+    return (
+        True
+        if len(name) < 3 or game_utils.is_name(name, api.pack_module("kbk/lib/creation_helpers.py").RESERVED)
+        else None
+    )  # None: the other answers count

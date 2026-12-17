@@ -7,6 +7,7 @@ drives the real command through run() where it can.
 
 Raw output keeps the port's colour escapes: "[[" prints as "[".
 """
+
 import json
 import os
 import time
@@ -101,9 +102,7 @@ def test_guild_sends_only_the_stock_lines(discord, booted_world):
         assert run(imm, "guild guildvictimtwo loner") == "They are now a loner.\n"
         assert victim.captured[-1] == "You are now a loner.\n"
         assert victim.clan.name == "loner"
-        assert run(imm, "guild guildvictimtwo rom") == (
-            "They are now a member of clan Rom.\n"
-        )
+        assert run(imm, "guild guildvictimtwo rom") == ("They are now a member of clan Rom.\n")
         assert victim.clan.name == "rom"
         assert discord.drain() == []
     finally:
@@ -233,23 +232,35 @@ def _restrung(item):
     item.affected = []
     item.affect_add(
         handler_game.AFFECT_DATA(
-            where=merc.TO_OBJECT, type="bless", level=7, duration=3,
-            location=merc.APPLY_HITROLL, modifier=2, bitvector=0,
+            where=merc.TO_OBJECT,
+            type="bless",
+            level=7,
+            duration=3,
+            location=merc.APPLY_HITROLL,
+            modifier=2,
+            bitvector=0,
         )
     )
-    item.extra_descr = [
-        world_classes.ExtraDescrData(keyword="zzrune", description="A rune.\n")
-    ]
+    item.extra_descr = [world_classes.ExtraDescrData(keyword="zzrune", description="A rune.\n")]
     return item
 
 
 def _fields(item):
     return (
-        item.name, item.short_descr, item.description, item.item_type,
-        list(item.value), item.level, item.cost, item.weight, item.timer,
-        item.condition, item.material, bool(item.extra_flags & ExtraFlag.GLOW), item.enchanted,
-        [(a.where, a.type, a.level, a.duration, a.location, a.modifier)
-         for a in item.affected],
+        item.name,
+        item.short_descr,
+        item.description,
+        item.item_type,
+        list(item.value),
+        item.level,
+        item.cost,
+        item.weight,
+        item.timer,
+        item.condition,
+        item.material,
+        bool(item.extra_flags & ExtraFlag.GLOW),
+        item.enchanted,
+        [(a.where, a.type, a.level, a.duration, a.location, a.modifier) for a in item.affected],
         [(e.keyword, e.description) for e in item.extra_descr],
     )
 
@@ -283,13 +294,18 @@ def test_clone_object_reverses_the_affects_and_extra_descriptions(discord, boote
     affects at the head of the clone's list, and each extra description
     goes at the head too, so the clone holds both lists reversed. The
     port matches (Items.affect_add prepends; clone_item reverses the
-    parent's own descriptions); this pins it with two of each. """
+    parent's own descriptions); this pins it with two of each."""
     imm = make_pc(name="Cloneorder", level=merc.MAX_LEVEL, room_vnum=ROOM)
     parent = _restrung(spawn_item(SWORD, imm))
     parent.affect_add(
         handler_game.AFFECT_DATA(
-            where=merc.TO_OBJECT, type="curse", level=7, duration=4,
-            location=merc.APPLY_DAMROLL, modifier=1, bitvector=0,
+            where=merc.TO_OBJECT,
+            type="curse",
+            level=7,
+            duration=4,
+            location=merc.APPLY_DAMROLL,
+            modifier=1,
+            bitvector=0,
         )
     )
     parent.extra_descr.append(world_classes.ExtraDescrData(keyword="zzmark", description="A mark.\n"))
@@ -361,10 +377,18 @@ def test_obj_check_levels_match_stock(discord, booted_world):
     imm = make_pc(name="Objcheck", level=merc.MAX_LEVEL, room_vnum=ROOM)
     item = spawn_item(SWORD, imm)
     cases = [
-        (56, 60, 99999, True), (55, 20, 1000, True), (55, 21, 0, False),
-        (54, 10, 500, True), (54, 11, 0, False), (54, 0, 501, False),
-        (53, 5, 250, True), (53, 6, 0, False), (53, 0, 251, False),
-        (52, 0, 100, True), (52, 1, 0, False), (52, 0, 101, False),
+        (56, 60, 99999, True),
+        (55, 20, 1000, True),
+        (55, 21, 0, False),
+        (54, 10, 500, True),
+        (54, 11, 0, False),
+        (54, 0, 501, False),
+        (53, 5, 250, True),
+        (53, 6, 0, False),
+        (53, 0, 251, False),
+        (52, 0, 100, True),
+        (52, 1, 0, False),
+        (52, 0, 101, False),
         (51, 0, 0, False),
     ]
     try:
@@ -485,8 +509,7 @@ def test_mfind_walks_the_vnums_in_order(discord, booted_world):
     imm = make_pc(name="Mfinder", level=merc.MAX_LEVEL, room_vnum=ROOM)
     try:
         expected = "".join(
-            "[[%5d]] %s\n" % (vnum, instance.npc_templates[vnum].short_descr)
-            for vnum in (915, 1119, 3002)
+            "[[%5d]] %s\n" % (vnum, instance.npc_templates[vnum].short_descr) for vnum in (915, 1119, 3002)
         )
         assert run(imm, "mfind grocer") == expected
         assert discord.drain() == []
@@ -593,9 +616,7 @@ def test_mstat_flag_lines_use_the_stock_bit_names(discord, booted_world):
         assert "Comm: %s\n" % flags.text(mob.comm) in out
         assert "Offense: %s\n" % flags.text(mob.off_flags) in out
         assert "Resist: %s\n" % flags.text(mob.res_flags) in out
-        assert "Form: %s\nParts: %s\n" % (
-            flags.text(mob.form), flags.text(mob.parts)
-        ) in out
+        assert "Form: %s\nParts: %s\n" % (flags.text(mob.form), flags.text(mob.parts)) in out
         mob.affected_by |= AffectFlag.SANCTUARY
         assert "Affected by sanctuary\n" in run(imm, "mstat cityguard")
         assert discord.drain() == []
@@ -613,8 +634,7 @@ def test_mstat_long_description_and_special_lines(discord, booted_world):
     try:
         out = run(imm, "mstat cityguard")
         assert (
-            "Long  description: %s\nMobile has special procedure spec_guard.\n"
-            % mob.long_descr.rstrip("\n")
+            "Long  description: %s\nMobile has special procedure spec_guard.\n" % mob.long_descr.rstrip("\n")
         ) in out
         assert discord.drain() == []
     finally:
@@ -692,9 +712,7 @@ def test_mset_smashes_tildes_first(discord, mset_pair):
         ("str", "18", lambda v: v.perm_stat[merc.STAT_STR] == 18),
         ("int", "17", lambda v: v.perm_stat[merc.STAT_INT] == 17),
         # The port never had a "Wis set to" line; kept to cover the field.
-        pytest.param(
-            "wis", "14", lambda v: v.perm_stat[merc.STAT_WIS] == 14, id="wis-was-already-silent"
-        ),
+        pytest.param("wis", "14", lambda v: v.perm_stat[merc.STAT_WIS] == 14, id="wis-was-already-silent"),
         ("dex", "16", lambda v: v.perm_stat[merc.STAT_DEX] == 16),
         ("con", "15", lambda v: v.perm_stat[merc.STAT_CON] == 15),
         ("sex", "2", lambda v: v.sex == 2 and v.true_sex == 2),
@@ -746,9 +764,7 @@ def test_mset_class_lists_the_classes_in_one_line(discord, mset_pair):
     names joined by single spaces, then ".". The port put a space after the
     last name too."""
     imm, victim = mset_pair
-    assert run(imm, "mset msetvictim class nosuch") == (
-        "Possible classes are: mage cleric thief warrior.\n"
-    )
+    assert run(imm, "mset msetvictim class nosuch") == ("Possible classes are: mage cleric thief warrior.\n")
     assert discord.drain() == []
 
 

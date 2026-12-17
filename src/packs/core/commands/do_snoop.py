@@ -47,7 +47,9 @@ def do_snoop(ctx: api.CommandCtx) -> None:
         ch.send("Busy already.\n")
         return
     if (
-        not ch.is_room_owner(cast("Room", victim.in_room))  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room)
+        not ch.is_room_owner(
+            cast("Room", victim.in_room)
+        )  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room)
         and ch.in_room != victim.in_room
         and cast("Room", victim.in_room).is_private()  # Room: as above
         and not state_checks.IS_TRUSTED(ch, merc.MAX_LEVEL)
@@ -66,9 +68,7 @@ def do_snoop(ctx: api.CommandCtx) -> None:
             d = d.snoop_by
     victim.desc.snoop_by = ch.desc
     # Stock act_wiz.c 2169-2170: the name as typed.
-    buf = "$N starts snooping on %s" % terminal.as_typed(
-        victim.short_descr if ch.is_npc() else victim.name
-    )
+    buf = "$N starts snooping on %s" % terminal.as_typed(victim.short_descr if ch.is_npc() else victim.name)
     handler_game.wiznet(buf, ch, None, WizFlag.SNOOPS, WizFlag.SECURE, ch.trust)
     ch.send("Ok.\n")
     return

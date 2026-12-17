@@ -95,12 +95,14 @@ function that uses it, each time:
 ```python
 from rom24 import api
 
+
 @api.spell("kbk fireball", ...)
 def spell_kbk_fireball(ctx):
     fight = api.pack_module("kbk/lib/fight.py")
     state = api.pack_module("kbk/lib/state.py")
     dam = ctx.dice(ctx.level, 8)
-    if state.skill(ctx.ch, "elemental affinity") > 75: ...
+    if state.skill(ctx.ch, "elemental affinity") > 75:
+        ...
     fight.damage(ctx.ch, ctx.target, dam, ctx.sn, api.DAM_FIRE)
 ```
 

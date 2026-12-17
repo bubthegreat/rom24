@@ -133,7 +133,11 @@ def _refused(ch: Living, deed: str, target: Living | Items | Room | None) -> str
     state = api.pack_module("kbk/lib/state.py")
     one = handler_ch.answers_for(ch)
     if deed == "steal":
-        return "The coins of the dead stick to their fingers." if state.is_permanent_ghost(cast("Living", target)) else None
+        return (
+            "The coins of the dead stick to their fingers."
+            if state.is_permanent_ghost(cast("Living", target))
+            else None
+        )
     if one.is_npc() or state_checks.IS_IMMORTAL(one):
         return None
     ghost = state.is_permanent_ghost(one)
@@ -169,7 +173,11 @@ def _of_a_mob(ch: Living, deed: str, mob: Living) -> str | None:
         return "The dead have no part in cabals."
     if ch.fighting is mob:
         return None  # whose_fight settles it
-    return "That is a fight of the living." if any(not state.is_permanent_ghost(one) for _foe, one in _foes_of(mob)) else None
+    return (
+        "That is a fight of the living."
+        if any(not state.is_permanent_ghost(one) for _foe, one in _foes_of(mob))
+        else None
+    )
 
 
 def _foes_of(mob: Living) -> list[tuple[Living, Living]]:
@@ -217,7 +225,9 @@ def ghost_death(victim: Living, killer: Living) -> Literal[True] | None:
     victim.hit = victim.mana = victim.move = 1
     cast("Room", victim.in_room).get(victim)  # Room: it died somewhere
     instance.rooms[instance.instances_by_room[merc.ROOM_VNUM_TEMPLE][0]].put(victim)
-    victim.send("You scatter like mist in the wind. All that you had crumbles to dust, and slowly you take shape again.\n")
+    victim.send(
+        "You scatter like mist in the wind. All that you had crumbles to dust, and slowly you take shape again.\n"
+    )
     handler_game.act("A ghost slowly takes shape.", victim, None, None, merc.TO_ROOM)
     victim.do_look("auto")
     return True
@@ -247,7 +257,8 @@ def do_go(ctx: api.CommandCtx) -> None:
     else:
         ch.send(
             "A light waits for you. If you go, this life is over, and there is no way back.\n"
-            "It will take you in %d hours, if you do not go before. To go, type 'go to the light now'.\n" % _hours_left(ch)
+            "It will take you in %d hours, if you do not go before. To go, type 'go to the light now'.\n"
+            % _hours_left(ch)
         )
 
 
@@ -278,7 +289,8 @@ def _write_down(ch: Living, hours: int, kind: str) -> None:
     row = (
         kind,
         "[%2d %5s %s]" % (ch.level, const.pc_race_table[ch.race.name].who_name, cast("const.Guild", ch.guild).who_name),
-        "%s%s%s%s%s" % (
+        "%s%s%s%s%s"
+        % (
             cabals.row(cabals.of(ch)).who_name,
             cabals.empire_who(cast("int", held.empire)),
             api.pack_module("kbk/lib/state.py").original_name(ch),

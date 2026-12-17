@@ -86,6 +86,7 @@ TRIAGE_CLASSES = "DIVERGENCE, PORT-DESIGN, STOCK-BUILD or DEFERRED"
 @dataclass
 class StepRecord:
     """What one step did on both servers: its label, kind, who ran it, each side's output, and pass counts."""
+
     index: int
     label: str
     kind: str  # login, cmd, seed, rng, wait, step, send, drop, drain, final, files
@@ -109,6 +110,7 @@ class StepRecord:
 @dataclass
 class Failure:
     """Why a run stopped early: the step, which server (stock, port or runner), and the message."""
+
     step_index: int
     step_label: str
     server: str  # "stock", "port" or "runner"
@@ -123,6 +125,7 @@ class Failure:
 @dataclass
 class RunRecord:
     """The record of one scenario run: its name, seed, epoch, the steps, any failure, and extra info."""
+
     scenario: str
     seed: int
     epoch: int
@@ -136,6 +139,7 @@ class HunkResult:
     """One differing hunk of one step and player, with an id like 3.1, and the allowlist rule that covers it (None
     if none does).
     """
+
     id: str
     step: StepRecord
     player: str | None  # None: a hunk of a step that has no player (an RNG TRACE in a drain or a restart)
@@ -146,6 +150,7 @@ class HunkResult:
 @dataclass
 class StepAnalysis:
     """One step after comparison: the comparison per player, its hunks, and the drift, lag and telnet flags."""
+
     step: StepRecord
     comparisons: dict[str, normalize.Comparison]
     hunks: list[HunkResult]
@@ -158,6 +163,7 @@ class StepAnalysis:
 @dataclass
 class Analysis:
     """The comparison of a whole run: each step's analysis and the failure, if any."""
+
     steps: list[StepAnalysis]
     failure: Failure | None = None
 
@@ -540,25 +546,27 @@ def _trace_section(h: HunkResult, trace: TraceCheck) -> list[str]:
             out.append("%s %d %s" % (">" if at == index else " ", at + 1, line))
         return out or ["(no draws)"]
 
-    return [
-        "RNG TRACE hunk %s%s: NOT ALLOWED. The first draw that differs is draw %d since the last check. "
-        "It came from %s on stock and %s on the port. Only op, arguments, result and n are compared."
-        % (
-            h.id,
-            " (%s)" % h.player if h.player else "",
-            index + 1,
-            where.get("stock", "?"),
-            where.get("port", "?"),
-        ),
-        "",
-    ] + (
-        ["callers not resolved: %s" % trace["callers_error"], ""] if trace.get("callers_error") else []
-    ) + [
-        "<table><tr><th>stock</th><th>port</th></tr>",
-        "<tr><td>%s</td><td>%s</td></tr></table>"
-        % (_pre(numbered(found["stock"], True)), _pre(numbered(found["port"], False))),
-        "",
-    ]
+    return (
+        [
+            "RNG TRACE hunk %s%s: NOT ALLOWED. The first draw that differs is draw %d since the last check. "
+            "It came from %s on stock and %s on the port. Only op, arguments, result and n are compared."
+            % (
+                h.id,
+                " (%s)" % h.player if h.player else "",
+                index + 1,
+                where.get("stock", "?"),
+                where.get("port", "?"),
+            ),
+            "",
+        ]
+        + (["callers not resolved: %s" % trace["callers_error"], ""] if trace.get("callers_error") else [])
+        + [
+            "<table><tr><th>stock</th><th>port</th></tr>",
+            "<tr><td>%s</td><td>%s</td></tr></table>"
+            % (_pre(numbered(found["stock"], True)), _pre(numbered(found["port"], False))),
+            "",
+        ]
+    )
 
 
 def _triage(analysis: Analysis) -> list[str]:

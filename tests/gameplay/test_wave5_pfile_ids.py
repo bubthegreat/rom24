@@ -21,6 +21,7 @@ of 245 nines pushed the counter so far that the next item file name was
 too long to open. Now an id above db.MAX_PFILE_ID (10**18 - 1) is
 ignored, with a warning, in an item file name and in a login stub.
 """
+
 import json
 import logging
 import os
@@ -93,11 +94,7 @@ def logins(booted_world, monkeypatch, tmp_path):
     yield connect
     for d in made:
         ch = d.character
-        if (
-            d.is_connected(nanny.con_playing)
-            and ch is not None
-            and ch.instance_id in instance.characters
-        ):
+        if d.is_connected(nanny.con_playing) and ch is not None and ch.instance_id in instance.characters:
             ch.extract(True)
         comm.close_socket(d)
 
@@ -295,9 +292,7 @@ WHERE = ["carried", "worn", "in a bag", "in a bag in a bag"]
 
 @pytest.mark.parametrize("order", ["A first", "B first"])
 @pytest.mark.parametrize("where", WHERE)
-def test_a_shared_id_gives_each_character_its_own_object(
-    two_pfiles_at, logins, where, order, discord, caplog
-):
+def test_a_shared_id_gives_each_character_its_own_object(two_pfiles_at, logins, where, order, discord, caplog):
     caplog.set_level(logging.INFO)
     a_name, b_name = two_pfiles_at(where)
     shared = _saved(a_name)["inventory"]
@@ -306,9 +301,7 @@ def test_a_shared_id_gives_each_character_its_own_object(
     b_ids = _held_ids(db_.character)
     assert a_ids.isdisjoint(b_ids)
     assert len(a_ids) == len(b_ids)
-    assert sorted(instance.items[i].vnum for i in a_ids) == sorted(
-        instance.items[i].vnum for i in b_ids
-    )
+    assert sorted(instance.items[i].vnum for i in a_ids) == sorted(instance.items[i].vnum for i in b_ids)
     # Each object is held by the character that lists it.
     for d, ids in ((da, a_ids), (db_, b_ids)):
         for item_id in ids:
@@ -328,9 +321,7 @@ def test_a_shared_id_gives_each_character_its_own_object(
             assert instance.items[sword_id]._environment == bag_id
     if where == "in a bag in a bag":
         for d in (da, db_):
-            (outer_id,) = [
-                i for i in d.character.inventory if instance.items[i].vnum == BAG
-            ]
+            (outer_id,) = [i for i in d.character.inventory if instance.items[i].vnum == BAG]
             (inner_id,) = instance.items[outer_id].inventory
             assert instance.items[inner_id].vnum == BAG
             assert instance.items[inner_id]._environment == outer_id
@@ -347,8 +338,7 @@ def test_a_shared_id_gives_each_character_its_own_object(
     assert len(second.inventory) == len(shared)
     for old, new in zip(shared, second.inventory):
         assert (
-            "Pc.__init__: %s's item %d is also %s's; loaded as %d."
-            % (second.name, old, first.name, new)
+            "Pc.__init__: %s's item %d is also %s's; loaded as %d." % (second.name, old, first.name, new)
         ) in caplog.text
     assert "already loaded" not in caplog.text
     assert discord.drain() == []
@@ -411,9 +401,7 @@ def test_the_old_shared_file_is_gone_from_b_after_its_save(two_pfiles_at, logins
 
 
 @pytest.mark.parametrize("order", ["A first", "B first"])
-def test_an_own_bag_keeps_a_copy_of_an_object_another_pfile_holds(
-    logins, order, discord
-):
+def test_an_own_bag_keeps_a_copy_of_an_object_another_pfile_holds(logins, order, discord):
     """B's own bag lists A's sword (a crash between saves after A gave it
     to B, who put it in the bag). Each character keeps a sword."""
     _make_saved_player(logins, "Holdc")
@@ -483,9 +471,7 @@ def test_an_id_a_world_object_holds_loads_as_a_copy(logins, discord):
 
 
 @pytest.mark.parametrize("order", ["A first", "B first"])
-def test_a_worn_only_id_another_holds_is_not_taken_from_its_holder(
-    two_pfiles_at, logins, order, discord
-):
+def test_a_worn_only_id_another_holds_is_not_taken_from_its_holder(two_pfiles_at, logins, order, discord):
     """A pfile saved before Task 20 can list a worn object in a slot but not
     in the carried list. When another character holds that id, the load
     must give this character its own copy, not take the other's. Checked
@@ -543,9 +529,7 @@ def test_items_load_with_fresh_id_copies_a_live_object_and_its_contents(booted_w
     copy = None
     try:
         assert handler_item.Items.load(instance_id=bag.instance_id, player_name="Holdf") is None
-        copy = handler_item.Items.load(
-            instance_id=bag.instance_id, player_name="Holdf", fresh_id=True
-        )
+        copy = handler_item.Items.load(instance_id=bag.instance_id, player_name="Holdf", fresh_id=True)
         assert copy is not bag and copy.vnum == BAG
         assert copy.instance_id not in (bag.instance_id, sword.instance_id)
         assert instance.items[copy.instance_id] is copy
@@ -564,9 +548,7 @@ def test_items_load_with_fresh_id_copies_a_live_object_and_its_contents(booted_w
 
 
 @pytest.mark.parametrize("order", ["A first", "B first"])
-def test_a_cycle_of_two_bags_loads_once_and_leaks_nothing(
-    two_pfiles_at, logins, order, discord, caplog
-):
+def test_a_cycle_of_two_bags_loads_once_and_leaks_nothing(two_pfiles_at, logins, order, discord, caplog):
     """A save cut short can leave two bag files that list each other (the
     outer bag's old file and the inner bag's new one). With a crash
     duplicate, another character holds both bags. The copy of the outer
@@ -577,7 +559,8 @@ def test_a_cycle_of_two_bags_loads_once_and_leaks_nothing(
     held."""
     a_name, b_name = two_pfiles_at("in a bag in a bag")
     outer_id = next(
-        i for i in _saved(a_name)["inventory"]
+        i
+        for i in _saved(a_name)["inventory"]
         if f"{i}-item.json" in os.listdir(_item_dir(b_name))
         and json.load(open(os.path.join(_item_dir(b_name), f"{i}-item.json")))["vnum"] == BAG
     )
@@ -759,9 +742,7 @@ def _stub_here(name, instance_id):
         json.dump({"format": 2, "name": name, "id": instance_id}, fp)
 
 
-def test_an_id_at_the_ceiling_counts_and_the_next_id_is_refused(
-    logins, monkeypatch, discord, caplog
-):
+def test_an_id_at_the_ceiling_counts_and_the_next_id_is_refused(logins, monkeypatch, discord, caplog):
     """A pfile id of exactly MAX_PFILE_ID is accepted: the counter starts
     there. The next instancer() call refuses, and the counter does not
     move, so no id the next boot's walk would ignore is ever made. A new
@@ -772,10 +753,14 @@ def test_an_id_at_the_ceiling_counts_and_the_next_id_is_refused(
     _stub_here("Ceilone", ceiling)
     _stub_here("Ceiltwo", ceiling + 1)
     assert _boot_counter(monkeypatch) == ceiling
-    assert "Ignoring %s: its instance id is above %d." % (
-        os.path.join(settings.PLAYER_DIR, "c", "Ceiltwo", "login.json"),
-        ceiling,
-    ) in caplog.text
+    assert (
+        "Ignoring %s: its instance id is above %d."
+        % (
+            os.path.join(settings.PLAYER_DIR, "c", "Ceiltwo", "login.json"),
+            ceiling,
+        )
+        in caplog.text
+    )
     assert caplog.text.count("0 ids are left") == 1
 
     ticket = instance.Instancer()
@@ -792,9 +777,7 @@ def test_an_id_at_the_ceiling_counts_and_the_next_id_is_refused(
     assert instance.max_instance_id == ceiling
 
 
-def test_an_id_in_the_warning_band_warns_once_and_new_ids_still_work(
-    booted_world, monkeypatch, discord, caplog
-):
+def test_an_id_in_the_warning_band_warns_once_and_new_ids_still_work(booted_world, monkeypatch, discord, caplog):
     """An accepted id above MAX_PFILE_ID - 10**12 leaves fewer than 10**12
     new ids. The boot warns once, naming the counter it starts from (here
     the highest such id) and how many ids are left. instancer() still
@@ -875,9 +858,7 @@ def _pyom_until_boot(monkeypatch, boot_db):
     return after_boot
 
 
-def test_a_boot_that_fails_at_the_ceiling_reaches_discord_and_still_fails(
-    booted_world, monkeypatch, discord
-):
+def test_a_boot_that_fails_at_the_ceiling_reaches_discord_and_still_fails(booted_world, monkeypatch, discord):
     """Fix round 1. A pfile id of MAX_PFILE_ID puts the counter at the
     ceiling before the areas load, so the first Area(...) raises
     InstanceIdCeilingError, and no guard is around the boot. The boot
@@ -895,9 +876,7 @@ def test_a_boot_that_fails_at_the_ceiling_reaches_discord_and_still_fails(
     assert discord.drain() == [post]
 
 
-def test_a_boot_failure_report_that_fails_does_not_hide_the_boot_error(
-    booted_world, monkeypatch, discord, caplog
-):
+def test_a_boot_failure_report_that_fails_does_not_hide_the_boot_error(booted_world, monkeypatch, discord, caplog):
     """If the report itself raises, the boot's own error still leaves
     pyom.pyom(), and the report's failure is logged."""
 

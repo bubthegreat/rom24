@@ -46,9 +46,7 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
         for gch_id in item.in_room.people:
             gch = instance.characters[gch_id]
             if gch.on == item.instance_id:
-                handler_game.act(
-                    "$N appears to be using $p.", ch, item, gch, merc.TO_CHAR
-                )
+                handler_game.act("$N appears to be using $p.", ch, item, gch, merc.TO_CHAR)
                 return
 
     if hooks.refused(ch, "sacrifice", item):
@@ -65,7 +63,9 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
     if ch.act & PlrFlag.AUTOSPLIT:
         # AUTOSPLIT code
         members = 0
-        for gch_id in cast("Room", ch.in_room).people:  # Room: get_item_list above read ch.in_room, which raises AttributeError for None
+        for gch_id in cast(
+            "Room", ch.in_room
+        ).people:  # Room: get_item_list above read ch.in_room, which raises AttributeError for None
             gch = instance.characters[gch_id]
             if gch.is_same_group(ch):
                 members += 1
@@ -74,9 +74,7 @@ def do_sacrifice(ctx: api.CommandCtx) -> None:
     handler_game.act("$n sacrifices $p to Mota.", ch, item, None, merc.TO_ROOM)
     if prog_triggers.fire_object("sacrifice", item, ch) or item.in_room is None:
         return
-    handler_game.wiznet(
-        "$N sends up $p as a burnt offering.", ch, item, WizFlag.SACCING, 0, 0
-    )
+    handler_game.wiznet("$N sends up $p as a burnt offering.", ch, item, WizFlag.SACCING, 0, 0)
     item.in_room.get(item)  # the prog may have moved ch
     item.extract()
     return

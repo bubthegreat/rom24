@@ -1,4 +1,5 @@
 """Error boundaries: swallow, report, and count failures."""
+
 import pytest
 
 from rom24 import boundary

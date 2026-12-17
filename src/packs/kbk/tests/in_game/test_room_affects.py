@@ -54,7 +54,8 @@ def street():
     return next(
         room
         for room in sorted(instance.rooms.values(), key=lambda room: room.vnum)
-        if not room.room_flags and room.sector_type not in (merc.SECT_AIR, merc.SECT_WATER_NOSWIM)
+        if not room.room_flags
+        and room.sector_type not in (merc.SECT_AIR, merc.SECT_WATER_NOSWIM)
         and len([1 for door, other in ways(room) if not other.room_flags and other.sector_type != merc.SECT_AIR]) >= 2
     )
 
@@ -133,10 +134,18 @@ def test_raffects_and_rastrip(pc):
     """KBK act_wiz.c do_raffects 6472, do_rastrip 6448."""
     imm = pc("Raimm", level=60)
     room = imm.in_room
-    assert run(imm, "raffects") == "The room is affected by:\n" if room.affected else "The room is not affected by anything.\n"
+    assert (
+        run(imm, "raffects") == "The room is affected by:\n"
+        if room.affected
+        else "The room is not affected by anything.\n"
+    )
     raffects().affect_to_room(room, raffects().new_affect("ice slick", 50, 10, bitvector=raffects().AFF_ROOM_ICE_SLICK))
-    raffects().affect_to_room(room, raffects().new_affect("hallow cry", 40, 9, aftype=2, owner="Raimm",
-                                                          location=merc.APPLY_ROOM_MANA, modifier=-100))
+    raffects().affect_to_room(
+        room,
+        raffects().new_affect(
+            "hallow cry", 40, 9, aftype=2, owner="Raimm", location=merc.APPLY_ROOM_MANA, modifier=-100
+        ),
+    )
     assert run(imm, "raffects") == (
         "The room is affected by:\n"
         "Power: 'hallow cry' modifies mana rate by -100 for 9 hours with aff-bits NULL, owner Raimm, level 40.\n"
@@ -294,7 +303,9 @@ def test_hurricane(pc, said, monkeypatch):
     pin_range(monkeypatch, lambda a, b: door if (a, b) == (0, 5) else a)
     cast_at("hurricane", ch, victim, kind=merc.TARGET_CHAR)
     assert said(ch).startswith("Focusing intently on the wind, you conjure a powerful hurricane!\n")
-    assert other.in_room is beyond and "You are violently blown out of the room by the billowing winds!\n" in said(other)
+    assert other.in_room is beyond and "You are violently blown out of the room by the billowing winds!\n" in said(
+        other
+    )
     raf = room.affected[0]
     assert (raf.type, raf.level, raf.duration) == ("hurricane", 50, 3)
     assert "\nThe billowing winds of a hurricane rage in this room.\n" in run(ch, "look")
@@ -372,8 +383,12 @@ def test_dragsnare(pc, said, monkeypatch):
     assert run(ranger, "dragsnare up") == "Invalid direction.\n"
     door, beyond = next((door, other) for door, other in ways(room) if door < 4)
     out = run(ranger, "dragsnare " + DIRS[door])
-    assert out.startswith("You carefully lay down a snare to catch the foot of the next passerby and step back to catch them.\n")
-    assert ranger.in_room is beyond and ranger.is_affected("drag snare") and raffects().room_affected(room, "drag snare")
+    assert out.startswith(
+        "You carefully lay down a snare to catch the foot of the next passerby and step back to catch them.\n"
+    )
+    assert (
+        ranger.in_room is beyond and ranger.is_affected("drag snare") and raffects().room_affected(room, "drag snare")
+    )
     move_to(walker, beyond)
     said(ranger)
     out = run(walker, DIRS[merc.rev_dir[door]])

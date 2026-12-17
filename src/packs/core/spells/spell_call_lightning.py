@@ -38,9 +38,7 @@ def spell_call_lightning(ctx: api.SpellCtx) -> None:
     dam = game_utils.dice(game_utils.c_div(level, 2), 8)
 
     ch.send("Mota's lightning strikes your foes!\n")
-    handler_game.act(
-        "$n calls Mota's lightning to strike $s foes!", ch, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n calls Mota's lightning to strike $s foes!", ch, None, None, merc.TO_ROOM)
 
     # Stock walks char_list (newest first) and saves vch_next before
     # damage(), so a kill does not break the walk: walk a copy of the ids
@@ -67,7 +65,10 @@ def spell_call_lightning(ctx: api.SpellCtx) -> None:
             continue
 
         if (
-            vch.in_room.area == cast("Room", ch.in_room).area  # Room: IS_OUTSIDE(ch) above read ch.in_room, which raises AttributeError for None
+            vch.in_room.area
+            == cast(
+                "Room", ch.in_room
+            ).area  # Room: IS_OUTSIDE(ch) above read ch.in_room, which raises AttributeError for None
             and state_checks.IS_OUTSIDE(vch)
             and vch.is_awake()
         ):

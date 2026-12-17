@@ -14,6 +14,7 @@ properties returning objects, not ids), and it called ``.put()``/``.get()``
 backwards (on the item being moved instead of on its destination
 container).
 """
+
 from helpers import _room, make_pc, room_items, spawn_item
 
 from rom24 import handler_game, instance, merc, update
@@ -89,8 +90,13 @@ def test_item_affect_with_string_type_wears_off_without_crash(booted_world):
     pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
     item = spawn_item(3011, room)
     paf = handler_game.AFFECT_DATA(
-        where=merc.TO_OBJECT, type="bless", level=10, duration=0,
-        location=0, modifier=0, bitvector=0,
+        where=merc.TO_OBJECT,
+        type="bless",
+        level=10,
+        duration=0,
+        location=0,
+        modifier=0,
+        bitvector=0,
     )
     item.affected.append(paf)
     start = len(pc.captured)
@@ -113,12 +119,22 @@ def test_item_affect_message_follows_the_next_affect_in_the_list(booted_world):
     pc = make_pc(room_vnum=merc.ROOM_VNUM_SCHOOL)
     item = spawn_item(3011, room)
     expiring = handler_game.AFFECT_DATA(
-        where=merc.TO_OBJECT, type="bless", level=10, duration=0,
-        location=0, modifier=0, bitvector=0,
+        where=merc.TO_OBJECT,
+        type="bless",
+        level=10,
+        duration=0,
+        location=0,
+        modifier=0,
+        bitvector=0,
     )
     still_active = handler_game.AFFECT_DATA(
-        where=merc.TO_OBJECT, type="bless", level=10, duration=5,
-        location=0, modifier=0, bitvector=0,
+        where=merc.TO_OBJECT,
+        type="bless",
+        level=10,
+        duration=5,
+        location=0,
+        modifier=0,
+        bitvector=0,
     )
     item.affected.append(expiring)
     item.affected.append(still_active)
@@ -136,8 +152,13 @@ def test_item_affect_ticks_down_without_removal(booted_world):
     room = _room(merc.ROOM_VNUM_SCHOOL)
     item = spawn_item(3011, room)
     paf = handler_game.AFFECT_DATA(
-        where=merc.TO_OBJECT, type="bless", level=10, duration=1,
-        location=0, modifier=0, bitvector=0,
+        where=merc.TO_OBJECT,
+        type="bless",
+        level=10,
+        duration=1,
+        location=0,
+        modifier=0,
+        bitvector=0,
     )
     item.affected.append(paf)
 
@@ -186,8 +207,13 @@ def test_nested_item_affect_wears_off_silently(booted_world):
     bag = spawn_item(3032, room)
     nested = spawn_item(3011, bag)
     paf = handler_game.AFFECT_DATA(
-        where=merc.TO_OBJECT, type="bless", level=10, duration=0,
-        location=0, modifier=0, bitvector=0,
+        where=merc.TO_OBJECT,
+        type="bless",
+        level=10,
+        duration=0,
+        location=0,
+        modifier=0,
+        bitvector=0,
     )
     nested.affected.append(paf)
     start = len(pc.captured)

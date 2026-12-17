@@ -31,6 +31,7 @@
  * Now using Python 3 version https://code.google.com/p/miniboa-py3/
  ************/
 """
+
 from __future__ import annotations
 
 import logging
@@ -81,7 +82,11 @@ def acid_effect(vo: Target, level: int, dam: int, target: int) -> None:
         return
     if target == merc.TARGET_ITEM:  # toast an object */
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
-        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.NO_PURGE or game_utils.number_range(0, 4) == 0:
+        if (
+            item.extra_flags & ExtraFlag.BURN_PROOF
+            or item.extra_flags & ExtraFlag.NO_PURGE
+            or game_utils.number_range(0, 4) == 0
+        ):
             return
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
         if chance > 25:
@@ -177,12 +182,8 @@ def cold_effect(vo: Target, level: int, dam: int, target: int) -> None:
         # chill touch effect */
         if not handler_magic.saves_spell(game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_COLD):
             af = handler_game.AFFECT_DATA()
-            handler_game.act(
-                "$n turns blue and shivers.", victim, None, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "A chill sinks deep into your bones.", victim, None, None, merc.TO_CHAR
-            )
+            handler_game.act("$n turns blue and shivers.", victim, None, None, merc.TO_ROOM)
+            handler_game.act("A chill sinks deep into your bones.", victim, None, None, merc.TO_CHAR)
             af.where = merc.TO_AFFECTS
             af.type = "chill touch"
             af.level = level
@@ -203,7 +204,11 @@ def cold_effect(vo: Target, level: int, dam: int, target: int) -> None:
         return
     if target == merc.TARGET_ITEM:  # toast an object */
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
-        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.NO_PURGE or game_utils.number_range(0, 4) == 0:
+        if (
+            item.extra_flags & ExtraFlag.BURN_PROOF
+            or item.extra_flags & ExtraFlag.NO_PURGE
+            or game_utils.number_range(0, 4) == 0
+        ):
             return
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
         if chance > 25:
@@ -250,9 +255,7 @@ def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
         if not victim.is_affected(AffectFlag.BLIND) and not handler_magic.saves_spell(
             game_utils.c_div(level, 4) + game_utils.c_div(dam, 20), victim, merc.DAM_FIRE
         ):
-            handler_game.act(
-                "$n is blinded by smoke!", victim, None, None, merc.TO_ROOM
-            )
+            handler_game.act("$n is blinded by smoke!", victim, None, None, merc.TO_ROOM)
             handler_game.act(
                 "Your eyes tear up from smoke...you can't see a thing!",
                 victim,
@@ -282,7 +285,11 @@ def fire_effect(vo: Target, level: int, dam: int, target: int) -> None:
     if target == merc.TARGET_ITEM:  # toast an object */
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
 
-        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.NO_PURGE or game_utils.number_range(0, 4) == 0:
+        if (
+            item.extra_flags & ExtraFlag.BURN_PROOF
+            or item.extra_flags & ExtraFlag.NO_PURGE
+            or game_utils.number_range(0, 4) == 0
+        ):
             return
 
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
@@ -376,7 +383,11 @@ def poison_effect(vo: Target, level: int, dam: int, target: int) -> None:
         return
     if target == merc.TARGET_ITEM:  # do some poisoning */
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
-        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.BLESS or game_utils.number_range(0, 4) == 0:
+        if (
+            item.extra_flags & ExtraFlag.BURN_PROOF
+            or item.extra_flags & ExtraFlag.BLESS
+            or game_utils.number_range(0, 4) == 0
+        ):
             return
 
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)
@@ -429,7 +440,11 @@ def shock_effect(vo: Target, level: int, dam: int, target: int) -> None:
         return
     if target == merc.TARGET_ITEM:
         item = cast("Items", vo)  # TARGET_ITEM: an object, as stock casts it
-        if item.extra_flags & ExtraFlag.BURN_PROOF or item.extra_flags & ExtraFlag.NO_PURGE or game_utils.number_range(0, 4) == 0:
+        if (
+            item.extra_flags & ExtraFlag.BURN_PROOF
+            or item.extra_flags & ExtraFlag.NO_PURGE
+            or game_utils.number_range(0, 4) == 0
+        ):
             return
 
         chance = game_utils.c_div(level, 4) + game_utils.c_div(dam, 10)

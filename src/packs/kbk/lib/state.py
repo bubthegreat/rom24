@@ -27,17 +27,54 @@ if TYPE_CHECKING:
 # KBK merc.h AFT_*: what kind of thing an affect is (affect.aftype).
 AFT_SPELL, AFT_SKILL, AFT_POWER, AFT_MALADY, AFT_COMMUNE, AFT_INVIS = range(6)
 # KBK merc.h WEAPON_*: a weapon's value[0] as KBK numbers it (warrior_specs).
-WEAPON_NAMES = ("weapon", "sword", "dagger", "spear", "mace", "axe", "flail", "whip", "polearm", "staff", "hand to hand")
+WEAPON_NAMES = (
+    "weapon",
+    "sword",
+    "dagger",
+    "spear",
+    "mace",
+    "axe",
+    "flail",
+    "whip",
+    "polearm",
+    "staff",
+    "hand to hand",
+)
 DED_TWOHAND, DED_SHIELD = 1, 2  # pc_data dedication
 # KBK merc.h APPLY_*: the locations of KBK's affects that stock lacks.
 APPLY_REGENERATION, APPLY_DAM_MOD, APPLY_ATTACK_MOD, APPLY_ENHANCED_MOD, APPLY_SIZE = 27, 28, 29, 30, 31
 # KBK tables.c apply_locations: how `affects` names a location.
 APPLY_NAMES = {
-    0: "none", 1: "strength", 2: "dexterity", 3: "intelligence", 4: "wisdom", 5: "constitution", 6: "sex",
-    7: "class", 9: "age", 10: "none", 11: "none", 12: "mana", 13: "health", 14: "moves", 15: "none", 16: "none",
-    17: "armor class", 18: "hitroll", 19: "damroll", 20: "saves", 21: "save vs rod", 22: "save vs petrification",
-    23: "save vs breath", 24: "save vs spell", 25: "none", 27: "regeneration", 28: "% damage received",
-    30: "% damage dealt", 29: "number of attacks", 31: "size",
+    0: "none",
+    1: "strength",
+    2: "dexterity",
+    3: "intelligence",
+    4: "wisdom",
+    5: "constitution",
+    6: "sex",
+    7: "class",
+    9: "age",
+    10: "none",
+    11: "none",
+    12: "mana",
+    13: "health",
+    14: "moves",
+    15: "none",
+    16: "none",
+    17: "armor class",
+    18: "hitroll",
+    19: "damroll",
+    20: "saves",
+    21: "save vs rod",
+    22: "save vs petrification",
+    23: "save vs breath",
+    24: "save vs spell",
+    25: "none",
+    27: "regeneration",
+    28: "% damage received",
+    30: "% damage dealt",
+    29: "number of attacks",
+    31: "size",
 }
 
 
@@ -80,7 +117,12 @@ def cloak(ch: Living) -> None:
     from rom24 import handler_game
 
     af = handler_game.AFFECT_DATA(
-        where=merc.TO_AFFECTS, type="cloak", level=ch.level, duration=-1, location=merc.APPLY_NONE, modifier=0,
+        where=merc.TO_AFFECTS,
+        type="cloak",
+        level=ch.level,
+        duration=-1,
+        location=merc.APPLY_NONE,
+        modifier=0,
         bitvector=flags.AffectFlag.SNEAK,
     )
     affect(af).aftype = AFT_POWER
@@ -340,7 +382,9 @@ def count_hands(ch: Living) -> int:
         count += 1
         kind = weapon.value[0]
         if (ch.size < merc.SIZE_LARGE and weapon.weapon_flags & flags.WeaponFlag.TWO_HANDED) or kind in (
-            "staff", "polearm", "spear",
+            "staff",
+            "polearm",
+            "spear",
         ):
             count += 1
     count += bool(ch.get_eq("held")) + bool(ch.get_eq("off_hand")) + bool(second_weapon(ch))

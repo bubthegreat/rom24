@@ -101,29 +101,102 @@ class Restriction(NamedTuple):
 # print_cabal_info all of it.
 RESTRICTIONS = (
     Restriction((0,) * 13, (0,) * 24, 0, 0),
-    Restriction((1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1), (0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0), 4, 7),
-    Restriction((1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1), (0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0), 1, 7),
-    Restriction((0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0), (0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0), 7, 7),
-    Restriction((1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0), (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0), 7, 7),
-    Restriction((1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1), (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0), 7, 4),
-    Restriction((1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1), (0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0), 4, 1),
-    Restriction((1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1), (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0), 7, 7),
-    Restriction((1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1), (0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0), 3, 6),
-    Restriction((1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1), (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0), 7, 1),
+    Restriction(
+        (1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1),
+        (0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0),
+        4,
+        7,
+    ),
+    Restriction(
+        (1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1),
+        (0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0),
+        1,
+        7,
+    ),
+    Restriction(
+        (0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0),
+        (0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0),
+        7,
+        7,
+    ),
+    Restriction(
+        (1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0),
+        (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0),
+        7,
+        7,
+    ),
+    Restriction(
+        (1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1),
+        (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0),
+        7,
+        4,
+    ),
+    Restriction(
+        (1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1),
+        (0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0),
+        4,
+        1,
+    ),
+    Restriction(
+        (1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1),
+        (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0),
+        7,
+        7,
+    ),
+    Restriction(
+        (1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1),
+        (0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0),
+        3,
+        6,
+    ),
+    Restriction(
+        (1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1),
+        (0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0),
+        7,
+        1,
+    ),
 )
 
 # KBK tables.c 122-135: login, logout and entry ("%s": the member's name).
 MESSAGES = (
     ("", "", ""),
     ("%s has joined the Hunt.", "%s has left from the Hunt.", "May the darkness conceal you."),
-    ("The Code of Honor gleams as %s enters the Castle.", "Farewell %s, the crusades await your return.", "Greetings, brother Knight."),
-    ("The Orb of Magic hums briefly as %s enters the lands.", "The crystal of power dims briefly as %s leaves the lands.", "Greetings, Master of Magic."),
-    ("Greetings great warrior of the village!", "Farewell %s. May your strength return to us soon.", "Welcome, great warrior."),
-    ("The encampment of Outlaws grows as %s enters the realm.", "%s disbands from the outlaw encampments for a while.", "Greetings, chaotic one."),
-    ("Imperial power grows as %s enters our realm.", "Our conquest is yet assured though %s leaves us.", "Greetings, citizen."),
+    (
+        "The Code of Honor gleams as %s enters the Castle.",
+        "Farewell %s, the crusades await your return.",
+        "Greetings, brother Knight.",
+    ),
+    (
+        "The Orb of Magic hums briefly as %s enters the lands.",
+        "The crystal of power dims briefly as %s leaves the lands.",
+        "Greetings, Master of Magic.",
+    ),
+    (
+        "Greetings great warrior of the village!",
+        "Farewell %s. May your strength return to us soon.",
+        "Welcome, great warrior.",
+    ),
+    (
+        "The encampment of Outlaws grows as %s enters the realm.",
+        "%s disbands from the outlaw encampments for a while.",
+        "Greetings, chaotic one.",
+    ),
+    (
+        "Imperial power grows as %s enters our realm.",
+        "Our conquest is yet assured though %s leaves us.",
+        "Greetings, citizen.",
+    ),
     ("%s has joined the watch.", "%s has left the watch.", "Hail, Hunter."),
-    ("Welcome, %s, protector of the wilderness.", "The Grove will remain steadfast in your absence, %s.", "Nature welcomes you."),
-    ("The law grows stronger with the arrival of %s.", "%s signs off from duty and leaves the chaotic streets.", "Greetings, Enforcer of the Law."),
+    (
+        "Welcome, %s, protector of the wilderness.",
+        "The Grove will remain steadfast in your absence, %s.",
+        "Nature welcomes you.",
+    ),
+    (
+        "The law grows stronger with the arrival of %s.",
+        "%s signs off from duty and leaves the chaotic streets.",
+        "Greetings, Enforcer of the Law.",
+    ),
 )
 
 
@@ -476,7 +549,9 @@ def print_cabal_info() -> None:
         text.append("Long Name: %s\n" % cabal.long_name)
         races = ("null race" if r == 0 else tables.RACES[r] for r, ok in enumerate(restr.races) if ok)
         text.append("Races Allowed: %s\n" % "".join(race + " " for race in races))
-        text.append("Classes Allowed: %s\n" % "".join(tables.CLASSES[c] + " " for c, ok in enumerate(restr.classes) if ok))
+        text.append(
+            "Classes Allowed: %s\n" % "".join(tables.CLASSES[c] + " " for c, ok in enumerate(restr.classes) if ok)
+        )
         text.append("Align: %s\n" % (_ALIGN_WORDS[restr.align] if 0 <= restr.align < 8 else "error"))
         text.append("Ethos: %s\n" % (_ETHOS_WORDS[restr.ethos] if 0 <= restr.ethos < 8 else "error"))
         group = const.group_table.get(cabal.name)

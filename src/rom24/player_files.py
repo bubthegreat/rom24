@@ -61,6 +61,7 @@ class AffectFile(Thing):
 class LoginFile(File):
     """The part of a player's file that login needs: name, password hash, authenticator secret, immortal,
     denied (PLR_DENY) and permit (PLR_PERMIT) marks, the instance id and the last login and logout times."""
+
     name: str
     pwd: str
     auth: str | None = None  # the authenticator's secret

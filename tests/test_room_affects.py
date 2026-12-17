@@ -1,6 +1,7 @@
 """Affects on rooms (handler_room.Room.affect_add and its kin), and the hooks
 of a walk and of an object's end that a pack's room affects use. Stock has
 no affects on rooms: with no pack, nothing changes and nothing is drawn."""
+
 import pytest
 from helpers import _room, make_pc, run, spawn_item
 
@@ -88,7 +89,9 @@ def test_a_room_keeps_a_copy_and_its_bits(room):
 
 def test_flags_heal_and_sector(room):
     flags, sector = room.room_flags, room.sector_type
-    room.affect_add(affect("dark", where=merc.TO_ROOM_FLAGS, bitvector=RoomFlag.DARK, location=merc.APPLY_ROOM_HEAL, modifier=50))
+    room.affect_add(
+        affect("dark", where=merc.TO_ROOM_FLAGS, bitvector=RoomFlag.DARK, location=merc.APPLY_ROOM_HEAL, modifier=50)
+    )
     room.affect_add(affect("sand", where=merc.TO_ROOM_CONST, bitvector=4, location=merc.APPLY_ROOM_SECT, modifier=1))
     assert room.room_flags & RoomFlag.DARK and room.heal_rate == 150 and room.sector_type == sector + 1
     assert not room.affected_by
@@ -104,8 +107,11 @@ def test_join_adds_to_the_old(room):
 
 
 def test_the_engine_counts_down_at_the_tick(pack, room, monkeypatch):
-    told = pack("a/one.py", "@api.hook(api.hooks.room_affect_ticked)\ndef t(room, paf):\n    told.append(('tick', paf.type, paf.duration))\n"
-                "@api.hook(api.hooks.room_affect_ended)\ndef e(room, paf):\n    told.append(('end', paf.type, room.is_affected(paf.type)))\n")
+    told = pack(
+        "a/one.py",
+        "@api.hook(api.hooks.room_affect_ticked)\ndef t(room, paf):\n    told.append(('tick', paf.type, paf.duration))\n"
+        "@api.hook(api.hooks.room_affect_ended)\ndef e(room, paf):\n    told.append(('end', paf.type, room.is_affected(paf.type)))\n",
+    )
     assert hooks.room_affects_count_down("tick") and not hooks.room_affects_count_down("area")
     room.affect_add(affect("storm", duration=1))
     room.affect_add(affect("ward", duration=-1))
@@ -149,9 +155,12 @@ def test_a_walk_with_no_pack_is_stocks(walker, monkeypatch):
 def test_a_pack_turns_or_stops_a_walk(pack, walker):
     start = walker.in_room
     (typed, _), (door, there) = ways(start)[:2]
-    told = pack("a/one.py", "@api.hook(api.hooks.move_direction)\ndef turn(ch, door, to_room):\n"
-                "    told.append(door)\n    if len(told) == 1:\n        ch.send('No.\\n')\n        return -1\n"
-                "    return %d\n" % door)
+    told = pack(
+        "a/one.py",
+        "@api.hook(api.hooks.move_direction)\ndef turn(ch, door, to_room):\n"
+        "    told.append(door)\n    if len(told) == 1:\n        ch.send('No.\\n')\n        return -1\n"
+        "    return %d\n" % door,
+    )
     assert run(walker, DIRS[typed]) == "No.\n" and walker.in_room is start and told == [typed]
     run(walker, DIRS[typed])  # sent by the other door
     assert walker.in_room is there and told == [typed, typed]
@@ -160,9 +169,12 @@ def test_a_pack_turns_or_stops_a_walk(pack, walker):
 def test_a_pack_hears_the_arrival_and_the_end_of_a_walk(pack, walker):
     start = walker.in_room
     door, there = a_way(start)
-    told = pack("a/one.py", "@api.hook(api.hooks.arrived)\ndef came(ch, from_room, to_room):\n"
-                "    told.append(('arrived', from_room.vnum, to_room.vnum))\n"
-                "@api.hook(api.hooks.moved)\ndef went(ch, from_room, to_room):\n    told.append(('moved', from_room.vnum, to_room.vnum))\n")
+    told = pack(
+        "a/one.py",
+        "@api.hook(api.hooks.arrived)\ndef came(ch, from_room, to_room):\n"
+        "    told.append(('arrived', from_room.vnum, to_room.vnum))\n"
+        "@api.hook(api.hooks.moved)\ndef went(ch, from_room, to_room):\n    told.append(('moved', from_room.vnum, to_room.vnum))\n",
+    )
     run(walker, DIRS[door])
     assert told == [("arrived", start.vnum, there.vnum), ("moved", start.vnum, there.vnum)]
 
@@ -170,8 +182,11 @@ def test_a_pack_hears_the_arrival_and_the_end_of_a_walk(pack, walker):
 def test_an_arrival_may_end_the_walk(pack, walker):
     start = walker.in_room
     door, there = a_way(start)
-    told = pack("a/one.py", "@api.hook(api.hooks.arrived)\ndef came(ch, from_room, to_room):\n    return True\n"
-                "@api.hook(api.hooks.moved)\ndef went(ch, from_room, to_room):\n    told.append(to_room)\n")
+    told = pack(
+        "a/one.py",
+        "@api.hook(api.hooks.arrived)\ndef came(ch, from_room, to_room):\n    return True\n"
+        "@api.hook(api.hooks.moved)\ndef went(ch, from_room, to_room):\n    told.append(to_room)\n",
+    )
     run(walker, DIRS[door])
     assert walker.in_room is there and told == []
 
@@ -190,7 +205,10 @@ def test_an_object_whose_timer_ends(pack, walker, monkeypatch):
 def test_a_pack_hears_who_enters_and_leaves_a_room(pack, walker):
     start = walker.in_room
     door, there = a_way(start)
-    told = pack("a/one.py", "@api.hook(api.hooks.entered_room)\ndef came(ch, room):\n    told.append(('in', room.vnum))\n"
-                "@api.hook(api.hooks.leaving_room)\ndef went(ch, room):\n    told.append(('out', room.vnum, ch.instance_id in room.people))\n")
+    told = pack(
+        "a/one.py",
+        "@api.hook(api.hooks.entered_room)\ndef came(ch, room):\n    told.append(('in', room.vnum))\n"
+        "@api.hook(api.hooks.leaving_room)\ndef went(ch, room):\n    told.append(('out', room.vnum, ch.instance_id in room.people))\n",
+    )
     run(walker, DIRS[door])
     assert told == [("out", start.vnum, True), ("in", there.vnum)]

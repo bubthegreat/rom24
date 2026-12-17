@@ -63,4 +63,3 @@ def test_the_on_words_match_proxy_protocol(tmp_path, monkeypatch, value):
 def test_any_other_value_leaves_the_toggle_off(tmp_path, monkeypatch, value):
     values = _fresh_settings(tmp_path, monkeypatch, PYROM_REMOVE_ALL=value)
     assert values["REMOVE_ALL"] is False
-

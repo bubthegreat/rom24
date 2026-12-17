@@ -14,6 +14,7 @@ Items 2-3: fight.death_cry (stock fight.c:1552).
 - Stock always obj_to_room()s the body part. Only the poison/trash change is
   limited to ITEM_FOOD.
 """
+
 from helpers import _room, make_pc, pin_bits, run, spawn_mob
 
 from rom24 import fight, handler_game, handler_magic, instance, merc
@@ -30,9 +31,7 @@ def _gone(ch):
 # --- 1. plague carrier entering a room ----------------------------------------
 
 
-def test_plague_carrier_walks_in_and_infects_a_bystander(
-    monkeypatch, discord, booted_world
-):
+def test_plague_carrier_walks_in_and_infects_a_bystander(monkeypatch, discord, booted_world):
     host = make_pc(name="Plaguewalker31", room_vnum=3001, level=10)
     host.affect_add(
         handler_game.AFFECT_DATA(

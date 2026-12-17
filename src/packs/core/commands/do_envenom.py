@@ -36,12 +36,8 @@ def do_envenom(ctx: api.CommandCtx) -> None:
             handler_game.act("You fail to poison $p.", ch, item, None, merc.TO_CHAR)
             return
         if game_utils.number_percent() < skill:  # success!
-            handler_game.act(
-                "$n treats $p with deadly poison.", ch, item, None, merc.TO_ROOM
-            )
-            handler_game.act(
-                "You treat $p with deadly poison.", ch, item, None, merc.TO_CHAR
-            )
+            handler_game.act("$n treats $p with deadly poison.", ch, item, None, merc.TO_ROOM)
+            handler_game.act("You treat $p with deadly poison.", ch, item, None, merc.TO_CHAR)
             if not item.value[3]:
                 item.value[3] = 1
                 if ch.is_pc:
@@ -67,13 +63,12 @@ def do_envenom(ctx: api.CommandCtx) -> None:
             or item.extra_flags & ExtraFlag.BLESS
             or item.extra_flags & ExtraFlag.BURN_PROOF
         ):
-            handler_game.act(
-                "You can't seem to envenom $p.", ch, item, None, merc.TO_CHAR
-            )
+            handler_game.act("You can't seem to envenom $p.", ch, item, None, merc.TO_CHAR)
             return
         if (
             cast("int", item.value[3]) < 0  # a weapon (item type tested above): value[3] is its attack type, a number
-            or const.attack_table[cast("int", item.value[3])].damage == merc.DAM_BASH  # a weapon (item type tested above): value[3] is its attack type, a number
+            or const.attack_table[cast("int", item.value[3])].damage
+            == merc.DAM_BASH  # a weapon (item type tested above): value[3] is its attack type, a number
         ):
             ch.send("You can only envenom edged weapons.\n")
             return
@@ -96,9 +91,7 @@ def do_envenom(ctx: api.CommandCtx) -> None:
             af.bitvector = WeaponFlag.POISON
             item.affect_add(af)
 
-            handler_game.act(
-                "$n coats $p with deadly venom.", ch, item, None, merc.TO_ROOM
-            )
+            handler_game.act("$n coats $p with deadly venom.", ch, item, None, merc.TO_ROOM)
             handler_game.act("You coat $p with venom.", ch, item, None, merc.TO_CHAR)
             if ch.is_pc:
                 cast("Pc", ch).check_improve("envenom", True, 3)  # Pc: is_pc above (see Living.is_npc)

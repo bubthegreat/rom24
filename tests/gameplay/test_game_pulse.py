@@ -24,6 +24,7 @@ Each pass here is `comm.game_pulse()`, as the real loop runs it. The
 pulse counters are pinned so no area, mob, violence or tick update runs:
 only the input pass, the descriptor countdown and the output pass.
 """
+
 import contextlib
 import signal
 import socket
@@ -62,9 +63,7 @@ def _gone(*things):
             thing.extract(True)
 
 
-def test_lag_holds_for_wait_pulses_then_runs_the_next_pulse(
-    booted_world, discord, connect, quiet_pulses, monkeypatch
-):
+def test_lag_holds_for_wait_pulses_then_runs_the_next_pulse(booted_world, discord, connect, quiet_pulses, monkeypatch):
     """bash in pass 0 sets wait to bash's beats (24). Each later input
     pass counts it down and skips the line, so kick runs in pass 25. kick
     sets wait to 12, so say runs in pass 25 + 12 + 1 = 38. The port ran
@@ -130,18 +129,13 @@ def test_one_line_per_player_per_pulse(booted_world, discord, connect, quiet_pul
         _gone(pc)
 
 
-def test_thirty_players_each_typing_five_lines_finish_in_five_pulses(
-    booted_world, discord, connect, quiet_pulses
-):
+def test_thirty_players_each_typing_five_lines_finish_in_five_pulses(booted_world, discord, connect, quiet_pulses):
     """Review Focus 2: thirty connections each paste five lines. Each
     pulse runs one line for every player, so all of them have run after
     five pulses. Every player sees its own lines echoed in order, one per
     pulse, and none is dropped."""
     letters = "abcdefghijklmnopqrstuvwxyz"
-    pcs = [
-        make_pc(name="Crowd" + letters[i % 26] + letters[i // 26], room_vnum=ROOM)
-        for i in range(30)
-    ]
+    pcs = [make_pc(name="Crowd" + letters[i % 26] + letters[i // 26], room_vnum=ROOM) for i in range(30)]
     try:
         ds = [connect(pc) for pc in pcs]
         for d in ds:
@@ -163,9 +157,7 @@ def test_thirty_players_each_typing_five_lines_finish_in_five_pulses(
         _gone(*pcs)
 
 
-def test_output_reaches_the_socket_in_the_same_pass(
-    booted_world, discord, connect, quiet_pulses
-):
+def test_output_reaches_the_socket_in_the_same_pass(booted_world, discord, connect, quiet_pulses):
     """Stock's output pass (process_output, comm.c 785-803) writes the
     pass's output and the prompt before the pass ends. Nothing is left in
     the send buffer, and nothing is left pending: a miniboa poll before
@@ -303,9 +295,7 @@ def test_game_loop_drops_the_pulses_a_stall_missed(booted_world, monkeypatch):
     _assert_stock_sync(starts, polls)
 
 
-def test_game_loop_after_a_slow_pass_waits_a_pulse_from_the_next_start(
-    booted_world, monkeypatch
-):
+def test_game_loop_after_a_slow_pass_waits_a_pulse_from_the_next_start(booted_world, monkeypatch):
     """A 300 ms pass: the next pass starts as soon as it ends, and the one
     after that a full pulse later (stock sets last_time when it wakes,
     comm.c 847)."""
@@ -421,9 +411,7 @@ def _fill(sock):
         pass
 
 
-def test_a_client_that_never_reads_cannot_freeze_the_game(
-    booted_world, discord, connect, quiet_pulses, stuck_peer
-):
+def test_a_client_that_never_reads_cannot_freeze_the_game(booted_world, discord, connect, quiet_pulses, stuck_peer):
     """Stock comm.c 879 makes every client socket non-blocking (FNDELAY).
     A write to a client that stopped reading then fails at once, and
     stock closes that client (process_output fails, 795-800). The port's
@@ -445,9 +433,7 @@ def test_a_client_that_never_reads_cannot_freeze_the_game(
         _gone(pc)
 
 
-def test_closing_a_client_that_never_reads_cannot_freeze_the_game(
-    booted_world, discord, connect, stuck_peer
-):
+def test_closing_a_client_that_never_reads_cannot_freeze_the_game(booted_world, discord, connect, stuck_peer):
     """close_socket flushes what is waiting (stock write_to_descriptor).
     On a blocking socket to a client that stopped reading, that blocked."""
     sock, addr = stuck_peer
@@ -484,9 +470,7 @@ def test_a_socket_that_cannot_take_output_keeps_it_for_a_later_pass(
         _gone(pc)
 
 
-def test_one_broken_descriptor_does_not_cost_the_others_their_output(
-    booted_world, discord, connect, quiet_pulses
-):
+def test_one_broken_descriptor_does_not_cost_the_others_their_output(booted_world, discord, connect, quiet_pulses):
     """Each descriptor's output runs under its own guard, as each
     command does. A failure is reported, reaches only that player, and
     does not count toward the halt breaker."""
@@ -496,6 +480,7 @@ def test_one_broken_descriptor_does_not_cost_the_others_their_output(
     bravo = make_pc(name="Pulsefine", room_vnum=ROOM)
     da, db_ = connect(alpha), connect(bravo)
     try:
+
         def broken():
             raise RuntimeError("output broke")
 

@@ -44,6 +44,8 @@ CANCELLED = (
 )  # fmt: skip
 OBJ_VNUM_VEST = 14005  # the body armor that takes 20 levels off a curse (magic.c 2412)
 POISON_DUST = "poisondust"  # KBK gsn_poison_dust: its skill's name
+
+
 def _is_monk(ch: Living) -> bool:
     """KBK's ``!str_cmp(class_table[ch->class].name, "monk")``. KBK has no
     such class, so it is never true; a mob's class is 0, the warrior."""

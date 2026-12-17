@@ -14,6 +14,7 @@ skips what the test already extracted, and never raises: an extract that
 fails is logged and the object is removed from its holder and the
 registries by hand.
 """
+
 import logging
 
 import pytest
@@ -34,11 +35,7 @@ BAG = 3032  # a container
 
 
 def _registered(oid):
-    return (
-        oid in instance.global_instances
-        or oid in instance.characters
-        or oid in instance.items
-    )
+    return oid in instance.global_instances or oid in instance.characters or oid in instance.items
 
 
 def test_extract_new_objects_removes_everything_the_test_made(booted_world):
@@ -49,8 +46,7 @@ def test_extract_new_objects_removes_everything_the_test_made(booted_world):
     mob = spawn_mob(CITYGUARD, room)
     bag = spawn_item(BAG, room)
     in_bag = spawn_item(LONGSWORD, bag)
-    made = [pc.instance_id, carried.instance_id, mob.instance_id,
-            bag.instance_id, in_bag.instance_id]
+    made = [pc.instance_id, carried.instance_id, mob.instance_id, bag.instance_id, in_bag.instance_id]
 
     removed = extract_new_objects(before)
 
@@ -176,8 +172,7 @@ def test_guard_part_1_a_test_leaves_objects_behind(booted_world):
     mob = spawn_mob(CITYGUARD, room)
     bag = spawn_item(BAG, room)
     sword = spawn_item(LONGSWORD, bag)
-    _LEAKED.update(room=room, ids=[pc.instance_id, mob.instance_id,
-                                   bag.instance_id, sword.instance_id])
+    _LEAKED.update(room=room, ids=[pc.instance_id, mob.instance_id, bag.instance_id, sword.instance_id])
 
 
 def test_guard_part_2_the_leftovers_were_extracted(booted_world):

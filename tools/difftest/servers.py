@@ -72,6 +72,7 @@ def free_port() -> int:
 
 class Server:
     """One game server run by the harness, stock C or the port. A subclass says how to start it and how to set a level."""
+
     name = ""
     log_name = ""
     workdir: pathlib.Path

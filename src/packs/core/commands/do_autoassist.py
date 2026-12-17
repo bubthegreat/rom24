@@ -21,4 +21,5 @@ def do_autoassist(ctx: api.CommandCtx) -> None:
         ch.send("You will now assist when needed.\n")
         ch.act |= PlrFlag.AUTOASSIST
 
+
 api.register("autoassist", do_autoassist, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

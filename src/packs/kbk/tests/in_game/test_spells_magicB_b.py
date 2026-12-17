@@ -61,8 +61,21 @@ def kbk(paf):
 
 def test_all_of_slice_b_is_kbks(booted_world):
     for name in (
-        "spiritblade", "iceball", "familiar", "slave of purgatory", "shroud", "frostbolt", "icelance", "earthfade",
-        "forget", "earthbind", "divine touch", "transfer object", "disintegrate", "grounding", "shock sphere",
+        "spiritblade",
+        "iceball",
+        "familiar",
+        "slave of purgatory",
+        "shroud",
+        "frostbolt",
+        "icelance",
+        "earthfade",
+        "forget",
+        "earthbind",
+        "divine touch",
+        "transfer object",
+        "disintegrate",
+        "grounding",
+        "shock sphere",
     ):
         assert const.SPELLS.source(name).startswith("kbk/spells/spells_magicB_b"), name
 

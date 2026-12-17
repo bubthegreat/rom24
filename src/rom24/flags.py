@@ -452,8 +452,23 @@ _HIDDEN = PlrFlag.OMNI
 _names: dict[type[enum.IntFlag], dict[str, enum.IntFlag]] = {
     family: {member.name.lower(): member for member in family if member is not _HIDDEN}
     for family in (
-        ActFlag, PlrFlag, AffectFlag, OffFlag, ImmFlag, FormFlag, PartFlag, CommFlag, ExitFlag, WizFlag,
-        RoomFlag, GateFlag, FurnitureFlag, ContainerFlag, ExtraFlag, WearFlag, WeaponFlag,
+        ActFlag,
+        PlrFlag,
+        AffectFlag,
+        OffFlag,
+        ImmFlag,
+        FormFlag,
+        PartFlag,
+        CommFlag,
+        ExitFlag,
+        WizFlag,
+        RoomFlag,
+        GateFlag,
+        FurnitureFlag,
+        ContainerFlag,
+        ExtraFlag,
+        WearFlag,
+        WeaponFlag,
     )
 }
 
@@ -465,9 +480,7 @@ _CORE = {family: dict(known) for family, known in _names.items()}
 _unsettable: dict[type[enum.IntFlag], enum.IntFlag] = {
     ActFlag: ActFlag.NPC,
     PlrFlag: functools.reduce(operator.or_, PlrFlag) & ~PlrFlag.PERMIT,
-    CommFlag: (
-        CommFlag.NOEMOTE | CommFlag.NOSHOUT | CommFlag.NOTELL | CommFlag.NOCHANNELS | CommFlag.SNOOP_PROOF
-    ),
+    CommFlag: (CommFlag.NOEMOTE | CommFlag.NOSHOUT | CommFlag.NOTELL | CommFlag.NOCHANNELS | CommFlag.SNOOP_PROOF),
 }
 
 
@@ -504,9 +517,7 @@ def is_settable(value: enum.IntFlag) -> bool:
     return not value & _unsettable.get(type(value), 0)
 
 
-def flag[F: enum.IntFlag](
-    family: type[F], name: str, bit: int, *, settable: bool = True, override: bool = False
-) -> F:
+def flag[F: enum.IntFlag](family: type[F], name: str, bit: int, *, settable: bool = True, override: bool = False) -> F:
     """Add a pack's flag to a family and return it.
 
     The bit must be free, unless the pack says it overrides the core flag that
@@ -603,29 +614,64 @@ class Names:
 # None: stock does not print the flag.
 _TEXT: dict[type[enum.IntFlag], dict[str, str | None]] = {
     ActFlag: {
-        "noalign": "no_align", "nopurge": "no_purge", "outdoors": None, "indoors": None, "gain": "skill_train",
+        "noalign": "no_align",
+        "nopurge": "no_purge",
+        "outdoors": None,
+        "indoors": None,
+        "gain": "skill_train",
     },
     PlrFlag: {
-        "npc": None, "holylight": "holy_light", "can_loot": "loot_corpse", "nosummon": "no_summon",
-        "nofollow": "no_follow", "permit": None, "log": None, "deny": None, "freeze": "frozen",
+        "npc": None,
+        "holylight": "holy_light",
+        "can_loot": "loot_corpse",
+        "nosummon": "no_summon",
+        "nofollow": "no_follow",
+        "permit": None,
+        "log": None,
+        "deny": None,
+        "freeze": "frozen",
     },
     AffectFlag: {
-        "protect_evil": "prot_evil", "protect_good": "prot_good", "weaken": None, "swim": None, "regeneration": None,
+        "protect_evil": "prot_evil",
+        "protect_good": "prot_good",
+        "weaken": None,
+        "swim": None,
+        "regeneration": None,
     },
     OffFlag: {"area_attack": "area attack", "dirt_kick": "kick_dirt"},
     ImmFlag: {"bash": "blunt", "pierce": "piercing", "slash": "slashing", "sound": None},
     FormFlag: {"instant_decay": "instant_rot", "cold_blood": "cold_blooded"},
     PartFlag: {"ear": "ears", "eye": "eyes", "tusks": None},
     CommFlag: {
-        "nowiz": "no_wiz", "noclangossip": "no_auction", "nogossip": "no_gossip", "noquestion": "no_question",
-        "nomusic": "no_music", "noclan": None, "noquote": "no_quote", "shoutsoff": None, "telnet_ga": None,
-        "show_affects": None, "nograts": None, "noemote": "no_emote", "noshout": "no_shout", "notell": "no_tell",
-        "nochannels": "no_channels", "snoop_proof": None, "afk": None,
+        "nowiz": "no_wiz",
+        "noclangossip": "no_auction",
+        "nogossip": "no_gossip",
+        "noquestion": "no_question",
+        "nomusic": "no_music",
+        "noclan": None,
+        "noquote": "no_quote",
+        "shoutsoff": None,
+        "telnet_ga": None,
+        "show_affects": None,
+        "nograts": None,
+        "noemote": "no_emote",
+        "noshout": "no_shout",
+        "notell": "no_tell",
+        "nochannels": "no_channels",
+        "snoop_proof": None,
+        "afk": None,
     },
     ContainerFlag: {"closeable": "closable", "put_on": None},
     ExtraFlag: {
-        "no_drop": "nodrop", "anti_good": "anti-good", "anti_evil": "anti-evil", "anti_neutral": "anti-neutral",
-        "no_remove": "noremove", "no_purge": "nopurge", "non_metal": None, "melt_drop": None, "had_timer": None,
+        "no_drop": "nodrop",
+        "anti_good": "anti-good",
+        "anti_evil": "anti-evil",
+        "anti_neutral": "anti-neutral",
+        "no_remove": "noremove",
+        "no_purge": "nopurge",
+        "non_metal": None,
+        "melt_drop": None,
+        "had_timer": None,
     },
     WearFlag: {"body": "torso", "about": "body", "no_sac": "nosac"},
     WeaponFlag: {"two_handed": "two-handed"},
@@ -634,8 +680,12 @@ _TEXT: dict[type[enum.IntFlag], dict[str, str | None]] = {
 _AFTER: dict[type[enum.IntFlag], tuple[tuple[str, str], ...]] = {
     ActFlag: (("changer", "healer"),),
     AffectFlag: (
-        ("detect_good", "detect_evil"), ("sleep", "protect_good"), ("berserk", "pass_door"), ("calm", "berserk"),
-        ("haste", "calm"), ("slow", "haste"),
+        ("detect_good", "detect_evil"),
+        ("sleep", "protect_good"),
+        ("berserk", "pass_door"),
+        ("calm", "berserk"),
+        ("haste", "calm"),
+        ("slow", "haste"),
     ),
     ExtraFlag: (("vis_death", "no_purge"),),
     ImmFlag: (("iron", "light"),),

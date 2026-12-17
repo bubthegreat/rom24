@@ -170,7 +170,11 @@ def spell_wraithform(ctx: api.SpellCtx) -> None:
     for msg in messages:
         ch.affect_add(handler.init_affect(ctx.sn, ctx.level, 8, bitvector=flying, aftype=state.AFT_SPELL, msg=msg))
     handler_game.act(
-        "$n is briefly surrounded in darkness as he pulls himself into the Prime Negative Plane.", ch, None, None, merc.TO_ROOM
+        "$n is briefly surrounded in darkness as he pulls himself into the Prime Negative Plane.",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
     )
     ch.send("You become briefly insubstantial as you pull yourself into the Prime Negative Plane.\n")
 
@@ -215,11 +219,22 @@ def spell_unholy_bless(ctx: api.SpellCtx) -> None:
     obj.affected = []
     obj.enchanted = True
     owner_name = state.original_name(ch)
-    for location, modifier in ((merc.APPLY_HITROLL, 1), (merc.APPLY_DAMROLL, 1), (merc.APPLY_HIT, 50), (merc.APPLY_MANA, 50)):
+    for location, modifier in (
+        (merc.APPLY_HITROLL, 1),
+        (merc.APPLY_DAMROLL, 1),
+        (merc.APPLY_HIT, 50),
+        (merc.APPLY_MANA, 50),
+    ):
         obj.affect_add(
             handler.init_affect(
-                "unholy bless", ctx.level, -1, location=location, modifier=modifier, where=merc.TO_OBJECT,
-                aftype=state.AFT_SPELL, owner=owner_name,
+                "unholy bless",
+                ctx.level,
+                -1,
+                location=location,
+                modifier=modifier,
+                where=merc.TO_OBJECT,
+                aftype=state.AFT_SPELL,
+                owner=owner_name,
             )
         )
     ch.affect_add(handler.init_affect(ctx.sn, 0, -1, aftype=state.AFT_INVIS))
@@ -255,7 +270,9 @@ def spell_eyes_of_intrigue(ctx: api.SpellCtx) -> None:
     if victim is None:
         ch.send("Your spy network reveals no such player.\n")
         return
-    if (victim.level > ch.level + 7 and handler_magic.saves_spell(level, victim, merc.DAM_NONE)) or state.is_explore(victim.in_room):
+    if (victim.level > ch.level + 7 and handler_magic.saves_spell(level, victim, merc.DAM_NONE)) or state.is_explore(
+        victim.in_room
+    ):
         ch.send("Your spy network cannot find that player.\n")
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 5)
         return
@@ -304,10 +321,14 @@ def spell_confuse(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(ctx.level, victim, merc.DAM_MENTAL) and game_utils.number_percent() < 90:
         victim.send("You failed.\n")  # KBK tells the victim
         return
-    victim.affect_add(handler.init_affect(ctx.sn, ctx.level, 3, aftype=state.AFT_POWER, msg="inflicts a confused state"))
+    victim.affect_add(
+        handler.init_affect(ctx.sn, ctx.level, 3, aftype=state.AFT_POWER, msg="inflicts a confused state")
+    )
     victim.send("You feel so confused, you don't know where to go.\n")
     handler_game.act("$N is very confused.", ch, None, victim, merc.TO_CHAR)
-    people = [instance.characters[number] for number in cast("Room", ch.in_room).people]  # Room: a caster stands somewhere
+    people = [
+        instance.characters[number] for number in cast("Room", ch.in_room).people
+    ]  # Room: a caster stands somewhere
     count = sum(1 for rch in people if rch is ch and not ch.can_see(rch))
     found = next(
         (rch for rch in people if rch is not ch and ch.can_see(rch) and game_utils.number_range(1, count) == 1), None
@@ -352,8 +373,16 @@ def spell_crushing_hand(ctx: api.SpellCtx) -> None:
         handler_game.act("$N appears to be stunned by the blow.", ch, None, victim, merc.TO_CHAR)
         state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 2)
     kbk_fight.damage_new(
-        ch, victim, dam, ctx.sn, merc.DAM_BASH, True, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD,
-        kbk_fight.HIT_NOMULT, "crushing hand",
+        ch,
+        victim,
+        dam,
+        ctx.sn,
+        merc.DAM_BASH,
+        True,
+        kbk_fight.HIT_UNBLOCKABLE,
+        kbk_fight.HIT_NOADD,
+        kbk_fight.HIT_NOMULT,
+        "crushing hand",
     )
 
 
@@ -424,9 +453,9 @@ def spell_scrying(ctx: api.SpellCtx) -> None:
     if cast("Room", ch.in_room).vnum != ROOM_ORB_OF_MAGIC:  # Room: a caster stands somewhere
         ch.send("You must be with the Seneschal and the Orb of Magic to peer into it!\n")
         return
-    if (victim.level > ch.level + 7 and handler_magic.saves_spell(ctx.level, victim, merc.DAM_NONE)) or state.is_explore(
-        victim.in_room
-    ):
+    if (
+        victim.level > ch.level + 7 and handler_magic.saves_spell(ctx.level, victim, merc.DAM_NONE)
+    ) or state.is_explore(victim.in_room):
         ch.send("You peer intently into the Orb of Magic, but cannot see who you search for.\n")
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 4)
         return
@@ -464,7 +493,10 @@ def spell_nova(ctx: api.SpellCtx) -> None:
         level += 2
     handler_game.act(
         "With hands outstretched and face to the sky, $n opens $s mouth in a soundless scream as waves of heat roll out from $m.",
-        ch, None, None, merc.TO_ROOM,
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
     )
     handler_game.act("You utter the words 'iaza'.", ch, None, None, merc.TO_CHAR)
     for number in list(cast("Room", ch.in_room).people):  # Room: a caster stands somewhere
@@ -476,7 +508,9 @@ def spell_nova(ctx: api.SpellCtx) -> None:
         if _same_cabal(ch, vch):
             continue
         if not vch.is_npc() and (ch.fighting is None or vch.fighting is None):
-            api.pack_module("kbk/lib/extra_helpers.py").myell(vch, "Die, %s, you sorcerous dog!" % state_checks.PERS(ch, vch))
+            api.pack_module("kbk/lib/extra_helpers.py").myell(
+                vch, "Die, %s, you sorcerous dog!" % state_checks.PERS(ch, vch)
+            )
         dam = dambase + game_utils.number_percent()
         dam = int(dam + game_utils.number_percent() * 1.3)
         if handler_magic.saves_spell(level + 1, vch, merc.DAM_FIRE):
@@ -547,10 +581,26 @@ def spell_incinerate(ctx: api.SpellCtx) -> None:
         return
     if not victim.is_npc():
         api.pack_module("kbk/lib/extra_helpers.py").myell(victim, "Help! I'm being incinerated!")
-    handler_game.act("Chanting incantations, you step up to $N and trace an arcane rune in the air.", ch, None, victim, merc.TO_CHAR)
-    handler_game.act("Chanting incantations, $n steps up to $N and traces an arcane rune in the air.", ch, None, victim, merc.TO_NOTVICT)
-    handler_game.act("Chanting incantations, $n steps up to you and traces an arcane rune in the air.", ch, None, victim, merc.TO_VICT)
-    handler_game.act("Concentrating your energies, you gesture to $N and will $M to burn!", ch, None, victim, merc.TO_CHAR)
+    handler_game.act(
+        "Chanting incantations, you step up to $N and trace an arcane rune in the air.", ch, None, victim, merc.TO_CHAR
+    )
+    handler_game.act(
+        "Chanting incantations, $n steps up to $N and traces an arcane rune in the air.",
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
+    )
+    handler_game.act(
+        "Chanting incantations, $n steps up to you and traces an arcane rune in the air.",
+        ch,
+        None,
+        victim,
+        merc.TO_VICT,
+    )
+    handler_game.act(
+        "Concentrating your energies, you gesture to $N and will $M to burn!", ch, None, victim, merc.TO_CHAR
+    )
     handler_game.act("Concentrating $s energies, $n wills $M to burn!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act("Concentrating $s energies, $n wills you to burn!", ch, None, victim, merc.TO_VICT)
     dam = game_utils.number_range(250, 500)
@@ -559,8 +609,13 @@ def spell_incinerate(ctx: api.SpellCtx) -> None:
         dam = game_utils.number_range(300, 800)
         victim.affect_add(
             handler.init_affect(
-                "incinerate", ch.level, ch.level // 10, location=merc.APPLY_STR, modifier=-20,
-                bitvector=AffectFlag.SLOW, aftype=state.AFT_SPELL,
+                "incinerate",
+                ch.level,
+                ch.level // 10,
+                location=merc.APPLY_STR,
+                modifier=-20,
+                bitvector=AffectFlag.SLOW,
+                aftype=state.AFT_SPELL,
             )
         )
         handler_game.act("$N bursts into a roaring conflagration of flames!", ch, None, victim, merc.TO_NOTVICT)
@@ -569,9 +624,27 @@ def spell_incinerate(ctx: api.SpellCtx) -> None:
         if not handler_magic.saves_spell(level, victim, merc.DAM_FIRE) and not handler_magic.saves_spell(
             level, victim, merc.DAM_FIRE
         ):
-            handler_game.act("Seared beyond recognition by your spell, $N collapses into a pile of ash!", ch, None, victim, merc.TO_CHAR)
-            handler_game.act("Seared beyond recognition by $n's spell, $N collapses into a pile of ash!", ch, None, victim, merc.TO_NOTVICT)
-            handler_game.act("Seared beyond recognition by $n's spell, you collapse into a pile of ash!", ch, None, victim, merc.TO_VICT)
+            handler_game.act(
+                "Seared beyond recognition by your spell, $N collapses into a pile of ash!",
+                ch,
+                None,
+                victim,
+                merc.TO_CHAR,
+            )
+            handler_game.act(
+                "Seared beyond recognition by $n's spell, $N collapses into a pile of ash!",
+                ch,
+                None,
+                victim,
+                merc.TO_NOTVICT,
+            )
+            handler_game.act(
+                "Seared beyond recognition by $n's spell, you collapse into a pile of ash!",
+                ch,
+                None,
+                victim,
+                merc.TO_VICT,
+            )
             kbk_fight.raw_kill(ch, victim)
             killed = True
     # KBK goes on to damage the ash; here the dead (gone, or carried off to
@@ -639,7 +712,9 @@ def spell_beast_call(ctx: api.SpellCtx) -> None:
     handler_game.act("You call out to nature and $N responds.", ch, None, mob, merc.TO_CHAR)
     handler_game.act("$N responds to $n's call!", ch, None, mob, merc.TO_ROOM)
     if not victim.is_npc():
-        api.pack_module("kbk/lib/extra_helpers.py").myell(victim, "%s is calling the beasts of the wilds on me!" % ch.name)
+        api.pack_module("kbk/lib/extra_helpers.py").myell(
+            victim, "%s is calling the beasts of the wilds on me!" % ch.name
+        )
     kbk_fight.multi_hit(mob, victim, merc.TYPE_UNDEFINED)
     ch.affect_add(
         handler.init_affect("beast call", ch.level, 12, aftype=state.AFT_POWER, msg="prevents usage of beast call")
@@ -677,7 +752,11 @@ def spell_ward_diminution(ctx: api.SpellCtx) -> None:
     ch.affect_add(handler.init_affect(ctx.sn, ctx.level, 6, aftype=state.AFT_POWER))
     ch.affect_add(
         handler.init_affect(
-            WARD_TIMER, ctx.level, 24, aftype=state.AFT_POWER, name="ward of diminution",
+            WARD_TIMER,
+            ctx.level,
+            24,
+            aftype=state.AFT_POWER,
+            name="ward of diminution",
             msg="prevents usage of ward of diminution",
         )
     )
@@ -710,7 +789,11 @@ def spell_unholy_affinity(ctx: api.SpellCtx) -> None:
         return
     ch.affect_add(
         handler.init_affect(
-            "unholy affinity", ctx.level, 6, aftype=state.AFT_SPELL, owner=state.original_name(ch),
+            "unholy affinity",
+            ctx.level,
+            6,
+            aftype=state.AFT_SPELL,
+            owner=state.original_name(ch),
             msg="grants immunity to most disarm attempts",
         )
     )
@@ -740,7 +823,9 @@ def spell_hand_of_vengeance(ctx: api.SpellCtx) -> None:
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
     criminal = ActFlag.GAIN if victim.is_npc() else state.flag(api.PlrFlag, "criminal")
     if not victim.act & criminal:
-        handler_game.act("A huge clenched fist appears above $n but fades without striking.", victim, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "A huge clenched fist appears above $n but fades without striking.", victim, None, None, merc.TO_ROOM
+        )
         victim.send("A huge clenched fist appears above you but fades without striking.\n")
         ch.send("The Immortal of Enforcer frowns upon the abuse of this power.\n")
         return
@@ -793,8 +878,12 @@ def spell_exude_health(ctx: api.SpellCtx) -> None:
         ch.send("You can only exude magical items.\n")
         return
     if game_utils.number_percent() > state.skill(ch, ctx.sn) - 5:
-        handler_game.act("$p explodes into fragments as you attempt to cast a spell upon it.", ch, obj, None, merc.TO_CHAR)
-        handler_game.act("$p explodes into fragments as $n attempts to cast a spell upon it.", ch, obj, None, merc.TO_ROOM)
+        handler_game.act(
+            "$p explodes into fragments as you attempt to cast a spell upon it.", ch, obj, None, merc.TO_CHAR
+        )
+        handler_game.act(
+            "$p explodes into fragments as $n attempts to cast a spell upon it.", ch, obj, None, merc.TO_ROOM
+        )
         obj.extract()
         return
     hpmod = kbk_fight.f32(game_utils.number_range(50, 100) + (12 - limtotal) * obj.level)
@@ -804,8 +893,14 @@ def spell_exude_health(ctx: api.SpellCtx) -> None:
     if obj.material.lower() == "energy":
         hpmod = kbk_fight.f32(hpmod * 1.05)
     ch.affect_add(
-        handler.init_affect(ctx.sn, ctx.level, 1000 // 24, location=merc.APPLY_HIT, modifier=int(hpmod), aftype=state.AFT_SPELL)
+        handler.init_affect(
+            ctx.sn, ctx.level, 1000 // 24, location=merc.APPLY_HIT, modifier=int(hpmod), aftype=state.AFT_SPELL
+        )
     )
-    handler_game.act("$p vanishes in an eruption of mana as you siphon it's magical power.", ch, obj, None, merc.TO_CHAR)
-    handler_game.act("$p vanishes in an eruption of mana as $n siphons it's magical power.", ch, obj, None, merc.TO_ROOM)
+    handler_game.act(
+        "$p vanishes in an eruption of mana as you siphon it's magical power.", ch, obj, None, merc.TO_CHAR
+    )
+    handler_game.act(
+        "$p vanishes in an eruption of mana as $n siphons it's magical power.", ch, obj, None, merc.TO_ROOM
+    )
     obj.extract()

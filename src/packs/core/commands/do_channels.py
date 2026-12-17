@@ -12,6 +12,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
 # RT code to display channel status
 def do_channels(ctx: api.CommandCtx) -> None:
     """Stock act_comm.c do_channels: show which channels are ON or OFF, plus AFK, snoop-proof and line settings."""
@@ -53,7 +54,9 @@ def do_channels(ctx: api.CommandCtx) -> None:
         else:
             ch.send("Scroll buffering is off.\n")
     if cast("Pc | Npc", ch).prompt:  # Pc | Npc: every Living is one of the two, and both declare prompt
-        ch.send("Your current prompt is: %s\n" % cast("Pc | Npc", ch).prompt)  # Pc | Npc: every Living is one of the two, and both declare prompt
+        ch.send(
+            "Your current prompt is: %s\n" % cast("Pc | Npc", ch).prompt
+        )  # Pc | Npc: every Living is one of the two, and both declare prompt
     if ch.comm & CommFlag.NOSHOUT:
         ch.send("You cannot shout.\n")
     if ch.comm & CommFlag.NOTELL:
@@ -62,5 +65,6 @@ def do_channels(ctx: api.CommandCtx) -> None:
         ch.send("You cannot use channels.\n")
     if ch.comm & CommFlag.NOEMOTE:
         ch.send("You cannot show emotions.\n")
+
 
 api.register("channels", do_channels, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

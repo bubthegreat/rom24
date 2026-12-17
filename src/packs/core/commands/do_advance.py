@@ -75,4 +75,5 @@ def do_advance(ctx: api.CommandCtx) -> None:
     victim.save(force=True)
     return
 
+
 api.register("advance", do_advance, pos=merc.POS_DEAD, level=merc.ML, log=merc.LOG_ALWAYS, show=1)

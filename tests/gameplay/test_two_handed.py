@@ -14,6 +14,7 @@ both. Stock references: act_obj.c wear_obj; handler.c equip_char,
 get_eq_char, reset_char; act_wiz.c do_clone, recursive_clone; db.c
 reset_area.
 """
+
 import logging
 from types import SimpleNamespace
 
@@ -66,9 +67,9 @@ def _unused_mob_vnum():
     """A plain mob below SIZE_LARGE (wear_obj's size rule would bite) with no
     live instance."""
     return next(
-        vnum for vnum, tpl in instance.npc_templates.items()
-        if not instance.instances_by_npc.get(vnum) and not tpl.pShop
-        and tpl.size < merc.SIZE_LARGE
+        vnum
+        for vnum, tpl in instance.npc_templates.items()
+        if not instance.instances_by_npc.get(vnum) and not tpl.pShop and tpl.size < merc.SIZE_LARGE
     )
 
 

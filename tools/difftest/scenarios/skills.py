@@ -100,6 +100,7 @@ def user_for(skill: str, level: int) -> str | None:
 
 class Skills(_spells.Sweep):
     """The sweep of skills: each skill command is a block run by a player, the imp or the other player."""
+
     @override
     def block(  # ty: ignore[incompatible-method-override] both the parameters (user, line, ...) and the return (None, where _spells.Sweep.block returns a StepRecord) differ; the two are never called through one name (Skills never calls Sweep.cast or Sweep.spell)
         self,

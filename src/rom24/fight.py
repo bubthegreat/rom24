@@ -1,4 +1,5 @@
 """Combat (stock fight.c): the fight round, hits, damage, death, corpses, experience and disarm."""
+
 from __future__ import annotations
 
 import logging
@@ -64,7 +65,7 @@ def _char_list_from_room_head(room: Room) -> list[int]:
     head = room.people[0]
     if head not in instance.characters:
         return []
-    return char_list[char_list.index(head):]
+    return char_list[char_list.index(head) :]
 
 
 # Control the fights going on.
@@ -144,10 +145,7 @@ def stock_check_assist(ch: Living, victim: Living) -> None:
         # PCs next */
         if not ch.is_npc() or ch.is_affected(AffectFlag.CHARM):
             if (
-                (
-                    (not rch.is_npc() and rch.act & PlrFlag.AUTOASSIST)
-                    or rch.is_affected(AffectFlag.CHARM)
-                )
+                ((not rch.is_npc() and rch.act & PlrFlag.AUTOASSIST) or rch.is_affected(AffectFlag.CHARM))
                 and ch.is_same_group(rch)
                 and not is_safe(rch, victim)
             ):
@@ -157,7 +155,9 @@ def stock_check_assist(ch: Living, victim: Living) -> None:
         # now check the NPC cases */
         if ch.is_npc() and not ch.is_affected(AffectFlag.CHARM):
             if (
-                (rch.is_npc() and cast("Npc", rch).off_flags & OffFlag.ASSIST_ALL)  # Npc: is_npc() above (see Living.is_npc)
+                (
+                    rch.is_npc() and cast("Npc", rch).off_flags & OffFlag.ASSIST_ALL
+                )  # Npc: is_npc() above (see Living.is_npc)
                 or (rch.is_npc() and rch.group and rch.group == ch.group)
                 or (
                     rch.is_npc()
@@ -175,7 +175,8 @@ def stock_check_assist(ch: Living, victim: Living) -> None:
                 )
                 or (
                     rch.is_npc()
-                    and cast("Npc", rch).vnum == cast("Npc", ch).vnum  # Npc: rch.is_npc() and ch.is_npc() above (see Living.is_npc)
+                    and cast("Npc", rch).vnum
+                    == cast("Npc", ch).vnum  # Npc: rch.is_npc() and ch.is_npc() above (see Living.is_npc)
                     and cast("Npc", rch).off_flags & OffFlag.ASSIST_VNUM  # Npc: is_npc() above (see Living.is_npc)
                 )
             ):
@@ -194,11 +195,7 @@ def stock_check_assist(ch: Living, victim: Living) -> None:
                     vch = instance.characters.get(vch_id)
                     if vch is None:
                         continue
-                    if (
-                        rch.can_see(vch)
-                        and vch.is_same_group(victim)
-                        and game_utils.number_range(0, number) == 0
-                    ):
+                    if rch.can_see(vch) and vch.is_same_group(victim) and game_utils.number_range(0, number) == 0:
                         target = vch
                         number += 1
                 if target:
@@ -291,9 +288,7 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
             if vch != victim and vch.fighting == ch:
                 one_hit(ch, vch, dt)
 
-    if ch.is_affected(AffectFlag.HASTE) or (
-        ch.off_flags & OffFlag.FAST and not ch.is_affected(AffectFlag.SLOW)
-    ):
+    if ch.is_affected(AffectFlag.HASTE) or (ch.off_flags & OffFlag.FAST and not ch.is_affected(AffectFlag.SLOW)):
         one_hit(ch, victim, dt)
 
     if ch.fighting != victim or dt == "backstab":
@@ -346,8 +341,7 @@ def mob_hit(ch: Npc, victim: Living, dt: int | str) -> None:
         # Stock: get_weapon_sn(ch) != gsn_hand_to_hand. The port's
         # get_weapon_sn returns the skill NAME "hand to hand".
         if ch.off_flags & OffFlag.DISARM or (
-            ch.get_weapon_sn() != "hand to hand"
-            and (ch.act & ActFlag.WARRIOR or ch.act & ActFlag.THIEF)
+            ch.get_weapon_sn() != "hand to hand" and (ch.act & ActFlag.WARRIOR or ch.act & ActFlag.THIEF)
         ):
             ch.do_disarm("")
     elif number == 3:
@@ -502,7 +496,9 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
             if wield is not None:
                 dam += game_utils.c_div(dam, 2)
         else:
-            dam = game_utils.dice(cast("Npc", ch).damage[merc.DICE_NUMBER], cast("Npc", ch).damage[merc.DICE_TYPE])  # Npc: is_npc() above (see Living.is_npc)
+            dam = game_utils.dice(
+                cast("Npc", ch).damage[merc.DICE_NUMBER], cast("Npc", ch).damage[merc.DICE_TYPE]
+            )  # Npc: is_npc() above (see Living.is_npc)
     else:
         if sn != -1:
             if ch.is_pc:
@@ -515,7 +511,8 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
                 dam = game_utils.c_div(game_utils.dice(wield.value[1], wield.value[2]) * skill, 100)  # ty: ignore[invalid-argument-type] the dice are numbers but on a wielded spell item, where dice() raises TypeError for a name, as before
             else:
                 dam = game_utils.number_range(
-                    game_utils.c_div(wield.value[1] * skill, 100), game_utils.c_div(wield.value[2] * skill, 100)  # ty: ignore[invalid-argument-type] the dice are numbers but on a wielded spell item, where c_div raises TypeError for a name (a str times skill is a str), as before
+                    game_utils.c_div(wield.value[1] * skill, 100),  # ty: ignore[invalid-argument-type] as below
+                    game_utils.c_div(wield.value[2] * skill, 100),  # ty: ignore[invalid-argument-type] the dice are numbers but on a wielded spell item, where c_div raises TypeError for a name (a str times skill is a str), as before
                 )
 
             if not ch.get_eq("off_hand"):  # no shield = more */
@@ -562,7 +559,6 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
 
     # but do we have a funky weapon? */
     if result and wield is not None:
-
         if ch.fighting == victim and wield.weapon_flags & WeaponFlag.POISON:
             poison = state_checks.affect_find(wield.affected, "poison")
             # Stock: `if ((poison = affect_find(...)) == NULL) level =
@@ -575,9 +571,7 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
                 level = wield.level
             if not handler_magic.saves_spell(game_utils.c_div(level, 2), victim, merc.DAM_POISON):
                 victim.send("You feel poison coursing through your veins.")
-                handler_game.act(
-                    "$n is poisoned by the venom on $p.", victim, wield, None, merc.TO_ROOM
-                )
+                handler_game.act("$n is poisoned by the venom on $p.", victim, wield, None, merc.TO_ROOM)
                 af = handler_game.AFFECT_DATA()
                 af.where = merc.TO_AFFECTS
                 af.type = "poison"
@@ -593,18 +587,14 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
                 poison.level = max(0, poison.level - 2)
                 poison.duration = max(0, poison.duration - 1)
                 if poison.level == 0 or poison.duration == 0:
-                    handler_game.act(
-                        "The poison on $p has worn off.", ch, wield, None, merc.TO_CHAR
-                    )
+                    handler_game.act("The poison on $p has worn off.", ch, wield, None, merc.TO_CHAR)
 
         # Stock: the vampiric/flaming/frost/shocking blocks sit beside the
         # poison block, not inside it (fight.c one_hit 628-667).
         if ch.fighting == victim and wield.weapon_flags & WeaponFlag.VAMPIRIC:
             dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 1)
             handler_game.act("$p draws life from $n.", victim, wield, None, merc.TO_ROOM)
-            handler_game.act(
-                "You feel $p drawing your life away.", victim, wield, None, merc.TO_CHAR
-            )
+            handler_game.act("You feel $p drawing your life away.", victim, wield, None, merc.TO_CHAR)
             damage(ch, victim, dam, 0, merc.DAM_NEGATIVE, False)
             ch.alignment = max(-1000, ch.alignment - 1)
             ch.hit += game_utils.c_div(dam, 2)
@@ -628,9 +618,7 @@ def one_hit(ch: Living, victim: Living, dt: int | str) -> None:
             damage(ch, victim, dam, 0, merc.DAM_COLD, False)
         if ch.fighting == victim and wield.weapon_flags & WeaponFlag.SHOCKING:
             dam = game_utils.number_range(1, game_utils.c_div(wield.level, 5) + 2)
-            handler_game.act(
-                "$n is struck by lightning from $p.", victim, wield, None, merc.TO_ROOM
-            )
+            handler_game.act("$n is struck by lightning from $p.", victim, wield, None, merc.TO_ROOM)
             handler_game.act("You are shocked by $p.", victim, wield, None, merc.TO_CHAR)
             effects.shock_effect(victim, game_utils.c_div(wield.level, 2), dam, merc.TARGET_CHAR)
             damage(ch, victim, dam, 0, merc.DAM_LIGHTNING, False)
@@ -695,7 +683,9 @@ def stock_damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: 
         handler_game.act("$n fades into existence.", ch, None, None, merc.TO_ROOM)
 
         # Damage modifiers.
-    if dam > 1 and not victim.is_npc() and cast("Pc", victim).condition[merc.COND_DRUNK] > 10:  # Pc: not is_npc() above (see Living.is_npc)
+    if (
+        dam > 1 and not victim.is_npc() and cast("Pc", victim).condition[merc.COND_DRUNK] > 10
+    ):  # Pc: not is_npc() above (see Living.is_npc)
         dam = game_utils.c_div(9 * dam, 10)
     if dam > 1 and victim.is_affected(AffectFlag.SANCTUARY):
         dam = game_utils.c_div(dam, 2)
@@ -770,11 +760,7 @@ def stock_damage(ch: Living, victim: Living, dam: int, dt: int | str, dam_type: 
         ):
             victim.do_flee("")
 
-    if (
-        not victim.is_npc()
-        and 0 < victim.hit <= victim.wimpy
-        and victim.wait < merc.PULSE_VIOLENCE // 2
-    ):
+    if not victim.is_npc() and 0 < victim.hit <= victim.wimpy and victim.wait < merc.PULSE_VIOLENCE // 2:
         victim.do_flee("")
     return True
 
@@ -800,9 +786,7 @@ def tell_wounds(victim: Living, dam: int) -> None:
         )
         victim.send("You are incapacitated and will slowly die, if not aided.\n\r")
     elif victim.position == merc.POS_STUNNED:
-        handler_game.act(
-            "$n is stunned, but will probably recover.", victim, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n is stunned, but will probably recover.", victim, None, None, merc.TO_ROOM)
         victim.send("You are stunned, but will probably recover.\n\r")
     elif victim.position == merc.POS_DEAD:
         handler_game.act("$n is DEAD!!", victim, None, None, merc.TO_ROOM)  # stock fight.c 843 passes 0, 0 (NULL)
@@ -865,23 +849,11 @@ def slain(ch: Living, victim: Living) -> None:
     # victim) has left the world, so it has no room to look in.
     corpse = None if ch.is_npc() else ch.get_item_list("corpse", ch.in_room.items)  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock damage (fight.c 909) reads the NULL in_room's contents
 
-    if (
-        not ch.is_npc()
-        and corpse
-        and corpse.item_type == merc.ITEM_CORPSE_NPC
-        and ch.can_see_item(corpse.instance_id)
-    ):
-        if (
-            ch.act & PlrFlag.AUTOLOOT and corpse and corpse.inventory
-        ):  # exists and not empty */
+    if not ch.is_npc() and corpse and corpse.item_type == merc.ITEM_CORPSE_NPC and ch.can_see_item(corpse.instance_id):
+        if ch.act & PlrFlag.AUTOLOOT and corpse and corpse.inventory:  # exists and not empty */
             ch.do_get("all corpse")
 
-        if (
-            ch.act & PlrFlag.AUTOGOLD
-            and corpse
-            and corpse.inventory
-            and not ch.act & PlrFlag.AUTOLOOT
-        ):
+        if ch.act & PlrFlag.AUTOGOLD and corpse and corpse.inventory and not ch.act & PlrFlag.AUTOLOOT:
             coins = ch.get_item_list("gcash", corpse.inventory)
             if coins:
                 ch.do_get("all.gcash corpse")
@@ -928,9 +900,7 @@ def stock_is_safe(ch: Living, victim: Living) -> bool:
         if not ch.is_npc():
             # no pets */
             if victim.act & ActFlag.PET:
-                handler_game.act(
-                    "But $N looks so cute and cuddly...", ch, None, victim, merc.TO_CHAR
-                )
+                handler_game.act("But $N looks so cute and cuddly...", ch, None, victim, merc.TO_CHAR)
                 return True
 
             # no charmed creatures unless owner */
@@ -947,11 +917,7 @@ def stock_is_safe(ch: Living, victim: Living) -> bool:
                 return True
 
             # charmed mobs and pets cannot attack players while owned */
-            if (
-                ch.is_affected(AffectFlag.CHARM)
-                and ch.master
-                and instance.characters[ch.master].fighting != victim
-            ):
+            if ch.is_affected(AffectFlag.CHARM) and ch.master and instance.characters[ch.master].fighting != victim:
                 ch.send("Players are your friends!\n")
                 return True
         # player doing the killing */
@@ -1008,9 +974,7 @@ def stock_is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
             if victim.act & ActFlag.PET:
                 return True
             # no charmed creatures unless owner */
-            if victim.is_affected(AffectFlag.CHARM) and (
-                area or ch.instance_id != victim.master
-            ):
+            if victim.is_affected(AffectFlag.CHARM) and (area or ch.instance_id != victim.master):
                 return True
             # legal kill? -- cannot hit mob fighting non-group member */
             if victim.fighting is not None and not ch.is_same_group(victim.fighting):
@@ -1027,11 +991,7 @@ def stock_is_safe_spell(ch: Living, victim: Living, area: bool) -> bool:
         # NPC doing the killing */
         if ch.is_npc():
             # charmed mobs and pets cannot attack players while owned */
-            if (
-                ch.affected_by & AffectFlag.CHARM
-                and ch.master
-                and instance.characters[ch.master].fighting != victim
-            ):
+            if ch.affected_by & AffectFlag.CHARM and ch.master and instance.characters[ch.master].fighting != victim:
                 return True
             # safe room? */
             if victim.in_room.room_flags & RoomFlag.SAFE:
@@ -1104,9 +1064,7 @@ def stock_check_killer(ch: Living, victim: Living) -> None:
 
     ch.send("*** You are now a KILLER!! ***\n")
     ch.act |= PlrFlag.KILLER
-    handler_game.wiznet(
-        "$N is attempting to murder %s" % victim.name, ch, None, WizFlag.FLAGS, 0, 0
-    )
+    handler_game.wiznet("$N is attempting to murder %s" % victim.name, ch, None, WizFlag.FLAGS, 0, 0)
     cast("Pc", ch).save(force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     return
 
@@ -1150,9 +1108,7 @@ def check_shield_block(ch: Living, victim: Living) -> bool:
         return False
     if game_utils.number_percent() >= chance + victim.level - ch.level:
         return False
-    handler_game.act(
-        "You block $n's attack with your shield.", ch, None, victim, merc.TO_VICT
-    )
+    handler_game.act("You block $n's attack with your shield.", ch, None, victim, merc.TO_VICT)
     handler_game.act("$N blocks your attack with a shield.", ch, None, victim, merc.TO_CHAR)
     if victim.is_pc:
         cast("Pc", victim).check_improve("shield block", True, 6)  # Pc: is_pc above (see Living.is_npc)
@@ -1229,7 +1185,9 @@ def is_saved(victim: Living, killer: Living) -> bool:
         if number in instance.items and prog_triggers.fire_object("death", instance.items[number], victim):
             victim.position = merc.POS_STANDING
             return True
-    if victim.is_npc() and prog_triggers.fire_death(cast("Npc", victim), killer, victim.in_room):  # Npc: is_npc() first (see Living.is_npc)
+    if victim.is_npc() and prog_triggers.fire_death(
+        cast("Npc", victim), killer, victim.in_room
+    ):  # Npc: is_npc() first (see Living.is_npc)
         victim.position = merc.POS_STANDING
         return True
     if hooks.death_stopped(victim, killer):
@@ -1244,7 +1202,9 @@ def stop_fighting(ch: Living, fBoth: bool) -> None:
     for fch in instance.characters.values():
         if fch.instance_id == ch.instance_id or (fBoth and fch.fighting == ch):
             fch.fighting = None
-            fch.position = cast("Npc", fch).default_pos if fch.is_npc() else merc.POS_STANDING  # Npc: is_npc() on the line (see Living.is_npc)
+            fch.position = (
+                cast("Npc", fch).default_pos if fch.is_npc() else merc.POS_STANDING
+            )  # Npc: is_npc() on the line (see Living.is_npc)
             update_pos(fch)
     return
 
@@ -1261,9 +1221,7 @@ def stock_make_corpse(ch: Living) -> None:
     """Stock fight.c make_corpse."""
     if ch.is_npc():
         name = ch.short_descr
-        corpse = object_creator.create_item(
-            instance.item_templates[merc.OBJ_VNUM_CORPSE_NPC], 0
-        )
+        corpse = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_CORPSE_NPC], 0)
         corpse.timer = game_utils.number_range(3, 6)
         if ch.gold > 0:
             corpse.put(object_creator.create_money(ch.gold, ch.silver))
@@ -1272,9 +1230,7 @@ def stock_make_corpse(ch: Living) -> None:
         corpse.cost = 0
     else:
         name = ch.name
-        corpse = object_creator.create_item(
-            instance.item_templates[merc.OBJ_VNUM_CORPSE_PC], 0
-        )
+        corpse = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_CORPSE_PC], 0)
         corpse.timer = game_utils.number_range(25, 40)
         ch.act &= ~PlrFlag.CAN_LOOT
         if not ch.is_clan():
@@ -1484,7 +1440,9 @@ def stock_group_gain(ch: Living, victim: Living) -> None:
         #     gch.send("You are too low for this group.\n")
         #     continue
 
-        xp = hooks.exp_for_kill(cast("Pc", gch), victim, group_levels, members)  # Pc: the is_npc() test above skipped a mob (see Living.is_npc)
+        xp = hooks.exp_for_kill(
+            cast("Pc", gch), victim, group_levels, members
+        )  # Pc: the is_npc() test above skipped a mob (see Living.is_npc)
         gch.send("You receive %d experience points.\n" % xp)
         update.gain_exp(gch, xp)
         # equipment
@@ -1565,9 +1523,7 @@ def xp_compute(gch: Pc, victim: Living, total_levels: int) -> int:
         # gch.alignment can be negative here. C's `/` truncates toward zero
         # while Python's `//` floors, so c_div keeps this (like every
         # game-state division) bit-for-bit faithful to stock.
-        change = game_utils.c_div(
-            game_utils.c_div(gch.alignment * base_exp, 500) * gch.level, total_levels
-        )
+        change = game_utils.c_div(game_utils.c_div(gch.alignment * base_exp, 500) * gch.level, total_levels)
         gch.alignment -= change
     # calculate exp multiplier */
     if victim.act & ActFlag.NOALIGN:
@@ -1639,9 +1595,7 @@ def xp_compute(gch: Pc, victim: Living, total_levels: int) -> int:
     # clock), so this dividend is not provably non-negative; use c_div for
     # C-exact truncation either way.
     time_per_level = game_utils.c_div(
-        game_utils.c_div(
-            4 * (gch.played + int(merc.current_time - gch.logon)), 3600
-        ),
+        game_utils.c_div(4 * (gch.played + int(merc.current_time - gch.logon)), 3600),
         gch.level,
     )
     time_per_level = max(2, min(time_per_level, 12))
@@ -1782,13 +1736,9 @@ def disarm(ch: Living, victim: Living) -> None:
             victim,
             merc.TO_VICT,
         )
-        handler_game.act(
-            "$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT
-        )
+        handler_game.act("$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT)
         return
-    handler_game.act(
-        "$n DISARMS you and sends your weapon flying!", ch, None, victim, merc.TO_VICT
-    )
+    handler_game.act("$n DISARMS you and sends your weapon flying!", ch, None, victim, merc.TO_VICT)
     handler_game.act("You disarm $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n disarms $N!", ch, None, victim, merc.TO_NOTVICT)
     # Stock obj_from_char: unequip and remove from the victim in one step.

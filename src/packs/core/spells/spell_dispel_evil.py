@@ -28,7 +28,9 @@ def spell_dispel_evil(ctx: api.SpellCtx) -> None:
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if not ch.is_npc() and ch.is_evil():
         victim = ch
 
@@ -37,9 +39,7 @@ def spell_dispel_evil(ctx: api.SpellCtx) -> None:
         return
 
     if state_checks.IS_NEUTRAL(victim):
-        handler_game.act(
-            "$N does not seem to be affected.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("$N does not seem to be affected.", ch, None, victim, merc.TO_CHAR)
         return
 
     if victim.hit > (ch.level * 4):
@@ -47,9 +47,7 @@ def spell_dispel_evil(ctx: api.SpellCtx) -> None:
     else:
         # Stock magic.c 1973: UMAX(victim->hit, dice(level,4)) is a macro,
         # so dice rolls again when its first roll is the larger.
-        dam = ctx.roll_damage(
-            victim, level, lambda: game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4))
-        )
+        dam = ctx.roll_damage(victim, level, lambda: game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4)))
     if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
         dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_HOLY, True)

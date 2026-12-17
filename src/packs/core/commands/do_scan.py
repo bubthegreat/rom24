@@ -20,6 +20,7 @@ distance = [
     "off in the distance %s.",
 ]
 
+
 # Thanks to Zrin for auto-exit part.
 def do_scan(ctx: api.CommandCtx) -> None:
     """Stock scan.c do_scan: with no direction list who is in the room and in each neighbor room. With a
@@ -57,12 +58,8 @@ def do_scan(ctx: api.CommandCtx) -> None:
         ch.send("Which way do you want to scan?\n")
         return
 
-    handler_game.act(
-        "You peer intently $T.", ch, None, merc.dir_name[door], merc.TO_CHAR
-    )
-    handler_game.act(
-        "$n peers intently $T.", ch, None, merc.dir_name[door], merc.TO_ROOM
-    )
+    handler_game.act("You peer intently $T.", ch, None, merc.dir_name[door], merc.TO_CHAR)
+    handler_game.act("$n peers intently $T.", ch, None, merc.dir_name[door], merc.TO_ROOM)
 
     scan_room = ch.in_room
 

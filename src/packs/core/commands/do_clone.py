@@ -65,14 +65,14 @@ def do_clone(ctx: api.CommandCtx) -> None:
         if obj.in_living:
             ch.put(clone)
         else:
-            cast("Room", ch.in_room).put(clone)  # Room: get_item_here above read ch.in_room's items, which raises AttributeError for None
+            cast("Room", ch.in_room).put(
+                clone
+            )  # Room: get_item_here above read ch.in_room's items, which raises AttributeError for None
         handler_item.recursive_clone(ch, obj, clone)
 
         handler_game.act("$n has created $p.", ch, clone, None, merc.TO_ROOM)
         handler_game.act("You clone $p.", ch, clone, None, merc.TO_CHAR)
-        handler_game.wiznet(
-            "$N clones $p.", ch, clone, WizFlag.LOAD, WizFlag.SECURE, ch.trust
-        )
+        handler_game.wiznet("$N clones $p.", ch, clone, WizFlag.LOAD, WizFlag.SECURE, ch.trust)
         return
     elif mob:
         if not state_checks.IS_NPC(mob):
@@ -128,5 +128,6 @@ def do_clone(ctx: api.CommandCtx) -> None:
             ch.trust,
         )
         return
+
 
 api.register("clone", do_clone, pos=merc.POS_DEAD, level=merc.L5, log=merc.LOG_ALWAYS, show=1)

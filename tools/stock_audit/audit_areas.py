@@ -37,15 +37,12 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
     from typing import Any
 
-
     # A stock record (area, room, mob, ...) is a dict that gains keys while
     # the loader reads it. Its values mix int, str, list and dict, hence `Any`.
     type Rec = dict[str, Any]
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-STOCK_AREA = os.environ.get(
-    "ROM_STOCK_AREA", os.path.join(REPO, ".superpowers", "ref", "rom24b6", "area")
-)
+STOCK_AREA = os.environ.get("ROM_STOCK_AREA", os.path.join(REPO, ".superpowers", "ref", "rom24b6", "area"))
 
 # --- A reader with stock db.c fread_* semantics -------------------------------
 
@@ -188,7 +185,7 @@ class StockReader:
             c = self.getc()
             if c == "":
                 return "".join(out)
-            if (c.isspace() if end == " " else c == end):
+            if c.isspace() if end == " " else c == end:
                 if end == " ":
                     self.ungetc()
                 return "".join(out)
@@ -217,6 +214,7 @@ ROOM_NO_MOB, ROOM_LAW = 1 << 2, 1 << 18
 class StockWorld:
     """The stock world as the C game reads it from the stock area files: areas, rooms, mobs, objects, resets,
     shops, helps and socials, as plain records."""
+
     t: Tables
     areas: list[Rec]  # one #AREA header each: file, file_name, name, credits, min_vnum, max_vnum
     rooms: dict[int, Rec]
@@ -358,9 +356,14 @@ class StockWorld:
                 word = r.word()
                 vector = r.flag()
                 for prefix, key in (
-                    ("act", "act"), ("aff", "affected_by"), ("off", "off_flags"),
-                    ("imm", "imm_flags"), ("res", "res_flags"), ("vul", "vuln_flags"),
-                    ("for", "form"), ("par", "parts"),
+                    ("act", "act"),
+                    ("aff", "affected_by"),
+                    ("off", "off_flags"),
+                    ("imm", "imm_flags"),
+                    ("res", "res_flags"),
+                    ("vul", "vuln_flags"),
+                    ("for", "form"),
+                    ("par", "parts"),
                 ):
                     if prefix.startswith(word.lower()):
                         m[key] &= ~vector
@@ -391,8 +394,11 @@ class StockWorld:
             if it == "weapon":
                 w = r.word()
                 o["value"] = [
-                    t.weapon_type(w), r.number(), r.number(),
-                    stock_prefix_lookup(t.attack_names, r.word(), 0), r.flag(),
+                    t.weapon_type(w),
+                    r.number(),
+                    r.number(),
+                    stock_prefix_lookup(t.attack_names, r.word(), 0),
+                    r.flag(),
                 ]
             elif it == "container":
                 o["value"] = [r.number(), r.flag(), r.number(), r.number(), r.number()]
@@ -424,16 +430,32 @@ class StockWorld:
             while True:
                 c = r.letter()
                 if c == "A":
-                    o["affected"].insert(0, {
-                        "where": TO_OBJECT, "type": -1, "level": o["level"], "duration": -1,
-                        "location": r.number(), "modifier": r.number(), "bitvector": 0,
-                    })
+                    o["affected"].insert(
+                        0,
+                        {
+                            "where": TO_OBJECT,
+                            "type": -1,
+                            "level": o["level"],
+                            "duration": -1,
+                            "location": r.number(),
+                            "modifier": r.number(),
+                            "bitvector": 0,
+                        },
+                    )
                 elif c == "F":
                     where = {"A": TO_AFFECTS, "I": TO_IMMUNE, "R": TO_RESIST, "V": TO_VULN}[r.letter()]
-                    o["affected"].insert(0, {
-                        "where": where, "type": -1, "level": o["level"], "duration": -1,
-                        "location": r.number(), "modifier": r.number(), "bitvector": r.flag(),
-                    })
+                    o["affected"].insert(
+                        0,
+                        {
+                            "where": where,
+                            "type": -1,
+                            "level": o["level"],
+                            "duration": -1,
+                            "location": r.number(),
+                            "modifier": r.number(),
+                            "bitvector": r.flag(),
+                        },
+                    )
                 elif c == "E":
                     o["extra_descr"].insert(0, (r.string(), r.string()))
                 else:
@@ -526,8 +548,16 @@ class StockWorld:
 
     def load_socials(self, r: StockReader) -> None:
         """Stock db2.c load_socials: read the social entries of a #SOCIALS section until #0."""
-        fields = ("char_no_arg", "others_no_arg", "char_found", "others_found",
-                  "vict_found", "char_not_found", "char_auto", "others_auto")
+        fields = (
+            "char_no_arg",
+            "others_no_arg",
+            "char_found",
+            "others_found",
+            "vict_found",
+            "char_not_found",
+            "char_auto",
+            "others_auto",
+        )
         while True:
             name = r.word()
             if name == "#0":
@@ -580,6 +610,7 @@ class StockWorld:
 class Tables:
     """The port's own tables (races, attacks, positions, skills and so on) as lists of names, for turning
     the number or prefix in a stock file into a name."""
+
     races: dict[str, Any]
     race_names: list[str]
     attack_names: list[str]
@@ -605,13 +636,34 @@ class Tables:
         self.spec_names = list(special.spec_table.keys())
         self.clan_names = list(tables.clan_table.keys())
         self.item_names = [
-            merc.ITEM_LIGHT, merc.ITEM_SCROLL, merc.ITEM_WAND, merc.ITEM_STAFF,
-            merc.ITEM_WEAPON, merc.ITEM_TREASURE, merc.ITEM_ARMOR, merc.ITEM_POTION,
-            merc.ITEM_CLOTHING, merc.ITEM_FURNITURE, merc.ITEM_TRASH, merc.ITEM_CONTAINER,
-            merc.ITEM_DRINK_CON, merc.ITEM_KEY, merc.ITEM_FOOD, merc.ITEM_MONEY,
-            merc.ITEM_BOAT, merc.ITEM_CORPSE_NPC, merc.ITEM_CORPSE_PC, merc.ITEM_FOUNTAIN,
-            merc.ITEM_PILL, merc.ITEM_PROTECT, merc.ITEM_MAP, merc.ITEM_PORTAL,
-            merc.ITEM_WARP_STONE, merc.ITEM_ROOM_KEY, merc.ITEM_GEM, merc.ITEM_JEWELRY,
+            merc.ITEM_LIGHT,
+            merc.ITEM_SCROLL,
+            merc.ITEM_WAND,
+            merc.ITEM_STAFF,
+            merc.ITEM_WEAPON,
+            merc.ITEM_TREASURE,
+            merc.ITEM_ARMOR,
+            merc.ITEM_POTION,
+            merc.ITEM_CLOTHING,
+            merc.ITEM_FURNITURE,
+            merc.ITEM_TRASH,
+            merc.ITEM_CONTAINER,
+            merc.ITEM_DRINK_CON,
+            merc.ITEM_KEY,
+            merc.ITEM_FOOD,
+            merc.ITEM_MONEY,
+            merc.ITEM_BOAT,
+            merc.ITEM_CORPSE_NPC,
+            merc.ITEM_CORPSE_PC,
+            merc.ITEM_FOUNTAIN,
+            merc.ITEM_PILL,
+            merc.ITEM_PROTECT,
+            merc.ITEM_MAP,
+            merc.ITEM_PORTAL,
+            merc.ITEM_WARP_STONE,
+            merc.ITEM_ROOM_KEY,
+            merc.ITEM_GEM,
+            merc.ITEM_JEWELRY,
             merc.ITEM_JUKEBOX,
         ]
         self.weapon_rows = [(w.name, w.type) for w in const.weapon_table.values()]
@@ -656,6 +708,7 @@ def bits(v: int | None) -> int:
 
 class Report:
     """The differences found: a list of (where, stock, port) for each class of difference."""
+
     classes: collections.OrderedDict[str, list[tuple[object, object, object]]]
 
     def __init__(self) -> None:
@@ -762,8 +815,19 @@ def compare(stock: StockWorld, rep: Report) -> None:
         for f in ("act", "affected_by", "off_flags", "imm_flags", "res_flags", "vuln_flags", "form", "parts"):
             if sm[f] != bits(getattr(pm, f)):
                 rep.add("mob-" + f, where, sm[f], bits(getattr(pm, f)))
-        for f in ("alignment", "group", "level", "hitroll", "dam_type", "start_pos",
-                  "default_pos", "sex", "wealth", "size", "material"):
+        for f in (
+            "alignment",
+            "group",
+            "level",
+            "hitroll",
+            "dam_type",
+            "start_pos",
+            "default_pos",
+            "sex",
+            "wealth",
+            "size",
+            "material",
+        ):
             if sm[f] != getattr(pm, f):
                 rep.add("mob-" + f, where, sm[f], getattr(pm, f))
         for sf, pf in (("hit", "hit_dice"), ("mana", "mana_dice"), ("damage", "dam_dice")):
@@ -830,8 +894,12 @@ def compare(stock: StockWorld, rep: Report) -> None:
                 rep.add("obj-affect-content", where, saf, paf)
         for a, b in zip(so["affected"], po.affected):
             if (a["type"], a["level"], a["duration"]) != (b.type, b.level, b.duration):
-                rep.add("obj-affect-type-level-duration", where,
-                        (a["type"], a["level"], a["duration"]), (b.type, b.level, b.duration))
+                rep.add(
+                    "obj-affect-type-level-duration",
+                    where,
+                    (a["type"], a["level"], a["duration"]),
+                    (b.type, b.level, b.duration),
+                )
                 break
         sed = [(k, d.replace("\n\r", "\n")) for k, d in so["extra_descr"]]
         ped = [(e.keyword, e.description) for e in po.extra_descr]
@@ -862,7 +930,7 @@ def compare(stock: StockWorld, rep: Report) -> None:
     from rom24.miniboa import colors, terminal
 
     phelps = list(m.help_list)
-    for ph in phelps[len(stock.helps):]:
+    for ph in phelps[len(stock.helps) :]:
         # The port's own helps (for its own commands) follow stock's.
         rep.add("help-port-only", "help %r" % ph.keyword, None, ph.keyword)
     for sh, ph in zip(stock.helps, phelps):

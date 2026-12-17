@@ -242,7 +242,12 @@ def _resist(ctx: api.SpellCtx) -> None:
     victim.send("You feel resistant to %s.\n" % word)
     handler_game.act("$n is resistant to %s." % word, victim, None, None, merc.TO_ROOM)
     af = handler.init_affect(
-        sn, ctx.level, 4 + game_utils.c_div(ch.level, 5), location=0, bitvector=bits, where=merc.TO_RESIST,
+        sn,
+        ctx.level,
+        4 + game_utils.c_div(ch.level, 5),
+        location=0,
+        bitvector=bits,
+        where=merc.TO_RESIST,
         aftype=state.AFT_COMMUNE,
     )
     victim.affect_add(af)
@@ -415,12 +420,19 @@ def spell_strength(ctx: api.SpellCtx) -> None:
         ch.send("You are as sure of your faith as you will ever get.\n")
         return
     af = handler.init_affect(
-        ctx.sn, ctx.level, ch.level * 2, location=0, bitvector=ImmFlag.HOLY, where=merc.TO_RESIST,
+        ctx.sn,
+        ctx.level,
+        ch.level * 2,
+        location=0,
+        bitvector=ImmFlag.HOLY,
+        where=merc.TO_RESIST,
         aftype=state.AFT_COMMUNE,
     )
     ch.affect_add(af)
     ch.send("You fast for a period of time, building up your absolute faith in the strength of your Deity.\n")
-    handler_game.act("$n meditates for a period of time, building up $s faith in $s Deity.", ch, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n meditates for a period of time, building up $s faith in $s Deity.", ch, None, None, merc.TO_ROOM
+    )
 
 
 # --- movement and concealment ---------------------------------------------------------------
@@ -491,7 +503,11 @@ def spell_duo_dimension(ctx: api.SpellCtx) -> None:
     handler_game.act("You blink and $n is gone.", ch, None, None, merc.TO_ROOM)
     ch.send("You lose a dimension and disappear from view.\n")
     af = handler.init_affect(
-        "duo dimension", level, game_utils.c_div(level, 5), location=0, aftype=state.AFT_SPELL,
+        "duo dimension",
+        level,
+        game_utils.c_div(level, 5),
+        location=0,
+        aftype=state.AFT_SPELL,
         msg="grants improved invisibility",
     )
     ch.affect_add(af)
@@ -510,10 +526,18 @@ def _fumble_obj(victim: Living, obj: Items, level: int, drop: bool) -> bool:
         return False
     if handler_magic.saves_spell(level, victim, merc.DAM_NONE):
         handler_game.act(
-            "You nearly $T $p, but manage to keep your grip.", victim, obj, "drop" if drop else "lose hold of", merc.TO_CHAR
+            "You nearly $T $p, but manage to keep your grip.",
+            victim,
+            obj,
+            "drop" if drop else "lose hold of",
+            merc.TO_CHAR,
         )
         handler_game.act(
-            "$n nearly $T $p, but manages to keep $s grip.", victim, obj, "drops" if drop else "loses hold of", merc.TO_ROOM
+            "$n nearly $T $p, but manages to keep $s grip.",
+            victim,
+            obj,
+            "drops" if drop else "loses hold of",
+            merc.TO_ROOM,
         )
         return False
     if drop:
@@ -761,14 +785,30 @@ def spell_spire_of_flames(ctx: api.SpellCtx) -> None:
     if state.skill(ch, "spire of flames") == 100:
         dam = kbk_fight.times(dam, 1.2)
     handler_game.act(
-        "You create a swirling column of incinerating flames and unleash it flying towards $N.", ch, None, victim, merc.TO_CHAR
+        "You create a swirling column of incinerating flames and unleash it flying towards $N.",
+        ch,
+        None,
+        victim,
+        merc.TO_CHAR,
     )
     handler_game.act(
-        "$n creates a swirling column of incinerating flames and unleash it flying towards you.", ch, None, None, merc.TO_ROOM
+        "$n creates a swirling column of incinerating flames and unleash it flying towards you.",
+        ch,
+        None,
+        None,
+        merc.TO_ROOM,
     )
     kbk_fight.damage_new(
-        ch, victim, dam, merc.TYPE_UNDEFINED, merc.DAM_FIRE, True, kbk_fight.HIT_UNBLOCKABLE, kbk_fight.HIT_NOADD,
-        kbk_fight.HIT_NOMULT, "spire of flames",
+        ch,
+        victim,
+        dam,
+        merc.TYPE_UNDEFINED,
+        merc.DAM_FIRE,
+        True,
+        kbk_fight.HIT_UNBLOCKABLE,
+        kbk_fight.HIT_NOADD,
+        kbk_fight.HIT_NOMULT,
+        "spire of flames",
     )
 
 
@@ -840,8 +880,16 @@ def spell_icy_shards(ctx: api.SpellCtx) -> None:
             return
         if game_utils.number_percent() < 100 - num * 5:
             kbk_fight.damage_new(
-                ch, victim, dam, merc.TYPE_UNDEFINED, merc.DAM_COLD, True, kbk_fight.HIT_UNBLOCKABLE,
-                kbk_fight.HIT_NOADD, kbk_fight.HIT_NOMULT, "icy shards",
+                ch,
+                victim,
+                dam,
+                merc.TYPE_UNDEFINED,
+                merc.DAM_COLD,
+                True,
+                kbk_fight.HIT_UNBLOCKABLE,
+                kbk_fight.HIT_NOADD,
+                kbk_fight.HIT_NOMULT,
+                "icy shards",
             )
         dam = dam - game_utils.c_div(dam, 5)
 
@@ -882,7 +930,12 @@ def spell_sunray(ctx: api.SpellCtx) -> None:
         handler_game.act("$n appears to be blinded by the sun in $s eyes!", victim, None, None, merc.TO_ROOM)
         handler_game.act("You are blinded by the sun in your eyes!", victim, None, None, merc.TO_CHAR)
         af = handler.init_affect(
-            ctx.sn, level, game_utils.c_div(level, 12), merc.APPLY_HITROLL, -6, bitvector=AffectFlag.BLIND,
+            ctx.sn,
+            level,
+            game_utils.c_div(level, 12),
+            merc.APPLY_HITROLL,
+            -6,
+            bitvector=AffectFlag.BLIND,
             aftype=state.AFT_COMMUNE,
         )
         victim.affect_add(af)
@@ -964,7 +1017,12 @@ def _resize(ctx: api.SpellCtx, grow: bool) -> None:
         victim.affect_strip(other)
         return
     af = handler.init_affect(
-        this, level, game_utils.c_div(level, 8), state.APPLY_SIZE, 1 if grow else -1, aftype=state.AFT_SPELL,
+        this,
+        level,
+        game_utils.c_div(level, 8),
+        state.APPLY_SIZE,
+        1 if grow else -1,
+        aftype=state.AFT_SPELL,
         msg="increases size by 1" if grow else "decreases size by 1",
     )
     victim.affect_add(af)
@@ -973,7 +1031,9 @@ def _resize(ctx: api.SpellCtx, grow: bool) -> None:
     victim.affect_add(af)
     if grow:
         victim.send("Your entire body and gear rapidly grow in size, but you feel somewhat more frail afterward.\n")
-        handler_game.act("$n suddenly swells in all directions, expanding to half $s normal size!", victim, None, None, merc.TO_ROOM)
+        handler_game.act(
+            "$n suddenly swells in all directions, expanding to half $s normal size!", victim, None, None, merc.TO_ROOM
+        )
     else:
         victim.send("Your entire body suddenly contracts, leaving you significantly smaller but somehow sturdier.\n")
         handler_game.act("$n rapidly shrinks to two-thirds of $s original size!", victim, None, None, merc.TO_ROOM)

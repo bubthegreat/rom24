@@ -1,4 +1,5 @@
 """The questions that the engine asks (rom24.hooks), each at its place."""
+
 import os
 import typing
 from types import SimpleNamespace
@@ -79,7 +80,10 @@ def test_the_first_reason_of_several_files_counts(pack, two, discord):
     ch, other = two
     assert hooks.refusal(ch, "take", other) == "" and not hooks.refused(ch, "take", other)
     pack(REFUSE.replace("{deeds!r}", "('take',)"))
-    pack("@api.hook(api.hooks.refusal)\ndef no(ch, deed, target):\n    return 'Never.' if deed == 'sell' else None\n", "b/two.py")
+    pack(
+        "@api.hook(api.hooks.refusal)\ndef no(ch, deed, target):\n    return 'Never.' if deed == 'sell' else None\n",
+        "b/two.py",
+    )
     assert hooks.refused(ch, "take", other) and said(ch) == "No take.\n"
     assert hooks.refusal(ch, "sell", other) == "Never." and hooks.refusal(ch, "give", other) == ""
     pack("@api.hook(api.hooks.refusal)\ndef no(ch, deed, target):\n    return 5\n", "c/three.py")
@@ -195,9 +199,14 @@ def test_wearing_is_one_decision(pack, two):
 @pytest.mark.parametrize(
     "deed, command",
     [
-        ("follow", "follow asktwo"), ("give", "give sword asktwo"), ("give coins", "give 5 gold asktwo"),
-        ("drop coins", "drop 5 gold"), ("take", "get bag"), ("sacrifice", "sacrifice bag"),
-        ("group", "group asktwo"), ("rescue", "rescue asktwo"),
+        ("follow", "follow asktwo"),
+        ("give", "give sword asktwo"),
+        ("give coins", "give 5 gold asktwo"),
+        ("drop coins", "drop 5 gold"),
+        ("take", "get bag"),
+        ("sacrifice", "sacrifice bag"),
+        ("group", "group asktwo"),
+        ("rescue", "rescue asktwo"),
     ],
 )
 def test_a_command_is_refused(no, two, deed, command):
@@ -295,7 +304,11 @@ def test_a_spell_at_what_is_not_ones_own(no, two):
 def test_brought(pack, two, monkeypatch):
     ch, other = two
     told = pack("@api.hook(api.hooks.brought)\ndef made(ch, obj):\n    told.append((ch, obj.vnum, obj.in_room))\n")
-    for spell, vnum in (("create food", merc.OBJ_VNUM_MUSHROOM), ("create spring", merc.OBJ_VNUM_SPRING), ("continual light", merc.OBJ_VNUM_LIGHT_BALL)):
+    for spell, vnum in (
+        ("create food", merc.OBJ_VNUM_MUSHROOM),
+        ("create spring", merc.OBJ_VNUM_SPRING),
+        ("continual light", merc.OBJ_VNUM_LIGHT_BALL),
+    ):
         handler_magic.target_name = ""
         const.skill_table[spell].spell_fun(spell, 50, ch, None, merc.TARGET_NONE)
         assert told.pop() == (ch, vnum, ch.in_room)
@@ -304,7 +317,12 @@ def test_brought(pack, two, monkeypatch):
     fight.disarm(ch, other)
     assert told == [(ch, SWORD, ch.in_room)] and sword.in_room is ch.in_room
     for number in list(ch.in_room.items):
-        if instance.items[number].vnum in (merc.OBJ_VNUM_MUSHROOM, merc.OBJ_VNUM_SPRING, merc.OBJ_VNUM_LIGHT_BALL, SWORD):
+        if instance.items[number].vnum in (
+            merc.OBJ_VNUM_MUSHROOM,
+            merc.OBJ_VNUM_SPRING,
+            merc.OBJ_VNUM_LIGHT_BALL,
+            SWORD,
+        ):
             instance.items[number].extract()
 
 
@@ -335,12 +353,18 @@ def test_enter(no, two):
 
 def test_marks_are_put_together(pack, two, monkeypatch):
     ch, other = two
-    playing = SimpleNamespace(is_connected=lambda state: state == nanny.con_playing, character=other, original=None, snoop_by=None)
+    playing = SimpleNamespace(
+        is_connected=lambda state: state == nanny.con_playing, character=other, original=None, snoop_by=None
+    )
     monkeypatch.setattr(merc, "descriptor_list", [playing])
     run(ch, "look")
     plain = said(ch)
     for number in "12":
-        pack("@api.hook(api.hooks.marks)\ndef mark(ch):\n    return '(M%s) ' if ch.name == 'Asktwo' else None\n" % number, number + "/m.py")
+        pack(
+            "@api.hook(api.hooks.marks)\ndef mark(ch):\n    return '(M%s) ' if ch.name == 'Asktwo' else None\n"
+            % number,
+            number + "/m.py",
+        )
     assert hooks.marks(ch) == "" and sorted(hooks.marks(other).split()) == ["(M1)", "(M2)"]
     run(ch, "look")
     assert said(ch) == plain.replace("Asktwo", hooks.marks(other) + "Asktwo")
@@ -351,7 +375,9 @@ def test_marks_are_put_together(pack, two, monkeypatch):
 
 def test_a_death_is_stopped(pack, two):
     ch, _other = two
-    told = pack("@api.hook(api.hooks.death_stopped)\ndef stop(victim, killer):\n    told.append((victim, killer))\n    return True\n")
+    told = pack(
+        "@api.hook(api.hooks.death_stopped)\ndef stop(victim, killer):\n    told.append((victim, killer))\n    return True\n"
+    )
     mob = spawn_mob(CITYGUARD, ch.in_room)
     fight.damage(mob, ch, 30000, merc.TYPE_UNDEFINED, merc.DAM_NONE, False)
     assert told == [(ch, mob)] and ch.position == merc.POS_STANDING and corpse_in_room(ch.in_room) is None
@@ -370,7 +396,9 @@ def test_a_reset_may_be_refused(pack, booted_world):
     there = lie()
     for item in there:
         room.get(item)
-    told = pack("@api.hook(api.hooks.may_reset)\ndef may(template):\n    told.append(template.vnum)\n    return False\n")
+    told = pack(
+        "@api.hook(api.hooks.may_reset)\ndef may(template):\n    told.append(template.vnum)\n    return False\n"
+    )
     db.reset_area(area)
     assert reset.arg1 in told and lie() == []
     registry.unload("a/one.py")
@@ -452,8 +480,6 @@ def test_a_new_name_may_be_refused(pack, booted_world, monkeypatch):
     assert "Illegal name, try another.\nName: " in _type(d, "asktaken")
     assert "Did I get that right, Askfree" in _type(d, "askfree")
     comm.close_socket(d)
-
-
 
 
 def test_command(pack, two):

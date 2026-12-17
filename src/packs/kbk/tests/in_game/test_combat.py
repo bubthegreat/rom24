@@ -35,7 +35,17 @@ def test_the_pack_shares_its_code(booted_world):
 # copied out of fight.c, against compare.py) ran 1,185,859 sums with 0
 # differences. A few of its cases are here, each from the compiled C.
 
-FROM_C_CON = {(25, 100): 95, (16, 100): 100, (15, 100): 102, (3, 77): 97, (2, 10): 13, (1, 10): 14, (0, 10): 20, (26, 10): 20, (18, 999): 989}
+FROM_C_CON = {
+    (25, 100): 95,
+    (16, 100): 100,
+    (15, 100): 102,
+    (3, 77): 97,
+    (2, 10): 13,
+    (1, 10): 14,
+    (0, 10): 20,
+    (26, 10): 20,
+    (18, 999): 989,
+}
 FROM_C_CHAIN = [
     # dam con ac dt add mult moron edm stone wraith shield barrier aura rage protect dam_mod sanct shroud resist -> C's
     (120, 16, 0, 1000, 0, 1, 0, 100.0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 112),
@@ -84,7 +94,13 @@ def bare(ch, ac=0):
 def _victim_as(victim, con, ac, stone, wraith, shield, barrier, aura, protect, dam_mod, sanct, shroud, resist):
     victim.stat = lambda stat: con
     bare(victim, ac)
-    for on, name in ((stone, "stone skin"), (wraith, "wraithform"), (shield, "shield"), (barrier, "barrier"), (aura, "aura")):
+    for on, name in (
+        (stone, "stone skin"),
+        (wraith, "wraithform"),
+        (shield, "shield"),
+        (barrier, "barrier"),
+        (aura, "aura"),
+    ):
         if on:
             victim.affected.append(handler_game.AFFECT_DATA(type=name, duration=5))
     if protect:
@@ -113,8 +129,20 @@ def test_damage_newer_as_kbks_c(players, mob, case):
         ch.affected.append(handler_game.AFFECT_DATA(type="rage", duration=5))
     victim = _victim_as(mob(ch), con, ac, stone, wraith, shield, barrier, aura, protect, dam_mod, sanct, shroud, resist)
     kfight().damage_newer(
-        ch, victim, dam, dt, merc.DAM_ENERGY, False, kfight().HIT_UNBLOCKABLE, add, mult, None,
-        True, True, None, True,
+        ch,
+        victim,
+        dam,
+        dt,
+        merc.DAM_ENERGY,
+        False,
+        kfight().HIT_UNBLOCKABLE,
+        add,
+        mult,
+        None,
+        True,
+        True,
+        None,
+        True,
     )
     assert victim.max_hit - victim.hit == want
 
@@ -245,7 +273,12 @@ def test_a_mob_gets_its_index_s_numbers(booted_world):
 def test_an_affect_moves_kbks_numbers(players):
     ch = players("Combatch")
     held = kstate().char(ch)
-    for location, field, more in ((28, "dam_mod", -20), (27, "regen_rate", 5), (29, "num_attacks", 2), (30, "enhanced_dam_mod", 25)):
+    for location, field, more in (
+        (28, "dam_mod", -20),
+        (27, "regen_rate", 5),
+        (29, "num_attacks", 2),
+        (30, "enhanced_dam_mod", 25),
+    ):
         before = getattr(held, field)
         paf = handler_game.AFFECT_DATA(type="giant strength", duration=5, location=location, modifier=more)
         ch.affect_add(paf)

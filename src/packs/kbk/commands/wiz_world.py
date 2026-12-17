@@ -47,18 +47,55 @@ ARENA_OUT_MORTALS, ARENA_OUT_IMMORTALS = 3014, 1200
 # KBK tables.c type_flags (all settable but "pc corpse"): the name typed, and
 # the engine's item type (or KBK's own, kept in the object's kbk section).
 TYPE_FLAGS = {
-    "light": "light", "scroll": "scroll", "wand": "wand", "staff": "staff", "weapon": "weapon",
-    "treasure": "treasure", "armor": "armor", "potion": "potion", "furniture": "furniture", "trash": "trash",
-    "container": "container", "drinkcontainer": "drink", "key": "key", "food": "food", "money": "money",
-    "boat": "boat", "npccorpse": "npc_corpse", "fountain": "fountain", "pill": "pill", "protect": "protect",
-    "map": "map", "portal": "portal", "warpstone": "warp_stone", "roomkey": "room_key", "gem": "gem",
-    "jewelry": "jewelry", "jukebox": "jukebox", "instrument": "instrument",
+    "light": "light",
+    "scroll": "scroll",
+    "wand": "wand",
+    "staff": "staff",
+    "weapon": "weapon",
+    "treasure": "treasure",
+    "armor": "armor",
+    "potion": "potion",
+    "furniture": "furniture",
+    "trash": "trash",
+    "container": "container",
+    "drinkcontainer": "drink",
+    "key": "key",
+    "food": "food",
+    "money": "money",
+    "boat": "boat",
+    "npccorpse": "npc_corpse",
+    "fountain": "fountain",
+    "pill": "pill",
+    "protect": "protect",
+    "map": "map",
+    "portal": "portal",
+    "warpstone": "warp_stone",
+    "roomkey": "room_key",
+    "gem": "gem",
+    "jewelry": "jewelry",
+    "jukebox": "jukebox",
+    "instrument": "instrument",
 }
 # KBK tables.c wear_flags: the name typed and the engine's (or the pack's) flag.
 WEAR_FLAGS = {
-    "take": "take", "finger": "finger", "neck": "neck", "body": "body", "head": "head", "legs": "legs",
-    "feet": "feet", "hands": "hands", "arms": "arms", "shield": "shield", "about": "about", "waist": "waist",
-    "wrist": "wrist", "wield": "wield", "hold": "hold", "nosac": "no_sac", "brand": "brand", "strap": "strap",
+    "take": "take",
+    "finger": "finger",
+    "neck": "neck",
+    "body": "body",
+    "head": "head",
+    "legs": "legs",
+    "feet": "feet",
+    "hands": "hands",
+    "arms": "arms",
+    "shield": "shield",
+    "about": "about",
+    "waist": "waist",
+    "wrist": "wrist",
+    "wield": "wield",
+    "hold": "hold",
+    "nosac": "no_sac",
+    "brand": "brand",
+    "strap": "strap",
 }
 WEAR_BRAND = "brand"  # KBK's slot; the engine has none yet
 
@@ -331,8 +368,11 @@ def do_vostat(ctx: api.CommandCtx) -> None:
             return
     else:
         template = next(
-            (instance.item_templates[vnum] for vnum in sorted(instance.item_templates)
-             if game_utils.is_name(argument, instance.item_templates[vnum].name)),
+            (
+                instance.item_templates[vnum]
+                for vnum in sorted(instance.item_templates)
+                if game_utils.is_name(argument, instance.item_templates[vnum].name)
+            ),
             None,
         )
     if template is None:

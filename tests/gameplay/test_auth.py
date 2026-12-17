@@ -6,6 +6,7 @@ stays a float. ``struct.pack(">q", moment)`` then raises ``struct.error``,
 so every login with the authenticator turned on fails. See the Task 22
 brief.
 """
+
 from rom24 import auth
 
 # RFC 6238 Appendix B test vectors (SHA1). The RFC's reference secret is the

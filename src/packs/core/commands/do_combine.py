@@ -18,4 +18,5 @@ def do_combine(ctx: api.CommandCtx) -> None:
         ch.send("Combined inventory selected.\n")
         ch.comm |= CommFlag.COMBINE
 
+
 api.register("combine", do_combine, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

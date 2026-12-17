@@ -25,14 +25,14 @@ def spell_cure_blindness(ctx: api.SpellCtx) -> None:
     """Stock magic.c spell_cure_blindness: try to dispel blindness on the target. Fails if the target is not blind."""
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if not state_checks.is_affected(victim, "blindness"):
         if victim == ch:
             ch.send("You aren't blind.\n")
         else:
-            handler_game.act(
-                "$N doesn't appear to be blinded.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N doesn't appear to be blinded.", ch, None, victim, merc.TO_CHAR)
         return
 
     if handler_magic.check_dispel(level, victim, "blindness"):

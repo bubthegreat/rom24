@@ -44,7 +44,8 @@ def do_vlist(ctx: api.CommandCtx) -> None:
         for number, area in enumerate(areas):
             if y == area.min_vnum:
                 output.add(
-                    "[%3d] %-29.29s (%-5d-%5d) %-12.12s\n" % (number, area.name, area.min_vnum, area.max_vnum, area.file_name)
+                    "[%3d] %-29.29s (%-5d-%5d) %-12.12s\n"
+                    % (number, area.name, area.min_vnum, area.max_vnum, area.file_name)
                 )
     comm.page_to_char(output.string, ch)
 

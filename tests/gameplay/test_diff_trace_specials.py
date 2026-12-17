@@ -9,6 +9,7 @@ counts and the results agreed; only the trace shows the difference.
 Each test patches ``rng_trace.out`` with a StringIO and reads the lines
 the spec_fun itself wrote (the trace's caller field).
 """
+
 import io
 
 import pytest

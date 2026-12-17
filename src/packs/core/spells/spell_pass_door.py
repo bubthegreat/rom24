@@ -34,9 +34,7 @@ def spell_pass_door(ctx: api.SpellCtx) -> None:
         if victim == ch:
             ch.send("You are already out of phase.\n")
         else:
-            handler_game.act(
-                "$N is already shifted out of phase.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N is already shifted out of phase.", ch, None, victim, merc.TO_CHAR)
         return
 
     af = handler_game.AFFECT_DATA()

@@ -56,11 +56,7 @@ def do_force(ctx: api.CommandCtx) -> None:
             ch.send("Not at your level!\n")
             return
         for vch in _char_list():
-            if (
-                not vch.is_npc()
-                and vch.trust < ch.trust
-                and vch.level < merc.LEVEL_HERO
-            ):
+            if not vch.is_npc() and vch.trust < ch.trust and vch.level < merc.LEVEL_HERO:
                 handler_game.act(buf, ch, None, vch, merc.TO_VICT)
                 vch.interpret(argument)
     elif arg == "gods":
@@ -68,11 +64,7 @@ def do_force(ctx: api.CommandCtx) -> None:
             ch.send("Not at your level!\n")
             return
         for vch in _char_list():
-            if (
-                not vch.is_npc()
-                and vch.trust < ch.trust
-                and vch.level >= merc.LEVEL_HERO
-            ):
+            if not vch.is_npc() and vch.trust < ch.trust and vch.level >= merc.LEVEL_HERO:
                 handler_game.act(buf, ch, None, vch, merc.TO_VICT)
                 vch.interpret(argument)
     else:
@@ -84,9 +76,13 @@ def do_force(ctx: api.CommandCtx) -> None:
             ch.send("Aye aye, right away!\n")
             return
         if (
-            not ch.is_room_owner(cast("Room", victim.in_room))  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room); victim == ch returned above
+            not ch.is_room_owner(
+                cast("Room", victim.in_room)
+            )  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room); victim == ch returned above
             and ch.in_room != victim.in_room
-            and cast("Room", victim.in_room).is_private()  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room); victim == ch returned above
+            and cast(
+                "Room", victim.in_room
+            ).is_private()  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room); victim == ch returned above
             and not state_checks.IS_TRUSTED(ch, merc.MAX_LEVEL)
         ):
             ch.send("That character is in a private room.\n")

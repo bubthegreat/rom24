@@ -1,4 +1,5 @@
 """A pack's new version goes into the running game whole, or not at all."""
+
 import json
 import os
 import shutil
@@ -83,10 +84,13 @@ def test_new_changed_and_gone(pack, events):
     ch = make_pc(name="Reloader")
     order = list(interp.cmd_table)
     assert (run(ch, "zzone"), run(ch, "zztwo")) == ("one\n", "two\n")
-    pack({
-        "code/a.py": COMMAND.format(name="zzone", said="uno"), "code/b.py": None,
-        "code/c.py": COMMAND.format(name="zzthree", said="three"),
-    })
+    pack(
+        {
+            "code/a.py": COMMAND.format(name="zzone", said="uno"),
+            "code/b.py": None,
+            "code/c.py": COMMAND.format(name="zzthree", said="three"),
+        }
+    )
     assert reload.reload("zzpack") == "zzpack: command 2, command function 2"
     assert run(ch, "zzone") == "uno\n"
     assert run(ch, "zztwo") == "Huh?\n"
@@ -100,7 +104,10 @@ def test_one_bad_file_changes_nothing(pack, events, discord):
     pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
     reload.reload("zzpack")
     before = (list(interp.cmd_table.items()), registry.sources())
-    for bad, why in (("import nothing_like_it\n", "ModuleNotFoundError: No module named"), ("def (:\n", "invalid syntax")):
+    for bad, why in (
+        ("import nothing_like_it\n", "ModuleNotFoundError: No module named"),
+        ("def (:\n", "invalid syntax"),
+    ):
         pack({"code/a.py": COMMAND.format(name="zzother", said="new"), "code/z.py": bad})
         with pytest.raises(ReloadError, match=why):
             reload.reload("zzpack")
@@ -114,10 +121,12 @@ def test_a_wrong_row_takes_the_code_back(pack):
     pack({"code/a.py": COMMAND.format(name="zzone", said="one")})
     reload.reload("zzpack")
     races = dict(const.race_table)
-    pack({
-        "code/a.py": COMMAND.format(name="zzone", said="uno"),
-        "race_table.json": {"zzkin": {**elf, "name": "zzkin", "points": "many"}},
-    })
+    pack(
+        {
+            "code/a.py": COMMAND.format(name="zzone", said="uno"),
+            "race_table.json": {"zzkin": {**elf, "name": "zzkin", "points": "many"}},
+        }
+    )
     with pytest.raises(ReloadError, match="row 'zzkin', field 'points'"):
         reload.reload("zzpack")
     ch = make_pc(name="Reloadrow")
@@ -133,10 +142,12 @@ def test_a_race_gains_a_field_in_its_class_and_its_row(pack):
     reload.reload("zzpack")
     ch = make_pc(name="Reloadkin", race="zzkin")
     assert ch.stat(merc.STAT_STR) == 9
-    pack({
-        "code/kin.py": code % "claws: int\n    def stat_cap(self, stat, prime): return self.claws",
-        "race_table.json": {"zzkin": {**row, "claws": 12}},
-    })
+    pack(
+        {
+            "code/kin.py": code % "claws: int\n    def stat_cap(self, stat, prime): return self.claws",
+            "race_table.json": {"zzkin": {**row, "claws": 12}},
+        }
+    )
     reload.reload("zzpack")
     assert ch.race.claws == 12 and ch.stat(merc.STAT_STR) == 12
     ch.extract(True)
@@ -244,7 +255,10 @@ def test_other_packs_take_a_restart(pack, tmp_path, monkeypatch):
     (tmp_path / "zzother").mkdir()
     (tmp_path / "zzother" / "pack.json").write_text(json.dumps({"name": "zzother", "version": "1"}))
     path.write_text(json.dumps({**manifest, "depends": ["core", "zzother"]}))
-    with pytest.raises(ReloadError, match="runs with the packs core, zzpack, and their files now ask for core, zzother, zzpack; that takes a restart"):
+    with pytest.raises(
+        ReloadError,
+        match="runs with the packs core, zzpack, and their files now ask for core, zzother, zzpack; that takes a restart",
+    ):
         reload.reload("zzpack")
     (tmp_path / "zzpack" / "areas").mkdir()
     path.write_text(json.dumps({**manifest, "replaces": ["areas"]}))
@@ -264,7 +278,12 @@ def test_core_again(booted_world, discord, monkeypatch):
     """Every command, spell and table, with a fight going on."""
     monkeypatch.setattr(loading, "report", loading.Report())
     commands, skills = list(interp.cmd_table), list(const.skill_table)
-    abbreviations = {name[:n]: interp.find_command(name[:n], 60).name for name in commands for n in range(1, len(name) + 1) if interp.find_command(name[:n], 60)}
+    abbreviations = {
+        name[:n]: interp.find_command(name[:n], 60).name
+        for name in commands
+        for n in range(1, len(name) + 1)
+        if interp.find_command(name[:n], 60)
+    }
     ch = make_pc(name="Reloadcore", level=40, guild="mage")
     mob = spawn_mob(CITYGUARD, ch.in_room, level=1)
     mob.max_hit = mob.hit = 30000

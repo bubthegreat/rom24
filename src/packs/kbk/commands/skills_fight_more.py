@@ -103,7 +103,9 @@ def do_pincer(ctx: api.CommandCtx) -> None:
     _act("You brutally hack your axes together into $N, momentarily stunning $M!", ch, None, victim, merc.TO_CHAR)
     _act("$n brutally hacks $s axes together into you, momentarily stunning you!", ch, None, victim, merc.TO_VICT)
     _act("$n brutally hacks $s axes together into $N, momentarily stunning $M!", ch, None, victim, merc.TO_NOTVICT)
-    fight_k.one_hit_new(ch, victim, "pincer", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, strdam, fight_k.HIT_NOMULT, None)
+    fight_k.one_hit_new(
+        ch, victim, "pincer", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, strdam, fight_k.HIT_NOMULT, None
+    )
     fight_k.one_hit_new(ch, victim, "pincer", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, strdam, 150, None)
     state.improve(ch, "pincer", True, 2)
     state_checks.WAIT_STATE(ch, 3 * merc.PULSE_VIOLENCE)
@@ -260,8 +262,13 @@ def do_choke(ctx: api.CommandCtx) -> None:
         _act("You pass out from the choking hold of $p.", victim, wield, None, merc.TO_CHAR)
         _act("$n passes out from the choking hold of $p.", victim, wield, None, merc.TO_ROOM)
         af = handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="choke", level=ch.level, location=0, duration=2,
-            bitvector=AffectFlag.SLEEP, modifier=0,
+            where=merc.TO_AFFECTS,
+            type="choke",
+            level=ch.level,
+            location=0,
+            duration=2,
+            bitvector=AffectFlag.SLEEP,
+            modifier=0,
         )
         state.affect(af).aftype = state.AFT_SKILL
         state.affect(af).affect_list_msg = "knocked unconscious"
@@ -306,7 +313,9 @@ def do_overhead(ctx: api.CommandCtx) -> None:
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
         return
     state.improve(ch, "overhead", True, 2)
-    fight_k.one_hit_new(ch, victim, "overhead", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD, 275, None)
+    fight_k.one_hit_new(
+        ch, victim, "overhead", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD, 275, None
+    )
     state_checks.WAIT_STATE(ch, 4 * merc.PULSE_VIOLENCE)
 
 
@@ -435,7 +444,11 @@ def do_whirl(ctx: api.CommandCtx) -> None:
         fight_k.damage(ch, victim, dam, "whirl", merc.DAM_SLASH, True)
         for location in (merc.APPLY_DEX, merc.APPLY_STR):
             af = handler_game.AFFECT_DATA(
-                type="whirl", level=ch.level, modifier=-game_utils.c_div(ch.level, 10), duration=5, location=location,
+                type="whirl",
+                level=ch.level,
+                modifier=-game_utils.c_div(ch.level, 10),
+                duration=5,
+                location=location,
             )
             state.affect(af).aftype = state.AFT_SKILL
             victim.affect_add(af)
@@ -487,7 +500,9 @@ def do_crushing_blow(ctx: api.CommandCtx) -> None:
         _act("$n crushing blow knocks you down!", ch, None, victim, merc.TO_VICT)
         state_checks.WAIT_STATE(victim, merc.PULSE_VIOLENCE * 2)
         state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE * 2)
-    fight_k.one_hit_new(ch, victim, "crushing blow", fight_k.HIT_SPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD, 150, None)
+    fight_k.one_hit_new(
+        ch, victim, "crushing blow", fight_k.HIT_SPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD, 150, None
+    )
     state.improve(ch, "crushing blow", True, 1)
 
 
@@ -662,14 +677,25 @@ def do_crossslice(ctx: api.CommandCtx) -> None:
     _act("$n slices $s swords across you in a smooth scissor motion.", ch, None, victim, merc.TO_VICT)
     for _blow in range(2):
         fight_k.one_hit_new(
-            ch, victim, "crossslice", fight_k.HIT_NOSPECIALS, fight_k.HIT_UNBLOCKABLE, fight_k.HIT_NOADD,
-            fight_k.HIT_NOMULT, None,
+            ch,
+            victim,
+            "crossslice",
+            fight_k.HIT_NOSPECIALS,
+            fight_k.HIT_UNBLOCKABLE,
+            fight_k.HIT_NOADD,
+            fight_k.HIT_NOMULT,
+            None,
         )
     if not victim.is_affected("crossslice") and game_utils.number_percent() < game_utils.c_div(chance, 2):
         _act("A gaping wound is torn across $n's body!", victim, None, None, merc.TO_ROOM)
         _act("A gaping wound is torn across your body!", victim, None, None, merc.TO_CHAR)
         af = handler_game.AFFECT_DATA(
-            where=merc.TO_AFFECTS, type="crossslice", duration=2, level=ch.level, modifier=-3, location=merc.APPLY_STR,
+            where=merc.TO_AFFECTS,
+            type="crossslice",
+            duration=2,
+            level=ch.level,
+            modifier=-3,
+            location=merc.APPLY_STR,
         )
         state.affect(af).aftype = state.AFT_SKILL
         state.affect(af).owner_name = state.original_name(ch)

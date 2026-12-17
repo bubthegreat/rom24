@@ -1,4 +1,5 @@
 """KBK's talk in stock's commands (hooks/speech.py): KBK act_comm.c."""
+
 import pytest
 from helpers import pin_range, run, spawn_mob
 from test_cmds_info_comm import affect, online  # noqa: F401 the fixture `online`
@@ -13,7 +14,21 @@ NO_WORDS = "You cannot find the words within you.\n"
 
 
 def test_these_commands_are_stocks(players):
-    for name in ("say", "'", "reply", "yell", "emote", ",", "pmote", "gtell", ";", "look", "read", "inventory", "equipment"):
+    for name in (
+        "say",
+        "'",
+        "reply",
+        "yell",
+        "emote",
+        ",",
+        "pmote",
+        "gtell",
+        ";",
+        "look",
+        "read",
+        "inventory",
+        "equipment",
+    ):
         source = interp.COMMANDS.source(name)
         assert source.startswith("core/") or source == "kbk/commands/stock_rows.py", (name, source)
 
@@ -48,7 +63,10 @@ def test_the_short_names_of_kbk(booted_world):
     table = interp.cmd_table
     for short, name in (("bj", "blackjack"), ("td", "throwdown")):
         assert (table[short].do_fun, table[short].position, table[short].show) == (
-            table[name].do_fun, table[name].position, table[name].show)
+            table[name].do_fun,
+            table[name].position,
+            table[name].show,
+        )
 
 
 def test_what_stops_each_way_to_talk(players, said, online):  # noqa: F811
@@ -56,11 +74,33 @@ def test_what_stops_each_way_to_talk(players, said, online):  # noqa: F811
     online(ch, other)
     ch.reply = other
     lines = {
-        "tigerclaw": {"say x": THROAT, "reply x": THROAT, "yell x": THROAT, "whisper x": THROAT, "question x": THROAT,
-                      "globaltalk x": THROAT},
-        "silence": {"say x": NO_WORDS, "yell x": NO_WORDS, "gtell x": NO_WORDS, "auction x": NO_WORDS, "tell spother x": NO_WORDS},
-        "gag": {"say x": MUFFLED, "reply x": MUFFLED, "yell": MUFFLED, "emote": MUFFLED, ", x": MUFFLED, "pmote x": MUFFLED, "gtell": MUFFLED,
-                "answer x": MUFFLED, "globaltalk x": "That won't work with a gag in your mouth.\n", "say": "Say what?\n"},
+        "tigerclaw": {
+            "say x": THROAT,
+            "reply x": THROAT,
+            "yell x": THROAT,
+            "whisper x": THROAT,
+            "question x": THROAT,
+            "globaltalk x": THROAT,
+        },
+        "silence": {
+            "say x": NO_WORDS,
+            "yell x": NO_WORDS,
+            "gtell x": NO_WORDS,
+            "auction x": NO_WORDS,
+            "tell spother x": NO_WORDS,
+        },
+        "gag": {
+            "say x": MUFFLED,
+            "reply x": MUFFLED,
+            "yell": MUFFLED,
+            "emote": MUFFLED,
+            ", x": MUFFLED,
+            "pmote x": MUFFLED,
+            "gtell": MUFFLED,
+            "answer x": MUFFLED,
+            "globaltalk x": "That won't work with a gag in your mouth.\n",
+            "say": "Say what?\n",
+        },
     }
     for name, told in lines.items():
         affect(ch, name)
@@ -69,7 +109,11 @@ def test_what_stops_each_way_to_talk(players, said, online):  # noqa: F811
             assert (said(ch), said(other)) == (reason, ""), (name, line)
         ch.affect_strip(name)
     affect(ch, "silence")
-    for line, heard in (("emote waves.", "Spstop waves.\n"), ("reply yes", "Spstop tells you 'yes'\n"), ("question why", "Spstop questions 'why'\n")):
+    for line, heard in (
+        ("emote waves.", "Spstop waves.\n"),
+        ("reply yes", "Spstop tells you 'yes'\n"),
+        ("question why", "Spstop questions 'why'\n"),
+    ):
         run(ch, line)  # KBK's silence does not stop these
         assert said(other) == heard, line
 
@@ -148,7 +192,10 @@ def test_a_god_hears_who_is_in_the_cloak(players, said, online, verb):  # noqa: 
     online(ch, god, other)
     api.pack_module("kbk/lib/state.py").cloak(ch)
     run(ch, verb + " hush")
-    assert said(god) == "A cloaked figure [[Spcloak]] %ss 'hush'\n" % verb and said(other) == "A cloaked figure %ss 'hush'\n" % verb
+    assert (
+        said(god) == "A cloaked figure [[Spcloak]] %ss 'hush'\n" % verb
+        and said(other) == "A cloaked figure %ss 'hush'\n" % verb
+    )
 
 
 def test_tell_and_reply_name_the_true_ones_to_gods(players, said):
@@ -168,9 +215,15 @@ def test_garble_in_each_way_to_talk(players, said, online, monkeypatch):  # noqa
     affect(ch, "garble")
     pin_range(monkeypatch, lambda low, high: low)
     for line, heard in (
-        ("say Hi", "Spgarble says 'Aa'"), ("emote Hi", "Spgarble Aa"), ("pmote Hi", "Spgarble Aa"), ("tell spgheard Hi", "Spgarble tells you 'Aa'"),
-        ("reply Hi", "Spgarble tells you 'Aa'"), ("yell Hi", "Spgarble yells 'Aa'"), ("gtell Hi", "Spgarble tells the group 'Aa'"),
-        ("auction Hi", "Spgarble auctions 'Aa'"), ("globaltalk Hi", "(GLOBAL) Spgarble: Aa"),
+        ("say Hi", "Spgarble says 'Aa'"),
+        ("emote Hi", "Spgarble Aa"),
+        ("pmote Hi", "Spgarble Aa"),
+        ("tell spgheard Hi", "Spgarble tells you 'Aa'"),
+        ("reply Hi", "Spgarble tells you 'Aa'"),
+        ("yell Hi", "Spgarble yells 'Aa'"),
+        ("gtell Hi", "Spgarble tells the group 'Aa'"),
+        ("auction Hi", "Spgarble auctions 'Aa'"),
+        ("globaltalk Hi", "(GLOBAL) Spgarble: Aa"),
     ):
         run(ch, line)
         assert said(other) == heard + "\n", line

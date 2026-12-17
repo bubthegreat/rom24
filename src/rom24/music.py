@@ -34,6 +34,7 @@ MAX_GLOBAL = 10
 
 class Song:
     """One song of the jukebox: its group, name and lyric lines."""
+
     group: str
     name: str
     lyrics: list[str]
@@ -111,9 +112,7 @@ def load_songs() -> None:
             if candidate.startswith("~"):
                 break
             if len(lyrics) >= MAX_LINES:
-                logger.error(
-                    "BUG: Too many lines in a song -- limit is  %d.", MAX_LINES
-                )
+                logger.error("BUG: Too many lines in a song -- limit is  %d.", MAX_LINES)
                 break
             lyrics.append(candidate)
 

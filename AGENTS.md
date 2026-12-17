@@ -113,8 +113,11 @@ That is the test of a good extension point: a second, unrelated game uses it.
 - Tests: `uv run --no-sync pytest <path> --no-cov -p no:cacheprovider`.
   A pack's game tests: `PYROM_PACKS=kbk uv run --no-sync pytest
   src/packs/kbk/tests/in_game --no-cov -p no:cacheprovider`.
-- The build's gate is `make check`: `ruff check .` (lint, sorted imports,
-  annotations, docstrings) and `ty check src tools` (types). CI, `make build`
+- The build's gate is `make check`: `ruff format --check .` (layout),
+  `ruff check .` (lint, sorted imports, annotations, docstrings) and
+  `ty check src tools` (types). `make format` lays every file out as the gate
+  wants it: run it before you commit. A `# ty: ignore[...]` must stay on the
+  line that needs it: if the formatter splits that line, move the note. CI, `make build`
   and the package all stop when it fails. New code is strictly typed, and has
   its docstrings, from its first commit. Only tests go without.
 - A docstring says what a reader cannot see from the name: the rule, the edge

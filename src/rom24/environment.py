@@ -1,5 +1,6 @@
 """Where a thing is and what it holds: the holder chain, the room, area and carrier it is in, and weight and count of
 what it carries."""
+
 from __future__ import annotations
 
 import logging
@@ -21,6 +22,7 @@ logger = logging.getLogger(__name__)
 class Environment:
     """The mixin that gives a game object a holder. It stores the holder's instance id and walks up the chain to find
     the room, area, character or container the object is in."""
+
     _environment: int | None  # the holder's instance id
     was_in_room: Room | None
     _room_vnum: int | None
@@ -56,10 +58,7 @@ class Environment:
         elif type(input_value) is int:
             self._environment = input_value
         else:
-            raise TypeError(
-                "Environment trying to be set with non integer value %r"
-                % type(input_value)
-            )
+            raise TypeError("Environment trying to be set with non integer value %r" % type(input_value))
 
     @property
     def in_area(self) -> Area | None:
@@ -135,9 +134,7 @@ class Environment:
                 and game_utils.number_bits(6) == 0
             ):
                 vch.send("You feel hot and feverish.\n\r")
-                handler_game.act(
-                    "$n shivers and looks very ill.", vch, None, None, merc.TO_ROOM
-                )
+                handler_game.act("$n shivers and looks very ill.", vch, None, None, merc.TO_ROOM)
                 vch.affect_join(plague)
 
     def is_room_owner(self: Living, room: Room) -> bool:
@@ -163,11 +160,7 @@ class Environment:
         # Stock act_move.c has_key(ch, int key): key is an object VNUM (an
         # exit's key, a container's value[2], a portal's value[4]), matched
         # against each carried object's pIndexData->vnum.
-        instance_id = [
-            item_id
-            for item_id in self.items
-            if instance.items[item_id].vnum == key
-        ]
+        instance_id = [item_id for item_id in self.items if instance.items[item_id].vnum == key]
         if instance_id:
             return True
         return False

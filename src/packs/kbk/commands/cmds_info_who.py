@@ -112,7 +112,9 @@ def line(ch: Living, wch: Living, full: bool, who: bool) -> str:
             "(NEWBIE) " if state.is_newbie(wch) else "",
         ]
         rank = "[[%2d %5s %s]] " % (wch.level, race_name(wch), who_class(wch))
-        name = own_name(wch) if who and cabals.of(ch) == "ancient" and cloaked(wch) else wch.name if who else own_name(wch)
+        name = (
+            own_name(wch) if who and cabals.of(ch) == "ancient" and cloaked(wch) else wch.name if who else own_name(wch)
+        )
     return rank + "".join(parts) + mark + name + titles(wch) + "\n"
 
 
@@ -180,7 +182,12 @@ def do_who(ctx: api.CommandCtx) -> None:
     prowl = False
     output = game_utils.Buffer()
     for wch in players(ch):
-        if not ch.is_immortal() and cloaked(wch) and ch is not wch and not (kbk_cabals.of(ch) == "ancient" and held(ch, "induct", 0) == 5):
+        if (
+            not ch.is_immortal()
+            and cloaked(wch)
+            and ch is not wch
+            and not (kbk_cabals.of(ch) == "ancient" and held(ch, "induct", 0) == 5)
+        ):
             prowl = prowl or handler.can_pk(ch, wch)
             if kbk_cabals.of(ch) != "ancient":
                 continue

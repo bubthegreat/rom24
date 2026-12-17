@@ -28,9 +28,7 @@ def spell_protection_evil(ctx: api.SpellCtx) -> None:
     level = ctx.level
     ch = ctx.ch
     victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
-    if victim.is_affected(AffectFlag.PROTECT_EVIL) or victim.is_affected(
-        AffectFlag.PROTECT_GOOD
-    ):
+    if victim.is_affected(AffectFlag.PROTECT_EVIL) or victim.is_affected(AffectFlag.PROTECT_GOOD):
         if victim == ch:
             ch.send("You are already protected.\n")
         else:

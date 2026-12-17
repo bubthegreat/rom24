@@ -314,9 +314,7 @@ def test_a_kept_client_is_in_no_list_and_keeps_its_socket(monkeypatch):
     drops it. A client the hook does not keep is closed at once."""
     disconnected = []
     pairs = [socket.socketpair() for _ in range(2)]
-    server = mb.TelnetServer(
-        port=0, address="127.0.0.1", on_disconnect=disconnected.append, timeout=0
-    )
+    server = mb.TelnetServer(port=0, address="127.0.0.1", on_disconnect=disconnected.append, timeout=0)
     try:
         (kept_peer, kept_sock), (gone_peer, gone_sock) = pairs
         kept = TelnetClient(kept_sock, ("127.0.0.1", 5001))
@@ -441,9 +439,7 @@ def test_a_client_closed_behind_the_servers_back_is_dropped(high_fds, caplog):
     file. The next poll hands the client to on_disconnect once and drops
     it."""
     disconnected = []
-    server = mb.TelnetServer(
-        port=0, address="127.0.0.1", on_disconnect=disconnected.append, timeout=0
-    )
+    server = mb.TelnetServer(port=0, address="127.0.0.1", on_disconnect=disconnected.append, timeout=0)
     _, high = high_fds()
     client = TelnetClient(high, ("127.0.0.1", 5003))
     number = client.fileno

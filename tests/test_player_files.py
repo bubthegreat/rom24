@@ -1,4 +1,5 @@
 """The player files (rom24.player_files): each is one checked row."""
+
 import json
 import os
 from typing import Any, cast
@@ -83,7 +84,13 @@ def test_the_files_hold_names_and_leave_defaults_out(saved):
     assert player["inventory"] == [bag]
     assert "silver" not in player and "pet" not in player and "packs" not in player
     # An object equal to its index says only which it is.
-    assert files["inventory/%d-item.json" % bag] == {"format": 2, "vnum": BAG, "id": bag, "contents": [sword], "cost": 9}
+    assert files["inventory/%d-item.json" % bag] == {
+        "format": 2,
+        "vnum": BAG,
+        "id": bag,
+        "contents": [sword],
+        "cost": 9,
+    }
     held = files["inventory/%d-item.json" % sword]
     assert {"bless", "bit_40"} <= set(held["extra_flags"])
     assert "name" not in held and "wear_flags" not in held
@@ -218,9 +225,21 @@ def test_a_wrong_pack_section_is_refused_by_name(saved, monkeypatch, name):
     path = os.path.join(saved.folder, "player.json")
     packs = {"kbk": {"count": "many"}}
     pet = {
-        "vnum": merc.MOB_VNUM_FIDO, "name": "kitten", "logoff": 1, "sex": 1, "hit": 1, "max_hit": 1, "mana": 1,
-        "max_mana": 1, "move": 1, "max_move": 1, "position": 8, "armor": [0] * 4, "perm_stat": [1] * 5,
-        "mod_stat": [0] * 5, "packs": packs,
+        "vnum": merc.MOB_VNUM_FIDO,
+        "name": "kitten",
+        "logoff": 1,
+        "sex": 1,
+        "hit": 1,
+        "max_hit": 1,
+        "mana": 1,
+        "max_mana": 1,
+        "move": 1,
+        "max_move": 1,
+        "position": 8,
+        "armor": [0] * 4,
+        "perm_stat": [1] * 5,
+        "mod_stat": [0] * 5,
+        "packs": packs,
     }
     _edit(path, **({"packs": packs} if name == "player" else {"pet": pet}))
     with pytest.raises(PlayerFileError) as caught:
@@ -234,7 +253,9 @@ def pack_flags(monkeypatch):
     monkeypatch.setattr(flags, "_names", {family: dict(held) for family, held in flags._names.items()})
     monkeypatch.setattr(flags, "_unsettable", dict(flags._unsettable))
     free = next(1 << bit for bit in range(40, 64))
-    return flags.flag(PlrFlag, "warlord", free), flags.flag(AffectFlag, "waterbreathing", AffectFlag.SWIM, override=True)
+    return flags.flag(PlrFlag, "warlord", free), flags.flag(
+        AffectFlag, "waterbreathing", AffectFlag.SWIM, override=True
+    )
 
 
 def test_a_packs_flags_do_not_lock_the_character_out_without_the_pack(saved, pack_flags, monkeypatch):
@@ -354,7 +375,11 @@ def test_an_affect_of_a_spell_that_is_gone_wears_off(saved, monkeypatch, discord
     from rom24 import update
 
     ch = handler_pc.Pc.load("Rowtest")
-    ch.affect_add(handler_game.AFFECT_DATA(type="zzdark touch", level=5, duration=1, location=merc.APPLY_STR, modifier=2, bitvector=0))
+    ch.affect_add(
+        handler_game.AFFECT_DATA(
+            type="zzdark touch", level=5, duration=1, location=merc.APPLY_STR, modifier=2, bitvector=0
+        )
+    )
     strong = ch.mod_stat[merc.STAT_STR]
     game_utils.find_location(ch, str(merc.ROOM_VNUM_TEMPLE)).put(ch)
     with monkeypatch.context() as only:

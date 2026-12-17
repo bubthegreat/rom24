@@ -30,7 +30,10 @@ def do_disarm(ctx: api.CommandCtx) -> None:
     if not ch.get_eq("main_hand"):
         hth = ch.get_skill("hand to hand")
     if not ch.get_eq("main_hand") and (
-        hth == 0 or (ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.DISARM)  # Npc: is_npc() on the line (see Living.is_npc)
+        hth == 0
+        or (
+            ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.DISARM
+        )  # Npc: is_npc() on the line (see Living.is_npc)
     ):
         ch.send("You must wield a weapon to disarm.\n")
         return
@@ -77,12 +80,8 @@ def do_disarm(ctx: api.CommandCtx) -> None:
     else:
         state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats, "disarm")
         handler_game.act("You fail to disarm $N.", ch, None, victim, merc.TO_CHAR)
-        handler_game.act(
-            "$n tries to disarm you, but fails.", ch, None, victim, merc.TO_VICT
-        )
-        handler_game.act(
-            "$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT
-        )
+        handler_game.act("$n tries to disarm you, but fails.", ch, None, victim, merc.TO_VICT)
+        handler_game.act("$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT)
         if ch.is_pc:
             cast("Pc", ch).check_improve("disarm", False, 1)  # Pc: is_pc above (see Living.is_npc)
     fight.check_killer(ch, victim)

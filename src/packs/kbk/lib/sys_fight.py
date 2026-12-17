@@ -67,13 +67,32 @@ SHORT_GHOST = 8  # KBK fight.c raw_kill_new 4212: ticks
 WEAPON_UNHOLY = 1 << 11  # KBK merc.h 1651 (L)
 # KBK fight.c raw_kill_new 4063-4076: what the arena takes from the dead.
 ARENA_STRIPPED = (
-    "plague", "poison", "blindness", "sleep", "curse", "decapitate", "shackles", "boneshatter", "gouge",
-    "hex", "weaken", "impale", "crossslice", "insectswarm",
+    "plague",
+    "poison",
+    "blindness",
+    "sleep",
+    "curse",
+    "decapitate",
+    "shackles",
+    "boneshatter",
+    "gouge",
+    "hex",
+    "weaken",
+    "impale",
+    "crossslice",
+    "insectswarm",
 )
 # KBK fight.c violence_update 157-166: what the lich's elixir teaches.
 LICH_SKILLS = (
-    "minion tactics", "minion sanc", "minion flight", "minion sneak", "minion recall", "minion haste",
-    "minion trans", "ritual of abominations", "vampiric touch",
+    "minion tactics",
+    "minion sanc",
+    "minion flight",
+    "minion sneak",
+    "minion recall",
+    "minion haste",
+    "minion trans",
+    "ritual of abominations",
+    "vampiric touch",
 )
 PK_LOG = "pk_logs.sqlite3"  # in the system folder: KBK's sqlite table pklogs
 
@@ -151,7 +170,9 @@ def is_safe(ch: Living, victim: Living) -> bool:
         return True
     if victim.is_affected("timestop"):
         handler_game.act("$n is stuck in time and the gods protect $m.", victim, None, None, merc.TO_ROOM)
-        handler_game.act("$N tries to do something but you are stuck in time and unaffected.", victim, None, ch, merc.TO_CHAR)
+        handler_game.act(
+            "$N tries to do something but you are stuck in time and unaffected.", victim, None, ch, merc.TO_CHAR
+        )
         victim.fighting = None
         return True
     if victim.fighting is ch or victim is ch:
@@ -307,7 +328,12 @@ def check_assist(ch: Living, victim: Living) -> None:
         target, number = None, 0
         for vch_id in fight._char_list_from_room_head(room):
             vch = instance.characters.get(vch_id)
-            if vch is not None and rch.can_see(vch) and vch.is_same_group(victim) and game_utils.number_range(0, number) == 0:
+            if (
+                vch is not None
+                and rch.can_see(vch)
+                and vch.is_same_group(victim)
+                and game_utils.number_range(0, number) == 0
+            ):
                 target = vch
                 number += 1
         if target is not None:
@@ -489,7 +515,9 @@ def _mob_gold(mob: Npc) -> int:
         (75, 1200, 70, 7500, 8000, 250),
         (80, 16000, 75, 13300, 14000, 450),
     )
-    _top, per, base, low, high, less = next((row for row in rows if level <= row[0]), (0, 20000, 80, 90000, 94000, 1000))
+    _top, per, base, low, high, less = next(
+        (row for row in rows if level <= row[0]), (0, 20000, 80, 90000, 94000, 1000)
+    )
     gold = f32(per * (level - base) + game_utils.number_range(low, high))
     return int(f32(gold - killed * less))
 
@@ -572,7 +600,11 @@ def _into_corpse(ch: Living, item: Items, corpse: Items) -> None:
     if own:
         handler_game.act("$p flashes brightly and returns to $n!", ch, item, None, merc.TO_ROOM)
         handler_game.act(
-            "$p pulses brightly beside you as you collapse, following you through death itself.", ch, item, None, merc.TO_CHAR
+            "$p pulses brightly beside you as you collapse, following you through death itself.",
+            ch,
+            item,
+            None,
+            merc.TO_CHAR,
         )
     elif not brand:
         ch.get(item)
@@ -590,7 +622,10 @@ def _into_corpse(ch: Living, item: Items, corpse: Items) -> None:
         handler_game.act("$p flashes brightly and vaporizes.", ch, item, None, merc.TO_ROOM)
         handler_game.act(
             "$p flashes brightly and vaporizes, and you find yourself with a quest credit as compensation.",
-            ch, item, None, merc.TO_CHAR,
+            ch,
+            item,
+            None,
+            merc.TO_CHAR,
         )
         update_lib.gain_quest_credits(ch, 1)
         if own or brand:
@@ -615,7 +650,13 @@ def killer_of(ch: Living) -> Living:
     """KBK fight.c raw_kill_new 4043-4048: a charmed mob kills for its
     master when the master is there; the bard's phantom for its owner."""
     master = cast("Living | None", _state().by_id(ch.master))
-    if ch.is_npc() and _charmed(ch) and master is not None and master.in_room is not None and master.in_room is ch.in_room:
+    if (
+        ch.is_npc()
+        and _charmed(ch)
+        and master is not None
+        and master.in_room is not None
+        and master.in_room is ch.in_room
+    ):
         ch = master
     if _state().mob_vnum(ch) == MOB_VNUM_PHANTOM and _held(ch).owner:
         ch = cast("Living | None", _state().by_id(_held(ch).owner)) or ch
@@ -706,7 +747,12 @@ def temp_death_log(killer: Living, dead: Living) -> None:
     with _pk_db() as db:
         db.execute(
             "INSERT INTO pklogs VALUES (?, ?, ?, ?)",
-            (state.original_name(dead), state.original_name(killer), killer.in_room.name, time.ctime(merc.current_time)),
+            (
+                state.original_name(dead),
+                state.original_name(killer),
+                killer.in_room.name,
+                time.ctime(merc.current_time),
+            ),
         )
         db.commit()
     kills, killed = _held(killer).kills, _held(dead).killed
@@ -715,7 +761,11 @@ def temp_death_log(killer: Living, dead: Living) -> None:
     kills[1 if dead.alignment > 0 else 2 if dead.alignment == 0 else 3] += 1  # PK_GOOD, PK_NEUTRAL, PK_EVIL
     handler_game.wiznet(
         "Recording PK Death [killer: %s victim: %s]" % (state.original_name(killer), state.original_name(dead)),
-        None, None, WizFlag.DEATHS, 0, 0,
+        None,
+        None,
+        WizFlag.DEATHS,
+        0,
+        0,
     )
 
 
@@ -761,12 +811,28 @@ def check_unholy_new(ch: Living, victim: Living, obj: Items | None) -> bool:
     owner = _state().original_name(ch)
     for location in (merc.APPLY_HIT, merc.APPLY_MANA, merc.APPLY_HITROLL, merc.APPLY_DAMROLL):
         obj.affect_add(
-            handler.init_affect("unholy bless", ch.level, -1, location=location, modifier=more[location], where=merc.TO_OBJECT, owner=owner)
+            handler.init_affect(
+                "unholy bless",
+                ch.level,
+                -1,
+                location=location,
+                modifier=more[location],
+                where=merc.TO_OBJECT,
+                owner=owner,
+            )
         )
     if worn:
         ch.equip(obj, True, False, False, worn)
-    handler_game.act("$p writhes in your grip and you feel a new energy enter your body as you steal $N's soul.", ch, obj, victim, merc.TO_CHAR)
-    handler_game.act("$p seems to twist and writhe in $n's grip as a chill runs down your spine.", ch, obj, None, merc.TO_ROOM)
+    handler_game.act(
+        "$p writhes in your grip and you feel a new energy enter your body as you steal $N's soul.",
+        ch,
+        obj,
+        victim,
+        merc.TO_CHAR,
+    )
+    handler_game.act(
+        "$p seems to twist and writhe in $n's grip as a chill runs down your spine.", ch, obj, None, merc.TO_ROOM
+    )
     return True
 
 
@@ -807,11 +873,15 @@ def lich_elixir(ch: Living) -> None:
     elif elixir.modifier != 2:
         elixir.modifier -= 1
     elif elixir.level == 59:
-        handler_game.act("Chunks of skin fall from your body, and suddenly the pain is gone.", ch, None, None, merc.TO_CHAR)
+        handler_game.act(
+            "Chunks of skin fall from your body, and suddenly the pain is gone.", ch, None, None, merc.TO_CHAR
+        )
         ch.affect_strip("lich elixir affect")
         _becomes_lich(cast("Pc", ch))
     else:
-        handler_game.act("Just as quickly, your body falls to the ground, the power leaving you.", ch, None, None, merc.TO_CHAR)
+        handler_game.act(
+            "Just as quickly, your body falls to the ground, the power leaving you.", ch, None, None, merc.TO_CHAR
+        )
         ch.affect_strip("lich elixir affect")
         if not ch.is_immortal() and not _held(ch).ghost:
             played = cast("Pc", ch).played + int(merc.current_time - cast("Pc", ch).logon)
@@ -829,7 +899,9 @@ def _becomes_lich(ch: Pc) -> None:
         if lich is not None:
             ch.perm_stat[stat] = lich.max_stats[stat]
         ch.mod_stat[stat] = 0
-    ch.send("The power of the undead courses through your veins as your soul becomes one with the Prime Negative Plane.\n")
+    ch.send(
+        "The power of the undead courses through your veins as your soul becomes one with the Prime Negative Plane.\n"
+    )
     _held(ch).ghost_timer += 10
 
 
@@ -900,7 +972,12 @@ def duel_won(ch: Living, victim: Living) -> None:
         old_room.put(first)
     for number in list(arena.people):
         zombie = instance.characters.get(number)
-        if zombie is not None and zombie.is_npc() and zombie.affected_by & AffectFlag.CHARM and state.mob_vnum(zombie) == MOB_VNUM_ZOMBIE:
+        if (
+            zombie is not None
+            and zombie.is_npc()
+            and zombie.affected_by & AffectFlag.CHARM
+            and state.mob_vnum(zombie) == MOB_VNUM_ZOMBIE
+        ):
             arena.get(zombie)
             old_room.put(zombie)
             break

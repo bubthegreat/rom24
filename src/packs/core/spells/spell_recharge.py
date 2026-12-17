@@ -62,7 +62,9 @@ def spell_recharge(ctx: api.SpellCtx) -> None:
     chance = 40 + 2 * level
 
     chance -= spell_sn  # harder to do high-level spells */
-    chance -= (cast("int", obj.value[1]) - cast("int", obj.value[2])) * (cast("int", obj.value[1]) - cast("int", obj.value[2]))  # a wand or staff (item type tested above): value[1] is its maximum charges, value[2] its charges, numbers
+    chance -= (cast("int", obj.value[1]) - cast("int", obj.value[2])) * (
+        cast("int", obj.value[1]) - cast("int", obj.value[2])
+    )  # a wand or staff (item type tested above): value[1] is its maximum charges, value[2] its charges, numbers
 
     chance = max(game_utils.c_div(level, 2), chance)
 
@@ -78,7 +80,9 @@ def spell_recharge(ctx: api.SpellCtx) -> None:
         handler_game.act("$p glows softly.", ch, obj, None, merc.TO_CHAR)
         handler_game.act("$p glows softly.", ch, obj, None, merc.TO_CHAR)
 
-        chargemax = cast("int", obj.value[1]) - cast("int", obj.value[2])  # a wand or staff (item type tested above): value[1] is its maximum charges, value[2] its charges, numbers
+        chargemax = cast("int", obj.value[1]) - cast(
+            "int", obj.value[2]
+        )  # a wand or staff (item type tested above): value[1] is its maximum charges, value[2] its charges, numbers
         chargeback = 0
         if chargemax > 0:
             chargeback = max(1, game_utils.c_div(chargemax * percent, 100))
@@ -87,14 +91,12 @@ def spell_recharge(ctx: api.SpellCtx) -> None:
         return
     elif percent <= min(95, game_utils.c_div(3 * chance, 2)):
         ch.send("Nothing seems to happen.\n")
-        if cast("int", obj.value[1]) > 1:  # a wand or staff (item type tested above): value[1] is its maximum charges, a number
+        if (
+            cast("int", obj.value[1]) > 1
+        ):  # a wand or staff (item type tested above): value[1] is its maximum charges, a number
             obj.value[1] -= 1  # ty: ignore[unsupported-operator] a wand or staff (item type tested above): value[1] is its maximum charges, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
         return
     else:  # whoops!  */
-        handler_game.act(
-            "$p glows brightly and explodes!", ch, obj, None, merc.TO_CHAR
-        )
-        handler_game.act(
-            "$p glows brightly and explodes!", ch, obj, None, merc.TO_ROOM
-        )
+        handler_game.act("$p glows brightly and explodes!", ch, obj, None, merc.TO_CHAR)
+        handler_game.act("$p glows brightly and explodes!", ch, obj, None, merc.TO_ROOM)
         obj.extract()

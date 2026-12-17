@@ -28,10 +28,14 @@ def spell_blindness(ctx: api.SpellCtx) -> None:
     """
     sn = ctx.sn
     level = ctx.level
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
-    if victim.is_affected(AffectFlag.BLIND) or handler_magic.saves_spell(
-        level, victim, merc.DAM_OTHER
-    ) or victim.race.shrugs_off(victim, sn):
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    if (
+        victim.is_affected(AffectFlag.BLIND)
+        or handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
+        or victim.race.shrugs_off(victim, sn)
+    ):
         return
 
     af = handler_game.AFFECT_DATA()

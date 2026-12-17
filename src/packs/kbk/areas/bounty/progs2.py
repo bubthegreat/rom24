@@ -44,8 +44,20 @@ def fight_prog_warrior_mercenary(ctx: Ctx) -> None:
         return
     if game_utils.number_percent() < 8:
         if game_utils.number_percent() < 45:
-            act("$n brings $s mace around in a powerful bone-shattering blow, but misses $N.", mob, None, ch, merc.TO_NOTVICT)
-            act("$n brings $s mace around in a powerful bone-shattering blow, but misses you.", mob, None, ch, merc.TO_VICT)
+            act(
+                "$n brings $s mace around in a powerful bone-shattering blow, but misses $N.",
+                mob,
+                None,
+                ch,
+                merc.TO_NOTVICT,
+            )
+            act(
+                "$n brings $s mace around in a powerful bone-shattering blow, but misses you.",
+                mob,
+                None,
+                ch,
+                merc.TO_VICT,
+            )
             _fight().damage(mob, ch, 0, "boneshatter", merc.DAM_NONE, True)
             return
         act("$n brings $s mace around in a powerful bone-shattering blow, striking $N.", mob, None, ch, merc.TO_NOTVICT)
@@ -55,7 +67,12 @@ def fight_prog_warrior_mercenary(ctx: Ctx) -> None:
             if ch.is_affected("boneshatter"):
                 ch.affect_add(
                     handler.init_affect(
-                        "boneshatter", mob.level, 5, location=location, modifier=-8, aftype=state.AFT_MALADY,
+                        "boneshatter",
+                        mob.level,
+                        5,
+                        location=location,
+                        modifier=-8,
+                        aftype=state.AFT_MALADY,
                     )
                 )
 

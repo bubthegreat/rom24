@@ -8,8 +8,18 @@ from rom24.flags import AffectFlag, ImmFlag, PlrFlag, RoomFlag, WeaponFlag
 
 CITYGUARD = 3060
 SPELLS = (
-    "guard call", "bloodthirst", "scourge", "divine aura", "darkforge", "stalker", "pandemonium",
-    "shield of the onyx vanguard", "mantle of maehslin", "dragonweapon", "eavesdrop", "vigilance",
+    "guard call",
+    "bloodthirst",
+    "scourge",
+    "divine aura",
+    "darkforge",
+    "stalker",
+    "pandemonium",
+    "shield of the onyx vanguard",
+    "mantle of maehslin",
+    "dragonweapon",
+    "eavesdrop",
+    "vigilance",
     "shield of order",
 )
 
@@ -73,7 +83,9 @@ def test_a_ghost_has_no_cabal_powers(players, said):
 
 def test_the_power_is_lost_with_the_item(players, said, monkeypatch):
     helpers = api.pack_module("kbk/lib/cabals_helpers.py")
-    monkeypatch.setattr(helpers, "cabal_down", lambda ch, cabal, show: ch.send("You cannot find the Cabal power within you.\n") or True)
+    monkeypatch.setattr(
+        helpers, "cabal_down", lambda ch, cabal, show: ch.send("You cannot find the Cabal power within you.\n") or True
+    )
     ch = member(players, "Cbdown", "enforcer")
     cast_on("vigilance", ch, ch)
     assert said(ch) == "You cannot find the Cabal power within you.\n" and not ch.is_affected("vigilance")
@@ -107,8 +119,10 @@ def test_divine_aura(players, said):
     cast_on("divine aura", ch)
     assert said(ch) == "You feel an aura surround you and lift you from the ground.\n"
     assert {(paf.type, paf.location, paf.modifier) for paf in ch.affected} == {
-        ("divine aura", merc.APPLY_AC, -150), ("divine aura", merc.APPLY_HITROLL, 15),
-        ("divine aura", merc.APPLY_SAVING_SPELL, -15), ("fly", merc.APPLY_NONE, 0),
+        ("divine aura", merc.APPLY_AC, -150),
+        ("divine aura", merc.APPLY_HITROLL, 15),
+        ("divine aura", merc.APPLY_SAVING_SPELL, -15),
+        ("fly", merc.APPLY_NONE, 0),
     }
     assert ch.affected_by & AffectFlag.FLYING
     cast_on("divine aura", ch)
@@ -272,10 +286,15 @@ def test_stalker(players, said, monkeypatch):
     assert said(ch).endswith("You can't do that.\n")
     victim.act |= api.flag(PlrFlag, "criminal", 1 << 28)
     run = []
-    monkeypatch.setattr(api.pack_module("kbk/lib/progs_helpers.py"), "command", lambda who, name, arg: run.append((name, arg)))
+    monkeypatch.setattr(
+        api.pack_module("kbk/lib/progs_helpers.py"), "command", lambda who, name, arg: run.append((name, arg))
+    )
     cast_on("stalker", ch, arg="Cbcrook")
     out = said(ch)
-    assert out.startswith("You attempt to summon a stalker.\n") and "An invisible stalker arrives to stalk Cbcrook!\n" in out
+    assert (
+        out.startswith("You attempt to summon a stalker.\n")
+        and "An invisible stalker arrives to stalk Cbcrook!\n" in out
+    )
     assert out.endswith("An invisible stalker has been sent to destroy the criminal!\n")
     assert "An invisible stalker arrives to stalk you!\n" in said(victim)
     stalker = next(who for who in instance.characters.values() if who.is_npc() and who.vnum == 2925)

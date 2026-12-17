@@ -31,9 +31,7 @@ def spell_stone_skin(ctx: api.SpellCtx) -> None:
         if victim == ch:
             ch.send("Your skin is already as hard as a rock.\n")
         else:
-            handler_game.act(
-                "$N is already as hard as can be.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N is already as hard as can be.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS

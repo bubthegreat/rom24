@@ -35,6 +35,7 @@ NOGLOBAL = api.flag(api.CommFlag, "noglobal", 1 << 27)
 
 MOB_VNUM_DECOY = 2916  # KBK merc.h 851
 
+
 def own_name(ch: Living) -> str:
     """KBK's original_name: one's own name, as typed."""
     return terminal.as_typed(ch.true_name)
@@ -43,7 +44,9 @@ def own_name(ch: Living) -> str:
 def original(ch: Living) -> Living:
     """``d->original ? d->original : d->character``: who plays ``ch``."""
     d = ch.desc
-    return cast("Living", d.original) if d is not None and d.original else ch  # Living: a switched immortal's own character
+    return (
+        cast("Living", d.original) if d is not None and d.original else ch
+    )  # Living: a switched immortal's own character
 
 
 def in_room(ch: Living) -> Room:
@@ -79,7 +82,9 @@ def _tell_target(ch: Living, word: str) -> Living | None:
     number, arg = game_utils.number_argument(word)
     count = 0
     for victim in cast("list[Living]", state.characters()):
-        if game_utils.is_name(victim.name, arg) and victim.is_npc() and cast("Npc", victim).vnum == MOB_VNUM_DECOY:  # Npc: is_npc() first
+        if (
+            game_utils.is_name(victim.name, arg) and victim.is_npc() and cast("Npc", victim).vnum == MOB_VNUM_DECOY
+        ):  # Npc: is_npc() first
             continue
         shown = victim.true_name if state_checks.IS_IMMORTAL(ch) else victim.name
         if victim.in_room is None or not game_utils.is_name(arg, shown) or not ch.can_see(victim):
@@ -138,9 +143,26 @@ def _player_in_area(ch: Living, listener: Living) -> bool:
 
 # KBK act_comm.c do_auction 299-370, do_question 373-446, do_answer 449-521:
 # stock's, but in the area only.
-api.channel("auction", off=CommFlag.NOAUCTION, heard_at=merc.POS_DEAD, scope=_player_in_area, pos=merc.POS_RESTING, override=True)
-api.channel("question", off=CommFlag.NOQUESTION, title="Q/A", listed="Q/A", scope=api.same_area, pos=merc.POS_RESTING, override=True)
-api.channel("answer", off=CommFlag.NOQUESTION, title="Q/A", listed="", scope=api.same_area, pos=merc.POS_RESTING, override=True)
+api.channel(
+    "auction",
+    off=CommFlag.NOAUCTION,
+    heard_at=merc.POS_DEAD,
+    scope=_player_in_area,
+    pos=merc.POS_RESTING,
+    override=True,
+)
+api.channel(
+    "question",
+    off=CommFlag.NOQUESTION,
+    title="Q/A",
+    listed="Q/A",
+    scope=api.same_area,
+    pos=merc.POS_RESTING,
+    override=True,
+)
+api.channel(
+    "answer", off=CommFlag.NOQUESTION, title="Q/A", listed="", scope=api.same_area, pos=merc.POS_RESTING, override=True
+)
 
 
 # --- the world ---------------------------------------------------------------------------
@@ -329,7 +351,9 @@ def do_cb(ctx: api.CommandCtx) -> None:
         hears = hears or (eavesdrop != 0 and eavesdrop == cabals.number(cabal))
         if not hears:
             continue
-        name = own_name(ch) if not ch.is_npc() and other.can_see(ch) else terminal.as_typed(state_checks.PERS(ch, other))
+        name = (
+            own_name(ch) if not ch.is_npc() and other.can_see(ch) else terminal.as_typed(state_checks.PERS(ch, other))
+        )
         if not state_checks.IS_IMMORTAL(other):
             other.send("%s%s: %s\n" % (who, name, said))
         else:
@@ -424,7 +448,9 @@ def do_group(ctx: api.CommandCtx) -> None:
         ch.send("You can't remove charmed mobs from your group.\n")
         return
     if ch.affected_by & AffectFlag.CHARM:
-        handler_game.act("You like your master too much to leave $m!", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
+        handler_game.act(
+            "You like your master too much to leave $m!", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING
+        )
         return
     if victim.is_same_group(ch) and ch is not victim:
         victim.leader = None
@@ -487,7 +513,9 @@ def do_split(ctx: api.CommandCtx) -> None:
     ch.send("You split %d gold coins. Your share is %d gold.\n" % (amount, share + extra))
     for gch in [instance.characters[number] for number in room.people]:
         if gch is not ch and gch.is_same_group(ch) and not gch.affected_by & AffectFlag.CHARM:
-            handler_game.act("$n splits %d gold coins. Your share is %d gold." % (amount, share), ch, None, gch, merc.TO_VICT)
+            handler_game.act(
+                "$n splits %d gold coins. Your share is %d gold." % (amount, share), ch, None, gch, merc.TO_VICT
+            )
             gch.gold += share
 
 

@@ -89,7 +89,13 @@ def wear_prog_stone_skin(ctx: Ctx) -> None:
         ch.send("Your skin is already as hard as a rock.\n")
         return
     ch.affect_add(
-        handler.init_affect("stone skin", -1, -1, aftype=api.pack_module("kbk/lib/state.py").spell_aftype(ch), msg="reduces damage taken by 20%")
+        handler.init_affect(
+            "stone skin",
+            -1,
+            -1,
+            aftype=api.pack_module("kbk/lib/state.py").spell_aftype(ch),
+            msg="reduces damage taken by 20%",
+        )
     )
     act("$n's skin turns to stone.", ch, None, None, merc.TO_ROOM)
     ch.send("Your skin turns to stone.\n")
@@ -101,5 +107,11 @@ def remove_prog_stone_skin(ctx: Ctx) -> None:
     ch, obj = _who(ctx)
     for af in ch.affected[:]:
         if af.type == "stone skin":
-            act("As you remove $p, you feel your hardened skin soften and become more frail.", ch, obj, None, merc.TO_CHAR)
+            act(
+                "As you remove $p, you feel your hardened skin soften and become more frail.",
+                ch,
+                obj,
+                None,
+                merc.TO_CHAR,
+            )
             ch.affect_remove(af)

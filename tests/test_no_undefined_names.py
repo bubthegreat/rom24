@@ -6,6 +6,7 @@ so they slip past import and most tests. pyflakes catches them statically. This
 test fails until every such bug is fixed — the same class the ctx-conversion
 surfaced.
 """
+
 import glob
 import os
 import subprocess
@@ -39,9 +40,7 @@ def test_no_undefined_names_in_pack_code():
         capture_output=True,
         text=True,
     )
-    undefined = [
-        line for line in result.stdout.splitlines() if "undefined name" in line
-    ]
+    undefined = [line for line in result.stdout.splitlines() if "undefined name" in line]
     assert not undefined, "undefined names (latent NameErrors) found:\n" + "\n".join(
         line.replace(ROOT + "/", "") for line in undefined
     )

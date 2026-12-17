@@ -27,14 +27,14 @@ def spell_cure_poison(ctx: api.SpellCtx) -> None:
     """
     level = ctx.level
     ch = ctx.ch
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if not state_checks.is_affected(victim, "poison"):
         if victim == ch:
             ch.send("You aren't poisoned.\n")
         else:
-            handler_game.act(
-                "$N doesn't appear to be poisoned.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N doesn't appear to be poisoned.", ch, None, victim, merc.TO_CHAR)
         return
 
     if handler_magic.check_dispel(level, victim, "poison"):

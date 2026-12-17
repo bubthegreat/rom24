@@ -1,5 +1,6 @@
 """KBK's internal rules of the world (hooks/sys_world.py, lib/sys_world.py,
 and the delete of hooks/ghosts.py)."""
+
 import os
 
 import pytest
@@ -126,7 +127,8 @@ def test_one_may_wear_what_is_above_ones_level(players, said):
     """KBK act_obj.c wear_obj 1630: no level test (stock's 1379 has one)."""
     ch = players("Swwear", level=5)
     vnum = next(
-        vnum for vnum, item in sorted(instance.item_templates.items())
+        vnum
+        for vnum, item in sorted(instance.item_templates.items())
         if item.wear_flags & WearFlag.BODY and item.level > 20 and item.item_type == merc.ITEM_ARMOR
     )
     item = spawn_item(vnum, ch)
@@ -205,7 +207,10 @@ def test_a_closed_door_says_you_cannot_go(players, said):
     ch = players("Swdoor")
     kbk(ch).newbie = False
     for room in sorted(instance.rooms.values(), key=lambda room: room.vnum):
-        door = next((d for d in range(6) if room.exit[d] and room.exit[d].to_room and room.exit[d].exit_info & ExitFlag.ISDOOR), None)
+        door = next(
+            (d for d in range(6) if room.exit[d] and room.exit[d].to_room and room.exit[d].exit_info & ExitFlag.ISDOOR),
+            None,
+        )
         if door is not None:
             break
     pexit = room.exit[door]
@@ -249,7 +254,9 @@ def test_a_short_ghost_passes_the_centurions(walker, said, monkeypatch):
     ch, door, to = walker
     room = ch.in_room
     centurion = spawn_mob(CITYGUARD, room)
-    monkeypatch.setattr(api.pack_module("kbk/lib/state.py"), "mob_vnum", lambda one: lib().MOB_VNUM_CENTURION if one is centurion else 0)
+    monkeypatch.setattr(
+        api.pack_module("kbk/lib/state.py"), "mob_vnum", lambda one: lib().MOB_VNUM_CENTURION if one is centurion else 0
+    )
     try:
         kbk(ch).ghost_timer, kbk(ch).empire_prev = 4, 1
         said(ch)
@@ -327,8 +334,15 @@ def test_under_water_one_holds_ones_breath(players, said):
     kbk(ch).newbie = False
     for room in sorted(instance.rooms.values(), key=lambda room: room.vnum):
         way = next(
-            (d for d in range(6) if room.exit[d] and room.exit[d].to_room and not room.exit[d].exit_info & ExitFlag.CLOSED
-             and instance.rooms[room.exit[d].to_room].sector_type == 12 and room.sector_type != 12),
+            (
+                d
+                for d in range(6)
+                if room.exit[d]
+                and room.exit[d].to_room
+                and not room.exit[d].exit_info & ExitFlag.CLOSED
+                and instance.rooms[room.exit[d].to_room].sector_type == 12
+                and room.sector_type != 12
+            ),
             None,
         )
         if way is not None:
@@ -460,7 +474,7 @@ def test_delete_after_15_hours_keeps_the_name(players, said):
     assert ch.instance_id not in instance.characters and not os.path.exists(folder)
     assert os.path.isdir(os.path.join(settings.PLAYER_DIR, "dead", "Swdelete"))
     assert hooks.name_denied("swdelete")
-    line = _deaths()[len(before):]
+    line = _deaths()[len(before) :]
     assert line.startswith("DELETED||[50 Human War]||Swdelete") and "||3||1||1||1||0||0||20||" in line
 
 

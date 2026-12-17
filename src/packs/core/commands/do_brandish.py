@@ -41,20 +41,15 @@ def do_brandish(ctx: api.CommandCtx) -> None:
     # spell_fun is spell_null (None here), which is not bad: it runs and
     # says "That's not a spell!".
     sn = staff.value[3]
-    if (
-        not sn
-        or sn not in const.skill_table
-        or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL
-    ):
+    if not sn or sn not in const.skill_table or const.skill_table[sn].spell_fun is const.SPELL_FUN_NULL:
         logger.error("BUG: Do_brandish: bad sn %s.", sn)
         return
     state_checks.WAIT_STATE(ch, 2 * merc.PULSE_VIOLENCE, "brandish")
     if cast("int", staff.value[2]) > 0:  # a staff (item type tested above): value[2] is its charges, a number
         handler_game.act("$n brandishes $p.", ch, staff, None, merc.TO_ROOM)
         handler_game.act("You brandish $p.", ch, staff, None, merc.TO_CHAR)
-        if (
-            ch.level < staff.level
-            or game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("staves") * 4, 5)
+        if ch.level < staff.level or game_utils.number_percent() >= 20 + game_utils.c_div(
+            ch.get_skill("staves") * 4, 5
         ):
             handler_game.act("You fail to invoke $p.", ch, staff, None, merc.TO_CHAR)
             handler_game.act("...and nothing happens.", ch, None, None, merc.TO_ROOM)
@@ -82,18 +77,19 @@ def do_brandish(ctx: api.CommandCtx) -> None:
                     logger.error("BUG: Do_brandish: bad target for sn %s.", sn)
                     return
                 handler_magic.obj_cast_spell(
-                    cast("str", staff.value[3]), cast("int", staff.value[0]), ch, vch, None  # a staff: value[3] is its spell, a skill_table name (tested above); value[0] is its level, a number
+                    cast("str", staff.value[3]),
+                    cast("int", staff.value[0]),
+                    ch,
+                    vch,
+                    None,  # a staff: value[3] is its spell, a skill_table name (tested above); value[0] is its level, a number
                 )
                 if ch.is_pc:
                     cast("Pc", ch).check_improve("staves", True, 2)  # Pc: is_pc above (see Living.is_npc)
     staff.value[2] -= 1  # ty: ignore[unsupported-operator] a staff (item type tested above): value[2] is its charges, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
     if cast("int", staff.value[2]) <= 0:  # a staff (item type tested above): value[2] is its charges, a number
-        handler_game.act(
-            "$n's $p blazes bright and is gone.", ch, staff, None, merc.TO_ROOM
-        )
-        handler_game.act(
-            "Your $p blazes bright and is gone.", ch, staff, None, merc.TO_CHAR
-        )
+        handler_game.act("$n's $p blazes bright and is gone.", ch, staff, None, merc.TO_ROOM)
+        handler_game.act("Your $p blazes bright and is gone.", ch, staff, None, merc.TO_CHAR)
         staff.extract()
+
 
 api.register("brandish", do_brandish, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

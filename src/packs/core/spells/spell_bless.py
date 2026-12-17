@@ -39,14 +39,10 @@ def spell_bless(ctx: api.SpellCtx) -> None:
             return
         if obj.extra_flags & ExtraFlag.EVIL:
             paf = state_checks.affect_find(obj.affected, "curse")
-            if not handler_magic.saves_dispel(
-                level, paf.level if paf is not None else obj.level, 0
-            ):
+            if not handler_magic.saves_dispel(level, paf.level if paf is not None else obj.level, 0):
                 if paf:
                     obj.affect_remove(paf)
-                handler_game.act(
-                    "$p glows a pale blue.", ch, obj, None, merc.TO_ALL
-                )
+                handler_game.act("$p glows a pale blue.", ch, obj, None, merc.TO_ALL)
                 obj.extra_flags &= ~ExtraFlag.EVIL
                 return
             else:
@@ -72,13 +68,13 @@ def spell_bless(ctx: api.SpellCtx) -> None:
         return
 
     # character target */
-    if cast("Living", victim).position == merc.POS_FIGHTING or state_checks.is_affected(cast("Living", victim), sn):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
+    if cast("Living", victim).position == merc.POS_FIGHTING or state_checks.is_affected(
+        cast("Living", victim), sn
+    ):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         if victim == ch:
             ch.send("You are already blessed.\n")
         else:
-            handler_game.act(
-                "$N already has divine favor.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N already has divine favor.", ch, None, victim, merc.TO_CHAR)
         return
 
     af = handler_game.AFFECT_DATA()
@@ -96,6 +92,4 @@ def spell_bless(ctx: api.SpellCtx) -> None:
     ctx.put_affect(cast("Living", victim), af)  # Living: as above
     cast("Living", victim).send("You feel righteous.\n")  # Living: as above
     if ch is not victim:
-        handler_game.act(
-            "You grant $N the favor of your god.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("You grant $N the favor of your god.", ch, None, victim, merc.TO_CHAR)

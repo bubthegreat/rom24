@@ -82,5 +82,6 @@ def do_alia(ctx: api.CommandCtx) -> None:
     ch.send("I'm sorry, alias must be entered in full.\n")
     return
 
+
 api.register("alias", do_alias, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)
 api.register("alia", do_alia, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=0)

@@ -30,7 +30,9 @@ def _shipped():
 
 def test_same_text_apart_from_the_bare_lf_mark_is_covered():
     allow = allowlist.LineEndAllow("census_*", LINE_ENDS)
-    hunk = _hunk(["Adds invisible affect.", "Adds flying affect."], ["Adds invisible affect.⏎LF", "Adds flying affect.⏎LF"])
+    hunk = _hunk(
+        ["Adds invisible affect.", "Adds flying affect."], ["Adds invisible affect.⏎LF", "Adds flying affect.⏎LF"]
+    )
     assert allowlist.find("census_objs_1", hunk, [allow]) is allow
 
 

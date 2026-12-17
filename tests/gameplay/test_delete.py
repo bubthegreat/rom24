@@ -11,6 +11,7 @@ player.json and the inventory/ folder. So os.remove raised
 FileNotFoundError right after the quit, nothing was deleted, and the deleted
 character could log straight back in.
 """
+
 import os
 
 from test_new_character_login import (  # noqa: F401 (new_login is a fixture)

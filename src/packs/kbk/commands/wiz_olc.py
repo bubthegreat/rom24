@@ -31,11 +31,26 @@ MAX_VNUM = 99999  # KBK merc.h 202
 WEAR_NONE = -1  # KBK merc.h 1931
 # KBK tables.c wear_loc_strings 672-694, by KBK's WEAR_* number.
 WEAR_LOC_STRINGS = {
-    WEAR_NONE: "in the inventory", 0: "as a light", 1: "on the left finger", 2: "on the right finger",
-    3: "around the neck (1)", 4: "around the neck (2)", 5: "on the body", 6: "over the head", 7: "on the legs",
-    8: "on the feet", 9: "on the hands", 10: "on the arms", 11: "as a shield", 12: "about the shoulders",
-    13: "around the waist", 14: "on the left wrist", 15: "on the right wrist", 16: "wielded",
-    17: "held in the hands", 18: "dual wielded",
+    WEAR_NONE: "in the inventory",
+    0: "as a light",
+    1: "on the left finger",
+    2: "on the right finger",
+    3: "around the neck (1)",
+    4: "around the neck (2)",
+    5: "on the body",
+    6: "over the head",
+    7: "on the legs",
+    8: "on the feet",
+    9: "on the hands",
+    10: "on the arms",
+    11: "as a shield",
+    12: "about the shoulders",
+    13: "around the waist",
+    14: "on the left wrist",
+    15: "on the right wrist",
+    16: "wielded",
+    17: "held in the hands",
+    18: "dual wielded",
 }
 
 NO_OLC = (
@@ -131,11 +146,25 @@ def do_alist(ctx: api.CommandCtx) -> None:
         _alist_free(ctx)
         return
     result = "[%3s] [%-27s] (%-5s-%5s) [%-10s] %3s [%-10s]\n" % (
-        "Num", "Area Name", "lvnum", "uvnum", "Filename", "Sec", "Builders")
+        "Num",
+        "Area Name",
+        "lvnum",
+        "uvnum",
+        "Filename",
+        "Sec",
+        "Builders",
+    )
     for area in wiz.areas():
         held = area.packs["kbk"]
         result += "[%3d] %-29.29s (%-5d-%5d) %-12.12s [%d] [%-10.10s]\n" % (
-            area.index, area.name, area.min_vnum, area.max_vnum, area.file_name, held.security, held.builders)
+            area.index,
+            area.name,
+            area.min_vnum,
+            area.max_vnum,
+            area.file_name,
+            held.security,
+            held.builders,
+        )
     ch.send(result)
 
 
@@ -217,7 +246,13 @@ def _display_resets(out: Living, resets: list[Reset]) -> None:
                 continue
             mob = index
             final += "M[%5d] %-13.13s in room             R[%5d] %2d-%2d %-15.15s\n" % (
-                reset.arg1, mob.short_descr, reset.arg3, reset.arg2, reset.arg4, room.name)
+                reset.arg1,
+                mob.short_descr,
+                reset.arg3,
+                reset.arg2,
+                reset.arg4,
+                room.name,
+            )
             before = instance.room_templates.get(room.vnum - 1)
             if before is not None and before.room_flags & RoomFlag.PET_SHOP:
                 final = final[:5] + "P" + final[6:]
@@ -231,7 +266,11 @@ def _display_resets(out: Living, resets: list[Reset]) -> None:
                 out.send(final + "Load Object - Bad Room %d\n" % reset.arg3)
                 continue
             final += "O[%5d] %-13.13s in room             R[%5d]       %-15.15s\n" % (
-                reset.arg1, obj.short_descr, reset.arg3, room.name)
+                reset.arg1,
+                obj.short_descr,
+                reset.arg3,
+                room.name,
+            )
         elif reset.command == "P":
             obj = instance.item_templates.get(reset.arg1)
             into = instance.item_templates.get(reset.arg3)
@@ -242,7 +281,13 @@ def _display_resets(out: Living, resets: list[Reset]) -> None:
                 out.send(final + "Put Object - Bad To Object %d\n" % reset.arg3)
                 continue
             final += "O[%5d] %-13.13s inside              O[%5d] %2d-%2d %-15.15s\n" % (
-                reset.arg1, obj.short_descr, reset.arg3, reset.arg2, reset.arg4, into.short_descr)
+                reset.arg1,
+                obj.short_descr,
+                reset.arg3,
+                reset.arg2,
+                reset.arg4,
+                into.short_descr,
+            )
         elif reset.command in "GE":
             obj = instance.item_templates.get(reset.arg1)
             if obj is None:
@@ -252,11 +297,20 @@ def _display_resets(out: Living, resets: list[Reset]) -> None:
                 final += "Give/Equip Object - No Previous Mobile\n"
             elif mob.pShop is not None:
                 final += "O[%5d] %-13.13s in the inventory of S[%5d]       %-15.15s\n" % (
-                    reset.arg1, obj.short_descr, mob.vnum, mob.short_descr)
+                    reset.arg1,
+                    obj.short_descr,
+                    mob.vnum,
+                    mob.short_descr,
+                )
             else:
                 where = _wear_loc_string(WEAR_NONE if reset.command == "G" else reset.arg3)
                 final += "O[%5d] %-13.13s %-19.19s M[%5d]       %-15.15s\n" % (
-                    reset.arg1, obj.short_descr, where, mob.vnum, mob.short_descr)
+                    reset.arg1,
+                    obj.short_descr,
+                    where,
+                    mob.vnum,
+                    mob.short_descr,
+                )
         elif reset.command == "R":
             room = instance.room_templates.get(reset.arg1)
             if room is None:
@@ -400,13 +454,18 @@ def do_ltrack(ctx: api.CommandCtx) -> None:
         ch.send("Use '%' to show all recent login records (limit 100)\n")
         return
     tables = api.pack_module("kbk/lib/creation_helpers.py")
-    kind = {"new": tables.LTYPE_NEW, "in": tables.LTYPE_IN, "out": tables.LTYPE_OUT}.get(arg2.lower(), -1) if arg2 else -1
+    kind = (
+        {"new": tables.LTYPE_NEW, "in": tables.LTYPE_IN, "out": tables.LTYPE_OUT}.get(arg2.lower(), -1) if arg2 else -1
+    )
     rows = tables.traffic_rows(arg1, kind)
     if not rows:
         ch.send("No matching results were found.\n")
         return
     words = {tables.LTYPE_NEW: "NEW CHAR", tables.LTYPE_IN: "LOGIN", tables.LTYPE_OUT: "LOG OUT"}
-    _page(ctx, "".join(
-        "%s : %-8s [[%-5d]] %s@%s (%s)\n" % (when, words.get(kind, "AUTOQUIT"), vnum, name, host, ip)
-        for name, ip, host, when, kind, vnum in rows
-    ))
+    _page(
+        ctx,
+        "".join(
+            "%s : %-8s [[%-5d]] %s@%s (%s)\n" % (when, words.get(kind, "AUTOQUIT"), vnum, name, host, ip)
+            for name, ip, host, when, kind, vnum in rows
+        ),
+    )

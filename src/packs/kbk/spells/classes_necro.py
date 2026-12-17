@@ -48,8 +48,15 @@ def _serve(mob: Npc, ch: Living) -> None:
 
 
 @api.spell(
-    "hex", skill_level={}, rating={}, target=merc.TAR_CHAR_OFFENSIVE, min_pos=merc.POS_STANDING, slot=0,
-    min_mana=100, beats=24, noun_damage="hex",
+    "hex",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=0,
+    min_mana=100,
+    beats=24,
+    noun_damage="hex",
 )
 def spell_hex(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_hex 38-100: a curse that may also blind, plague and
@@ -63,7 +70,11 @@ def spell_hex(ctx: api.SpellCtx) -> None:
         ch.send("They are already hexed.\n")
         return
     handler_game.act(
-        "$n grins maniacally and spits out an archaic word, unleashing a hex upon $N!", ch, None, victim, merc.TO_NOTVICT
+        "$n grins maniacally and spits out an archaic word, unleashing a hex upon $N!",
+        ch,
+        None,
+        victim,
+        merc.TO_NOTVICT,
     )
     handler_game.act(
         "$n grins maniacally and spits out an archaic word, unleashing a hex upon you!", ch, None, victim, merc.TO_VICT
@@ -74,11 +85,20 @@ def spell_hex(ctx: api.SpellCtx) -> None:
     if handler_magic.saves_spell(level + 4, victim, merc.DAM_NEGATIVE) and game_utils.number_percent() > 35:
         handler_game.act("$n staggers for a moment, but resists the hex.", victim, None, None, merc.TO_ROOM)
         handler_game.act(
-            "You stagger as the power of the hex strikes you, but manage to resist it.", victim, None, None, merc.TO_CHAR
+            "You stagger as the power of the hex strikes you, but manage to resist it.",
+            victim,
+            None,
+            None,
+            merc.TO_CHAR,
         )
         return
     hex_af = handler.init_affect(
-        sn, level, level // 4, location=merc.APPLY_SAVING_SPELL, modifier=10, bitvector=AffectFlag.CURSE,
+        sn,
+        level,
+        level // 4,
+        location=merc.APPLY_SAVING_SPELL,
+        modifier=10,
+        bitvector=AffectFlag.CURSE,
         owner=state.original_name(ch),
     )
     severity = 1
@@ -99,18 +119,33 @@ def spell_hex(ctx: api.SpellCtx) -> None:
         handler_game.act("You slump as the hex strikes you powerfully.", victim, None, None, merc.TO_CHAR)
     if severity == 4:
         handler_game.act(
-            "$n screams in utter agony as the full power of the hex strangles $s soul!", victim, None, None, merc.TO_ROOM
+            "$n screams in utter agony as the full power of the hex strangles $s soul!",
+            victim,
+            None,
+            None,
+            merc.TO_ROOM,
         )
         handler_game.act(
-            "You scream in utter agony as the full power of the hex strangles your soul!", victim, None, None, merc.TO_CHAR
+            "You scream in utter agony as the full power of the hex strangles your soul!",
+            victim,
+            None,
+            None,
+            merc.TO_CHAR,
         )
     handler_game.act("You feel drained from the power of your hex.", ch, None, None, merc.TO_CHAR)
     ch.hit = int(ch.hit * ((98 - (severity * 3.0)) / 100.1))
 
 
 @api.spell(
-    "dark summons", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=0,
-    min_mana=250, beats=24, msg_off="You feel able to call your minions to you again.",
+    "dark summons",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=0,
+    min_mana=250,
+    beats=24,
+    msg_off="You feel able to call your minions to you again.",
 )
 def spell_dark_summons(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_black_circle 102-136: one's undead and golems,
@@ -122,8 +157,12 @@ def spell_dark_summons(ctx: api.SpellCtx) -> None:
     if ch.is_affected(sn):
         ch.send("You cannot summon your minions again yet.\n")
         return
-    handler_game.act("$n draws a black circle on the ground and falls into deep concentration.", ch, None, None, merc.TO_ROOM)
-    handler_game.act("You draw a black circle on the ground and fall into deep concentration.", ch, None, None, merc.TO_CHAR)
+    handler_game.act(
+        "$n draws a black circle on the ground and falls into deep concentration.", ch, None, None, merc.TO_ROOM
+    )
+    handler_game.act(
+        "You draw a black circle on the ground and fall into deep concentration.", ch, None, None, merc.TO_CHAR
+    )
     found = False
     golems = (helpers.MOB_VNUM_L_GOLEM, helpers.MOB_VNUM_G_GOLEM)
     for pet in list(instance.characters.values()):
@@ -142,7 +181,9 @@ def spell_dark_summons(ctx: api.SpellCtx) -> None:
         ch.send("Your summonings went unanswered.\n")
         return
     ch.affect_add(
-        handler.init_affect(sn, ch.level, 10, owner=state.original_name(ch), msg="unable to perform the summoning ritual")
+        handler.init_affect(
+            sn, ch.level, 10, owner=state.original_name(ch), msg="unable to perform the summoning ritual"
+        )
     )
 
 
@@ -150,8 +191,15 @@ def spell_dark_summons(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "banshee call", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=913,
-    min_mana=300, beats=36, msg_off="You feel ready to summon more banshees.",
+    "banshee call",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=913,
+    min_mana=300,
+    beats=36,
+    msg_off="You feel ready to summon more banshees.",
 )
 def spell_banshee_call(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_banshee_call 138-192: banshee spirits rise until
@@ -221,8 +269,15 @@ def _cast(name: str, level: int, ch: Living, victim: Living) -> None:
 
 
 @api.spell(
-    "minion tactics", skill_level={}, rating={}, target=merc.TAR_CHAR_DEFENSIVE, min_pos=merc.POS_STANDING, slot=1,
-    min_mana=100, beats=17, msg_off="You feel less tactical.",
+    "minion tactics",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=1,
+    min_mana=100,
+    beats=17,
+    msg_off="You feel less tactical.",
 )
 def spell_minion_tactics(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_minion_tactics 194-216: one's zombies learn to bash,
@@ -237,8 +292,15 @@ def spell_minion_tactics(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "minion sanc", skill_level={}, rating={}, target=merc.TAR_CHAR_DEFENSIVE, min_pos=merc.POS_STANDING, slot=1,
-    min_mana=100, beats=17, msg_off="You are no longer surrounded by a white aura.",
+    "minion sanc",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=1,
+    min_mana=100,
+    beats=17,
+    msg_off="You are no longer surrounded by a white aura.",
 )
 def spell_minion_sanc(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_minion_sanc 218-238: sanctuary on one's zombies."""
@@ -249,8 +311,15 @@ def spell_minion_sanc(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "minion flight", skill_level={}, rating={}, target=merc.TAR_CHAR_DEFENSIVE, min_pos=merc.POS_STANDING, slot=1,
-    min_mana=100, beats=17, msg_off="You slowly float to the ground.",
+    "minion flight",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=1,
+    min_mana=100,
+    beats=17,
+    msg_off="You slowly float to the ground.",
 )
 def spell_minion_flight(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_minion_flight 240-260: fly on one's zombies."""
@@ -261,8 +330,15 @@ def spell_minion_flight(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "minion sneak", skill_level={}, rating={}, target=merc.TAR_CHAR_DEFENSIVE, min_pos=merc.POS_STANDING, slot=1,
-    min_mana=100, beats=17, msg_off="You trample around loudly again.",
+    "minion sneak",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=1,
+    min_mana=100,
+    beats=17,
+    msg_off="You trample around loudly again.",
 )
 def spell_minion_sneak(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_minion_sneak 262-282: one's zombies move silently.
@@ -276,8 +352,15 @@ def spell_minion_sneak(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "minion recall", skill_level={}, rating={}, target=merc.TAR_CHAR_DEFENSIVE, min_pos=merc.POS_STANDING, slot=1,
-    min_mana=100, beats=17, msg_off="You can recall again.",
+    "minion recall",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=1,
+    min_mana=100,
+    beats=17,
+    msg_off="You can recall again.",
 )
 def spell_minion_recall(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_minion_recall 284-311: word of recall, and one's
@@ -302,8 +385,15 @@ def spell_minion_recall(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "minion haste", skill_level={}, rating={}, target=merc.TAR_CHAR_DEFENSIVE, min_pos=merc.POS_STANDING, slot=1,
-    min_mana=100, beats=17, msg_off="You slow down.",
+    "minion haste",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=1,
+    min_mana=100,
+    beats=17,
+    msg_off="You slow down.",
 )
 def spell_minion_haste(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_minion_haste 313-333: haste on one's zombies."""
@@ -314,8 +404,15 @@ def spell_minion_haste(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "minion trans", skill_level={}, rating={}, target=merc.TAR_CHAR_DEFENSIVE, min_pos=merc.POS_STANDING, slot=1,
-    min_mana=100, beats=17, msg_off="You feel solid again.",
+    "minion trans",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=1,
+    min_mana=100,
+    beats=17,
+    msg_off="You feel solid again.",
 )
 def spell_minion_trans(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_minion_trans 335-355: pass door on one's zombies,
@@ -330,8 +427,14 @@ def spell_minion_trans(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "maledict corpse", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=0,
-    min_mana=300, beats=36,
+    "maledict corpse",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=0,
+    min_mana=300,
+    beats=36,
 )
 def spell_maledict_corpse(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_maledict_corpse 672-703: a curse on a player's
@@ -362,8 +465,14 @@ def _empty(corpse: Items, room: Room) -> None:
 
 
 @api.spell(
-    "decay corpse", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=804,
-    min_mana=15, beats=0,
+    "decay corpse",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=804,
+    min_mana=15,
+    beats=0,
 )
 def spell_decay_corpse(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_decay_corpse 705-775: a corpse's flesh rots off, and
@@ -401,8 +510,14 @@ def spell_decay_corpse(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "preserve", skill_level={}, rating={}, target=merc.TAR_OBJ_INV, min_pos=merc.POS_STANDING, slot=805,
-    min_mana=10, beats=0,
+    "preserve",
+    skill_level={},
+    rating={},
+    target=merc.TAR_OBJ_INV,
+    min_pos=merc.POS_STANDING,
+    slot=805,
+    min_mana=10,
+    beats=0,
 )
 def spell_preserve(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_preserve 777-813: a body part rots more slowly. As
@@ -442,8 +557,15 @@ def _has_golem(ch: Living, vnum: int) -> bool:
 
 
 @api.spell(
-    "lesser golem", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=591,
-    min_mana=70, beats=24, msg_off="You feel up to fashioning another golem.",
+    "lesser golem",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=591,
+    min_mana=70,
+    beats=24,
+    msg_off="You feel up to fashioning another golem.",
 )
 def spell_lesser_golem(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_lesser_golem 815-914: a flesh golem from the body
@@ -486,8 +608,15 @@ def spell_lesser_golem(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "greater golem", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=591,
-    min_mana=70, beats=24, msg_off="You feel up to fashioning another iron golem.",
+    "greater golem",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=591,
+    min_mana=70,
+    beats=24,
+    msg_off="You feel up to fashioning another iron golem.",
 )
 def spell_greater_golem(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_greater_golem 916-963: an iron golem of one's own
@@ -529,8 +658,15 @@ def _charmed_by(mob: Npc, af: handler_game.AFFECT_DATA) -> None:
 
 
 @api.spell(
-    "mummify", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=780,
-    min_mana=150, beats=24, msg_off="You feel you power over the dead return.",
+    "mummify",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=780,
+    min_mana=150,
+    beats=24,
+    msg_off="You feel you power over the dead return.",
 )
 def spell_mummify(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_mummify 1108-1250: a corpse rises as a mummy. Level
@@ -596,8 +732,15 @@ def spell_mummify(ctx: api.SpellCtx) -> None:
 
 
 @api.spell(
-    "animate skeleton", skill_level={}, rating={}, target=merc.TAR_IGNORE, min_pos=merc.POS_STANDING, slot=779,
-    min_mana=50, beats=12, msg_off="You feel your power over the dead return.",
+    "animate skeleton",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=779,
+    min_mana=50,
+    beats=12,
+    msg_off="You feel your power over the dead return.",
 )
 def spell_animate_skeleton(ctx: api.SpellCtx) -> None:
     """KBK necro.c spell_animate_skeleton 1252-1398: a skeleton (KBK's item

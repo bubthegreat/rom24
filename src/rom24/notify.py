@@ -5,6 +5,7 @@ no thread starts. When on, reports are queued and posted by a daemon thread, so
 the game loop never waits on the network. Repeats of the same failure inside
 DEDUP_WINDOW are counted instead of posted.
 """
+
 from __future__ import annotations
 
 import importlib.metadata
@@ -48,6 +49,7 @@ if TYPE_CHECKING:
         clock: Callable[[], float]
         start_thread: bool
 
+
 logger = logging.getLogger(__name__)
 
 WEBHOOK_ENV = "PYROM_DISCORD_WEBHOOK"
@@ -67,6 +69,7 @@ LIFECYCLE = {
     "shutdown": ("⚪", "shutting down"),
     "crash_recovered": ("🟠", "recovered from an unclean exit"),
 }
+
 
 def _pack_dirs() -> tuple[str, ...]:
     """The folders of packs, PACKS_DIR then EXTRA_PACKS_DIRS, each ending in
@@ -112,7 +115,7 @@ def _file_name(filename: str) -> str:
     path = os.path.abspath(filename)
     for packs in _pack_dirs():
         if path.startswith(packs):
-            return path[len(packs):]
+            return path[len(packs) :]
     return os.path.basename(filename)
 
 
@@ -148,6 +151,7 @@ def _clip(text: object, limit: int) -> str:
 class Notifier:
     """Sends reports to a Discord webhook. Reports are queued and posted by a daemon thread, the same
     failure is not posted twice within DEDUP_WINDOW, and a full queue drops reports and counts them."""
+
     webhook: str
     env: str
     version: str
@@ -208,8 +212,13 @@ class Notifier:
         # Format first: if it raises (e.g. a broken __str__), the fingerprint
         # must not be marked as seen, or it would stay silent for DEDUP_WINDOW.
         content = self.format_exception(
-            exc, repeats=repeats, ch=ch, cmd=cmd, room=room,
-            subsystem=subsystem, entity=entity,
+            exc,
+            repeats=repeats,
+            ch=ch,
+            cmd=cmd,
+            room=room,
+            subsystem=subsystem,
+            entity=entity,
         )
         self._seen[fp] = [now, 0]
         self._enqueue(content)
@@ -247,9 +256,7 @@ class Notifier:
             ("subsystem", subsystem),
             ("entity", entity),
         ]
-        meta = " · ".join(
-            "%s=%s" % (key, _clip(value, 120)) for key, value in fields if value not in (None, "")
-        )
+        meta = " · ".join("%s=%s" % (key, _clip(value, 120)) for key, value in fields if value not in (None, ""))
         # Player text and exception messages may contain ``` - neutralize it so
         # the only code fence in the message is ours.
         title, meta = _defence(title), _defence(meta)
@@ -257,7 +264,7 @@ class Notifier:
         tb = _defence(tb.rstrip("\n"))
         budget = DISCORD_LIMIT - HEADROOM - len(title) - len(meta) - len(FENCE_OPEN) - len(FENCE_CLOSE) - 2
         if len(tb) > budget:
-            tb = "…" + tb[-(budget - 1):]
+            tb = "…" + tb[-(budget - 1) :]
         return "%s\n%s\n%s%s%s" % (title, meta, FENCE_OPEN, tb, FENCE_CLOSE)
 
     def _enqueue(self, content: str) -> None:

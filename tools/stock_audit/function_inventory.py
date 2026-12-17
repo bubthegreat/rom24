@@ -220,9 +220,7 @@ def _channel(node: ast.AST) -> str | None:
     return str(call.args[0].value)
 
 
-def _collect_defs(
-    node: ast.AST, rel: str, exclude_classes: Collection[str], excluded: bool, index: Index
-) -> None:
+def _collect_defs(node: ast.AST, rel: str, exclude_classes: Collection[str], excluded: bool, index: Index) -> None:
     for child in ast.iter_child_nodes(node):
         if isinstance(child, ast.If) and _is_type_checking(child.test):
             # A def under `if TYPE_CHECKING:` is a stub for the type checker
@@ -239,7 +237,9 @@ def _collect_defs(
         else:
             channel = _channel(child)
             if channel:
-                index.setdefault("do_" + channel, []).append((rel, cast("ast.Expr", child).lineno))  # Expr: _channel gave a name
+                index.setdefault("do_" + channel, []).append(
+                    (rel, cast("ast.Expr", child).lineno)
+                )  # Expr: _channel gave a name
             _collect_defs(child, rel, exclude_classes, excluded, index)
 
 
@@ -347,9 +347,7 @@ def classify_and_resolve(name: str, stock_maps: StockMaps, ast_index: Index, por
 # --- Output -----------------------------------------------------------------
 
 
-def all_rows(
-    stock_maps: StockMaps, ast_index: Index, port: Port, only_module: str | None = None
-) -> list[Row]:
+def all_rows(stock_maps: StockMaps, ast_index: Index, port: Port, only_module: str | None = None) -> list[Row]:
     """One row for each stock function: file, line, name, port place and kind. `only_module` limits it to one file."""
     rows: list[Row] = []
     for fname in stock_files():

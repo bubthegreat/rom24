@@ -58,10 +58,7 @@ def do_zap(ctx: api.CommandCtx) -> None:
         else:
             handler_game.act("$n zaps $P with $p.", ch, wand, obj, merc.TO_ROOM)
             handler_game.act("You zap $P with $p.", ch, wand, obj, merc.TO_CHAR)
-        if (
-            ch.level < wand.level
-            or game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("wands") * 4, 5)
-        ):
+        if ch.level < wand.level or game_utils.number_percent() >= 20 + game_utils.c_div(ch.get_skill("wands") * 4, 5):
             handler_game.act(
                 "Your efforts with $p produce only smoke and sparks.",
                 ch,
@@ -79,17 +76,15 @@ def do_zap(ctx: api.CommandCtx) -> None:
             if ch.is_pc:
                 cast("Pc", ch).check_improve("wands", False, 2)  # Pc: is_pc above (see Living.is_npc)
         else:
-            handler_magic.obj_cast_spell(cast("str", wand.value[3]), cast("int", wand.value[0]), ch, victim, obj)  # a wand (item type tested above): value[3] is its spell's name, value[0] its level, a number
+            handler_magic.obj_cast_spell(
+                cast("str", wand.value[3]), cast("int", wand.value[0]), ch, victim, obj
+            )  # a wand (item type tested above): value[3] is its spell's name, value[0] its level, a number
             if ch.is_pc:
                 cast("Pc", ch).check_improve("wands", True, 2)  # Pc: is_pc above (see Living.is_npc)
     wand.value[2] -= 1  # ty: ignore[unsupported-operator] a wand (item type tested above): value[2] is its charges, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
     if cast("int", wand.value[2]) <= 0:  # a wand (item type tested above): value[2] is its charges, a number
-        handler_game.act(
-            "$n's $p explodes into fragments.", ch, wand, None, merc.TO_ROOM
-        )
-        handler_game.act(
-            "Your $p explodes into fragments.", ch, wand, None, merc.TO_CHAR
-        )
+        handler_game.act("$n's $p explodes into fragments.", ch, wand, None, merc.TO_ROOM)
+        handler_game.act("Your $p explodes into fragments.", ch, wand, None, merc.TO_CHAR)
         wand.extract()
 
 

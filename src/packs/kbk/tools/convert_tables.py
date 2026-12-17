@@ -251,6 +251,7 @@ def initializer(text: str, name: str, defines: Defines) -> list[Value]:
 @dataclasses.dataclass
 class Kbk:
     """What was read of KBK's C source: its defines and the raw rows of each table."""
+
     defines: Defines
     races: list[list[Value]]  # race_table, to its NULL row
     pc_races: list[list[Value]]  # pc_race_table, its "null race" row 0 too
@@ -287,7 +288,10 @@ def read_kbk(folder: str) -> Kbk:
         races=races,
         pc_races=_rows(initializer(const_c, "pc_race_table", defines)),
         classes=_rows(initializer(const_c, "class_table", defines)),
-        titles=[[_list(level) for level in _list(one)] for one in initializer(_read(folder, "titles.c"), "title_table", defines)],
+        titles=[
+            [_list(level) for level in _list(one)]
+            for one in initializer(_read(folder, "titles.c"), "title_table", defines)
+        ],
         skills=_rows(initializer(const_c, "skill_table", defines)),
         groups=_rows(initializer(const_c, "group_table", defines)),
         poses=[_list(row) for row in poses],
@@ -332,12 +336,32 @@ _SKILL_KINDS = "NONE SPELL COMMUNE POWER BOTH"
 # classes stays at 20 in all.
 _NO_PRIME = -1
 _PRIME = {
-    "warrior": 0, "paladin": 0, "anti-paladin": 0, "ranger": 0, "thief": 3, "druid": 3, "assassin": 3, "zealot": 2,
-    "channeler": 1, "necromancer": 1, "elementalist": 1,
+    "warrior": 0,
+    "paladin": 0,
+    "anti-paladin": 0,
+    "ranger": 0,
+    "thief": 3,
+    "druid": 3,
+    "assassin": 3,
+    "zealot": 2,
+    "channeler": 1,
+    "necromancer": 1,
+    "elementalist": 1,
 }
-_RACE_FLAGS: list[tuple[str, type[F.ActFlag] | type[F.AffectFlag] | type[F.OffFlag] | type[F.ImmFlag] | type[F.FormFlag] | type[F.PartFlag]]] = [
-    ("act", F.ActFlag), ("aff", F.AffectFlag), ("off", F.OffFlag), ("imm", F.ImmFlag), ("res", F.ImmFlag),
-    ("vuln", F.ImmFlag), ("form", F.FormFlag), ("parts", F.PartFlag),
+_RACE_FLAGS: list[
+    tuple[
+        str,
+        type[F.ActFlag] | type[F.AffectFlag] | type[F.OffFlag] | type[F.ImmFlag] | type[F.FormFlag] | type[F.PartFlag],
+    ]
+] = [
+    ("act", F.ActFlag),
+    ("aff", F.AffectFlag),
+    ("off", F.OffFlag),
+    ("imm", F.ImmFlag),
+    ("res", F.ImmFlag),
+    ("vuln", F.ImmFlag),
+    ("form", F.FormFlag),
+    ("parts", F.PartFlag),
 ]
 
 type Row = dict[str, object]
@@ -405,7 +429,10 @@ def races(kbk: Kbk) -> dict[str, Row]:
         raise CError("pc_race_table has races that race_table has not: %s" % ", ".join(pc))
     # KBK's race 0, "null", with no flags (a mob of The Wild Woods has it).
     # Last, so that no lookup by a word's start finds it before a real race.
-    table["null"] = {"name": "null", **{field: F.Names(family).write(_flags(family, 0)) for field, family in _RACE_FLAGS}}
+    table["null"] = {
+        "name": "null",
+        **{field: F.Names(family).write(_flags(family, 0)) for field, family in _RACE_FLAGS},
+    }
     return table
 
 
@@ -414,11 +441,29 @@ def guilds(kbk: Kbk, skills_of_code: dict[str, list[list[int]]]) -> dict[str, Ro
     levels of the spells that code registers (``skills_of_code``)."""
     table: dict[str, Row] = {}
     for number, row in enumerate(kbk.classes):
-        (name, who, align, xpadd, weapon, rooms, adept, thac0_00, thac0_32, hp_min, hp_max, mana, _base, default, ctype) = row
+        (
+            name,
+            who,
+            align,
+            xpadd,
+            weapon,
+            rooms,
+            adept,
+            thac0_00,
+            thac0_32,
+            hp_min,
+            hp_max,
+            mana,
+            _base,
+            default,
+            ctype,
+        ) = row
         name, kind = _str(name), kbk.defines.named("CLASS_", _CLASS_KINDS)[_int(ctype)]
         # Pose row by row, from the column of this class. Past the fourth class
         # KBK's table has nothing, and its act() then shows nothing.
-        poses = [[_str(pose[2 * number]), _str(pose[2 * number + 1])] for pose in kbk.poses if 2 * number + 1 < len(pose)]
+        poses = [
+            [_str(pose[2 * number]), _str(pose[2 * number + 1])] for pose in kbk.poses if 2 * number + 1 < len(pose)
+        ]
         table[name] = {
             "name": name,
             "who_name": _str(who),
@@ -448,6 +493,7 @@ def guilds(kbk: Kbk, skills_of_code: dict[str, list[list[int]]]) -> dict[str, Ro
 @dataclasses.dataclass
 class Skills:
     """The converted skills: the engine rows, their order, what a registered code gives each class, and KBK's own row."""
+
     table: dict[str, Row]  # skill_table.json
     order: list[str]  # skill_order.json
     of_code: dict[str, list[list[int]]]  # a name code registers: [level, rating] of each class
@@ -527,6 +573,7 @@ def groups(kbk: Kbk) -> dict[str, Row]:
 @dataclasses.dataclass
 class Tables:
     """The converted tables: the files of the pack to what each holds, and the hometown count."""
+
     files: dict[str, object]  # each file of the pack to what it holds
     hometowns: int  # KBK's; the engine has no hometowns
 
@@ -563,8 +610,12 @@ def count_source(folder: str) -> dict[str, int]:
     const_c, titles_c = _read(folder, "const.c"), _read(folder, "titles.c")
     return {
         "races": len(re.findall(r"\{\s*\"[^\"]+\",\s*(TRUE|FALSE)", body(const_c, "race_table"))),
-        "pc races": len(re.findall(r"\{\s*\"[^\"]+\",\s*\"[^\"]*\",\s*ALIGN_", body(const_c, "pc_race_table"))),  # "null race" has 0, no ALIGN_
-        "classes": len(re.findall(r"\{\s*//\s*\d+", const_c[const_c.find("class_table[MAX_CLASS]") :].split("\n};")[0])),
+        "pc races": len(
+            re.findall(r"\{\s*\"[^\"]+\",\s*\"[^\"]*\",\s*ALIGN_", body(const_c, "pc_race_table"))
+        ),  # "null race" has 0, no ALIGN_
+        "classes": len(
+            re.findall(r"\{\s*//\s*\d+", const_c[const_c.find("class_table[MAX_CLASS]") :].split("\n};")[0])
+        ),
         "titles": len(re.findall(r"\{\s*\"[^\"]*\",\s*\"[^\"]*\",?\s*\}", body(titles_c, "title_table"))),
         "skills": len(set(re.findall(r"\{\s*\"([^\"]+)\",\s*\{", body(const_c, "skill_table")))),
         "groups": len(re.findall(r"\{\s*\"[^\"]+\",\s*\{", body(const_c, "group_table"))),

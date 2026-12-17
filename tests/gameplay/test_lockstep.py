@@ -15,6 +15,7 @@ is the contract the port must match:
 - rngseed <n> and rngstat: level 60, POS_DEAD, LOG_NORMAL, shown.
   rngseed prints nothing; rngstat prints "RNG calls: <count>\\n\\r".
 """
+
 import contextlib
 import logging
 import os
@@ -102,13 +103,9 @@ def _loop(monkeypatch, env):
     monkeypatch.setattr(comm.db, "boot_db", lambda: events.append(("boot", merc.current_time)))
     monkeypatch.setattr(comm.instance, "save", lambda: None)
     monkeypatch.setattr(comm.lifecycle, "on_boot", lambda *a, **k: None)
-    monkeypatch.setattr(
-        comm.lifecycle, "on_shutdown", lambda *a, **k: events.append(("shutdown", a[1]))
-    )
+    monkeypatch.setattr(comm.lifecycle, "on_shutdown", lambda *a, **k: events.append(("shutdown", a[1])))
     monkeypatch.setattr(comm, "tick_clock", _recording(comm.tick_clock, events, "tick"))
-    monkeypatch.setattr(
-        comm, "game_pulse", lambda out_set=None: events.append(("pass", merc.current_time))
-    )
+    monkeypatch.setattr(comm, "game_pulse", lambda out_set=None: events.append(("pass", merc.current_time)))
     monkeypatch.setattr(update, "previous_pulse", -1)
     server = SimpleNamespace(port=4000, timeout=0.05)
 
@@ -223,9 +220,7 @@ def test_virtual_clock_runs_in_real_time_without_lockstep(booted_world, monkeypa
     assert ("boot", EPOCH) in events
 
 
-def test_without_the_harness_switch_the_loop_is_real_time_and_the_clock_is_real(
-    booted_world, monkeypatch
-):
+def test_without_the_harness_switch_the_loop_is_real_time_and_the_clock_is_real(booted_world, monkeypatch):
     """PYROM_EPOCH and PYROM_LOCKSTEP_PORT do nothing without
     PYROM_HARNESS=1: no listener, passes by the wall clock, and
     current_time from time.time()."""
@@ -355,9 +350,7 @@ def test_rngseed_seeds_like_srandom_of_atoi(booted_world, discord, monkeypatch):
         _gone(imp)
 
 
-def test_harness_commands_log_and_snoop_like_normal_commands(
-    booted_world, discord, monkeypatch, caplog
-):
+def test_harness_commands_log_and_snoop_like_normal_commands(booted_world, discord, monkeypatch, caplog):
     """README "Harness commands": they are LOG_NORMAL, so under log all
     the line is logged ("Log <name>: rngstat") and a snooper gets
     "% rngstat"."""
@@ -393,9 +386,7 @@ def test_the_port_reads_its_game_port_from_the_environment(tmp_path):
         env.pop("PYROM_PORT", None)
         if value is not None:
             env["PYROM_PORT"] = value
-        out = subprocess.run(
-            [sys.executable, "-c", code], env=env, check=True, capture_output=True, text=True
-        )
+        out = subprocess.run([sys.executable, "-c", code], env=env, check=True, capture_output=True, text=True)
         return out.stdout.strip()
 
     assert port("4123") == "4123"
@@ -578,9 +569,7 @@ def test_a_socket_full_at_the_poll_keeps_its_output_until_the_next_pass(lockstep
     assert discord.drain() == []
 
 
-def test_a_snooper_walked_after_its_victim_gets_the_snoop_in_the_same_pass(
-    lockstep, discord
-):
+def test_a_snooper_walked_after_its_victim_gets_the_snoop_in_the_same_pass(lockstep, discord):
     """The output pass decides who is due as it walks (comm.c 789-791):
     the victim's process_output gives its snooper the snoop text, and the
     snooper, walked later, sends it in the same pass, as its socket was
@@ -674,9 +663,7 @@ def _fill(sock):
         pass
 
 
-def test_real_time_keeps_a_client_whose_socket_the_poll_left_full(
-    lockstep, discord, monkeypatch
-):
+def test_real_time_keeps_a_client_whose_socket_the_poll_left_full(lockstep, discord, monkeypatch):
     """One real-time comm.game_loop iteration (no harness). miniboa's poll
     writes waiting output itself (poll_sends on), after its select. A
     snapshot of writable sockets taken before those writes is stale, so

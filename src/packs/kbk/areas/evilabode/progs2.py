@@ -32,7 +32,11 @@ def invoke_prog_deathwalk_statue(ctx: Ctx) -> None:
         return
     ch.affect_add(
         handler.init_affect(
-            "sanctuary", 51, 8, bitvector=api.AffectFlag.SANCTUARY, aftype=state.AFT_COMMUNE,
+            "sanctuary",
+            51,
+            8,
+            bitvector=api.AffectFlag.SANCTUARY,
+            aftype=state.AFT_COMMUNE,
             msg="reduces damage taken by %d%%" % DAM_REDUX_SANC,
         )
     )

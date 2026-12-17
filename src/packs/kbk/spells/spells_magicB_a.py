@@ -161,10 +161,14 @@ def spell_atrophy(ctx: api.SpellCtx) -> None:
         ch.send("Spell failed.\n")
         return
     victim.affect_add(
-        handler.init_affect(sn, level, 2, location=state.APPLY_REGENERATION, modifier=-10, aftype=state.spell_aftype(ch))
+        handler.init_affect(
+            sn, level, 2, location=state.APPLY_REGENERATION, modifier=-10, aftype=state.spell_aftype(ch)
+        )
     )
     victim.send("You feel an intense pain as your body begins to waste away.\n")
-    handler_game.act("$n looks very sick as $s body starts wasting away before your eyes!", victim, None, None, merc.TO_ROOM)
+    handler_game.act(
+        "$n looks very sick as $s body starts wasting away before your eyes!", victim, None, None, merc.TO_ROOM
+    )
 
 
 @api.spell(
@@ -252,7 +256,9 @@ def spell_power_word_fear(ctx: api.SpellCtx) -> None:
         ch.send("They are already affected by a word of power.\n")
         victim.send("You feel a shiver pass through you but it has no further affect.\n")
         return
-    if (victim.is_npc() and state.mob_vnum(victim) in FEARLESS) or handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
+    if (victim.is_npc() and state.mob_vnum(victim) in FEARLESS) or handler_magic.saves_spell(
+        level, victim, merc.DAM_OTHER
+    ):
         handler_game.act("$n shivers momentarily but it passes.", victim, None, None, merc.TO_ROOM)
         victim.send("You feel a brief terror, but it passes.\n")
         return
@@ -280,7 +286,9 @@ def spell_power_word_fear(ctx: api.SpellCtx) -> None:
         (merc.APPLY_DAMROLL, 2, span),
     ):
         modifier = -game_utils.number_range(low, high)
-        victim.affect_add(handler.init_affect(sn, level, duration, location=location, modifier=modifier, aftype=state.AFT_SPELL))
+        victim.affect_add(
+            handler.init_affect(sn, level, duration, location=location, modifier=modifier, aftype=state.AFT_SPELL)
+        )
     for _ in range(3):
         if victim.position == merc.POS_FIGHTING:
             victim.do_flee("")
@@ -329,7 +337,9 @@ def spell_regeneration(ctx: api.SpellCtx) -> None:
         return
     if victim.is_affected(sn):
         ch.send(
-            "You are already healing at an improved rate.\n" if victim is ch else "They are already healing at an improved rate.\n"
+            "You are already healing at an improved rate.\n"
+            if victim is ch
+            else "They are already healing at an improved rate.\n"
         )
         return
     if state.skill(ch, "greater regeneration") < 5:
@@ -338,7 +348,9 @@ def spell_regeneration(ctx: api.SpellCtx) -> None:
         ch.send("Your deity enhances the potency of the regeneration!\n")
         modifier = 35
     victim.affect_add(
-        handler.init_affect(sn, level, level // 5, location=state.APPLY_REGENERATION, modifier=modifier, aftype=state.AFT_COMMUNE)
+        handler.init_affect(
+            sn, level, level // 5, location=state.APPLY_REGENERATION, modifier=modifier, aftype=state.AFT_COMMUNE
+        )
     )
     victim.send("You feel your body warm with an inner health.\n")
     if victim is not ch:
@@ -420,7 +432,9 @@ def spell_channel(ctx: api.SpellCtx) -> None:
     perm_mana = cast("Pc", ch).perm_mana  # Pc: not is_npc() above
     ch.hit = int(ch.hit + perm_mana * 0.4)
     ch.affect_add(
-        handler.init_affect(sn, level, 24, location=merc.APPLY_HIT, modifier=int(perm_mana * 0.4), aftype=state.AFT_POWER)
+        handler.init_affect(
+            sn, level, 24, location=merc.APPLY_HIT, modifier=int(perm_mana * 0.4), aftype=state.AFT_POWER
+        )
     )
     ch.send("You feel your health improve as you control your body with your mind.\n")
 
@@ -480,7 +494,11 @@ def spell_safety(ctx: api.SpellCtx) -> None:
     for gch in present:
         if gch.is_npc() or not ch.is_same_group(gch):
             continue
-        if room.room_flags & RoomFlag.NO_RECALL or gch.is_affected(AffectFlag.CURSE) or (cabal and state.char(ch).cabal != cabal):
+        if (
+            room.room_flags & RoomFlag.NO_RECALL
+            or gch.is_affected(AffectFlag.CURSE)
+            or (cabal and state.char(ch).cabal != cabal)
+        ):
             gch.send("Spell failed.\n")
         else:
             handler_game.act("$n suddenly vanishes!", gch, None, None, merc.TO_ROOM)
@@ -508,7 +526,9 @@ def _cabal_armor(ctx: api.SpellCtx, vnum: int, timer: int, aftype: int, mods: tu
     plate.timer = timer
     for location, modifier in mods:
         plate.affect_add(
-            handler.init_affect(ctx.sn, ctx.level, -1, location=location, modifier=modifier, where=merc.TO_OBJECT, aftype=aftype)
+            handler.init_affect(
+                ctx.sn, ctx.level, -1, location=location, modifier=modifier, where=merc.TO_OBJECT, aftype=aftype
+            )
         )
     return plate
 
@@ -743,4 +763,6 @@ def spell_prevent_healing(ctx: api.SpellCtx) -> None:
         return
     victim.send("You feel your body losing it's ability to heal.\n")
     handler_game.act("$n looks very sick.", victim, None, None, merc.TO_ROOM)
-    victim.affect_add(handler.init_affect("prevent healing", level, level // 6, aftype=state.AFT_SPELL, msg="prevents healing"))
+    victim.affect_add(
+        handler.init_affect("prevent healing", level, level // 6, aftype=state.AFT_SPELL, msg="prevents healing")
+    )

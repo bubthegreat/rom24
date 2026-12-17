@@ -119,7 +119,9 @@ def a_mob_died(victim: Living, killer: Living) -> None:
     state = api.pack_module("kbk/lib/state.py")
     if not victim.is_npc():
         return
-    ghosts = victim.packs["kbk"].ghosts if killer is victim else state.is_permanent_ghost(handler_ch.answers_for(killer))  # ty: ignore[missing-attribute] a mob has its sections
+    ghosts = (
+        victim.packs["kbk"].ghosts if killer is victim else state.is_permanent_ghost(handler_ch.answers_for(killer))  # ty: ignore[missing-attribute] a mob has its sections
+    )
     if ghosts:
         if victim.gold > 0:  # as the corpse would hold it (fight.make_corpse)
             victim.put(object_creator.create_money(victim.gold, victim.silver))
@@ -214,7 +216,9 @@ def real_copies(vnum: int) -> int:
     return here + sum(
         things[vnum]
         for name, things in _away(settings.PLAYER_DIR).items()
-        if things[vnum] and name not in playing and os.path.isdir(os.path.join(settings.PLAYER_DIR, name[0].lower(), name))
+        if things[vnum]
+        and name not in playing
+        and os.path.isdir(os.path.join(settings.PLAYER_DIR, name[0].lower(), name))
     )
 
 

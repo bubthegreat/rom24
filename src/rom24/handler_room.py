@@ -10,7 +10,6 @@ from rom24 import environment, game_utils, handler_game, hooks, instance, invent
 from rom24.flags import ActFlag, AffectFlag, ExitFlag, RoomFlag
 
 if TYPE_CHECKING:
-
     from rom24.handler_item import Items
     from rom24.living import Living
     from rom24.world_classes import Exit, ExtraDescrData
@@ -25,6 +24,7 @@ class Room(
     type_bypass.ObjectType,
 ):
     """A room, either a template or a live copy. It holds exits, text, flags, rates, owner, clan and affects."""
+
     template_count = 0
     instance_count = 0
     vnum: int
@@ -111,10 +111,7 @@ class Room(
             self.inventory.insert(0, instance_object.instance_id)  # ty: ignore[invalid-argument-type] an object or character put in a room is registered, with an id; a None id would be listed, as before
             instance_object._room_vnum = self.vnum
         else:
-            raise ValueError(
-                "Instance already present in room inventory %d"
-                % instance_object.instance_id
-            )
+            raise ValueError("Instance already present in room inventory %d" % instance_object.instance_id)
         if instance_object.is_living:
             # Only a Living sets is_living.
             if not cast("Living", instance_object).is_npc():
@@ -153,10 +150,7 @@ class Room(
             self.inventory.remove(instance_object.instance_id)
             instance_object._room_vnum = None
         else:
-            raise KeyError(
-                "Instance is not in room inventory, trying to be removed %d"
-                % instance_object.instance_id
-            )
+            raise KeyError("Instance is not in room inventory, trying to be removed %d" % instance_object.instance_id)
         if instance_object.is_living:
             # Only a Living sets is_living.
             if not cast("Living", instance_object).is_npc():
@@ -174,10 +168,7 @@ class Room(
                 if person.on == instance_object.instance_id:
                     person.on = None
         else:
-            raise TypeError(
-                "Unknown instance type trying to be removed from Room %r"
-                % type(instance_object)
-            )
+            raise TypeError("Unknown instance type trying to be removed from Room %r" % type(instance_object))
         if instance_object.on:
             instance_object.on = None
         instance_object.environment = None
@@ -313,15 +304,9 @@ class Room(
             return False
         if room_instance.room_flags & RoomFlag.DARK:
             return True
-        if (
-            room_instance.sector_type == merc.SECT_INSIDE
-            or room_instance.sector_type == merc.SECT_CITY
-        ):
+        if room_instance.sector_type == merc.SECT_INSIDE or room_instance.sector_type == merc.SECT_CITY:
             return False
-        if (
-            handler_game.weather_info.sunlight == merc.SUN_SET
-            or handler_game.weather_info.sunlight == merc.SUN_DARK
-        ):
+        if handler_game.weather_info.sunlight == merc.SUN_SET or handler_game.weather_info.sunlight == merc.SUN_DARK:
             return True
         return False
 
@@ -336,15 +321,9 @@ class Room(
         if room_instance.owner:
             return True
         count = len(room_instance.people)
-        if (
-            room_instance.room_flags & RoomFlag.PRIVATE
-            and count >= 2
-        ):
+        if room_instance.room_flags & RoomFlag.PRIVATE and count >= 2:
             return True
-        if (
-            room_instance.room_flags & RoomFlag.SOLITARY
-            and count >= 1
-        ):
+        if room_instance.room_flags & RoomFlag.SOLITARY and count >= 1:
             return True
         if room_instance.room_flags & RoomFlag.IMP_ONLY:
             return True
@@ -400,11 +379,7 @@ def get_random_room(ch: Living) -> Room:
             and not room.room_flags & RoomFlag.PRIVATE
             and not room.room_flags & RoomFlag.SOLITARY
             and not room.room_flags & RoomFlag.SAFE
-            and (
-                ch.is_npc()
-                or ch.act & ActFlag.AGGRESSIVE
-                or not room.room_flags & RoomFlag.LAW
-            )
+            and (ch.is_npc() or ch.act & ActFlag.AGGRESSIVE or not room.room_flags & RoomFlag.LAW)
         ):
             break
     return room
@@ -431,12 +406,7 @@ def find_door(ch: Living, arg: str) -> int:
         # is_name(arg, pexit->keyword), a prefix of a keyword word.
         for door in range(0, 6):
             pexit = ch.in_room.exit[door]  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError, as before: stock find_door (act_move.c 302) dereferences the NULL in_room
-            if (
-                pexit
-                and pexit.exit_info & ExitFlag.ISDOOR
-                and pexit.keyword
-                and game_utils.is_name(arg, pexit.keyword)
-            ):
+            if pexit and pexit.exit_info & ExitFlag.ISDOOR and pexit.keyword and game_utils.is_name(arg, pexit.keyword):
                 return door
         handler_game.act("I see no $T here.", ch, None, arg, merc.TO_CHAR)
         return -1

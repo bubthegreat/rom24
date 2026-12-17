@@ -155,11 +155,7 @@ def test_gain_uses_the_first_trainer_in_the_room(booted_world, discord):
     used the last trainer."""
     pc = make_pc(name="Sgfirstgain", guild="warrior", room_vnum=merc.ROOM_VNUM_LIMBO)
     room = pc.in_room
-    assert not [
-        i for i in room.people
-        if instance.characters[i].is_npc()
-        and instance.characters[i].act & ActFlag.GAIN
-    ]
+    assert not [i for i in room.people if instance.characters[i].is_npc() and instance.characters[i].act & ActFlag.GAIN]
     # char_to_room prepends: the hidden trainer arrives last, so it is the
     # first one in the people list.
     seen = spawn_mob(3020, room)
@@ -167,11 +163,7 @@ def test_gain_uses_the_first_trainer_in_the_room(booted_world, discord):
     hidden = spawn_mob(3020, room)
     hidden.act |= ActFlag.GAIN
     hidden.affected_by |= AffectFlag.INVISIBLE
-    trainers = [
-        i for i in room.people
-        if instance.characters[i].is_npc()
-        and instance.characters[i].act & ActFlag.GAIN
-    ]
+    trainers = [i for i in room.people if instance.characters[i].is_npc() and instance.characters[i].act & ActFlag.GAIN]
     assert trainers == [hidden.instance_id, seen.instance_id]
 
     assert run(pc, "gain list") == "You can't do that here.\n"

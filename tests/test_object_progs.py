@@ -1,4 +1,5 @@
 """Objects have progs (rom24.prog_triggers), and some stop what would happen."""
+
 import pytest
 from helpers import _room, corpse_in_room, make_pc, run, spawn_item, spawn_mob
 
@@ -138,7 +139,9 @@ def test_a_prog_may_kill_the_mob_that_gets(ch, monkeypatch):
     mob = spawn_mob(CITYGUARD, ch.in_room)
     items = [spawn_item(vnum, ch.in_room) for vnum in (CLUB, SWORD)]
     for vnum in (CLUB, SWORD):
-        monkeypatch.setitem(prog_triggers.PROGS.table, ("object get", vnum), [(None, lambda ctx: ctx.actor.extract(True))])
+        monkeypatch.setitem(
+            prog_triggers.PROGS.table, ("object get", vnum), [(None, lambda ctx: ctx.actor.extract(True))]
+        )
     mob.do_get("all")
     assert mob.instance_id not in instance.characters
     assert sum(item.in_room is ch.in_room for item in items) == 1  # the other went with the mob
@@ -152,7 +155,9 @@ def test_a_prog_may_move_the_one_who_gets_or_sacrifices(ch, monkeypatch):
         _room(merc.ROOM_VNUM_TEMPLE).put(ctx.actor)
 
     first, second = spawn_item(CLUB, ch.in_room), spawn_item(SWORD, ch.in_room)
-    lies = [instance.items[number].vnum for number in ch.in_room.items if number in (first.instance_id, second.instance_id)]
+    lies = [
+        instance.items[number].vnum for number in ch.in_room.items if number in (first.instance_id, second.instance_id)
+    ]
     here = ch.in_room
     monkeypatch.setitem(prog_triggers.PROGS.table, ("object get", lies[0]), [(None, away)])
     run(ch, "get all")
@@ -161,7 +166,9 @@ def test_a_prog_may_move_the_one_who_gets_or_sacrifices(ch, monkeypatch):
     ch.get(second)
     ch.in_room.put(second)
     monkeypatch.setitem(
-        prog_triggers.PROGS.table, ("object sacrifice", SWORD), [(None, lambda ctx: (ctx.actor.in_room.get(ctx.actor), here.put(ctx.actor))[:0])]
+        prog_triggers.PROGS.table,
+        ("object sacrifice", SWORD),
+        [(None, lambda ctx: (ctx.actor.in_room.get(ctx.actor), here.put(ctx.actor))[:0])],
     )
     run(ch, "sacrifice sword")
     assert second.instance_id not in instance.items and ch.in_room is here
@@ -196,7 +203,9 @@ def test_a_race_shrugs_off_poison_plague_and_blindness(ch, monkeypatch):
         for race, hurt in ((undead, False), (elf, True)):
             monkeypatch.setitem(const.race_table, "elf", race)
             victim.hit = victim.max_hit = 500
-            victim.affect_add(handler_game.AFFECT_DATA(type=skill, level=40, duration=9, location=merc.APPLY_NONE, bitvector=flag))
+            victim.affect_add(
+                handler_game.AFFECT_DATA(type=skill, level=40, duration=9, location=merc.APPLY_NONE, bitvector=flag)
+            )
             del victim.captured[:]
             with monkeypatch.context() as only:
                 only.setattr(instance, "characters", {victim.instance_id: victim})

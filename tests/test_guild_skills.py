@@ -1,4 +1,5 @@
 """What a class can learn: the skills' rows, or what the class itself says."""
+
 import json
 import os
 
@@ -38,11 +39,27 @@ def test_such_a_class_can_use_every_command_about_skills(booted_world, monkeypat
     from helpers import make_pc, run
 
     row = const.guild_table["mage"].model_dump(mode="json")
-    monkeypatch.setitem(const.guild_table, "zznew", const.Guild.model_validate({**row, "name": "zznew", "skills": {"armor": [1, 1]}}))
+    monkeypatch.setitem(
+        const.guild_table, "zznew", const.Guild.model_validate({**row, "name": "zznew", "skills": {"armor": [1, 1]}})
+    )
     ch = make_pc(name="Zznewclass", guild="mage", level=10)
     ch.guild = "zznew"
     ch.learned.update({name: 100 for name in const.skill_table})
-    for line in ("skills all", "spells all", "practice", "practice fireball", "groups all", "gain list", "score", "bash", "kick", "berserk", "dirt", "trip", "rescue"):
+    for line in (
+        "skills all",
+        "spells all",
+        "practice",
+        "practice fireball",
+        "groups all",
+        "gain list",
+        "score",
+        "bash",
+        "kick",
+        "berserk",
+        "dirt",
+        "trip",
+        "rescue",
+    ):
         run(ch, line)
     assert "armor" in run(ch, "spells") and "fireball" not in run(ch, "spells")
     ch.mana = 100

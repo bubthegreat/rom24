@@ -43,7 +43,9 @@ def high(monkeypatch):
 
 @pytest.fixture
 def no_save(monkeypatch):
-    monkeypatch.setattr(api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: ch.send("YELL %s\n" % text))
+    monkeypatch.setattr(
+        api.pack_module("kbk/lib/extra_helpers.py"), "myell", lambda ch, text: ch.send("YELL %s\n" % text)
+    )
 
 
 @pytest.fixture
@@ -126,7 +128,11 @@ def test_hacksaw_saws_off_shackles(players, monkeypatch):
 def test_disperse_sends_the_players_away(players, monkeypatch):
     ch, other = players("Cmdisp", level=30), players("Cmdispo", level=30)
     ch.learned["disperse"] = 100
-    target = next(room for room in instance.rooms.values() if room is not ch.in_room and not room.room_flags & api.RoomFlag.NO_RECALL)
+    target = next(
+        room
+        for room in instance.rooms.values()
+        if room is not ch.in_room and not room.room_flags & api.RoomFlag.NO_RECALL
+    )
     monkeypatch.setattr(api.pack_module("kbk/lib/sys_world.py"), "random_room", lambda vch: target)
     low(monkeypatch)
     out = run(ch, "disperse")
@@ -202,7 +208,9 @@ def test_dragonarmor_forges_a_helm(players):
     assert helm.wear_flags == api.WearFlag.HEAD and helm.weight == 15 and helm.timer == 24
     assert helm.value[:4] == [5, 5, 5, 5]
     assert [(paf.location, paf.modifier) for paf in helm.affected] == [
-        (merc.APPLY_AC, -6), (merc.APPLY_DAMROLL, 5), (merc.APPLY_HITROLL, 5)
+        (merc.APPLY_AC, -6),
+        (merc.APPLY_DAMROLL, 5),
+        (merc.APPLY_HITROLL, 5),
     ]
     helm.extract()
 

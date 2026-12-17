@@ -56,9 +56,15 @@ def do_recite(ctx: api.CommandCtx) -> None:
         if ch.is_pc:
             cast("Pc", ch).check_improve("scrolls", False, 2)  # Pc: is_pc above (see Living.is_npc)
     else:
-        handler_magic.obj_cast_spell(cast("str", scroll.value[1]), cast("int", scroll.value[0]), ch, victim, obj)  # a scroll (item type tested above): value[1] is a spell name ("" for none), value[0] its level, a number
-        handler_magic.obj_cast_spell(cast("str", scroll.value[2]), cast("int", scroll.value[0]), ch, victim, obj)  # a scroll (item type tested above): value[2] is a spell name ("" for none), value[0] its level, a number
-        handler_magic.obj_cast_spell(cast("str", scroll.value[3]), cast("int", scroll.value[0]), ch, victim, obj)  # a scroll (item type tested above): value[3] is a spell name ("" for none), value[0] its level, a number
+        handler_magic.obj_cast_spell(
+            cast("str", scroll.value[1]), cast("int", scroll.value[0]), ch, victim, obj
+        )  # a scroll (item type tested above): value[1] is a spell name ("" for none), value[0] its level, a number
+        handler_magic.obj_cast_spell(
+            cast("str", scroll.value[2]), cast("int", scroll.value[0]), ch, victim, obj
+        )  # a scroll (item type tested above): value[2] is a spell name ("" for none), value[0] its level, a number
+        handler_magic.obj_cast_spell(
+            cast("str", scroll.value[3]), cast("int", scroll.value[0]), ch, victim, obj
+        )  # a scroll (item type tested above): value[3] is a spell name ("" for none), value[0] its level, a number
         if ch.is_pc:
             cast("Pc", ch).check_improve("scrolls", True, 2)  # Pc: is_pc above (see Living.is_npc)
     scroll.extract()

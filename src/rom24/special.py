@@ -35,13 +35,16 @@ def spec_troll_member(ch: Npc) -> bool:
         if not vch.is_npc() or ch == vch:
             continue
 
-        if cast("Npc", vch).vnum == merc.MOB_VNUM_PATROLMAN:  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+        if (
+            cast("Npc", vch).vnum == merc.MOB_VNUM_PATROLMAN
+        ):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
             return False
 
         # Stock special.c 145: the INDEX group (vch->pIndexData->group).
         # `mset <mob> group` changes only the mob's own.
         if (
-            instance.npc_templates[cast("Npc", vch).vnum].group == merc.GROUP_VNUM_OGRES  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+            instance.npc_templates[cast("Npc", vch).vnum].group
+            == merc.GROUP_VNUM_OGRES  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
             and ch.level > vch.level - 2
             and not fight.is_safe(ch, vch)
         ):
@@ -91,12 +94,15 @@ def spec_ogre_member(ch: Npc) -> bool:
         if not vch.is_npc() or ch == vch:
             continue
 
-        if cast("Npc", vch).vnum == merc.MOB_VNUM_PATROLMAN:  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+        if (
+            cast("Npc", vch).vnum == merc.MOB_VNUM_PATROLMAN
+        ):  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
             return False
 
         # Stock special.c 204: the INDEX group, as in spec_troll_member.
         if (
-            instance.npc_templates[cast("Npc", vch).vnum].group == merc.GROUP_VNUM_TROLLS  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
+            instance.npc_templates[cast("Npc", vch).vnum].group
+            == merc.GROUP_VNUM_TROLLS  # Npc: the is_npc() test above skipped a player (see Living.is_npc)
             and ch.level > vch.level - 2
             and not fight.is_safe(ch, vch)
         ):
@@ -150,21 +156,17 @@ def spec_patrolman(ch: Npc) -> bool:
                 victim = vch if (vch.level > vch.fighting.level) else vch.fighting
             count += 1
 
-    if victim is None or (victim.is_npc() and cast("Npc", victim).spec_fun == ch.spec_fun):  # Npc: is_npc() on the line (see Living.is_npc)
+    if victim is None or (
+        victim.is_npc() and cast("Npc", victim).spec_fun == ch.spec_fun
+    ):  # Npc: is_npc() on the line (see Living.is_npc)
         return False
     whistle = next(
-        (
-            worn
-            for worn in (ch.get_eq("neck"), ch.get_eq("collar"))
-            if worn and worn.vnum == merc.OBJ_VNUM_WHISTLE
-        ),
+        (worn for worn in (ch.get_eq("neck"), ch.get_eq("collar")) if worn and worn.vnum == merc.OBJ_VNUM_WHISTLE),
         None,
     )
     if whistle:
         handler_game.act("You blow down hard on $p.", ch, whistle, None, merc.TO_CHAR)
-        handler_game.act(
-            "$n blows on $p, ***WHEEEEEEEEEEEET***", ch, whistle, None, merc.TO_ROOM
-        )
+        handler_game.act("$n blows on $p, ***WHEEEEEEEEEEEET***", ch, whistle, None, merc.TO_ROOM)
 
         for vch in instance.characters.values():
             if vch.in_room is None:
@@ -199,11 +201,7 @@ def spec_nasty(ch: Npc) -> bool:
             victim = instance.characters.get(victim_id)
             if victim is None:  # extracted earlier in this loop
                 continue
-            if (
-                not victim.is_npc()
-                and (victim.level > ch.level)
-                and (victim.level < ch.level + 10)
-            ):
+            if not victim.is_npc() and (victim.level > ch.level) and (victim.level < ch.level + 10):
                 ch.do_backstab(victim.name)
                 if ch.position != merc.POS_FIGHTING:
                     ch.do_murder(victim.name)
@@ -240,9 +238,7 @@ def spec_nasty(ch: Npc) -> bool:
             victim,
             merc.TO_CHAR,
         )
-        handler_game.act(
-            "$N's coin purse is ripped apart!", ch, None, victim, merc.TO_NOTVICT
-        )
+        handler_game.act("$N's coin purse is ripped apart!", ch, None, victim, merc.TO_NOTVICT)
         gold = game_utils.c_div(victim.gold, 10)  # steal 10% of his gold */
         victim.gold -= gold
         ch.gold += gold
@@ -279,7 +275,9 @@ def dragon(ch: Npc, spell_name: str) -> bool:
     # Each spec casts a spell by name. A spell's spell_fun is its function:
     # None is spell_null (a skill's), and SPELL_FUN_NULL is only "reserved"
     # (read_tables puts it in place of skill_table.json's "NULL").
-    cast("SpellFun", const.skill_table[spell_name].spell_fun)(spell_name, ch.level, ch, victim, merc.TARGET_CHAR)  # a spell's function (see dragon)
+    cast("SpellFun", const.skill_table[spell_name].spell_fun)(
+        spell_name, ch.level, ch, victim, merc.TARGET_CHAR
+    )  # a spell's function (see dragon)
     return True
 
 
@@ -331,7 +329,9 @@ def spec_breath_gas(ch: Npc) -> bool:
 
     if "gas breath" not in const.skill_table:
         return False
-    cast("SpellFun", const.skill_table["gas breath"].spell_fun)("gas breath", ch.level, ch, None, merc.TARGET_CHAR)  # a spell's function (see dragon)
+    cast("SpellFun", const.skill_table["gas breath"].spell_fun)(
+        "gas breath", ch.level, ch, None, merc.TARGET_CHAR
+    )  # a spell's function (see dragon)
     return True
 
 
@@ -376,41 +376,31 @@ def spec_cast_adept(ch: Npc) -> bool | None:
         )
         return True
     elif num == 2:
-        handler_game.act(
-            "$n utters the words 'judicandus noselacri'.", ch, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n utters the words 'judicandus noselacri'.", ch, None, None, merc.TO_ROOM)
         cast("SpellFun", const.skill_table["cure blindness"].spell_fun)(  # a spell's function (see dragon)
             "cure blindness", ch.level, ch, victim, merc.TARGET_CHAR
         )
         return True
     elif num == 3:
-        handler_game.act(
-            "$n utters the words 'judicandus dies'.", ch, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n utters the words 'judicandus dies'.", ch, None, None, merc.TO_ROOM)
         cast("SpellFun", const.skill_table["cure light"].spell_fun)(  # a spell's function (see dragon)
             "cure light", ch.level, ch, victim, merc.TARGET_CHAR
         )
         return True
     elif num == 4:
-        handler_game.act(
-            "$n utters the words 'judicandus sausabru'.", ch, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n utters the words 'judicandus sausabru'.", ch, None, None, merc.TO_ROOM)
         cast("SpellFun", const.skill_table["cure poison"].spell_fun)(  # a spell's function (see dragon)
             "cure poison", ch.level, ch, victim, merc.TARGET_CHAR
         )
         return True
     elif num == 5:
-        handler_game.act(
-            "$n utters the word 'candusima'.", ch, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n utters the word 'candusima'.", ch, None, None, merc.TO_ROOM)
         cast("SpellFun", const.skill_table["refresh"].spell_fun)(  # a spell's function (see dragon)
             "refresh", ch.level, ch, victim, merc.TARGET_CHAR
         )
         return True
     elif num == 6:
-        handler_game.act(
-            "$n utters the words 'judicandus eugzagz'.", ch, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n utters the words 'judicandus eugzagz'.", ch, None, None, merc.TO_ROOM)
         cast("SpellFun", const.skill_table["cure disease"].spell_fun)(  # a spell's function (see dragon)
             "cure disease", ch.level, ch, victim, merc.TARGET_CHAR
         )
@@ -476,7 +466,9 @@ def spec_cast_cleric(ch: Npc) -> bool:
 
     if spell not in const.skill_table:
         return False
-    cast("SpellFun", const.skill_table[spell].spell_fun)(spell, ch.level, ch, victim, merc.TARGET_CHAR)  # a spell's function (see dragon)
+    cast("SpellFun", const.skill_table[spell].spell_fun)(
+        spell, ch.level, ch, victim, merc.TARGET_CHAR
+    )  # a spell's function (see dragon)
     return True
 
 
@@ -499,7 +491,9 @@ def spec_cast_judge(ch: Npc) -> bool:
     spell = "high explosive"
     if spell not in const.skill_table:
         return False
-    cast("SpellFun", const.skill_table[spell].spell_fun)(spell, ch.level, ch, victim, merc.TARGET_CHAR)  # a spell's function (see dragon)
+    cast("SpellFun", const.skill_table[spell].spell_fun)(
+        spell, ch.level, ch, victim, merc.TARGET_CHAR
+    )  # a spell's function (see dragon)
     return True
 
 
@@ -559,7 +553,9 @@ def spec_cast_mage(ch: Npc) -> bool:
 
     if spell not in const.skill_table:
         return False
-    cast("SpellFun", const.skill_table[spell].spell_fun)(spell, ch.level, ch, victim, merc.TARGET_CHAR)  # a spell's function (see dragon)
+    cast("SpellFun", const.skill_table[spell].spell_fun)(
+        spell, ch.level, ch, victim, merc.TARGET_CHAR
+    )  # a spell's function (see dragon)
     return True
 
 
@@ -575,7 +571,6 @@ def spec_cast_undead(ch: Npc) -> bool:
     # passes the roll. The port never set it, so that raised.
     victim = None
     for vch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a mob in no room raises AttributeError here, as before: stock spec_cast_undead (special.c 682) walks the NULL in_room's people
-
         vch = instance.characters[vch_id]
         # special.c 553, 604, 633, 685: number_bits(2) == 0
         if vch.fighting == ch and game_utils.number_bits(2) == 0:
@@ -622,7 +617,9 @@ def spec_cast_undead(ch: Npc) -> bool:
             break
     if spell not in const.skill_table:
         return False
-    cast("SpellFun", const.skill_table[spell].spell_fun)(spell, ch.level, ch, victim, merc.TARGET_CHAR)  # a spell's function (see dragon)
+    cast("SpellFun", const.skill_table[spell].spell_fun)(
+        spell, ch.level, ch, victim, merc.TARGET_CHAR
+    )  # a spell's function (see dragon)
     return True
 
 
@@ -653,9 +650,7 @@ def spec_executioner(ch: Npc) -> bool:
         return False
 
     ch.comm &= ~CommFlag.NOSHOUT
-    ch.do_yell(
-        "%s is a %s!  PROTECT THE INNOCENT!  MORE BLOOOOD!!!" % (victim.name, crime)
-    )
+    ch.do_yell("%s is a %s!  PROTECT THE INNOCENT!  MORE BLOOOOD!!!" % (victim.name, crime))
     fight.multi_hit(ch, victim, merc.TYPE_UNDEFINED)
     return True
 
@@ -715,9 +710,7 @@ def spec_guard(ch: Npc) -> bool:
         return True
 
     if ech:
-        handler_game.act(
-            "$n screams 'PROTECT THE INNOCENT!!  BANZAI!!", ch, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n screams 'PROTECT THE INNOCENT!!  BANZAI!!", ch, None, None, merc.TO_ROOM)
         fight.multi_hit(ch, ech, merc.TYPE_UNDEFINED)
         return True
     return False
@@ -733,11 +726,7 @@ def spec_janitor(ch: Npc) -> bool:
         trash = instance.items[trash_id]
         if not trash.wear_flags & WearFlag.TAKE or not ch.can_loot(trash):
             continue
-        if (
-            trash.item_type == merc.ITEM_DRINK_CON
-            or trash.item_type == merc.ITEM_TRASH
-            or trash.cost < 10
-        ):
+        if trash.item_type == merc.ITEM_DRINK_CON or trash.item_type == merc.ITEM_TRASH or trash.cost < 10:
             handler_game.act("$n picks up some trash.", ch, None, None, merc.TO_ROOM)
             ch.in_room.get(trash)  # ty: ignore[missing-union-attribute] the loop above read the room's objects, so it is a room
             ch.put(trash)
@@ -871,7 +860,6 @@ def spec_thief(ch: Npc) -> bool:
         return False
 
     for victim_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a mob in no room raises AttributeError here, as before: stock spec_thief (special.c 1008) walks the NULL in_room's people
-
         victim = instance.characters[victim_id]
         if (
             victim.is_npc()

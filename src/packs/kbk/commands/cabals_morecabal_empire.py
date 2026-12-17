@@ -139,7 +139,9 @@ def do_empire(ctx: api.CommandCtx) -> None:
         ch.send("No such Empire state.\n")
         return
     theirs = empire_of(victim)
-    if empire == _cabals().EMPIRE_ANATH and (mine < _cabals().EMPIRE_SLEADER or theirs <= _cabals().EMPIRE_PBLOOD or theirs >= mine):
+    if empire == _cabals().EMPIRE_ANATH and (
+        mine < _cabals().EMPIRE_SLEADER or theirs <= _cabals().EMPIRE_PBLOOD or theirs >= mine
+    ):
         ch.send("You can't make them anathema.\n")
         return
     if empire == _cabals().EMPIRE_IMM and ch.level != merc.MAX_LEVEL:
@@ -155,7 +157,9 @@ def do_empire(ctx: api.CommandCtx) -> None:
         ch.send("You can't make them a citizen.\n")
         return
     if empire == _cabals().EMPIRE_PBLOOD and (
-        mine < _cabals().EMPIRE_CITIZEN or theirs > _cabals().EMPIRE_PBLOOD or (theirs == _cabals().EMPIRE_ANATH and mine < _cabals().EMPIRE_IMM)
+        mine < _cabals().EMPIRE_CITIZEN
+        or theirs > _cabals().EMPIRE_PBLOOD
+        or (theirs == _cabals().EMPIRE_ANATH and mine < _cabals().EMPIRE_IMM)
     ):
         ch.send("You can't attempt to bloodoath them.\n")
         return
@@ -254,7 +258,12 @@ def do_nightfist(ctx: api.CommandCtx) -> None:
     for location, modifier in ((merc.APPLY_HITROLL, 10), (merc.APPLY_DAMROLL, 10), (merc.APPLY_SAVES, -5)):
         ch.affect_add(
             handler.init_affect(
-                "nightfist", ch.level, ch.level // 3, location=location, modifier=modifier, aftype=_state().AFT_POWER,
+                "nightfist",
+                ch.level,
+                ch.level // 3,
+                location=location,
+                modifier=modifier,
+                aftype=_state().AFT_POWER,
             )
         )
     ch.mana -= 80
@@ -307,7 +316,8 @@ def do_pay(ctx: api.CommandCtx) -> None:
 
 def _my_centurions(ch: Living) -> list[Living]:
     return [
-        fch for fch in _state().characters()
+        fch
+        for fch in _state().characters()
         if fch.is_npc() and fch.leader == ch.instance_id and _state().mob_vnum(fch) == MOB_VNUM_CENTURION
     ]
 
@@ -554,6 +564,11 @@ def do_imperial_training(ctx: api.CommandCtx) -> None:
     ch.affect_strip("imperial training")
     ch.affect_add(
         handler.init_affect(
-            "imperial training", ch.level, ch.level // 2, modifier=kind, aftype=_state().AFT_POWER, msg=msg,
+            "imperial training",
+            ch.level,
+            ch.level // 2,
+            modifier=kind,
+            aftype=_state().AFT_POWER,
+            msg=msg,
         )
     )

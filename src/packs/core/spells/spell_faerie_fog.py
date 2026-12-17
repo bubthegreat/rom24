@@ -24,13 +24,10 @@ def spell_faerie_fog(ctx: api.SpellCtx) -> None:
     A save, or the caster, is skipped."""
     level = ctx.level
     ch = ctx.ch
-    handler_game.act(
-        "$n conjures a cloud of purple smoke.", ch, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n conjures a cloud of purple smoke.", ch, None, None, merc.TO_ROOM)
     ch.send("You conjure a cloud of purple smoke.\n")
 
     for ich_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_faerie_fog (magic.c 2753) reads the NULL in_room's people
-
         ich = instance.characters[ich_id]
         if ich.invis_level > 0:
             continue
@@ -38,8 +35,12 @@ def spell_faerie_fog(ctx: api.SpellCtx) -> None:
         if ich == ch or hooks.refusal(ch, "cast", ich) or handler_magic.saves_spell(level, ich, merc.DAM_OTHER):
             continue
 
-        ich.affect_strip(cast("str", handler_magic.skill_lookup("invis")))  # str: invis is a core spell, so skill_lookup finds it
-        ich.affect_strip(cast("str", handler_magic.skill_lookup("mass invis")))  # str: mass invis is a core spell, so skill_lookup finds it
+        ich.affect_strip(
+            cast("str", handler_magic.skill_lookup("invis"))
+        )  # str: invis is a core spell, so skill_lookup finds it
+        ich.affect_strip(
+            cast("str", handler_magic.skill_lookup("mass invis"))
+        )  # str: mass invis is a core spell, so skill_lookup finds it
         ich.affect_strip("sneak")
         ich.affected_by &= ~AffectFlag.HIDE
         ich.affected_by &= ~AffectFlag.INVISIBLE

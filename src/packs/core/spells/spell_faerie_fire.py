@@ -26,7 +26,9 @@ def spell_faerie_fire(ctx: api.SpellCtx) -> None:
     """Stock magic.c spell_faerie_fire: worsen the target's armor class by 2 x level for level ticks."""
     sn = ctx.sn
     level = ctx.level
-    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if victim.is_affected(AffectFlag.FAERIE_FIRE):
         return
     af = handler_game.AFFECT_DATA()
@@ -39,6 +41,4 @@ def spell_faerie_fire(ctx: api.SpellCtx) -> None:
     af.bitvector = AffectFlag.FAERIE_FIRE
     ctx.put_affect(victim, af)
     victim.send("You are surrounded by a pink outline.\n")
-    handler_game.act(
-        "$n is surrounded by a pink outline.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n is surrounded by a pink outline.", victim, None, None, merc.TO_ROOM)

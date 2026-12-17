@@ -12,6 +12,7 @@ walks the NULL room first). A mob with an immortal's trust stands in for
 an immortal switched into a mob. No known path runs a command for a
 character in no room, so these tests take the mob out of its room by hand.
 """
+
 import logging
 
 from rom24 import instance, merc

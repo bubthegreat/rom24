@@ -3,6 +3,7 @@
 Each test pins one item of
 .superpowers/sdd/2026-10-09-parity-wave-3/final-fix-wave.md.
 """
+
 import os
 import re
 
