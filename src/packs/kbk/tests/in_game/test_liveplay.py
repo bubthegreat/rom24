@@ -9,6 +9,7 @@ def test_a_new_connection_is_asked_its_name(new_player):
     d.socket_send()
     greeting = d.sock.sent.decode("cp1252").replace("\r", "")
     assert "Tartarus 1.0 code by Daniel Graham." in greeting
+    assert "Now running in Python, ported from the original C code." in greeting
     assert greeting.split("\xff")[0].endswith("By what name do you wish to be known? ")  # then telnet DO TTYPE, DO NAWS
 
 

@@ -857,6 +857,20 @@ def test_twenty_five_repeats_are_logged_as_spam(booted_world, discord, descripto
         _gone(pc)
 
 
+def test_the_login_screen_and_the_motd_say_the_game_runs_in_python(booted_world):
+    """Owner's order, 2026-12-17: a player sees that this is the Python
+    version, before the name question and again after login. The credits that
+    the Diku, Merc and ROM licenses ask for stay on the login screen."""
+    line = "Now running in Python, ported from the original C code"
+    greeting = merc.greeting_list[0].text
+    assert line in greeting
+    assert greeting.endswith("By what name do you wish to be known? ")
+    for credit in ("Hans Staerfeldt", "Hatchet, Furey, and Kahn", "Russ Taylor"):
+        assert credit in greeting
+    (motd,) = [row.text for row in merc.help_list if row.keyword.lower() == "motd"]
+    assert "* %s.\n" % line in motd
+
+
 def test_the_greeting_drops_its_leading_dot(booted_world, discord, monkeypatch):
     """comm.c init_descriptor 950-953: a greeting that starts with "." is
     written from its second character (the dot keeps the help loader from

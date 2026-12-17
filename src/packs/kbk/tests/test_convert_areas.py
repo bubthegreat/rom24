@@ -469,6 +469,34 @@ def test_the_login_screen_takes_the_place_of_the_greeting(tool, tmp_path):
     assert tool.with_login_screen(helps, tool.login_screen(str(tmp_path / "bare" / "area"))) == helps
 
 
+def test_a_fix_changes_a_help(tool):
+    """area_fixes.json's "helps": what the pack's own help says beyond KBK's."""
+    helps = [
+        area_files.HelpRow(keyword="MOTD", level=0, text="Hi.\nBye.\n"),
+        area_files.HelpRow(keyword="X", level=0, text="Hi."),
+    ]
+    fix = {"keyword": "MOTD", "was": "Hi.\n", "now": "Hi.\nPython.\n", "why": "-"}
+    assert [row.text for row in tool.with_help_fixes(helps, [fix])] == ["Hi.\nPython.\nBye.\n", "Hi."]
+
+
+@pytest.mark.parametrize("change", [{"keyword": "Y"}, {"was": "Gone."}])
+def test_a_help_fix_whose_source_changed_stops_the_converter(tool, change):
+    """No such help, or its text is not what the fix was made for."""
+    helps = [area_files.HelpRow(keyword="MOTD", level=0, text="Hi.\n")]
+    with pytest.raises(tool.KbkError):
+        tool.with_help_fixes(helps, [{"keyword": "MOTD", "was": "Hi.", "now": "Ho.", "why": "-", **change}])
+
+
+def test_the_pack_has_the_help_each_fix_says(tool):
+    """A re-run of the converter gives the same helps.json."""
+    helps = area_files.load(str(PACK / "areas" / "_global" / "helps.json"), area_files.HelpRow)
+    fixes = tool.read_fixes()["helps"]
+    assert [fix["keyword"] for fix in fixes] == ["GREETING", "MOTD"]
+    for fix in fixes:
+        assert fix["why"]
+        assert sum(fix["now"] in row.text for row in helps if row.keyword == fix["keyword"]) == 1
+
+
 def test_an_older_aff_is_a_bitmask(tool):
     """air.are and the other areas KBK's area.lst leaves out were saved when
     a mob's AFF was a bitmask, as an object's EXTRA is (newbit.c

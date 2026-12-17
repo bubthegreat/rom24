@@ -396,7 +396,7 @@ def test_a_whole_creation_over_telnet(booted_world, monkeypatch):
         ("", "You must be of good alignment.\n\nYou may be lawful, neutral, or chaotic.\nWhich ethos (L/N/C)? "),
         ("n", "Which cabal do you wish to join? "),
         ("sylvan", "You have been inducted into the Sylvan Warders of the Glades."),
-        ("naiadia", "Welcome to KBK!"),
+        ("naiadia", "Welcome to KBK!\n\nKBK now runs in Python, ported from the original C code.\n"),
         ("", "Remember to use the BUG and TYPO commands!"),  # the motd's second page
         ("", "Let the bloodshed begin!"),
         ("score", "Kbktelnet"),

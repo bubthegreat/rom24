@@ -10,10 +10,12 @@ on came out with a count of the source made another way.
 
 area_fixes.json, beside this file, says what the pack takes beyond KBK's
 files: the areas it loads that area.lst leaves out ("areas", after those of
-the list), and the exits it mends ("exits"). Each fix names a room, an exit,
-what the exit was in KBK's file (null: there was none), what it is now, and
-why. A fix whose "was" no longer matches stops the area: the source changed,
-and the fix must be looked at again.
+the list), the exits it mends ("exits") and the helps it changes ("helps").
+Each exit's fix names a room, an exit, what the exit was in KBK's file (null:
+there was none), what it is now, and why. A help's names a keyword, a piece of
+KBK's text, what takes its place, and why. A fix whose "was" no longer matches
+stops the area, or the helps: the source changed, and the fix must be looked at
+again.
 
 It reads as KBK does (src/db.c fread_room, fread_mobile, fread_object,
 load_resets, load_shops, load_helps; src/db2.c load_socials, load_improgs).
@@ -844,6 +846,19 @@ def with_login_screen(helps: list[HelpRow], screen: str | None) -> list[HelpRow]
     return [row.model_copy(update={"text": screen}) if row.keyword.lower() == "greeting" else row for row in helps]
 
 
+def with_help_fixes(helps: list[HelpRow], fixes: list[dict[str, Any]]) -> list[HelpRow]:
+    """Change the texts that the fixes name: ``now`` takes the place of
+    ``was``, a piece of KBK's own text. A fix must fit one help, once."""
+    helps = list(helps)
+    for fix in fixes:
+        found = [at for at, row in enumerate(helps) if row.keyword == fix["keyword"]]
+        if len(found) != 1 or helps[found[0]].text.count(fix["was"]) != 1:
+            raise KbkError("help %s: %r is not there once, as the fix says" % (fix["keyword"], fix["was"]))
+        row = helps[found[0]]
+        helps[found[0]] = row.model_copy(update={"text": row.text.replace(fix["was"], fix["now"])})
+    return helps
+
+
 def read_file(folder: str, name: str, index: int, materials: dict[str, list[int]]) -> Area:
     """Read and parse one .are file of the folder. `index` is its place in area.lst."""
     with open(os.path.join(folder, name + ".are"), encoding="latin-1", newline="") as fp:
@@ -950,7 +965,8 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 wrong += 1
     if not args.check:
-        helps = with_login_screen(helps, login_screen(args.source))
+        if helps:
+            helps = with_help_fixes(with_login_screen(helps, login_screen(args.source)), fixes["helps"])
         for file, rows in (("helps", helps), ("socials", socials)):
             if rows:
                 os.makedirs(os.path.join(args.new, "_global"), exist_ok=True)

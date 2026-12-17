@@ -1,5 +1,5 @@
 {
-  "_comment": "What the KBK pack takes beyond KBK's area files. convert_areas.py applies it (see its docstring). areas: the files area.lst leaves out that the pack loads. exits: each mends one exit; was is what KBK's file has, now what the pack has, why the evidence.",
+  "_comment": "What the KBK pack takes beyond KBK's area files. convert_areas.py applies it (see its docstring). areas: the files area.lst leaves out that the pack loads. exits: each mends one exit; was is what KBK's file has, now what the pack has, why the evidence. helps: each changes one help's text; was is a piece of KBK's text (GREETING's is sys/login.txt), now what the pack has in its place.",
   "areas": ["air", "astral", "catacomb", "drow", "marsh", "moria", "newcity", "nirvana", "pyramid", "sewer"],
   "exits": [
     {"room": 1125, "exit": "north", "was": {"flags": [], "keyword": ""}, "now": {"flags": ["isdoor"], "keyword": "door"},
@@ -194,5 +194,9 @@
      "why": "See the fix of 9026 west: 9039's text names the junction, which is 9026, not 9025."},
     {"room": 6508, "exit": "north", "was": null, "now": {"to": 6509},
      "why": "6509 (Door to Kingdom, dwarven) still leads south to 6508 (Narrow north-south path), but KBK cut the way north, so the castle (6509-6532) could not be reached. The dwarven kingdom is in reach again through Moria (see the fix of 3500 up); this gives back stock's exit as stock has it."}
+  ],
+  "helps": [
+    {"keyword": "GREETING", "was": "             Revived from the dead by Bub.\n", "now": "             Revived from the dead by Bub.\n             Now running in Python, ported from the original C code.\n", "why": "Owner's order, 2026-12-17: a player sees that this is the Python version. KBK's text is sys/login.txt."},
+    {"keyword": "MOTD", "was": "Welcome to KBK!\n", "now": "Welcome to KBK!\n\nKBK now runs in Python, ported from the original C code.\n", "why": "Owner's order, 2026-12-17: a player sees that this is the Python version."}
   ]
 }
