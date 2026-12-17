@@ -1,0 +1,400 @@
+[
+ {
+  "vnum": 13400,
+  "name": "A large knothole in the abyss",
+  "description": "You stand in a cramped space inside an abyss.  A frigid breeze rises \nfrom the ground.\n     There is a small (Glowing) (Humming) tablet.\n",
+  "sector_type": 1,
+  "exits": {
+   "down": {
+    "to": 13401,
+    "keyword": "trapdoor",
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "small tablet",
+    "description": "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n+                                                                  +\n+            This area has been converted and adapted by           +\n+                             Kajko                                +\n+                                                                  +\n+                               &                                  +\n+                                                                  +\n+                      revised, debugged (?:)                      +\n+               slightly enchanced and balanced by                 +\n+                             Andeus                               +\n+                                                                  +\n+    PS. prepare to die - it is {40 50} area with aggro mobs       +\n+                   only armed personel allowed                    +\n+                                                       October'96 +\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13401,
+  "name": "A ladder descending into the darkness!",
+  "description": "You are climbing on a ladder.  Above you is a trapdoor.  Below you\nis only darkness, from which a frigid breeze blows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 13400,
+    "keyword": "trapdoor",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 13402
+   }
+  }
+ },
+ {
+  "vnum": 13402,
+  "name": "A ladder descending into the darkness!",
+  "description": "You are climbing on a ladder.  Above you the ladder disappears in the\ndark.  Below is only darkness, from which a frigid breeze blows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 13401
+   },
+   "down": {
+    "to": 13403
+   }
+  }
+ },
+ {
+  "vnum": 13403,
+  "name": "A dusty tunnel deep under the ground",
+  "description": "You stand in a tunnel that appears to have been dug out of the dirt.\nYou do not understand what is keeping the tunnel walls from caving in.  This\nwould probably be a very bad place to use a dispel magic spell!  You do see\nsome footprints in the dust, and looking up, you see who they belong to!\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 13404
+   },
+   "west": {
+    "to": 13409,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 13402
+   }
+  }
+ },
+ {
+  "vnum": 13404,
+  "name": "A room with a large pool of water in the center",
+  "description": "This room has a large pool of black water in the center.  You see\nmany runes and glyphs surrounding it.  The room is lit by torches held in\nsconces.  Each of these items in the room merits more investigation.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13405
+   },
+   "west": {
+    "to": 13403
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "pool",
+    "description": "As you lean forward and look in the pool, you see nothing but the dark\nmurky water.  Gradually though, an image forms before you.  You recognize the\nperson the image shows.  It is the Avatar!  Apparently this is a pool that\nCiquala uses to scry upon her enemies. The image is so clear, you almost\nbelieve you could step into the pool, and appear in Lord British's castle.\n"
+   },
+   {
+    "keyword": "torches",
+    "description": "The torches are made of a black wood, and as you draw nearer, you find\nthat they do not emit any heat.  Indeed, they seem to be radiating cold.  The\nflames are an icy blue, that makes you think twice about getting too close to\nthem.\n"
+   },
+   {
+    "keyword": "sconces",
+    "description": "The sconces are black and shaped liked two hands, cradling the torches\nbetween their pointed nails.\n"
+   },
+   {
+    "keyword": "glyphs",
+    "description": "The glyphs are drawn upon the stone with what appears to be blood.\nYou do not recognize any of them, and it would probably be a good idea not to\ntouch any of them.\n"
+   },
+   {
+    "keyword": "runes",
+    "description": "These runes are carved into the rock about the pool.  You think you\nrecognize the rune of vision, and another that has something to do with\nprojecting power at a distance.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13405,
+  "name": "Ciquala's Laboratory",
+  "description": "This room is lined with shelves that contain a multitude of jars,\nboxes, vials, chests, tubes, glasses, beakers, and other assorted containers.\nYou think that drinking the contents of any might have undesireable effects.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 13408,
+    "keyword": "celldoor",
+    "key": 13404,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "east": {
+    "to": 13407,
+    "keyword": "celldoor",
+    "key": 13404,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "south": {
+    "to": 13406,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13404
+   }
+  }
+ },
+ {
+  "vnum": 13406,
+  "name": "Supply room",
+  "description": "This supply room keeps many of the items that are too large to fit in\nthe laboratory itself.  You see several corpses that are preserved by the\never-present cold that you have encountered in every room in this tunnel\nsystem.  Also several crates hold contents, whose scent is enought to make\nyou wish to shut the door immediately.  You believe that you hear a noise\nfrom behind one of the crates.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 13405,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13407,
+  "name": "Holding Cell",
+  "description": "This is nothing more than a small room with a very heavy iron door\nclosing it off from the laboratory.  This is where Ciquala's assistants keep\nthe experiments they are working on.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 13405,
+    "keyword": "celldoor",
+    "key": 13404,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 13408,
+  "name": "Holding Cell",
+  "description": "This is nothing more than a small room with a very heavy iron door\nclosing it off from the laboratory.  This is where Ciquala's minions keep\nthe experiments they are working on.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 13405,
+    "keyword": "celldoor",
+    "key": 13404,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 13409,
+  "name": "Guard room",
+  "description": "The occupants of this room were obviously left here by the Lich to\nkeep intruders like you from bothering her, or learning her plans.  There\nare doors to both the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 13403,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13410,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13410,
+  "name": "A seemingly empty tunnel",
+  "description": "This empty tunnel has doors leading in all directions.  The roof of\nthe tunnel seems abnormally low and shiny, almost as if it is not dirt.  This\nroom is also as cold as all the others were.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 13411,
+    "keyword": "door",
+    "key": 13405,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "east": {
+    "to": 13409,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13412,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13413,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13411,
+  "name": "The Map Room",
+  "description": "This room is filled with maps, apparently containing some of Ciquala's\nplans.  You notice many maps of Lord British's castle.  You might be able to\ngain some information on Ciquala's plans, as well as learn your way through\nBritish's castle if you examine the map more closely.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 13410,
+    "keyword": "door",
+    "key": 13405,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "map",
+    "description": "As you reach for a map to examine it closer, it bursts into ice cold flames and\ndisintegrates before your eyes.  Apparently Ciquala has taken precautions\nagainst people snooping in her Lair.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13412,
+  "name": "Storage Room",
+  "description": "You see many boxes before you, apparently this is a storage room of\nsome sort.  You can bet that whatever a lich is storing, that it can't be good\nfor the world in general.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 13410,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13413,
+  "name": "A tunnel with a grate in the floor",
+  "description": "You see a grate on the floor.  When you look down it, you see several\ncreatures below, humanoid, but you can't make out exactly what they are.\nThere are also doors leading all directions but west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 13415,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13410,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13416,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 13414,
+    "keyword": "grate",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13414,
+  "name": "The Room of the Automatons",
+  "description": "You gasp as you realize that these pasty faced people do not seem to\nhave a will of their own.  No doubt the work of the Lich.  If these\nmonstrosities are allowed to escape into the world, they will cause no end\nof problems for Midgaard.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "up": {
+    "to": 13413,
+    "keyword": "grate",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13415,
+  "name": "Torture Chamber",
+  "description": "This room is fitted with many instruments and tools designed to cause\npain and fear in anyone who enters.  However, you don't pay as much attention\nto the racks and iron maidens as you would if were not for the lich in the\nroom.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 13413,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13416,
+  "name": "Entrance to Ciquala's Throne Room",
+  "description": "This does not look like any of the other rooms you have been in up till\nnow.  The ceiling rises a full 40 feet in the air above you.  The walls are\ncovered with murals proclaiming the might and majesty of Ciquala.  She does\nnot look old and decayed as you would have pictured her.  Instead, she looks\nrather regal and stately, but undoubtedly evil.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 13413,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13417
+   }
+  }
+ },
+ {
+  "vnum": 13417,
+  "name": "Ciquala's Throne Room",
+  "description": "This room is clothed in darkness, and a chill eminates from the foul\nmonarch of the undead.  A large tapestry hangs behind her throne.  The\nceiling rises above you, hidden in the darkness beyond the range your\nlight can penetrate.  A feeling of hopelessness and insignificance overwhelms\nyou as you face the Lich, Ciquala!\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 13416
+   },
+   "south": {
+    "to": 13418,
+    "keyword": "tapestry",
+    "key": 13406,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 13418,
+  "name": "Treasure Chamber of Ciquala",
+  "description": "This room contains enough wealth to fund an army, perhaps a small\nkingdom.  Racks or weapons, and spellbooks, and potions, not to mention large\npiles of coins that cover the floor.  A large paving stone in this room seems\nslightly disturbed.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 13417,
+    "keyword": "tapestry",
+    "key": 13406,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "down": {
+    "to": 13419,
+    "description": "The stone appears to hide a secret passage going down.",
+    "keyword": "stone",
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "paving",
+    "description": "The paving stone seems to be masking a passage down into a pit below this room.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13419,
+  "name": "The hidden crypt of Ciquala",
+  "description": "This room contains several crypts where the lichs and vampires rest.\nUnfortunately, they all seem to be out of their crypts right now.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "up": {
+    "to": 13418,
+    "keyword": "stone",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ }
+]

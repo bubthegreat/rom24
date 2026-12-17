@@ -1,35 +1,29 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, hooks, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import handler_item
-from rom24 import api
 
-
-def do_equipment(ctx):
+def do_equipment(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_equipment: list worn items by slot, or 'Nothing.'."""
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("You are using:\n")
     found = False
-    for slot, item_id in ch.equipped.items():
+    # Stock act_info.c 2123 walks iWear 0..MAX_WEAR; eq_slot_strings is that
+    # order (the equipped dict puts the shield after the weapon).
+    for slot in merc.eq_slot_strings:
         item = ch.get_eq(slot)
         if not item:
             continue
-        if (
-            item.flags.two_handed
-            and ch.equipped["off_hand"] == item.instance_id
-            and "off_hand" in slot
-        ):
-            continue
+        ch.send(merc.eq_slot_strings[slot])
+        if ch.can_see_item(item):
+            ch.send(hooks.item_line(item, ch, True) + "\n")
         else:
-            ch.send(merc.eq_slot_strings[slot])
-            if ch.can_see_item(item):
-                ch.send(handler_item.format_item_to_char(item, ch, True) + "\n")
-            else:
-                ch.send("something.\n")
-            found = True
+            ch.send("something.\n")
+        found = True
     if not found:
         ch.send("Nothing.\n")
 

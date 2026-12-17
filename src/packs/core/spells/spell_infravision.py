@@ -1,7 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, merc
+from rom24.flags import AffectFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -17,19 +22,21 @@ from rom24 import merc
     msg_off="You no longer see in the dark.",
     msg_obj="",
 )
-def spell_infravision(ctx):
+def spell_infravision(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_infravision: the target sees in the dark for 2 x level hours. Refused if already
+    on.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if victim.is_affected(merc.AFF_INFRARED):
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    if victim.is_affected(AffectFlag.INFRARED):
         if victim == ch:
             ch.send("You can already see in the dark.\n")
         else:
-            handler_game.act(
-                "$N already has infravision.\n", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N already has infravision.\n", ch, None, victim, merc.TO_CHAR)
         return
 
     handler_game.act("$n's eyes glow red.\n", ch, None, None, merc.TO_ROOM)
@@ -40,7 +47,7 @@ def spell_infravision(ctx):
     af.duration = 2 * level
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.AFF_INFRARED
-    victim.affect_add(af)
+    af.bitvector = AffectFlag.INFRARED
+    ctx.put_affect(victim, af)
     victim.send("Your eyes glow red.\n")
     return

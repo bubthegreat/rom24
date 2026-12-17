@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Limbo",
+ "credits": "{ IMM } Diku    Limbo",
+ "file_name": "limbo.are",
+ "index": 15,
+ "min_vnum": 1,
+ "max_vnum": 110
+}

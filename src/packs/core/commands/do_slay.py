@@ -1,16 +1,16 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, fight, game_utils, handler_game, hooks, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
 
-
-def do_slay(ctx):
+def do_slay(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_slay: kill a character in the room outright. Not yourself, and not a player whose
+    level is at or above your trust. It stops if fight.is_saved says the victim is saved.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -30,13 +30,17 @@ def do_slay(ctx):
     handler_game.act("You slay $M in cold blood!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n slays you in cold blood!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n slays $N in cold blood!", ch, None, victim, merc.TO_NOTVICT)
-    fight.raw_kill(victim)
+    if fight.is_saved(victim, ch):
+        return
+    hooks.character_died(victim, ch)
+    if victim.in_room is not None:
+        fight.raw_kill(victim)
     return
 
 
-def do_sla(ctx):
+def do_sla(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_sla: refuse the short form, so slay must be typed in full."""
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("If you want to SLAY, spell it out.\n")
     return
 

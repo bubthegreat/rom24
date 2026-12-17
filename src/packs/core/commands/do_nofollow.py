@@ -1,24 +1,24 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, handler_ch, merc
+from rom24.flags import PlrFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import handler_ch
 
-
-def do_nofollow(ctx):
+def do_nofollow(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_nofollow: toggle refusing followers. Turning it on drops current followers. Players only."""
     ch = ctx.ch
-    argument = ctx.arg
     if ch.is_npc():
         return
-    if ch.act.is_set(merc.PLR_NOFOLLOW):
+    if ch.act & PlrFlag.NOFOLLOW:
         ch.send("You now accept followers.\n")
-        ch.act.rem_bit(merc.PLR_NOFOLLOW)
+        ch.act &= ~PlrFlag.NOFOLLOW
     else:
         ch.send("You no longer accept followers.\n")
-        ch.act.set_bit(merc.PLR_NOFOLLOW)
+        ch.act |= PlrFlag.NOFOLLOW
         handler_ch.die_follower(ch)
 
 

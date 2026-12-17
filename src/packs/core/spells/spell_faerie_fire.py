@@ -1,7 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, merc
+from rom24.flags import AffectFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -17,13 +22,14 @@ from rom24 import merc
     msg_off="The pink aura around you fades away.",
     msg_obj="",
 )
-def spell_faerie_fire(ctx):
+def spell_faerie_fire(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_faerie_fire: worsen the target's armor class by 2 x level for level ticks."""
     sn = ctx.sn
     level = ctx.level
-    ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if victim.is_affected(merc.AFF_FAERIE_FIRE):
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    if victim.is_affected(AffectFlag.FAERIE_FIRE):
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
@@ -32,9 +38,7 @@ def spell_faerie_fire(ctx):
     af.duration = level
     af.location = merc.APPLY_AC
     af.modifier = 2 * level
-    af.bitvector = merc.AFF_FAERIE_FIRE
-    victim.affect_add(af)
+    af.bitvector = AffectFlag.FAERIE_FIRE
+    ctx.put_affect(victim, af)
     victim.send("You are surrounded by a pink outline.\n")
-    handler_game.act(
-        "$n is surrounded by a pink outline.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n is surrounded by a pink outline.", victim, None, None, merc.TO_ROOM)

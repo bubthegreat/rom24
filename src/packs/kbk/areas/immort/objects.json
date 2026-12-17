@@ -1,0 +1,719 @@
+[
+ {
+  "vnum": 1201,
+  "name": "Bushes gateway portal",
+  "short_descr": "a few bushes are bunched together making a sort of gateway through the leaves",
+  "description": "A few bushes are bunched together making a sort of gateway through the leaves",
+  "material": "plant",
+  "item_type": "portal",
+  "extra_flags": ["magic"],
+  "wear_flags": ["no_sac"],
+  "value": [0, 0, 0, 2, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 1202,
+  "name": "Penis Severed",
+  "short_descr": "a Severed Penis",
+  "description": "A Severed Penis",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "no_remove", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 9, 13, 142],
+  "level": 0,
+  "weight": 21,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["drow", "mage"]
+   }
+  },
+  "vnum": 1203,
+  "name": "flail breaker flesh",
+  "short_descr": "a flail made of elven flesh and skulls named, 'Will Breaker'",
+  "description": "A flail for a master drows hand sprawls across the floor here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "no_drop", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield", "no_sac"],
+  "value": ["flail", 7, 7, 46, 4224],
+  "level": 52,
+  "weight": 19,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 52
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 52,
+    "where": 3,
+    "bitvector": 32768
+   }
+  ]
+ },
+ {
+  "vnum": 1204,
+  "name": "sword blade",
+  "short_descr": "a wicked serrated blade",
+  "description": "A wicked, serrated blade has been left here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "invis", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 12, 12, 50, 223],
+  "level": 60,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 28,
+    "modifier": -25,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 1205,
+  "name": "Newbie Guide",
+  "short_descr": "the Guide to Pos Domination",
+  "description": "A book with all the answers calls out to you here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 10,
+  "extra_descr": [
+   {
+    "keyword": "guide",
+    "description": "A bound book hums with untold wisdom..perhaps looking through these pages will get you\non your way in these terrible lands. Looking at PageOne seems a good idea.\n"
+   },
+   {
+    "keyword": "pageone",
+    "description": "Welcome to the secret book of total POS domination. Count yourself lucky, people have \nkilled for this information. Now read on and learn all you need to know.\n \nGetting Started:\n \n1. Right when you create, your should first type Outfit. This will give you a basic set\nof armor to get started. Buying simple newbie weapons, one south and up of the altar in\nMid should be your next stop. At the merchant, type LIST to show his wares..then simply\ntype BUY Dagger..etc..whichever weapon you wish, or purchase all of them if you want.\nCongrats, you now have armor and weapons. Next type PRAC ALL, to practice all your skills,\nspells, or sups to 75%. You are now ready to get on with the training. Look at pagetwo.\n"
+   },
+   {
+    "keyword": "pagetwo",
+    "description": "2. Training and getting the lay of the land.\n \nFrom market square in Midgaard, go one south, and three east to the sailor. It is here\nyou can train your health points or mana, or other stats. Simply type TRAIN there to see\nhow many training sessions you have and what you are able to spend them on. To Train them\ntype Train hp..or train mana..etc to improve your stats. Once you are out of trains that\nis it..no more. If you have spare practices you can gain convert them. 10 pracs=one train\nhere. Be careful of spending your practice sessions though, you might need them further\ndown the road with cabal skills and the like. So you have armor and weapon and are trained.\nIf you wish to spend your three hours as a protected newbie practicing your skills in\na safe place, three west and three south, and one east of the market square in Midgaard\nwould be the place to start. This is only able to be accessed by newbies, and the dummy\ndoes not hit that hard, so you will be able to practice parry, dodge..etc in relative\nsafety. It's also a good place to learn what your skills *actually* do, if you have any\nquestions on what a certain skill/spell/supplication does try looking to our helpfiles\nfor an answer. For instance..typing HELP shield will bring up all related topics to \nshields..helpful for newbie paladins. Onward you go! Doing well so far right? \n"
+   }
+  ]
+ },
+ {
+  "vnum": 1210,
+  "name": "newbie breastplate",
+  "short_descr": "a rusted newbie breastplate",
+  "description": "A rusty newbie breastplate lies here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["rot_death", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [62, 48, 68, 34, 0],
+  "level": 45,
+  "weight": 33,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1211,
+  "name": "newbie armguards",
+  "short_descr": "a pair of steel newbie armguards",
+  "description": "A pair of steel newbie armguards lie here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "arms"],
+  "value": [45, 35, 49, 24, 0],
+  "level": 45,
+  "weight": 26,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1212,
+  "name": "newbie gauntlets",
+  "short_descr": "a pair of newbie gauntlets",
+  "description": "A pair of newbie gauntlets lie here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "hands"],
+  "value": [39, 30, 43, 21, 0],
+  "level": 45,
+  "weight": 19,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1213,
+  "name": "Newbie Necklace",
+  "short_descr": "a dusty newbie necklace",
+  "description": "A newbie necklace lies here, covered in dust.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "rot_death", "melt_drop"],
+  "wear_flags": ["take", "neck"],
+  "value": [24, 37, 31, 28, 0],
+  "level": 45,
+  "weight": 8,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 45
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1214,
+  "name": "Newbie Ring",
+  "short_descr": "a newbie ring set with a dull stone",
+  "description": "A dull newbie ring has been left here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "rot_death", "melt_drop"],
+  "wear_flags": ["take", "finger"],
+  "value": [20, 36, 23, 24, 0],
+  "level": 45,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1215,
+  "name": "Newbie Bracer",
+  "short_descr": "a charred newbie bracer",
+  "description": "A charred newbie bracer lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "wrist"],
+  "value": [20, 26, 20, 37, 0],
+  "level": 45,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 24,
+    "modifier": -1,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1216,
+  "name": "Newbie Belt",
+  "short_descr": "an embroidered newbie belt",
+  "description": "An embroidered newbie belt has been left here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["glow", "rot_death", "melt_drop"],
+  "wear_flags": ["take", "waist"],
+  "value": [21, 37, 23, 24, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1217,
+  "name": "Newbie Leggings",
+  "short_descr": "a pair of cloth newbie leggings",
+  "description": "A pair of cloth newbie leggings lie on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "legs"],
+  "value": [23, 30, 23, 43, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1218,
+  "name": "Newbie Boots",
+  "short_descr": "a pair of tarnished newbie boots",
+  "description": "A pair of tarnished newbie boots lie here, damaged.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "feet"],
+  "value": [39, 30, 43, 21, 0],
+  "level": 45,
+  "weight": 23,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1219,
+  "name": "newbie head pole",
+  "short_descr": "an unbalanced newbie pole",
+  "description": "An unbalanced newbie pole has been abandoned here.",
+  "material": "iron",
+  "item_type": "light",
+  "extra_flags": ["glow", "rot_death", "melt_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 45,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 45
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "eyes",
+    "description": "Two sunken eyes stare at you, lifelessly yet still eminating enough light\nto keep your surroundings visible.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1220,
+  "name": "Newbie Shield",
+  "short_descr": "a polished newbie shield",
+  "description": "A polished newbie shield has been left here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "shield"],
+  "value": [116, 77, 116, 72, 0],
+  "level": 45,
+  "weight": 41,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 1221,
+  "name": "Newbie Backpack",
+  "short_descr": "a leather newbie backpack",
+  "description": "A leather newbie backpack lies on the ground.",
+  "material": "unknown",
+  "item_type": "container",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [100, 0, 0, 50, 100],
+  "level": 0,
+  "weight": 24,
+  "cost": 0
+ },
+ {
+  "vnum": 1222,
+  "name": "Newbie Map",
+  "short_descr": "a newbie map written on parchment",
+  "description": "A newbie map lies here.",
+  "material": "unknown",
+  "item_type": "map",
+  "extra_flags": ["rot_death", "melt_drop", "burn_proof"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "map",
+    "description": "To Practice: n,w,n,w \nTo Train: s,3e,s \nStrange Mansion: 21e,8n,w,n \nRiven Rock Canyon: 12e,3n,w,2n,e,n,e,2n,e,2n \nStrange Carnival: s,2e,2s,8w,s,w,2e,7n \n Nightfall: 3e,4n,2w,7n,6e,4s,3e,d,s,d,2s,e,3s,e,2s,2e,2s,e,2s,2e,2s,3e,2s,u,2e,2n,e,n,e,4u,2e,  2d,e \nNightfall Keep: \n3e,4n,2w,7n,6e,4s,3e,d,s,d,2s,e,3s,e,2s,2e,2s,e,2s,2e,2s,3e,2s,u,2e,2n,e,n, \n4u,2e,2d,10e,s,2e,3u,e,3d,2e,s \n Ramadhn: 6e,n,w,2n,3w,7n,3e,17n\n Dark Forest: 3e,4n,2w,13n \nThe Valley Inn: 4e,3n,2w \nLich Tower: n,d \nThe Hobo Train Yard: 4e,3n,2w,5n,w,2n,2e \n Mausoleum: 40e,n,6e,2n,2e,n,e,d,2s \nTar Valon: 6e,n,w,2n,3w \nThe Lost Prison: 21e,12n \n Battlefield: 3e,4n,2w,4n,w,5n,2w \nSouthern Swamps: 40e,n,6e, all south \nCastle of Giants: 6e,4s,2e,s,2e,d,5n,2w,6n \nEmerald Forest: 6s,w,s,2w,2s,e,s,w,2s,e,3s,w,s,w,u \nVarggin Shih: n,d,3w,3s,d,2s,d,n,u,w,u,n,u,2n,e,d,n,d,2n\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1223,
+  "name": "Newbie Gold",
+  "short_descr": "a newbie stash",
+  "description": "A Small Stash of Newbie Gold",
+  "material": "unknown",
+  "item_type": "money",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [10000, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 1224,
+  "name": "Chicken",
+  "short_descr": "a bucket of Col. Ormthrak's Fried Chicken",
+  "description": "A bucket of extra fattening fried chicken sizzles in a bucket here.",
+  "material": "food",
+  "item_type": "trash",
+  "extra_flags": ["no_drop", "no_remove", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 4,
+  "cost": 250,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": -15,
+    "level": 60
+   },
+   {
+    "location": 4,
+    "modifier": -15,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 1225,
+  "name": "potion return",
+  "short_descr": "a potion of return",
+  "description": "A potion of return is here.",
+  "material": "magic",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [60, "word of recall", "", "", ""],
+  "level": 51,
+  "weight": 1,
+  "cost": 400
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "progs": {
+     "fight": "fight_prog_cure_critical"
+    }
+   }
+  },
+  "vnum": 1226,
+  "name": "twin bladed battle axe conquer",
+  "short_descr": "a twin-bladed battle axe named 'Conquer'",
+  "description": "Nurlidge's leader weapon is here, which is now Ormthrak's.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "dark", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 5, 12, 46, 16],
+  "level": 60,
+  "weight": 23,
+  "cost": 15000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 60,
+    "where": 0,
+    "bitvector": 128
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 1227,
+  "name": "tracerah dissolution claymore",
+  "short_descr": "a flaming black claymore named 'Dissolution'",
+  "description": "Tracrah's sword is here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "anti_evil", "no_remove", "no_purge", "rot_death", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 15, 15, 40, 223],
+  "level": 60,
+  "weight": 9,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 300,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 100,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument"
+   }
+  },
+  "vnum": 1228,
+  "name": "ivory flute",
+  "short_descr": "a flute of the purest ivory",
+  "description": "A flute of the purest ivory has been left here.",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["glow", "rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 5000
+ },
+ {
+  "vnum": 1229,
+  "name": "potion detect invis",
+  "short_descr": "a potion of detect invis",
+  "description": "A green potion has been left here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [50, "detect invis", "", "", ""],
+  "level": 51,
+  "weight": 2,
+  "cost": 5000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 1230,
+  "name": "battle hammer mace defender",
+  "short_descr": "a rune-covered battle hammer named 'Defender'",
+  "description": "A flawless, rune-covered battle hammer lies here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 6, 52, 128],
+  "level": 60,
+  "weight": 23,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 1231,
+  "name": "scroll scrolls",
+  "short_descr": "the Scrolls of Acumen",
+  "description": "A pair of carefully bound scrolls lay here.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["rot_death", "melt_drop", "hidden"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 3,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 1233,
+  "name": "sword",
+  "short_descr": "a leader sword of d00m",
+  "description": "A leader sword is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 15, 5, 3, 4097],
+  "level": 51,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ }
+]

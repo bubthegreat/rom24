@@ -1,45 +1,45 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, channels, hooks, merc
+from rom24.flags import CommFlag
+from rom24.miniboa import terminal
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import nanny
-from rom24 import state_checks
-
 
 # clan channels
-def do_clantalk(ctx):
+def do_clantalk(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_clantalk: talk on the clan channel, or toggle it with no text. Only for clan
+    members.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not ch.is_clan() or ch.clan.independent:
         ch.send("You aren't in a clan.\n")
         return
     if not argument:
-        if state_checks.IS_SET(ch.comm, merc.COMM_NOCLAN):
+        if ch.comm & CommFlag.NOCLAN:
             ch.send("Clan channel is now ON\n")
-            ch.comm = state_checks.REMOVE_BIT(ch.comm, merc.COMM_NOCLAN)
+            ch.comm &= ~CommFlag.NOCLAN
         else:
             ch.send("Clan channel is now OFF\n")
-            ch.comm = state_checks.SET_BIT(ch.comm, merc.COMM_NOCLAN)
+            ch.comm |= CommFlag.NOCLAN
         return
-    if state_checks.IS_SET(ch.comm, merc.COMM_NOCHANNELS):
+    if ch.comm & CommFlag.NOCHANNELS:
         ch.send("The gods have revoked your channel priviliges.\n")
         return
-    ch.comm = state_checks.REMOVE_BIT(ch.comm, merc.COMM_NOCLAN)
+    said = channels.words(ch, argument, "clan")
+    if said is None:
+        return
+    ch.comm &= ~CommFlag.NOCLAN
 
-    ch.send("You clan '%s'\n" % argument)
-    for d in merc.descriptor_list:
-        if (
-            d.is_connected(nanny.con_playing)
-            and d.character != ch
-            and ch.is_same_clan(d.character)
-            and not state_checks.IS_SET(d.character.comm, merc.COMM_NOCLAN)
-            and not state_checks.IS_SET(d.character.comm, merc.COMM_QUIET)
-        ):
-            merc.act(
-                "$n clans '$t'", ch, argument, d.character, merc.TO_VICT, merc.POS_DEAD
-            )
+    ch.send("You clan '%s'\n" % terminal.as_typed(said))
+    for listener, _player in channels.listeners(ch):
+        if ch.is_same_clan(listener) and not listener.comm & (CommFlag.NOCLAN | CommFlag.QUIET):
+            channels.hear(ch, listener, said, "$n clans '$t'", "clan", merc.POS_DEAD)
+    hooks.spoke(ch, said, "clan")
+
 
 api.register("clan", do_clantalk, pos=merc.POS_SLEEPING, level=0, log=merc.LOG_NORMAL, show=1)

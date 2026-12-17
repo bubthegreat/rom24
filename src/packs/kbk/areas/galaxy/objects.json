@@ -1,0 +1,684 @@
+[
+ {
+  "vnum": 9301,
+  "name": "comet's tail",
+  "short_descr": "a comet's tail",
+  "description": "A long, slender whip lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 2, 6, 4, 0],
+  "level": 10,
+  "weight": 10,
+  "cost": 390
+ },
+ {
+  "vnum": 9302,
+  "name": "arm hercules",
+  "short_descr": "the Titanic Arm plates of Hercules",
+  "description": "Arm plates of the Zodiac lie here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [7, 13, 8, 9, 0],
+  "level": 22,
+  "weight": 21,
+  "cost": 3100,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 22
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 22
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "arm",
+    "description": "These mighty armors have been worn by this immortal, since the ancient time.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9304,
+  "name": "belt orion",
+  "short_descr": "the Titanic Belt of Orion",
+  "description": "A belt of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [3, 6, 3, 4, 0],
+  "level": 17,
+  "weight": 10,
+  "cost": 3800,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 17
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "belt",
+    "description": "You can immediately see that it belongs to Orion, from the three stars\nengraved on it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9305,
+  "name": "skull draco",
+  "short_descr": "an ugly skull of Draco",
+  "description": "A massive skull of a dead Draco lies here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["hum", "magic", "no_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [15, 5, 5, "call lightning", 0],
+  "level": 14,
+  "weight": 8,
+  "cost": 4300
+ },
+ {
+  "vnum": 9306,
+  "name": "fleece aries",
+  "short_descr": "the Titanic Fleece of Aries",
+  "description": "A fleece of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [4, 8, 5, 5, 0],
+  "level": 20,
+  "weight": 10,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "fleece",
+    "description": "From a look it resembles the Golden Fleece that exists in the Greek myths.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9307,
+  "name": "hoof taurus",
+  "short_descr": "the Titanic Hoof of Taurus",
+  "description": "A hoof of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "feet"],
+  "value": [5, 10, 6, 6, 0],
+  "level": 20,
+  "weight": 18,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 20,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "hoof",
+    "description": "It is with these hooves that Taurus can stand against Orion's attacks.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9308,
+  "name": "mask gemini",
+  "short_descr": "the Titanic Mask of Gemini",
+  "description": "A mask of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_drop", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [4, 7, 4, 4, 0],
+  "level": 16,
+  "weight": 21,
+  "cost": 3600,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 16
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 16
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "mask",
+    "description": "You notice the mask has got two faces, one smiling and the other crying.\nYou don't know which way you should wear it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9309,
+  "name": "shell cancer",
+  "short_descr": "the Titanic Shell of Cancer",
+  "description": "A shell of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [9, 15, 10, 10, 0],
+  "level": 20,
+  "weight": 27,
+  "cost": 3800,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shell",
+    "description": "A shell which is dented in the middle, resulting from the Hercules' mighty\npound when the Crab was still an enemy of Hercules in ancient times.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9310,
+  "name": "skin leo",
+  "short_descr": "the Titanic Skin of Leo",
+  "description": "A skin of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "about"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 1740,
+  "extra_descr": [
+   {
+    "keyword": "skin",
+    "description": "A skin made of metal, which was worn by Hercules during his Ten Labours.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9311,
+  "name": "bracelet virgo",
+  "short_descr": "the Titanic Bracelet of Virgo",
+  "description": "A bracelet of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 15,
+  "weight": 13,
+  "cost": 2600,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 15
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bracelet",
+    "description": "A bracelet of purity and youth, only worn by selected virgins.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9312,
+  "name": "scale libra",
+  "short_descr": "the Titanic Scale of Libra",
+  "description": "A shield of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [24, 42, 27, 28, 0],
+  "level": 25,
+  "weight": 32,
+  "cost": 3900,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 25
+   },
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 25
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "scale",
+    "description": "It is a shield of justice, used in the ancient battle against injustice.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9313,
+  "name": "scale libra",
+  "short_descr": "the Titanic Scale of Libra",
+  "description": "A shield of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_drop"],
+  "wear_flags": ["take", "shield"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 32,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": 6,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": -30,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "scale",
+    "description": "It is a shield of injustice, it picks on the innocent.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9314,
+  "name": "sting scorpio",
+  "short_descr": "the Sting of Scorpio",
+  "description": "Sting of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 4, 4, 11, 0],
+  "level": 19,
+  "weight": 16,
+  "cost": 2700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 19
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 19
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sting",
+    "description": "This dreadful weapon put a lot of mortals to death before Scorpio was banished.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9315,
+  "name": "arrow sagittarius",
+  "short_descr": "the Arrow of Sagittarius",
+  "description": "The Arrow of Sagittarius lies here.",
+  "material": "mineral",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, 10, 10, "lightning bolt", 0],
+  "level": 11,
+  "weight": 8,
+  "cost": 3400,
+  "extra_descr": [
+   {
+    "keyword": "arrow",
+    "description": "It's an arrow of lightning; it will never miss any target.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9316,
+  "name": "bow sagittarius",
+  "short_descr": "the Titanic Bow of Sagittarius",
+  "description": "The Titanic Bow of Sagittarius lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 2, 9, 6, 0],
+  "level": 20,
+  "weight": 16,
+  "cost": 2800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bow",
+    "description": "The gigantic bow used by the Archer; it is a very powerful weapon.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9317,
+  "name": "horns capricon",
+  "short_descr": "the Titanic Horns of Capricorn",
+  "description": "A pair of horns of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "hands"],
+  "value": [6, 12, 7, 8, 0],
+  "level": 22,
+  "weight": 16,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 22
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "horn",
+    "description": "These strange horns are the work of gods, shaped to fit on hands.\nThey look powerful indeed.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9318,
+  "name": "vessel aquarius",
+  "short_descr": "the Ancient Vessel of Aquarius",
+  "description": "A vessel of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, 10, 10, "create spring", 0],
+  "level": 12,
+  "weight": 8,
+  "cost": 5900,
+  "extra_descr": [
+   {
+    "keyword": "vessel",
+    "description": "This vessel has been carried by the Water Bearer ever since she came to the\nZodiac.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9319,
+  "name": "tail pisces",
+  "short_descr": "the Titanic Tail of Pisces",
+  "description": "A fish tail of the Zodiac lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 21,
+  "weight": 22,
+  "cost": 950,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 21
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 21
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "tail",
+    "description": "This tail can actually be worn by mortals somehow as leggings ... another\nwork of the gods.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9320,
+  "name": "ring dignity",
+  "short_descr": "the Ring of Dignity",
+  "description": "A ring of specialty lies here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["glow", "hum", "invis", "magic", "anti_evil"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 26,
+  "weight": 4,
+  "cost": 4200,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 26
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 26
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring",
+    "description": "This ring belongs to Cassiopeia, queen of the Universe.\nMortals, do not touch!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9321,
+  "name": "sceptre might",
+  "short_descr": "the Sceptre of Might",
+  "description": "A sceptre of interest lies here.",
+  "material": "gold",
+  "item_type": "light",
+  "extra_flags": ["glow", "hum", "invis", "magic", "anti_evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 22,
+  "weight": 10,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 22
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sceptre",
+    "description": "You'd better give it back, or the king of the Universe will punish you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9322,
+  "name": "ring universe",
+  "short_descr": "the ring of the universe",
+  "description": "Here lies a fortune ... a small ring of power.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["glow", "hum", "invis", "magic", "bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 4,
+  "cost": 1690,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring",
+    "description": "It conceals the power of the universe.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9323,
+  "name": "great dipper",
+  "short_descr": "the Great Dipper of the Skies",
+  "description": "A dazzling white object lies on the ground.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "invis", "magic", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 4, 6, 6, 0],
+  "level": 29,
+  "weight": 16,
+  "cost": 4200,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 29
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 9324,
+  "name": "spring shoot",
+  "short_descr": "a spring shoot",
+  "description": "A shoot grows here, covered with dew.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 9325,
+  "name": "summer flower",
+  "short_descr": "a summer flower",
+  "description": "A flower grows here, waiting to be picked up.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 9326,
+  "name": "autumn leaf",
+  "short_descr": "an autumn leaf",
+  "description": "A leaf lies here, as if just fallen from a tree.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 9327,
+  "name": "winter branch",
+  "short_descr": "a winter branch",
+  "description": "A branch lies here, still covered with snow.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 9328,
+  "name": "chains andromeda",
+  "short_descr": "chains of Andromeda",
+  "description": "Some chains lie on the floor.",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["glow", "invis"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "chains",
+    "description": "They certainly look important!\n"
+   }
+  ]
+ }
+]

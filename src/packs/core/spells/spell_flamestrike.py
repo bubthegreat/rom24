@@ -1,9 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_magic
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_magic, merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,13 +21,15 @@ from rom24 import merc
     msg_off="!Flamestrike!",
     msg_obj="",
 )
-def spell_flamestrike(ctx):
+def spell_flamestrike(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_flamestrike: fire damage of (6 + level / 2)d8 to the target; a save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    dam = game_utils.dice(6 + level // 2, 8)
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(6 + game_utils.c_div(level, 2), 8))
     if handler_magic.saves_spell(level, victim, merc.DAM_FIRE):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_FIRE, True)

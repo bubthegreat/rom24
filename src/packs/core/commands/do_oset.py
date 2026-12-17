@@ -1,16 +1,17 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, handler_item, merc
+from rom24.flags import ExtraFlag, WearFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
 
-
-def do_oset(ctx):
+def do_oset(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_oset (3864-3972)."""
     ch = ctx.ch
-    argument = ctx.arg
+    argument = game_utils.smash_tilde(ctx.arg)
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
     arg3 = argument
@@ -27,30 +28,29 @@ def do_oset(ctx):
         ch.send("Nothing like that in heaven or earth.\n")
         return
     # Snarf the value (which need not be numeric).
-    value = int(arg3) if arg3.isdigit() else -1
-    if value == -1:
-        ch.do_oset("")
-    # Set something.
+    value = game_utils.atoi(arg3)
+    # Set something. The values, extra flags and wear flags are stock's
+    # numbers; handler_item stores them in the port's named form.
     if arg2 == "value0" or arg2 == "v0":
-        obj.value[0] = min(50, value)
+        handler_item.set_stock_value(obj, 0, min(50, value))
         return
     if arg2 == "value1" or arg2 == "v1":
-        obj.value[1] = value
+        handler_item.set_stock_value(obj, 1, value)
         return
     if arg2 == "value2" or arg2 == "v2":
-        obj.value[2] = value
+        handler_item.set_stock_value(obj, 2, value)
         return
     if arg2 == "value3" or arg2 == "v3":
-        obj.value[3] = value
+        handler_item.set_stock_value(obj, 3, value)
         return
     if arg2 == "value4" or arg2 == "v4":
-        obj.value[4] = value
+        handler_item.set_stock_value(obj, 4, value)
         return
     if "extra".startswith(arg2):
-        obj.extra_flags = value
+        obj.extra_flags = ExtraFlag(value)
         return
     if "wear".startswith(arg2):
-        obj.wear_flags = value
+        obj.wear_flags = WearFlag(value)
         return
     if "level".startswith(arg2):
         obj.level = value

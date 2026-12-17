@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Blight",
+ "credits": "{35 50} Stile   Blight",
+ "file_name": "blight.are",
+ "index": 66,
+ "min_vnum": 15001,
+ "max_vnum": 16099
+}

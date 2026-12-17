@@ -1,0 +1,564 @@
+[
+ {
+  "vnum": 13900,
+  "name": "parchment red seal",
+  "short_descr": "a red tinted seal",
+  "description": "A piece of parchment with red tinted writing is here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 13902,
+  "name": "claw black rakshasa",
+  "short_descr": "claws of a black rakshasa",
+  "description": "A large set of black claws is here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 12, 3, 5, 0],
+  "level": 40,
+  "weight": 16,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13903,
+  "name": "claws red rakshasa",
+  "short_descr": "the claws of a red rakshasa",
+  "description": "A set of red rakshasa claws are on the ground.",
+  "material": "bone",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [22, 35, 28, 17, 0],
+  "level": 40,
+  "weight": 16,
+  "cost": 16000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13904,
+  "name": "claws brown rakshasa",
+  "short_descr": "a pair of brown rakshasa claws",
+  "description": "A pair of brown claws are lying on the floor.",
+  "material": "bone",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [18, 29, 23, 13, 0],
+  "level": 36,
+  "weight": 18,
+  "cost": 14000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": 4,
+    "level": 36
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 36
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 36
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13905,
+  "name": "sceptre gold",
+  "short_descr": "a sceptre of gold",
+  "description": "A sceptre made of pure gold lies on the ground.",
+  "material": "gold",
+  "item_type": "trash",
+  "extra_flags": ["dark", "evil", "invis", "anti_good"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 10,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13906,
+  "name": "serpent twined ring",
+  "short_descr": "a serpent twined ring",
+  "description": "A ring in the form of an entwined serpent is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "invis", "magic", "anti_good"],
+  "wear_flags": ["take", "finger"],
+  "value": [31, 20, 31, 19, 12],
+  "level": 45,
+  "weight": 5,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 45
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13907,
+  "name": "black coat fur rakshasa",
+  "short_descr": "a coat of black rakshasa fur",
+  "description": "A large pile of black fur is on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [40, 52, 40, 74, 0],
+  "level": 47,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 47
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13908,
+  "name": "dual dual-bladed axe beholderkin slayer",
+  "short_descr": "a dual-bladed axe named 'Beholderkin Slayer",
+  "description": "A huge axe with two sharp sides is lying on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 5, 7, 1, 0],
+  "level": 50,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -8,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13912,
+  "name": "blood collar",
+  "short_descr": "a blood-soaked collar",
+  "description": "A collar covered in sticky blood is on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_good", "anti_neutral"],
+  "wear_flags": ["take", "neck"],
+  "value": [29, 19, 29, 18, 10],
+  "level": 40,
+  "weight": 13,
+  "cost": 13000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 40
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13913,
+  "name": "red ioun stone",
+  "short_descr": "a red ioun stone",
+  "description": "A deep red stone hums softly as it hovers in the air.",
+  "material": "stone",
+  "item_type": "trash",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 9,
+  "cost": 9999,
+  "extra_descr": [
+   {
+    "keyword": "red ioun stone",
+    "description": "It seems to be humming and just floating, doing nothing...\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13914,
+  "name": "signet ring royal rakshasa",
+  "short_descr": "a royal rakshasa signet ring",
+  "description": "A large distinct ring with royal markings is on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [24, 16, 24, 15, 5],
+  "level": 40,
+  "weight": 5,
+  "cost": 19000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13916,
+  "name": "golden crown gold",
+  "short_descr": "a crown of gold",
+  "description": "A golden crown has been left sitting on the floor.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 27,
+  "cost": 11999,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13917,
+  "name": "necklace diamond",
+  "short_descr": "a diamond studded necklace",
+  "description": "A string of sparkling diamonds is here.",
+  "material": "gem",
+  "item_type": "treasure",
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 45,
+  "weight": 8,
+  "cost": 12099,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13920,
+  "name": "steel shield emblem rakshasa pride",
+  "short_descr": "an emblem of rakshasa pride",
+  "description": "A large plate of steel bearing the mark of the rakshasa is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "shield"],
+  "value": [144, 96, 144, 90, 15],
+  "level": 50,
+  "weight": 41,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 13921,
+  "name": "claw tiger",
+  "short_descr": "the claw of a massive tiger",
+  "description": "A huge, deadly looking tiger claw is lying here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 9, 5, 5, 0],
+  "level": 48,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 48
+   },
+   {
+    "location": 18,
+    "modifier": -4,
+    "level": 48
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["necromancer"]
+   }
+  },
+  "vnum": 13922,
+  "name": "phylactery abominations",
+  "short_descr": "the phylactery of abominations",
+  "description": "An evil looking phylactery lies here.",
+  "material": "stone",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_drop", "anti_good", "no_remove", "vis_death", "no_locate", "no_uncurse"],
+  "wear_flags": ["take", "body"],
+  "value": [142, 81, 121, 60, 0],
+  "level": 60,
+  "weight": 33,
+  "cost": 0
+ }
+]

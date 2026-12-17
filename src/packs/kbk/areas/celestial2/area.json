@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Celestial Area",
+ "credits": "{31 51} Deomani Celestial Area",
+ "file_name": "celestial2.are",
+ "index": 60,
+ "min_vnum": 10100,
+ "max_vnum": 10199
+}

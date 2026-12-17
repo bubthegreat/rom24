@@ -1,0 +1,121 @@
+[
+ {
+  "vnum": 9900,
+  "name": "Entrance to the gutted inn",
+  "description": "A battered sign swings on rusted hinges on a breeze before this husk of an inn. Perhaps\na great place of rest at one time, charred embers still smolder upon the doorframe and\nthe shattered remains of bottles litter the ground. Whatever force came upon this place\nthey made sure to make it an unwelcome sight to all visitors in their destruction.\nUpon the charred porch of the inn, is a simple woven rug, upon which lays a strange\nform of a dog, blinking in and out of physical form.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 9901,
+    "description": "A large dark room lays empty to the north.\n"
+   },
+   "south": {
+    "to": 7804,
+    "description": "You can return to the natural beauty of the overlook to the south.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "Perhaps the name of the old inn has been scratched out and now the weathered sign simply\nreads, \" No ale here. Go away.\" in an almost illegible script.\n"
+   },
+   {
+    "keyword": "keyword",
+    "description": ""
+   }
+  ]
+ },
+ {
+  "vnum": 9901,
+  "name": "The darkened common room",
+  "description": "Tables lie overturned and splinters of wood infest the floor from the hacked remains of\nstools. A fine brick fireplace that once blazed with a bright, vibrant light to tell\ntales by is now stacked full of charred rotting skulls. Every wall is coated with a brown \nsludge that drips down upon the rotten floor. In places various words have been scratched\ninto the walls, ranging from the most insane ramblings to words of bizarre wisdom.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 9904,
+    "description": "A nerve wracking cackle echoes from the north, as well as an odor of stale ale.\n"
+   },
+   "east": {
+    "to": 9902,
+    "description": "A splintered doorframe hangs haphazardly to the east.\n"
+   },
+   "south": {
+    "to": 9900
+   },
+   "west": {
+    "to": 9903,
+    "description": "A foul odor drifts in from the west, as trails of slime lead that way.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "wisdom",
+    "description": "In a frantic scribbled script reads, \" If I had a gold coin for every person I ever\nknew, I would have an empty coinpurse, because the gold went to ale.\".\n"
+   },
+   {
+    "keyword": "ramblings",
+    "description": "A wild mess of scribblings coat the walls, some of them read, \" Often I like to eat out\nof a bowl made of skulls. Only because it makes me feel like I get smarter.\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9902,
+  "name": "Blasted gambling hall",
+  "description": "The many gaming tables are smashed to bits by mighty blows and now lie in rubble about\nthe hall. Various dice and a few scattered cards can be seen amongst the scraps, almost\nas if the attack that destroyed this room came without notice upon the unsuspecting\nplayers themselves. A massive portion of the eastern wall has been blown outward by\nsome tremendous force unveiling a vibrant green sanctuary.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 9905,
+    "description": "A glow of green can be seen through the blasted wall to the east.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 9901,
+    "description": "The common room lays in rubble to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 9903,
+  "name": "The slime coated kitchen",
+  "description": "The fragrant scent of fresh baked lamb and pastries no longer belong here, instead they\nhave been replaced by a foul, damp odor festering within the puddles of slime that coat\nthe floor. A thick gel drips from the ceiling, threatening to coat the entire room in\nits pungent funk. Slowly oozing along one side of the wall is a massive cube of this\nthick gelatin trembling with each unexpected contour of the kitchen. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "law", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 9901,
+    "description": "You may retreat from this slimy hell to the east.\n"
+   }
+  }
+ },
+ {
+  "vnum": 9904,
+  "name": "The ruins of the bar",
+  "description": "A fine oaken bar, split in twain runs across the northern part of this room. Everything\nof worth has been stripped from here, leaving only remnants of shattered glass and\na few sparse bones. Behind the bar the shelves are smashed inward creating a fine mess\nof splintered wood to gaze at while you wish you had a drink. A solid pillar of black\nglass rises in front of the bar, with a crazed looking man leaning upon it.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 9901,
+    "description": "The darkened common room lies silent to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 9905,
+  "name": "Behind the inn",
+  "description": "The blasted wall is towards the west overlooking this eerie grove. Fog swirls madly\nabout the shrubs and trunks of mighty trees, encasing all who walk here in its shroud.\nApparently added on, much after the inn's demise, it provides a clear view of the\nvale of the elves towards the north and below. Nothing more than a defensive measure\nor perhaps just a wild fit has made this one of the most breathtaking views in the land.\n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "nowhere", "no_newbie", "no_summon", "no_consecrate"],
+  "exits": {
+   "west": {
+    "to": 9902,
+    "description": "The razed gambling hall is towards the west.\n",
+    "key": 0
+   }
+  }
+ }
+]

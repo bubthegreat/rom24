@@ -1,19 +1,23 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, game_utils, merc, special, state_checks, world_classes
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import world_classes
-from rom24 import state_checks
-from rom24 import special
 
-
-def do_string(ctx):
+def do_string(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_string: change a text of a character (name, short, long, desc, title, spec) or of an object.
+    A PC's name cannot be changed."""
     ch = ctx.ch
-    argument = ctx.arg
+    # Stock act_wiz.c 3709: smash_tilde(argument) first.
+    argument = game_utils.smash_tilde(ctx.arg)
     argument, type = game_utils.read_word(argument)
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
@@ -53,18 +57,24 @@ def do_string(ctx):
             if victim.is_npc():
                 ch.send("Not on NPC's.\n")
                 return
-            game_utils.set_title(victim, arg3)
+            game_utils.set_title(
+                cast("Pc", victim), arg3
+            )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
             return
         if "spec".startswith(arg2):
             if not victim.is_npc():
                 ch.send("Not on PC's.\n")
                 return
-            spec = state_checks.prefix_lookup(special.spec_table, arg3)
-            if not spec:
+            # Stock assigns before it tests (act_wiz.c 3792): a name that
+            # matches no spec fun clears the mob's spec_fun.
+            cast("Npc", victim).spec_fun = state_checks.prefix_lookup(
+                {name: name for name in special.spec_table}, arg3
+            )  # Npc: the is_npc() test above returned for a player (see Living.is_npc)
+            if not cast(
+                "Npc", victim
+            ).spec_fun:  # Npc: the is_npc() test above returned for a player (see Living.is_npc)
                 ch.send("No such spec fun.\n")
                 return
-            victim.spec_fun = spec
-            ch.send("spec_fun set.\n")
             return
     if "object".startswith(type):
         # string an obj
@@ -90,7 +100,8 @@ def do_string(ctx):
             ed = world_classes.ExtraDescrData()
             ed.keyword = arg3
             ed.description = argument
-            obj.extra_descr.append(ed)
+            # Stock puts the new one at the head of obj->extra_descr.
+            obj.extra_descr.insert(0, ed)
             return
     # echo bad use message
     ch.do_string("")

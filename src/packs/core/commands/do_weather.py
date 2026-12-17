@@ -1,17 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, handler_game, merc, state_checks
 
 logger = logging.getLogger(__name__)
 
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import interp
-from rom24 import state_checks
-from rom24 import api
 
-
-def do_weather(ctx):
+def do_weather(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_weather: describe the sky and the wind. Only works outdoors."""
     ch = ctx.ch
-    argument = ctx.arg
     sky_look = ["cloudless", "cloudy", "rainy", "lit by flashes of lightning"]
     if not state_checks.IS_OUTSIDE(ch):
         ch.send("You can't see the weather indoors.\n")
@@ -21,9 +19,7 @@ def do_weather(ctx):
         "The sky is %s and %s.\n"
         % (
             sky_look[handler_game.weather_info.sky],
-            "a warm southerly breeze blows"
-            if handler_game.weather_info.change >= 0
-            else "a cold northern gust blows",
+            "a warm southerly breeze blows" if handler_game.weather_info.change >= 0 else "a cold northern gust blows",
         )
     )
     return

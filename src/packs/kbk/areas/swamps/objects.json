@@ -1,0 +1,571 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 40
+   }
+  },
+  "vnum": 1500,
+  "name": "iron spear",
+  "short_descr": "an iron spear",
+  "description": "An iron spear has been left on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 6, 6, 11, 0],
+  "level": 30,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 1501,
+  "name": "scaly leather armor",
+  "short_descr": "some scaly leather armor",
+  "description": "A set of scaly leather armor lies here on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof", "no_disarm"],
+  "wear_flags": ["take", "body"],
+  "value": [17, 30, 19, 20, 0],
+  "level": 30,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 1502,
+  "name": "corroded sword",
+  "short_descr": "a corroded sword",
+  "description": "A sword corroded by digestive juices lies here on the ground.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "no_remove", "rot_death", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 7, 3, 8],
+  "level": 40,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": 10,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 1503,
+  "name": "walking stick",
+  "short_descr": "a walking stick",
+  "description": "A small stick covered in runes has been left on the ground.",
+  "material": "wood",
+  "item_type": "wand",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [60, 10, 5, "sleep", 0],
+  "level": 35,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 1504,
+  "name": "transparent wings",
+  "short_descr": "some transparent wings",
+  "description": "A pair of transparent wings is all that remains of a giant insect.",
+  "material": "magic",
+  "item_type": "pill",
+  "extra_flags": ["magic", "vis_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, "fly", "pass door", "", ""],
+  "level": 40,
+  "weight": 1,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 1505,
+  "name": "turtle shell ",
+  "short_descr": "a large turtle shell",
+  "description": "The remainder of a large turtle lies here on the ground.",
+  "material": "ceramic",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_drop", "vis_death", "no_disarm"],
+  "wear_flags": ["take", "shield"],
+  "value": [72, 72, 72, 36, 0],
+  "level": 50,
+  "weight": 25,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 50
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 50,
+    "where": 3,
+    "bitvector": 16
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 12
+   }
+  },
+  "vnum": 1506,
+  "name": "long white coat overcoat",
+  "short_descr": "a long white coat",
+  "description": "A long white overcoat has been left on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [21, 27, 21, 39, 0],
+  "level": 40,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 70,
+    "level": 40
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 1507,
+  "name": "test tube",
+  "short_descr": "a test tube",
+  "description": "A small glass test tube seems to have been misplaced.",
+  "material": "glass",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 1508,
+  "name": "magnifying glass",
+  "short_descr": "a magnifying glass",
+  "description": "A wooden handled magnifying glass has been dropped here.",
+  "material": "glass",
+  "item_type": "staff",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, 3, 3, "detect invis", 0],
+  "level": 40,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 35
+   }
+  },
+  "vnum": 1509,
+  "name": "broken leash",
+  "short_descr": "a broken leash",
+  "description": "A broken leather leash has been ripped off an animal's neck.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["no_disarm"],
+  "wear_flags": ["take", "neck"],
+  "value": [13, 22, 14, 15, 0],
+  "level": 35,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 1510,
+  "name": "steel bowie knife",
+  "short_descr": "a steel bowie knife",
+  "description": "A steel bowie knife has been left unattended.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 6, 11, 136],
+  "level": 52,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 9
+   }
+  },
+  "vnum": 1511,
+  "name": "barbed chain whip",
+  "short_descr": "a barbed-chain whip",
+  "description": "A long slender chain with steel barbs glows with evil energies.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 8, 6, 3, 140],
+  "level": 50,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 1512,
+  "name": "gold amulet",
+  "short_descr": "a gold amulet",
+  "description": "A small chain with a gold amulet needs a new owner.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["magic", "no_remove", "no_uncurse"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 0
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 0,
+    "where": 0,
+    "bitvector": 1025
+   }
+  ]
+ },
+ {
+  "vnum": 1513,
+  "name": "old axe",
+  "short_descr": "an old axe",
+  "description": "An old axe lies here in a heap of garbage.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 5, 5, 3, 32],
+  "level": 30,
+  "weight": 37,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 1514,
+  "name": "shoes",
+  "short_descr": "some shoes",
+  "description": "A pair of old leather shoes are here covered in muck.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [6, 10, 6, 6, 0],
+  "level": 22,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 50
+   }
+  },
+  "vnum": 1515,
+  "name": "apple",
+  "short_descr": "apple",
+  "description": "An old apple lies here half rotten.",
+  "material": "energy",
+  "item_type": "pill",
+  "extra_flags": ["magic", "vis_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, "bless", "", "", ""],
+  "level": 40,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "vnum": 1516,
+  "name": "carrot",
+  "short_descr": "carrot",
+  "description": "An old carrot lies here half rotten.",
+  "material": "energy",
+  "item_type": "pill",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [60, "poison", "plague", "", ""],
+  "level": 40,
+  "weight": 5,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 1517,
+  "name": "vial blood",
+  "short_descr": "a vial of blood",
+  "description": "Amazingly enough you find a glass vial in the left over remains.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, "detect magic", "", "", ""],
+  "level": 40,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 1518,
+  "name": "murky potion brown",
+  "short_descr": "a murky brown potion",
+  "description": "A murky brown potion is here on the ground.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic", "inventory"],
+  "wear_flags": ["take", "hold"],
+  "value": [35, "cure blindness", "", "", ""],
+  "level": 35,
+  "weight": 7,
+  "cost": 2500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 50
+   }
+  },
+  "vnum": 1519,
+  "name": "crimson flask",
+  "short_descr": "a crimson flask",
+  "description": "A flask filled with crimson liquid is for sale here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["inventory", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, "cure critical", "cure critical", "", ""],
+  "level": 40,
+  "weight": 7,
+  "cost": 5000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 1520,
+  "name": "sleeves pockets",
+  "short_descr": "a pair of sleeves with many pockets",
+  "description": "Some sleeves made of pure energy crackle on the ground.",
+  "material": "energy",
+  "item_type": "container",
+  "extra_flags": ["hum", "magic", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "arms"],
+  "value": [100, 0, 0, 15, 75],
+  "level": 55,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 55
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 55,
+    "where": 3,
+    "bitvector": 16384
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 1521,
+  "name": "violet potion",
+  "short_descr": "a violet potion",
+  "description": "A violet potion has been dropped by a salesman.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic", "inventory", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, "plague", "", "", ""],
+  "level": 40,
+  "weight": 7,
+  "cost": 4000
+ }
+]

@@ -1,0 +1,2658 @@
+[
+ {
+  "vnum": 13500,
+  "name": "On a woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods.  The\nsounds of animals resound all about you and leaves rustle softly in the\nwind.  Above you the high tree top canopy blocks out much of the sun, making\nthe region seem darker than it really is.  A dirt path heads westwards into\nthe region.  \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 26107,
+    "key": 0
+   },
+   "west": {
+    "to": 13501,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13501,
+  "name": "On a woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. The dirt pathway heads west and east.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13500,
+    "key": 0
+   },
+   "west": {
+    "to": 13502,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13502,
+  "name": "On a woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. The dirt path turns north and east.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13503,
+    "key": 0
+   },
+   "east": {
+    "to": 13501,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13503,
+  "name": "On a woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. The dirt path continues north and south.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13504,
+    "key": 0
+   },
+   "south": {
+    "to": 13502,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13504,
+  "name": "On a woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. The dirt path continues north where it curves west,\nand south.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13505,
+    "key": 0
+   },
+   "south": {
+    "to": 13503,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13505,
+  "name": "A turn in the woodland trail",
+  "description": "The trail curves west and south here. The droppings of animals and the\nsigns of frequent passage by them is an indication that this region is\nsafer than the dark shadows covering it suggest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 13504,
+    "key": 0
+   },
+   "west": {
+    "to": 13506,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13506,
+  "name": "On a woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. The dirt path continues north and east.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13507,
+    "key": 0
+   },
+   "east": {
+    "to": 13505,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13507,
+  "name": "A T-junction in the woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. To the west you can hear faint sounds of running\nwater and the noises of people. The path continues north and south.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13508,
+    "key": 0
+   },
+   "south": {
+    "to": 13506,
+    "key": 0
+   },
+   "west": {
+    "to": 13609,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13508,
+  "name": "On a woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. The path continues north and south.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13509,
+    "key": 0
+   },
+   "south": {
+    "to": 13507,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13509,
+  "name": "On a woodland trail",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. To the west the path heads onto a small bridge over\na river, while to the south it leads off into the woods.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 13508,
+    "key": 0
+   },
+   "west": {
+    "to": 13510,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13510,
+  "name": "On a small wooden bridge",
+  "description": "You are standing on a small bridge leading across a deep running river. Loud\ngurgling water rushes beneath you and froths up along the river banks. Off to\nthe south you can make out a small lake where the river ends, and to the west\nyou can see buildings of some sort nestled between this bridge and one further\non.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13509,
+    "key": 0
+   },
+   "west": {
+    "to": 13511,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13511,
+  "name": "Southern outskirts of Greenleaf dale",
+  "description": "You stand amidst a small cluster of buildings between two bridges. The woods\naround you are thick and well kept, showing very little sign of human ruin that\nnormally accompanies human settlement. To the north you can see a small house\nand south is what looks like a guard outpost. The path heads east across a\nbridge and westwards into Greenleaf dale.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13621,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13510,
+    "key": 0
+   },
+   "south": {
+    "to": 13617,
+    "description": "A guard post.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 13512,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13512,
+  "name": "Southern outskirts of Greenleaf dale",
+  "description": "You stand amidst a small cluster of buildings between two bridges. The woods\naround you are thick and well kept, showing very little sign of human ruin that\nnormally accompanies human settlement. To the north you can see a small house.\nThe path heads east and west amongst the buildings.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13620,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13511,
+    "key": 0
+   },
+   "west": {
+    "to": 13513,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13513,
+  "name": "Southern outskirts of Greenleaf dale",
+  "description": "You stand amidst a small cluster of buildings between two bridges. The woods\naround you are thick and well kept, showing very little sign of human ruin that\nnormally accompanies human settlement. To the north and south you can see\na pair of small houses. The path heads east amidst the buildings, and west\nacross a small bridge.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13619,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13512,
+    "key": 0
+   },
+   "south": {
+    "to": 13618,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13514,
+    "description": "On a small bridge.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13514,
+  "name": "On a small wooden bridge",
+  "description": "You are standing on a small bridge leading across a deep running river.\nLoud gurgling water rushes beneath you and froths up along the river\nbanks. To the north you can make out a town of somesort, while to the east\nis a bridge leading to a small cluster of buildings. The path heads east\nover the bridge, and west towards the township.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13513,
+    "key": 0
+   },
+   "west": {
+    "to": 13515,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13515,
+  "name": "On a the woodland trail",
+  "description": "You stand on a well travelled dirt pathway through a thick forest. The\nregion is dark from the choking tree canopy but it is a dark that is\ncomforting rather than menacing. To the east is a small bridge leading to\nsome building, while the path heads west to a bend.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13514,
+    "key": 0
+   },
+   "west": {
+    "to": 13516,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13516,
+  "name": "A bend in the woodland path",
+  "description": "You are at a sharp bend in the path through the woods. It heads north towards\nsome buildings and more cultivated land, or east into the woods and a small\nbridge further off.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13517,
+    "key": 0
+   },
+   "east": {
+    "to": 13515,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13517,
+  "name": "A path in the woodlands",
+  "description": "You are on a path through some thick woodland forest. Although the region is\ndark from the overhanging tree cover you can still make out the well used path\nwith little problem. Northwards you can see buildings, while south the path\nheads into a bend.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13518,
+    "key": 0
+   },
+   "south": {
+    "to": 13516,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13518,
+  "name": "At the entrance to Greenleaf dale",
+  "description": "You stand at the entrance to a small township. The thick and dark forest\naround it seems strangely comforting, like a protective shell from the\nrest of the harsh world. To the east you can see a small house of some\nlocal resident. The path heads northwards into the township or south into\nthe surrounding forests.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13519,
+    "key": 0
+   },
+   "east": {
+    "to": 13576,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13517,
+    "description": "On a path through the woodlands.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13519,
+  "name": "A pathway through the township",
+  "description": "You are walking on a well kept and regularly frequented path through the\nsmall township here in the forest. The air is fresh and there is an\nunexplainable feeling of peace from all around. To the east and west lie\nsmall houses, while the path leads north to a common square and south out\nof the town.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13520,
+    "key": 0
+   },
+   "east": {
+    "to": 13577,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13518,
+    "key": 0
+   },
+   "west": {
+    "to": 13578,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13520,
+  "name": "At a common square in the township",
+  "description": "You stand within a large open gravel square set aside for the town's\nway-point. Signs and small makeshift stalls line the intersecting paths as\npeople try to make the most of the busy and industrius crossing. The path\ncontinues north and south through the township. Eastwards you can see the\nmajority of the town buildings and what looks like a market place, and\nwest appears to head off into some fields.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13521,
+    "key": 0
+   },
+   "east": {
+    "to": 13530,
+    "key": 0
+   },
+   "south": {
+    "to": 13519,
+    "key": 0
+   },
+   "west": {
+    "to": 13571,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13521,
+  "name": "A pathway through the township",
+  "description": "You are walking on a well kept and regularly frequented path through the small\ntownship here in the forest. The air is fresh and there is an unexplainable\nfeeling of peace from all around. To the east lies a small house, while\nthe path leads north out of the town or south to a common square.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13522,
+    "key": 0
+   },
+   "east": {
+    "to": 13584,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13520,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13522,
+  "name": "A pathway through the township",
+  "description": "You are walking on a well kept and regularly frequented path through the small\ntownship here in the forest. The air is fresh and there is an unexplainable\nfeeling of peace from all around. To the east and west lie small houses, while\nthe path leads north out of the town, or south into it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13523,
+    "key": 0
+   },
+   "east": {
+    "to": 13583,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13521,
+    "key": 0
+   },
+   "west": {
+    "to": 13582,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13523,
+  "name": "A pathway through the township",
+  "description": "You are walking on a well kept and regularly frequented path through the small\ntownship here in the forest. The air is fresh and there is an unexplainable\nfeeling of peace from all around. For some reason the path is not quite so well\ntravelled this far north of the town. The path leads north out of the town, or\nsouth into it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13524,
+    "key": 0
+   },
+   "south": {
+    "to": 13522,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13524,
+  "name": "The northern outskirts of Greenleaf dale",
+  "description": "You stand on a small pathway at the northern end of a small township. Around\nyou the forest is thick and dark, covered in flickering shadows. The pathway\nhere is not too well defined and shows an evident lack of use. The path leads\neast out of the town, or south towards it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13525,
+    "key": 0
+   },
+   "south": {
+    "to": 13523,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13525,
+  "name": "The northern outskirts of Greenleaf dale",
+  "description": "You stand on a small pathway at the northern end of a small township. Around\nyou the forest is thick and dark, covered in flickering shadows. The pathway\nhere is not too well defined and shows an evident lack of use. The path leads\neast and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13526,
+    "key": 0
+   },
+   "west": {
+    "to": 13524,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13526,
+  "name": "The northern outskirts of Greenleaf dale",
+  "description": "You stand on a small pathway at the northern end of a small township. Around\nyou the forest is thick and dark, covered in flickering shadows. The pathway\nhere is not too well defined and shows an evident lack of use. The path leads\nwest back to the town, or north towards a small cluster of isolated buildings.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13527,
+    "key": 0
+   },
+   "west": {
+    "to": 13525,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13527,
+  "name": "The northern outskirts of Greenleaf dale",
+  "description": "You stand on a small pathway at the northern end of a small township. Around\nyou the forest is thick and dark, covered in flickering shadows. The pathway\nhere is not too well defined and shows an evident lack of use. To the east and\nwest are small buildings, while the path itself leads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13528,
+    "key": 0
+   },
+   "east": {
+    "to": 13624,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13526,
+    "key": 0
+   },
+   "west": {
+    "to": 13626,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13528,
+  "name": "The northern outskirts of Greenleaf dale",
+  "description": "You stand on a small pathway at the northern end of a small township. Around\nyou the forest is thick and dark, covered in flickering shadows. The pathway\nhere is not too well defined and shows an evident lack of use. To the east and\nwest are small buildings, while the path itself leads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13529,
+    "key": 0
+   },
+   "east": {
+    "to": 13625,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13527,
+    "key": 0
+   },
+   "west": {
+    "to": 13627,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13529,
+  "name": "The northern outskirts of Greenleaf dale",
+  "description": "You stand at the very northern end of what could possibly be called the\ntownship. Even here there is more forest than civilised land and the trees seem\ndarker and more intimidating than elsewhere. To the south lies a small cluster\nof buildings, and eastwards the forest grows thicker and darker.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13606,
+    "key": 0
+   },
+   "south": {
+    "to": 13528,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13530,
+  "name": "A pathway through the township",
+  "description": "You stand upon a well kept gravel path. Around you the thick forest\nprovides a comforting cover from the rest of the world, and soft noises of\nanimals can be heard. To the north is a small building labelled 'customs'.\nEast of here the path heads towards the main township, while west there is\na large common square.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13557,
+    "key": 0
+   },
+   "east": {
+    "to": 13531,
+    "key": 0
+   },
+   "west": {
+    "to": 13520,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13531,
+  "name": "Within the main township",
+  "description": "You stand amongst small buildings in the township of Greenleaf dale. Trees\nline the pathway all around you and it almost seems like you are within a\nforest rather than a town. To the north and south are small houses, and to\nthe east there is a large open market place. West leads back out of the\nmain township.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13558,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13535,
+    "key": 0
+   },
+   "south": {
+    "to": 13559,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13530,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13532,
+  "name": "NW corner of the Dale market",
+  "description": "You stand within a bustling market place filled with the sounds of\ncommerce and everyday living. Smells of sweet meets and bread waft through\nthe air and music can be heard from somewhere nearby. To the north there\nis a baker's shop from which the smells of fresh bread are coming. West is\na small tavern filled with drunken laughter.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13550,
+    "description": "The Dale baker's shop.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 13533,
+    "key": 0
+   },
+   "south": {
+    "to": 13535,
+    "key": 0
+   },
+   "west": {
+    "to": 13549,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13533,
+  "name": "Northern end of the Dale Market",
+  "description": "You stand within a bustling market place filled with the sounds of\ncommerce and everyday living. Smells of sweet meets and bread waft through\nthe air and music can be heard from somewhere nearby. To the north is a\nlarge inn filled with happy partons.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13628,
+    "key": 0
+   },
+   "east": {
+    "to": 13534,
+    "key": 0
+   },
+   "south": {
+    "to": 13536,
+    "key": 0
+   },
+   "west": {
+    "to": 13532,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13534,
+  "name": "NE corner of the Dale market",
+  "description": "You stand within a bustling market place filled with the sounds of\ncommerce and everyday living. Smells of sweet meets and bread waft through\nthe air and music can be heard from somewhere nearby. North of here is a\nloud armorer's shop and east is an accompanying weaponsmith.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13551,
+    "key": 0
+   },
+   "east": {
+    "to": 13552,
+    "key": 0
+   },
+   "south": {
+    "to": 13537,
+    "key": 0
+   },
+   "west": {
+    "to": 13533,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13535,
+  "name": "Western side of the Dale market",
+  "description": "You stand within a bustling market place filled with the sounds of\ncommerce and everyday living. Smells of sweet meets and bread waft through\nthe air and music can be heard from somewhere nearby. The market spreads\nout to the north, east and south. A small pathway heads west out of the\nmain market.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13532,
+    "key": 0
+   },
+   "east": {
+    "to": 13536,
+    "key": 0
+   },
+   "south": {
+    "to": 13538,
+    "key": 0
+   },
+   "west": {
+    "to": 13531,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13536,
+  "name": "Centre of the Dale market",
+  "description": "You stand within the centre of the township's main trading square. All\naround you people are busy buying goods and talking to neighbours. Loud\nsounds and strong smells greet you at every turn and assault your senses.\nAll around you the market spreads out.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13533,
+    "key": 0
+   },
+   "east": {
+    "to": 13537,
+    "key": 0
+   },
+   "south": {
+    "to": 13539,
+    "key": 0
+   },
+   "west": {
+    "to": 13535,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13537,
+  "name": "Eastern side of the Dale market",
+  "description": "You stand within a bustling market place filled with the sounds of\ncommerce and everyday living. Smells of sweet meets and bread waft through\nthe air and music can be heard from somewhere nearby. The market heads off\nto the north,south and west. To the east lies a wide path heading towards\nwhat look like houses.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13534,
+    "key": 0
+   },
+   "east": {
+    "to": 13541,
+    "key": 0
+   },
+   "south": {
+    "to": 13540,
+    "key": 0
+   },
+   "west": {
+    "to": 13536,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13538,
+  "name": "SW corner of the Dale market",
+  "description": "You stand within a bustling market place filled with the sounds of\ncommerce and everyday living. Smells of sweet meets and bread waft through\nthe air and music can be heard from somewhere nearby. To the south is a\nstrange shop with a sign bearing a crescent moon. West is a shop selling\nforest clothing for the local hunters and trappers.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13535,
+    "key": 0
+   },
+   "east": {
+    "to": 13539,
+    "key": 0
+   },
+   "south": {
+    "to": 13555,
+    "key": 0
+   },
+   "west": {
+    "to": 13556,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13539,
+  "name": "Southern end of the Dale market",
+  "description": "You stand within a bustling market place filled with the sounds of\ncommerce and everyday living. Smells of sweet meets and bread waft through\nthe air and music can be heard from somewhere nearby.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13536,
+    "key": 0
+   },
+   "east": {
+    "to": 13540,
+    "key": 0
+   },
+   "west": {
+    "to": 13538,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13540,
+  "name": "SE corner of the Dale market",
+  "description": "You stand within a bustling market place filled with the sounds of\ncommerce and everyday living. Smells of sweet meets and bread waft through\nthe air and music can be heard from somewhere nearby. You can see a bank\nto the east and a busy clothing shop to the south.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13537,
+    "key": 0
+   },
+   "east": {
+    "to": 13553,
+    "key": 0
+   },
+   "south": {
+    "to": 13554,
+    "key": 0
+   },
+   "west": {
+    "to": 13539,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13541,
+  "name": "On a pathway amidst the Dale community",
+  "description": "You are standing upon a wide gravel pathway through the eastern side of the\nforest township. Thick woods surround you in a strangely comforting\ncover, and animals can occasionally be seen loitering near the edges of\nthe town. To the north is a small house, and more can be seen in clusters\nto the east. West of here is what looks like a market place.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13560,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13542,
+    "key": 0
+   },
+   "west": {
+    "to": 13537,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13542,
+  "name": "On a pathway amidst the Dale community",
+  "description": "You are standing upon a wide gravel pathway through the eastern side of\nthe forest township. Thick woods surround you in a strangely comforting\ncover, and animals can occasionally be seen loitering near the edges of\nthe town. To the north and south are some small houses, and to the east\nare clusters of more houses.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13561,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13543,
+    "key": 0
+   },
+   "south": {
+    "to": 13562,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13541,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13543,
+  "name": "On a pathway amidst the Dale community",
+  "description": "You are standing upon a wide gravel pathway through the eastern side of the\nforest township. Thick woods surround you in a strangely comforting\ncover, and animals can occasionally be seen loitering near the edges of\nthe town. To the north is a guard headquarters and south is a small house.\nThe pathway heads east and west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13564,
+    "description": "The town guard quarters.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 13544,
+    "key": 0
+   },
+   "south": {
+    "to": 13563,
+    "description": "A small house.\n",
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13542,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13544,
+  "name": "End of the township",
+  "description": "You are standing at the eastern edge of the Greenleaf dale community.\nThick woods surround you and enclose the buildings in a smothering\nembrace. A large temple has been erected to the north, and south is a\ngrand house of some regional lord. The path heads back west to a large\ncluster of common houses.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13547,
+    "key": 0
+   },
+   "south": {
+    "to": 13545,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13543,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13545,
+  "name": "Foyer of the Lord's Manor",
+  "description": "You stand within a rich and elegant house. The walls are solid and even this\nclose to the main dale market you can barely hear anything outside the house.\nA staircase heads up into the house, and a door opens out north to the dale's\nmain streets.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13544,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 13546,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13546,
+  "name": "In a large house",
+  "description": "You stand in the house of a very rich, very powerful member of the dale\ncommunity. The furnishings are the finest in the region and the food that\nhas been laid out on the table is superbly prepared. A staircase leads\ndown and a door leads east. To the west the house opens out onto a\nbalcony.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13570,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13569,
+    "key": 0
+   },
+   "down": {
+    "to": 13545,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13547,
+  "name": "Inside the temple of Sun",
+  "description": "You are at the entrance to a fine, well built temple. Symbols of sun and\nprosperity have been carved into the walls, along with markings to drive\naway evil spirits and curses. To the east is a small alcove, while the\nmain temple heads north to the altar room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13548,
+    "key": 0
+   },
+   "east": {
+    "to": 13567,
+    "key": 0
+   },
+   "south": {
+    "to": 13544,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13548,
+  "name": "The altar room",
+  "description": "This is where the dale community gathers to worship. The room is plain and\nnodescript, holding to the value of humility. There are doors to the east\nand west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13566,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13547,
+    "key": 0
+   },
+   "west": {
+    "to": 13565,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13549,
+  "name": "The Green Fletcher's Tavern",
+  "description": "The tavern is noisy and messy. It looks like much of what is served here\nends up on the floor rather than in the customer's stomachs. To the east\nlies the dale market square.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13532,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13550,
+  "name": "The Baker's Delight",
+  "description": "This bakery has the warm smell of fresh bread and other savoury delights.\nRows of cakes also line the service table and make your mouth water. To\nthe south lies the dale market square.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13532,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13551,
+  "name": "The Shadowdale Armory",
+  "description": "The room is noisy, smelly and hot. A typical armory if ever you've seen one.\nYet this one seems somewhat more professional than the regular midgaard run\nof the mill blackmsith.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13534,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13552,
+  "name": "The Worthy Weapons shop",
+  "description": "The smell of burning metals and hot coals assaults you as you enter this\nshop. The place is very well set up, however, and looks quite professional.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13534,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13553,
+  "name": "The Dale Bank",
+  "description": "This branch of the Theran banks is small and seems a little unsafe to be\nholding such large sums of money. Maybe the magical wards placed around\nit by the local archmagi have something to do with it's security.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13540,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13554,
+  "name": "Wear 'N Tear",
+  "description": "This shop is in disarry. It seems to be newly opened and has little stock\nof interest right now. Perhaps in time it will get more organised and\nopen.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13540,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13555,
+  "name": "The Crescent Moon",
+  "description": "You find yourself standing in a weird and cluttered little shop. Odds and\nends of all sorts lie around the room, most of which look quite useless.\nBut maybe there is one or two things which may actually have some use..\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13538,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13556,
+  "name": "Forest Wear",
+  "description": "You are standing within a building that has been made, quite convincingly,\nto look like a forest cabin. It seems to be a place where local trappers\nand hunters can come to buy clothing to help them find their prey a little\neasier. The clothes themselves seem a little flimsy for fighting in, but\nwell made nonetheless.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13538,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13557,
+  "name": "The Quartermaster's Hold",
+  "description": "You are standing in what looks like an official's room with maps and\ncharts designed to guide people to where they should be guided. There is a\ndoor leading back south.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13530,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13558,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading south out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13531,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13559,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading north out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13531,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13560,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading south out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13541,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13561,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading south out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13542,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13562,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading north out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13542,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13563,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading north out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13543,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13564,
+  "name": "The guard headquarters",
+  "description": "This room is a sparse and uncomfortable guardhouse. It seems mostly that\nthe locals provide the guard force here and they tend to live at home\nanyway.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13543,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13565,
+  "name": "The Lord Templar's Room",
+  "description": "Beautiful plaques and rugs adorn this room making it seem more like a\nroom of a prince than a humble servant of god. Yet the richness is surely\nwell deserved or the dale people would hardly provide for such a man.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13548,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13566,
+  "name": "The High Cleric's Chamber",
+  "description": "A very spartan and homely room. This has only the bare minimums for\nliving in. A bed, desk and a window are the only items and they seem more\nfor function than aesthetics.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13548,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13567,
+  "name": "A small alcove in the temple",
+  "description": "You stand in a small side room of the temple where holy water has been\nset aside for those wishing to bless themselves before seeing the priest.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13547,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13569,
+  "name": "On a balcony overlooking the Dale",
+  "description": "You stand upon a high wooden balcony set high above the house. From here\nthe view is superb and allows you to glimpse much of the dale that was\nhidden by the thick woods surrounding it. Far off in the west you can make\nout fields and way off in the north is a dark ominous forest. The only\nexit is back east into the house.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 13546,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13570,
+  "name": "The Lord's Private Study",
+  "description": "You are standing within a rich and luxurious study. Much of it contains\npapers and documents relating to the governing of the propsperous daleland\ntown and it is evident the lord takes his duties seriously.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13546,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13571,
+  "name": "A pathway through the township",
+  "description": "You stand upon a well kept gravel path. Around you the thick forest\nprovides a comforting cover from the rest of the world, and soft noises of\nanimals can be heard. To the north is a small building, while east there\nis a large common square.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13581,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13520,
+    "key": 0
+   },
+   "west": {
+    "to": 13572,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13572,
+  "name": "A pathway through the township",
+  "description": "You stand upon a well kept gravel path. Around you the thick forest\nprovides a comforting cover from the rest of the world, and soft noises of\nanimals can be heard. To the north and south are some houses, while the\npathway heads east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13580,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13571,
+    "key": 0
+   },
+   "south": {
+    "to": 13579,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13573,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13573,
+  "name": "A pathway through the western outskirts of Shadowdale",
+  "description": "You stand upon a well kept gravel path. Around you the thick forest\nprovides a comforting cover from the rest of the world, and soft noises of\nanimals can be heard. The gravel path continues east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13572,
+    "key": 0
+   },
+   "west": {
+    "to": 13574,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13574,
+  "name": "Outside the western outskirts of Shadowdale",
+  "description": "You stand upon a well kept gravel path. Around you the thick forest\nprovides a comforting cover from the rest of the world, and soft noises of\nanimals can be heard. The gravel path leads north towards some cultivated\nfields, and east to some houses.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13575,
+    "key": 0
+   },
+   "east": {
+    "to": 13573,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13575,
+  "name": "The western outskirts of Shadowdale",
+  "description": "You stand upon a well kept gravel path. Around you the thick forest\nprovides a comforting cover from the rest of the world, and soft noises of\nanimals can be heard. The gravel path leads north towards some cultivated\nfields, or south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13585,
+    "key": 0
+   },
+   "south": {
+    "to": 13574,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13576,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading west out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13518,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13577,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading west out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13519,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13578,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading east out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13519,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13579,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading north out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13572,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13580,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading south out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13572,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13581,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading south out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13571,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13582,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading east out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13522,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13583,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading west out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13522,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13584,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large\nand comfortable with a homely feeling about it. Small partitions seperate\nthe house into bedrooms and a couple of windows are set into the sides to\nprovide a view of the beautiful forests. There is a door leading west out\nof the house.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13521,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13585,
+  "name": "Before the dale fields",
+  "description": "You are standing before some well cultivated fields. Small trails wind\nbetween them where farmers have trodden in order to tend and harvest their\ncrops. The trails lead east and west through the fields, and a larger\ngravel pathway heads south away from the farming land.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13586,
+    "key": 0
+   },
+   "south": {
+    "to": 13575,
+    "key": 0
+   },
+   "west": {
+    "to": 13587,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13586,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north and west.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13590,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 13585,
+    "description": "In the dale fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13587,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north and east.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13588,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 13585,
+    "description": "In the dale fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13588,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north to a lake, east and south.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13592,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 13584,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 13587,
+    "description": "In the dale fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13589,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north to a lake, east and west.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13593,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 13590,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 13588,
+    "description": "In the dale fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13590,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north to a lake, south and west.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13594,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 13586,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 13589,
+    "description": "In the dale fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13591,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north, and east towards a lake.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13596,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 13592,
+    "description": "In the dale fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13592,
+  "name": "Edge of a large lake in the fields",
+  "description": "You stand at the edge of a large lake amidst the dale farm fields. Water has\nbeen diverted from it to form shallow riverlets to water the crops. All about\nyou the fields spread out.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13597,
+    "key": 0
+   },
+   "east": {
+    "to": 13593,
+    "key": 0
+   },
+   "south": {
+    "to": 13588,
+    "key": 0
+   },
+   "west": {
+    "to": 13591,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13593,
+  "name": "Edge of a large lake in the fields",
+  "description": "You stand at the edge of a large lake amidst the dale farm fields. Water has\nbeen diverted from it to form shallow riverlets to water the crops. All about\nyou the fields spread out.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13594,
+    "key": 0
+   },
+   "south": {
+    "to": 13589,
+    "key": 0
+   },
+   "west": {
+    "to": 13592,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13594,
+  "name": "Edge of a large lake in the fields",
+  "description": "You stand at the edge of a large lake amidst the dale farm fields. Water has\nbeen diverted from it to form shallow riverlets to water the crops. All about\nyou the fields spread out.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13598,
+    "key": 0
+   },
+   "east": {
+    "to": 13595,
+    "key": 0
+   },
+   "south": {
+    "to": 13590,
+    "key": 0
+   },
+   "west": {
+    "to": 13593,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13595,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north, and west towards a lake.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13599,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 13594,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13596,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north, and east towards a lake.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13600,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 13597,
+    "key": 0
+   },
+   "south": {
+    "to": 13591,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13597,
+  "name": "Edge of a large lake in the fields",
+  "description": "You stand at the edge of a large lake amidst the dale farm fields. Water has\nbeen diverted from it to form shallow riverlets to water the crops. All about\nyou the fields spread out.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13601,
+    "key": 0
+   },
+   "south": {
+    "to": 13592,
+    "key": 0
+   },
+   "west": {
+    "to": 13596,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13598,
+  "name": "Edge of a large lake in the fields",
+  "description": "You stand at the edge of a large lake amidst the dale farm fields. Water has\nbeen diverted from it to form shallow riverlets to water the crops. All about\nyou the fields spread out.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13603,
+    "key": 0
+   },
+   "east": {
+    "to": 13599,
+    "key": 0
+   },
+   "south": {
+    "to": 13594,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13599,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue north, south and west.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13604,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 13595,
+    "key": 0
+   },
+   "west": {
+    "to": 13598,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13600,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue east and south.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13601,
+    "key": 0
+   },
+   "south": {
+    "to": 13596,
+    "description": "In the dale fields.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13601,
+  "name": "Edge of a large lake in the fields",
+  "description": "You stand at the edge of a large lake amidst the dale farm fields. Water has\nbeen diverted from it to form shallow riverlets to water the crops. All about\nyou the fields spread out.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13602,
+    "key": 0
+   },
+   "south": {
+    "to": 13597,
+    "key": 0
+   },
+   "west": {
+    "to": 13600,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13602,
+  "name": "Edge of a large lake in the fields",
+  "description": "You stand at the edge of a large lake amidst the dale farm fields. Water has\nbeen diverted from it to form shallow riverlets to water the crops. All about\nyou the fields spread out.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13603,
+    "key": 0
+   },
+   "west": {
+    "to": 13601,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13603,
+  "name": "Edge of a large lake in the fields",
+  "description": "You stand at the edge of a large lake amidst the dale farm fields. Water has\nbeen diverted from it to form shallow riverlets to water the crops. All about\nyou the fields spread out.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13604,
+    "key": 0
+   },
+   "south": {
+    "to": 13598,
+    "key": 0
+   },
+   "west": {
+    "to": 13602,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13604,
+  "name": "In the dale fields",
+  "description": "You stand amidst well kept farm fields filled with various crops and fruits.\nLong rows of vegetables have been planted side by side between small trails\nto allow easy harvesting. The fields continue south and west. To the east the\ntrails lead off into a small grove of trees amidst the surrounding forest.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13605,
+    "key": 0
+   },
+   "south": {
+    "to": 13599,
+    "description": "In the dale fields.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 13603,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13605,
+  "name": "On the edge of a grove",
+  "description": "You are standing at the very edge of a small grove of trees amidst the forest\nsurrounding the dale. To the west the local farm fields lay spread out, and\nto the east the grove continues into the forests.\n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 13632,
+    "key": 0
+   },
+   "west": {
+    "to": 13604,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13606,
+  "name": "On a path in the northern dale",
+  "description": "You are standing at the very northern end of the dale. All around you the\nforest looms forebodingly and cloaks everything in shadows. East of here you\ncan make out a dense and dark forest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22500,
+    "key": 0
+   },
+   "west": {
+    "to": 13529,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13609,
+  "name": "A path through the forest",
+  "description": "You stand on a narrow but well kept trail through the thick woods. The sounds\nof animals resound all about you and leaves rustle softly in the wind. Above\nyou the high tree top canopy blocks out much of the sun, making the region seem\ndarker than it really is. To the west you can hear the faint sounds of water\nsplashing. The path leads into a T-junction to the east.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13507,
+    "key": 0
+   },
+   "west": {
+    "to": 13610,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13610,
+  "name": "A muddy path through the forest",
+  "description": "You are on a damp and muddy section of the forest path. The path heads south\nto a bend and towards what sounds like water, or east to drier parts.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13609,
+    "key": 0
+   },
+   "south": {
+    "to": 13611,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13611,
+  "name": "On a muddy bank before the lake",
+  "description": "You find yourself on the banks of a large lake. Water sloshes at your feet and\nthe trees overhead hang heavily above it as if protecting the water. Around\nthe lake you can make out the figures of people fishing and talking. A path\nheads north away from the river, or west to the edges of it.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13610,
+    "key": 0
+   },
+   "west": {
+    "to": 13650,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13612,
+  "name": "On the edge of the fishing lake",
+  "description": "You are walking around the edge of a large lake filled with murky water.\nThe muddy path is slippery and hazardous but it hasn't prevented many people\nfrom coming here to fish for their dinner. The lake heads north and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13650,
+    "key": 0
+   },
+   "west": {
+    "to": 13613,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13613,
+  "name": "On the edge of the fishing lake",
+  "description": "You are walking around the edge of a large lake filled with murky water.\nThe muddy path is slippery and hazardous but it hasn't prevented many people\nfrom coming here to fish for their dinner. The lake heads east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13612,
+    "key": 0
+   },
+   "west": {
+    "to": 13614,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13614,
+  "name": "On the edge of the fishing lake",
+  "description": "You are walking around the edge of a large lake filled with murky water.\nThe muddy path is slippery and hazardous but it hasn't prevented many people\nfrom coming here to fish for their dinner. The lake heads north and east.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13615,
+    "key": 0
+   },
+   "east": {
+    "to": 13613,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13615,
+  "name": "On the edge of the fishing lake",
+  "description": "You are walking around the edge of a large lake filled with murky water.\nThe muddy path is slippery and hazardous but it hasn't prevented many people\nfrom coming here to fish for their dinner. The lake heads north and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13616,
+    "key": 0
+   },
+   "south": {
+    "to": 13614,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13616,
+  "name": "On the edge of the fishing lake",
+  "description": "You are walking around the edge of a large lake filled with murky water.\nThe muddy path is slippery and hazardous but it hasn't prevented many people\nfrom coming here to fish for their dinner. The lake heads east and south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13622,
+    "key": 0
+   },
+   "south": {
+    "to": 13615,
+    "key": 0
+   },
+   "west": {
+    "to": 21600,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13617,
+  "name": "In a small outpost",
+  "description": "You are standing in a small wooden outpost designed for housing local guards\nas they are sent to watch over people entering the dale from the south. The\nroom gives a good view of the bridge east and has arror slots for easy firing\nat any invaders. There is very little else of interest here.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13511,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13618,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large and\ncomfortable with a homely feeling about it. Small partitions seperate the\nhouse into bedrooms and a couple of windows are set into the sides to provide\na view of the beautiful forests. There is a door leading north out of the\nhouse.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13513,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13619,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large and\ncomfortable with a homely feeling about it. Small partitions seperate the\nhouse into bedrooms and a couple of windows are set into the sides to provide\na view of the beautiful forests. There is a door leading south out of the\nhouse.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13513,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13620,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large and\ncomfortable with a homely feeling about it. Small partitions seperate the\nhouse into bedrooms and a couple of windows are set into the sides to provide\na view of the beautiful forests. There is a door leading south out of the\nhouse.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13512,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13621,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large and\ncomfortable with a homely feeling about it. Small partitions seperate the\nhouse into bedrooms and a couple of windows are set into the sides to provide\na view of the beautiful forests. There is a door leading south out of the\nhouse.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13511,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13622,
+  "name": "On the edge of the fishing lake",
+  "description": "You are walking around the edge of a large lake filled with murky water.\nThe muddy path is slippery and hazardous but it hasn't prevented many people\nfrom coming here to fish for their dinner. The lake heads east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13623,
+    "key": 0
+   },
+   "west": {
+    "to": 13616,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13623,
+  "name": "On the edge of the fishing lake",
+  "description": "You are walking around the edge of a large lake filled with murky water.\nThe muddy path is slippery and hazardous but it hasn't prevented many people\nfrom coming here to fish for their dinner. The lake heads south and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 13650,
+    "key": 0
+   },
+   "west": {
+    "to": 13622,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13624,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large and\ncomfortable with a homely feeling about it. Small partitions seperate the\nhouse into bedrooms and a couple of windows are set into the sides to provide\na view of the beautiful forests. There is a door leading west out of the\nhouse.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13527,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13625,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large and\ncomfortable with a homely feeling about it. Small partitions seperate the\nhouse into bedrooms and a couple of windows are set into the sides to provide\na view of the beautiful forests. There is a door leading west out of the\nhouse.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13528,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13626,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large and\ncomfortable with a homely feeling about it. Small partitions seperate the\nhouse into bedrooms and a couple of windows are set into the sides to provide\na view of the beautiful forests. There is a door leading east out of the\nhouse.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13527,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13627,
+  "name": "A small house",
+  "description": "You find yourself within a small but tidy house. The main room is large and\ncomfortable with a homely feeling about it. Small partitions seperate the\nhouse into bedrooms and a couple of windows are set into the sides to provide\na view of the beautiful forests. There is a door leading east out of the\nhouse.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13528,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13628,
+  "name": "Within the Dale inn",
+  "description": "You are standing in a smoke filled, noisy inn. Patrons stagger about and yell\nto one another while other curse them and yell for them to go to the tavern\nnext door.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13533,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13632,
+  "name": "In a small grove",
+  "description": "You stand within a secluded grove of trees nestled between the farming fields\nto the west and the forest around the dale. Dark shadows converge all around\nand obscure your view of what lies beyond.\n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 13633,
+    "key": 0
+   },
+   "west": {
+    "to": 13605,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13633,
+  "name": "In a small grove",
+  "description": "You are within a quiet and dark grove nestled within the dale. Overhead the\ntrees cast deep and disturbing shadows upon you and obscure the pathway. All\naround you the air seems very still.\n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 13634,
+    "key": 0
+   },
+   "west": {
+    "to": 13632,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13634,
+  "name": "In a small grove",
+  "description": "You are within a quiet and dark grove nestled within the dale. Overhead the\ntrees cast deep and disturbing shadows upon you and obscure the pathway. All\naround you the air seems very still. To the east the grove seems very dark\nand foreboding. Peering into it you can't make out anything, not even an end\nto the trees...\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13633,
+    "key": 0
+   },
+   "east": {
+    "to": 13636,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13635,
+  "name": "In a small grove",
+  "description": "You are within a quiet and dark grove nestled within the dale. Overhead the\ntrees cast deep and disturbing shadows upon you and obscure the pathway. All\naround you the air seems very still. All around you the grove seems to lead\ninto nothing but identical clearings.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13636,
+    "key": 0
+   },
+   "east": {
+    "to": 13638,
+    "key": 0
+   },
+   "south": {
+    "to": 13636,
+    "key": 0
+   },
+   "west": {
+    "to": 13639,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13636,
+  "name": "In a small grove",
+  "description": "You are within a quiet and dark grove nestled within the dale. Overhead the\ntrees cast deep and disturbing shadows upon you and obscure the pathway. All\naround you the air seems very still. All around you the grove seems to lead\ninto nothing but identical clearings.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13635,
+    "key": 0
+   },
+   "east": {
+    "to": 13637,
+    "key": 0
+   },
+   "south": {
+    "to": 13635,
+    "key": 0
+   },
+   "west": {
+    "to": 13634,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13637,
+  "name": "In a small grove",
+  "description": "You are within a quiet and dark grove nestled within the dale. Overhead the\ntrees cast deep and disturbing shadows upon you and obscure the pathway. All\naround you the air seems very still. All around you the grove seems to lead\ninto nothing but identical clearings.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13638,
+    "key": 0
+   },
+   "east": {
+    "to": 13640,
+    "key": 0
+   },
+   "south": {
+    "to": 13638,
+    "key": 0
+   },
+   "west": {
+    "to": 13636,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13638,
+  "name": "In a small grove",
+  "description": "You are within a quiet and dark grove nestled within the dale. Overhead the\ntrees cast deep and disturbing shadows upon you and obscure the pathway. All\naround you the air seems very still. All around you the grove seems to lead\ninto nothing but identical clearings.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13637,
+    "key": 0
+   },
+   "east": {
+    "to": 13639,
+    "key": 0
+   },
+   "south": {
+    "to": 13637,
+    "key": 0
+   },
+   "west": {
+    "to": 13635,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13639,
+  "name": "In a small grove",
+  "description": "You are within a quiet and dark grove nestled within the dale. Overhead the\ntrees cast deep and disturbing shadows upon you and obscure the pathway. All\naround you the air seems very still. All around you the grove seems to lead\ninto nothing but identical clearings.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13640,
+    "key": 0
+   },
+   "east": {
+    "to": 13641,
+    "key": 0
+   },
+   "south": {
+    "to": 13640,
+    "key": 0
+   },
+   "west": {
+    "to": 13638,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13640,
+  "name": "In a small grove",
+  "description": "You are within a quiet and dark grove nestled within the dale. Overhead the\ntrees cast deep and disturbing shadows upon you and obscure the pathway. All\naround you the air seems very still. All around you the grove seems to lead\ninto nothing but identical clearings.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13639,
+    "key": 0
+   },
+   "east": {
+    "to": 13636,
+    "key": 0
+   },
+   "south": {
+    "to": 13639,
+    "key": 0
+   },
+   "west": {
+    "to": 13637,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13641,
+  "name": "Before a strange marble tower",
+  "description": "You are suddenly standing before a small tower made of marble. It is hard to\ndetermine it's purpose since there are no windows of any sort and the only\ndistinguishing feature on it's smooth surface is an oak door leading east\ninto it. To the west you can see a dark and brooding grove.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13642,
+    "keyword": "oak door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13639,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13642,
+  "name": "Inside the marble tower",
+  "description": "The inside of the tower is even smaller than it looks on the outside. From\nhere it seems almost like a single room. You somehow get the feeling that it\nis not normally like this, but is more a reaction to your prescence and that\nyou are unwanted here...there is an oak door leading west outside, and a\nstaircase leading up into the tower.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13641,
+    "keyword": "oak door",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "up": {
+    "to": 13644,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13643,
+  "name": "A small room in the marble tower",
+  "description": "You are within a tiny bare room. It seems that the tower is almost shrinking\nas you go into it, as if trying to get rid of you. The only way out is a\ndoor in the east wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13644,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13644,
+  "name": "Second floor of the marble tower",
+  "description": "You are in a small marble room which seems almost too small to be liveable.\nNothing is here at all, not even a window. You get a strange feeling you are\nnot wanted here, as if the tower is shrinking on you in order to make you\nleave. Doors lie in the east and west walls, and a staircase heads up and\ndown through the tower.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13645,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13643,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 13646,
+    "key": 0
+   },
+   "down": {
+    "to": 13642,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13645,
+  "name": "A small room in the marble tower",
+  "description": "You are within a tiny bare room. It seems that the tower is almost shrinking\nas you go into it, as if trying to get rid of you. The only way out is a\ndoor in the west wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13644,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13646,
+  "name": "In a tiny room of the marble tower",
+  "description": "You stand in a tiny room of marble, barely large enough to stand in. The tower\nalmost seems to shrink as you go further into it, as if not wanting you here.\nA staircase heads down and up, but the way up shrinks so severely that it is\nquite impossible to go through it. There is a single door in the south wall\nthat seems to tingle with magic.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13648,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 13644,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13648,
+  "name": "Darokin's Observation room",
+  "description": "This room is huge. Unlike the rest of the tower outside this room is built\nfor accomodation and comfort. The walls seem opaque and shimmer with magic\nof incredible power. Very briefly images flicker across them, images of\nplaces far away. The only exit is north out the door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13646,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13650,
+  "name": "On the edge of the fishing lake",
+  "description": "You are walking around the edge of a large lake filled with murky water.\nThe muddy path is slippery and hazardous but it hasn't prevented many people\nfrom coming here to fish for their dinner. To the east the lake heads onto\na narrow forest path.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13623,
+    "key": 0
+   },
+   "east": {
+    "to": 13611,
+    "key": 0
+   },
+   "south": {
+    "to": 13612,
+    "key": 0
+   }
+  }
+ }
+]

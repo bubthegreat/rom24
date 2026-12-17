@@ -3,11 +3,17 @@
 Self-contained area folders can add real Python progs (mob speech, greet, give,
 death, random handlers) and, later, area commands. Those are game logic. This
 test enforces that such an area also carries its own tests under
-``src/areas/<name>/tests/`` so the behavior is proven, not just present — the
-same way Midgaard's wizard progs are covered by test_wizard_progs.py.
+``src/areas/<name>/tests/`` so the behavior is proven, not just present.
+
+Wave-4 Task 2 (owner ruling 2026-10-12, backlog item 4) removed Midgaard's
+demo progs, the port's only shipped example. The prog trigger mechanism
+itself (not any one area's content) is covered by tests/test_progs.py,
+which registers its own throwaway handlers rather than relying on a
+shipped area.
 
 An area with no progs is exempt (nothing to prove yet).
 """
+
 import glob
 import os
 import re
@@ -33,12 +39,19 @@ def test_areas_with_progs_have_tests():
         test_glob = os.path.join(os.path.dirname(progs_path), "tests", "test_*.py")
         if not glob.glob(test_glob):
             offenders.append(area)
-    assert not offenders, (
-        "these areas ship progs but no tests (add src/areas/<name>/tests/test_*.py):\n"
-        + "\n".join(sorted(offenders))
+    assert not offenders, "these areas ship progs but no tests (add src/areas/<name>/tests/test_*.py):\n" + "\n".join(
+        sorted(offenders)
     )
 
 
-def test_contract_actually_sees_a_prog_area():
-    """Guard the guard: if this finds nothing, the marker/glob has drifted."""
-    assert list(_areas_with_progs()), "no prog areas discovered — contract check is inert"
+def test_contract_marker_detects_a_registered_prog():
+    """Guard the guard: the marker regex itself must still detect a prog
+    decorator.
+
+    Wave-4 Task 2 (owner ruling 2026-10-12, backlog item 4) removed
+    Midgaard's demo progs, the only shipped area content that used to
+    exercise this. No shipped area is required to carry a prog just to keep
+    this check alive, so test the marker directly against a sample snippet
+    instead of scanning real area files."""
+    sample = "@on_speech(mob=3000, keyword='hello')\ndef handler(ctx):\n    pass\n"
+    assert _PROG_MARKER.search(sample), "the prog marker regex has drifted"

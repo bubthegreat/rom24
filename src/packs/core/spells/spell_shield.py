@@ -1,8 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -18,19 +21,19 @@ from rom24 import state_checks
     msg_off="Your force shield shimmers then fades away.",
     msg_obj="",
 )
-def spell_shield(ctx):
+def spell_shield(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_shield: AC -20 on the target for 8 + level hours. Refused if already on."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if state_checks.is_affected(victim, sn):
         if victim == ch:
             ch.send("You are already shielded from harm.\n")
         else:
-            handler_game.act(
-                "$N is already protected by a shield.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N is already protected by a shield.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
@@ -40,9 +43,7 @@ def spell_shield(ctx):
     af.location = merc.APPLY_AC
     af.modifier = -20
     af.bitvector = 0
-    victim.affect_add(af)
-    handler_game.act(
-        "$n is surrounded by a force shield.", victim, None, None, merc.TO_ROOM
-    )
+    ctx.put_affect(victim, af)
+    handler_game.act("$n is surrounded by a force shield.", victim, None, None, merc.TO_ROOM)
     victim.send("You are surrounded by a force shield.\n")
     return

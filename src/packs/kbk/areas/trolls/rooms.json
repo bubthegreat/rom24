@@ -1,0 +1,1579 @@
+[
+ {
+  "vnum": 22000,
+  "name": "A dark trail",
+  "description": "The trees all around you howl as you walk on this dark and lonely trail.  \nLeaves swirl in tornadoes and the wind tears at your clothing, making you \nwant badly to rest on a nearby tree stump. High above dark clouds thunder  \nand lightning crackles. You notice further to the north that the trail \nbegins to ascend into the mountains. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22001,
+    "key": 0
+   },
+   "south": {
+    "to": 645,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22001,
+  "name": "A dark trail",
+  "description": "The forest that once surrounded this trail seems less dense in this part. \nRocks and boulders rest around you and loose dirts slides down the path  \nleading up the mountain. Large howls from mountain wolves can be heard in  \nthe distance, though no direction can be guessed which way it actually \noriginated from. To the south the trail continues while you may climb up \nthe mountain here. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22000,
+    "key": 0
+   },
+   "up": {
+    "to": 22002,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22002,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22003,
+    "key": 0
+   },
+   "west": {
+    "to": 22020,
+    "key": 0
+   },
+   "down": {
+    "to": 22001,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22003,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 22002,
+    "key": 0
+   },
+   "up": {
+    "to": 22004,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22004,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22005,
+    "key": 0
+   },
+   "down": {
+    "to": 22003,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22005,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22004,
+    "key": 0
+   },
+   "up": {
+    "to": 22006,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22006,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22007,
+    "key": 0
+   },
+   "down": {
+    "to": 22005,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22007,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22008,
+    "key": 0
+   },
+   "south": {
+    "to": 22006,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22008,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22007,
+    "key": 0
+   },
+   "west": {
+    "to": 22009,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22009,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22008,
+    "key": 0
+   },
+   "down": {
+    "to": 22010,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22010,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22011,
+    "key": 0
+   },
+   "up": {
+    "to": 22009,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22011,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. You notice the trail leads down to \na large clearing. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22010,
+    "key": 0
+   },
+   "down": {
+    "to": 22021,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22012,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. You notice the trail leads down to  \na large clearing. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22013,
+    "key": 0
+   },
+   "down": {
+    "to": 22021,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22013,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22012,
+    "key": 0
+   },
+   "up": {
+    "to": 22014,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22014,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 22015,
+    "key": 0
+   },
+   "down": {
+    "to": 22013,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22015,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22014,
+    "key": 0
+   },
+   "south": {
+    "to": 22016,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22016,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22015,
+    "key": 0
+   },
+   "south": {
+    "to": 22017,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22017,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22016,
+    "key": 0
+   },
+   "down": {
+    "to": 22018,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22018,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22019,
+    "key": 0
+   },
+   "up": {
+    "to": 22017,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22019,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22018,
+    "key": 0
+   },
+   "down": {
+    "to": 22020,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22020,
+  "name": "the mountain trail",
+  "description": "The trail that leads around this mountain is very rocky and the loose dirt \nmakes it increasingly difficult to walk. Few trees surround this trail and \nspeckle the landscape below. Mostly pine, you notice that none have grown \nvery well. The dark clouds above may be the reason, although you wonder what \ncould be causing the constant darkness. \n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22002,
+    "key": 0
+   },
+   "up": {
+    "to": 22019,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22021,
+  "name": "the clearing",
+  "description": "Like the mountain above, the rocks here are scattered about the area. The \nclearing seems to look almost like the beginnings of a road leading north, \nwhere you notice a large town surrounded by an iron wall. You notice the \nweather above and around the town is just as it was leading here: cloudy  \nand dark, although the mountains seem to look more inviting. \n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22022,
+    "key": 0
+   },
+   "up": {
+    "to": 22011,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22022,
+  "name": "The south gate",
+  "description": "At the gate of Varggin Shih you can already see the despair and darkness \npresent in this city. An awful smell wafts in with the wind, making you \ngasp for fresh air. Heaps of dirty furs litter the inside of the gate, most\nlikely for trade (although you aren't sure who would by such filthy things). \nThe gate and the walls surrounding the city tower at a height close to around \ntwenty feet.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22023,
+    "key": 0
+   },
+   "south": {
+    "to": 22021,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22023,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22080,
+    "key": 0
+   },
+   "east": {
+    "to": 22024,
+    "key": 0
+   },
+   "south": {
+    "to": 22022,
+    "key": 0
+   },
+   "west": {
+    "to": 22056,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22024,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22025,
+    "key": 0
+   },
+   "south": {
+    "to": 22059,
+    "key": 0
+   },
+   "west": {
+    "to": 22023,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22025,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22026,
+    "key": 0
+   },
+   "south": {
+    "to": 22060,
+    "key": 0
+   },
+   "west": {
+    "to": 22024,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22026,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22027,
+    "key": 0
+   },
+   "south": {
+    "to": 22061,
+    "key": 0
+   },
+   "west": {
+    "to": 22025,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22027,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22028,
+    "key": 0
+   },
+   "south": {
+    "to": 22062,
+    "key": 0
+   },
+   "west": {
+    "to": 22026,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22028,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22029,
+    "key": 0
+   },
+   "west": {
+    "to": 22027,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22029,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22030,
+    "key": 0
+   },
+   "south": {
+    "to": 22028,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22030,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22031,
+    "key": 0
+   },
+   "south": {
+    "to": 22029,
+    "key": 0
+   },
+   "west": {
+    "to": 22063,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22031,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22032,
+    "key": 0
+   },
+   "south": {
+    "to": 22030,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22032,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22033,
+    "key": 0
+   },
+   "east": {
+    "to": 22065,
+    "key": 0
+   },
+   "south": {
+    "to": 22031,
+    "key": 0
+   },
+   "west": {
+    "to": 22064,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22033,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22034,
+    "key": 0
+   },
+   "south": {
+    "to": 22032,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22034,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22035,
+    "key": 0
+   },
+   "east": {
+    "to": 22067,
+    "key": 0
+   },
+   "south": {
+    "to": 22033,
+    "key": 0
+   },
+   "west": {
+    "to": 22066,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22035,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22036,
+    "key": 0
+   },
+   "south": {
+    "to": 22034,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22036,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22037,
+    "key": 0
+   },
+   "south": {
+    "to": 22035,
+    "key": 0
+   },
+   "west": {
+    "to": 22068,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22037,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22038,
+    "key": 0
+   },
+   "south": {
+    "to": 22036,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22038,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22037,
+    "key": 0
+   },
+   "west": {
+    "to": 22039,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22039,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22038,
+    "key": 0
+   },
+   "west": {
+    "to": 22040,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22040,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22069,
+    "key": 0
+   },
+   "east": {
+    "to": 22039,
+    "key": 0
+   },
+   "west": {
+    "to": 22041,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22041,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22040,
+    "key": 0
+   },
+   "south": {
+    "to": 22070,
+    "key": 0
+   },
+   "west": {
+    "to": 22042,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22042,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22071,
+    "key": 0
+   },
+   "east": {
+    "to": 22041,
+    "key": 0
+   },
+   "west": {
+    "to": 22043,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22043,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22042,
+    "key": 0
+   },
+   "south": {
+    "to": 22072,
+    "key": 0
+   },
+   "west": {
+    "to": 22044,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22044,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22073,
+    "key": 0
+   },
+   "east": {
+    "to": 22043,
+    "key": 0
+   },
+   "west": {
+    "to": 22045,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22045,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 31043,
+    "description": "You might be able to squeeze past the pile of furs to the dirt path beyond.",
+    "key": 0,
+    "flags": ["nolock"]
+   },
+   "east": {
+    "to": 22044,
+    "key": 0
+   },
+   "south": {
+    "to": 22046,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22046,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22045,
+    "key": 0
+   },
+   "south": {
+    "to": 22047,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22047,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22046,
+    "key": 0
+   },
+   "east": {
+    "to": 22074,
+    "key": 0
+   },
+   "south": {
+    "to": 22048,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22048,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22047,
+    "key": 0
+   },
+   "south": {
+    "to": 22049,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22049,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22048,
+    "key": 0
+   },
+   "east": {
+    "to": 22075,
+    "key": 0
+   },
+   "south": {
+    "to": 22050,
+    "key": 0
+   },
+   "west": {
+    "to": 22076,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22050,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22049,
+    "key": 0
+   },
+   "south": {
+    "to": 22051,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22051,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22050,
+    "key": 0
+   },
+   "east": {
+    "to": 22078,
+    "key": 0
+   },
+   "south": {
+    "to": 22052,
+    "key": 0
+   },
+   "west": {
+    "to": 22077,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22052,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22051,
+    "key": 0
+   },
+   "east": {
+    "to": 22079,
+    "key": 0
+   },
+   "south": {
+    "to": 22053,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22053,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22052,
+    "key": 0
+   },
+   "south": {
+    "to": 22054,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22054,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22053,
+    "key": 0
+   },
+   "east": {
+    "to": 22055,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22055,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22056,
+    "key": 0
+   },
+   "south": {
+    "to": 22057,
+    "key": 0
+   },
+   "west": {
+    "to": 22054,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22056,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22023,
+    "key": 0
+   },
+   "south": {
+    "to": 22058,
+    "key": 0
+   },
+   "west": {
+    "to": 22055,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22057,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls \nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22055,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22058,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22056,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22059,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22024,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22060,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22025,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22061,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22026,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22062,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22027,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22063,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22030,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22064,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22032,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22065,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 22032,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22066,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22034,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22067,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 22034,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22068,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22036,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22069,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22040,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22070,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22041,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22071,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22042,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22072,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22043,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22073,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22044,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22074,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 22047,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22075,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there\nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22085,
+    "key": 0
+   },
+   "west": {
+    "to": 22049,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22076,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22049,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22077,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22051,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22078,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 22053,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22079,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 22052,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22080,
+  "name": "Entrance to a Palace",
+  "description": "Gold glitters around you and you feel out of place in this glorious foyer \nto the palace of the Varggin Shih. Paintings and murals depicting the \nhistory of this city hang in the hall, leaving you in awe and feeling  \nalmost out of place from the dark and lonely streets to the south. Torches \nhang in jewel-hilted sconces lighting the palace with a warm glow.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 22081,
+    "key": 0
+   },
+   "south": {
+    "to": 22023,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22081,
+  "name": "the Hallway",
+  "description": "The palace is in much better condition than the rest of the city and you \nwonder how the citizens put up with the king. To the south the entrance glows \nwith radiance and you almost question the fact that a troll lives here. To \nthe east a strange smell emits from the darkness. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 22083,
+    "key": 0
+   },
+   "east": {
+    "to": 22082,
+    "key": 0
+   },
+   "south": {
+    "to": 22080,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22082,
+  "name": "The Shaman's Room",
+  "description": "This room is very dark and cold, lit only by a single torch that emits no \nheat. The walls are so black that it is difficult to discern exactly where \nthey are. You can hear a low, moaning wind echoing from somewhere, carrying \nwith it the faint whimpers much like that of a dying child, but the air here \nis dead, stale and lifeless, and there is no breeze to be felt.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 22081,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22083,
+  "name": "the Hallway",
+  "description": "No torches line this hallway and the glow from the south seems not as  \nbright as it was. Large paintings of the king and some of his victorious \nbattles adorn the walls, which are made of the blackest of onyx. To the north  \nthere is a large throne room where the king resides. To the south the palace \nextends. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22084,
+    "key": 0
+   },
+   "south": {
+    "to": 22081,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22084,
+  "name": "The Throne Room",
+  "description": "A raised dais occupoes the center of this dismal place, and on the dais\nis a throne, constructed from countless humanoid bones and upholstered  \nwith human skin that still drips blood, creating small crimson pools on the  \nsmooth black marble floor that drains into a series of grates surrounding the\nthrone. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22083,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22085,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22086,
+    "key": 0
+   },
+   "west": {
+    "to": 22075,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22086,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22087,
+    "key": 0
+   },
+   "east": {
+    "to": 22088,
+    "key": 0
+   },
+   "west": {
+    "to": 22085,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22087,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22086,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22088,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 22089,
+    "key": 0
+   },
+   "south": {
+    "to": 22090,
+    "key": 0
+   },
+   "west": {
+    "to": 22086,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22089,
+  "name": "the street of Varggin Shih",
+  "description": "The street, like anything you see around you, smells. A dim glow illuminates \nthe area from an unknown source. Various grunts and howls can be heard coming \nfrom the many homes that you see lining the street. You notice that there \nwas some fur tossed to the side of the road, most likely the source of the \nhorrid smell.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22091,
+    "key": 0
+   },
+   "west": {
+    "to": 22088,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22090,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 22088,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 22091,
+  "name": "A Small Home",
+  "description": "This small home is large enough for one, maybe two trolls at most. It is \npretty basic in it's furnishing: a bed, a kitchen/dining room \"area\" where  \na large table is, and a large hole in the floor where you assume the trolls\nthrow waste and other things. Other than the blood stains covering the walls  \nand carpet, this is exactly what an every-day troll would love. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 22089,
+    "key": 0
+   }
+  }
+ }
+]

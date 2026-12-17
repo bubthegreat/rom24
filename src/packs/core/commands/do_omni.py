@@ -1,21 +1,26 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, merc
+from rom24.flags import PlrFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
 
-
-def do_omni(ctx):
+def do_omni(ctx: api.CommandCtx) -> None:
+    """Toggle omni mode, a flag on the player. Players only."""
     ch = ctx.ch
-    argument = ctx.arg
-    if ch.act.is_set(merc.PLR_OMNI):
+    # PLR_OMNI is ACT_GAIN's bit. Like stock do_holylight (act_wiz.c:
+    # `if (IS_NPC(ch)) return;`), a mob (a switched immortal) does nothing.
+    if ch.is_npc():
+        return
+    if ch.act & PlrFlag.OMNI:
         ch.send("Omnimode removed\n")
-        ch.act.rem_bit(merc.PLR_OMNI)
+        ch.act &= ~PlrFlag.OMNI
     else:
         ch.send("Omnimode enabled.\n")
-        ch.act.set_bit(merc.PLR_OMNI)
+        ch.act |= PlrFlag.OMNI
 
 
 api.register("omni", do_omni, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, show=1)

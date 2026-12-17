@@ -1,0 +1,1375 @@
+[
+ {
+  "vnum": 13000,
+  "name": "claymore adamantite",
+  "short_descr": "an adamantite claymore",
+  "description": "A claymore forged of adamantite rests here.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 5, 3, 0],
+  "level": 35,
+  "weight": 18,
+  "cost": 150,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13001,
+  "name": "dagger thiulor",
+  "short_descr": "the Barbed Dagger of Thiulor",
+  "description": "A barbed and deadly dagger rests here in a pool of poison.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "bless", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 7, 11, 128],
+  "level": 50,
+  "weight": 7,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13002,
+  "name": "cloak stealth",
+  "short_descr": "the cloak of stealth",
+  "description": "A cloak of strange material sits silently here.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "about"],
+  "value": [29, 29, 29, 58, 0],
+  "level": 45,
+  "weight": 4,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 5,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 13003,
+  "name": "mask spy",
+  "short_descr": "a Spy Mask",
+  "description": "A strange mask is here radiating the unknown.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "rot_death", "no_locate"],
+  "wear_flags": ["take", "head"],
+  "value": [45, 35, 49, 24, 0],
+  "level": 45,
+  "weight": 26,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13004,
+  "name": "banner",
+  "short_descr": "the Banner of the Obsidian Alliance",
+  "description": "A Banner of the Obsidian Alliance flows in the wind here.",
+  "material": "cloth",
+  "item_type": "light",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 50,
+  "weight": 2,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13005,
+  "name": "ring glory",
+  "short_descr": "the Ring of Glory",
+  "description": "A glorious ring shines brightly here, glowing with the strength of a   \ngiant.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "no_remove"],
+  "wear_flags": ["take", "finger"],
+  "value": [41, 32, 41, 28, 10],
+  "level": 50,
+  "weight": 5,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 13006,
+  "name": "huge broadsword",
+  "short_descr": "the huge broadsword of Destruction",
+  "description": "A powerful weapon of destruction lies here, waiting to be wielded.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 10, 1, 4],
+  "level": 55,
+  "weight": 18,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 13007,
+  "name": "small spiked ring",
+  "short_descr": "a small spiked ring",
+  "description": "A ring sits here with jagged spikes coming from its sides.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "finger"],
+  "value": [17, 13, 18, 9, 2],
+  "level": 35,
+  "weight": 4,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13008,
+  "name": "spiked adamantite platemail",
+  "short_descr": "a suit of spiked adamantite platemail",
+  "description": "Some spiked piles of admantite rest on the floor.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "body"],
+  "value": [91, 70, 91, 63, 8],
+  "level": 50,
+  "weight": 36,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13009,
+  "name": "spiked adamantite helm",
+  "short_descr": "a spiked adamantite battle helm",
+  "description": "A spiked adamantite helm rests in the corner.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "head"],
+  "value": [66, 51, 66, 46, 8],
+  "level": 50,
+  "weight": 28,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13010,
+  "name": "spiked adamantite leggings",
+  "short_descr": "some spiked adamantite battle leggings",
+  "description": "Some spiked adamantite leggings sit here.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "legs"],
+  "value": [58, 44, 58, 40, 8],
+  "level": 50,
+  "weight": 30,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13011,
+  "name": "spiked adamantite boots",
+  "short_descr": "spiked adamantite battle boots",
+  "description": "Some spiked adamantite boots are here.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "feet"],
+  "value": [58, 44, 58, 40, 8],
+  "level": 50,
+  "weight": 25,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13012,
+  "name": "robe healer",
+  "short_descr": "the Robe of the Healer",
+  "description": "A crumpled up robe radiates a magical aura here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "body"],
+  "value": [37, 48, 37, 68, 8],
+  "level": 45,
+  "weight": 9,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13013,
+  "name": "hammer power",
+  "short_descr": "the Hammer of Power",
+  "description": "A Huge hammer draws your attention as it radiates power.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 7, 7, 12, 0],
+  "level": 45,
+  "weight": 25,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13014,
+  "name": "ring signet",
+  "short_descr": "the Captain's Signet Ring",
+  "description": "The signet ring of the Captain of the Castle guard is here.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "finger"],
+  "value": [33, 25, 33, 22, 10],
+  "level": 50,
+  "weight": 4,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13015,
+  "name": "fine copper chainmail",
+  "short_descr": "a suit of fine copper chainmail",
+  "description": "A suit of fine copper chainmail is here.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [73, 56, 73, 49, 10],
+  "level": 50,
+  "weight": 30,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13016,
+  "name": "fine copper helmet",
+  "short_descr": "a fine copper helmet",
+  "description": "A fine copper helmet rests in the corner.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [53, 41, 53, 35, 10],
+  "level": 50,
+  "weight": 24,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13017,
+  "name": "fine copper leggings",
+  "short_descr": "a set of fine copper leggings",
+  "description": "A set of fine copper leggings is sitting here.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [47, 35, 47, 31, 10],
+  "level": 50,
+  "weight": 25,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13018,
+  "name": "fine copper boots",
+  "short_descr": "a pair of fine copper boots",
+  "description": "A pair of fine copper boots are here.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "feet"],
+  "value": [47, 35, 47, 31, 8],
+  "level": 50,
+  "weight": 21,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 13019,
+  "name": "badge order",
+  "short_descr": "the Badge of Order",
+  "description": "The Badge of Order is here looking for an owner.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [40, 30, 40, 26, 0],
+  "level": 50,
+  "weight": 12,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 13020,
+  "name": "gold treasure",
+  "short_descr": "vast treasure of gold",
+  "description": "You are blinded by a huge pile of golden treasure sitting here.",
+  "material": "gold",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [1000, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 12
+   }
+  },
+  "vnum": 13021,
+  "name": "bracelet copper",
+  "short_descr": "a fine copper bracelet",
+  "description": "A shiny piece of fine copper is here.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wrist"],
+  "value": [32, 24, 32, 21, 7],
+  "level": 45,
+  "weight": 15,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13022,
+  "name": "gloves bloody skin",
+  "short_descr": "some bloody gloves of elven skin",
+  "description": "A pair of gloves stitched from bloody elven skin are here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_good"],
+  "wear_flags": ["take", "hands"],
+  "value": [21, 32, 18, 14, 5],
+  "level": 45,
+  "weight": 12,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13023,
+  "name": "skin giant",
+  "short_descr": "Skin of the Giant Lord",
+  "description": "Some tough-looking skin is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["vis_death", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [43, 65, 36, 29, 2],
+  "level": 51,
+  "weight": 21,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 12
+   }
+  },
+  "vnum": 13024,
+  "name": "fur cloak",
+  "short_descr": "fine fur cloak",
+  "description": "Some highly valuable fur is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [14, 22, 12, 9, 5],
+  "level": 40,
+  "weight": 8,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13025,
+  "name": "spiked adamantite sleeves",
+  "short_descr": "some spiked adamantite battle sleeves",
+  "description": "A pair of spiked adamantite sleeves sit here.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "arms"],
+  "value": [53, 41, 53, 37, 0],
+  "level": 45,
+  "weight": 28,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 13026,
+  "name": "ring black torturer",
+  "short_descr": "a ring of the torturer",
+  "description": "A black ring made of onyx sits here, eminating evil.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "anti_good"],
+  "wear_flags": ["take", "finger"],
+  "value": [16, 24, 20, 18, 0],
+  "level": 40,
+  "weight": 3,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 13027,
+  "name": "spiked adamantite gauntlets",
+  "short_descr": "some spiked adamantite gauntlets",
+  "description": "A pair of adamantite gauntlets rest here, spikes shoved through the fists.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [47, 36, 47, 32, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 13028,
+  "name": "berry big red",
+  "short_descr": "a big red berry",
+  "description": "A large, spoiled berry lies here rotting.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [1, 1, 0, 1, 0],
+  "level": 60,
+  "weight": 4,
+  "cost": 90
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 13029,
+  "name": "axe battle battleaxe",
+  "short_descr": "the Battleaxe of Sha'Mi",
+  "description": "A huge battleaxe rests here, a strange mark glinting on the handle.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 7, 13, 8],
+  "level": 45,
+  "weight": 25,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13030,
+  "name": "axe despair dark",
+  "short_descr": "the dark axe of Despair",
+  "description": "A dark looking axe is here dripping of blood.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 5, 3, 0],
+  "level": 45,
+  "weight": 24,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 9
+   }
+  },
+  "vnum": 13031,
+  "name": "axe obsidian-laced copper",
+  "short_descr": "an obsidian-laced copper axe",
+  "description": "A large copper axe laced with obsidian is here.",
+  "material": "copper",
+  "item_type": "weapon",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 10, 4, 20, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 13032,
+  "name": "key adamantite",
+  "short_descr": "a large adamantite key",
+  "description": "A large adamantite key is here.",
+  "material": "adamantite",
+  "item_type": "key",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 13033,
+  "name": "strange vial",
+  "short_descr": "a strange vial",
+  "description": "A strange-looking vial sits here in the corner.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, "fireball", "fireball", "fireball", "power word stun"],
+  "level": 1,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 13034,
+  "name": "ivory chalice",
+  "short_descr": "an ivory chalice",
+  "description": "A beautifully crafted ivory chalice sits here.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, "holy word", "", "", ""],
+  "level": 1,
+  "weight": 8,
+  "cost": 9000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 13035,
+  "name": "herbs battle",
+  "short_descr": "some battle herbs",
+  "description": "A pile of strange-looking battle herbs sit here.",
+  "material": "food",
+  "item_type": "pill",
+  "wear_flags": ["take", "hold"],
+  "value": [55, "heal", "heal", "heal", ""],
+  "level": 1,
+  "weight": 4,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 1
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13036,
+  "name": "obsidian alliance signet ring",
+  "short_descr": "the signet of the Obsidian Alliance",
+  "description": "A sparkling ring bearing the signet of the Obsidian Alliance is here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "finger"],
+  "value": [25, 38, 32, 28, 8],
+  "level": 50,
+  "weight": 3,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13037,
+  "name": "bracer influence",
+  "short_descr": "the bracer of influence",
+  "description": "A hard piece of obsidian that has been coiled into a bracelet is here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wrist"],
+  "value": [30, 53, 34, 36, 1],
+  "level": 50,
+  "weight": 13,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -14,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13038,
+  "name": "obsidian spear",
+  "short_descr": "an obsidian-tipped spear",
+  "description": "A large, finely crafted spear tipped with obsidian is here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 10, 6, 34, 0],
+  "level": 50,
+  "weight": 17,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 13039,
+  "name": "black iron girth",
+  "short_descr": "a black iron girth",
+  "description": "A large, black iron girth is here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "waist"],
+  "value": [42, 32, 46, 23, 9],
+  "level": 50,
+  "weight": 13,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13040,
+  "name": "heavy adamantite mace",
+  "short_descr": "a heavy adamantite mace",
+  "description": "A very heavy-looking adamantite mace glints here.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 9, 27, 0],
+  "level": 50,
+  "weight": 25,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 13099,
+  "name": "button ormthrak",
+  "short_descr": "an \"Ormthrak is my Homeboy\" button",
+  "description": "An awesome looking button trembles upon the ground violently.",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["glow", "hum", "rot_death"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 10,
+  "cost": 2
+ }
+]

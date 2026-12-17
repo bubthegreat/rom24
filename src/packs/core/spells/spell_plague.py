@@ -1,8 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, handler_game, handler_magic, merc
+from rom24.flags import ActFlag, AffectFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -18,33 +22,33 @@ from rom24 import merc
     msg_off="Your sores vanish.",
     msg_obj="",
 )
-def spell_plague(ctx):
+def spell_plague(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_plague: give the target the plague for level hours, with -5 strength. A disease
+    save, or an undead mob, stops it.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     # RT plague spell, very nasty */
-    if handler_magic.saves_spell(level, victim, merc.DAM_DISEASE) or (
-        victim.is_npc() and victim.act.is_set(merc.ACT_UNDEAD)
-    ):
+    if handler_magic.saves_spell(level, victim, merc.DAM_DISEASE) or (victim.is_npc() and victim.act & ActFlag.UNDEAD):
         if ch == victim:
             ch.send("You feel momentarily ill, but it passes.\n")
         else:
-            handler_game.act(
-                "$N seems to be unaffected.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N seems to be unaffected.", ch, None, victim, merc.TO_CHAR)
         return
 
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
     af.type = sn
-    af.level = level * 3 // 4
+    af.level = game_utils.c_div(level * 3, 4)
     af.duration = level
     af.location = merc.APPLY_STR
     af.modifier = -5
-    af.bitvector = merc.AFF_PLAGUE
-    victim.affect_join(af)
+    af.bitvector = AffectFlag.PLAGUE
+    ctx.put_affect(victim, af, join=True)
 
     victim.send("You scream in agony as plague sores erupt from your skin.\n")
     handler_game.act(

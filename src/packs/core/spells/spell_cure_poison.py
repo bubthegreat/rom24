@@ -1,9 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, handler_magic, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,22 +21,23 @@ from rom24 import state_checks
     msg_off="!Cure Poison!",
     msg_obj="",
 )
-def spell_cure_poison(ctx):
-    sn = ctx.sn
+def spell_cure_poison(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_poison: try to dispel poison on the target. Says so if the target is not
+    poisoned; "Spell failed." if the dispel check fails.
+    """
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if not state_checks.is_affected(victim, const.skill_table["poison"]):
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    if not state_checks.is_affected(victim, "poison"):
         if victim == ch:
             ch.send("You aren't poisoned.\n")
         else:
-            handler_game.act(
-                "$N doesn't appear to be poisoned.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N doesn't appear to be poisoned.", ch, None, victim, merc.TO_CHAR)
         return
 
-    if handler_magic.check_dispel(level, victim, const.skill_table["poison"]):
+    if handler_magic.check_dispel(level, victim, "poison"):
         victim.send("A warm feeling runs through your body.\n")
         handler_game.act("$n looks much better.", victim, None, None, merc.TO_ROOM)
         return

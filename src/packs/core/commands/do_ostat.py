@@ -1,125 +1,181 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, flags, game_utils, handler_game, handler_item, instance, merc
+from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import const
-from rom24 import interp
+
+# Stock's weapon-type switch (act_wiz.c 1332-1365). The port stores the
+# weapon class by name; "staff" is stock's WEAPON_SPEAR (const.c
+# weapon_table). An int class (an unknown number) is "unknown".
+_WEAPON_TYPES = {
+    "exotic": "exotic",
+    "sword": "sword",
+    "dagger": "dagger",
+    "spear": "spear/staff",
+    "staff": "spear/staff",
+    "mace": "mace/club",
+    "axe": "axe",
+    "flail": "flail",
+    "whip": "whip",
+    "polearm": "polearm",
+}
 
 
-def do_ostat(ctx):
+def _spell_name(value: int | str) -> str | None:
+    """Stock prints skill_table[v].name when 0 <= v < MAX_SKILL. The port
+    stores the spell's name, "" for none."""
+    if isinstance(value, str) and value in const.skill_table:
+        return const.skill_table[value].name
+    if isinstance(value, int) and 0 <= value < len(const.skill_table):
+        return list(const.skill_table.values())[value].name
+    return None
+
+
+def _template(obj: Items) -> Items | None:
+    return instance.item_templates.get(obj.vnum)
+
+
+def do_ostat(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_ostat (1204-1520)."""
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    _, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Stat what?\n")
         return
-    obj = ch.get_item_world(arg)
+    # Stock: get_obj_world(ch, argument), the whole argument.
+    obj = ch.get_item_world(argument)
     if not obj:
         ch.send("Nothing like that in hell, earth, or heaven.\n")
         return
 
-    ch.send("Name(s): %s\n" % obj.name)
+    # Stock act_wiz.c 1225-1258 and 1410-1430 copy the names and
+    # descriptions as they are; `string` can set them, so they go in as
+    # typed.
+    ch.send("Name(s): %s\n" % terminal.as_typed(obj.name))
     ch.send(
         "Vnum: %d  Format: %s  Type: %s  Resets: %d\n"
-        % (obj.vnum, "new" if obj.new_format else "old", obj.item_type, obj.reset_num)
+        % (
+            obj.vnum,
+            "new" if obj.new_format else "old",
+            obj.item_type,
+            # Stock 1230: obj->pIndexData->reset_num, not the object's copy.
+            instance.item_templates[obj.vnum].reset_num,
+        )
     )
     ch.send(
         "Short description: %s\nLong description: %s\n"
-        % (obj.short_descr, obj.description)
+        % (terminal.as_typed(obj.short_descr), terminal.as_typed(obj.description))
     )
     ch.send(
         "Wear bits: %s\nExtra bits: %s\n"
-        % (obj.equips_to_names, obj.item_attribute_names)
-    )
-    ch.send(
-        "Number: 1/%d  Weight: %d/%d/%d (10th pounds)\n"
-        % (obj.get_number(), obj.weight, obj.get_weight(), obj.true_weight())
-    )
-    ch.send(
-        "Level: %d  Cost: %d  Condition: %d  Timer: %d\n"
-        % (obj.level, obj.cost, obj.condition, obj.timer)
-    )
-
-    ch.send(
-        "In room: %d  In object: %s  Carried by: %s\n"
         % (
-            0 if not obj.in_room else obj.in_room.vnum,
-            "(none)" if not obj.in_item else obj.in_item.short_descr,
-            "(noone)"
-            if not obj.in_living
-            else "someone"
-            if not ch.can_see(obj.in_living)
-            else obj.in_living.name,
+            flags.text(obj.wear_flags),
+            flags.text(obj.extra_flags),
         )
     )
-    ch.send("Values: %s\n" % [v for v in obj.value])
-    # now give out vital statistics as per identify
+    ch.send(
+        "Number: %d/%d  Weight: %d/%d/%d (10th pounds)\n"
+        % (1, obj.get_number(), obj.weight, obj.get_weight(), obj.true_weight())
+    )
+    ch.send("Level: %d  Cost: %d  Condition: %d  Timer: %d\n" % (obj.level, obj.cost, obj.condition, obj.timer))
 
-    if (
-        obj.item_type == merc.ITEM_SCROLL
-        or obj.item_type == merc.ITEM_POTION
-        or obj.item_type == merc.ITEM_PILL
-    ):
-        ch.send("Level %d spells of:", obj.value[0])
-        for value in obj.value:
-            if value and value in const.skill_table:
-                ch.send(" '%s'" % const.skill_table[value].name)
-
-        ch.send(".\n")
-    elif obj.item_type == merc.ITEM_WAND or obj.item_type == merc.ITEM_STAFF:
-        ch.send(
-            "Has %d(%d) charges of level %d"
-            % (obj.value[1], obj.value[2], obj.value[0])
+    # Stock obj->in_room, obj->in_obj and obj->carried_by are the object's
+    # own holder: NULL unless it holds the object directly.
+    holder = obj.environment
+    in_room = (
+        cast("Room", holder) if holder is not None and holder.is_room else None
+    )  # Room: only a Room sets is_room (the test on the line)
+    in_obj = (
+        cast("Items", holder) if holder is not None and holder.is_item else None
+    )  # Items: only an Items sets is_item (the test on the line)
+    carried_by = (
+        cast("Living", holder) if holder is not None and holder.is_living else None
+    )  # Living: only a Living sets is_living (the test on the line)
+    wear_loc = merc.WEAR_NONE
+    if carried_by is not None:
+        slot = obj.equipped_to
+        for number, name in merc.wear_num_to_str.items():
+            if slot is not None and name == slot:
+                wear_loc = number
+    ch.send(
+        "In room: %d  In object: %s  Carried by: %s  Wear_loc: %d\n"
+        % (
+            0 if in_room is None else in_room.vnum,
+            "(none)" if in_obj is None else terminal.as_typed(in_obj.short_descr),
+            "(none)"
+            if carried_by is None
+            else terminal.as_typed(carried_by.name)
+            if ch.can_see(carried_by)
+            else "someone",
+            wear_loc,
         )
+    )
+    ch.send("Values: %d %d %d %d %d\n" % tuple(handler_item.stock_value(obj, i) for i in range(5)))
 
-        if obj.value[3] and obj.value[3] in const.skill_table:
-            ch.send(" '%s'" % const.skill_table[obj.value[3]].name)
+    # now give out vital statistics as per identify
+    if obj.item_type in (merc.ITEM_SCROLL, merc.ITEM_POTION, merc.ITEM_PILL):
+        ch.send("Level %d spells of:" % obj.value[0])
+        for value in obj.value[1:5]:
+            name = _spell_name(value)
+            if name is not None:
+                ch.send(" '%s'" % name)
+        ch.send(".\n")
+    elif obj.item_type in (merc.ITEM_WAND, merc.ITEM_STAFF):
+        ch.send("Has %d(%d) charges of level %d" % (obj.value[1], obj.value[2], obj.value[0]))
+        name = _spell_name(obj.value[3])
+        if name is not None:
+            ch.send(" '%s'" % name)
         ch.send(".\n")
     elif obj.item_type == merc.ITEM_DRINK_CON:
-        ch.send(
-            "It holds %s-colored %s.\n"
-            % (const.liq_table[obj.value[2]].color, const.liq_table[obj.value[2]].name)
-        )
+        liquid = const.liq_table.get(obj.value[2])
+        if liquid is not None:
+            ch.send("It holds %s-colored %s.\n" % (liquid.color, liquid.name))
     elif obj.item_type == merc.ITEM_WEAPON:
         ch.send("Weapon type is ")
-        weapon_type = {
-            merc.WEAPON_EXOTIC: "exotic",
-            merc.WEAPON_SWORD: "sword",
-            merc.WEAPON_DAGGER: "dagger",
-            merc.WEAPON_SPEAR: "spear/staff",
-            merc.WEAPON_MACE: "mace/club",
-            merc.WEAPON_AXE: "axe",
-            merc.WEAPON_FLAIL: "flail",
-            merc.WEAPON_WHIP: "whip",
-            merc.WEAPON_POLEARM: "polearm",
-        }
-        if obj.value[0] not in weapon_type:
-            ch.send("unknown\n")
-        else:
-            ch.send(const.weapon_table[obj.value[0]] + "\n")
+        ch.send(_WEAPON_TYPES.get(obj.value[0], "unknown") + "\n")
         if obj.new_format:
             ch.send(
                 "Damage is %dd%d (average %d)\n"
-                % (obj.value[1], obj.value[2], (1 + obj.value[2]) * obj.value[1] // 2)
+                % (
+                    obj.value[1],
+                    obj.value[2],
+                    game_utils.c_div((1 + cast("int", obj.value[2])) * cast("int", obj.value[1]), 2),
+                )  # a new-format weapon (item type tested above): value[1] is its dice number, value[2] its dice size, numbers
             )
         else:
             ch.send(
                 "Damage is %d to %d (average %d)\n"
-                % (obj.value[1], obj.value[2], (obj.value[1] + obj.value[2]) // 2)
+                % (
+                    obj.value[1],
+                    obj.value[2],
+                    game_utils.c_div(cast("int", obj.value[1]) + cast("int", obj.value[2]), 2),
+                )  # an old-format weapon (item type tested above): value[1] and value[2] are its damage range, numbers
             )
         ch.send(
             "Damage noun is %s.\n"
             % (
-                const.attack_table[obj.value[3]].noun
-                if obj.value[3] in const.attack_table
+                const.attack_table[
+                    cast("int", obj.value[3])
+                ].noun  # a weapon (item type tested above): value[3] is its attack type, a number
+                if 0
+                < cast("int", obj.value[3])
+                < len(const.attack_table)  # a weapon (item type tested above): value[3] is its attack type, a number
                 else "undefined"
             )
         )
-        if obj.value[4] > 0:  # weapon flags
-            ch.send("Weapons flags: %s\n" % merc.weapon_bit_name(obj.value[4]))
+        if obj.weapon_flags:
+            ch.send("Weapons flags: %s\n" % flags.text(obj.weapon_flags))
     elif obj.item_type == merc.ITEM_ARMOR:
         ch.send(
             "Armor class is %d pierce, %d bash, %d slash, and %d vs. magic\n"
@@ -128,51 +184,47 @@ def do_ostat(ctx):
     elif obj.item_type == merc.ITEM_CONTAINER:
         ch.send(
             "Capacity: %d#  Maximum weight: %d#  flags: %s\n"
-            % (obj.value[0], obj.value[3], merc.cont_bit_name(obj.value[1]))
+            % (
+                obj.value[0],
+                obj.value[3],
+                flags.text(flags.ContainerFlag(cast("int", obj.value[1]))),
+            )  # a container (item type tested above): value[1] is its flags, a number
         )
         if obj.value[4] != 100:
             ch.send("Weight multiplier: %d%%\n" % obj.value[4])
 
-    if obj.extra_descr or obj.extra_descr:
-        ch.send("Extra description keywords: '")
-        extra_descr = list(obj.extra_descr)
-        extra_descr.extend(obj.extra_descr)
-        for ed in extra_descr:
-            ch.send(ed.keyword)
-            ch.send(" ")
-        ch.send("'\n")
-
-    affected = list(obj.affected)
-    # TODO: This may not be necessary at all.
-    # if not obj.enchanted:
-    #    objTemplate = merc.itemTemplate[obj.vnum]
-    #    affected.extend(objTemplate.affected)
-    for paf in affected:
+    # Stock walks obj->extra_descr, then pIndexData->extra_descr, each with
+    # a space between keywords, and none between the two lists.
+    own_eds, index_eds = obj.extra_descr, getattr(_template(obj), "extra_descr", [])
+    if own_eds or index_eds:
         ch.send(
-            "Affects %s by %d, level %d"
-            % (merc.affect_loc_name(paf.location), paf.modifier, paf.level)
+            "Extra description keywords: '%s%s'\n"
+            % (
+                terminal.as_typed(" ".join(ed.keyword for ed in own_eds)),
+                terminal.as_typed(" ".join(ed.keyword for ed in index_eds)),
+            )
         )
+
+    # Stock walks obj->affected (with the duration), then, when the object
+    # is not enchanted, pIndexData->affected ("level %d." and no weapon
+    # case). An object holds no copy of its index's affects (stock db.c
+    # create_object; handler.c reads the index live).
+    own_affects = list(obj.affected)
+    index_affects = []
+    if not obj.enchanted:
+        index_affects = list(getattr(_template(obj), "affected", []))
+    for paf in own_affects:
+        ch.send("Affects %s by %d, level %d" % (merc.affect_loc_name(paf.location), paf.modifier, paf.level))
         if paf.duration > -1:
             ch.send(", %d hours.\n" % paf.duration)
         else:
             ch.send(".\n")
         if paf.bitvector:
-            if paf.where == merc.TO_AFFECTS:
-                ch.send("Adds %s affect.\n" % merc.affect_bit_name(paf.bitvector))
-            elif paf.where == merc.TO_WEAPON:
-                ch.send("Adds %s weapon flags.\n" % merc.weapon_bit_name(paf.bitvector))
-            elif paf.where == merc.TO_OBJECT:
-                ch.send("Adds %s object flag.\n" % merc.extra_bit_name(paf.bitvector))
-            elif paf.where == merc.TO_IMMUNE:
-                ch.send("Adds immunity to %s.\n" % merc.imm_bit_name(paf.bitvector))
-            elif paf.where == merc.TO_RESIST:
-                ch.send("Adds resistance to %s.\n" % merc.imm_bit_name(paf.bitvector))
-            elif paf.where == merc.TO_VULN:
-                ch.send(
-                    "Adds vulnerability to %s.\n" % merc.imm_bit_name(paf.bitvector)
-                )
-            else:
-                ch.send("Unknown bit %d: %d\n" % paf.where, paf.bitvector)
+            ch.send(handler_game.bit_line(paf))
+    for paf in index_affects:
+        ch.send("Affects %s by %d, level %d.\n" % (merc.affect_loc_name(paf.location), paf.modifier, paf.level))
+        if paf.bitvector:
+            ch.send(handler_game.bit_line(paf, weapon_case=False))
 
 
 api.register("ostat", do_ostat, pos=merc.POS_DEAD, level=merc.IM, log=merc.LOG_NORMAL, show=1)

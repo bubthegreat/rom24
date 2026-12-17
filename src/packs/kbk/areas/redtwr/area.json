@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Red Tower",
+ "credits": "{35 51} Ceran   Red Tinged tower",
+ "file_name": "redtwr.are",
+ "index": 39,
+ "min_vnum": 23200,
+ "max_vnum": 23225
+}

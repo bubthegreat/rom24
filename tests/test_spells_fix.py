@@ -11,13 +11,12 @@
    code never imported ``instance`` (a ``NameError`` on nearly every item) and
    mutated ``item.affected`` in place.
 """
-import random
 
-import pytest
+from rom24.flags import ActFlag, AffectFlag, RoomFlag
 
 
 def _make_mob(vnum, level=None):
-    from rom24 import instance, object_creator, merc
+    from rom24 import instance, merc, object_creator
 
     template = instance.npc_templates[vnum]
     mob = object_creator.create_mobile(template)
@@ -28,14 +27,12 @@ def _make_mob(vnum, level=None):
 
 
 def _non_law_non_safe_room():
-    from rom24 import instance, merc, state_checks
+    from rom24 import instance, merc
 
     room_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]
     room = instance.global_instances[room_id]
     original = room.room_flags
-    room.room_flags = state_checks.REMOVE_BIT(
-        room.room_flags, merc.ROOM_LAW | merc.ROOM_SAFE
-    )
+    room.room_flags &= ~(RoomFlag.LAW | RoomFlag.SAFE)
     return room, original
 
 
@@ -54,18 +51,18 @@ def test_charm_person_makes_follower_not_enemy(booted_world, monkeypatch):
 
         # Make the victim a plain, charmable mob (not a shop/trainer/etc.).
         victim.pShop = None
-        for flag in (merc.ACT_TRAIN, merc.ACT_PRACTICE, merc.ACT_IS_HEALER, merc.ACT_IS_CHANGER):
-            victim.act.rem_bit(flag)
+        for flag in (ActFlag.TRAIN, ActFlag.PRACTICE, ActFlag.HEALER, ActFlag.CHANGER):
+            victim.act &= ~flag
         victim.imm_flags = 0
 
         room.put(caster)
         room.put(victim)
 
         sn = const.skill_table["charm person"]
-        sn.spell_fun(sn, caster.level, caster, victim, merc.TARGET_CHAR)
+        sn.spell_fun(sn.name, caster.level, caster, victim, merc.TARGET_CHAR)
 
         # The charm actually took hold.
-        assert victim.is_affected(merc.AFF_CHARM), "victim not AFF_CHARM after charm"
+        assert victim.is_affected(AffectFlag.CHARM), "victim not AFF_CHARM after charm"
         assert victim.master == caster.instance_id, "victim is not following the caster"
 
         # The spell itself started no fight.
@@ -114,11 +111,12 @@ def test_identify_reports_item(booted_world):
     caster.send = buf.append  # capture output (base Living.send is a no-op)
 
     sn = const.skill_table["identify"]
-    sn.spell_fun(sn, 30, caster, item, merc.TARGET_ITEM)
+    sn.spell_fun(sn.name, 30, caster, item, merc.TARGET_ITEM)
 
     output = "".join(buf)
     assert output, "identify sent nothing"
-    assert "Item" in output, "identify output missing the item summary line"
+    # Stock magic.c spell_identify opens with "Object '%s' is type %s, ...".
+    assert output.startswith("Object '"), "identify output missing the item summary line"
 
     # identify must not mutate the object's own affect list.
     assert item.affected == list(item.affected)

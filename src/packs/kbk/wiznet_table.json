@@ -1,0 +1,127 @@
+{
+    "on": {
+        "name": "on",
+        "bit": "on",
+        "level": 52
+    },
+    "cabal": {
+        "name": "cabal",
+        "bit": "cabal",
+        "level": 53
+    },
+    "deaths": {
+        "name": "deaths",
+        "bit": "deaths",
+        "level": 53
+    },
+    "levels": {
+        "name": "levels",
+        "bit": "levels",
+        "level": 53
+    },
+    "newbies": {
+        "name": "newbies",
+        "bit": "newbies",
+        "level": 55
+    },
+    "prefix": {
+        "name": "prefix",
+        "bit": "prefix",
+        "level": 52
+    },
+    "ticks": {
+        "name": "ticks",
+        "bit": "ticks",
+        "level": 52
+    },
+    "logins": {
+        "name": "logins",
+        "bit": "logins",
+        "level": 58
+    },
+    "links": {
+        "name": "links",
+        "bit": "links",
+        "level": 60
+    },
+    "flags": {
+        "name": "flags",
+        "bit": "flags",
+        "level": 58
+    },
+    "penalties": {
+        "name": "penalties",
+        "bit": "penalties",
+        "level": 60
+    },
+    "saccing": {
+        "name": "saccing",
+        "bit": "saccing",
+        "level": 54
+    },
+    "spam": {
+        "name": "spam",
+        "bit": "spam",
+        "level": 56
+    },
+    "mobdeaths": {
+        "name": "mobdeaths",
+        "bit": "mobdeaths",
+        "level": 54
+    },
+    "resets": {
+        "name": "resets",
+        "bit": "resets",
+        "level": 54
+    },
+    "sites": {
+        "name": "sites",
+        "bit": "sites",
+        "level": 60
+    },
+    "load": {
+        "name": "load",
+        "bit": "load",
+        "level": 60
+    },
+    "restore": {
+        "name": "restore",
+        "bit": "restore",
+        "level": 57
+    },
+    "snoops": {
+        "name": "snoops",
+        "bit": "snoops",
+        "level": 60
+    },
+    "switches": {
+        "name": "switches",
+        "bit": "switches",
+        "level": 59
+    },
+    "secure": {
+        "name": "secure",
+        "bit": "secure",
+        "level": 60
+    },
+    "looting": {
+        "name": "looting",
+        "bit": "looting",
+        "level": 55
+    },
+    "debug": {
+        "name": "debug",
+        "bit": "debug",
+        "level": 60
+    },
+    "mysql": {
+        "name": "mysql",
+        "bit": "mysql",
+        "level": 60
+    },
+    "percent": {
+        "name": "percent",
+        "bit": "percent",
+        "level": 52
+    }
+}

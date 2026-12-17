@@ -1,11 +1,11 @@
-import random
+from __future__ import annotations
 
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_game, handler_magic, merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -21,12 +21,16 @@ from rom24 import merc
     msg_off="You feel less cold.",
     msg_obj="",
 )
-def spell_chill_touch(ctx):
+def spell_chill_touch(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_chill_touch: cold damage from a table by level. A failed save also costs the
+    target 1 strength for 6 hours; a save halves the damage.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     dam_each = [
         0,
         0,
@@ -83,7 +87,9 @@ def spell_chill_touch(ctx):
 
     level = min(level, len(dam_each) - 1)
     level = max(0, level)
-    dam = random.randint(dam_each[level] // 2, dam_each[level] * 2)
+    dam = ctx.roll_damage(
+        victim, level, lambda: game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
+    )
     if not handler_magic.saves_spell(level, victim, merc.DAM_COLD):
         handler_game.act("$n turns blue and shivers.", victim, None, None, merc.TO_ROOM)
         af = handler_game.AFFECT_DATA()
@@ -94,7 +100,7 @@ def spell_chill_touch(ctx):
         af.location = merc.APPLY_STR
         af.modifier = -1
         af.bitvector = 0
-        victim.affect_join(af)
+        ctx.put_affect(victim, af, join=True)
     else:
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_COLD, True)

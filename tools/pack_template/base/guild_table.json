@@ -1,0 +1,351 @@
+{
+    "druid": {
+        "name": "druid",
+        "who_name": "Dru",
+        "attr_prime": 2,
+        "weapon": 3700,
+        "guild_rooms": [],
+        "skill_adept": 75,
+        "thac0_00": 20,
+        "thac0_32": 2,
+        "hp_min": 8,
+        "hp_max": 13,
+        "fMana": true,
+        "base_group": "druid basics",
+        "default_group": "druid default",
+        "titles": [
+            [
+                "Man",
+                "Woman"
+            ],
+            [
+                "Seedling",
+                "Seedling"
+            ],
+            [
+                "Seedling",
+                "Seedling"
+            ],
+            [
+                "Seedling",
+                "Seedling"
+            ],
+            [
+                "Seedling",
+                "Seedling"
+            ],
+            [
+                "Seedling",
+                "Seedling"
+            ],
+            [
+                "Sprout",
+                "Sprout"
+            ],
+            [
+                "Sprout",
+                "Sprout"
+            ],
+            [
+                "Sprout",
+                "Sprout"
+            ],
+            [
+                "Sprout",
+                "Sprout"
+            ],
+            [
+                "Sprout",
+                "Sprout"
+            ],
+            [
+                "Sapling",
+                "Sapling"
+            ],
+            [
+                "Sapling",
+                "Sapling"
+            ],
+            [
+                "Sapling",
+                "Sapling"
+            ],
+            [
+                "Sapling",
+                "Sapling"
+            ],
+            [
+                "Sapling",
+                "Sapling"
+            ],
+            [
+                "Herbalist",
+                "Herbalist"
+            ],
+            [
+                "Herbalist",
+                "Herbalist"
+            ],
+            [
+                "Herbalist",
+                "Herbalist"
+            ],
+            [
+                "Herbalist",
+                "Herbalist"
+            ],
+            [
+                "Herbalist",
+                "Herbalist"
+            ],
+            [
+                "Gatherer",
+                "Gatherer"
+            ],
+            [
+                "Gatherer",
+                "Gatherer"
+            ],
+            [
+                "Gatherer",
+                "Gatherer"
+            ],
+            [
+                "Gatherer",
+                "Gatherer"
+            ],
+            [
+                "Gatherer",
+                "Gatherer"
+            ],
+            [
+                "Wanderer of the Wood",
+                "Wanderer of the Wood"
+            ],
+            [
+                "Wanderer of the Wood",
+                "Wanderer of the Wood"
+            ],
+            [
+                "Wanderer of the Wood",
+                "Wanderer of the Wood"
+            ],
+            [
+                "Wanderer of the Wood",
+                "Wanderer of the Wood"
+            ],
+            [
+                "Wanderer of the Wood",
+                "Wanderer of the Wood"
+            ],
+            [
+                "Friend of Beasts",
+                "Friend of Beasts"
+            ],
+            [
+                "Friend of Beasts",
+                "Friend of Beasts"
+            ],
+            [
+                "Friend of Beasts",
+                "Friend of Beasts"
+            ],
+            [
+                "Friend of Beasts",
+                "Friend of Beasts"
+            ],
+            [
+                "Friend of Beasts",
+                "Friend of Beasts"
+            ],
+            [
+                "Keeper of the Grove",
+                "Keeper of the Grove"
+            ],
+            [
+                "Keeper of the Grove",
+                "Keeper of the Grove"
+            ],
+            [
+                "Keeper of the Grove",
+                "Keeper of the Grove"
+            ],
+            [
+                "Keeper of the Grove",
+                "Keeper of the Grove"
+            ],
+            [
+                "Keeper of the Grove",
+                "Keeper of the Grove"
+            ],
+            [
+                "Warden of the Wild",
+                "Warden of the Wild"
+            ],
+            [
+                "Warden of the Wild",
+                "Warden of the Wild"
+            ],
+            [
+                "Warden of the Wild",
+                "Warden of the Wild"
+            ],
+            [
+                "Warden of the Wild",
+                "Warden of the Wild"
+            ],
+            [
+                "Warden of the Wild",
+                "Warden of the Wild"
+            ],
+            [
+                "Druid",
+                "Druid"
+            ],
+            [
+                "Druid",
+                "Druid"
+            ],
+            [
+                "Druid",
+                "Druid"
+            ],
+            [
+                "Druid",
+                "Druid"
+            ],
+            [
+                "Druid",
+                "Druid"
+            ],
+            [
+                "Archdruid",
+                "Archdruid"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ],
+            [
+                "Archdruid of the Gods",
+                "Archdruid of the Gods"
+            ]
+        ],
+        "poses": [
+            [
+                "Leaves swirl around you.",
+                "Leaves swirl around $n."
+            ],
+            [
+                "A small bird lands on your shoulder.",
+                "A small bird lands on $n's shoulder."
+            ],
+            [
+                "Flowers bloom at your feet.",
+                "Flowers bloom at $n's feet."
+            ]
+        ],
+        "skills": {
+            "mace": [
+                1,
+                2
+            ],
+            "dagger": [
+                1,
+                3
+            ],
+            "scrolls": [
+                1,
+                2
+            ],
+            "staves": [
+                1,
+                2
+            ],
+            "wands": [
+                1,
+                3
+            ],
+            "recall": [
+                1,
+                2
+            ],
+            "meditation": [
+                4,
+                3
+            ],
+            "dodge": [
+                6,
+                4
+            ],
+            "fast healing": [
+                8,
+                4
+            ],
+            "parry": [
+                12,
+                5
+            ],
+            "cure light": [
+                1,
+                1
+            ],
+            "armor": [
+                3,
+                1
+            ],
+            "faerie fire": [
+                5,
+                1
+            ],
+            "create spring": [
+                7,
+                1
+            ],
+            "refresh": [
+                9,
+                1
+            ],
+            "cure serious": [
+                12,
+                1
+            ],
+            "control weather": [
+                15,
+                2
+            ],
+            "call lightning": [
+                20,
+                2
+            ]
+        }
+    }
+}

@@ -1,0 +1,3032 @@
+[
+ {
+  "vnum": 18200,
+  "name": "Inside the castle gate",
+  "description": "You are standing inside a huge ebony fortress.  The lights floating along\nthe ceilings of the hallway give off just enough light to see a path extend\nwestward into the midst of the castle.  Faint scratching noises can be heard\nin the distance and a cold breeze is blowing from the inner darkness ahead. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 26130,
+    "key": 0
+   },
+   "west": {
+    "to": 18201
+   }
+  }
+ },
+ {
+  "vnum": 18201,
+  "name": "The outer keep",
+  "description": "You are now standing on a marble floor covered in a metallic shine.  The\nwalls are made of a similar substance seen on the outside of the mighty\nfortress.  As you walk, you notice that the walls are smooth and cold to the\ntouch.  The eerie lights from the magical torches give a light green hue to\neverything.  To the east you no longer see the light of day from the gate,\nand to the west is nothing but darkness.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18200
+   },
+   "west": {
+    "to": 18202
+   }
+  }
+ },
+ {
+  "vnum": 18202,
+  "name": "The outer keep",
+  "description": "You are now standing on a marble floor covered in a metallic shine.  The\nwalls are made of a similar substance seen on the outside of the mighty\nfortress.  As you walk, you notice that the walls are smooth and cold to the\ntouch.  The eerie lights from the magical torches give a light green hue to\neverything.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18201
+   },
+   "west": {
+    "to": 18203
+   }
+  }
+ },
+ {
+  "vnum": 18203,
+  "name": "The outer keep",
+  "description": "You are now standing on a marble floor covered in a metallic shine.  The\nwalls are made of a similar substance seen on the outside of the mighty\nfortress.  As you walk, you notice that the walls are smooth and cold to the\ntouch.  The eerie lights from the magical torches give a light green hue to\neverything.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18202
+   },
+   "west": {
+    "to": 18204
+   }
+  }
+ },
+ {
+  "vnum": 18204,
+  "name": "The outer keep",
+  "description": "You are now standing on a marble floor covered in a metallic shine.  The\nwalls are made of a similar substance seen on the outside of the mighty\nfortress.  As you walk, you notice that the walls are smooth and cold to the\ntouch.  The eerie lights from the magical torches give a light green hue to\neverything.  You notice further westward the faint outline of some figures\nstanding in the hall.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18203
+   },
+   "west": {
+    "to": 18205
+   }
+  }
+ },
+ {
+  "vnum": 18205,
+  "name": "The main hall",
+  "description": "At this point the hallway leading from the entrance of the fortress\ncomes to break off into two directions.  You can see the hallway extending\nnorth and south from here.  On the west wall is a large wooden plaque etched\nwith a series of words.  Also, you can see suits of armor on either side of\nthe wooden plaque.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 18206
+   },
+   "east": {
+    "to": 18204
+   },
+   "south": {
+    "to": 18264
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plaque sign words",
+    "description": "For those who seek the price of the castle, one must reach the tallest tower. There you will find the golden chalice."
+   }
+  ]
+ },
+ {
+  "vnum": 18206,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18207
+   },
+   "south": {
+    "to": 18205
+   }
+  }
+ },
+ {
+  "vnum": 18207,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  The path continues to the\nnorth and south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18208
+   },
+   "south": {
+    "to": 18206
+   }
+  }
+ },
+ {
+  "vnum": 18208,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18209
+   },
+   "south": {
+    "to": 18207
+   }
+  }
+ },
+ {
+  "vnum": 18209,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18210
+   },
+   "south": {
+    "to": 18208
+   }
+  }
+ },
+ {
+  "vnum": 18210,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18211
+   },
+   "south": {
+    "to": 18209
+   }
+  }
+ },
+ {
+  "vnum": 18211,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the west and to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18210
+   },
+   "west": {
+    "to": 18212
+   }
+  }
+ },
+ {
+  "vnum": 18212,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18211
+   },
+   "west": {
+    "to": 18213
+   }
+  }
+ },
+ {
+  "vnum": 18213,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18212
+   },
+   "west": {
+    "to": 18214
+   }
+  }
+ },
+ {
+  "vnum": 18214,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18215
+   },
+   "east": {
+    "to": 18213
+   }
+  }
+ },
+ {
+  "vnum": 18215,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18216
+   },
+   "south": {
+    "to": 18214
+   }
+  }
+ },
+ {
+  "vnum": 18216,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of large\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18217
+   },
+   "south": {
+    "to": 18215
+   }
+  }
+ },
+ {
+  "vnum": 18217,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18218
+   },
+   "south": {
+    "to": 18216
+   }
+  }
+ },
+ {
+  "vnum": 18218,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18217
+   },
+   "west": {
+    "to": 18219
+   }
+  }
+ },
+ {
+  "vnum": 18219,
+  "name": "The northern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18218
+   },
+   "west": {
+    "to": 18220
+   }
+  }
+ },
+ {
+  "vnum": 18220,
+  "name": "The Northern Arch",
+  "description": "At the northern end of the fortress, you come to a huge arch carved out\nof the obsidian castle.  Intricate patterns of weaving can be seen all\naround the arch with a strange symbol at the top.  You see on both sides of\nthe arch that the web work seems to focus towards the south door.  The\npassageway continues on east and west.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18219
+   },
+   "south": {
+    "to": 18265,
+    "key": 18201,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 18221
+   }
+  }
+ },
+ {
+  "vnum": 18221,
+  "name": "The northern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18220
+   },
+   "west": {
+    "to": 18222
+   }
+  }
+ },
+ {
+  "vnum": 18222,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18221
+   },
+   "south": {
+    "to": 18223
+   }
+  }
+ },
+ {
+  "vnum": 18223,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18222
+   },
+   "south": {
+    "to": 18224
+   }
+  }
+ },
+ {
+  "vnum": 18224,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18223
+   },
+   "south": {
+    "to": 18225
+   }
+  }
+ },
+ {
+  "vnum": 18225,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18224
+   },
+   "south": {
+    "to": 18226
+   }
+  }
+ },
+ {
+  "vnum": 18226,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18225
+   },
+   "west": {
+    "to": 18227
+   }
+  }
+ },
+ {
+  "vnum": 18227,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18226
+   },
+   "west": {
+    "to": 18228
+   }
+  }
+ },
+ {
+  "vnum": 18228,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18227
+   },
+   "west": {
+    "to": 18229
+   }
+  }
+ },
+ {
+  "vnum": 18229,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the east and to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18228
+   },
+   "south": {
+    "to": 18230
+   }
+  }
+ },
+ {
+  "vnum": 18230,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18229
+   },
+   "south": {
+    "to": 18231
+   }
+  }
+ },
+ {
+  "vnum": 18231,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18230
+   },
+   "south": {
+    "to": 18232
+   }
+  }
+ },
+ {
+  "vnum": 18232,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18231
+   },
+   "south": {
+    "to": 18233
+   }
+  }
+ },
+ {
+  "vnum": 18233,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18232
+   },
+   "south": {
+    "to": 18234
+   }
+  }
+ },
+ {
+  "vnum": 18234,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18233
+   },
+   "south": {
+    "to": 18235
+   }
+  }
+ },
+ {
+  "vnum": 18235,
+  "name": "The Western Arch",
+  "description": "At the western end of the fortress, you come to a huge arch carved into\nthe obsidian castle.  Intricate patterns of weaving can be seen all around\nthe arch with a strange symbol at the top.  You see on both sides of the\narch that the web work seems to focus towards the door to the east.  The\npassageway continues on north and south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18234
+   },
+   "east": {
+    "to": 18273,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 18236
+   }
+  }
+ },
+ {
+  "vnum": 18236,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18235
+   },
+   "south": {
+    "to": 18237
+   }
+  }
+ },
+ {
+  "vnum": 18237,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18236
+   },
+   "south": {
+    "to": 18238
+   }
+  }
+ },
+ {
+  "vnum": 18238,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18237
+   },
+   "south": {
+    "to": 18239
+   }
+  }
+ },
+ {
+  "vnum": 18239,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18238
+   },
+   "south": {
+    "to": 18240
+   }
+  }
+ },
+ {
+  "vnum": 18240,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18239
+   },
+   "south": {
+    "to": 18241
+   }
+  }
+ },
+ {
+  "vnum": 18241,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18240
+   },
+   "east": {
+    "to": 18242
+   }
+  }
+ },
+ {
+  "vnum": 18242,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18243
+   },
+   "west": {
+    "to": 18241
+   }
+  }
+ },
+ {
+  "vnum": 18243,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18244
+   },
+   "west": {
+    "to": 18242
+   }
+  }
+ },
+ {
+  "vnum": 18244,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18245
+   },
+   "west": {
+    "to": 18243
+   }
+  }
+ },
+ {
+  "vnum": 18245,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18244
+   },
+   "south": {
+    "to": 18246
+   }
+  }
+ },
+ {
+  "vnum": 18246,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18245
+   },
+   "south": {
+    "to": 18247
+   }
+  }
+ },
+ {
+  "vnum": 18247,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18246
+   },
+   "south": {
+    "to": 18248
+   }
+  }
+ },
+ {
+  "vnum": 18248,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18247
+   },
+   "east": {
+    "to": 18249
+   }
+  }
+ },
+ {
+  "vnum": 18249,
+  "name": "The southern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18250
+   },
+   "west": {
+    "to": 18248
+   }
+  }
+ },
+ {
+  "vnum": 18250,
+  "name": "The Southern Arch",
+  "description": "At the southern end of the fortress, you come to a huge arch carved into\nthe obsidian castle.  Intricate patterns of weaving can be seen all around\nthe arch with a strange symbol at the top.  You see on both sides of the\narch that the web work seems to focus towards the door to the north.  The\npassageway continues on east and west.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18274,
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 18251
+   },
+   "west": {
+    "to": 18249
+   }
+  }
+ },
+ {
+  "vnum": 18251,
+  "name": "The southern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18252
+   },
+   "west": {
+    "to": 18250
+   }
+  }
+ },
+ {
+  "vnum": 18252,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18253
+   },
+   "west": {
+    "to": 18251
+   }
+  }
+ },
+ {
+  "vnum": 18253,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18254
+   },
+   "south": {
+    "to": 18252
+   }
+  }
+ },
+ {
+  "vnum": 18254,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18255
+   },
+   "south": {
+    "to": 18253
+   }
+  }
+ },
+ {
+  "vnum": 18255,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18256
+   },
+   "south": {
+    "to": 18254
+   }
+  }
+ },
+ {
+  "vnum": 18256,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18257
+   },
+   "south": {
+    "to": 18255
+   }
+  }
+ },
+ {
+  "vnum": 18257,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18258
+   },
+   "west": {
+    "to": 18256
+   }
+  }
+ },
+ {
+  "vnum": 18258,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18259
+   },
+   "west": {
+    "to": 18257
+   }
+  }
+ },
+ {
+  "vnum": 18259,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the west.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18260
+   },
+   "west": {
+    "to": 18258
+   }
+  }
+ },
+ {
+  "vnum": 18260,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18261
+   },
+   "south": {
+    "to": 18259
+   }
+  }
+ },
+ {
+  "vnum": 18261,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18262
+   },
+   "south": {
+    "to": 18260
+   }
+  }
+ },
+ {
+  "vnum": 18262,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18263
+   },
+   "south": {
+    "to": 18261
+   }
+  }
+ },
+ {
+  "vnum": 18263,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18264
+   },
+   "south": {
+    "to": 18262
+   }
+  }
+ },
+ {
+  "vnum": 18264,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18205
+   },
+   "south": {
+    "to": 18263
+   }
+  }
+ },
+ {
+  "vnum": 18265,
+  "name": "Inner hallway",
+  "description": "Inside this inner hallway the only thing visible is the silver webbing\nwhich was found creeping on the black surface of the walls and ceiling in\nthe northern halls.  The silver webbing seems to originate from something\ndue south from your present location.  You can hear the skittering of what\nsounds like tiny feet and the snapping of twigs and leather.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18220,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "south": {
+    "to": 18266
+   }
+  }
+ },
+ {
+  "vnum": 18266,
+  "name": "Inner hallway",
+  "description": "Inside this inner hallway the only thing visible is the silver webbing\nwhich was found creeping on the black surface of the walls and ceiling in\nthe northern halls.  The silver webbing seems to originate from something\ndue south from your present location.  You can hear the skittering of what\nsounds like tiny feet and the snapping of twigs and leather.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 18265
+   },
+   "south": {
+    "to": 18267
+   }
+  }
+ },
+ {
+  "vnum": 18267,
+  "name": "Inner hallway",
+  "description": "Inside this inner hallway the only thing visible is the silver webbing\nwhich was found creeping on the black surface of the walls and ceiling in\nthe northern halls.  The silver webbing seems to originate from something\ndue south from your present location.  You can hear the skittering of what\nsounds like tiny feet and the snapping of twigs and leather.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18266
+   },
+   "south": {
+    "to": 18268
+   }
+  }
+ },
+ {
+  "vnum": 18268,
+  "name": "The silver cavern",
+  "description": "The hallway finally comes to an end into the mouth of a vast cavern.  It\nis hard to tell where the caverns boundaries are because of the silver\nwebbing casting reflections everywhere.  The surface of the cavern is smooth\nand surprisingly soft to the touch.  You can see that the cavern continues\nto the south.  You hear the movements of something to the south of you as\nwell.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18267
+   },
+   "south": {
+    "to": 18269
+   }
+  }
+ },
+ {
+  "vnum": 18269,
+  "name": "The silver cavern",
+  "description": "The hallway finally comes to an end into the mouth of a vast cavern.  It\nis hard to tell where the caverns boundaries are because of the silver\nwebbing casting reflections everywhere.  The surface of the cavern is smooth\nand surprisingly soft to the touch.  You can see that the cavern continues\nto the south.  The movements seem to be nearer than before.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18268
+   },
+   "south": {
+    "to": 18270
+   }
+  }
+ },
+ {
+  "vnum": 18270,
+  "name": "The silver cavern",
+  "description": "The hallway finally comes to an end into the mouth of a vast cavern.  It\nis hard to tell where the caverns boundaries are because of the silver\nwebbing casting reflections everywhere.  The surface of the cavern is smooth\nand surprisingly soft to the touch.  You can see that the cavern continues\nto the south.  The movements seem to be nearer than before.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18269
+   },
+   "south": {
+    "to": 18271
+   }
+  }
+ },
+ {
+  "vnum": 18271,
+  "name": "Lair of the Nordinath",
+  "description": "Before you is what looks like a huge bed of silver and bones.  Metallic\nslime glistens all around you as silver fibers hang from the ceiling of the\ncavern.  Whatever lives here must be huge from the size of the indentions\nand lacerations made in the rock.  You hope you dont ever have to meet this\ncreature.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18270
+   },
+   "south": {
+    "to": 18272,
+    "key": 18212,
+    "flags": ["isdoor", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 18272,
+  "name": "At the foot of a giant stairwell",
+  "description": "The silver webbing seems to die away from this stairwell which you found\nbehind the lair of the great centipede.  You feel a brief wind coming down\nfrom the darkness above which seems to chill you for for a moment but you\nknow you must procede.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18271,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "up": {
+    "to": 18275
+   }
+  }
+ },
+ {
+  "vnum": 18273,
+  "name": "A silver chamber",
+  "description": "Inside the door is a small room covered in silver fibers.  You see that\nthe room almost looks as if it was the center of a web.  On the floor lies\nbones stacked in neat piles carefully placed in the corners of the room.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "west": {
+    "to": 18235,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 18274,
+  "name": "Room of the crazed man",
+  "description": "Seems like you have interrupted this insane little man.  The room is in\nshambles and the web found all around has been collected into piles and made\ninto various tools.  Seems like this man was left here as a form of\npunishment more than by choice.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18250,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 18275,
+  "name": "Top of the stairwell",
+  "description": "You are standing at the top of the stairwell.  Even after slaying the\nworm, the presence of the silver webbing still attempts to overtake the\nwalls of the obsidian fortress.  You notice that it is surprisingly warmer\non this floor of the fortress and that sounds of clanging metal can be heard\nin the distance.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18276
+   },
+   "down": {
+    "to": 18272
+   }
+  }
+ },
+ {
+  "vnum": 18276,
+  "name": "Inner hallway",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18277
+   },
+   "south": {
+    "to": 18275
+   }
+  }
+ },
+ {
+  "vnum": 18277,
+  "name": "Inner hallway",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18278
+   },
+   "south": {
+    "to": 18276
+   }
+  }
+ },
+ {
+  "vnum": 18278,
+  "name": "Inner hallway",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18279
+   },
+   "south": {
+    "to": 18277
+   }
+  }
+ },
+ {
+  "vnum": 18279,
+  "name": "Inner hallway",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18280
+   },
+   "south": {
+    "to": 18278
+   }
+  }
+ },
+ {
+  "vnum": 18280,
+  "name": "Inner hallway",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18281
+   },
+   "south": {
+    "to": 18279
+   }
+  }
+ },
+ {
+  "vnum": 18281,
+  "name": "Inner hallway",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18282
+   },
+   "south": {
+    "to": 18280
+   }
+  }
+ },
+ {
+  "vnum": 18282,
+  "name": "Approaching the northern halls",
+  "description": "As the hallway continues, you see to the north that two directions are\navailable.  A passageway goes to the west and to the east.  The lamps\ncontinue lighting the way for you to see.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18283
+   },
+   "south": {
+    "to": 18281
+   }
+  }
+ },
+ {
+  "vnum": 18283,
+  "name": "The northern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18284
+   },
+   "south": {
+    "to": 18282
+   },
+   "west": {
+    "to": 18342
+   }
+  }
+ },
+ {
+  "vnum": 18284,
+  "name": "The northern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18285
+   },
+   "west": {
+    "to": 18283
+   }
+  }
+ },
+ {
+  "vnum": 18285,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18286
+   },
+   "west": {
+    "to": 18284
+   }
+  }
+ },
+ {
+  "vnum": 18286,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18285
+   },
+   "south": {
+    "to": 18287
+   }
+  }
+ },
+ {
+  "vnum": 18287,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18286
+   },
+   "south": {
+    "to": 18288
+   }
+  }
+ },
+ {
+  "vnum": 18288,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18287
+   },
+   "south": {
+    "to": 18289
+   }
+  }
+ },
+ {
+  "vnum": 18289,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18288
+   },
+   "east": {
+    "to": 18290
+   }
+  }
+ },
+ {
+  "vnum": 18290,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18291
+   },
+   "west": {
+    "to": 18289
+   }
+  }
+ },
+ {
+  "vnum": 18291,
+  "name": "Northeastern corridor",
+  "description": "The northeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18292
+   },
+   "west": {
+    "to": 18290
+   }
+  }
+ },
+ {
+  "vnum": 18292,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the west and to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18293
+   },
+   "west": {
+    "to": 18291
+   }
+  }
+ },
+ {
+  "vnum": 18293,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18292
+   },
+   "south": {
+    "to": 18294
+   }
+  }
+ },
+ {
+  "vnum": 18294,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18293
+   },
+   "south": {
+    "to": 18295
+   }
+  }
+ },
+ {
+  "vnum": 18295,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18294
+   },
+   "south": {
+    "to": 18296
+   }
+  }
+ },
+ {
+  "vnum": 18296,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18295
+   },
+   "south": {
+    "to": 18297
+   }
+  }
+ },
+ {
+  "vnum": 18297,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18296
+   },
+   "south": {
+    "to": 18298
+   }
+  }
+ },
+ {
+  "vnum": 18298,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  On the west wall you see a\nsolid oak door with strange mystical carvings.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18297
+   },
+   "south": {
+    "to": 18299
+   },
+   "west": {
+    "to": 18349,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18299,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18298
+   },
+   "south": {
+    "to": 18300
+   }
+  }
+ },
+ {
+  "vnum": 18300,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  On the west wall, you notice\na large iron door with a barred window.  You attempt to look into the window\nbut cannot see anything inside.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18299
+   },
+   "south": {
+    "to": 18301
+   },
+   "west": {
+    "to": 18351,
+    "key": 18204,
+    "flags": ["isdoor", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 18301,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18300
+   },
+   "south": {
+    "to": 18302
+   }
+  }
+ },
+ {
+  "vnum": 18302,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18301
+   },
+   "south": {
+    "to": 18303
+   }
+  }
+ },
+ {
+  "vnum": 18303,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18302
+   },
+   "south": {
+    "to": 18304
+   }
+  }
+ },
+ {
+  "vnum": 18304,
+  "name": "The eastern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues north and westward.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18303
+   },
+   "west": {
+    "to": 18305
+   }
+  }
+ },
+ {
+  "vnum": 18305,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18304
+   },
+   "west": {
+    "to": 18306
+   }
+  }
+ },
+ {
+  "vnum": 18306,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  On the north wall, you see what looks to be a giant set of double\ndoors.  A large crest and keyhole lies in the center.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18353,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "east": {
+    "to": 18305
+   },
+   "west": {
+    "to": 18307
+   }
+  }
+ },
+ {
+  "vnum": 18307,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18306
+   },
+   "south": {
+    "to": 18308
+   }
+  }
+ },
+ {
+  "vnum": 18308,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18307
+   },
+   "south": {
+    "to": 18309
+   }
+  }
+ },
+ {
+  "vnum": 18309,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18308
+   },
+   "south": {
+    "to": 18310
+   }
+  }
+ },
+ {
+  "vnum": 18310,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18309
+   },
+   "south": {
+    "to": 18311
+   }
+  }
+ },
+ {
+  "vnum": 18311,
+  "name": "Southeastern corridor",
+  "description": "The southeastern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  The corridor continues to the west and to the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18310
+   },
+   "west": {
+    "to": 18312
+   }
+  }
+ },
+ {
+  "vnum": 18312,
+  "name": "The southern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18311
+   },
+   "west": {
+    "to": 18313
+   }
+  }
+ },
+ {
+  "vnum": 18313,
+  "name": "The southern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18312
+   },
+   "west": {
+    "to": 18314
+   }
+  }
+ },
+ {
+  "vnum": 18314,
+  "name": "The southern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18313
+   },
+   "west": {
+    "to": 18315
+   }
+  }
+ },
+ {
+  "vnum": 18315,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18316
+   },
+   "east": {
+    "to": 18314
+   }
+  }
+ },
+ {
+  "vnum": 18316,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18317
+   },
+   "south": {
+    "to": 18315
+   }
+  }
+ },
+ {
+  "vnum": 18317,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18318
+   },
+   "south": {
+    "to": 18316
+   }
+  }
+ },
+ {
+  "vnum": 18318,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18319
+   },
+   "south": {
+    "to": 18317
+   }
+  }
+ },
+ {
+  "vnum": 18319,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  The corridor continues westward and southward.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18318
+   },
+   "west": {
+    "to": 18320
+   }
+  }
+ },
+ {
+  "vnum": 18320,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18319
+   },
+   "west": {
+    "to": 18321
+   }
+  }
+ },
+ {
+  "vnum": 18321,
+  "name": "Southwestern corridor",
+  "description": "The southwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18320
+   },
+   "west": {
+    "to": 18322
+   }
+  }
+ },
+ {
+  "vnum": 18322,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18323
+   },
+   "east": {
+    "to": 18321
+   }
+  }
+ },
+ {
+  "vnum": 18323,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18324
+   },
+   "south": {
+    "to": 18322
+   }
+  }
+ },
+ {
+  "vnum": 18324,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \nOn the eastern wall is a door which seems to be falling off its hinges. \nThrough the cracks you can see very little other than darkness and the faint\nglow of silver.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18325
+   },
+   "east": {
+    "to": 18347,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 18323
+   }
+  }
+ },
+ {
+  "vnum": 18325,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18326
+   },
+   "south": {
+    "to": 18324
+   }
+  }
+ },
+ {
+  "vnum": 18326,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \nYou notice on the eastern wall a simple door made of wood.  You notice that\nthere are scratch marks made along the edges near the handle.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18327
+   },
+   "east": {
+    "to": 18345
+   },
+   "south": {
+    "to": 18325
+   }
+  }
+ },
+ {
+  "vnum": 18327,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18328
+   },
+   "south": {
+    "to": 18326
+   }
+  }
+ },
+ {
+  "vnum": 18328,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \nOn the east side of the room is a large tapestry, depicting the demise of a\nsmall village at the hands of a giant.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18329
+   },
+   "east": {
+    "to": 18343,
+    "flags": ["isdoor", "closed", "pickproof"]
+   },
+   "south": {
+    "to": 18327
+   }
+  }
+ },
+ {
+  "vnum": 18329,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18330
+   },
+   "south": {
+    "to": 18328
+   }
+  }
+ },
+ {
+  "vnum": 18330,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18331
+   },
+   "south": {
+    "to": 18329
+   }
+  }
+ },
+ {
+  "vnum": 18331,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18332
+   },
+   "south": {
+    "to": 18330
+   }
+  }
+ },
+ {
+  "vnum": 18332,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18333
+   },
+   "south": {
+    "to": 18331
+   }
+  }
+ },
+ {
+  "vnum": 18333,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the north and to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18334
+   },
+   "south": {
+    "to": 18332
+   }
+  }
+ },
+ {
+  "vnum": 18334,
+  "name": "The western halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues to the east and to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18335
+   },
+   "south": {
+    "to": 18333
+   }
+  }
+ },
+ {
+  "vnum": 18335,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18336
+   },
+   "west": {
+    "to": 18334
+   }
+  }
+ },
+ {
+  "vnum": 18336,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18337
+   },
+   "west": {
+    "to": 18335
+   }
+  }
+ },
+ {
+  "vnum": 18337,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18338
+   },
+   "west": {
+    "to": 18336
+   }
+  }
+ },
+ {
+  "vnum": 18338,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18339
+   },
+   "south": {
+    "to": 18337
+   }
+  }
+ },
+ {
+  "vnum": 18339,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18340
+   },
+   "south": {
+    "to": 18338
+   }
+  }
+ },
+ {
+  "vnum": 18340,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18341
+   },
+   "south": {
+    "to": 18339
+   }
+  }
+ },
+ {
+  "vnum": 18341,
+  "name": "Northwestern corridor",
+  "description": "The northwestern section of this floor looks similar to the rest of the\ncastle.  Smooth black walls and floor with the the intricate silver webbing\ncovering the entire hall.  You see large indentions on both sides of the\nhallways.  At closer examination you see that they have the shape of giant\nknights.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18342
+   },
+   "south": {
+    "to": 18340
+   }
+  }
+ },
+ {
+  "vnum": 18342,
+  "name": "The northern halls",
+  "description": "You are standing in a hallway covered in smooth obsidian stones.  Small\ntraces of silver can be seen etched in the cracks along the floor forming a\ntype of web all around.  You can see more of the strange glowing lamps\nfloating above you as the hallways continues.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18283
+   },
+   "west": {
+    "to": 18341
+   }
+  }
+ },
+ {
+  "vnum": 18343,
+  "name": "A small room",
+  "description": "You are standing in a small room with a door on the eastern and western\nside.  There is absolutely no decoration in here save one chair and a series\nof torture devices stacked against the northern wall.  Blood covers the\nfloor and ceilings.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18344,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 18328,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 18344,
+  "name": "A back room",
+  "description": "You are in a small room.  You dont see anything out of the ordinary\nexcept for a small lever on the northern wall.  Before you can do anything,\na little imp runs up to the level and grabs it, sending a large stone\ncrashing in front of the door way you had just came through.  A hatch on the\nbottom of the floor opens up.  You realize that this is your only way out of\nthis room.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "no_recall"],
+  "exits": {
+   "down": {
+    "to": 18387
+   }
+  }
+ },
+ {
+  "vnum": 18345,
+  "name": "A small room",
+  "description": "You are standing in a small room with a door on the eastern and western\nside.  There is absolutely no decoration in here save one chair and a series\nof torture devices stacked against the northern wall.  Blood covers the\nfloor and ceilings.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18346,
+    "key": 18213,
+    "flags": ["isdoor", "closed", "locked", "nopass"]
+   },
+   "west": {
+    "to": 18326
+   }
+  }
+ },
+ {
+  "vnum": 18346,
+  "name": "A back room",
+  "description": "You are in a small room.  You dont see anything out of the ordinary\nexcept for a small lever on the northern wall.  A small creature lies\nmotionless on the ground having looked like it was stomped by some large\ncreature or crushed by a large rock.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "west": {
+    "to": 18345,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 18347,
+  "name": "A small room",
+  "description": "You are standing in a small room with a door on the eastern and western\nside.  There is absolutely no decoration in here save one chair and a series\nof torture devices stacked against the northern wall.  Blood covers the\nfloor and ceilings.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18348,
+    "key": 18215,
+    "flags": ["isdoor", "closed", "locked", "nopass"]
+   },
+   "west": {
+    "to": 18324,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 18348,
+  "name": "A back room",
+  "description": "You are in a small room.  You dont see anything out of the ordinary\nexcept for a small lever on the northern wall.  Before you can do anything,\na little imp runs up to the level and grabs it, sending a large stone\ncrashing in front of the door way you had just came through.  A hatch on the\nbottom of the floor opens up.  You realize that this is your only way out of\nthis room.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "consecrated"],
+  "exits": {
+   "down": {
+    "to": 18387
+   }
+  }
+ },
+ {
+  "vnum": 18349,
+  "name": "A small room",
+  "description": "You are standing in a small room with a door on the eastern and western\nside.  There is absolutely no decoration in here save one chair and a series\nof torture devices stacked against the northern wall.  Blood covers the\nfloor and ceilings.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18298,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 18350,
+    "key": 18217,
+    "flags": ["isdoor", "closed", "locked", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 18350,
+  "name": "A back room",
+  "description": "You are in a small room.  You dont see anything out of the ordinary\nexcept for a small lever on the northern wall.  Before you can do anything,\na little imp runs up to the level and grabs it, sending a large stone\ncrashing in front of the door way you had just came through.  A hatch on the\nbottom of the floor opens up.  You realize that this is your only way out of\nthis room.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "down": {
+    "to": 18387
+   }
+  }
+ },
+ {
+  "vnum": 18351,
+  "name": "A small room",
+  "description": "You are standing in a small room with a door on the eastern and western\nside.  There is absolutely no decoration in here save one chair and a series\nof torture devices stacked against the northern wall.  Blood covers the\nfloor and ceilings.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18300,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 18352,
+    "key": 18214,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 18352,
+  "name": "A back room",
+  "description": "You are in a small room.  You dont see anything out of the ordinary\nexcept for a small lever on the northern wall.  A small creature lies\nmotionless on the ground having looked like it was stomped by some large\ncreature or crushed by a large rock.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18351,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 18353,
+  "name": "A well decorated room",
+  "description": "Inside of the locked door to the south is a well furnished room.  This\nroom has been carefully modelled into what looks like a room fit for a king.\nGold chains hold above you a great set of lights.  Jewels reflect light all\naround the room letting you better see the designs that have been carved\ninto the walls.  The hallways continues to the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18354
+   },
+   "south": {
+    "to": 18306,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 18354,
+  "name": "A large meeting hall",
+  "description": "You are standing in the middle of a large meeting hall.  You stare in awe\nat the immense size of this place.  Lines and lines of wooden tables are\nhere set in rows which span for the entire length of the room.  You see a\ndoor set aside on the western wall which looks to lead outside.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18353
+   },
+   "west": {
+    "to": 18355,
+    "key": 18218,
+    "flags": ["isdoor", "closed", "locked", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 18355,
+  "name": "A smokey passageway",
+  "description": "Appearances can be deceiving.  What looked like a way out of this strange\ncastle was actually just an illusion.  You see the misty tentacles cover and\nreach out for all that surrounds you.  You see that the mist seems to form a\nwalkway which leads to the west.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18354,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "west": {
+    "to": 18356
+   }
+  }
+ },
+ {
+  "vnum": 18356,
+  "name": "Below the grand staircase",
+  "description": "You have reached the bottom of a large silver staircase.  Around the mist\nseems to actually form the staircase that is lying here before you.  The air\nis thick here and its almost too dense to breathe.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18355
+   },
+   "up": {
+    "to": 18357
+   }
+  }
+ },
+ {
+  "vnum": 18357,
+  "name": "A misty staircase",
+  "description": "The stairwell you were on has now become a lot smaller and narrower\nforming into an upward spiral.  You see towards the top a small room with\nwhat looks like two figures guarding the top.  You look down and see\nabsolutely nothing.  Lucky for you their is a railing on the sides which\nhelp you keep your balance.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "up": {
+    "to": 18358
+   },
+   "down": {
+    "to": 18356
+   }
+  }
+ },
+ {
+  "vnum": 18358,
+  "name": "A room before the prize",
+  "description": "You are standing in what looks like a waiting room of sorts.  You see red\ncordon everywhere forming somewhat of an orderly walkway towards one man. \nAt the end of the cordon is an old man with a large and fierce looking dog\nwho is slowing foaming on the mouth and drooling all over the velvet carpet.\nYou see two exits leading north and south and also, a large scafolding above\nyou with a door.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18359
+   },
+   "south": {
+    "to": 18373
+   },
+   "up": {
+    "to": 18397,
+    "key": 18211,
+    "flags": ["isdoor", "nopass"]
+   },
+   "down": {
+    "to": 18357
+   }
+  }
+ },
+ {
+  "vnum": 18359,
+  "name": "The northern wing",
+  "description": "You are standing on a large red velvet carpet in the north wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18360
+   },
+   "south": {
+    "to": 18358
+   }
+  }
+ },
+ {
+  "vnum": 18360,
+  "name": "The northern wing",
+  "description": "You are standing on a large red velvet carpet in the north wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  You see a sign against\nnorthern wall.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18367
+   },
+   "south": {
+    "to": 18359
+   },
+   "west": {
+    "to": 18361
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "Those seeking death, please continue towards the towers."
+   }
+  ]
+ },
+ {
+  "vnum": 18361,
+  "name": "The northern wing",
+  "description": "You are standing on a large red velvet carpet in the north wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18362
+   },
+   "east": {
+    "to": 18360
+   }
+  }
+ },
+ {
+  "vnum": 18362,
+  "name": "The northern wing",
+  "description": "You are standing on a large red velvet carpet in the north wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18361
+   },
+   "west": {
+    "to": 18363
+   }
+  }
+ },
+ {
+  "vnum": 18363,
+  "name": "At the foot of the northwest tower",
+  "description": "At the bottom of this large tower, you see a small opening leading into\nthe darkness.  The lights around you faintly reflect off a smooth stoned\nstaircase which is leading upwards.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18362
+   },
+   "up": {
+    "to": 18364
+   }
+  }
+ },
+ {
+  "vnum": 18364,
+  "name": "Up the northwest tower",
+  "description": "Climbing steadily up the staircase, you feel like you getting tired.  The\nactual tower seems to be alive and sucking the energy from your body.  You\nstill though are capable to continue.  The same errie silence is still\ndefeaning in your ears.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "heal_rate": 10,
+  "mana_rate": 10,
+  "exits": {
+   "up": {
+    "to": 18365
+   },
+   "down": {
+    "to": 18363
+   }
+  }
+ },
+ {
+  "vnum": 18365,
+  "name": "Up the northwest tower",
+  "description": "Climbing steadily up the staircase, you feel like you getting tired.  The\nactual tower seems to be alive and sucking the energy from your body.  You\nstill though are capable to continue.  The same errie silence is still\ndefeaning in your ears.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "up": {
+    "to": 18366
+   },
+   "down": {
+    "to": 18364
+   }
+  }
+ },
+ {
+  "vnum": 18366,
+  "name": "Cradle of the northwest tower",
+  "description": "You are standing in what looks like a large nest of rocks and bones.  Mud\nhas caked up around the sides giving the nest a structural support.  You\nthen look around to see that there are eggs lying all around.  Large pieces\nof snake skin can be seen hanging off the ceiling.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "down": {
+    "to": 18365
+   }
+  }
+ },
+ {
+  "vnum": 18367,
+  "name": "The northern wing",
+  "description": "You are standing on a large red velvet carpet in the north wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18368
+   },
+   "west": {
+    "to": 18360
+   }
+  }
+ },
+ {
+  "vnum": 18368,
+  "name": "The northern wing",
+  "description": "You are standing on a large red velvet carpet in the north wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18369
+   },
+   "south": {
+    "to": 18367
+   }
+  }
+ },
+ {
+  "vnum": 18369,
+  "name": "At the foot of the northeast tower",
+  "description": "At the bottom of this large tower, you see a small opening leading into\nthe darkness.  The lights around you faintly reflect off a smooth stoned\nstaircase which is leading upwards.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "west": {
+    "to": 18368
+   },
+   "up": {
+    "to": 18370
+   }
+  }
+ },
+ {
+  "vnum": 18370,
+  "name": "Up the northeast tower",
+  "description": "Climbing steadily up the staircase, you feel like you getting tired.  The\nactual tower seems to be alive and sucking the energy from your body.  You\nstill though are capable to continue.  The same errie silence is still\ndefeaning in your ears.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "up": {
+    "to": 18371
+   },
+   "down": {
+    "to": 18369
+   }
+  }
+ },
+ {
+  "vnum": 18371,
+  "name": "Up the northeast tower",
+  "description": "Climbing steadily up the staircase, you feel like you getting tired.  The\nactual tower seems to be alive and sucking the energy from your body.  You\nstill though are capable to continue.  The same errie silence is still\ndefeaning in your ears.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "up": {
+    "to": 18372
+   },
+   "down": {
+    "to": 18370
+   }
+  }
+ },
+ {
+  "vnum": 18372,
+  "name": "Cradle of the northeast tower",
+  "description": "You are standing in what looks like a large nest of rocks and bones.  Mud\nhas caked up around the sides giving the nest a structural support.  You\nthen look around to see that there are eggs lying all around.  Large pieces\nof snake skin can be seen hanging off the ceiling.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "down": {
+    "to": 18371
+   }
+  }
+ },
+ {
+  "vnum": 18373,
+  "name": "The southern wing",
+  "description": "You are standing on a large red velvet carpet in the south wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18358
+   },
+   "south": {
+    "to": 18374
+   }
+  }
+ },
+ {
+  "vnum": 18374,
+  "name": "The southern wing",
+  "description": "You are standing on a large red velvet carpet in the south wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  You see a sign on the\nsouthern wall.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18373
+   },
+   "east": {
+    "to": 18381
+   },
+   "west": {
+    "to": 18375
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "Those seeking death, please continue towards the towers."
+   }
+  ]
+ },
+ {
+  "vnum": 18375,
+  "name": "The southern wing",
+  "description": "You are standing on a large red velvet carpet in the south wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "consecrated"],
+  "exits": {
+   "east": {
+    "to": 18374
+   },
+   "south": {
+    "to": 18376
+   }
+  }
+ },
+ {
+  "vnum": 18376,
+  "name": "The southern wing",
+  "description": "You are standing on a large red velvet carpet in the south wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18375
+   },
+   "west": {
+    "to": 18377
+   }
+  }
+ },
+ {
+  "vnum": 18377,
+  "name": "At the foot of the southwest tower",
+  "description": "At the bottom of this large tower, you see a small opening leading into\nthe darkness.  The lights around you faintly reflect off a smooth stoned\nstaircase which is leading upwards.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "east": {
+    "to": 18376
+   },
+   "up": {
+    "to": 18378
+   }
+  }
+ },
+ {
+  "vnum": 18378,
+  "name": "Up the southwest tower",
+  "description": "Climbing steadily up the staircase, you feel like you getting tired.  The\nactual tower seems to be alive and sucking the energy from your body.  You\nstill though are capable to continue.  The same errie silence is still\ndefeaning in your ears.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "up": {
+    "to": 18379
+   },
+   "down": {
+    "to": 18377
+   }
+  }
+ },
+ {
+  "vnum": 18379,
+  "name": "Up the southwest tower",
+  "description": "Climbing steadily up the staircase, you feel like you getting tired.  The\nactual tower seems to be alive and sucking the energy from your body.  You\nstill though are capable to continue.  The same errie silence is still\ndefeaning in your ears.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "up": {
+    "to": 18380
+   },
+   "down": {
+    "to": 18378
+   }
+  }
+ },
+ {
+  "vnum": 18380,
+  "name": "Cradle of the southwest tower",
+  "description": "You are standing in what looks like a large nest of rocks and bones.  Mud\nhas caked up around the sides giving the nest a structural support.  You\nthen look around to see that there are eggs lying all around.  Large pieces\nof snake skin can be seen hanging off the ceiling.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "down": {
+    "to": 18379
+   }
+  }
+ },
+ {
+  "vnum": 18381,
+  "name": "The southern wing",
+  "description": "You are standing on a large red velvet carpet in the south wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 18382
+   },
+   "west": {
+    "to": 18374
+   }
+  }
+ },
+ {
+  "vnum": 18382,
+  "name": "The southern wing",
+  "description": "You are standing on a large red velvet carpet in the south wing.  You see\nrandom pieces of pottery, foreign antiques, and other eye pleasing\nattractions.  You are surprised to hear that...  Well, there is nothing at\nall.  It is absolutely quiet here in the wing.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "north": {
+    "to": 18381
+   },
+   "east": {
+    "to": 18383
+   }
+  }
+ },
+ {
+  "vnum": 18383,
+  "name": "At the foot of the southeast tower",
+  "description": "At the bottom of this large tower, you see a small opening leading into\nthe darkness.  The lights around you faintly reflect off a smooth stoned\nstaircase which is leading upwards.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "west": {
+    "to": 18382
+   },
+   "up": {
+    "to": 18384
+   }
+  }
+ },
+ {
+  "vnum": 18384,
+  "name": "Up the southeast tower",
+  "description": "Climbing steadily up the staircase, you feel like you getting tired.  The\nactual tower seems to be alive and sucking the energy from your body.  You\nstill though are capable to continue.  The same errie silence is still\ndefeaning in your ears.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "up": {
+    "to": 18385
+   },
+   "down": {
+    "to": 18383
+   }
+  }
+ },
+ {
+  "vnum": 18385,
+  "name": "Up the southeast tower",
+  "description": "Climbing steadily up the staircase, you feel like you getting tired.  The\nactual tower seems to be alive and sucking the energy from your body.  You\nstill though are capable to continue.  The same errie silence is still\ndefeaning in your ears.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "up": {
+    "to": 18386
+   },
+   "down": {
+    "to": 18384
+   }
+  }
+ },
+ {
+  "vnum": 18386,
+  "name": "Cradle of the southeast tower",
+  "description": "You are standing in what looks like a large nest of rocks and bones.  Mud\nhas caked up around the sides giving the nest a structural support.  You\nthen look around to see that there are eggs lying all around.  Large pieces\nof snake skin can be seen hanging off the ceiling.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "down": {
+    "to": 18385
+   }
+  }
+ },
+ {
+  "vnum": 18387,
+  "name": "In the dungeon",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "east": {
+    "to": 18388
+   }
+  }
+ },
+ {
+  "vnum": 18388,
+  "name": "In the dungeon",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18389
+   },
+   "west": {
+    "to": 18387
+   }
+  }
+ },
+ {
+  "vnum": 18389,
+  "name": "In the dungeon",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18390
+   },
+   "west": {
+    "to": 18388
+   }
+  }
+ },
+ {
+  "vnum": 18390,
+  "name": "In the dungeon",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18391
+   },
+   "west": {
+    "to": 18389
+   }
+  }
+ },
+ {
+  "vnum": 18391,
+  "name": "In the dungeon",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18392
+   },
+   "west": {
+    "to": 18390
+   }
+  }
+ },
+ {
+  "vnum": 18392,
+  "name": "In the dungeon",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18393
+   },
+   "west": {
+    "to": 18391
+   }
+  }
+ },
+ {
+  "vnum": 18393,
+  "name": "In the dungeon",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18394
+   },
+   "west": {
+    "to": 18392
+   }
+  }
+ },
+ {
+  "vnum": 18394,
+  "name": "In the dungeon",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 18395
+   },
+   "west": {
+    "to": 18393
+   }
+  }
+ },
+ {
+  "vnum": 18395,
+  "name": "A small ladder",
+  "description": "Seems you have come upon some bad luck and are now in the dungeon of the\nmighty fortress.  You look around and barely see anything at all.  The walls\nare covered in a black ooze and a pungent odor seeps from every crack in\nthis sewer like tunnel.  You see a small ladder leading upwards toward an\neerie glow.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 18394
+   },
+   "up": {
+    "to": 18205
+   }
+  }
+ },
+ {
+  "vnum": 18396,
+  "name": "The Throne of Hiddukel",
+  "description": "It seems that you are in a room fit for a god. Lavish decoration and treasures of all kinds cover every last inch of this room. The red and violet carpet beneath your feet allows the utmost comfort not to mention being quite stylish. Mounds of gems, gold coins, and large silver bars\nare piled up around the two sides of the throne making a perfect place for the large wyvern behind it to rest its large and snake like body.\nCandles adorn the walls allowing a low light to be cast upon the treasures in the room.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "no_recall", "imp_only"],
+  "heal_rate": 150,
+  "mana_rate": 150
+ },
+ {
+  "vnum": 18397,
+  "name": "A private treasure room",
+  "description": "In this room is the prize of the castle.  A golden chalice, the prize\npossession of man you previously met.  It stands on a pedestal in the center\nof the room surrounded by misty curtains and silver chains.  \n",
+  "sector_type": 0,
+  "exits": {
+   "down": {
+    "to": 18358,
+    "flags": ["isdoor", "pickproof"]
+   }
+  }
+ }
+]

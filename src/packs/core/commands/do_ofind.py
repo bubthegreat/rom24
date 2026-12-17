@@ -1,39 +1,36 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, instance, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import instance
 
-
-def do_ofind(ctx):
+def do_ofind(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_ofind: list every object template whose name matches the argument, with its vnum."""
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    # Stock keeps `argument` as the whole original text (one_argument's
+    # remainder return is discarded); only `arg` (the first word) is used,
+    # and only to check for emptiness.
+    _, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Find what?\n")
         return
 
-    if arg.isdigit():
-        item_id = instance.instances_by_item[arg][argument]
     fAll = False  # !str_cmp( arg, "all" )
     found = False
-    nMatch = 0
 
     # Yeah, so iterating over all vnum's takes 10,000 loops.
     # Get_obj_index is fast, and I don't feel like threading another link.
     # Do you?
     # -- Furey
-    for objTemplate in instance.item_templates.values():
-        if fAll or game_utils.is_name(arg, objTemplate.name):
+    # Stock walks vnum 0 upward and prints "[%5d] %s" (act_wiz.c 1844-1855).
+    for vnum, objTemplate in sorted(instance.item_templates.items()):
+        if fAll or game_utils.is_name(argument, objTemplate.name):
             found = True
-            ch.send(
-                "[[%5d]] %s(%s)\n"
-                % (objTemplate.vnum, objTemplate.short_descr, objTemplate.name)
-            )
+            ch.send("[[%5d]] %s\n" % (objTemplate.vnum, objTemplate.short_descr))
     if not found:
         ch.send("No objects by that name.\n")
     return

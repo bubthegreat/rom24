@@ -1,0 +1,1059 @@
+[
+ {
+  "vnum": 26000,
+  "name": "Below the Coliseum",
+  "description": "You are in a small, dusty room.  Crude mechanical objects and\ntools lay about, and a thick red liquid drips through the\nfloorboards above you. However, you feel strangely safe.\n\nBright light comes from above, accompanied by loud sounds,\nalmost like yelling and screaming.\n\nA rusty plaque stands here, and a map is nailed to the wall.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "safe", "no_recall", "no_gate", "consecrated", "no_summon"],
+  "heal_rate": 200,
+  "mana_rate": 200,
+  "exits": {
+   "north": {
+    "to": 26001,
+    "description": "You see the northern wing of the first level."
+   },
+   "east": {
+    "to": 26003,
+    "description": "You see the eastern wing of the first level."
+   },
+   "south": {
+    "to": 26005,
+    "description": "You see the southern wing of the first level."
+   },
+   "west": {
+    "to": 26007,
+    "description": "You see the western wing of the first level."
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plaque",
+    "description": "================== WELCOME TO THE COLISEUM ==================\nYou have entered the elite fighting ground of the realms.  Do\nNOT attack anybody until an Immortal explains things. This is\nconsidered an irritating annoyance, and you will be slain.\n\nHere, Immortals will watch your killing prowess.  Fight well,\nfor you may be considered for tattoos, quest items, or more.\n\nYou are to stay in this arena until an Immortal transfers you\nout.  If you must quit, get the attention of an Immortal.\n\nYou may find pills of health.  Use them, for you will need\nthem. Do not hoard them, or take all of them at once. Slaying\nviolators is always fun.\n\nGood luck.\n--Dioxide\n=============================================================\n\n"
+   },
+   {
+    "keyword": "map",
+    "description": "=============================================================\nMap of the Coliseum, mapped by Dioxide\n=============================================================\n\n                          To South\n                             *\n                             |\n           *  -  *  -  *  -  *  -  *  -  *  -  *\n           |  \\                             /  |\n           *     *  -  *  -  *  -  *  -  *     *\n           |     |           |           |     |\n           *     *     *  -  *  -  *     *     *\n           |     |     |  \\  |  /  |     |     |\n  To *  -  *     * <-  *     +     *  -> *     *  -  * To\n   East    |     |     |  /  |  \\  |     |     |    West\n           *     *     *  -  *  -  *     *     *\n           |     |           |           |     |\n           *     *  -  *  -  *  -  *  -  *     *\n           |  /                             \\  |\n           *  -  *  -  *  -  *  -  *  -  *  -  *\n                             |\n                             *\n                         To North\n\n=============================================================\n"
+   }
+  ]
+ },
+ {
+  "vnum": 26001,
+  "name": "Northern Wing of the Arena Floor",
+  "description": "You are standing in the Northern Wing of the First Level of\nthe Coliseum.  The Northern Wing extends west and east.  A\npassage south leads to under the Coliseum floor.  An iron\nstairwell leads up to the Second Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26002,
+    "description": "You see the northeast corner of the first level."
+   },
+   "south": {
+    "to": 26000,
+    "description": "You see a room below the Coliseum."
+   },
+   "west": {
+    "to": 26008,
+    "description": "You see the northwest corner of the first level."
+   },
+   "up": {
+    "to": 26009,
+    "description": "You see the northern wing of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26002,
+  "name": "Northeast Corner of the Arena Floor",
+  "description": "You are standing in the Northeast Corner of the First Level\nof the Coliseum.  The Northern Wing extends west, and the \nEastern Wing begins to the south.  A passage down leads to \nunder the Coliseum floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 26003,
+    "description": "You see the eastern wing of the first level."
+   },
+   "west": {
+    "to": 26001,
+    "description": "You see the northern wing of the first level."
+   },
+   "down": {
+    "to": 26000,
+    "description": "You see a room below the Coliseum."
+   }
+  }
+ },
+ {
+  "vnum": 26003,
+  "name": "Eastern Wing of the Arena Floor",
+  "description": "You are standing in the Eastern Wing of the First Level of \nthe Coliseum.  The Eastern Wing extends north and south.  A \npassage west leads to under the Coliseum floor.  An iron \nstairwell leads up to the Second Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26002,
+    "description": "You see the northeast corner of the first level."
+   },
+   "south": {
+    "to": 26004,
+    "description": "You see the southeast corner of the first level."
+   },
+   "west": {
+    "to": 26000,
+    "description": "You see a room below the Coliseum."
+   },
+   "up": {
+    "to": 26013,
+    "description": "You see the eastern wing of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26004,
+  "name": "Southeast Corner of the Arena Floor",
+  "description": "You are standing in the Southeast Corner of the First Level\nof the Coliseum.  The Southern Wing extends west, and the \nEastern Wing begins to the north.  A passage down leads to \nunder the Coliseum floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "consecrated", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26003,
+    "description": "You see the eastern wing of the first level."
+   },
+   "west": {
+    "to": 26005,
+    "description": "You see the southern wing of the first level."
+   },
+   "down": {
+    "to": 26000,
+    "description": "You see a room below the Coliseum."
+   }
+  }
+ },
+ {
+  "vnum": 26005,
+  "name": "Southern Wing of the Arena Floor",
+  "description": "You are standing in the Southern Wing of the First Level \nof the Coliseum.  The Southern Wing extends west and\neast.  A passage north leads to under the Coliseum floor. \nAn iron stairwell leads up to the Second Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26000,
+    "description": "You see a room below the Coliseum."
+   },
+   "east": {
+    "to": 26004,
+    "description": "You see the southeast corner of the first level."
+   },
+   "west": {
+    "to": 26006,
+    "description": "You see the southwest corner of the first level."
+   },
+   "up": {
+    "to": 26017,
+    "description": "You see the southern wing of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26006,
+  "name": "Southwest Corner of the Arena Floor",
+  "description": "You are standing in the Southwest Corner of the First\nLevel of the Coliseum.  The Southern Wing extends east, \nand the Western Wing begins to the north.  A passage \ndown leads to under the Coliseum floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26007,
+    "description": "You see the western wing of the first level."
+   },
+   "east": {
+    "to": 26005,
+    "description": "You see the southern wing of the first level."
+   },
+   "down": {
+    "to": 26000,
+    "description": "You see a room below the Coliseum."
+   }
+  }
+ },
+ {
+  "vnum": 26007,
+  "name": "Western Wing of the Arena Floor",
+  "description": "You are standing in the Western Wing of the First Level of \nthe Coliseum.  The Western Wing extends north and south.  A \npassage east leads to under the Coliseum floor.  An iron \nstairwell leads up to the Second Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26008,
+    "description": "You see the northwest corner of the first level."
+   },
+   "east": {
+    "to": 26000,
+    "description": "You see a room below the Coliseum."
+   },
+   "south": {
+    "to": 26006,
+    "description": "You see the southwest corner of the first level."
+   },
+   "up": {
+    "to": 26021,
+    "description": "You see the western wing of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26008,
+  "name": "Northwest Corner of the Arena Floor",
+  "description": "You are standing in the Northwest Corner of the First Level \nof the Coliseum.  The Northern Wing extends east, and the \nWestern Wing begins to the south.  A passage down leads to \nunder the Coliseum floor.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26001,
+    "description": "You see the northern wing of the first level."
+   },
+   "south": {
+    "to": 26007,
+    "description": "You see the western wing of the first level."
+   },
+   "down": {
+    "to": 26000,
+    "description": "You see a room below the Coliseum."
+   }
+  }
+ },
+ {
+  "vnum": 26009,
+  "name": "Northern Wing of the 2nd Level",
+  "description": "You are standing in the Northern Wing of the Second Level of \nthe Coliseum.  The Northern Wing extends west and east.  An \niron stairwell leads down to the First Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26010,
+    "description": "You see the northern wing of the second level."
+   },
+   "west": {
+    "to": 26024,
+    "description": "You see the northern wing of the second level."
+   },
+   "down": {
+    "to": 26001,
+    "description": "You see the northern wing of the first level."
+   }
+  }
+ },
+ {
+  "vnum": 26010,
+  "name": "Northern Wing of the 2nd Level",
+  "description": "You are standing in the Northern Wing of the Second Level of \nthe Coliseum.  The Northern Wing extends west, and the \nNortheast Corner of the Second Level is to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26011,
+    "description": "You see the northeast corner of the second level."
+   },
+   "west": {
+    "to": 26009,
+    "description": "You see the northern wing of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26011,
+  "name": "Northeast Corner of the 2nd Level",
+  "description": "You are standing in the Northeast Corner of the Second Level \nof the Coliseum.  The Northern Wing extends west, and the \nEastern Wing begins to the south.  A stairwell up leads to \nthe Third Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 26012,
+    "description": "You see the eastern wing of the second level."
+   },
+   "west": {
+    "to": 26010,
+    "description": "You see the northern wing of the second level."
+   },
+   "up": {
+    "to": 26028,
+    "description": "You see the northeast corner of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26012,
+  "name": "Eastern Wing of the 2nd Level",
+  "description": "You are standing in the Eastern Wing of the Second Level of \nthe Coliseum.  The Eastern Wing extends south, and the \nNortheast Corner of the Second Level is to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26011,
+    "description": "You see the northeast corner of the second level."
+   },
+   "south": {
+    "to": 26013,
+    "description": "You see the eastern wing of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26013,
+  "name": "Eastern Wing of the 2nd Level",
+  "description": "You are standing in the Eastern Wing of the Second Level of \nthe Coliseum.  The Eastern Wing extends north and south.  An \niron stairwell leads down to the First Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26012,
+    "description": "You see the eastern wing of the second level."
+   },
+   "south": {
+    "to": 26014,
+    "description": "You see the eastern wing of the second level."
+   },
+   "down": {
+    "to": 26003,
+    "description": "You see the eastern wing of the first level."
+   }
+  }
+ },
+ {
+  "vnum": 26014,
+  "name": "Eastern Wing of the 2nd Level",
+  "description": "You are standing in the Eastern Wing of the Second Level of \nthe Coliseum.  The Eastern Wing extends north, and the \nSoutheast Corner of the Second Level is to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26013,
+    "description": "You see the eastern wing of the second level."
+   },
+   "south": {
+    "to": 26015,
+    "description": "You see the southeast corner of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26015,
+  "name": "Southeast Corner of the 2nd Level",
+  "description": "You are standing in the Southeast Corner of the Second Level \nof the Coliseum.  The Eastern Wing extends north, and the \nSouthern Wing begins to the west.  A stairwell up leads to \nthe Third Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26014,
+    "description": "You see the eastern wing of the second level."
+   },
+   "west": {
+    "to": 26016,
+    "description": "You see the southern wing of the second level."
+   },
+   "up": {
+    "to": 26034,
+    "description": "You see the southeast corner of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26016,
+  "name": "Southern Wing of the 2nd Level",
+  "description": "You are standing in the Southern Wing of the Second Level of \nthe Coliseum.  The Southern Wing extends west, and the \nSoutheast Corner of the Second Level is to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26015,
+    "description": "You see the southeast corner of the second level."
+   },
+   "west": {
+    "to": 26017,
+    "description": "You see the southern wing of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26017,
+  "name": "Southern Wing of the 2nd Level",
+  "description": "You are standing in the Southern Wing of the Second Level of \nthe Coliseum.  The Southern Wing extends west and east.  An \niron stairwell leads down to the First Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26016,
+    "description": "You see the southern wing of the second level."
+   },
+   "west": {
+    "to": 26018,
+    "description": "You see the southern wing of the second level."
+   },
+   "down": {
+    "to": 26005,
+    "description": "You see the southern wing of the first level."
+   }
+  }
+ },
+ {
+  "vnum": 26018,
+  "name": "Southern Wing of the 2nd Level",
+  "description": "You are standing in the Southern Wing of the Second Level of \nthe Coliseum.  The Southern Wing extends east, and the \nSouthwest Corner of the Second Level is to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26017,
+    "description": "You see the southern wing of the second level."
+   },
+   "west": {
+    "to": 26019,
+    "description": "You see the southwest corner of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26019,
+  "name": "Southwest Corner of the 2nd Level",
+  "description": "You are standing in the Southwest Corner of the Second Level \nof the Coliseum.  The Southern Wing extends east, and the \nWestern Wing begins to the north.  A stairwell up leads to \nthe Third Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26020,
+    "description": "You see the western wing of the second level."
+   },
+   "east": {
+    "to": 26018,
+    "description": "You see the southern wing of the second level."
+   },
+   "up": {
+    "to": 26040,
+    "description": "You see the southwest corner of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26020,
+  "name": "Western Wing of the 2nd Level",
+  "description": "You are standing in the Western Wing of the Second Level of \nthe Coliseum.  The Western Wing extends north, and the \nSouthwest Corner of the Second Level is to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26021,
+    "description": "You see the western wing of the second level."
+   },
+   "south": {
+    "to": 26019,
+    "description": "You see the southwest corner of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26021,
+  "name": "Western Wing of the 2nd Level",
+  "description": "You are standing in the Western Wing of the Second Level of \nthe Coliseum.  The Western Wing extends north and south.  \nAn iron stairwell leads down to the First Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26022,
+    "description": "You see the western wing of the second level."
+   },
+   "south": {
+    "to": 26020,
+    "description": "You see the western wing of the second level."
+   },
+   "down": {
+    "to": 26007,
+    "description": "You see the western wing of the first level."
+   }
+  }
+ },
+ {
+  "vnum": 26022,
+  "name": "Western Wing of the 2nd Level",
+  "description": "You are standing in the Western Wing of the Second Level of \nthe Coliseum.  The Western Wing extends south, and the \nNorthwest Corner of the Second Level is to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26023,
+    "description": "You see the northwest corner of the second level."
+   },
+   "south": {
+    "to": 26021,
+    "description": "You see the western wing of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26023,
+  "name": "Northwest Corner of the 2nd Level",
+  "description": "You are standing in the Northwest Corner of the Second Level \nof the Coliseum.  The Northern Wing extends east, and the \nWestern Wing begins to the south.  A stairwell up leads to \nthe Third Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26024,
+    "description": "You see the northern wing of the second level."
+   },
+   "south": {
+    "to": 26022,
+    "description": "You see the western wing of the second level."
+   },
+   "up": {
+    "to": 26046,
+    "description": "You see the northwest corner of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26024,
+  "name": "Northern Wing of the 2nd Level",
+  "description": "You are standing in the Northern Wing of the Second Level of \nthe Coliseum.  The Northern Wing extends east, and the \nNorthwest Corner of the Second Level is to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26009,
+    "description": "You see the northern wing of the second level."
+   },
+   "west": {
+    "to": 26023,
+    "description": "You see the northwest corner of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26025,
+  "name": "Northern Wing of the 3rd Level",
+  "description": "You are standing in the Northern Wing of the Third Level of \nthe Coliseum.  The Northern Wing extends west and east.  \nA small passage leads north, to a bright portal.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26049,
+    "description": "You see the northern portal."
+   },
+   "east": {
+    "to": 26026,
+    "description": "You see the northern wing of the third level."
+   },
+   "west": {
+    "to": 26048,
+    "description": "You see the northern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26026,
+  "name": "Northern Wing of the 3rd Level",
+  "description": "You are standing in the Northern Wing of the Third Level of \nthe Coliseum.  The Northern Wing extends west and east, and the \nNortheast Corner of the Third Level can be seen far to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26027,
+    "description": "You see the northern wing of the third level."
+   },
+   "west": {
+    "to": 26025,
+    "description": "You see the northern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26027,
+  "name": "Northern Wing of the 3rd Level",
+  "description": "You are standing in the Northern Wing of the Third Level of \nthe Coliseum.  The Northern Wing extends west, and the \nNortheast Corner of the Third Level is to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26028,
+    "description": "You see the northeast corner of the third level."
+   },
+   "west": {
+    "to": 26026,
+    "description": "You see the northern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26028,
+  "name": "Northeast Corner of the 3rd Level",
+  "description": "You are standing in the Northeast Corner of the Third Level \nof the Coliseum.  The Northern Wing extends west, and the \nEastern Wing begins to the south.  An iron stairwell leads \ndown to the Second Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 26029,
+    "description": "You see the eastern wing of the third level."
+   },
+   "west": {
+    "to": 26027,
+    "description": "You see the northern wing of the third level."
+   },
+   "down": {
+    "to": 26011,
+    "description": "You see the northeast corner of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26029,
+  "name": "Eastern Wing of the 3rd Level",
+  "description": "You are standing in the Eastern Wing of the Third Level of \nthe Coliseum.  The Eastern Wing extends south, and the \nNortheast Corner of the Third Level is to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26028,
+    "description": "You see the northeast corner of the third level."
+   },
+   "south": {
+    "to": 26030,
+    "description": "You see the eastern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26030,
+  "name": "Eastern Wing of the 3rd Level",
+  "description": "You are standing in the Eastern Wing of the Third Level of \nthe Coliseum.  The Eastern Wing extends north and south, and the\nNortheast Corner of the Third Level can be seen far to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26029,
+    "description": "You see the eastern wing of the third level."
+   },
+   "south": {
+    "to": 26031,
+    "description": "You see the eastern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26031,
+  "name": "Eastern Wing of the 3rd Level",
+  "description": "You are standing in the Eastern Wing of the Third Level of \nthe Coliseum.  The Eastern Wing extends north and south.  \nA small passage leads east, to a bright portal.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26030,
+    "description": "You see the eastern wing of the third level."
+   },
+   "east": {
+    "to": 26050,
+    "description": "You see the eastern portal."
+   },
+   "south": {
+    "to": 26032,
+    "description": "You see the eastern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26032,
+  "name": "Eastern Wing of the 3rd Level",
+  "description": "You are standing in the Eastern Wing of the Third Level of \nthe Coliseum.  The Eastern Wing extends north and south, \nand the Southeast Corner of the Third Level can be seen far \nto the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26031,
+    "description": "You see the eastern wing of the third level."
+   },
+   "south": {
+    "to": 26033,
+    "description": "You see the eastern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26033,
+  "name": "Eastern Wing of the 3rd Level",
+  "description": "You are standing in the Eastern Wing of the Third Level of \nthe Coliseum.  The Eastern Wing extends north, and the \nSoutheast Corner of the Third Level is to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26032,
+    "description": "You see the eastern wing of the third level."
+   },
+   "south": {
+    "to": 26034,
+    "description": "You see the southeast corner of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26034,
+  "name": "Southeast Corner of the 3rd Level",
+  "description": "You are standing in the Southeast Corner of the Third Level \nof the Coliseum.  The Southern Wing extends west, and the \nEastern Wing begins to the north.  An iron stairwell leads \ndown to the Second Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26033,
+    "description": "You see the eastern wing of the third level."
+   },
+   "west": {
+    "to": 26035,
+    "description": "You see the southern wing of the third level."
+   },
+   "down": {
+    "to": 26015,
+    "description": "You see the southeast corner of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26035,
+  "name": "Southern Wing of the 3rd Level",
+  "description": "You are standing in the Southern Wing of the Third Level of \nthe Coliseum.  The Southern Wing extends west, and the \nSoutheast Corner of the Third Level is to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26034,
+    "description": "You see the southeast corner of the third level."
+   },
+   "west": {
+    "to": 26036,
+    "description": "You see the southern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26036,
+  "name": "Southern Wing of the 3rd Level",
+  "description": "You are standing in the Southern Wing of the Third Level of \nthe Coliseum.  The Southern Wing extends west and east, and the \nSoutheast Corner of the Third Level can be seen far to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26035,
+    "description": "You see the southern wing of the third level."
+   },
+   "west": {
+    "to": 26037,
+    "description": "You see the southern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26037,
+  "name": "Southern Wing of the 3rd Level",
+  "description": "You are standing in the Southern Wing of the Third Level of \nthe Coliseum.  The Southern Wing extends west and east.  A \nsmall passage leads south, to a bright portal.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "consecrated", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26036,
+    "description": "You see the southern wing of the third level."
+   },
+   "south": {
+    "to": 26051,
+    "description": "You see the southern portal."
+   },
+   "west": {
+    "to": 26038,
+    "description": "You see the southern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26038,
+  "name": "Southern Wing of the 3rd Level",
+  "description": "You are standing in the Southern Wing of the Third Level of \nthe Coliseum.  The Southern Wing extends west and east, and the \nSoutheast Corner of the Third Level can be seen far to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26037,
+    "description": "You see the southern wing of the third level."
+   },
+   "west": {
+    "to": 26039,
+    "description": "You see the southern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26039,
+  "name": "Southern Wing of the 3rd Level",
+  "description": "You are standing in the Southern Wing of the Third Level of \nthe Coliseum.  The Southern Wing extends east, and the \nSoutheast Corner of the Third Level is to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26038,
+    "description": "You see the southern wing of the third level."
+   },
+   "west": {
+    "to": 26040,
+    "description": "You see the southwest corner of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26040,
+  "name": "Southwest Corner of the 3rd Level",
+  "description": "You are standing in the Southwest Corner of the Third Level \nof the Coliseum.  The Southern Wing extends east, and the \nWestern Wing begins to the north.  An iron stairwell leads \ndown to the Second Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26041,
+    "description": "You see the western wing of the third level."
+   },
+   "east": {
+    "to": 26039,
+    "description": "You see the southern wing of the third level."
+   },
+   "down": {
+    "to": 26019,
+    "description": "You see the southwest corner of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26041,
+  "name": "Western Wing of the 3rd Level",
+  "description": "You are standing in the Western Wing of the Third Level of \nthe Coliseum.  The Western Wing extends north, and the \nSouthwest Corner of the Third Level is to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26042,
+    "description": "You see the western wing of the third level."
+   },
+   "south": {
+    "to": 26040,
+    "description": "You see the southwest corner of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26042,
+  "name": "Western Wing of the 3rd Level",
+  "description": "You are standing in the Western Wing of the Third Level of \nthe Coliseum.  The Western Wing extends north and south, \nand the Southwest Corner of the Third Level can be seen far \nto the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26043,
+    "description": "You see the western wing of the third level."
+   },
+   "south": {
+    "to": 26041,
+    "description": "You see the western wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26043,
+  "name": "Western Wing of the 3rd Level",
+  "description": "You are standing in the Western Wing of the Third Level of \nthe Coliseum.  The Western Wing extends north and south.  \nA small passage leads west, to a bright portal.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26044,
+    "description": "You see the western wing of the third level."
+   },
+   "south": {
+    "to": 26042,
+    "description": "You see the western wing of the third level."
+   },
+   "west": {
+    "to": 26052,
+    "description": "You see the western portal."
+   }
+  }
+ },
+ {
+  "vnum": 26044,
+  "name": "Western Wing of the 3rd Level",
+  "description": "You are standing in the Western Wing of the Third Level of \nthe Coliseum.  The Western Wing extends north and south, and the \nNorthwest Corner of the Third Level can be seen far to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26045,
+    "description": "You see the western wing of the third level."
+   },
+   "south": {
+    "to": 26043,
+    "description": "You see the western wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26045,
+  "name": "Western Wing of the 3rd Level",
+  "description": "You are standing in the Western Wing of the Third Level of \nthe Coliseum.  The Western Wing extends south, and the \nNorthwest Corner of the Third Level is to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26046,
+    "description": "You see the northwest corner of the third level."
+   },
+   "south": {
+    "to": 26044,
+    "description": "You see the western wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26046,
+  "name": "Northwest Corner of the 3rd Level",
+  "description": "You are standing in the Northwest Corner of the Third Level \nof the Coliseum.  The Northern Wing extends east, and the \nWestern Wing begins to the south.  An iron stairwell leads \ndown to the Second Level.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26047,
+    "description": "You see the northern wing of the third level."
+   },
+   "south": {
+    "to": 26045,
+    "description": "You see the western wing of the third level."
+   },
+   "down": {
+    "to": 26023,
+    "description": "You see the northwest corner of the second level."
+   }
+  }
+ },
+ {
+  "vnum": 26047,
+  "name": "Northern Wing of the 3rd Level",
+  "description": "You are standing in the Northern Wing of the Third Level of \nthe Coliseum.  The Northern Wing extends east, and the \nNorthwest Corner of the Third Level can be seen to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26048,
+    "description": "You see the northern wing of the third level."
+   },
+   "west": {
+    "to": 26046,
+    "description": "You see the northwest corner of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26048,
+  "name": "Northern Wing of the 3rd Level",
+  "description": "You are standing in the Northern Wing of the Third Level of \nthe Coliseum.  The Northern Wing extends west and east, and the \nNorthwest Corner of the Third Level can be seen far to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26025,
+    "description": "You see the northern wing of the third level."
+   },
+   "west": {
+    "to": 26047,
+    "description": "You see the northern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26049,
+  "name": "The Northern Portal",
+  "description": "You are standing in a bright room, empty besides a glowing \nmirror mounted on the northern wall.  The mirror seems to \nripple and flow, while distorting all light around it in a \nstrange vortex.  A small plaque is on top of the mirror. The \nwords 'TO SOUTH' are etched on it.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26051,
+    "description": "You see a teleporting mirror with the words 'TO SOUTH'.",
+    "keyword": "mirror south"
+   },
+   "south": {
+    "to": 26025,
+    "description": "You see the northern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26050,
+  "name": "The Eastern Portal",
+  "description": "You are standing in a bright room, empty besides a glowing \nmirror mounted on the eastern wall.  The mirror seems to \nripple and flow, while distorting all light around it in a \nstrange vortex.  A small plaque is on top of the mirror. The \nwords 'TO WEST' are etched on it.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26052,
+    "description": "You see a teleporting mirror with the words 'TO WEST'.",
+    "keyword": "mirror west"
+   },
+   "west": {
+    "to": 26031,
+    "description": "You see the eastern wing of the third level."
+   }
+  }
+ },
+ {
+  "vnum": 26051,
+  "name": "The Southern Portal",
+  "description": "You are standing in a bright room, empty besides a glowing \nmirror mounted on the southern wall.  The mirror seems to \nripple and flow, while distorting all light around it in a \nstrange vortex.  A small plaque is on top of the mirror. The \nwords 'TO NORTH' are etched on it.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 26037,
+    "description": "You see the southern wing of the third level."
+   },
+   "south": {
+    "to": 26049,
+    "description": "You see a teleporting mirror with the words 'TO NORTH'.",
+    "keyword": "mirror north"
+   }
+  }
+ },
+ {
+  "vnum": 26052,
+  "name": "The Western Portal",
+  "description": "You are standing in a bright room, empty besides a glowing \nmirror mounted on the western wall.  The mirror seems to \nripple and flow, while distorting all light around it in a \nstrange vortex.  A small plaque is on top of the mirror. The \nwords 'TO EAST' are etched on it.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 26043,
+    "description": "You see the western wing of the third level."
+   },
+   "west": {
+    "to": 26050,
+    "description": "You see a teleporting mirror with the words 'TO EAST'.",
+    "keyword": "mirror east"
+   }
+  }
+ },
+ {
+  "vnum": 26060,
+  "name": "The Executive Box",
+  "description": "Lavishly decorated, this executive box is high above the \nColiseum.  The walls and floor are of glass, so you can see\nwhat is going on below you.  Comfortable sofas are here for\nyou to sit on, and a plate of snacks is on the counter.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "safe", "no_recall", "no_gate", "no_summon"]
+ },
+ {
+  "vnum": 26061,
+  "name": "The Penalty Box",
+  "description": "The walls of this bare room are made of solid cement. There\nis no escape.  The room is completely empty, besides a small\nsign.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "safe", "no_recall", "no_gate", "no_summon"],
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "============================\n|   BAD DUCK! BAD! BAD!    |\n============================\n\n"
+   }
+  ]
+ }
+]

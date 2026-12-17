@@ -1,0 +1,1211 @@
+[
+ {
+  "vnum": 24200,
+  "name": "Entrance to the Dead Forest",
+  "description": "The land around you becomes more ravaged and decimated. Trees that were\nlush and green to the north seem more twisted and dried here. To the south\nthe forest appears darker and more foreboding, as if something has corrupted\nthe very essence of it.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 5265,
+    "key": 0
+   },
+   "south": {
+    "to": 24201,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24201,
+  "name": "Near the Entrance to the Dead Forest",
+  "description": "Here inside the beginings of the forest there are signs of wildlife, but they\nare few and far between. The normal forest sounds of birds and small animals\nin the underbrush seem absent and the darkness around you is most unnatural.\nThe trees around you seem to be twisted and dead, like something had drained\nthe life from them.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24200,
+    "key": 0
+   },
+   "south": {
+    "to": 24202,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24202,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24201,
+    "key": 0
+   },
+   "east": {
+    "to": 24203,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24203,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24204,
+    "key": 0
+   },
+   "west": {
+    "to": 24202,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24204,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24203,
+    "key": 0
+   },
+   "south": {
+    "to": 24210,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24205,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 24206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24206,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24205,
+    "key": 0
+   },
+   "south": {
+    "to": 24207,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24207,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24206,
+    "key": 0
+   },
+   "east": {
+    "to": 24208,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24208,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24209,
+    "key": 0
+   },
+   "west": {
+    "to": 24207,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24209,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24210,
+    "key": 0
+   },
+   "west": {
+    "to": 24208,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24210,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24204,
+    "key": 0
+   },
+   "east": {
+    "to": 24211,
+    "key": 0
+   },
+   "west": {
+    "to": 24209,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24211,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24212,
+    "key": 0
+   },
+   "west": {
+    "to": 24210,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24212,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24211,
+    "key": 0
+   },
+   "east": {
+    "to": 24213,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24213,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24214,
+    "key": 0
+   },
+   "west": {
+    "to": 24212,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24214,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24215,
+    "key": 0
+   },
+   "west": {
+    "to": 24213,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24215,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24216,
+    "key": 0
+   },
+   "east": {
+    "to": 24218,
+    "key": 0
+   },
+   "south": {
+    "to": 24214,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24216,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24215,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24217,
+  "name": "Before a collapsed tree",
+  "description": "The forest stops short at a huge tree that has fallen down here. Devestated\nand twisted foliage surround it but nothing seems to be regrowing.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24218,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24218,
+  "name": "Within the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24219,
+    "key": 0
+   },
+   "south": {
+    "to": 24217,
+    "key": 0
+   },
+   "west": {
+    "to": 24215,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24219,
+  "name": "Before a dark clearing",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. To the east you can see a clearing in the forest, and large ominous\nshapes move slowly through the shadows and mist.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24222,
+    "key": 0
+   },
+   "south": {
+    "to": 24218,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24220,
+  "name": "Within the Dead Woodlands",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. Around you large ominous shapes move slowly through the shadows.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24221,
+    "key": 0
+   },
+   "south": {
+    "to": 24222,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24221,
+  "name": "Within the Dead Woodlands",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. Around you large ominous shapes move slowly through the shadows.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24223,
+    "key": 0
+   },
+   "west": {
+    "to": 24220,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24222,
+  "name": "Within the Dead Woodlands",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. Around you large ominous shapes move slowly through the shadows.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24220,
+    "key": 0
+   },
+   "east": {
+    "to": 24223,
+    "key": 0
+   },
+   "south": {
+    "to": 24225,
+    "key": 0
+   },
+   "west": {
+    "to": 24219,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24223,
+  "name": "Within the Dead Woodlands",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. Around you large ominous shapes move slowly through the shadows.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24221,
+    "key": 0
+   },
+   "east": {
+    "to": 24224,
+    "key": 0
+   },
+   "south": {
+    "to": 24226,
+    "key": 0
+   },
+   "west": {
+    "to": 24222,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24224,
+  "name": "Within the Dead Woodlands",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. Around you large ominous shapes move slowly through the shadows.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24227,
+    "key": 0
+   },
+   "west": {
+    "to": 24223,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24225,
+  "name": "Within the Dead Woodlands",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. Around you large ominous shapes move slowly through the shadows.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24222,
+    "key": 0
+   },
+   "east": {
+    "to": 24226,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24226,
+  "name": "Within the Dead Woodlands",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. Around you large ominous shapes move slowly through the shadows.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24223,
+    "key": 0
+   },
+   "east": {
+    "to": 24227,
+    "key": 0
+   },
+   "west": {
+    "to": 24225,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24227,
+  "name": "Within the Dead Woodlands",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. Around you large ominous shapes move slowly through the shadows.\nTo the south you can see the forest gets even darker...\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24224,
+    "key": 0
+   },
+   "south": {
+    "to": 24228,
+    "key": 0
+   },
+   "west": {
+    "to": 24226,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24228,
+  "name": "At a Darkened Clearing",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. To the east the sound of large, ungainly creatures can be heard,\nalong with a lot of glutteral growling and hissing.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24227,
+    "key": 0
+   },
+   "east": {
+    "to": 24229,
+    "key": 0
+   },
+   "south": {
+    "to": 24247,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24229,
+  "name": "On a path in the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. To the east the sound of large, ungainly creatures can be heard,\nalong with a lot of glutteral growling and hissing.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24230,
+    "key": 0
+   },
+   "west": {
+    "to": 24228,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24230,
+  "name": "On a path in the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest. To the north the sound of large, ungainly creatures can be heard,\nalong with a lot of glutteral growling and hissing.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24231,
+    "key": 0
+   },
+   "west": {
+    "to": 24229,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24231,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24232,
+    "key": 0
+   },
+   "east": {
+    "to": 24235,
+    "key": 0
+   },
+   "south": {
+    "to": 24230,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24232,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24233,
+    "key": 0
+   },
+   "south": {
+    "to": 24231,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24233,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24234,
+    "key": 0
+   },
+   "south": {
+    "to": 24235,
+    "key": 0
+   },
+   "west": {
+    "to": 24232,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24234,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24236,
+    "key": 0
+   },
+   "west": {
+    "to": 24233,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24235,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24233,
+    "key": 0
+   },
+   "east": {
+    "to": 24236,
+    "key": 0
+   },
+   "south": {
+    "to": 24237,
+    "key": 0
+   },
+   "west": {
+    "to": 24231,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24236,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24234,
+    "key": 0
+   },
+   "east": {
+    "to": 24241,
+    "key": 0
+   },
+   "south": {
+    "to": 24238,
+    "key": 0
+   },
+   "west": {
+    "to": 24235,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24237,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24235,
+    "key": 0
+   },
+   "east": {
+    "to": 24238,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24238,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24236,
+    "key": 0
+   },
+   "east": {
+    "to": 24243,
+    "key": 0
+   },
+   "west": {
+    "to": 24237,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24239,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24240,
+    "key": 0
+   },
+   "south": {
+    "to": 24241,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24240,
+  "name": "A Bloody corner of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 24239,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24241,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24239,
+    "key": 0
+   },
+   "east": {
+    "to": 24242,
+    "key": 0
+   },
+   "south": {
+    "to": 24243,
+    "key": 0
+   },
+   "west": {
+    "to": 24236,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24242,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24244,
+    "key": 0
+   },
+   "west": {
+    "to": 24241,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24243,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24241,
+    "key": 0
+   },
+   "south": {
+    "to": 24245,
+    "key": 0
+   },
+   "west": {
+    "to": 24238,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24244,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24242,
+    "key": 0
+   },
+   "south": {
+    "to": 24246,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24245,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24243,
+    "key": 0
+   },
+   "east": {
+    "to": 24246,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24246,
+  "name": "A bloody part of the Dead Forest",
+  "description": "The ground here is covered in sticky green ichor and scaly bits of flesh.\nThe smell of putrid waste and wafts in the air, mixing in with the stench\nof dead foliage and carrion matter.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24244,
+    "key": 0
+   },
+   "west": {
+    "to": 24245,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24247,
+  "name": "On a path in the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24228,
+    "key": 0
+   },
+   "west": {
+    "to": 24248,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24248,
+  "name": "On a path in the Dead Forest",
+  "description": "Around you the trees appear dead and lifeless. Even the small vegetation\nthat has grown on the forest floor has a taint of evil to it. Faint mist\nswirls around you and sends beams of light scattering into the darkened\nforest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24247,
+    "key": 0
+   },
+   "west": {
+    "to": 24249,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24249,
+  "name": "Before a Black River",
+  "description": "The forest ends here before a dark river. Small malformed shapes squirm and\nthrash about in the liquid but it is hard to see exactly what they are over\nthe mist that hangs loosely across the water.\nA makeshift bridge has been partially erected over the river.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24248,
+    "key": 0
+   },
+   "south": {
+    "to": 24250,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24250,
+  "name": "On a decayed bridge",
+  "description": "You stand upon a decaying and decrepit bridge made from some kind of dead\ntree trunk. Below you a hideous black river flows past, tiny shapes splashing\nand hissing within. The bridge heads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24249,
+    "key": 0
+   },
+   "south": {
+    "to": 24251,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24251,
+  "name": "On a decayed bridge",
+  "description": "You stand upon a decaying and decrepit bridge made from some kind of dead\ntree trunk. Below you a hideous black river flows past, tiny shapes splashing\nand hissing within. The bridge heads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24250,
+    "key": 0
+   },
+   "south": {
+    "to": 24252,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24252,
+  "name": "On the South side of the Bridge",
+  "description": "You stand at the south side of a decaying old bridge made from the trunk of\na dead tree. Around you mist lies softly upon the forest floor, partially\nhiding the decay and death. Only twisted and crumpled trees lie all around you.\nTo the north the bridge crosses over a black river, while south there appears\nto be a large dark clearing.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24251,
+    "key": 0
+   },
+   "south": {
+    "to": 24253,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24253,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the south you hear the faint sounds\nof real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24252,
+    "key": 0
+   },
+   "east": {
+    "to": 24254,
+    "key": 0
+   },
+   "south": {
+    "to": 24257,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24254,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the south you hear the faint sounds\nof real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24255,
+    "key": 0
+   },
+   "south": {
+    "to": 24258,
+    "key": 0
+   },
+   "west": {
+    "to": 24253,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24255,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the south you hear the faint sounds\nof real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 24256,
+    "key": 0
+   },
+   "south": {
+    "to": 24259,
+    "key": 0
+   },
+   "west": {
+    "to": 24254,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24256,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the south you hear the faint sounds\nof real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 24260,
+    "key": 0
+   },
+   "west": {
+    "to": 24255,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24257,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the east and south you hear the faint\nsounds of real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24253,
+    "key": 0
+   },
+   "east": {
+    "to": 24258,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24258,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the east and south you hear the faint\nsounds of real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24254,
+    "key": 0
+   },
+   "east": {
+    "to": 24259,
+    "key": 0
+   },
+   "south": {
+    "to": 24262,
+    "key": 0
+   },
+   "west": {
+    "to": 24257,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24259,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the south you hear the faint sounds\nof real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24255,
+    "key": 0
+   },
+   "east": {
+    "to": 24260,
+    "key": 0
+   },
+   "south": {
+    "to": 24263,
+    "key": 0
+   },
+   "west": {
+    "to": 24258,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24260,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the south you hear the faint sounds\nof real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24256,
+    "key": 0
+   },
+   "south": {
+    "to": 24264,
+    "key": 0
+   },
+   "west": {
+    "to": 24259,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24262,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. For off to the south you hear the faint sounds\nof real forest animals.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24258,
+    "key": 0
+   },
+   "east": {
+    "to": 24263,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24263,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. To the south the forest seems to become more\nlush and green...\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24259,
+    "key": 0
+   },
+   "east": {
+    "to": 24264,
+    "key": 0
+   },
+   "south": {
+    "to": 24265,
+    "key": 0
+   },
+   "west": {
+    "to": 24262,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24264,
+  "name": "Within a Dark Clearing",
+  "description": "The dead forest seems not quite so bad here. Trees are still twisted but not\nquite so badly, and some greenery still exists in sparse spots. All around\nyou the dark clearing extends. Something seems a bit different about this part\nof the clearing...\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24260,
+    "key": 0
+   },
+   "west": {
+    "to": 24263,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 24265,
+  "name": "On a sparsely vegetated path",
+  "description": "You stand upon a path with sparse but green foliage. To the north the forest\nbecomes dead and dark, with a large clearing all you can see. South of here\nthe region seems to get greener and more like a REAL forest.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 24263,
+    "key": 0
+   },
+   "south": {
+    "to": 24300,
+    "key": 0
+   }
+  }
+ }
+]

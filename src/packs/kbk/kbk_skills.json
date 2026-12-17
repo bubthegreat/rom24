@@ -1,0 +1,3187 @@
+{
+    "reserved": {
+        "function": "NULL",
+        "ctype": "none",
+        "stock": true
+    },
+    "absorb": {
+        "function": "spell_absorb",
+        "ctype": "spell",
+        "stock": false
+    },
+    "acid blast": {
+        "function": "spell_acid_blast",
+        "ctype": "spell",
+        "stock": true
+    },
+    "acid needles": {
+        "function": "spell_acidneedles",
+        "ctype": "spell",
+        "stock": false
+    },
+    "embalm": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "trace": {
+        "function": "spell_trace",
+        "ctype": "power",
+        "stock": false
+    },
+    "flame scorch": {
+        "function": "spell_flame_scorch",
+        "ctype": "none",
+        "stock": false
+    },
+    "soulbind": {
+        "function": "spell_soulbind",
+        "ctype": "spell",
+        "stock": false
+    },
+    "banshee call": {
+        "function": "spell_banshee_call",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shattered bone": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "blood tide": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mutilated left hand": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mutilated right hand": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mutilated left arm": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mutilated right arm": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mutilated left leg": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mutilated right leg": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "icy wind": {
+        "function": "spell_null",
+        "ctype": "spell",
+        "stock": false
+    },
+    "electric storm": {
+        "function": "spell_electric_storm",
+        "ctype": "spell",
+        "stock": false
+    },
+    "deathspell": {
+        "function": "spell_deathspell",
+        "ctype": "spell",
+        "stock": false
+    },
+    "forest blending": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "awareness": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "door bash": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "breath fire": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "regeneration": {
+        "function": "spell_null",
+        "ctype": "spell",
+        "stock": false
+    },
+    "brand": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "silence": {
+        "function": "spell_null",
+        "ctype": "spell",
+        "stock": false
+    },
+    "hunger": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "dehydrated": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "rear kick": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "spike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "lore": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "globe of darkness": {
+        "function": "spell_globe_of_darkness",
+        "ctype": "power",
+        "stock": false
+    },
+    "psionic blast": {
+        "function": "spell_psi_blast",
+        "ctype": "spell",
+        "stock": false
+    },
+    "animate object": {
+        "function": "spell_animate_object",
+        "ctype": "spell",
+        "stock": false
+    },
+    "lifebane": {
+        "function": "spell_lifebane",
+        "ctype": "spell",
+        "stock": false
+    },
+    "demand": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "animate dead": {
+        "function": "spell_animate_dead",
+        "ctype": "spell",
+        "stock": false
+    },
+    "lesser golem": {
+        "function": "spell_lesser_golem",
+        "ctype": "spell",
+        "stock": false
+    },
+    "greater golem": {
+        "function": "spell_greater_golem",
+        "ctype": "spell",
+        "stock": false
+    },
+    "armor": {
+        "function": "spell_armor",
+        "ctype": "both",
+        "stock": true
+    },
+    "bless": {
+        "function": "spell_bless",
+        "ctype": "commune",
+        "stock": true
+    },
+    "blindness": {
+        "function": "spell_blindness",
+        "ctype": "both",
+        "stock": true
+    },
+    "burning hands": {
+        "function": "spell_burning_hands",
+        "ctype": "spell",
+        "stock": true
+    },
+    "call lightning": {
+        "function": "spell_call_lightning",
+        "ctype": "both",
+        "stock": true
+    },
+    "call slaves": {
+        "function": "spell_call_slaves",
+        "ctype": "power",
+        "stock": false
+    },
+    "calm": {
+        "function": "spell_calm",
+        "ctype": "both",
+        "stock": true
+    },
+    "cancellation": {
+        "function": "spell_cancellation",
+        "ctype": "both",
+        "stock": true
+    },
+    "cause critical": {
+        "function": "spell_cause_critical",
+        "ctype": "commune",
+        "stock": true
+    },
+    "cause light": {
+        "function": "spell_cause_light",
+        "ctype": "commune",
+        "stock": true
+    },
+    "cause serious": {
+        "function": "spell_cause_serious",
+        "ctype": "commune",
+        "stock": true
+    },
+    "chain lightning": {
+        "function": "spell_chain_lightning",
+        "ctype": "spell",
+        "stock": true
+    },
+    "change sex": {
+        "function": "spell_change_sex",
+        "ctype": "spell",
+        "stock": true
+    },
+    "charm person": {
+        "function": "spell_charm_person",
+        "ctype": "spell",
+        "stock": true
+    },
+    "chill touch": {
+        "function": "spell_chill_touch",
+        "ctype": "spell",
+        "stock": true
+    },
+    "colour spray": {
+        "function": "spell_colour_spray",
+        "ctype": "spell",
+        "stock": true
+    },
+    "firestream": {
+        "function": "spell_firestream",
+        "ctype": "spell",
+        "stock": false
+    },
+    "fireshield": {
+        "function": "spell_fireshield",
+        "ctype": "spell",
+        "stock": false
+    },
+    "iceshield": {
+        "function": "spell_iceshield",
+        "ctype": "spell",
+        "stock": false
+    },
+    "concatenate": {
+        "function": "spell_concatenate",
+        "ctype": "spell",
+        "stock": false
+    },
+    "heavenly wrath": {
+        "function": "spell_heavenly_sceptre_frenzy",
+        "ctype": "none",
+        "stock": false
+    },
+    "heavenly fire": {
+        "function": "spell_heavenly_sceptre_fire",
+        "ctype": "none",
+        "stock": false
+    },
+    "wrath": {
+        "function": "spell_wrath",
+        "ctype": "commune",
+        "stock": false
+    },
+    "continual light": {
+        "function": "spell_continual_light",
+        "ctype": "spell",
+        "stock": true
+    },
+    "control weather": {
+        "function": "spell_control_weather",
+        "ctype": "spell",
+        "stock": true
+    },
+    "create food": {
+        "function": "spell_create_food",
+        "ctype": "both",
+        "stock": true
+    },
+    "create rose": {
+        "function": "spell_create_rose",
+        "ctype": "spell",
+        "stock": true
+    },
+    "create spring": {
+        "function": "spell_create_spring",
+        "ctype": "both",
+        "stock": true
+    },
+    "create water": {
+        "function": "spell_create_water",
+        "ctype": "both",
+        "stock": true
+    },
+    "cure blindness": {
+        "function": "spell_cure_blindness",
+        "ctype": "commune",
+        "stock": true
+    },
+    "cure critical": {
+        "function": "spell_cure_critical",
+        "ctype": "commune",
+        "stock": true
+    },
+    "cure disease": {
+        "function": "spell_cure_disease",
+        "ctype": "both",
+        "stock": true
+    },
+    "cure light": {
+        "function": "spell_cure_light",
+        "ctype": "commune",
+        "stock": true
+    },
+    "cure poison": {
+        "function": "spell_cure_poison",
+        "ctype": "both",
+        "stock": true
+    },
+    "cure serious": {
+        "function": "spell_cure_serious",
+        "ctype": "commune",
+        "stock": true
+    },
+    "curse": {
+        "function": "spell_curse",
+        "ctype": "both",
+        "stock": true
+    },
+    "dark wrath": {
+        "function": "spell_dark_wrath",
+        "ctype": "both",
+        "stock": false
+    },
+    "demonfire": {
+        "function": "spell_demonfire",
+        "ctype": "commune",
+        "stock": true
+    },
+    "detect evil": {
+        "function": "spell_detect_evil",
+        "ctype": "commune",
+        "stock": true
+    },
+    "detect good": {
+        "function": "spell_detect_good",
+        "ctype": "both",
+        "stock": true
+    },
+    "detect hidden": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "detect invis": {
+        "function": "spell_detect_invis",
+        "ctype": "both",
+        "stock": true
+    },
+    "detect magic": {
+        "function": "spell_detect_magic",
+        "ctype": "both",
+        "stock": true
+    },
+    "detect poison": {
+        "function": "spell_detect_poison",
+        "ctype": "both",
+        "stock": true
+    },
+    "dispel evil": {
+        "function": "spell_dispel_evil",
+        "ctype": "commune",
+        "stock": true
+    },
+    "dispel good": {
+        "function": "spell_dispel_good",
+        "ctype": "both",
+        "stock": true
+    },
+    "dispel magic": {
+        "function": "spell_dispel_magic",
+        "ctype": "both",
+        "stock": true
+    },
+    "earthquake": {
+        "function": "spell_earthquake",
+        "ctype": "both",
+        "stock": true
+    },
+    "enchant armor": {
+        "function": "spell_enchant_armor",
+        "ctype": "spell",
+        "stock": true
+    },
+    "enchant weapon": {
+        "function": "spell_enchant_weapon",
+        "ctype": "spell",
+        "stock": true
+    },
+    "energy drain": {
+        "function": "spell_energy_drain",
+        "ctype": "both",
+        "stock": true
+    },
+    "evil eye": {
+        "function": "spell_evil_eye",
+        "ctype": "none",
+        "stock": false
+    },
+    "faerie fire": {
+        "function": "spell_faerie_fire",
+        "ctype": "both",
+        "stock": true
+    },
+    "faerie fog": {
+        "function": "spell_faerie_fog",
+        "ctype": "both",
+        "stock": true
+    },
+    "unholy fire": {
+        "function": "spell_unholy_fire",
+        "ctype": "spell",
+        "stock": false
+    },
+    "acid spit": {
+        "function": "spell_acid_spit",
+        "ctype": "spell",
+        "stock": false
+    },
+    "fireball": {
+        "function": "spell_fireball",
+        "ctype": "spell",
+        "stock": true
+    },
+    "fireproof": {
+        "function": "spell_fireproof",
+        "ctype": "spell",
+        "stock": true
+    },
+    "flamestrike": {
+        "function": "spell_flamestrike",
+        "ctype": "both",
+        "stock": true
+    },
+    "fly": {
+        "function": "spell_fly",
+        "ctype": "both",
+        "stock": true
+    },
+    "frenzy": {
+        "function": "spell_frenzy",
+        "ctype": "commune",
+        "stock": true
+    },
+    "gate": {
+        "function": "spell_gate",
+        "ctype": "both",
+        "stock": true
+    },
+    "giant strength": {
+        "function": "spell_giant_strength",
+        "ctype": "both",
+        "stock": true
+    },
+    "harm": {
+        "function": "spell_harm",
+        "ctype": "commune",
+        "stock": true
+    },
+    "haste": {
+        "function": "spell_haste",
+        "ctype": "spell",
+        "stock": true
+    },
+    "heal": {
+        "function": "spell_heal",
+        "ctype": "commune",
+        "stock": true
+    },
+    "heat metal": {
+        "function": "spell_heat_metal",
+        "ctype": "spell",
+        "stock": true
+    },
+    "curse weapon": {
+        "function": "spell_curse_weapon",
+        "ctype": "spell",
+        "stock": false
+    },
+    "bless weapon": {
+        "function": "spell_bless_weapon",
+        "ctype": "commune",
+        "stock": false
+    },
+    "holy word": {
+        "function": "spell_holy_word",
+        "ctype": "commune",
+        "stock": true
+    },
+    "identify": {
+        "function": "spell_identify",
+        "ctype": "both",
+        "stock": true
+    },
+    "infravision": {
+        "function": "spell_infravision",
+        "ctype": "both",
+        "stock": true
+    },
+    "invisibility": {
+        "function": "spell_invis",
+        "ctype": "spell",
+        "stock": true
+    },
+    "know alignment": {
+        "function": "spell_know_alignment",
+        "ctype": "both",
+        "stock": true
+    },
+    "brew": {
+        "function": "spell_brew",
+        "ctype": "spell",
+        "stock": false
+    },
+    "lightning bolt": {
+        "function": "spell_lightning_bolt",
+        "ctype": "spell",
+        "stock": true
+    },
+    "locate object": {
+        "function": "spell_locate_object",
+        "ctype": "both",
+        "stock": true
+    },
+    "magic missile": {
+        "function": "spell_magic_missile",
+        "ctype": "spell",
+        "stock": true
+    },
+    "mass healing": {
+        "function": "spell_mass_healing",
+        "ctype": "commune",
+        "stock": true
+    },
+    "mass invis": {
+        "function": "spell_mass_invis",
+        "ctype": "both",
+        "stock": true
+    },
+    "pass door": {
+        "function": "spell_pass_door",
+        "ctype": "both",
+        "stock": true
+    },
+    "plague": {
+        "function": "spell_plague",
+        "ctype": "both",
+        "stock": true
+    },
+    "poison": {
+        "function": "spell_poison",
+        "ctype": "both",
+        "stock": true
+    },
+    "power word kill": {
+        "function": "spell_power_word_kill",
+        "ctype": "spell",
+        "stock": false
+    },
+    "power word stun": {
+        "function": "spell_power_word_stun",
+        "ctype": "spell",
+        "stock": false
+    },
+    "protection evil": {
+        "function": "spell_protection_evil",
+        "ctype": "commune",
+        "stock": true
+    },
+    "protection good": {
+        "function": "spell_protection_good",
+        "ctype": "both",
+        "stock": true
+    },
+    "ray of truth": {
+        "function": "spell_ray_of_truth",
+        "ctype": "commune",
+        "stock": true
+    },
+    "recharge": {
+        "function": "spell_recharge",
+        "ctype": "spell",
+        "stock": true
+    },
+    "refresh": {
+        "function": "spell_refresh",
+        "ctype": "both",
+        "stock": true
+    },
+    "remove curse": {
+        "function": "spell_remove_curse",
+        "ctype": "commune",
+        "stock": true
+    },
+    "sanctuary": {
+        "function": "spell_sanctuary",
+        "ctype": "both",
+        "stock": true
+    },
+    "shield": {
+        "function": "spell_shield",
+        "ctype": "both",
+        "stock": true
+    },
+    "shocking grasp": {
+        "function": "spell_shocking_grasp",
+        "ctype": "spell",
+        "stock": true
+    },
+    "sleep": {
+        "function": "spell_sleep",
+        "ctype": "spell",
+        "stock": true
+    },
+    "slow": {
+        "function": "spell_slow",
+        "ctype": "spell",
+        "stock": true
+    },
+    "stone skin": {
+        "function": "spell_stone_skin",
+        "ctype": "both",
+        "stock": true
+    },
+    "summon": {
+        "function": "spell_summon",
+        "ctype": "both",
+        "stock": true
+    },
+    "teleport": {
+        "function": "spell_teleport",
+        "ctype": "both",
+        "stock": true
+    },
+    "turn undead": {
+        "function": "spell_turn_undead",
+        "ctype": "commune",
+        "stock": false
+    },
+    "undead drain": {
+        "function": "spell_undead_drain",
+        "ctype": "spell",
+        "stock": false
+    },
+    "ventriloquate": {
+        "function": "spell_ventriloquate",
+        "ctype": "both",
+        "stock": true
+    },
+    "team spirit": {
+        "function": "spell_team_spirit",
+        "ctype": "spell",
+        "stock": false
+    },
+    "venueport": {
+        "function": "spell_venueport",
+        "ctype": "spell",
+        "stock": false
+    },
+    "weaken": {
+        "function": "spell_weaken",
+        "ctype": "both",
+        "stock": true
+    },
+    "web": {
+        "function": "spell_web",
+        "ctype": "both",
+        "stock": false
+    },
+    "word of recall": {
+        "function": "spell_word_of_recall",
+        "ctype": "both",
+        "stock": true
+    },
+    "summon fire elemental": {
+        "function": "spell_summon_fire_elemental",
+        "ctype": "spell",
+        "stock": false
+    },
+    "summon earth elemental": {
+        "function": "spell_summon_earth_elemental",
+        "ctype": "spell",
+        "stock": false
+    },
+    "summon air elemental": {
+        "function": "spell_summon_air_elemental",
+        "ctype": "spell",
+        "stock": false
+    },
+    "summon water elemental": {
+        "function": "spell_summon_water_elemental",
+        "ctype": "spell",
+        "stock": false
+    },
+    "tsunami": {
+        "function": "spell_tsunami",
+        "ctype": "spell",
+        "stock": false
+    },
+    "earthmaw": {
+        "function": "spell_earthmaw",
+        "ctype": "spell",
+        "stock": false
+    },
+    "windwall": {
+        "function": "spell_windwall",
+        "ctype": "spell",
+        "stock": false
+    },
+    "drain": {
+        "function": "spell_drain",
+        "ctype": "spell",
+        "stock": false
+    },
+    "disenchant armor": {
+        "function": "spell_disenchant_armor",
+        "ctype": "spell",
+        "stock": false
+    },
+    "disenchant weapon": {
+        "function": "spell_disenchant_weapon",
+        "ctype": "spell",
+        "stock": false
+    },
+    "cone of cold": {
+        "function": "spell_cone_of_cold",
+        "ctype": "spell",
+        "stock": false
+    },
+    "protective shield": {
+        "function": "spell_protective_shield",
+        "ctype": "both",
+        "stock": false
+    },
+    "timestop": {
+        "function": "spell_timestop",
+        "ctype": "spell",
+        "stock": false
+    },
+    "timestop spell": {
+        "function": "spell_timestop",
+        "ctype": "none",
+        "stock": false
+    },
+    "consecrate": {
+        "function": "spell_consecrate",
+        "ctype": "commune",
+        "stock": false
+    },
+    "wither": {
+        "function": "spell_wither",
+        "ctype": "commune",
+        "stock": false
+    },
+    "shadowstrike": {
+        "function": "spell_shadowstrike",
+        "ctype": "spell",
+        "stock": false
+    },
+    "dark dream": {
+        "function": "spell_null",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shadowself": {
+        "function": "spell_shadowself",
+        "ctype": "spell",
+        "stock": false
+    },
+    "nightwalk": {
+        "function": "spell_nightwalk",
+        "ctype": "spell",
+        "stock": false
+    },
+    "lightshield": {
+        "function": "spell_lightshield",
+        "ctype": "power",
+        "stock": false
+    },
+    "wrath of purity": {
+        "function": "spell_wrath_of_purity",
+        "ctype": "commune",
+        "stock": false
+    },
+    "fire and ice": {
+        "function": "spell_fire_and_ice",
+        "ctype": "spell",
+        "stock": false
+    },
+    "utter heal": {
+        "function": "spell_utter_heal",
+        "ctype": "commune",
+        "stock": false
+    },
+    "atrophy": {
+        "function": "spell_atrophy",
+        "ctype": "commune",
+        "stock": false
+    },
+    "acid breath": {
+        "function": "spell_acid_breath",
+        "ctype": "spell",
+        "stock": true
+    },
+    "fire breath": {
+        "function": "spell_fire_breath",
+        "ctype": "spell",
+        "stock": true
+    },
+    "frost breath": {
+        "function": "spell_frost_breath",
+        "ctype": "spell",
+        "stock": true
+    },
+    "gas breath": {
+        "function": "spell_gas_breath",
+        "ctype": "spell",
+        "stock": true
+    },
+    "lightning breath": {
+        "function": "spell_lightning_breath",
+        "ctype": "spell",
+        "stock": true
+    },
+    "hold person": {
+        "function": "spell_hold_person",
+        "ctype": "spell",
+        "stock": false
+    },
+    "axe": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "dagger": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "flail": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "flail arms": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mind sear": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mace": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "polearm": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "shield block": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "spear": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "dual wield": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "sword": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "whip": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "outfit": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "carve": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "ranger staff": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "armbreak": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "legbreak": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "preparation": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "counter": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "tame": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "find water": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "shield cleave": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "spellcraft": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "power word fear": {
+        "function": "spell_power_word_fear",
+        "ctype": "spell",
+        "stock": false
+    },
+    "decay corpse": {
+        "function": "spell_decay_corpse",
+        "ctype": "spell",
+        "stock": false
+    },
+    "preserve": {
+        "function": "spell_preserve",
+        "ctype": "spell",
+        "stock": false
+    },
+    "imbue regeneration": {
+        "function": "spell_regeneration",
+        "ctype": "commune",
+        "stock": false
+    },
+    "restoration": {
+        "function": "spell_restoration",
+        "ctype": "commune",
+        "stock": false
+    },
+    "quiet movement": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "iron resolve": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "ambush": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bearcharge": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "animate skeleton": {
+        "function": "spell_animate_skeleton",
+        "ctype": "spell",
+        "stock": false
+    },
+    "mummify": {
+        "function": "spell_mummify",
+        "ctype": "spell",
+        "stock": false
+    },
+    "moving ambush": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "pugil": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "lash": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "protection heat cold": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "evaluation": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "enhanced damage": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "enhanced damage II": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "staff": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "tactics": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "backstab": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "strange form": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bite": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "ram": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "tail": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "throw": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "endure": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "palm": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "poisondust": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "blindness dust": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "roll": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "block": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "garrotte": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "garrotte timer": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "nerve": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "follow through": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bash": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "berserk": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "crush": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "ground control": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "circle stab": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "spellbane": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "warcry": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "deathblow": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "dirt kicking": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "disarm": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "dodge": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "dual backstab": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "envenom": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "hand to hand": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "kick": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "crescent kick": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "owaza": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "shuto strike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "seiken strike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "sukuinage": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "axe kick": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "backfist": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "heightened awareness": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "unarmed defense": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "unarmed offense": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "tigerclaw": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bindwounds": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "scissor kick": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "parry": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "rescue": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "downstrike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "trip": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "second attack": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "third attack": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "fourth attack": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "acute vision": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "barkskin": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "enlist": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "animal call": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bear call": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "camouflage": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "camp": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "fast healing": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "haggle": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "hide": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "laying hands": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "meditation": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "trance": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "lunge": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "black guard": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "head guard": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "blackjack": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "guard call": {
+        "function": "spell_guard_call",
+        "ctype": "power",
+        "stock": false
+    },
+    "peek": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "pick lock": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "skin": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "butcher": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "sneak": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "steal": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "resistance": {
+        "function": "spell_resistance",
+        "ctype": "power",
+        "stock": false
+    },
+    "scrolls": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "staves": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "wands": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": true
+    },
+    "recall": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": true
+    },
+    "channel": {
+        "function": "spell_channel",
+        "ctype": "power",
+        "stock": false
+    },
+    "life transfer": {
+        "function": "spell_life_transfer",
+        "ctype": "spell",
+        "stock": false
+    },
+    "safety": {
+        "function": "spell_safety",
+        "ctype": "power",
+        "stock": false
+    },
+    "badge": {
+        "function": "spell_badge",
+        "ctype": "power",
+        "stock": false
+    },
+    "protectorate plate": {
+        "function": "spell_protectorate_plate",
+        "ctype": "power",
+        "stock": false
+    },
+    "decoy": {
+        "function": "spell_decoy",
+        "ctype": "power",
+        "stock": false
+    },
+    "alarm": {
+        "function": "spell_alarm",
+        "ctype": "spell",
+        "stock": false
+    },
+    "holy fire": {
+        "function": "spell_holy_fire",
+        "ctype": "commune",
+        "stock": false
+    },
+    "blade barrier": {
+        "function": "spell_blade_barrier",
+        "ctype": "commune",
+        "stock": false
+    },
+    "prevent healing": {
+        "function": "spell_prevent_healing",
+        "ctype": "none",
+        "stock": false
+    },
+    "spiritblade": {
+        "function": "spell_spiritblade",
+        "ctype": "spell",
+        "stock": false
+    },
+    "iceball": {
+        "function": "spell_iceball",
+        "ctype": "spell",
+        "stock": false
+    },
+    "bandage": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "trophy": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "shadowplane": {
+        "function": "spell_null",
+        "ctype": "spell",
+        "stock": false
+    },
+    "request timer": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "herb": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "cleave": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "familiar": {
+        "function": "spell_familiar",
+        "ctype": "spell",
+        "stock": false
+    },
+    "slave of purgatory": {
+        "function": "spell_slave_of_purgatory",
+        "ctype": "power",
+        "stock": false
+    },
+    "shroud": {
+        "function": "spell_shroud",
+        "ctype": "power",
+        "stock": false
+    },
+    "shadowgate": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "eye of the predator": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "frostbolt": {
+        "function": "spell_frostbolt",
+        "ctype": "spell",
+        "stock": false
+    },
+    "icelance": {
+        "function": "spell_icelance",
+        "ctype": "spell",
+        "stock": false
+    },
+    "icelance wound": {
+        "function": "NULL",
+        "ctype": "none",
+        "stock": false
+    },
+    "earthfade": {
+        "function": "spell_earthfade",
+        "ctype": "spell",
+        "stock": false
+    },
+    "forget": {
+        "function": "spell_forget",
+        "ctype": "spell",
+        "stock": false
+    },
+    "earthbind": {
+        "function": "spell_earthbind",
+        "ctype": "spell",
+        "stock": false
+    },
+    "divine touch": {
+        "function": "spell_divine_touch",
+        "ctype": "spell",
+        "stock": false
+    },
+    "transfer object": {
+        "function": "spell_transfer_object",
+        "ctype": "spell",
+        "stock": false
+    },
+    "disintegrate": {
+        "function": "spell_disintegrate",
+        "ctype": "spell",
+        "stock": false
+    },
+    "grounding": {
+        "function": "spell_grounding",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shock sphere": {
+        "function": "spell_shock_sphere",
+        "ctype": "spell",
+        "stock": false
+    },
+    "forage": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "fwood": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "assassinate": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "defend": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "escape": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "deathstrike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bloodthirst": {
+        "function": "spell_bloodthirst",
+        "ctype": "power",
+        "stock": false
+    },
+    "shackles": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bloody shackles": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "flurry": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "drum": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "siton": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mental knife": {
+        "function": "spell_mental_knife",
+        "ctype": "spell",
+        "stock": false
+    },
+    "light of heaven": {
+        "function": "spell_light_of_heaven",
+        "ctype": "commune",
+        "stock": false
+    },
+    "knife": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "disperse": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "scourge": {
+        "function": "spell_scourge",
+        "ctype": "spell",
+        "stock": false
+    },
+    "decapitate": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "lightwalk": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "bobbit": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "garble": {
+        "function": "spell_garble",
+        "ctype": "power",
+        "stock": false
+    },
+    "wraithform": {
+        "function": "spell_wraithform",
+        "ctype": "spell",
+        "stock": false
+    },
+    "impale": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "haunting": {
+        "function": "spell_haunting",
+        "ctype": "spell",
+        "stock": false
+    },
+    "unholy bless": {
+        "function": "spell_unholy_bless",
+        "ctype": "spell",
+        "stock": false
+    },
+    "divine aura": {
+        "function": "spell_divine_aura",
+        "ctype": "both",
+        "stock": false
+    },
+    "executioners grace": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "eyes of intrigue": {
+        "function": "spell_eyes_of_intrigue",
+        "ctype": "power",
+        "stock": false
+    },
+    "confuse": {
+        "function": "spell_confuse",
+        "ctype": "power",
+        "stock": false
+    },
+    "crushing hand": {
+        "function": "spell_crushing_hand",
+        "ctype": "spell",
+        "stock": false
+    },
+    "binds": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "cheap shot": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "deafen": {
+        "function": "spell_deafen",
+        "ctype": "spell",
+        "stock": false
+    },
+    "blitz": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "questdodge": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "agility": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "divine intervention": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "scrying": {
+        "function": "spell_scrying",
+        "ctype": "both",
+        "stock": false
+    },
+    "nova": {
+        "function": "spell_nova",
+        "ctype": "spell",
+        "stock": false
+    },
+    "creep": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "darkforge": {
+        "function": "spell_darkforge",
+        "ctype": "power",
+        "stock": false
+    },
+    "dragonsword": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "dragonplate": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "dragonarmor": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "blademaster": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "prevent": {
+        "function": "spell_null",
+        "ctype": "spell",
+        "stock": false
+    },
+    "dark sword": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "dark dagger": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "dark whip": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "unholy guard": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "truestrike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "honorable combat": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "chaos blade": {
+        "function": "spell_chaos_blade",
+        "ctype": "power",
+        "stock": false
+    },
+    "aristaeia": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "dark blessing": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "rage": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "rage of Dioxide": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "phat blunt": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "body of steel": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "body of diamond": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "body of stone": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "body of clay": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "body of wood": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "body of iron": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "artic fury": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "spin": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "stun": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "enhanced damage III": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "gouge": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "stab": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "stalker": {
+        "function": "spell_stalker",
+        "ctype": "power",
+        "stock": false
+    },
+    "randomizer": {
+        "function": "spell_randomizer",
+        "ctype": "power",
+        "stock": false
+    },
+    "zealotism": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "parting blow": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "divine aid": {
+        "function": "spell_divine_aid",
+        "ctype": "both",
+        "stock": false
+    },
+    "minion tactics": {
+        "function": "spell_minion_tactics",
+        "ctype": "spell",
+        "stock": false
+    },
+    "minion sanc": {
+        "function": "spell_minion_sanc",
+        "ctype": "spell",
+        "stock": false
+    },
+    "minion flight": {
+        "function": "spell_minion_flight",
+        "ctype": "spell",
+        "stock": false
+    },
+    "minion sneak": {
+        "function": "spell_minion_sneak",
+        "ctype": "spell",
+        "stock": false
+    },
+    "minion haste": {
+        "function": "spell_minion_haste",
+        "ctype": "spell",
+        "stock": false
+    },
+    "minion recall": {
+        "function": "spell_minion_recall",
+        "ctype": "spell",
+        "stock": false
+    },
+    "minion trans": {
+        "function": "spell_minion_trans",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shieldbash": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "hacksaw": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "boneshatter": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "rejuvenate": {
+        "function": "spell_rejuvenate",
+        "ctype": "commune",
+        "stock": false
+    },
+    "pincer": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "spiderhands": {
+        "function": "spell_spiderhands",
+        "ctype": "power",
+        "stock": false
+    },
+    "charge": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "charge set": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "devour": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "strip": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "headclap": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "choke": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "rot": {
+        "function": "spell_rot",
+        "ctype": "both",
+        "stock": false
+    },
+    "body reconstruction": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "fatigue": {
+        "function": "spell_fatigue",
+        "ctype": "commune",
+        "stock": false
+    },
+    "eagle eyes": {
+        "function": "spell_null",
+        "ctype": "both",
+        "stock": false
+    },
+    "cutoff": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "incinerate": {
+        "function": "spell_incinerate",
+        "ctype": "spell",
+        "stock": false
+    },
+    "integrate style": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "chameleon": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "insectswarm": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "pandemonium": {
+        "function": "spell_pandemonium",
+        "ctype": "power",
+        "stock": false
+    },
+    "beast call": {
+        "function": "spell_beast_call",
+        "ctype": "power",
+        "stock": false
+    },
+    "distance": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "flourintine": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "ironhands": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "overhead": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "self immolation": {
+        "function": "spell_self_immolation",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shield of wind": {
+        "function": "spell_shield_of_wind",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shield of dust": {
+        "function": "spell_shield_of_dust",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shield of flames": {
+        "function": "spell_shield_of_flames",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shield of frost": {
+        "function": "spell_shield_of_frost",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shield of lightning": {
+        "function": "spell_shield_of_lightning",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shield of bubbles": {
+        "function": "spell_shield_of_bubbles",
+        "ctype": "spell",
+        "stock": false
+    },
+    "flames": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "hydrolic ram": {
+        "function": "spell_hydrolic_ram",
+        "ctype": "spell",
+        "stock": false
+    },
+    "spontanious combustion": {
+        "function": "spell_spontanious_combustion",
+        "ctype": "spell",
+        "stock": false
+    },
+    "blizzard": {
+        "function": "spell_blizzard",
+        "ctype": "spell",
+        "stock": false
+    },
+    "blizzard room affect": {
+        "function": "NULL",
+        "ctype": "none",
+        "stock": false
+    },
+    "shockwave": {
+        "function": "spell_shockwave",
+        "ctype": "spell",
+        "stock": false
+    },
+    "static charge": {
+        "function": "spell_static_charge",
+        "ctype": "spell",
+        "stock": false
+    },
+    "flicker": {
+        "function": "spell_flicker",
+        "ctype": "spell",
+        "stock": false
+    },
+    "smoke": {
+        "function": "spell_smoke",
+        "ctype": "spell",
+        "stock": false
+    },
+    "ice slick": {
+        "function": "spell_ice_slick",
+        "ctype": "spell",
+        "stock": false
+    },
+    "create vacume": {
+        "function": "spell_create_vacume",
+        "ctype": "spell",
+        "stock": false
+    },
+    "hellfire": {
+        "function": "spell_hellfire",
+        "ctype": "spell",
+        "stock": false
+    },
+    "pyrotechnics": {
+        "function": "spell_pyrotechnics",
+        "ctype": "spell",
+        "stock": false
+    },
+    "ball lightning": {
+        "function": "spell_ball_lightning",
+        "ctype": "spell",
+        "stock": false
+    },
+    "nullify sound": {
+        "function": "spell_nullify_sound",
+        "ctype": "spell",
+        "stock": false
+    },
+    "detect illusion": {
+        "function": "spell_detect_illusion",
+        "ctype": "spell",
+        "stock": false
+    },
+    "displacement": {
+        "function": "spell_displacement",
+        "ctype": "spell",
+        "stock": false
+    },
+    "snare": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "snaretimer": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "whirl": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "nightfist": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "centurions": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "shove": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "black shroud": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "imperial training": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "looking glass": {
+        "function": "spell_looking_glass",
+        "ctype": "spell",
+        "stock": false
+    },
+    "vanish": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "wall of thorns": {
+        "function": "spell_wall_of_thorns",
+        "ctype": "power",
+        "stock": false
+    },
+    "weaponbreaker": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "barrier": {
+        "function": "spell_barrier",
+        "ctype": "spell",
+        "stock": false
+    },
+    "crushing blow": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "hex": {
+        "function": "spell_hex",
+        "ctype": "spell",
+        "stock": false
+    },
+    "dark summons": {
+        "function": "spell_black_circle",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shield of the onyx vanguard": {
+        "function": "spell_shield_onyx",
+        "ctype": "power",
+        "stock": false
+    },
+    "mantle of maehslin": {
+        "function": "spell_maehslin",
+        "ctype": "power",
+        "stock": false
+    },
+    "assess": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "cure deafness": {
+        "function": "spell_cure_deafness",
+        "ctype": "commune",
+        "stock": false
+    },
+    "awaken": {
+        "function": "spell_awaken",
+        "ctype": "commune",
+        "stock": false
+    },
+    "resist heat": {
+        "function": "spell_resist_heat",
+        "ctype": "commune",
+        "stock": false
+    },
+    "resist cold": {
+        "function": "spell_resist_cold",
+        "ctype": "commune",
+        "stock": false
+    },
+    "resist lightning": {
+        "function": "spell_resist_lightning",
+        "ctype": "commune",
+        "stock": false
+    },
+    "resist mental": {
+        "function": "spell_resist_mental",
+        "ctype": "commune",
+        "stock": false
+    },
+    "resist acid": {
+        "function": "spell_resist_acid",
+        "ctype": "commune",
+        "stock": false
+    },
+    "resist negative": {
+        "function": "spell_resist_negative",
+        "ctype": "commune",
+        "stock": false
+    },
+    "resist positive": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "resist paralysis": {
+        "function": "spell_resist_paralysis",
+        "ctype": "commune",
+        "stock": false
+    },
+    "resist weapon": {
+        "function": "spell_resist_weapon",
+        "ctype": "commune",
+        "stock": false
+    },
+    "remove paralysis": {
+        "function": "spell_remove_paralysis",
+        "ctype": "commune",
+        "stock": false
+    },
+    "group teleport": {
+        "function": "spell_group_teleport",
+        "ctype": "commune",
+        "stock": false
+    },
+    "cleanse": {
+        "function": "spell_cleanse",
+        "ctype": "commune",
+        "stock": false
+    },
+    "strength of faith": {
+        "function": "spell_strength",
+        "ctype": "commune",
+        "stock": false
+    },
+    "soften": {
+        "function": "spell_soften",
+        "ctype": "spell",
+        "stock": false
+    },
+    "duo dimension": {
+        "function": "spell_duo_dimension",
+        "ctype": "spell",
+        "stock": false
+    },
+    "fumble": {
+        "function": "spell_fumble",
+        "ctype": "spell",
+        "stock": false
+    },
+    "knock": {
+        "function": "spell_knock",
+        "ctype": "spell",
+        "stock": false
+    },
+    "protection": {
+        "function": "spell_protection",
+        "ctype": "both",
+        "stock": false
+    },
+    "prismatic spray": {
+        "function": "spell_prismatic_spray",
+        "ctype": "spell",
+        "stock": false
+    },
+    "tripwire": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "wire delay": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "balance": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "gag": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "dragonweapon": {
+        "function": "spell_dragonweapon",
+        "ctype": "power",
+        "stock": false
+    },
+    "healing sleep": {
+        "function": "spell_healing_sleep",
+        "ctype": "commune",
+        "stock": false
+    },
+    "cranial": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "entwine": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "legsweep": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "rising pheonix kick": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "double spin kick": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "dash": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bleed": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "restrike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "crossslice": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "chromatic fire": {
+        "function": "spell_chromatic_fire_new",
+        "ctype": "power",
+        "stock": false
+    },
+    "counterspell": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "kotegaeshi": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "spire of flames": {
+        "function": "spell_spire_of_flames",
+        "ctype": "spell",
+        "stock": false
+    },
+    "worldbind": {
+        "function": "spell_worldbind",
+        "ctype": "none",
+        "stock": false
+    },
+    "icy shards": {
+        "function": "spell_icy_shards",
+        "ctype": "spell",
+        "stock": false
+    },
+    "righteousness": {
+        "function": "spell_righteousness",
+        "ctype": "commune",
+        "stock": false
+    },
+    "chop": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "weapon trip": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "true sight": {
+        "function": "spell_true_sight",
+        "ctype": "power",
+        "stock": false
+    },
+    "ward of diminution": {
+        "function": "spell_ward_diminution",
+        "ctype": "power",
+        "stock": false
+    },
+    "dark embrace": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "omnipotent wrath": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "quest guard": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "eavesdrop": {
+        "function": "spell_eavesdrop",
+        "ctype": "power",
+        "stock": false
+    },
+    "savants armor": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "cloak": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "pummel": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "sunray": {
+        "function": "spell_sunray",
+        "ctype": "commune",
+        "stock": false
+    },
+    "vampiric touch": {
+        "function": "spell_vampiric_touch",
+        "ctype": "spell",
+        "stock": false
+    },
+    "unholy affinity": {
+        "function": "spell_unholy_affinity",
+        "ctype": "spell",
+        "stock": false
+    },
+    "conjure fire elemental": {
+        "function": "spell_create_fire_elemental",
+        "ctype": "none",
+        "stock": false
+    },
+    "aura": {
+        "function": "spell_aura",
+        "ctype": "both",
+        "stock": false
+    },
+    "darkshout": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "pathfinding": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "enlarge": {
+        "function": "spell_enlarge",
+        "ctype": "both",
+        "stock": false
+    },
+    "reduce": {
+        "function": "spell_reduce",
+        "ctype": "spell",
+        "stock": false
+    },
+    "shield of purity": {
+        "function": "spell_shield_of_purity",
+        "ctype": "commune",
+        "stock": false
+    },
+    "shield of redemption": {
+        "function": "spell_shield_of_redemption",
+        "ctype": "commune",
+        "stock": false
+    },
+    "shield of justice": {
+        "function": "spell_shield_of_justice",
+        "ctype": "commune",
+        "stock": false
+    },
+    "shield of truth": {
+        "function": "spell_shield_of_truth",
+        "ctype": "commune",
+        "stock": false
+    },
+    "drive": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "paladin combo counter PC": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "paladin combo counter NPC": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "hobble": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "swordplay": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "drowning": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "water breathing": {
+        "function": "spell_water_breathing",
+        "ctype": "both",
+        "stock": false
+    },
+    "darkheart": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "transform": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "anti-magic shell": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "dark essence": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "soul channel": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "ritual of abominations": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "clear brush": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "drag snare": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "maledict corpse": {
+        "function": "spell_maledict_corpse",
+        "ctype": "spell",
+        "stock": false
+    },
+    "wilderness familiarity": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "lich elixir affect": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "age death": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "march": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "critical strike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "valiant wrath": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "weaponmeld": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mana conduit": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mental clarity": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "mana disruption": {
+        "function": "spell_mana_disruption",
+        "ctype": "spell",
+        "stock": false
+    },
+    "mana shield": {
+        "function": "spell_mana_shield",
+        "ctype": "spell",
+        "stock": false
+    },
+    "mental exhaustion": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "doublecast": {
+        "function": "spell_doublecast",
+        "ctype": "spell",
+        "stock": false
+    },
+    "group gate": {
+        "function": "spell_group_gate",
+        "ctype": "both",
+        "stock": false
+    },
+    "group recall": {
+        "function": "spell_group_recall",
+        "ctype": "both",
+        "stock": false
+    },
+    "group sanctuary": {
+        "function": "spell_group_sanctuary",
+        "ctype": "both",
+        "stock": false
+    },
+    "informant": {
+        "function": "spell_informant",
+        "ctype": "power",
+        "stock": false
+    },
+    "hunters strength": {
+        "function": "spell_hunters_strength",
+        "ctype": "power",
+        "stock": false
+    },
+    "hire mercenary": {
+        "function": "spell_hire_mercenary",
+        "ctype": "power",
+        "stock": false
+    },
+    "hunters vision": {
+        "function": "spell_hunters_vision",
+        "ctype": "power",
+        "stock": false
+    },
+    "mystic affinity": {
+        "function": "spell_null",
+        "ctype": "power",
+        "stock": false
+    },
+    "charge weapon": {
+        "function": "spell_charge_weapon",
+        "ctype": "spell",
+        "stock": false
+    },
+    "dent": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "hallow cry": {
+        "function": "spell_hallow_cry",
+        "ctype": "power",
+        "stock": false
+    },
+    "sequester demon": {
+        "function": "spell_sequester_demon",
+        "ctype": "spell",
+        "stock": false
+    },
+    "sigil of pain": {
+        "function": "spell_sigil_pain",
+        "ctype": "power",
+        "stock": false
+    },
+    "vigilance": {
+        "function": "spell_vigilance",
+        "ctype": "power",
+        "stock": false
+    },
+    "shield of order": {
+        "function": "spell_shield_order",
+        "ctype": "power",
+        "stock": false
+    },
+    "hand of vengeance": {
+        "function": "spell_hand_of_vengeance",
+        "ctype": "power",
+        "stock": false
+    },
+    "crescent": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "plant explosive": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "advanced tripwire": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "shadowstep": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "veil of the opaque": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "disguise": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "disguise timer": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "improved blackjack": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "shadowfeed": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "coalesce resistance": {
+        "function": "spell_coalesce_resistance",
+        "ctype": "commune",
+        "stock": false
+    },
+    "stance": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "bulwark of blades": {
+        "function": "spell_bulwark_of_blades",
+        "ctype": "commune",
+        "stock": false
+    },
+    "dicing wounds": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "blade mastery": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "divine transferrance": {
+        "function": "spell_divine_transferrance",
+        "ctype": "commune",
+        "stock": false
+    },
+    "divine transferrance timer": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "sacrifice": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "divine transferrer": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "divine transferree": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "greater regeneration": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "resurrect": {
+        "function": "spell_resurrect",
+        "ctype": "both",
+        "stock": false
+    },
+    "resurrect timer": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "intercept": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "maelstrom": {
+        "function": "spell_maelstrom",
+        "ctype": "both",
+        "stock": false
+    },
+    "bastion of elements": {
+        "function": "spell_bastion_of_elements",
+        "ctype": "spell",
+        "stock": false
+    },
+    "hurricane": {
+        "function": "spell_hurricane",
+        "ctype": "spell",
+        "stock": false
+    },
+    "elemental affinity": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "shatter armor": {
+        "function": "spell_shatter_armor",
+        "ctype": "both",
+        "stock": false
+    },
+    "vorpal bolt": {
+        "function": "spell_vorpal_bolt",
+        "ctype": "both",
+        "stock": false
+    },
+    "vorpal bolt arm": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "vorpal bolt leg": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "vorpal bolt head": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "vorpal bolt chest": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "exude health": {
+        "function": "spell_exude_health",
+        "ctype": "spell",
+        "stock": false
+    },
+    "vitality": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "dragon might": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    },
+    "ward of magnetism": {
+        "function": "spell_ward_of_magnetism",
+        "ctype": "spell",
+        "stock": false
+    },
+    "serpent strike": {
+        "function": "spell_null",
+        "ctype": "none",
+        "stock": false
+    }
+}

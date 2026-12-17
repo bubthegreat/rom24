@@ -1,0 +1,168 @@
+[
+ {
+  "vnum": 8900,
+  "name": "Entrance to the Crumbling Temple",
+  "description": "An ancient stone archway crumbles under the weight of time and the wild vines and\ncreeping bushes have taken hold within the multitude of cracks. It appears the only\nthing holding this place together are the tangles of wild growth upon it. Leaning\nagainst the side of the archway is a tiny figure almost hidden within the folds of\nits oversized emerald robes.\n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "law", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 8901,
+    "description": "A musty breeze blows in from the courtyard.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 26128,
+    "description": "You see a muddy path to the south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8901,
+  "name": "An overgrown courtyard",
+  "description": "What once was a fine cobblestone courtyard is now overgrown with a thick moss on the\nground and sparse wildflowers have driven themselves up between the cracks. Hanging\nmoss runs down from the rotting support beams that may have once supported another\nfloor above. A musty scent wafts through the breeze that always seems to be blowing\nthrough this place, a reminder of the rotting and age of where you now walk.\n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "law", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 8904,
+    "description": "A crumbling set of stairs lies to the north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 8900,
+    "description": "The crumbling archway leads to the swamps.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 8903,
+    "description": "A tiny alcove is tucked off the courtyard.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8903,
+  "name": "A silent alcove",
+  "description": "It is almost silent here save the chirping of the birds and the slow steady hum that\ndrifts in from the west. Stone rubble lies in the corner of the tiny room, where mighty\ntree limbs have slowly worked their way through what was once a stone wall. Fungus and\nmoss form a carpet upon the decrepit stone floor, giving it a spongy feel when walked\nupon. There is a warm moisture that blows in from the nearby swamps.\n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "law", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 8901,
+    "description": "Vines and creepers trail in from the courtyard which is east.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 8913,
+    "description": "The air grows warmer and damp to the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8904,
+  "name": "Base of the crumbling stairs",
+  "description": "Alcoves sit empty within the walls, perhaps long ago containing idols of the past \ninhabitants of this now rotting temple. The same wild growth creeps into every nook\nand cranny that it can cling to. The shafts of light that pour in through the decaying\nwalls intensify the vibrant green of the plant growth, and makes it glow with warmth.\n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "law", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 8901,
+    "description": "A lush courtyard lies to the south.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 8905,
+    "description": "A set of weathered stairs rise upward.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8905,
+  "name": "Upon the stairs of Faith",
+  "description": "A flight of stone stairs leads upwards, the wear and tear evident upon the indentions\nupon each step. The wild growth has not found its way onto these, as if there is \nsomething about them that impedes their growth. The walls to each side have long ago\ncrumbled, giving a fantastic view of the swamps to the south, and the woods to the \nnorth. Archaic runes run along each step, a long forgotten tongue by mortal men.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "law", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 8906,
+    "description": "The rune covered steps continue upward.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 8904,
+    "description": "The base of the stairs are down.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8906,
+  "name": "Nearing the top of the stairs",
+  "description": "Nearing the top of the flight of stairs, each rune upon the steps seem to vibrate with\nunseen ancient power. The walls on each side have long since fallen into the swamp\nbelow, allowing a clear view of the landscape about you. Further up you notice briars\nrimming an ancient doorframe and a scent of moist earth lingers in the air.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "law", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 8907,
+    "description": "A tangle of briars rim the doorframe into a vibrant green room.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 8905,
+    "description": "The stairs of faith continue down.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8907,
+  "name": "Upon a platform of briars",
+  "description": "A mass tangle of briars and thorns coat the aging stone walls of this room. In the \nmiddle of this prickly refuge is the guardian of the Sylvan. A hulking beast the shape\nof a centaur with a wide rack of menacing horns. The sharp shapes of the thorns and\nbriars paint an agonizing picture of pain for any who are unlucky enough to dash into\nthem. An overwhelming sense of pride and hate radiate from this room. Pride for those\nwho fight..and hate for any who would dare trespass here.\n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "law", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 8910,
+    "description": "A pale gray light illuminates the room to the north.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 8906,
+    "description": "The top of the runed stairs lie below.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8910,
+  "name": "A defaced altar of sacrifice.",
+  "description": "A toppled statue of onyx lies in pieces upon the moss laden floor. The few stones of\nthe wall are stained deep crimson, suggesting the nature of the rituals that were once\nperformed here. The new inhabitants of this temple have carved tributes into the stones\npraising the moon, in hopes its pale light will find the lost souls here and guide \nthem to the earth. A pale-gray light almost always illuminates this room, seeming to\nresonate off the stones and the crude etchings that shimmer in the night.\n",
+  "sector_type": 3,
+  "room_flags": ["no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 8907,
+    "description": "The platform of briars and tangles lies to the south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8913,
+  "name": "The reflecting pool",
+  "description": "Nearly nothing remains of this room but a lone stone wall standing to the west. On either\nside where walls once stood, the upper branches of ancient trees now rustle in the \nwarm breeze blowing off the swamps to the south. A small indention has been worn into\nthe exact middle of the room and filled with a slightly emerald water. Several druids\nwander about the pool gazing into it as if they can see something you do not. The\ncanopy of the forest overshadows this place, allowing only the smallest amount of \nlight to get through which shimmers on the pool, giving the place an eerie feeling.\n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 8903,
+    "description": "The tiny alcove is towards the east.\n",
+    "key": 0
+   }
+  }
+ }
+]

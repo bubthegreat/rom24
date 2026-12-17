@@ -1,0 +1,641 @@
+"""KBK magic.c spells that stock also has, whose KBK body differs
+(protection evil to lightning breath). Each takes the place of core's
+(override=True); with the pack off, core's is back. Each comment at
+``override`` says how KBK's differs from core's."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import (
+    api,
+    const,
+    effects,
+    fight,
+    game_utils,
+    handler_game,
+    handler_magic,
+    hooks,
+    instance,
+    merc,
+    state_checks,
+)
+from rom24.flags import ActFlag, AffectFlag, ExtraFlag, ImmFlag, PlrFlag, RoomFlag
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from rom24.const import SpellFun
+    from rom24.effects import Target
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_room import Room
+    from rom24.living import Living
+
+DAM_REDUX_SANC, DAM_REDUX_BLACK_SANC = 50, 65  # KBK magic.h 425-426
+
+
+# --- protection -------------------------------------------------------------------------
+
+
+# --- ray of truth, remove curse ---------------------------------------------------------
+
+
+@api.spell(
+    "ray of truth",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_FIGHTING,
+    slot=518,
+    min_mana=20,
+    beats=12,
+    noun_damage="ray of truth",
+    msg_off="!Ray of Truth!",
+    msg_obj="",
+    override=True,  # KBK: dice(level, 5) + 20, halved for one not evil; stock weighs it by the alignment
+)
+def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_ray_of_truth 4661-4691."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
+    ch, level = ctx.ch, ctx.level
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
+    if ch.is_evil():
+        victim = ch
+        ch.send("The energy explodes inside you!\n")
+    if victim is not ch:
+        handler_game.act("$n raises $s hand, and a blinding ray of light shoots forth!", ch, None, None, merc.TO_ROOM)
+        ch.send("You raise your hand and a blinding ray of light shoots forth!\n")
+    if victim.is_good():
+        handler_game.act("$n seems unharmed by the light.", victim, None, victim, merc.TO_ROOM)
+        victim.send("The light seems powerless to affect you.\n")
+        return
+    dam = game_utils.dice(level, 5) + 20
+    if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
+        dam //= 2
+    if not victim.is_evil():
+        dam //= 2
+    kbk_fight.damage(ch, victim, dam, ctx.sn, merc.DAM_HOLY, True)
+    blindness = cast(
+        "SpellFun", const.skill_table["blindness"].spell_fun
+    )  # SpellFun: blindness has code (core's or KBK's)
+    blindness("blindness", 3 * level // 4, ch, victim, merc.TARGET_CHAR)
+
+
+@api.spell(
+    "remove curse",
+    skill_level={},
+    rating={},
+    target=merc.TAR_OBJ_CHAR_DEF,
+    min_pos=merc.POS_STANDING,
+    slot=35,
+    min_mana=5,
+    beats=12,
+    noun_damage="",
+    msg_off="!Remove Curse!",
+    msg_obj="",
+    override=True,  # KBK: no object is beyond it (no NO_UNCURSE), and KBK's saves_dispel and check_dispel
+)
+def spell_remove_curse(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_remove_curse 4784-4835."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    ch, level = ctx.ch, ctx.level
+    cursed = ExtraFlag.NO_DROP | ExtraFlag.NO_REMOVE
+    if ctx.target_type == merc.TARGET_ITEM:
+        obj = cast("Items", ctx.target)  # Items: TARGET_ITEM's target is an object
+        if obj.extra_flags & cursed:
+            if not handler.saves_dispel(level + 2, obj.level, 0):
+                obj.extra_flags &= ~cursed
+                handler_game.act("$p glows blue.", ch, obj, None, merc.TO_ALL)
+                return
+            handler_game.act("The curse on $p is beyond your power.", ch, obj, None, merc.TO_CHAR)
+            return
+        handler_game.act("There doesn't seem to be a curse on $p.", ch, obj, None, merc.TO_CHAR)
+        return
+    victim = cast("Living", ctx.target)  # Living: the object case returned
+    if handler.check_dispel(level, victim, "curse"):
+        victim.send("You feel better.\n")
+        handler_game.act("$n looks more relaxed.", victim, None, None, merc.TO_ROOM)
+    # KBK walks ch->carrying, worn things too: the port's victim.items (core's remove curse).
+    for item_id in victim.items:
+        obj = instance.items[item_id]
+        if obj.extra_flags & cursed and not handler.saves_dispel(level, obj.level, 0):
+            obj.extra_flags &= ~cursed
+            handler_game.act("Your $p glows blue.", victim, obj, None, merc.TO_CHAR)
+            handler_game.act("$n's $p glows blue.", victim, obj, None, merc.TO_ROOM)
+            break
+
+
+# --- sanctuary, shield, stone skin ------------------------------------------------------
+
+
+@api.spell(
+    "sanctuary",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=36,
+    min_mana=75,
+    beats=12,
+    noun_damage="",
+    msg_off="The white aura around your body fades.",
+    msg_obj="",
+    override=True,  # KBK: zealots and paladins grant it only to themselves; one evil with shroud makes it black
+)
+def spell_sanctuary(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_sanctuary 4837-4901."""
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    state = api.pack_module("kbk/lib/state.py")
+    ch, level = ctx.ch, ctx.level
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
+    if victim.is_affected(AffectFlag.SANCTUARY):
+        if victim is ch:
+            ch.send("You are already in sanctuary.\n")
+        else:
+            handler_game.act("$N is already in sanctuary.", ch, None, victim, merc.TO_CHAR)
+        return
+    # KBK's ch->class: CLASS_ZEALOT 2, CLASS_PALADIN 3 (a mob's is 0).
+    guild = ch.guild.name if ch.is_pc and ch.guild else ""
+    if ch is not victim and guild in ("zealot", "paladin"):
+        ch.send("You can only grant this supplications on yourself.\n")
+        return
+    if 50 < state.skill(ch, "shroud") and not cabals.cabal_down(ch, "empire", True) and ch.is_evil():
+        af = handler.init_affect(
+            "shroud",
+            level,
+            level // 6,
+            bitvector=AffectFlag.SANCTUARY,
+            aftype=state.AFT_POWER,
+            msg="reduces damage taken by %d%%" % DAM_REDUX_BLACK_SANC,
+        )
+        victim.affect_add(af)
+        ch.send("You reverse the polarity of your sanctuary to negative energy.\n")
+        handler_game.act("$n is surrounded by a black aura.", victim, None, None, merc.TO_ROOM)
+        victim.send("You are surrounded by a black aura.\n")
+        return
+    af = handler.init_affect(
+        ctx.sn,
+        level,
+        level // 6,
+        bitvector=AffectFlag.SANCTUARY,
+        aftype=state.spell_aftype(ch),
+        msg="reduces damage taken by %d%%" % DAM_REDUX_SANC,
+    )
+    victim.affect_add(af)
+    handler_game.act("$n is surrounded by a white aura.", victim, None, None, merc.TO_ROOM)
+    victim.send("You are surrounded by a white aura.\n")
+
+
+# --- shocking grasp, sleep, slow, weaken ------------------------------------------------
+
+
+@api.spell(
+    "sleep",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_STANDING,
+    slot=38,
+    min_mana=15,
+    beats=12,
+    noun_damage="",
+    msg_off="You feel less tired.",
+    msg_obj="",
+    override=True,  # KBK: saves at level - 1, lasts 5 hours, a lich and a cabal's outer guard resist, and the caster is told
+)
+def spell_sleep(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_sleep 4952-4988."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    state = api.pack_module("kbk/lib/state.py")
+    ch, level = ctx.ch, ctx.level
+    victim = cast("Living", ctx.target)  # Living: as above
+    if (
+        victim.is_affected(AffectFlag.SLEEP)
+        or (victim.is_npc() and victim.act & ActFlag.UNDEAD)
+        or level + 2 < victim.level
+        or handler_magic.saves_spell(level - 1, victim, merc.DAM_CHARM)
+        or victim.race.name == "lich"
+    ):
+        handler_game.act("$N resisted your sleep spell.", ch, None, victim, merc.TO_CHAR)
+        return
+    if state.cabal_outer_guard(victim):
+        handler_game.act("$N resisted your sleep spell.", ch, None, victim, merc.TO_CHAR)
+        return
+    af = handler.init_affect(ctx.sn, level, 5, bitvector=AffectFlag.SLEEP, aftype=state.AFT_SPELL, msg="afflicts sleep")
+    victim.affect_join(af)
+    if state_checks.IS_AWAKE(victim):
+        victim.send("You feel very sleepy ..... zzzzzz.\n")
+        handler_game.act("$n goes to sleep.", victim, None, None, merc.TO_ROOM)
+        victim.position = merc.POS_SLEEPING
+
+
+@api.spell(
+    "slow",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_FIGHTING,
+    slot=515,
+    min_mana=30,
+    beats=12,
+    noun_damage="",
+    msg_off="You feel yourself speed up.",
+    msg_obj="",
+    override=True,  # KBK: one's foe is the target in a fight, and the victim yells and attacks; haste is stripped, not dispelled
+)
+def spell_slow(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_slow 4990-5064."""
+    magic = api.pack_module("kbk/lib/magic.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    state = api.pack_module("kbk/lib/state.py")
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
+    ch, level = ctx.ch, ctx.level
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
+    if not magic.trusts(ch, victim) and state.is_ghost(ch):
+        ch.send("You cannot cast that aggressively as a ghost!")
+        return
+    if not magic.trusts(ch, victim) and state.is_ghost(victim):
+        ch.send("You cannot cast that aggressively at a ghost!")
+        return
+    if ch.fighting is not None:
+        victim = ch.fighting
+    # KBK: victim != ch && (victim != ch->fighting || !trusts(ch, victim)); trusts is false for another.
+    if victim is not ch:
+        api.pack_module("kbk/lib/extra_helpers.py").myell(victim, "Die, %s, you sorcerous dog!" % ch.name)
+        kbk_fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
+    if victim.is_affected(ctx.sn) or victim.is_affected(AffectFlag.SLOW):
+        if victim is ch:
+            ch.send("You can't move any slower!\n")
+        else:
+            handler_game.act("$N can't get any slower than that.", ch, None, victim, merc.TO_CHAR)
+        return
+    if victim is not ch and (
+        handler_magic.saves_spell(level, victim, merc.DAM_OTHER) or victim.imm_flags & ImmFlag.MAGIC
+    ):
+        ch.send("Nothing seemed to happen.\n")
+        victim.send("You feel momentarily lethargic.\n")
+        return
+    if victim.is_affected(AffectFlag.HASTE):
+        victim.affect_strip("haste")
+        victim.affected_by &= ~AffectFlag.HASTE
+        victim.send("You start moving at normal speed again.\n")
+        handler_game.act("$n starts moving at normal speed again.", victim, None, None, merc.TO_ROOM)
+        return
+    modifier = -1 - (level >= 18) - (level >= 25) - (level >= 32)
+    af = handler.init_affect(
+        ctx.sn,
+        level,
+        level // 4,
+        location=merc.APPLY_DEX,
+        modifier=modifier,
+        bitvector=AffectFlag.SLOW,
+        aftype=state.AFT_SPELL,
+        msg="reduces likelihood of attacks and decreases dexterity by %d" % modifier,
+    )
+    victim.affect_add(af)
+    victim.send("You feel yourself moving more slowly.\n")
+    handler_game.act("$n is moving more slowly.", victim, None, None, merc.TO_ROOM)
+    # KBK: if (!trusts(ch, victim)) multi_hit(victim, ch). A mob slowing itself
+    # would strike itself there; it is left out (victim is ch).
+    if not magic.trusts(ch, victim) and victim is not ch:
+        kbk_fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
+
+
+@api.spell(
+    "weaken",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_FIGHTING,
+    slot=68,
+    min_mana=20,
+    beats=12,
+    noun_damage="spell",
+    msg_off="You feel stronger.",
+    msg_obj="",
+    override=True,  # KBK: -level/8 strength (stock -level/5), and the caster is told of a failure
+)
+def spell_weaken(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_weaken 5267-5290."""
+    state = api.pack_module("kbk/lib/state.py")
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    ch, level = ctx.ch, ctx.level
+    victim = cast("Living", ctx.target)  # Living: as above
+    if victim.is_affected(ctx.sn) or handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
+        ch.send("You failed to weaken them.\n")
+        return
+    af = handler.init_affect(
+        ctx.sn,
+        level,
+        level // 2,
+        location=merc.APPLY_STR,
+        modifier=-1 * (level // 8),
+        bitvector=AffectFlag.WEAKEN,
+        aftype=state.spell_aftype(ch),
+    )
+    victim.affect_add(af)
+    victim.send("You feel your strength slip away.\n")
+    handler_game.act("$n looks tired and weak.", victim, None, None, merc.TO_ROOM)
+
+
+# --- summon, teleport, word of recall ---------------------------------------------------
+
+
+@api.spell(
+    "summon",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_STANDING,
+    slot=40,
+    min_mana=100,
+    beats=12,
+    noun_damage="",
+    msg_off="!Summon!",
+    msg_obj="",
+    override=True,  # KBK: only within the area, never from or to an area to explore, a shopkeeper or a mob with a special; all may save
+)
+def spell_summon(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_summon 5095-5112."""
+    handler = api.pack_module("kbk/lib/sys_handler.py")
+    state = api.pack_module("kbk/lib/state.py")
+    ch, level = ctx.ch, ctx.level
+    here = cast("Room", ch.in_room)  # Room: a caster stands somewhere
+    no_summon = state.flag(RoomFlag, "no_summon")
+    victim = ch.get_char_world(handler_magic.target_name)
+    there = victim.in_room if victim is not None else None
+    if (
+        victim is None
+        or victim is ch
+        or there is None
+        or (not victim.is_npc() and there.in_area is not here.in_area)
+        or here.room_flags & RoomFlag.SAFE
+        or (victim.is_npc() and victim.is_affected(AffectFlag.CHARM) and there.in_area is not here.in_area)
+        or there.room_flags & RoomFlag.SAFE
+        or here.room_flags & no_summon
+        or there.room_flags & no_summon
+        or (victim.is_npc() and victim.act & ActFlag.AGGRESSIVE)
+        or victim.level >= level + 5
+        or (not victim.is_npc() and victim.level >= merc.LEVEL_IMMORTAL)
+        or victim.fighting is not None
+        or state.is_explore(here)
+        or state.is_explore(there)
+        or (victim.is_npc() and victim.imm_flags & ImmFlag.SUMMON)
+        or (victim.is_npc() and cast("Npc", victim).pShop is not None)  # Npc: is_npc() on the line
+        or (victim.is_npc() and cast("Npc", victim).spec_fun is not None)  # Npc: as above
+        or (not victim.is_npc() and not handler.can_pk(ch, victim) and victim.act & PlrFlag.NOSUMMON)
+        or handler_magic.saves_spell(level, victim, merc.DAM_OTHER)
+    ):
+        ch.send("You failed.\n")
+        return
+    if hooks.refused(ch, "cast", victim):  # the engine's question (a ghost's, hooks/ghosts.py), as core's summon
+        return
+    handler_game.act("$n disappears suddenly.", victim, None, None, merc.TO_ROOM)
+    there.get(victim)
+    here.put(victim)
+    handler_game.act("$n arrives suddenly.", victim, None, None, merc.TO_ROOM)
+    handler_game.act("$n has summoned you!", ch, None, victim, merc.TO_VICT)
+    victim.do_look("auto")
+
+
+@api.spell(
+    "teleport",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_SELF,
+    min_pos=merc.POS_FIGHTING,
+    slot=2,
+    min_mana=50,
+    beats=12,
+    noun_damage="",
+    msg_off="!Teleport!",
+    msg_obj="",
+    override=True,  # KBK: only oneself, no save; never to a room of no recall, an area to explore or a cabal's
+)
+def spell_teleport(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_teleport 5114-5139."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    ch = ctx.ch
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character
+    room = victim.in_room
+    if (
+        room is None
+        or (not ch.is_npc() and room.room_flags & RoomFlag.NO_RECALL)
+        or (victim is not ch and victim.imm_flags & ImmFlag.SUMMON)
+        or (not ch.is_npc() and victim.fighting is not None)
+        or victim is not ch
+    ):
+        ch.send("You failed.\n")
+        return
+    while True:
+        destination = world.random_room(victim)
+        if (
+            not destination.room_flags & RoomFlag.NO_RECALL
+            and not api.pack_module("kbk/lib/state.py").is_explore(destination)
+            and not api.pack_module("kbk/lib/cabals_helpers.py").of(destination)
+        ):
+            break
+    if victim is not ch:
+        victim.send("You have been teleported!\n")
+    handler_game.act("$n vanishes!", victim, None, None, merc.TO_ROOM)
+    room.get(victim)
+    destination.put(victim)
+    handler_game.act("$n slowly fades into existence.", victim, None, None, merc.TO_ROOM)
+    victim.do_look("auto")
+
+
+@api.spell(
+    "word of recall",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_DEFENSIVE,
+    min_pos=merc.POS_FIGHTING,
+    slot=42,
+    min_mana=5,
+    beats=12,
+    noun_damage="",
+    msg_off="!Word of Recall!",
+    msg_obj="",
+    override=True,  # KBK: to the victim's hometown, only one's group, not from a cabal's room or under insects or aristaeia
+)
+def spell_word_of_recall(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_word_of_recall 5295-5355."""
+    state = api.pack_module("kbk/lib/state.py")
+    ch = ctx.ch
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character
+    if victim.is_npc():
+        return
+    if not ch.is_same_group(victim):
+        ch.send("You can only recall those in your own group.\n")
+        return
+    if ch.is_affected("insectswarm"):
+        ch.send(
+            "You attempt to transport yourself to safety but loose your concentration as you are bitten by yet another insect.\n"
+        )
+        return
+    location = state.recall_room(victim) or state.room(merc.ROOM_VNUM_TEMPLE)
+    if location is None:
+        victim.send("You are completely lost.\n")
+        return
+    room = cast("Room", victim.in_room)  # Room: the target stands somewhere
+    consecrated = state.flag(RoomFlag, "consecrated")
+    if (
+        (room.room_flags & RoomFlag.NO_RECALL and not room.room_flags & consecrated)
+        or victim.is_affected(AffectFlag.CURSE)
+        or victim.is_affected("aristaeia")
+    ):
+        victim.send("Spell failed.\n")
+        return
+    if (
+        api.pack_module("kbk/lib/cabals_helpers.py").of(room)
+        and api.pack_module("kbk/lib/cabals_helpers.py").of(room) != state.char(victim).cabal
+    ):
+        victim.send("Spell failed.\n")
+        return
+    if victim.fighting is not None:
+        fight.stop_fighting(victim, True)
+    ch.move //= 2
+    if ch.is_affected("camouflage"):
+        ch.affect_strip("camouflage")
+        handler_game.act("$n steps out from $s cover.", ch, None, None, merc.TO_ROOM)
+        ch.send("You step out from your cover.\n")
+    handler_game.act("$n disappears.", victim, None, None, merc.TO_ROOM)
+    room.get(victim)
+    location.put(victim)
+    handler_game.act("$n appears in the room.", victim, None, None, merc.TO_ROOM)
+    victim.do_look("auto")
+
+
+# --- the breaths ------------------------------------------------------------------------
+
+
+def _cone(
+    ctx: api.SpellCtx,
+    dam: int,
+    dam_type: int,
+    effect: Callable[[Target, int, int, int], None],
+    skip: Callable[[Living], bool],
+) -> None:
+    """KBK magic.c spell_fire_breath 5428-5465 and spell_frost_breath
+    5495-5532: the victim takes it all, each other one in its room a half
+    (a quarter on a save at level - 2)."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
+    ch, level, sn = ctx.ch, ctx.level, ctx.sn
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character
+    room = cast("Room", victim.in_room)  # Room: the victim stands somewhere
+    for vch_id in room.people[:]:
+        vch = instance.characters.get(vch_id)
+        if vch is None or vch.in_room is not room or skip(vch):  # gone or fled since the last blow
+            continue
+        if vch is victim:
+            if handler_magic.saves_spell(level, vch, dam_type):
+                effect(vch, level // 2, dam // 4, merc.TARGET_CHAR)
+                kbk_fight.damage(ch, vch, dam // 2, sn, dam_type, True)
+            else:
+                effect(vch, level, dam, merc.TARGET_CHAR)
+                kbk_fight.damage(ch, vch, dam, sn, dam_type, True)
+        elif handler_magic.saves_spell(level - 2, vch, dam_type):
+            effect(vch, level // 4, dam // 8, merc.TARGET_CHAR)
+            kbk_fight.damage(ch, vch, dam // 4, sn, dam_type, True)
+        else:
+            effect(vch, level // 2, dam // 4, merc.TARGET_CHAR)
+            kbk_fight.damage(ch, vch, dam // 2, sn, dam_type, True)
+
+
+@api.spell(
+    "fire breath",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_FIGHTING,
+    slot=201,
+    min_mana=200,
+    beats=24,
+    noun_damage="blast of flame",
+    msg_off="The smoke leaves your eyes.",
+    msg_obj="",
+    override=True,  # KBK: hit/9 + dice(level, 5), at most one's hit points; it spares one's group and immortals
+)
+def spell_fire_breath(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_fire_breath 5397-5465."""
+    ch, level = ctx.ch, ctx.level
+    victim = cast("Living", ctx.target)  # Living: as above
+    handler_game.act("$n breathes forth a cone of fire.", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act("$n breathes a cone of hot fire over you!", ch, None, victim, merc.TO_VICT)
+    handler_game.act("You breath forth a cone of fire.", ch, None, None, merc.TO_CHAR)
+    hpch = ch.hit // 9
+    dam = min(hpch + game_utils.dice(level, 5), ch.hit)
+    game_utils.number_range(hpch // 9 + 1, hpch // 5)  # KBK's hp_dam: drawn, then never used
+    effects.fire_effect(
+        cast("Room", victim.in_room), level, dam // 2, merc.TARGET_ROOM
+    )  # Room: the victim stands somewhere
+    _cone(
+        ctx, dam, merc.DAM_FIRE, effects.fire_effect, lambda vch: vch.is_same_group(ch) or state_checks.IS_IMMORTAL(vch)
+    )
+
+
+@api.spell(
+    "frost breath",
+    skill_level={},
+    rating={},
+    target=merc.TAR_CHAR_OFFENSIVE,
+    min_pos=merc.POS_FIGHTING,
+    slot=202,
+    min_mana=125,
+    beats=24,
+    noun_damage="blast of frost",
+    msg_off="!Frost Breath!",
+    msg_obj="",
+    override=True,  # KBK: hit/9 + dice(level, 5), at most one's hit points; it spares only the safe and the breather
+)
+def spell_frost_breath(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_frost_breath 5467-5532."""
+    ch, level = ctx.ch, ctx.level
+    victim = cast("Living", ctx.target)  # Living: as above
+    handler_game.act("$n breathes out a freezing cone of frost!", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act("$n breathes a freezing cone of frost over you!", ch, None, victim, merc.TO_VICT)
+    handler_game.act("You breath out a cone of frost.", ch, None, None, merc.TO_CHAR)
+    dam = min(ch.hit // 9 + game_utils.dice(level, 5), ch.hit)
+    effects.cold_effect(cast("Room", victim.in_room), level, dam // 2, merc.TARGET_ROOM)  # Room: as above
+    _cone(ctx, dam, merc.DAM_COLD, effects.cold_effect, lambda vch: fight.is_safe(ch, vch) or vch is ch)
+
+
+@api.spell(
+    "gas breath",
+    skill_level={},
+    rating={},
+    target=merc.TAR_IGNORE,
+    min_pos=merc.POS_FIGHTING,
+    slot=203,
+    min_mana=175,
+    beats=24,
+    noun_damage="blast of gas",
+    msg_off="!Gas Breath!",
+    msg_obj="",
+    override=True,  # KBK: hit/9 + dice(level, 5), at most one's hit points; it spares one's group
+)
+def spell_gas_breath(ctx: api.SpellCtx) -> None:
+    """KBK magic.c spell_gas_breath 5534-5578."""
+    kbk_fight = api.pack_module("kbk/lib/fight.py")
+    ch, level, sn = ctx.ch, ctx.level, ctx.sn
+    room = cast("Room", ch.in_room)  # Room: the breather stands somewhere
+    handler_game.act("$n breathes out a cloud of poisonous gas!", ch, None, None, merc.TO_ROOM)
+    handler_game.act("You breath out a cloud of poisonous gas.", ch, None, None, merc.TO_CHAR)
+    dam = min(ch.hit // 9 + game_utils.dice(level, 5), ch.hit)
+    effects.poison_effect(room, level, dam, merc.TARGET_ROOM)
+    for vch_id in room.people[:]:
+        vch = instance.characters.get(vch_id)
+        if vch is None or vch.in_room is not room:  # gone or fled since the last blow
+            continue
+        if ch.is_same_group(vch):
+            continue
+        if fight.is_safe(vch, ch):  # KBK's order: is_safe(vch, ch)
+            continue
+        if handler_magic.saves_spell(level, vch, merc.DAM_POISON):
+            effects.poison_effect(vch, level // 2, dam // 4, merc.TARGET_CHAR)
+            kbk_fight.damage(ch, vch, dam // 2, sn, merc.DAM_POISON, True)
+        else:
+            effects.poison_effect(vch, level, dam, merc.TARGET_CHAR)
+            kbk_fight.damage(ch, vch, dam, sn, merc.DAM_POISON, True)

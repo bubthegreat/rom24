@@ -1,10 +1,9 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
+from __future__ import annotations
+
+from typing import cast
+
+from rom24 import api, const, handler_game, handler_magic, hooks, instance, merc
+from rom24.flags import AffectFlag
 
 
 @api.spell(
@@ -20,31 +19,31 @@ from rom24 import instance
     msg_off="!Faerie Fog!",
     msg_obj="",
 )
-def spell_faerie_fog(ctx):
-    sn = ctx.sn
+def spell_faerie_fog(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_faerie_fog: reveal everyone in the room who is hidden, invisible or sneaking.
+    A save, or the caster, is skipped."""
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    handler_game.act(
-        "$n conjures a cloud of purple smoke.", ch, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n conjures a cloud of purple smoke.", ch, None, None, merc.TO_ROOM)
     ch.send("You conjure a cloud of purple smoke.\n")
 
-    for ich_id in ch.in_room.people:
-
+    for ich_id in ch.in_room.people:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_faerie_fog (magic.c 2753) reads the NULL in_room's people
         ich = instance.characters[ich_id]
         if ich.invis_level > 0:
             continue
 
-        if ich == ch or handler_magic.saves_spell(level, ich, merc.DAM_OTHER):
+        if ich == ch or hooks.refusal(ch, "cast", ich) or handler_magic.saves_spell(level, ich, merc.DAM_OTHER):
             continue
 
-        ich.affect_strip("invis")
-        ich.affect_strip("mass_invis")
+        ich.affect_strip(
+            cast("str", handler_magic.skill_lookup("invis"))
+        )  # str: invis is a core spell, so skill_lookup finds it
+        ich.affect_strip(
+            cast("str", handler_magic.skill_lookup("mass invis"))
+        )  # str: mass invis is a core spell, so skill_lookup finds it
         ich.affect_strip("sneak")
-        ich.affected_by.rem_bit(merc.AFF_HIDE)
-        ich.affected_by.rem_bit(merc.AFF_INVISIBLE)
-        ich.affected_by.rem_bit(merc.AFF_SNEAK)
-        handler_game.act("$n is revealed! ", ich, None, None, merc.TO_ROOM)
-        ich.send("You are revealed! \n")
+        ich.affected_by &= ~AffectFlag.HIDE
+        ich.affected_by &= ~AffectFlag.INVISIBLE
+        ich.affected_by &= ~AffectFlag.SNEAK
+        handler_game.act("$n is revealed!", ich, None, None, merc.TO_ROOM)
+        ich.send("You are revealed!\n")

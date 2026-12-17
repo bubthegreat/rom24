@@ -1,17 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, handler_game, merc, settings
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import settings
-from rom24 import handler_game
-from rom24 import api
 
-
-def do_wizlock(ctx):
+def do_wizlock(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_wizlock: toggle the lock that keeps mortals out of the game. Logs to wiznet."""
     ch = ctx.ch
-    argument = ctx.arg
     if not settings.WIZLOCK:
         handler_game.wiznet("$N has wizlocked the game.", ch, None, 0, 0, 0)
         ch.send("Game wizlocked.\n")

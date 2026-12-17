@@ -1,0 +1,2385 @@
+[
+ {
+  "vnum": 17001,
+  "name": "scale eye",
+  "short_descr": "Scale of the enforcer",
+  "description": "A brown scale glitters somewhat in the lighting",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark"],
+  "wear_flags": ["take", "body"],
+  "value": [16, 21, 16, 30, 0],
+  "level": 30,
+  "weight": 9,
+  "cost": 10,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 17002,
+  "name": "blood eye",
+  "short_descr": "Blood shot eye",
+  "description": "A blood shot eye that looks half mad",
+  "material": "wood",
+  "item_type": "wand",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [22, 2, 2, "flamestrike", 0],
+  "level": 15,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 17003,
+  "name": "eye slime",
+  "short_descr": "Slime of the enforcing eye",
+  "description": "Brown putrid slime",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [23, "detect invis", "heal", "detect magic", ""],
+  "level": 10,
+  "weight": 7,
+  "cost": 1000
+ },
+ {
+  "vnum": 17004,
+  "name": "eye justice",
+  "short_descr": "A huge eye of justice",
+  "description": "The ripped out eye of the enforcer beholder",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, 2, 2, "lightning bolt", 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 10000
+ },
+ {
+  "vnum": 17005,
+  "name": "eye stalk beholder",
+  "short_descr": "Beholder's eyestalk",
+  "description": "An eyestalk of a beholder",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, 2, 2, "energy drain", 0],
+  "level": 15,
+  "weight": 6,
+  "cost": 1500
+ },
+ {
+  "vnum": 17006,
+  "name": "gnome mace",
+  "short_descr": "Glinting gnome mace",
+  "description": "A dull greyish mace of gnomish design",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 5, 7, 0],
+  "level": 17,
+  "weight": 14,
+  "cost": 10,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 17
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 17
+   },
+   {
+    "location": 13,
+    "modifier": 1,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 17007,
+  "name": "drow sword darkness",
+  "short_descr": "Sword of darkness",
+  "description": "A drow blade seems to cast a shadow of darkness around it",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 4, 1, 0],
+  "level": 15,
+  "weight": 17,
+  "cost": 10,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 15
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 15
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "vnum": 17008,
+  "name": "grey helm",
+  "short_descr": "Dark grey helm",
+  "description": "A helm of duergar make lies abandoned off to the side",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [9, 6, 9, 6, 0],
+  "level": 20,
+  "weight": 27,
+  "cost": 10,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 17009,
+  "name": "sleeves knowledge",
+  "short_descr": "Sleeves of knowledge",
+  "description": "Sleeves that bear many arcane signs rest here",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["invis", "magic"],
+  "wear_flags": ["take", "arms"],
+  "value": [45, 30, 45, 28, 0],
+  "level": 43,
+  "weight": 27,
+  "cost": 110,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 43
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 43
+   }
+  ]
+ },
+ {
+  "vnum": 17010,
+  "name": "blood stone",
+  "short_descr": "A piece of polished blood stone",
+  "description": "A small polished stone that has flecks of red in a dark green base",
+  "material": "stone",
+  "item_type": "treasure",
+  "extra_flags": ["dark"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 17011,
+  "name": "breast plate",
+  "short_descr": "Breast plate of strength",
+  "description": "A breast plate emits an aura of power",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "body"],
+  "value": [52, 52, 52, 52, 0],
+  "level": 43,
+  "weight": 30,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 43
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 43
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 43
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 43
+   }
+  ]
+ },
+ {
+  "vnum": 17012,
+  "name": "holy symbol xevior",
+  "short_descr": "A shining holy symbol of Xevior",
+  "description": "A holy symbol of Xevior floats above the ground",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["no_drop", "bless", "anti_good"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 43,
+  "weight": 10,
+  "cost": 1100,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 43
+   }
+  ]
+ },
+ {
+  "vnum": 17013,
+  "name": "leather pants",
+  "short_descr": "Ripped leather pants",
+  "description": "A pair of dirty ripped leather pants lies abandoned on the floor",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["dark"],
+  "wear_flags": ["take", "legs"],
+  "value": [3, 5, 3, 3, 0],
+  "level": 16,
+  "weight": 15,
+  "cost": 0
+ },
+ {
+  "vnum": 17014,
+  "name": "purple worm scale",
+  "short_descr": "Small purple worm scale",
+  "description": "A small scale from a purple looks as if it can be worn on the arm",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "wrist"],
+  "value": [19, 25, 19, 35, 0],
+  "level": 44,
+  "weight": 4,
+  "cost": 220,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 44
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 44
+   }
+  ]
+ },
+ {
+  "vnum": 17015,
+  "name": "huge purple worm scale",
+  "short_descr": "Huge purple worm scale",
+  "description": "A huge purple worm scale lies discarded off to the side",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark"],
+  "wear_flags": ["take", "shield"],
+  "value": [66, 86, 66, 122, 0],
+  "level": 46,
+  "weight": 10,
+  "cost": 10,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 46
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 46
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "vnum": 17016,
+  "name": "gauntlet eye",
+  "short_descr": "Gauntlets of the eye",
+  "description": "A pair of gauntlets with the design of an eye on them rest here",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hands"],
+  "value": [26, 39, 33, 29, 0],
+  "level": 43,
+  "weight": 12,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 43
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 43
+   }
+  ]
+ },
+ {
+  "vnum": 17017,
+  "name": "helm eye",
+  "short_descr": "Helm of the eye",
+  "description": "A helm lies here with a huge eye centred on it",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "head"],
+  "value": [52, 34, 52, 32, 0],
+  "level": 46,
+  "weight": 27,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 46
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 46
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 46
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 46
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "vnum": 17018,
+  "name": "pin",
+  "short_descr": "A very sharp large pin",
+  "description": "A small pin glints in the light",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["invis"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 5, 11, 0],
+  "level": 22,
+  "weight": 6,
+  "cost": 10,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 13,
+    "modifier": -15,
+    "level": 22
+   },
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 17019,
+  "name": "muck branch",
+  "short_descr": "Very muddy branch",
+  "description": "A branch covered in muck lies discarded off to the side",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_drop", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 5, 6, 0],
+  "level": 21,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 21
+   },
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 21
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 17020,
+  "name": "dart",
+  "short_descr": "A small deadly dart",
+  "description": "A little dart lies on the ground",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["invis"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 1, 1, 3, 0],
+  "level": 1,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 1
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 1
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 17021,
+  "name": "wand",
+  "short_descr": "A black wand inlaid with gold symbols",
+  "description": "A small black wand waits to be tested",
+  "material": "wood",
+  "item_type": "wand",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [30, 10, 10, "faerie fog", 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 1000
+ },
+ {
+  "vnum": 17022,
+  "name": "girth",
+  "short_descr": "Girth of protection",
+  "description": "A girth lies here glowing softly with power",
+  "material": "mithril",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_remove"],
+  "wear_flags": ["take", "waist"],
+  "value": [42, 31, 42, 26, 0],
+  "level": 45,
+  "weight": 13,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 17023,
+  "name": "eyes",
+  "short_descr": "Dull eyes",
+  "description": "Two small eyes that have lost their shine wait to be used",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "no_drop", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [29, 29, 29, 29, 0],
+  "level": 38,
+  "weight": 24,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": -3,
+    "level": 38
+   }
+  ]
+ },
+ {
+  "vnum": 17024,
+  "name": "iron sword",
+  "short_descr": "An Iron Sword",
+  "description": "A very large sword made out of iron lies ready",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 8, 3, 0],
+  "level": 40,
+  "weight": 16,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 40
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 17025,
+  "name": "stone mace",
+  "short_descr": "A Huge Stone Mace",
+  "description": "A large mace made completely of stone waits to be used",
+  "material": "stone",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 10, 13, 0],
+  "level": 38,
+  "weight": 23,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 38
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 38
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 38
+   }
+  ]
+ },
+ {
+  "vnum": 17026,
+  "name": "shield",
+  "short_descr": "Black Shield of Protection",
+  "description": "A black shield waits to protect it's owner",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "bless", "no_remove"],
+  "wear_flags": ["take", "shield"],
+  "value": [101, 67, 101, 63, 0],
+  "level": 42,
+  "weight": 41,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 42
+   }
+  ]
+ },
+ {
+  "vnum": 17027,
+  "name": "stone",
+  "short_descr": "A small black stone",
+  "description": "A very small black stone almost escapes your notice",
+  "material": "stone",
+  "item_type": "armor",
+  "extra_flags": ["dark", "invis", "magic", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 39,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -5,
+    "level": 39
+   },
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 39
+   },
+   {
+    "location": 14,
+    "modifier": -150,
+    "level": 39
+   },
+   {
+    "location": 5,
+    "modifier": -3,
+    "level": 39
+   },
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 39
+   }
+  ]
+ },
+ {
+  "vnum": 17028,
+  "name": "horn",
+  "short_descr": "Demon Horn",
+  "description": "A glowing demon horn waits to be wielded",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 4, 10, 2, 0],
+  "level": 40,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 17029,
+  "name": "translucent robe",
+  "short_descr": "Translucent Robe",
+  "description": "A semi-transparent robe lies on the floor",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "about"],
+  "value": [2, 2, 2, 4, 0],
+  "level": 13,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 13
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 13
+   }
+  ]
+ },
+ {
+  "vnum": 17030,
+  "name": "belt",
+  "short_descr": "Belt of pleasure",
+  "description": "A thin belt lies on the ground offering you much joy",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "waist"],
+  "value": [1, 2, 1, 1, 0],
+  "level": 11,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 11
+   }
+  ]
+ },
+ {
+  "vnum": 17031,
+  "name": "noble ring",
+  "short_descr": "Ring of nobility",
+  "description": "A small beautiful ring is ready to worn",
+  "material": "silver",
+  "item_type": "treasure",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 14,
+  "weight": 4,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 14
+   },
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 14
+   },
+   {
+    "location": 3,
+    "modifier": -2,
+    "level": 14
+   }
+  ]
+ },
+ {
+  "vnum": 17032,
+  "name": "gold teeth",
+  "short_descr": "Gold Teeth",
+  "description": "A couple golden teeth wait to be used",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "head"],
+  "value": [6, 4, 7, 4, 0],
+  "level": 16,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 16
+   },
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 17033,
+  "name": "broken bottle",
+  "short_descr": "A broken bottle",
+  "description": "A broken bottle lies on the ground",
+  "material": "glass",
+  "item_type": "weapon",
+  "extra_flags": ["dark"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 3, 3, 3, 0],
+  "level": 11,
+  "weight": 15,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 11
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 11
+   }
+  ]
+ },
+ {
+  "vnum": 17034,
+  "name": "dusty boots",
+  "short_descr": "A pair of dusty boots",
+  "description": "A pair of dusty boots lie forgotten on the ground",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["dark", "no_remove"],
+  "wear_flags": ["take", "feet"],
+  "value": [13, 23, 14, 15, 0],
+  "level": 33,
+  "weight": 12,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -3,
+    "level": 33
+   },
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 33
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 33
+   }
+  ]
+ },
+ {
+  "vnum": 17035,
+  "name": "gnome hat",
+  "short_descr": "A gnome hat",
+  "description": "A gnome hat rests here just waiting to be taken",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "head"],
+  "value": [22, 14, 22, 13, 0],
+  "level": 30,
+  "weight": 27,
+  "cost": 2300,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 17036,
+  "name": "boots of flying",
+  "short_descr": "Boots of flying",
+  "description": "A pair of boots hover just above the ground",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["invis", "magic", "no_remove"],
+  "wear_flags": ["take", "feet"],
+  "value": [17, 17, 17, 17, 0],
+  "level": 31,
+  "weight": 21,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 31
+   },
+   {
+    "location": 14,
+    "modifier": 200,
+    "level": 31
+   }
+  ]
+ },
+ {
+  "vnum": 17037,
+  "name": "bracer strength",
+  "short_descr": "Bracer of strength",
+  "description": "A very powerful looking bracer hums on the ground",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "waist"],
+  "value": [16, 13, 16, 8, 0],
+  "level": 30,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 17038,
+  "name": "slaver whip",
+  "short_descr": "Slaver's Whip",
+  "description": "A long dangerous looking whip waits to used against a slave",
+  "material": "leather",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 4, 7, 4, 0],
+  "level": 23,
+  "weight": 7,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 23
+   },
+   {
+    "location": 18,
+    "modifier": -4,
+    "level": 23
+   },
+   {
+    "location": 5,
+    "modifier": -2,
+    "level": 23
+   },
+   {
+    "location": 4,
+    "modifier": -4,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 17039,
+  "name": "manacles",
+  "short_descr": "A pair of manacles",
+  "description": "A pair of manacles waits to be worn",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["hum", "no_remove"],
+  "wear_flags": ["take", "hands"],
+  "value": [7, 6, 8, 4, 0],
+  "level": 20,
+  "weight": 19,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -25,
+    "level": 20
+   },
+   {
+    "location": 5,
+    "modifier": -3,
+    "level": 20
+   },
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 17040,
+  "name": "cloak",
+  "short_descr": "A mage cloak",
+  "description": "A long flowing cloak that glows lies here",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [7, 10, 7, 14, 0],
+  "level": 28,
+  "weight": 3,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 28
+   }
+  ]
+ },
+ {
+  "vnum": 17041,
+  "name": "jagged long sword",
+  "short_descr": "A jagged long sword",
+  "description": "A jagged long sword rests on the ground",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 5, 3, 0],
+  "level": 26,
+  "weight": 17,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 26
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "vnum": 17042,
+  "name": "ebony dagger",
+  "short_descr": "An ebony dagger",
+  "description": "An ebony dagger lies off to your side",
+  "material": "ebony",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 6, 5, 11, 0],
+  "level": 26,
+  "weight": 5,
+  "cost": 4900,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 26
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 26
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "vnum": 17043,
+  "name": "glowing sphere",
+  "short_descr": "A glowing sphere",
+  "description": "A glowing sphere lights up the room",
+  "material": "unknown",
+  "item_type": "light",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 3,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 3
+   }
+  ]
+ },
+ {
+  "vnum": 17044,
+  "name": "blue bracer",
+  "short_descr": "A midnight blue bracer",
+  "description": "A dark blue bracer lies on the ground",
+  "material": "bronze",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wrist"],
+  "value": [4, 3, 4, 2, 0],
+  "level": 16,
+  "weight": 17,
+  "cost": 1900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 17045,
+  "name": "ebony morning star",
+  "short_descr": "An ebony morning star",
+  "description": "An ebony morning star rests on the ground",
+  "material": "ebony",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 5, 6, 0],
+  "level": 17,
+  "weight": 18,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 17
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 17
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 17046,
+  "name": "drow chainmail",
+  "short_descr": "Black drow chainmail",
+  "description": "A black suit of chainmail lies ready to be taken",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "body"],
+  "value": [7, 6, 8, 4, 0],
+  "level": 16,
+  "weight": 33,
+  "cost": 120,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 4,
+    "level": 16
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 17047,
+  "name": "drow sword",
+  "short_descr": "A drow sword",
+  "description": "A dark sword lies on the ground",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 4, 1, 0],
+  "level": 10,
+  "weight": 17,
+  "cost": 1200,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 17048,
+  "name": "drow dagger",
+  "short_descr": "A drow dagger",
+  "description": "A dark dagger lies on the ground",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 3, 3, 11, 0],
+  "level": 11,
+  "weight": 6,
+  "cost": 1200,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 11
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 11
+   }
+  ]
+ },
+ {
+  "vnum": 17049,
+  "name": "drow mace",
+  "short_descr": "A drow mace",
+  "description": "A dark mace lies on the ground",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 3, 3, 7, 0],
+  "level": 11,
+  "weight": 14,
+  "cost": 1200,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 11
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 11
+   }
+  ]
+ },
+ {
+  "vnum": 17050,
+  "name": "duergar breastplate",
+  "short_descr": "Duergar breastplate",
+  "description": "A breastplate of duergar make lies ready",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "body"],
+  "value": [4, 3, 4, 2, 0],
+  "level": 12,
+  "weight": 31,
+  "cost": 1180,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 17051,
+  "name": "duergar helm",
+  "short_descr": "A duergar helm",
+  "description": "A helm of duergar make lies ready",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 6,
+  "weight": 25,
+  "cost": 420,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 6
+   }
+  ]
+ },
+ {
+  "vnum": 17052,
+  "name": "duergar shield",
+  "short_descr": "A duergar shield",
+  "description": "A shield of duergar designs lies ready",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "shield"],
+  "value": [2, 1, 2, 1, 0],
+  "level": 6,
+  "weight": 37,
+  "cost": 420,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 6
+   }
+  ]
+ },
+ {
+  "vnum": 17053,
+  "name": "duergar leggings",
+  "short_descr": "Duergar leggings",
+  "description": "A pair of leggings lie ready",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "legs"],
+  "value": [3, 2, 3, 1, 0],
+  "level": 12,
+  "weight": 26,
+  "cost": 1800,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 17054,
+  "name": "duergar bracer",
+  "short_descr": "A duergar bracer",
+  "description": "A bracer of duergar design lies ready",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [2, 1, 2, 1, 0],
+  "level": 11,
+  "weight": 16,
+  "cost": 1800,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 11
+   }
+  ]
+ },
+ {
+  "vnum": 17055,
+  "name": "brown mushroom",
+  "short_descr": "A brown mushroom",
+  "description": "A brown mushroom lies here looking tasty",
+  "material": "food",
+  "item_type": "food",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take"],
+  "value": [12, 12, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 17056,
+  "name": "large mushroom",
+  "short_descr": "A large mushroom",
+  "description": "A large mushroom lies on the ground",
+  "material": "food",
+  "item_type": "food",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take"],
+  "value": [25, 25, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 17057,
+  "name": "red moss",
+  "short_descr": "Red moss",
+  "description": "Some red moss lies on the ground",
+  "material": "food",
+  "item_type": "pill",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take"],
+  "value": [12, "cure critical", "cure critical", "giant strength", ""],
+  "level": 5,
+  "weight": 4,
+  "cost": 100
+ },
+ {
+  "vnum": 17058,
+  "name": "dirty root",
+  "short_descr": "A dirty root",
+  "description": "A root covered with dirt and grime lies here.",
+  "material": "food",
+  "item_type": "pill",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take"],
+  "value": [52, "armor", "cure disease", "cure poison", ""],
+  "level": 5,
+  "weight": 4,
+  "cost": 100
+ },
+ {
+  "vnum": 17059,
+  "name": "scroll reveal",
+  "short_descr": "Scroll of reveal",
+  "description": "A scroll lies on the ground",
+  "material": "flesh",
+  "item_type": "scroll",
+  "wear_flags": ["take"],
+  "value": [15, "faerie fog", "", "", ""],
+  "level": 5,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 17060,
+  "name": "hand shocking grasp",
+  "short_descr": "Hand of shocking grasp",
+  "description": "A hand lies on the ground",
+  "material": "wood",
+  "item_type": "wand",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, 4, 4, "identify", 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 100
+ },
+ {
+  "vnum": 17061,
+  "name": "potion detection",
+  "short_descr": "Potion of detection",
+  "description": "A potion of detection waits to be used",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [15, "detect invis", "detect magic", "detect poison", "detect evil"],
+  "level": 10,
+  "weight": 7,
+  "cost": 100
+ },
+ {
+  "vnum": 17062,
+  "name": "svirfneblin leggings",
+  "short_descr": "Svirfneblin leggings",
+  "description": "A pair of svirfneblin leggings lies on the ground waiting to be taken",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "legs"],
+  "value": [6, 4, 6, 3, 0],
+  "level": 17,
+  "weight": 29,
+  "cost": 110,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 17
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 17063,
+  "name": "necklace nobility",
+  "short_descr": "Necklace of nobility",
+  "description": "A beautiful necklace waits to be worn",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [2, 3, 2, 4, 32768],
+  "level": 16,
+  "weight": 3,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -4,
+    "level": 16
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 16
+   },
+   {
+    "location": 4,
+    "modifier": -1,
+    "level": 16
+   },
+   {
+    "location": 3,
+    "modifier": -1,
+    "level": 16
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 17064,
+  "name": "broadsword vision",
+  "short_descr": "A broadsword named 'Vision'",
+  "description": "A beautifully crafted broadsword lies on the ground",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 6, 1, 130],
+  "level": 17,
+  "weight": 17,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 17
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 17
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 17
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 17065,
+  "name": "thieve's patch",
+  "short_descr": "Thieve's patch",
+  "description": "A small patch lies on the ground",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["invis"],
+  "wear_flags": ["take", "wrist"],
+  "value": [2, 3, 2, 4, 0],
+  "level": 16,
+  "weight": 4,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 16
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 17066,
+  "name": "thieve's gloves",
+  "short_descr": "Thieve's gloves",
+  "description": "A pair of thin leather gloves rests on the ground",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hands"],
+  "value": [4, 6, 4, 4, 0],
+  "level": 18,
+  "weight": 10,
+  "cost": 1100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 18
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 18
+   }
+  ]
+ },
+ {
+  "vnum": 17067,
+  "name": "gold chain",
+  "short_descr": "A gold chain",
+  "description": "A gold chain glints in the light",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [6, 5, 7, 4, 0],
+  "level": 19,
+  "weight": 13,
+  "cost": 11,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 19
+   },
+   {
+    "location": 23,
+    "modifier": -1,
+    "level": 19
+   },
+   {
+    "location": 22,
+    "modifier": -2,
+    "level": 19
+   },
+   {
+    "location": 21,
+    "modifier": -2,
+    "level": 19
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 19
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 19
+   }
+  ]
+ },
+ {
+  "vnum": 17068,
+  "name": "lucky dice",
+  "short_descr": "Lucky dice",
+  "description": "A pair of dice glow softly",
+  "material": "bone",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 8,
+  "cost": 1110,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -1,
+    "level": 20
+   },
+   {
+    "location": 23,
+    "modifier": -2,
+    "level": 20
+   },
+   {
+    "location": 22,
+    "modifier": -1,
+    "level": 20
+   },
+   {
+    "location": 21,
+    "modifier": -1,
+    "level": 20
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 17069,
+  "name": "dark cloak",
+  "short_descr": "A dark cloak",
+  "description": "A very dark cloak lies in the shadows",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [5, 6, 5, 9, 0],
+  "level": 23,
+  "weight": 3,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 23
+   },
+   {
+    "location": 17,
+    "modifier": -4,
+    "level": 23
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 17070,
+  "name": "golden earring",
+  "short_descr": "Golden earring",
+  "description": "A small golden earring glints softly in the light",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [16, 12, 17, 10, 0],
+  "level": 25,
+  "weight": 27,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 25
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 17071,
+  "name": "jewelled dagger",
+  "short_descr": "A jewelled dagger",
+  "description": "A jewelled dagger looks as if it could cut through anything",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 4, 11, 11, 8],
+  "level": 47,
+  "weight": 6,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 47
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 47
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 47
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 47
+   }
+  ]
+ },
+ {
+  "vnum": 17072,
+  "name": "hand",
+  "short_descr": "A hand grasping an orb",
+  "description": "A hand grasping an orb lies on the ground",
+  "material": "unknown",
+  "item_type": "light",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 15,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 15
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "vnum": 17073,
+  "name": "robe",
+  "short_descr": "A long flowing robe",
+  "description": "A beautiful robe lies pooled on the ground",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "about"],
+  "value": [22, 39, 24, 26, 0],
+  "level": 40,
+  "weight": 14,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 17074,
+  "name": "blade of poison",
+  "short_descr": "A blade of poison",
+  "description": "A dark blade rests here humming quietly",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 4, 5, 11, 128],
+  "level": 20,
+  "weight": 6,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 17075,
+  "name": "assassin's sleeves",
+  "short_descr": "Assassin's sleeves",
+  "description": "A pair of black sleeves rests here",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "magic"],
+  "wear_flags": ["take", "arms"],
+  "value": [6, 8, 6, 11, 0],
+  "level": 22,
+  "weight": 7,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 17076,
+  "name": "skull tattoo",
+  "short_descr": "Skull tattoo",
+  "description": "A weird glimmer lies on the ground, shaped like a skull",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [6, 10, 8, 4, 0],
+  "level": 23,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 23
+   },
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 17077,
+  "name": "choke wire",
+  "short_descr": "A choke wire",
+  "description": "A thin wire lies on the ground humming",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 5, 8, 0],
+  "level": 25,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 17078,
+  "name": "assassin's mask",
+  "short_descr": "An assassin's mask",
+  "description": "A mask keep changing on the ground",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "magic"],
+  "wear_flags": ["take", "head"],
+  "value": [9, 12, 9, 17, 0],
+  "level": 27,
+  "weight": 7,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 27
+   },
+   {
+    "location": 5,
+    "modifier": -1,
+    "level": 27
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 27
+   }
+  ]
+ },
+ {
+  "vnum": 17079,
+  "name": "flaming dagger tattoo",
+  "short_descr": "Flaming dagger tattoo",
+  "description": "A weird glimmer lies on the ground, shaped like a dagger",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [12, 12, 12, 12, 0],
+  "level": 29,
+  "weight": 15,
+  "cost": 10,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 17080,
+  "name": "wyvern tattoo",
+  "short_descr": "Wyvern tattoo",
+  "description": "A weird glimmer lies on the ground, shaped like a wyvern",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [14, 14, 14, 14, 0],
+  "level": 31,
+  "weight": 15,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 31
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 31
+   }
+  ]
+ },
+ {
+  "vnum": 17081,
+  "name": "dragon tattoo",
+  "short_descr": "Dragon tattoo",
+  "description": "A weird glimmer lies on the ground, shaped like a dragon",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [32, 32, 32, 32, 0],
+  "level": 46,
+  "weight": 15,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 46
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "vnum": 17082,
+  "name": "diamond helm",
+  "short_descr": "A diamond helm",
+  "description": "A helm sparkles and glints in the light",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [36, 54, 45, 40, 0],
+  "level": 47,
+  "weight": 16,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 47
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 47
+   }
+  ]
+ },
+ {
+  "vnum": 17083,
+  "name": "keeper's shield",
+  "short_descr": "The keeper's shield",
+  "description": "A large shield that looks as if it were made of stone lies here",
+  "material": "stone",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "shield"],
+  "value": [161, 92, 138, 69, 0],
+  "level": 49,
+  "weight": 39,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 23,
+    "modifier": -2,
+    "level": 49
+   },
+   {
+    "location": 21,
+    "modifier": -2,
+    "level": 49
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 49
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 49
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 49
+   }
+  ]
+ },
+ {
+  "vnum": 17084,
+  "name": "clan ring",
+  "short_descr": "A demon clan signet ring",
+  "description": "A red and black ring glows and hums softly on the ground",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum", "evil", "magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 17,
+  "weight": 5,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 17
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 17
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 17085,
+  "name": "demon bracer",
+  "short_descr": "Demon bracer",
+  "description": "A black and red bracer lies on the ground",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [8, 5, 8, 5, 0],
+  "level": 21,
+  "weight": 17,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 17086,
+  "name": "demon blade",
+  "short_descr": "A demon blade",
+  "description": "A black blade hums on the ground",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 6, 3, 0],
+  "level": 23,
+  "weight": 6,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 23
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 23
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 17087,
+  "name": "gem gate",
+  "short_descr": "Gem of gate",
+  "description": "A large black gem lies on the ground",
+  "material": "wood",
+  "item_type": "wand",
+  "extra_flags": ["hum", "evil", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [35, 5, 5, "bless", 0],
+  "level": 25,
+  "weight": 6,
+  "cost": 100
+ },
+ {
+  "vnum": 17088,
+  "name": "demon plate",
+  "short_descr": "Demon Plate",
+  "description": "A black suite of plate mail rests on the ground",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [30, 20, 30, 19, 0],
+  "level": 30,
+  "weight": 34,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 17089,
+  "name": "demon fire",
+  "short_descr": "Demon fire",
+  "description": "A weird flame burns here",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "magic"],
+  "wear_flags": ["take", "shield"],
+  "value": [46, 46, 46, 92, 0],
+  "level": 37,
+  "weight": 7,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 37
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 37
+   }
+  ]
+ },
+ {
+  "vnum": 17090,
+  "name": "fire gem",
+  "short_descr": "A fire gem",
+  "description": "A large red gem seems to be on fire",
+  "material": "magic",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [35, 5, 5, "fireball", 0],
+  "level": 30,
+  "weight": 1,
+  "cost": 1000
+ },
+ {
+  "vnum": 17091,
+  "name": "stealth",
+  "short_descr": "Statue of the a God",
+  "description": "A statue of a god stands off to the side",
+  "material": "wood",
+  "item_type": "container",
+  "value": [1000, 4, 0, 0, 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 17092,
+  "name": "brains",
+  "short_descr": "brains of the god",
+  "description": "A foul greyish mush sits here",
+  "material": "unknown",
+  "item_type": "money",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 1000
+ },
+ {
+  "vnum": 17093,
+  "name": "gold pile merchants",
+  "short_descr": "merchant's gold",
+  "description": "Merchant's gold sits here in a pile",
+  "material": "gold",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 10,
+  "cost": 10000
+ },
+ {
+  "vnum": 17094,
+  "name": "gold pile",
+  "short_descr": "not so rich merchant gold",
+  "description": "A small pile of gold",
+  "material": "gold",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [50000, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 10,
+  "cost": 1000
+ }
+]

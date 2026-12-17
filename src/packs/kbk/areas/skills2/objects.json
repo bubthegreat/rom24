@@ -1,0 +1,1418 @@
+[
+ {
+  "vnum": 200,
+  "name": "elixir abominations",
+  "short_descr": "the elixir of abominations",
+  "description": "A bubbling elixir of thick, black fluid lies here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["dark", "evil", "magic", "anti_good", "no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take"],
+  "value": [0, "", "", "", ""],
+  "level": 50,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 201,
+  "name": "elixir abominations",
+  "short_descr": "the elixir of abominations",
+  "description": "A bubbling elixir of thick, black fluid lies here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["dark", "evil", "magic", "anti_good", "no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take"],
+  "value": [0, "", "", "", ""],
+  "level": 50,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 202,
+  "name": "pill recall",
+  "short_descr": "a pill of recall",
+  "description": "A pill of recall from the Quest Store lies here.",
+  "material": "liquid",
+  "item_type": "pill",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [100, "word of recall", "", "", ""],
+  "level": 55,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 203,
+  "name": "pill serum",
+  "short_descr": "a pill filled with serum",
+  "description": "A pill of serum from the Quest Store lies here.",
+  "material": "glass",
+  "item_type": "pill",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [150, "cure poison", "cure poison", "cure poison", "cure poison"],
+  "level": 55,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 204,
+  "name": "purifying pill",
+  "short_descr": "a purifying pill",
+  "description": "A purifying pill from the Quest Store lies here.",
+  "material": "glass",
+  "item_type": "pill",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [150, "cure disease", "cure disease", "cure disease", "cure disease"],
+  "level": 55,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 205,
+  "name": "pill holy water",
+  "short_descr": "a hollow pill filled with holy water",
+  "description": "A hollow pill filled with holy water lies here.",
+  "material": "glass",
+  "item_type": "pill",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [150, "remove curse", "remove curse", "remove curse", "remove curse"],
+  "level": 55,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 27,
+    "modifier": 10,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 206,
+  "name": "pill teleportation",
+  "short_descr": "a pill of teleportation",
+  "description": "A pill of teleportation from the Quest Store lies here.",
+  "material": "glass",
+  "item_type": "pill",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [150, "teleport", "", "", ""],
+  "level": 55,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 207,
+  "name": "pill flying",
+  "short_descr": "a pill of flying",
+  "description": "A pill of flying from the Quest Store lies here.",
+  "material": "glass",
+  "item_type": "pill",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [150, "fly", "", "", ""],
+  "level": 55,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 208,
+  "name": "pill pass door",
+  "short_descr": "a pill of pass door",
+  "description": "A pill of pass door from the Quest Store lies here.",
+  "material": "glass",
+  "item_type": "pill",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [150, "pass door", "", "", ""],
+  "level": 55,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_channeler_helm",
+     "remove": "remove_prog_quest_reward_channeler_helm"
+    }
+   }
+  },
+  "vnum": 209,
+  "name": "bejewelled crest thought",
+  "short_descr": "a bejewelled crest named 'Thought'",
+  "description": "A bejewelled crest lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [77, 58, 83, 49, 0],
+  "level": 55,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 200,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 3,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -50,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_channeler_robe",
+     "remove": "remove_prog_quest_reward_channeler_robe"
+    }
+   }
+  },
+  "vnum": 210,
+  "name": "robe ethereal fiber knowledge",
+  "short_descr": "a robe of ethereal fiber named 'Knowledge'",
+  "description": "A robe of ethereal fiber lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "about"],
+  "value": [40, 52, 40, 74, 0],
+  "level": 55,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 75,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -50,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "invoke": "invoke_prog_quest_reward_channeler_ankh"
+    }
+   }
+  },
+  "vnum": 211,
+  "name": "ankh pulsing discovery",
+  "short_descr": "a pulsing ankh of magic named 'Discovery'",
+  "description": "A pulsing ankh of magic lies here.",
+  "material": "mithril",
+  "item_type": "armor",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -15,
+    "level": 55
+   },
+   {
+    "location": 3,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -50,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_channeler_neck",
+     "remove": "remove_prog_quest_reward_channeler_neck"
+    }
+   }
+  },
+  "vnum": 212,
+  "name": "malachite beads necklace intuition",
+  "short_descr": "a necklace of malachite beads named 'Intuition'",
+  "description": "A necklace of malachite beads lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [37, 65, 41, 44, 0],
+  "level": 55,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -50,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["necromancer"]
+   }
+  },
+  "vnum": 213,
+  "name": "forest-green emerald",
+  "short_descr": "a forest-green emerald phylactery",
+  "description": "A forest-green emerald phylactery lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_thief_boots",
+     "remove": "remove_prog_quest_reward_thief_boots"
+    }
+   }
+  },
+  "vnum": 214,
+  "name": "black charred boots dusk",
+  "short_descr": "a pair of black charred boots named 'Dusk'",
+  "description": "A pair of black charred boots lie here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [35, 46, 35, 65, 0],
+  "level": 55,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 55
+   },
+   {
+    "location": 29,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 14,
+    "modifier": 400,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 5,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_thief_robe",
+     "remove": "remove_prog_quest_reward_thief_robe",
+     "pulse": "pulse_prog_quest_reward_thief_robe"
+    }
+   }
+  },
+  "vnum": 215,
+  "name": "shroud occult robe",
+  "short_descr": "a pitch-black shroud named 'The Occult'",
+  "description": "A pitch-black cloak lies here, veiling what is underneath from view.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [43, 43, 43, 86, 0],
+  "level": 55,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 29,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -70,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -8,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 216,
+  "name": "black skewer shadowfall knife",
+  "short_descr": "a pulsing, black skewer named 'Shadowfall'",
+  "description": "A pulsing, black knife lies here in a black aura.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 8, 49, 128],
+  "level": 55,
+  "weight": 1,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 30,
+    "modifier": 10,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_thief_belt",
+     "remove": "remove_prog_quest_reward_thief_belt"
+    }
+   }
+  },
+  "vnum": 217,
+  "name": "sash black pouches gambit",
+  "short_descr": "a black sash laden with pouches named 'Gambit'",
+  "description": "A black sash lies here, pulsing with an ethereal light.",
+  "material": "cloth",
+  "item_type": "container",
+  "extra_flags": ["dark", "no_drop", "bless", "burn_proof"],
+  "wear_flags": ["take", "waist"],
+  "value": [200, 0, 0, 500, 0],
+  "level": 55,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -50,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -3,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 218,
+  "name": "thief explosive skeleton",
+  "short_descr": "thief explosive short descript",
+  "description": "Thief explosive long descript",
+  "material": "nitroglycerin",
+  "item_type": "trash",
+  "extra_flags": ["melt_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 240,
+  "name": "robes robe ",
+  "short_descr": "a wrinkled silk robe covered with arcane runes",
+  "description": "A wrinkled silk robe covered with glowing runes lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [57, 75, 57, 106, 0],
+  "level": 56,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 29,
+    "modifier": 5,
+    "level": 56
+   },
+   {
+    "location": 12,
+    "modifier": 1000,
+    "level": 56
+   },
+   {
+    "location": 20,
+    "modifier": -100,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 241,
+  "name": "sandals sandal sand ",
+  "short_descr": "a comfortable pair of leather sandals",
+  "description": "A comfortable looking pair of leather sandals lies here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [39, 67, 42, 44, 0],
+  "level": 56,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 1000,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 242,
+  "name": "crown pixies",
+  "short_descr": "a crown made from the lost jewels of the pixie kingdom",
+  "description": "A stunningly bright crown made of platinum lies here, return it to Kooble at once.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["glow", "burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [77, 61, 77, 38, 0],
+  "level": 56,
+  "weight": 25,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 25,
+    "level": 56
+   },
+   {
+    "location": 13,
+    "modifier": 500,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -100,
+    "level": 56
+   },
+   {
+    "location": 20,
+    "modifier": -100,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 243,
+  "name": "jar souls",
+  "short_descr": "a small jar filled with countless swirling souls",
+  "description": "Desc A small jar floats here, glowing brilliantly with tiny motes of light inside.",
+  "material": "glass",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 56,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -500,
+    "level": 56
+   },
+   {
+    "location": 24,
+    "modifier": -100,
+    "level": 56
+   },
+   {
+    "location": 20,
+    "modifier": -50,
+    "level": 56
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 244,
+  "name": "ring turquoise",
+  "short_descr": "a turquoise ring set with a tiny beating heart",
+  "description": "A tiny green ring lies here which contains a beating heart",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 28,
+    "modifier": -50,
+    "level": 0
+   },
+   {
+    "location": 29,
+    "modifier": 4,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 245,
+  "name": "wings transparent",
+  "short_descr": "a transparent set of pink glittering faerie wings",
+  "description": "A bitchin' set of wings floats here, daring you to make fun of them.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "strap"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 85,
+    "level": 0
+   },
+   {
+    "location": 17,
+    "modifier": -900,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_healer_ring",
+     "remove": "remove_prog_quest_reward_healer_ring"
+    }
+   }
+  },
+  "vnum": 246,
+  "name": "gem band faith",
+  "short_descr": "a glinting, gem-encrusted band named 'Faith'",
+  "description": "A glinting ring lies here, glowing softly with a holy aura.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [48, 36, 52, 31, 0],
+  "level": 55,
+  "weight": 5,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 75,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 55
+   },
+   {
+    "location": 28,
+    "modifier": -5,
+    "level": 55
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_healer_sleeves",
+     "remove": "remove_prog_quest_reward_healer_sleeves"
+    }
+   }
+  },
+  "vnum": 247,
+  "name": "ethereal cloth armguards silver perseverance",
+  "short_descr": "a pair of ethereal cloth armguards laced with silver named 'Perseverance'",
+  "description": "A pair of ethereal cloth armguards lie here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["hum", "bless"],
+  "wear_flags": ["take", "arms"],
+  "value": [40, 52, 40, 74, 0],
+  "level": 55,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 28,
+    "modifier": -2,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 150,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 5,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_healer_bracelet",
+     "remove": "remove_prog_quest_reward_healer_bracelet"
+    }
+   }
+  },
+  "vnum": 248,
+  "name": "bracelet aquamarine worship",
+  "short_descr": "a bracelet carved from solid aquamarine named 'Worship'",
+  "description": "An aquamarine rock carved into a bracelet lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wrist"],
+  "value": [37, 55, 46, 41, 0],
+  "level": 55,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 80,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 55
+   },
+   {
+    "location": 28,
+    "modifier": -3,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "invoke": "invoke_prog_quest_reward_healer_statue"
+    }
+   }
+  },
+  "vnum": 249,
+  "name": "statue statuette goddess sacrifice",
+  "short_descr": "a statuette of a goddess named 'Sacrifice'",
+  "description": "A statuette of a beautiful goddess lies here.",
+  "material": "stone",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 28,
+    "modifier": 30,
+    "level": 55
+   },
+   {
+    "location": 30,
+    "modifier": 60,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_elementalist_belt",
+     "remove": "remove_prog_quest_reward_elementalist_belt"
+    }
+   }
+  },
+  "vnum": 250,
+  "name": "cord sparking lightning rumble thunder",
+  "short_descr": "a sparking cord of lightning named 'Rumble of Thunder'",
+  "description": "A cord of sparking lightning bolts lies here.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "waist"],
+  "value": [32, 32, 32, 65, 0],
+  "level": 55,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 30,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -7,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 55
+   },
+   {
+    "location": 3,
+    "modifier": 6,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 6,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 60,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_elementalist_helm",
+     "remove": "remove_prog_quest_reward_elementalist_helm"
+    }
+   }
+  },
+  "vnum": 251,
+  "name": "crystalline halo frozen flame cast frost",
+  "short_descr": "a crystalline halo of frozen flame named 'Cast In Frost'",
+  "description": "Frozen blue flames appear to form a crystalline halo here.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "head"],
+  "value": [43, 43, 43, 86, 0],
+  "level": 55,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 30,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 55
+   },
+   {
+    "location": 28,
+    "modifier": -2,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "wear": "wear_prog_quest_reward_elementalist_neck",
+     "remove": "remove_prog_quest_reward_elementalist_neck"
+    }
+   }
+  },
+  "vnum": 252,
+  "name": "cloak flowing water turning tides",
+  "short_descr": "a translucent cloak of flowing water named 'Turning of Tides'",
+  "description": "Flowing water forms a translucent cloak here.",
+  "material": "liquid",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "neck"],
+  "value": [18, 27, 18, 46, 0],
+  "level": 55,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 30,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 55
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 1,
+    "modifier": 6,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 253,
+  "name": "pulsing flame cleansing fire",
+  "short_descr": "a bright, pulsing flame named 'Cleansing Fire'",
+  "description": "A bright, pulsing flame lies here.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 1,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 30,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 254,
+  "name": "brilliant golden chestplate virtue",
+  "short_descr": "a brilliant golden chestplate named 'Virtue'",
+  "description": "A brilliant golden chestplate lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "body"],
+  "value": [106, 80, 115, 68, 0],
+  "level": 55,
+  "weight": 34,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 28,
+    "modifier": -4,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 55
+   },
+   {
+    "location": 1,
+    "modifier": 5,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 255,
+  "name": "glimmering plate gauntlets heroism",
+  "short_descr": "a pair of glimmering plate gauntlets named 'Heroism'",
+  "description": "A pair of glimmering plate gauntlets lie here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "hands"],
+  "value": [67, 51, 73, 43, 0],
+  "level": 55,
+  "weight": 20,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 29,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 256,
+  "name": "gleaming silver plate helm divinity",
+  "short_descr": "a gleaming silver plate helm named 'Divinity'",
+  "description": "A gleaming silver plate helm lies here.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "head"],
+  "value": [74, 55, 74, 46, 0],
+  "level": 55,
+  "weight": 26,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 45,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -3,
+    "level": 55
+   },
+   {
+    "location": 30,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 4,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 257,
+  "name": "titanium shield image god wrath",
+  "short_descr": "a titanium shield engraved with the image of a god named 'Wrath'",
+  "description": "A titanium shield engraved with the image of a god lies here.",
+  "material": "titanium",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "shield"],
+  "value": [203, 152, 203, 130, 0],
+  "level": 55,
+  "weight": 45,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 55
+   },
+   {
+    "location": 29,
+    "modifier": 1,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "invoke": "invoke_prog_charm_ivory_knowledge"
+    }
+   }
+  },
+  "vnum": 258,
+  "name": "ivory charm knowledge",
+  "short_descr": "an ivory charm of knowledge",
+  "description": "A tiny disc of dull ivory with a strange rune carved into it lies on the ground.",
+  "material": "unknown",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "invoke": "invoke_prog_charm_earthen_vitality"
+    }
+   }
+  },
+  "vnum": 259,
+  "name": "earthen charm vitality",
+  "short_descr": "an earthen charm of vitality",
+  "description": "A tiny clump of clay lies here, a strange rune pressed into it's surface.",
+  "material": "ceramic",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "invoke": "invoke_prog_charm_dragonbone_strength"
+    }
+   }
+  },
+  "vnum": 260,
+  "name": "dragonbone charm strength",
+  "short_descr": "a dragonbone charm of strength",
+  "description": "A tiny fragment of dragonbone lies here with a simple rune etched into it.",
+  "material": "dragonscale",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0
+ }
+]

@@ -1,0 +1,1242 @@
+[
+ {
+  "vnum": 4600,
+  "name": "key black",
+  "short_descr": "a small black skeleton key",
+  "description": "An ordinary skeleton key lies here.",
+  "material": "wood",
+  "item_type": "key",
+  "extra_flags": ["evil", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 15,
+  "weight": 6,
+  "cost": 100
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 4601,
+  "name": "frostbrand sword",
+  "short_descr": "a Frostbrand sword",
+  "description": "An ice-cold broad sword lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "no_drop", "bless", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 6, 30, 0],
+  "level": 35,
+  "weight": 16,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 4602,
+  "name": "symbol unholy lloth",
+  "short_descr": "an unholy symbol of Lloth",
+  "description": "A forboding symbol of evil lies here.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "bless", "anti_good", "anti_neutral", "no_locate"],
+  "wear_flags": ["take", "neck"],
+  "value": [24, 37, 31, 28, 0],
+  "level": 45,
+  "weight": 8,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 4603,
+  "name": "",
+  "short_descr": "humanoid",
+  "description": "A decaying corpse lies here, feeding the worms and rats.",
+  "material": "flesh",
+  "item_type": "container",
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 4604,
+  "name": "darkened boots",
+  "short_descr": "a pair of darkened boots",
+  "description": "A pair of darkened boots lies here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "anti_good", "no_locate"],
+  "wear_flags": ["take", "feet"],
+  "value": [47, 36, 51, 25, 0],
+  "level": 49,
+  "weight": 23,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 49
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 49
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 49
+   },
+   {
+    "location": 17,
+    "modifier": -4,
+    "level": 49
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 49
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 49
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 4605,
+  "name": "darkened helm helmet",
+  "short_descr": "a darkened helmet",
+  "description": "A darkened helmet lies here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "bless", "anti_good", "no_locate"],
+  "wear_flags": ["take", "head"],
+  "value": [54, 41, 59, 29, 0],
+  "level": 49,
+  "weight": 26,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 49
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 49
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 49
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 49
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 49
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 49
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 4606,
+  "name": "darkened leggings",
+  "short_descr": "a pair of darkened leggings",
+  "description": "A pair of darkened leggings is lying here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "bless", "anti_good", "no_locate"],
+  "wear_flags": ["take", "legs"],
+  "value": [47, 36, 51, 25, 0],
+  "level": 49,
+  "weight": 28,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 49
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 49
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 49
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 49
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 49
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "darkened leggings",
+    "description": "Upon closer examination of these leggings, you realize they are of\nextraordinary craftsmanship, and are very light for their huge size.\nOnly a great warrior may wear them with little fear of death.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 4607,
+  "name": "arkham signet ring",
+  "short_descr": "the Arkham signet ring",
+  "description": "A small, iron ring lies here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "bless", "anti_good", "no_locate"],
+  "wear_flags": ["take", "finger"],
+  "value": [33, 26, 36, 18, 0],
+  "level": 49,
+  "weight": 4,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 49
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 49
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 49
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 49
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 49
+   }
+  ]
+ },
+ {
+  "vnum": 4608,
+  "name": "darkened shield",
+  "short_descr": "a darkened shield",
+  "description": "A darkened shield is propped up against the wall here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "no_drop", "anti_good", "no_remove"],
+  "wear_flags": ["take", "shield"],
+  "value": [33, 25, 36, 18, 0],
+  "level": 25,
+  "weight": 39,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 25
+   },
+   {
+    "location": 5,
+    "modifier": -2,
+    "level": 25
+   },
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": -6,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 4609,
+  "name": "guardian sword",
+  "short_descr": "a guardian sword",
+  "description": "A guardian sword lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "bless", "anti_good", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 6, 3, 8],
+  "level": 55,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 4610,
+  "name": "potion healing",
+  "short_descr": "a potion of healing",
+  "description": "A crystal-clear potion lies here... it looks refreshing.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take"],
+  "value": [30, "acid blast", "blindness", "plague", ""],
+  "level": 5,
+  "weight": 7,
+  "cost": 15000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 4611,
+  "name": "staff wrath",
+  "short_descr": "a staff of wrath",
+  "description": "A long, golden staff is here",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, 5, 5, "colour spray", 0],
+  "level": 5,
+  "weight": 6,
+  "cost": 2000
+ },
+ {
+  "vnum": 4612,
+  "name": "cloak death",
+  "short_descr": "the Cloak of Death",
+  "description": "A pile of blackened cloth is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "no_remove", "no_locate"],
+  "wear_flags": ["take", "about"],
+  "value": [26, 35, 26, 49, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 45
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 250,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": -250,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": -3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 4613,
+  "name": "scroll yellow parchment",
+  "short_descr": "an ancient yellow parchment",
+  "description": "A yellow from age, almost decayed parchment lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["evil", "no_drop", "no_remove", "rot_death", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, "acid blast", "", "", ""],
+  "level": 50,
+  "weight": 3,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 4614,
+  "name": "copper ring fortitide",
+  "short_descr": "a ring of fortitude",
+  "description": "A small copper ring lays here, shining with a dull gleam.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "invis", "magic", "no_drop", "bless", "no_remove", "no_locate"],
+  "wear_flags": ["take", "finger"],
+  "value": [48, 36, 48, 32, 0],
+  "level": 60,
+  "weight": 4,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 60
+   },
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 6,
+    "modifier": -1,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 60
+   },
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 60
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "copper ring",
+    "description": "An inscription is engraved inside the ring, stating 'accursed be the\none not worthy of the true powers you behold'...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4615,
+  "name": "",
+  "short_descr": "a corpse of an elfin wizard",
+  "description": "A freshly killed corpse lies here, waiting to be buried.",
+  "material": "flesh",
+  "item_type": "container",
+  "extra_flags": ["maledicted"],
+  "value": [0, 0, 0, 10, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4616,
+  "name": "flail pestilance",
+  "short_descr": "the flail of Pestilance",
+  "description": "A worm-infested ball and chain lie here.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "anti_good", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 6, 7, 35, 144],
+  "level": 40,
+  "weight": 20,
+  "cost": 16000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -25,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 9,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 4617,
+  "name": "poncho",
+  "short_descr": "a rat-eaten poncho",
+  "description": "A pile of filthy rags lies here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["no_drop", "no_remove"],
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 26,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 1
+   },
+   {
+    "location": 5,
+    "modifier": -5,
+    "level": 1
+   },
+   {
+    "location": 13,
+    "modifier": -20,
+    "level": 1
+   },
+   {
+    "location": 17,
+    "modifier": 20,
+    "level": 1
+   },
+   {
+    "location": 19,
+    "modifier": -6,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 4618,
+  "name": "",
+  "short_descr": "a half-eaten corpse",
+  "description": "A horribly mutilated, yet still fairly fresh corpse lies here.",
+  "material": "flesh",
+  "item_type": "container",
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 4619,
+  "name": "emerald potion",
+  "short_descr": "an emerald potion",
+  "description": "An emerald colored potion is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow", "no_drop", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [47, "armor", "curse", "stone skin", ""],
+  "level": 5,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 4620,
+  "name": "",
+  "short_descr": "a peaceful corpse",
+  "description": "This corpse appears to have been left alone by the ravaging undead here.",
+  "material": "flesh",
+  "item_type": "container",
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4621,
+  "name": "ulrician belt",
+  "short_descr": "an ulrician belt",
+  "description": "A amber-tainted belt lies coiled up here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "no_locate"],
+  "wear_flags": ["take", "waist"],
+  "value": [27, 20, 29, 14, 0],
+  "level": 40,
+  "weight": 13,
+  "cost": 19230,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4622,
+  "name": "shadow dagger litrahth",
+  "short_descr": "the Shadow Dagger",
+  "description": "A black, glinting blade lies here waiting to be picked up.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 6, 11, 128],
+  "level": 52,
+  "weight": 6,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shadow dagger",
+    "description": "Wear the dagger and speak the magic words, 'Litrahth Ezandor' to open\nthe portal to the spirit realms...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4623,
+  "name": "shadow dagger",
+  "short_descr": "the Shadow Dagger",
+  "description": "A black, glinting blade lies here waiting to be picked up.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 1, 1, 11, 0],
+  "level": 52,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -8,
+    "level": 52
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 52
+   },
+   {
+    "location": 14,
+    "modifier": -200,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": -100,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shadow dagger",
+    "description": "Wear the dagger and speak the magic words, 'Litrahth Ezandor' to open\nthe portal to the spirit realms...\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 4624,
+  "name": "claw dracolich",
+  "short_descr": "the Claw of great Dracolich",
+  "description": "A claw of great ancient Dracolich is here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "no_drop", "bless", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 8, 29, 4],
+  "level": 60,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": -2,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": -50,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 4625,
+  "name": "coffin",
+  "short_descr": "a coffin",
+  "description": "A plain, wooden coffin is here.",
+  "material": "wood",
+  "item_type": "container",
+  "value": [1000, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 4626,
+  "name": "sceptre chaos",
+  "short_descr": "the flaming sceptre of Chaos",
+  "description": "A flaming rod of steel lies here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "no_drop", "no_locate", "anti_neutral_ethos"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 6, 52, 0],
+  "level": 40,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 4627,
+  "name": "libram gainful conjuration",
+  "short_descr": "the Libram of Gainful Conjuration",
+  "description": "A large spellbook lies here waiting to be read.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "hum", "dark", "evil", "rot_death", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, "blindness", "burning hands", "chill touch", ""],
+  "level": 50,
+  "weight": 3,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 4628,
+  "name": "potion protection divine",
+  "short_descr": "a potion of divine protection",
+  "description": "A gleamy, white potion is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [30, "harm", "shield", "poison", "chill touch"],
+  "level": 50,
+  "weight": 7,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4629,
+  "name": "cloak wizardry",
+  "short_descr": "the cloak of wizardry",
+  "description": "A mystical, maroon cloak lies here in a pile.",
+  "material": "flesh",
+  "item_type": "container",
+  "extra_flags": ["glow", "hum", "dark", "evil", "invis", "no_locate"],
+  "wear_flags": ["take", "about"],
+  "value": [750, 0, 0, 500, 10],
+  "level": 50,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4630,
+  "name": "scroll overkill",
+  "short_descr": "a scroll of ultimate overkill",
+  "description": "A scroll with the title 'Ultimate Overkill' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take"],
+  "value": [50, "lightning breath", "acid blast", "harm", ""],
+  "level": 38,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4631,
+  "name": "scroll truimph",
+  "short_descr": "a scroll of truimph",
+  "description": "A scroll with the title 'Truimph' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [43, "giant strength", "cure serious", "bless", ""],
+  "level": 34,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4632,
+  "name": "scroll feasting",
+  "short_descr": "a scroll of feasting",
+  "description": "A scroll with the title 'Feasting' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [35, "infravision", "armor", "colour spray", ""],
+  "level": 20,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4633,
+  "name": "scroll redecoration",
+  "short_descr": "a scroll of room-redecoration",
+  "description": "A scroll with the title 'Room-redecoration' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [38, "cause serious", "energy drain", "demonfire", ""],
+  "level": 45,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4634,
+  "name": "scroll protection",
+  "short_descr": "a scroll of protection",
+  "description": "A scroll with the title 'Protection' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [50, "armor", "stone skin", "pass door", ""],
+  "level": 40,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4635,
+  "name": "scroll invulnerability",
+  "short_descr": "a scroll of invulnerability",
+  "description": "A scroll with the title 'Invulnerability' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [34, "armor", "teleport", "", ""],
+  "level": 12,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4636,
+  "name": "scroll wolverine",
+  "short_descr": "a scroll of the Wolverine",
+  "description": "A scroll with the title 'Wolverine' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [38, "frenzy", "shield", "", ""],
+  "level": 20,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4637,
+  "name": "scroll lifebane",
+  "short_descr": "a scroll of lifebane",
+  "description": "A scroll with the title 'Lifebane' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [40, "energy drain", "energy drain", "", ""],
+  "level": 33,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4638,
+  "name": "scroll destruction",
+  "short_descr": "a scroll of destruction",
+  "description": "A scroll with the title 'Destruction' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [42, "fireball", "demonfire", "", ""],
+  "level": 29,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4639,
+  "name": "scroll chaos",
+  "short_descr": "a scroll of chaos",
+  "description": "A scroll with the title 'Chaos' lies here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [50, "teleport", "teleport", "sleep", "curse"],
+  "level": 10,
+  "weight": 3,
+  "cost": 1500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4640,
+  "name": "potion healing bvumpertan",
+  "short_descr": "a potion of healing",
+  "description": "A crystal-clear potion lies here... it looks refreshing.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [35, "change sex", "acid blast", "plague", ""],
+  "level": 5,
+  "weight": 7,
+  "cost": 15000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 4641,
+  "name": "potion life",
+  "short_descr": "a potion of life",
+  "description": "A reddish-brown potion lies here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [27, "cause critical", "cause light", "cure serious", ""],
+  "level": 5,
+  "weight": 7,
+  "cost": 1000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 4642,
+  "name": "darkened platemail plate",
+  "short_descr": "a darkened platemail",
+  "description": "A darkened platemail lies here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [74, 57, 81, 40, 0],
+  "level": 49,
+  "weight": 33,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 49
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 49
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 49
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 49
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 49
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 4643,
+  "name": "ivory statue maria",
+  "short_descr": "an ivory statue",
+  "description": "An exquisite statue of a breathtaking woman stands here.",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["hum"],
+  "wear_flags": ["no_sac"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "statue",
+    "description": "The skill involved in creating such a magnificent statue is beyond the hands of mortals,\nonly a divine touch could craft such flawless beauty. As you gaze at this awe-inspiring\npiece, the features upon the soft and delicate face of the female seem to twist into\nthat of a festering zombie..eyes full of pain and despair. Thrust up from her body is a\nslender arm with delicate fingers gripping a dagger ending in an always sharp point.\n"
+   }
+  ]
+ }
+]

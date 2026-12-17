@@ -1,48 +1,75 @@
-import random
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import (
+    api,
+    game_utils,
+    handler_ch,
+    handler_game,
+    handler_room,
+    hooks,
+    instance,
+    merc,
+    object_creator,
+    shop_utils,
+)
+from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, RoomFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_room
-from rom24 import interp
-from rom24 import api
-from rom24 import object_creator
-from rom24 import shop_utils
-from rom24 import state_checks
-from rom24 import instance
 
-
-def do_buy(ctx):
+def do_buy(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_buy: in a pet shop buy the named pet (cost 10 x level squared, one pet only). In
+    a shop buy up to 99 of an item, with a haggle discount.
+    """
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
         ch.send("Buy what?\n")
         return
-    if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):
+    if ch.in_room.room_flags & RoomFlag.PET_SHOP:  # ty: ignore[missing-union-attribute] a buyer in no room raises AttributeError here, as before: stock do_buy (act_obj.c 2513) reads the NULL in_room's room_flags
+        # Stock act_obj.c do_buy 2521: smash_tilde(argument), so a "~" in
+        # the pet's new name becomes "-".
+        argument = game_utils.smash_tilde(argument)
         if ch.is_npc():
             return
-        argument, arg = merc.read_word(argument)
+        argument, arg = game_utils.read_word(argument)
         pRoomIndexNext = None
         # hack to make new thalos pets work
-        if ch.in_room.vnum == 9621:
+        if (
+            cast("Room", ch.in_room).vnum == 9621
+        ):  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
             if 9706 in instance.room_templates:
                 pRoomIndexNext = handler_room.get_room_by_vnum(9706)
         else:
-            if ch.in_room.vnum + 1 in instance.room_templates:
-                pRoomIndexNext = handler_room.get_room_by_vnum(ch.in_room.vnum + 1)
+            if (
+                cast("Room", ch.in_room).vnum + 1 in instance.room_templates
+            ):  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
+                pRoomIndexNext = handler_room.get_room_by_vnum(
+                    cast("Room", ch.in_room).vnum + 1
+                )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
         if not pRoomIndexNext:
-            logger.warn("BUG: Do_buy: bad pet shop at vnum %d.", ch.in_room.vnum)
+            logger.warning(
+                "BUG: Do_buy: bad pet shop at vnum %d.", cast("Room", ch.in_room).vnum
+            )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None; ch has not moved since
             ch.send("Sorry, you can't buy that here.\n")
             return
-        in_room = ch.in_room
-        ch.in_environment = pRoomIndexNext
-        pet = ch.get_char_room(arg)
-        ch.in_environment = in_room
+        old_environment = ch._environment
+        try:
+            ch.environment = pRoomIndexNext.instance_id
+            pet = ch.get_char_room(arg)
+        finally:
+            ch.environment = old_environment
 
-        if not pet or not state_checks.IS_SET(pet.act, handler_game.act_PET):
+        if not pet or not pet.act & ActFlag.PET:
             ch.send("Sorry, you can't buy that here.\n")
             return
         if ch.pet:
@@ -57,29 +84,31 @@ def do_buy(ctx):
             ch.send("You're not powerful enough to master this pet.\n")
             return
         # haggle
-        roll = random.randint(1, 99)
+        roll = game_utils.number_percent()
         if roll < ch.get_skill("haggle"):
-            cost -= cost // 2 * roll // 100
+            cost -= game_utils.c_div(game_utils.c_div(cost, 2) * roll, 100)
             ch.send("You haggle the price down to %d coins.\n" % cost)
             if ch.is_pc:
-                ch.check_improve("haggle", True, 4)
+                cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
         ch.deduct_cost(cost)
-        pet = object_creator.create_mobile(pet.pIndexData)
-        pet.act = state_checks.SET_BIT(pet.act, handler_game.act_PET)
-        pet.affected_by = state_checks.SET_BIT(pet.affected_by, merc.AFF_CHARM)
-        pet.comm = merc.COMM_NOTELL | merc.COMM_NOSHOUT | merc.COMM_NOCHANNELS
+        pet = object_creator.create_mobile(
+            instance.npc_templates[cast("Npc", pet).vnum]
+        )  # Npc: only a mob holds ACT_PET (tested above; bit I is no plr flag)
+        pet.act |= ActFlag.PET
+        pet.affected_by |= AffectFlag.CHARM
+        pet.comm |= CommFlag.NOTELL | CommFlag.NOSHOUT | CommFlag.NOCHANNELS
 
-        argument, arg = merc.read_word(argument)
+        argument, arg = game_utils.read_word(argument)
         if arg:
             pet.name = "%s %s" % (pet.name, arg)
         pet.description = "%sA neck tag says 'I belong to %s'.\n" % (
             pet.description,
             ch.name,
         )
-        pet.put(ch.in_room)
-        merc.add_follower(pet, ch)
-        pet.leader = ch
-        ch.pet = pet
+        cast("Room", ch.in_room).put(pet)  # Room: the finally above put ch back in the room the room_flags test read
+        handler_ch.add_follower(pet, ch)
+        pet.leader = ch.instance_id
+        ch.pet = pet.instance_id
         ch.send("Enjoy your pet.\n")
         handler_game.act("$n bought $N as a pet.", ch, None, pet, merc.TO_ROOM)
         return
@@ -87,10 +116,7 @@ def do_buy(ctx):
         keeper = shop_utils.find_keeper(ch)
         if not keeper:
             return
-        number, arg = game_utils.number_argument(argument)
-        # TODO: Allow multiple purchase arguments.
-        # number = 1
-        # number, arg = merc.mult_argument(argument)
+        number, arg = game_utils.mult_argument(argument)
         obj = shop_utils.get_obj_keeper(ch, keeper, arg)
         cost = shop_utils.get_cost(keeper, obj, True)
         if number < 1 or number > 99:
@@ -106,15 +132,29 @@ def do_buy(ctx):
             )
             ch.reply = keeper
             return
-        items = []
-        if not obj.flags.shop_inventory:
-            count = 0
-            for t_obj_id in keeper.inventory[:]:
+        obj = cast(
+            "Items", obj
+        )  # shop_utils.get_cost gives 0 for None, so the cost test above returned when get_obj_keeper found none
+        if hooks.refused(ch, "buy", obj) or number > 1 and hooks.refused(ch, "buy many", obj):
+            return
+        items = [obj]
+        if not obj.extra_flags & ExtraFlag.INVENTORY:
+            # Stock act_obj.c do_buy 2638-2658: count from obj along the
+            # keeper's list while each next object is a twin (same index,
+            # str_cmp short description); the first other object ends it.
+            # The hand-over (2719-2728) takes obj and those twins.
+            carrying = list(keeper.inventory)
+            for t_obj_id in carrying[
+                carrying.index(cast("int", obj.instance_id)) + 1 :
+            ]:  # obj is in the keeper's inventory (get_obj_keeper walks it), so it has an id
+                if len(items) >= number:
+                    break
                 t_obj = instance.items[t_obj_id]
-                if t_obj.vnum == obj.vnum and t_obj.short_descr == obj.short_descr:
+                if shop_utils.is_twin(t_obj, obj):
                     items.append(t_obj)
-                    count += 1
-            if count < number:
+                else:
+                    break
+            if len(items) < number:
                 handler_game.act(
                     "$n tells you 'I don't have that many in stock.",
                     keeper,
@@ -144,9 +184,7 @@ def do_buy(ctx):
             ch.reply = keeper
             return
         if obj.level > ch.level:
-            handler_game.act(
-                "$n tells you 'You can't use $p yet'.", keeper, obj, ch, merc.TO_VICT
-            )
+            handler_game.act("$n tells you 'You can't use $p yet'.", keeper, obj, ch, merc.TO_VICT)
             ch.reply = keeper
             return
         if ch.carry_number + number * obj.get_number() > ch.can_carry_n():
@@ -156,12 +194,12 @@ def do_buy(ctx):
             ch.send("You can't carry that much weight.\n")
             return
         # haggle
-        roll = random.randint(1, 99)
-        if not obj.flags.sell_extract and roll < ch.get_skill("haggle"):
-            cost -= obj.cost // 2 * roll // 100
+        roll = game_utils.number_percent()
+        if not obj.extra_flags & ExtraFlag.SELL_EXTRACT and roll < ch.get_skill("haggle"):
+            cost -= game_utils.c_div(game_utils.c_div(obj.cost, 2) * roll, 100)
             handler_game.act("You haggle with $N.", ch, None, keeper, merc.TO_CHAR)
             if ch.is_pc:
-                ch.check_improve("haggle", True, 4)
+                cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
 
         if number > 1:
             handler_game.act("$n buys $p[[%d]]." % number, ch, obj, None, merc.TO_ROOM)
@@ -174,30 +212,26 @@ def do_buy(ctx):
             )
         else:
             handler_game.act("$n buys $p.", ch, obj, None, merc.TO_ROOM)
-            handler_game.act(
-                "You buy $p for %d silver." % cost, ch, obj, None, merc.TO_CHAR
-            )
+            handler_game.act("You buy $p for %d silver." % cost, ch, obj, None, merc.TO_CHAR)
 
         ch.deduct_cost(cost * number)
-        keeper.gold += cost * number / 100
-        keeper.silver += cost * number - (cost * number / 100) * 100
-        t_obj = None
-        if obj.flags.shop_inventory:
-            items = []
-            for count in range(number):
-                t_obj = object_creator.create_item(
-                    instance.item_templates[obj.vnum], obj.level
-                )
-                items.append(t_obj)
-        for t_obj in items[:]:
-            if not obj.flags.shop_inventory:
-                t_obj.in_living.get(t_obj)
-
-            if t_obj.timer > 0 and not t_obj.had_timer:
+        keeper.gold += game_utils.c_div(cost * number, 100)
+        keeper.silver += cost * number - game_utils.c_div(cost * number, 100) * 100
+        if obj.extra_flags & ExtraFlag.INVENTORY:
+            # Stock act_obj.c do_buy 2721-2722: unlimited stock is never
+            # handed over; each copy is a new object.
+            items = [object_creator.create_item(instance.item_templates[obj.vnum], obj.level) for _ in range(number)]
+        for t_obj in items:
+            if not obj.extra_flags & ExtraFlag.INVENTORY:
+                keeper.get(t_obj)
+            # Stock act_obj.c do_buy 2730-2732: a timer the shop gave (no
+            # HAD_TIMER) is cleared, then HAD_TIMER is.
+            if t_obj.timer > 0 and not t_obj.extra_flags & ExtraFlag.HAD_TIMER:
                 t_obj.timer = 0
-            t_obj.extra_flags = t_obj.had_timer = False
+            t_obj.extra_flags &= ~ExtraFlag.HAD_TIMER
             ch.put(t_obj)
             if cost < t_obj.cost:
                 t_obj.cost = cost
+
 
 api.register("buy", do_buy, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

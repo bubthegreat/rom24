@@ -23,189 +23,77 @@ Likewise you can effect a change TO mob from accessing either dict:
 'bob'
 """
 
-import os
-import json
-from collections import OrderedDict, namedtuple
-import re
+from __future__ import annotations
+
 import logging
-from typing import *
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
+    from rom24.living import Living
+    from rom24.world_classes import Area, Reset, Shop
+
+    # Everything Instancer.instancer() files in global_instances: the
+    # characters (Pc, Npc), objects, rooms and areas.
+    type GameObject = Living | Items | Room | Area
 
 logger = logging.getLogger(__name__)
 
-from rom24 import settings
-
 
 max_instance_id = 0
-previous_max_instance_id = 0
+previous_max_instance_id: int = 0
 
-area_templates: Dict[str, Any] = {}
-item_templates: Dict[str, Any] = {}
-room_templates: Dict[str, Any] = {}
-npc_templates: Dict[str, Any] = {}
-shop_templates: Dict[str, Any] = {}
+# The highest instance id instancer() hands out (wave-6 backlog Robustness
+# 4): 18 digits, below 2**63 and far below the 255-byte file name limit
+# (an object's id names its pfile item file). The boot's pfile walk
+# (db._max_pfile_instance_id) counts every id up to this one, so it sees
+# every id instancer() made.
+MAX_PFILE_ID = 10**18 - 1
 
-global_instances: Dict[
-    int, Any
-] = {}  # This is the global instance list, the heart of the game data set
 
-areas: Dict[str, Any] = {}
-items: Dict[int, Any] = {}
-rooms: Dict[str, Any] = {}
-npcs: Dict[str, Any] = {}
-shops: Dict[str, Any] = {}
-players: Dict[str, Any] = {}
-characters: Dict[str, Any] = {}  # This is PC and NPC combined
+class InstanceIdCeilingError(RuntimeError):
+    """instancer() has no id left at or below MAX_PFILE_ID."""
 
-helps: Dict[str, Any] = {}
-socials: Dict[str, Any] = {}
-resets: Dict[str, Any] = {}
+
+# The templates (stock's index data): an area's by its name, the rest by vnum.
+area_templates: dict[str, Area] = {}
+item_templates: dict[int, Items] = {}
+room_templates: dict[int, Room] = {}
+npc_templates: dict[int, Npc] = {}
+
+global_instances: dict[int, GameObject] = {}  # This is the global instance list, the heart of the game data set
+
+# The live instances, by instance id.
+areas: dict[int, Area] = {}
+items: dict[int, Items] = {}
+rooms: dict[int, Room] = {}
+npcs: dict[int, Npc] = {}
+shops: dict[int, Shop] = {}  # nothing fills it
+players: dict[int, Pc] = {}
+characters: dict[int, Living] = {}  # This is PC and NPC combined
+
+resets: dict[int, Reset] = {}  # nothing fills it
 
 # Contains lists of instances,
-# Key: string VNUM
+# Key: VNUM (an area's and a player's by name)
 # Value: list Instance_ID of object associated with Key:VNUM
-instances_by_area: Dict[str, Any] = {}
-instances_by_item: Dict[str, Any] = {}
-instances_by_room: Dict[str, Any] = {}
-instances_by_npc: Dict[str, Any] = {}
-instances_by_shop: Dict[str, Any] = {}
-instances_by_player: Dict[str, Any] = {}
+instances_by_area: dict[str, list[int]] = {}
+instances_by_item: dict[int, list[int]] = {}
+instances_by_room: dict[int, list[int]] = {}
+instances_by_npc: dict[int, list[int]] = {}
+instances_by_shop: dict[int, list[int]] = {}  # nothing fills it
+instances_by_player: dict[str, list[int]] = {}
 
 # Things to omit from instances that are in templates.
-not_to_instance: list = []
+not_to_instance: list[str] = []
 
 
-def isnamedtuple(obj):
-    """
-    Named Tuples look, to python, like a normal tuple, so we have to poke around
-    their innards a bit to see if they're actually the fancy version.
-
-    :param obj: potential namedtuple container
-    :type obj:
-    :return: True if obj is a namedtuple
-    :rtype: bool
-    """
-    return (
-        isinstance(obj, tuple)
-        and hasattr(obj, "_fields")
-        and hasattr(obj, "_asdict")
-        and callable(obj._asdict)
-    )
-
-
-def to_json(data):
-    """
-    This function takes an arbitrary data object and attempts to return a JSON
-    compatible dict-based structure, which from_json() can use to recreate the
-    original object.
-
-    :param data: data object to be serialized
-    :type data:
-    :return: JSON compatible data element
-    :rtype:
-    """
-
-    # Order matters here.  It's important to immediately return a base type.
-    if data is None or isinstance(data, (bool, int, float, str)):
-        return data
-
-    if isinstance(data, OrderedDict):
-        return {
-            "__type__/OrderedDict": [[to_json(k), to_json(v)] for k, v in data.items()]
-        }
-
-    # We MUST check for namedtuple() before ordinary tuples.
-    # Python's normal checks can't tell the difference.
-    if isnamedtuple(data):
-        return {
-            "__type__/namedtuple": {
-                "type": type(data).__name__,
-                "fields": list(data._fields),
-                "values": [to_json(getattr(data, f)) for f in data._fields],
-            }
-        }
-
-    if isinstance(data, set):
-        return {"__type__/set": [to_json(val) for val in data]}
-
-    if isinstance(data, tuple):
-        return {"__type__/tuple": [to_json(val) for val in data]}
-
-    if isinstance(data, list):
-        return [to_json(val) for val in data]
-
-    # Here, we return a plain dict if, and ONLY if, every key is a string.
-    # JSON dicts require string keys... so otherwise, we have to manipulate.
-    if isinstance(data, dict):
-        if all(isinstance(k, str) for k in data):
-            return {k: to_json(v) for k, v in data.items()}
-        return {"__type__/dict": [[to_json(k), to_json(v)] for k, v in data.items()]}
-
-    # Finally, the magic part.... if it wasn't a "normal" thing, check to see
-    # if it has a to_json method.  If so, use it!
-    if hasattr(data, "to_json"):
-        return data.to_json(to_json)
-
-    # And if we still get nothing useful, PUNT!
-    raise TypeError("Type %r not data-serializable" % type(data))
-
-
-def from_json(data):
-    """
-    This function takes a JSON-encoded string and returns the original object
-    it represents.
-
-    :param data: JSON data chunks, passed in by json.loads()
-    :type data:
-    :return: An object
-    :rtype:
-    """
-
-    # Order matters here.  It's important to immediately return a base type.
-    if data is None or isinstance(data, (bool, int, float, str)):
-        return data
-
-    # Basic types we've labeled are easy to reconstruct.
-    if "__type__/tuple" in data:
-        return tuple(data["__type__/tuple"])
-
-    if "__type__/set" in data:
-        return set(data["__type__/set"])
-
-    if "__type__/dict" in data:
-        return dict(data["__type__/dict"])
-
-    # In the case of an OrderedDict(), we just pass the data to the class.
-    if "__type__/OrderedDict" in data:
-        return OrderedDict(data["__type__/OrderedDict"])
-
-    # For a namedtuple, we have to rebuild it as a class and then make an instance.
-    if "__type__/namedtuple" in data:
-        tmp = data["__type__/namedtuple"]
-        return namedtuple(tmp["type"], tmp["fields"])(*tmp["values"])
-
-    # If we're a dict, we can check to see if we're a custom class.
-    # If we are, we need to find out class definition and make sure
-    # there's a from_json() method to call.  If so, let it handle things.
-    if hasattr(data, "keys"):
-        for k in data.keys():
-            found = re.findall(r"__class__/((?:\w+)\.)*(\w+)", k)
-            if found:
-                import importlib
-
-                module_name = found[0][0].rstrip(".")
-                class_name = found[0][1]
-                if module_name != "" and class_name != "":
-                    module_ref = importlib.import_module("rom24." + module_name)
-                    class_ref = getattr(module_ref, class_name)
-                    if hasattr(class_ref, "from_json"):
-                        return class_ref.from_json(data, from_json)
-
-    # If we have no idea, return whatever we are and hope someone else
-    # will handle it up (or down) stream.
-    return data
-
-
-def save():
+def save() -> None:
+    """Save every player. Mobs, objects and rooms are not saved. A player that fails to save is logged and the others
+    still save."""
     # Only persist players - areas, rooms, NPCs, and items are ephemeral
     # This significantly speeds up save times and we're okay with losing
     # intermediate mob state on crashes/reboots
@@ -214,31 +102,19 @@ def save():
     # non-player instances anymore
 
     # Only save players
-    for i in players:
-        players[i].save(force=True)
+    from rom24 import boundary  # it imports notify, which imports this module's users
 
-
-def load():
-    filename = os.path.join(settings.INSTANCE_DIR, "list.json")
-    if os.path.isfile(filename):
-        with open(filename, "r") as fp:
-            tmp_dict = json.load(fp, object_hook=from_json)
-        global max_instance_id
-        global global_instances
-        max_instance_id = tmp_dict["max_instance_id"]
-        import importlib
-
-        for k, v in tmp_dict["data"]:
-            module_ref = importlib.import_module(v[0])
-            class_ref = getattr(module_ref, v[1])
-            if hasattr(class_ref, "load"):
-                obj = class_ref.load(instance_id=k)
-                if isinstance(obj, class_ref):
-                    logger.info("Restored instance %d (%r)", k, repr(obj))
+    for player in players.values():
+        with boundary.guard("save", ch=player):  # the others are still saved
+            player.save(force=True)
 
 
 class Instancer:
-    def __init__(self):
+    """The mixin that gives an object a world-wide instance id."""
+
+    instance_id: int | None
+
+    def __init__(self) -> None:
         """Here is the backbone of our instancing. This function takes the global instance
         number and increments it. After dealing with the dicts for our objects, we will save
         the global instance number to a file, which will be important later when persistence
@@ -259,11 +135,21 @@ class Instancer:
         super().__init__()
         self.instance_id = None
 
-    def instancer(self):
+    def instancer(self) -> None:
+        """Hand this object the next free instance id. Raises InstanceIdCeilingError at the id ceiling and ValueError
+        if the id is already in use."""
         global max_instance_id, global_instances
+        # Never hand out an id above MAX_PFILE_ID: the next boot's walk
+        # would ignore it, and count on from below it. The counter does
+        # not move, so every later call refuses the same way; the caller's
+        # boundary guard reports it.
+        if max_instance_id >= MAX_PFILE_ID:
+            raise InstanceIdCeilingError(
+                "No instance id is left: the next id, %d, is above the ceiling %d"
+                " (instance.MAX_PFILE_ID). Only a hand-edited pfile or instance"
+                " tracker puts the counter there." % (max_instance_id + 1, MAX_PFILE_ID)
+            )
         max_instance_id += 1
         if global_instances.get(max_instance_id, None):
-            raise ValueError(
-                "houston we have a problem - instance number already in global instances"
-            )
+            raise ValueError("houston we have a problem - instance number already in global instances")
         self.instance_id = max_instance_id

@@ -1,0 +1,133 @@
+[
+ {
+  "vnum": 3500,
+  "name": "sword short",
+  "short_descr": "a goblin's short sword",
+  "description": "A rusted sword lies on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 4, 2, 0],
+  "level": 5,
+  "weight": 16,
+  "cost": 460,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 5
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword",
+    "description": "It looks heavier than your average short sword, but it could use some oiling.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3501,
+  "name": "spear long",
+  "short_descr": "a long spear",
+  "description": "A blackened spear with an evil-looking blade lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 2, 7, 34, 32],
+  "level": 6,
+  "weight": 39,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": 2,
+    "level": 6
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "spear",
+    "description": "This used to be a boar spear, but it has been used for more dangerous game.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3502,
+  "name": "helmet horned black",
+  "short_descr": "a black horned helmet",
+  "description": "A helmet with sharp black horns sits here.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 26,
+  "cost": 490
+ },
+ {
+  "vnum": 3503,
+  "name": "cloak stained",
+  "short_descr": "a stained travelling cloak",
+  "description": "A worn and stained cloak is crumpled up on the floor.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 3,
+  "weight": 3,
+  "cost": 310
+ },
+ {
+  "vnum": 3504,
+  "name": "bracer leather enchanted",
+  "short_descr": "an enchanted leather bracer",
+  "description": "A leather bracer with mystic symbols sits here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 9,
+  "cost": 690,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bracer",
+    "description": "This bracer is covered with runes of protection and luck in combat.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3505,
+  "name": "knife dagger",
+  "short_descr": "a rune-covered knife",
+  "description": "A wide-bladed knife sits undisturbed on the floor.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 4, 2, 0],
+  "level": 5,
+  "weight": 6,
+  "cost": 420,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 5
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "knife dagger",
+    "description": "It's very sharp, you suspect this knife is more effective than many swords.\nIt appears to be of elvish origins, and is made of finely crafted mithril,\nwith a stylized ivory hilt.\n"
+   }
+  ]
+ }
+]

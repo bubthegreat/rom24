@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Fortress of the Coming Order",
+ "credits": "{CABAL} Ormthrak Fortress of the Coming Order",
+ "file_name": "empire.are",
+ "index": 64,
+ "min_vnum": 8100,
+ "max_vnum": 8199
+}

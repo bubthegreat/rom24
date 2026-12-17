@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Plains",
+ "credits": "{ 1 20} Copper  Plains of the North",
+ "file_name": "plains.are",
+ "index": 7,
+ "min_vnum": 300,
+ "max_vnum": 399
+}

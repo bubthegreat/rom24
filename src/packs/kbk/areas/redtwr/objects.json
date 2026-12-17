@@ -1,0 +1,288 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 200
+   }
+  },
+  "vnum": 23200,
+  "name": "red seal parchment",
+  "short_descr": "a red tinted seal",
+  "description": "A piece of parchment scrawled with red tinted writing is here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "red seal parchment",
+    "description": "This piece of paper talks about the blood letting of the elves and the use of\ntheir blood to raise the evil that has spread from the ancient city of Myth\nDrannor. It describes the way that the blood was collected in a tower and used\nto fuel the burning fires of hell, and how the mages and clerics were corrupted\nin order to provide the power to initiate the rising. Blue, for the pure energy\nof magic-users, and green, for the life giving powers of nature and clerics,\nconstitue the other two colours of power involved in the raising of the great\npower that resides here. Once the red, blue and green are finally\njoined the black tower will reveal it's secrets..\n"
+   }
+  ]
+ },
+ {
+  "vnum": 23201,
+  "name": "red key",
+  "short_descr": "a blood red key",
+  "description": "A key the colour of blood sits on the ground.",
+  "material": "steel",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 23202,
+  "name": "wood wooden bow",
+  "short_descr": "an wooden bow",
+  "description": "A decayed old wood bow is on the ground.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 6, 7, 11, 0],
+  "level": 36,
+  "weight": 12,
+  "cost": 12000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 23203,
+  "name": "black sword",
+  "short_descr": "a black sword",
+  "description": "A sword of pure black material is here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 7, 3, 0],
+  "level": 40,
+  "weight": 13,
+  "cost": 11000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 23204,
+  "name": "bone hilted bone-hilted scimitar midnight",
+  "short_descr": "a bone-hilted scimitar named 'Midnight'",
+  "description": "A thin steel scimitar with a white bone hilt has been left here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "magic", "no_drop", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 7, 1, 128],
+  "level": 50,
+  "weight": 17,
+  "cost": 15800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 23205,
+  "name": "blood-red blood red chainmail steel",
+  "short_descr": "a suit of blood-red chainmail",
+  "description": "A heavy suit of steel chainmail lies here, it's links caked in dried blood.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [77, 51, 77, 48, 15],
+  "level": 48,
+  "weight": 34,
+  "cost": 19999,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 48
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 48
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 48
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 48
+   },
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 48
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 23206,
+  "name": "visor blood",
+  "short_descr": "a blood-encrusted visor",
+  "description": "A visor covered in dried blood is on the floor.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "evil", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [39, 26, 39, 24, 5],
+  "level": 40,
+  "weight": 27,
+  "cost": 19999,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 23207,
+  "name": "blood hand axe",
+  "short_descr": "a blood-encrusted hand axe",
+  "description": "An axe is lying on the floor in a pool of blood.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "dark", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 3, 13, 3, 0],
+  "level": 35,
+  "weight": 23,
+  "cost": 16000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 23208,
+  "name": "thin dagger",
+  "short_descr": "a thin bladed dagger",
+  "description": "A slim, thin dagger is on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 3, 13, 11, 0],
+  "level": 25,
+  "weight": 6,
+  "cost": 11000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 23209,
+  "name": "cutter hydraslayer slayer",
+  "short_descr": "a flesh-cutter named 'Hydraslayer'",
+  "description": "A sharp slicing instrument is lying on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 4, 9, 1, 0],
+  "level": 50,
+  "weight": 20,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   }
+  ]
+ }
+]

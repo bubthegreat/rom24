@@ -1,15 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, handler_game, merc
+from rom24.flags import CommFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import state_checks
-from rom24 import handler_game
 
-
-def do_protect(ctx):
+def do_protect(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_protect: toggle a character's immunity to snoop."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:
@@ -19,7 +19,7 @@ def do_protect(ctx):
     if not victim:
         ch.send("You can't find them.\n")
         return
-    if victim.comm.is_set(merc.COMM_SNOOP_PROOF):
+    if victim.comm & CommFlag.SNOOP_PROOF:
         handler_game.act(
             "$N is no longer snoop-proof.",
             ch,
@@ -29,13 +29,11 @@ def do_protect(ctx):
             merc.POS_DEAD,
         )
         victim.send("Your snoop-proofing was just removed.\n")
-        victim.comm = state_checks.REMOVE_BIT(victim.comm, merc.COMM_SNOOP_PROOF)
+        victim.comm &= ~CommFlag.SNOOP_PROOF
     else:
-        handler_game.act(
-            "$N is now snoop-proof.", ch, None, victim, merc.TO_CHAR, merc.POS_DEAD
-        )
+        handler_game.act("$N is now snoop-proof.", ch, None, victim, merc.TO_CHAR, merc.POS_DEAD)
         victim.send("You are now immune to snooping.\n")
-        victim.comm = state_checks.SET_BIT(victim.comm, merc.COMM_SNOOP_PROOF)
+        victim.comm |= CommFlag.SNOOP_PROOF
 
 
 api.register("protect", do_protect, pos=merc.POS_DEAD, level=merc.L1, log=merc.LOG_ALWAYS, show=1)

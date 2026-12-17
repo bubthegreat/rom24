@@ -1,15 +1,14 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, handler_pc, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import handler_pc
-from rom24 import game_utils
-from rom24 import interp
-from rom24 import merc
-from rom24 import api
 
-
-def do_debug(ctx):
+def do_debug(ctx: api.CommandCtx) -> None:
+    """Run another command through the interpreter. Refuses a command that starts with 'debug'."""
     ch = ctx.ch
     argument = ctx.arg
     if not argument:

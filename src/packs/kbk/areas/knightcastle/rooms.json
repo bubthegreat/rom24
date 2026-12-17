@@ -1,0 +1,265 @@
+[
+ {
+  "vnum": 4500,
+  "name": "Before a Golden Fortress",
+  "description": "You stand at the foot of a gargantuan fortress of gold and stone.  The\nentrance is warded off by an immense steel gate, protruding at least 20 feet\ninto the air.  Torches line the outer wall of the fortress as far as you can\nsee towards the east and west, ultimately resulting in an endless horizon of\nshining gold.  Messengers, travelers, and even soldiers adorned in golden\narmor traverse the path here, entering and leaving the fortress as their\nbusiness requires.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 4501,
+    "description": "The inner halls of the Golden Fortress lie in this direction.  \n"
+   },
+   "south": {
+    "to": 4518,
+    "description": "The path back to Ofcol lies to the south.  \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4501,
+  "name": "Within the Golden Fortress",
+  "description": "You stand within the entrance hall of the Golden Fortress.  The hall\nappears to be highly maintained; the detailed marble tiles are polished to a\nbrilliant luster and the gold-trimmed red carpet that runs in every visible\ndirection is completely free of wrinkles, stains, and dirt. \nIntricately-designed lamps line the walls of the hall in every direction,\naccentuating the Fortress's beautifully-crafted windows and doorways.  The\nShrine of Honor lies to the north and the Altar of Purity lies to the west,\nwhile the rest of the fortress lies to the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 4504,
+    "description": "The Shrine of Honor lies in this direction.\n"
+   },
+   "east": {
+    "to": 4502,
+    "description": "The Knight Barracks lie to the east.\n"
+   },
+   "south": {
+    "to": 4500,
+    "description": "Entrance hall can be seen.\n"
+   },
+   "west": {
+    "to": 4514,
+    "description": "The Chapel of Purity lies to the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4502,
+  "name": "The Knight Barracks",
+  "description": "While one would expect a barracks to carry an unpleasant odor or fall\ninto a condition of filth, these barracks are practically spotless. \nComfortable beds line either side of the room for the Knights and squires to\nsleep, and racks stand next to each bed, waiting to hold a Knight's\nequipment while they rest.  The red carpet from the entrance hall runs\nthrough the center of the room and towards the east, while a second red\ncarpet splits towards the north from the first carpet, leading to the castle\nstudy.  The dueling chambers lie east, while the entrance hall lies west.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 4517,
+    "description": "The castle study is to the north.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 4516,
+    "description": "The dueling chambers are due east.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 4501,
+    "description": "The entrance hall of the Golden Fortress lies to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 4503,
+  "name": "Storage Room",
+  "description": "You are inside the storge room of Knights of Thera.  Some heavily used \nswords and armors are tossed aside.  This room generally fills with \nequipment, when cabal wars happen.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_consecrate"]
+ },
+ {
+  "vnum": 4504,
+  "name": "The Shrine of Honor",
+  "description": "This large room has been adorned with great statues of pure gold\ndepicting Knights partaking in deeds of good and generousity.  Murals\ncarefully drawn on the walls follow suit, as well as display the Knight's\npast and origins.  In the northern end of the room, a small monument has\nbeen erected.  A square shape has been pushed into the monument, intending\nto hold the Knight's sacred Code of Honor.  The main fortress hall lies to\nthe south.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "law", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 4501,
+    "description": "The entrance hall of the Golden Fortress lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 4510,
+  "name": "The Arena",
+  "description": "This large, open room houses tools of combat, while affording free space for\ncombatants to duel comfortably. Several benches lie to the side for spectators,\nwhile the center is roped off so that no interference takes place. The doors\nto the rest of the knight castle seem to have been locked when the duel began,\nto prevent interference.\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 4511,
+    "key": 0
+   },
+   "south": {
+    "to": 4515,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4511,
+  "name": "The Arena",
+  "description": "This large, open room houses tools of combat, while affording free space\nfor combatants to duel comfortably.  Several benches lie to the side for\nspectators, while the center is roped off so that no interference takes\nplace.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "no_recall", "nowhere", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 4515,
+    "key": 0
+   },
+   "east": {
+    "to": 4512,
+    "key": 0
+   },
+   "south": {
+    "to": 4510,
+    "key": 0
+   },
+   "west": {
+    "to": 4513,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4512,
+  "name": "The Arena",
+  "description": "This large, open room houses tools of combat, while affording free space\nfor combatants to duel comfortably.  Several benches lie to the side for\nspectators, while the center is roped off so that no interference takes\nplace.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "no_recall", "nowhere", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 4515,
+    "key": 0
+   },
+   "south": {
+    "to": 4510,
+    "key": 0
+   },
+   "west": {
+    "to": 4511,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4513,
+  "name": "The Arena",
+  "description": "This large, open room houses tools of combat, while affording free space\nfor combatants to duel comfortably.  Several benches lie to the side for\nspectators, while the center is roped off so that no interference takes\nplace.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "no_recall", "nowhere", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 4515,
+    "key": 0
+   },
+   "east": {
+    "to": 4511,
+    "key": 0
+   },
+   "south": {
+    "to": 4510,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4514,
+  "name": "The Chapel of Purity",
+  "description": "You stand within a well-decorated chapel.  Stained glass windows to the\nnorth and south cast light on the marble-tiled room in a spectrum of colors,\ncreating a pleasant and welcoming effect when striking the grey-tiled marble\nfloors.  Wooden pews line either side of the room, divided by a wide,\ngold-trimmed red carpet, and face due west, where an altar to the gods has\nbeen erected and a priest performs his holy services.  The rest of the\nFortress lies to the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "consecrated", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 4501,
+    "description": "The entrance hall of the Golden Fortress lies to the east.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4515,
+  "name": "The Arena",
+  "description": "This large, open room houses tools of combat, while affording free space\nfor combatants to duel comfortably.  Several benches lie to the side for\nspectators, while the center is roped off so that no interference takes\nplace.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "no_recall", "nowhere", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 4510,
+    "key": 0
+   },
+   "east": {
+    "to": 4512,
+    "key": 0
+   },
+   "south": {
+    "to": 4511,
+    "key": 0
+   },
+   "west": {
+    "to": 4513,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4516,
+  "name": "The Dueling Chambers",
+  "description": "You stand within the duel chambers of the Knights of Thera.  Here, the\nKnights hold friendly duels of honor to declare the most skilled Knight\nwithin the ranks of the Fortress.  A circle has been set up in the center of\nthe room, where honorable duels usually take place.  A number of other\ncircles dot the room, but they are being used by the squires and other\nKnights.  Towards the west, the Knight barracks lie.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "west": {
+    "to": 4502,
+    "description": "The Knight Barracks due west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 4517,
+  "name": "The Castle Study",
+  "description": "You stand within the study of the Golden Fortress.  Bookshelves line the\nroom in every direction, filled with books concerning evil, the Knights, the\nstruggle between Light and Shadow, and a multitude of other topics.  Squires\nsit at various tables throughout the room, increasing their knowledge of the\nworld around them.  On the northern wall, a plaque outlines the Knight's\nCode of Honor.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 4502,
+    "description": "The Knight Barracks are back towards the south.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plaque",
+    "description": "THE CODE OF HONOR                         \n     1. You will destroy ALL evil. The ONLY exception to this  \n        rule is when the evil-hearted truly seeks redemption for   \n        his sins.    \n               \n     2. As the strong-hearted and honorable warriors of Light and  \n        Honor, you must uphold the Fortress's values: you may not  \n        gang unless the Fortress is directly under assault, and in \n        no instance should you ever full loot your opponent.       \n \n     3. You must defend the Code of Honor at all costs, even if you\n        must lay down your own life to save it. Without the Code of\n        Honor, the Fortress shall fall.                            \n       \n     4. There are to be no inner conflicts within the ranks of the \n        Fortress. The Leader reserves the right to cast out any    \n        Knights he deems unbearably insubordinate or harmful to the\n        Fortress's cause. All disputes may be settled within the   \n        dueling ring, and ONLY the dueling ring. You have been     \n        warned.                       \n"
+   }
+  ]
+ },
+ {
+  "vnum": 4518,
+  "name": "A road extending into the Ofcol mountains",
+  "description": "This path appears to be partially overrun by shrubbery and wildlife.  It\nresides on a high ledge overlooking Ofcol, which lies to the southwest, and\nhas been meticulously placed, hugging the cliffside to the east, to prevent\nthe accidental fall and eventual death of unwary travelers.  The path\nextends southward, eventually meeting and entering the shaft of a large\nbuilding in Ofcol, and northward, ending in what appears to be a massive\ngolden castle.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_newbie"],
+  "exits": {
+   "north": {
+    "to": 4500,
+    "description": "In this direction lies the outer gate of a large fortress.  \n",
+    "key": 0
+   },
+   "south": {
+    "to": 697,
+    "description": "The shaft from the Golden Citadel lies to the south.  \n",
+    "key": 0
+   }
+  }
+ }
+]

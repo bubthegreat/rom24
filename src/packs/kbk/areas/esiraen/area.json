@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Esiraen River",
+ "credits": "{ ALL } Tracera The Esiraen River",
+ "file_name": "esiraen.are",
+ "index": 86,
+ "min_vnum": 27500,
+ "max_vnum": 27549
+}

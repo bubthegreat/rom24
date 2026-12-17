@@ -49,12 +49,74 @@ def test_override_allows_replace(tmp_path, monkeypatch):
     assert table["elf"]["name"] == "elf2"
 
 
-def test_bad_file_is_skipped_not_fatal(tmp_path, monkeypatch):
+def test_a_bad_file_is_fatal(tmp_path, monkeypatch):
     table = _mini_token(monkeypatch)
     a, b = str(tmp_path / "a"), str(tmp_path / "b")
     os.makedirs(a, exist_ok=True)
     with open(os.path.join(a, "mini_table.json"), "w") as fp:
         fp.write("{ broken json")
     _write(b, {"gnome": {"name": "gnome"}})
-    rt.read_tables(locs=[a, b])  # must not raise
-    assert "gnome" in table
+    with pytest.raises(ValueError, match="bad table file .*mini_table.json"):
+        rt.read_tables(locs=[a, b])
+    assert table == {}
+
+
+# Every file is read and checked before the first table changes. Any error
+# keeps the old tables: in a live game (rom24.reload) they are in use.
+
+
+def _two_tokens(monkeypatch):
+    first = {"old_a": {"name": "old_a"}}
+    second = {"old_b": {"name": "old_b"}}
+    tokens = [tracker.SaveToken("first_table", first, None), tracker.SaveToken("second_table", second, None)]
+    monkeypatch.setattr(tracker, "tables", tokens)
+    monkeypatch.setattr(rt, "tables", tokens)
+    return first, second
+
+
+def _write_named(dirpath, name, text):
+    os.makedirs(dirpath, exist_ok=True)
+    with open(os.path.join(dirpath, name + ".json"), "w") as fp:
+        fp.write(text)
+
+
+def test_live_reload_with_a_bad_file_keeps_every_old_table(tmp_path, monkeypatch):
+    first, second = _two_tokens(monkeypatch)
+    a = str(tmp_path / "a")
+    _write_named(a, "first_table", json.dumps({"new_a": {"name": "new_a"}}))
+    _write_named(a, "second_table", "{ broken json")
+
+    with pytest.raises(ValueError) as caught:
+        rt.read_tables(locs=[a])
+
+    assert first == {"old_a": {"name": "old_a"}}
+    assert second == {"old_b": {"name": "old_b"}}
+    assert os.path.join(a, "second_table.json") in str(caught.value)
+
+
+def test_live_reload_with_a_key_conflict_keeps_every_old_table(tmp_path, monkeypatch):
+    first, second = _two_tokens(monkeypatch)
+    a, b = str(tmp_path / "a"), str(tmp_path / "b")
+    _write_named(a, "first_table", json.dumps({"new_a": {"name": "new_a"}}))
+    _write_named(a, "second_table", json.dumps({"elf": {"name": "elf"}}))
+    _write_named(b, "second_table", json.dumps({"elf": {"name": "elf2"}}))
+
+    with pytest.raises(ValueError, match="key 'elf' defined by both"):
+        rt.read_tables(locs=[a, b])
+
+    assert first == {"old_a": {"name": "old_a"}}
+    assert second == {"old_b": {"name": "old_b"}}
+
+
+def test_live_reload_with_good_files_swaps_the_tables_in(tmp_path, monkeypatch):
+    first, second = _two_tokens(monkeypatch)
+    a, b = str(tmp_path / "a"), str(tmp_path / "b")
+    _write_named(a, "first_table", json.dumps({"new_a": {"name": "new_a"}}))
+    _write_named(a, "second_table", json.dumps({"elf": {"name": "elf"}}))
+    _write_named(b, "second_table", json.dumps({"elf": {"name": "elf2", "__override__": True}, "gnome": {}}))
+
+    rt.read_tables(locs=[a, b])
+
+    assert first == {"new_a": {"name": "new_a"}}
+    assert second == {"elf": {"name": "elf2"}, "gnome": {}}
+    assert list(second) == ["elf", "gnome"]

@@ -1,0 +1,1568 @@
+[
+ {
+  "vnum": 700,
+  "name": "urn",
+  "short_descr": "the donations urn",
+  "description": "A large, rustic looking urn sits in the center of the room.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 60,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 701,
+  "name": "helm darkened",
+  "short_descr": "darkened helm",
+  "description": "A darkened helm.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "head"],
+  "value": [20, 15, 22, 11, 0],
+  "level": 30,
+  "weight": 26,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "darkened helm",
+    "description": "The helm looks heavy and strong.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 702,
+  "name": "plate darkened",
+  "short_descr": "darkened platemail",
+  "description": "A suit of darkened platemail rests here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [27, 21, 30, 15, 0],
+  "level": 30,
+  "weight": 33,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "darkened platemail",
+    "description": "It is dark and heavy, but polished to a brilliant sheen.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 703,
+  "name": "leggings darkened",
+  "short_descr": "darkened leggings",
+  "description": "A pair of darkened leggings lie here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "legs"],
+  "value": [17, 13, 19, 9, 0],
+  "level": 30,
+  "weight": 28,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 8,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "darkened leggings",
+    "description": "They appear to be excellent armor, strong but incredibly light.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 704,
+  "name": "sword guardian",
+  "short_descr": "guardian sword",
+  "description": "A guardian sword lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 6, 3, 0],
+  "level": 30,
+  "weight": 17,
+  "cost": 1100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "guardian sword",
+    "description": "This sword is heavy but deadly.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 705,
+  "name": "cap",
+  "short_descr": "abbot's cap",
+  "description": "An abbot's cap lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [13, 17, 13, 25, 0],
+  "level": 32,
+  "weight": 7,
+  "cost": 320,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "abbot's cap",
+    "description": "It seems to be the cap of a very wise man.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 706,
+  "name": "mace silver",
+  "short_descr": "silver mace",
+  "description": "A silver mace.",
+  "material": "silver",
+  "item_type": "weapon",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 6, 8, 0],
+  "level": 32,
+  "weight": 23,
+  "cost": 320,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "silver mace",
+    "description": "This mace seems deadly accurate.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 707,
+  "name": "cookie",
+  "short_descr": "werewolf cookie",
+  "description": "A werewolf cookie looks yummy.",
+  "material": "flesh",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [24, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 110
+ },
+ {
+  "vnum": 708,
+  "name": "truffle",
+  "short_descr": "truffle",
+  "description": "A truffle.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [12, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 170
+ },
+ {
+  "vnum": 709,
+  "name": "cake",
+  "short_descr": "chocolate cake",
+  "description": "A chocolate cake lies uneaten here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [30, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 140
+ },
+ {
+  "vnum": 710,
+  "name": "helm",
+  "short_descr": "helm of Kazzal-Bak",
+  "description": "The helm of Kazzal-Bak lies here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "head"],
+  "value": [30, 20, 30, 18, 0],
+  "level": 35,
+  "weight": 27,
+  "cost": 780,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "helm Kazzal-\n\nBak",
+    "description": "This helm once belonged to a famous archer.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 711,
+  "name": "sleeves bolted steel",
+  "short_descr": "bolted steel sleeves",
+  "description": "A set of bolted steel sleeves rest here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [30, 20, 30, 18, 0],
+  "level": 35,
+  "weight": 27,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bolted steel sleeves",
+    "description": "They appear quite heavy.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 712,
+  "name": "plate bolted steel",
+  "short_descr": "a polished steel plate bearing a coat of arms",
+  "description": "A highly polish piece of platemail sits here forgotten.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_evil", "anti_chaotic"],
+  "wear_flags": ["take", "body"],
+  "value": [87, 58, 87, 54, 0],
+  "level": 51,
+  "weight": 34,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 51,
+    "where": 3,
+    "bitvector": 4096
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "coat",
+    "description": "This shining plate appears to be old but well taken care of to have survived the many\nbattles and years it has seen. Emblazoned on the front is the family crest of the K'ahn\nfamily and has been passed down from years of peacekeepers.\n"
+   },
+   {
+    "keyword": "bolted steel plate",
+    "description": "It is covered with the dents and scratches of well used armor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 713,
+  "name": "bracer bolted steel",
+  "short_descr": "bolted steel bracer",
+  "description": "A bolted steel bracer lies here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "wrist"],
+  "value": [22, 15, 22, 14, 0],
+  "level": 35,
+  "weight": 17,
+  "cost": 350,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bolted steel bracer",
+    "description": "It looks tough and durable.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 714,
+  "name": "sword bastard bane",
+  "short_descr": "a fine mithril bastard sword named, 'Chaos Bane'",
+  "description": "A rather long blade of mithril is lodged in the earth here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["anti_evil", "anti_chaotic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 7, 21, 32],
+  "level": 51,
+  "weight": 25,
+  "cost": 1350,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bastard sword",
+    "description": "A bringer of much sorrow to its wielder's enemies.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 715,
+  "name": "dagger",
+  "short_descr": "thief's dagger",
+  "description": "A thief's dagger lies in the dirt here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 5, 11, 0],
+  "level": 22,
+  "weight": 6,
+  "cost": 420,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 22
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 22
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "thief's dagger",
+    "description": "It has the sigil of the thieves guild embossed on the hilt.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 716,
+  "name": "cloak nightwing",
+  "short_descr": "cloak of Nightwing",
+  "description": "A cloak of Nightwing.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [7, 9, 7, 13, 0],
+  "level": 27,
+  "weight": 3,
+  "cost": 670,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 27
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cloak nightwing",
+    "description": "Its transparent batlike wings look as light as the wings of night.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 717,
+  "name": "compass",
+  "short_descr": "compass",
+  "description": "A compass.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 6, 11, 0],
+  "level": 31,
+  "weight": 6,
+  "cost": 310,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 31
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 31
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "compass",
+    "description": "Used in mapmaking, it is also a decent weapon.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 718,
+  "name": "cookie cutter",
+  "short_descr": "cookie cutter",
+  "description": "A cookie cutter is covered with dough.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 5, 3, 0],
+  "level": 38,
+  "weight": 6,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 38
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 38
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cookie cutter",
+    "description": "It is shaped like a cute little werewolf.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 719,
+  "name": "straight razor",
+  "short_descr": "straight razor",
+  "description": "A straight razor covered with blood is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 13, 3, 11, 0],
+  "level": 44,
+  "weight": 6,
+  "cost": 7440,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 44
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 44
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "straight razor",
+    "description": "Looks like something a psycho killer would use.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 720,
+  "name": "thornblade dagger",
+  "short_descr": "thornblade",
+  "description": "Thornblade rests here, light and elegant.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 8, 11, 0],
+  "level": 34,
+  "weight": 6,
+  "cost": 2340,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 34
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 34
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "thornblade",
+    "description": "Thornblade's pommel and hilt ends are shaped like red rose buds, and\nthe grip is wrapped in green silk.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 721,
+  "name": "leather hotpants",
+  "short_descr": "leather hotpants",
+  "description": "A pair of leather hotpants lie on the ground.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "legs"],
+  "value": [1, 2, 1, 1, 0],
+  "level": 10,
+  "weight": 15,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "hotpants",
+    "description": "They are bright pink and tacky looking.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 722,
+  "name": "silver flail",
+  "short_descr": "silver flail",
+  "description": "A silver flail.",
+  "material": "silver",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 5, 5, 27, 0],
+  "level": 22,
+  "weight": 19,
+  "cost": 220,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 22
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "flail silver",
+    "description": "Every part of this flail is made of the same bright silver metal.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 723,
+  "name": "silver longsword",
+  "short_descr": "silver longsword",
+  "description": "A silver longsword.",
+  "material": "silver",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 4, 21, 0],
+  "level": 17,
+  "weight": 16,
+  "cost": 370,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 17
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 17
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "longsword silver",
+    "description": "This solid silver longsword is the standard issue to all pilgrims.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 724,
+  "name": "jar nectar",
+  "short_descr": "jar of nectar",
+  "description": "A jar of nectar lies here.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [8, 8, "beer", 0, 0],
+  "level": 27,
+  "weight": 8,
+  "cost": 270,
+  "extra_descr": [
+   {
+    "keyword": "nectar jar",
+    "description": "This jar looks like it hasn't been opened in eons.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 725,
+  "name": "golden ring",
+  "short_descr": "golden ring",
+  "description": "A golden ring lies in the dust here.",
+  "material": "gold",
+  "item_type": "armor",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 27,
+  "weight": 10,
+  "cost": 270,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 27
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring golden",
+    "description": "It is carved with strange runes.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 726,
+  "name": "star amulet",
+  "short_descr": "star amulet",
+  "description": "An amulet in the shape of a star is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 28,
+  "weight": 2,
+  "cost": 280,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 28
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "amulet star",
+    "description": "The star looks similar to the one worn by the monks and nuns at the abbey.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 727,
+  "name": "sword two faith-healer",
+  "short_descr": "a sword named \"Faith-Healer\"",
+  "description": "A sword named \"Faith-Healer\"",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 9, 21, 32],
+  "level": 29,
+  "weight": 24,
+  "cost": 12900,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 29
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 29
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 29
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "faith-healer sword",
+    "description": "It looks incredibly heavy and evil.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 728,
+  "name": "ghost ring",
+  "short_descr": "ghost ring",
+  "description": "A ghost ring.",
+  "material": "energy",
+  "item_type": "armor",
+  "wear_flags": ["take", "finger"],
+  "value": [5, 5, 5, 7, 0],
+  "level": 21,
+  "weight": 2,
+  "cost": 210,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 21
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ghost ring",
+    "description": "It seems to be made of a cloudy, wispy material.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 729,
+  "name": "broom",
+  "short_descr": "broom",
+  "description": "A broad street sweeper's broom.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 5, 5, 27, 0],
+  "level": 18,
+  "weight": 16,
+  "cost": 180
+ },
+ {
+  "vnum": 730,
+  "name": "letter",
+  "short_descr": "letter",
+  "description": "A letter lies here on the desk.",
+  "material": "paper",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 3,
+  "cost": 300,
+  "extra_descr": [
+   {
+    "keyword": "letter",
+    "description": "\"...and i can't sleep. I hear footsteps in the night and i get suspicious.\nSomething strange is going on here and I can't put a finger on it. In\nmy dreams I see a horrid goat-beast, with some of my own monks bowing down in\npraise to it.\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 731,
+  "name": "poster",
+  "short_descr": "wanted-Information! poster",
+  "description": "Wanted-Information! poster.",
+  "material": "wood",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 33,
+  "weight": 6,
+  "cost": 330,
+  "extra_descr": [
+   {
+    "keyword": "poster",
+    "description": "We are looking for the culprit in a series of murders. The victims all had\npuncture wounds in their necks\nand drained completely of blood. It is\nsuspected that a vampire is currently at large in our city. You assistance is\nappreciated.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 732,
+  "name": "necronomicon",
+  "short_descr": "necronomicon",
+  "description": "The Necronomicon",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 23,
+  "weight": 3,
+  "cost": 230,
+  "extra_descr": [
+   {
+    "keyword": "necronomicon",
+    "description": "This heavy book radiates pure evil. You read some of it-\"And there is Cthulhu\nthe massive, and the Elder Gods who are too bright to look upon.\nShub-Niggurath, goat with a thousand young, is also waiting to retake claim\nupon all the lands...\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 733,
+  "name": "poem",
+  "short_descr": "poem",
+  "description": "A poem.",
+  "material": "paper",
+  "item_type": "armor",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 3,
+  "cost": 300,
+  "extra_descr": [
+   {
+    "keyword": "poem",
+    "description": "This poem seems to be the work of a sick mind. Though most of it is burnt,\npart of it is still legible.-\n\"...sweet nectar for a thousand young.\nGive us strength, you who resides where the sun sets\nAnd we shall overtake Arkham like a storm from Hell\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 734,
+  "name": "vat blood",
+  "short_descr": "vat of blood",
+  "description": "A huge vat of blood sits in the middle of this room.",
+  "material": "stone",
+  "item_type": "potion",
+  "value": [20, "curse", "", "", ""],
+  "level": 60,
+  "weight": 9,
+  "cost": 630,
+  "extra_descr": [
+   {
+    "keyword": "blood vat",
+    "description": "The vat is full of partially congealed blood.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 735,
+  "name": "fork",
+  "short_descr": "bloodstained fork",
+  "description": "A bloodstained fork lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 3, 7, 0, 0],
+  "level": 15,
+  "weight": 19,
+  "cost": 200,
+  "extra_descr": [
+   {
+    "keyword": "bloodstained fork",
+    "description": "This fork has bloodstains on its two prongs.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 736,
+  "name": "belt",
+  "short_descr": "thief's belt",
+  "description": "A thief's belt.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [5, 6, 5, 9, 0],
+  "level": 23,
+  "weight": 3,
+  "cost": 630,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 30,
+    "level": 23
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 737,
+  "name": "plaque",
+  "short_descr": "a plaque",
+  "description": "A plaque.",
+  "material": "wood",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 33,
+  "weight": 6,
+  "cost": 330,
+  "extra_descr": [
+   {
+    "keyword": "plaque",
+    "description": "This area was created by Lillith. Permission to use on any Merc mud\nis granted. 1994 (c)\n"
+   }
+  ]
+ },
+ {
+  "vnum": 738,
+  "name": "shield darkened",
+  "short_descr": "darkened shield",
+  "description": "A darkened shield.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "shield"],
+  "value": [47, 36, 51, 25, 0],
+  "level": 30,
+  "weight": 39,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "darkened shield",
+    "description": "The shield looks heavy and strong.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 739,
+  "name": "bracer darkened",
+  "short_descr": "darkened bracer",
+  "description": "A darkened bracer.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "wrist"],
+  "value": [15, 11, 16, 8, 0],
+  "level": 30,
+  "weight": 16,
+  "cost": 300,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "darkened bracer",
+    "description": "The bracer looks heavy and strong.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 740,
+  "name": "water jug",
+  "short_descr": "stoneware jug",
+  "description": "A stoneware jug.",
+  "material": "stone",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [20, 20, "water", 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 100
+ },
+ {
+  "vnum": 741,
+  "name": "bread",
+  "short_descr": "loaf of bread",
+  "description": "A loaf of bread.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [24, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 4,
+  "cost": 200
+ },
+ {
+  "vnum": 742,
+  "name": "cheese",
+  "short_descr": "wedge of cheese",
+  "description": "A wedge of cheese.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [24, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 4,
+  "cost": 200
+ },
+ {
+  "vnum": 743,
+  "name": "cap",
+  "short_descr": "skull cap",
+  "description": "A cap made from a human skull.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [22, 35, 28, 16, 0],
+  "level": 37,
+  "weight": 21,
+  "cost": 370,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 37
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 37
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cap skull",
+    "description": "This cap is a brightly polished human skull with a small strap of leather\ninside to attatch it to the head.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 744,
+  "name": "wand color",
+  "short_descr": "wand of color spray",
+  "description": "A wand of color spray.",
+  "material": "wood",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [16, 5, 5, "colour spray", 0],
+  "level": 15,
+  "weight": 6,
+  "cost": 850,
+  "extra_descr": [
+   {
+    "keyword": "wand",
+    "description": "You see a thin wand wrapped in multicolored ribbons.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 745,
+  "name": "scroll enchant",
+  "short_descr": "scroll of enchant weapon",
+  "description": "A scroll of enchant weapon.",
+  "material": "flesh",
+  "item_type": "scroll",
+  "wear_flags": ["take"],
+  "value": [20, "enchant weapon", "", "", ""],
+  "level": 10,
+  "weight": 6,
+  "cost": 12000
+ },
+ {
+  "vnum": 746,
+  "name": "staff harm",
+  "short_descr": "staff of harm",
+  "description": "A staff of harm.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, 7, 7, "harm", 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 5600
+ },
+ {
+  "vnum": 747,
+  "name": "scroll alignment",
+  "short_descr": "scroll of know alignment",
+  "description": "A scroll of know alignment",
+  "material": "flesh",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [15, "know alignment", "", "", ""],
+  "level": 10,
+  "weight": 6,
+  "cost": 300
+ },
+ {
+  "vnum": 748,
+  "name": "potion evasion",
+  "short_descr": "potion of evasion",
+  "description": "A potion of evasion.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [17, "fly", "bless", "", ""],
+  "level": 5,
+  "weight": 7,
+  "cost": 7900,
+  "extra_descr": [
+   {
+    "keyword": "potion evasion",
+    "description": "The contents of this slim vial will help one flee from persuers.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 749,
+  "name": "potion preparation",
+  "short_descr": "potion of preparation",
+  "description": "A potion of preparation.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [17, "armor", "frenzy", "holy fire", ""],
+  "level": 5,
+  "weight": 7,
+  "cost": 14500,
+  "extra_descr": [
+   {
+    "keyword": "potion shielding",
+    "description": "This potion will make one ready for combat.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 750,
+  "name": "oil lantern",
+  "short_descr": "an oil lantern",
+  "description": "An oil lantern of clay.",
+  "material": "ceramic",
+  "item_type": "light",
+  "wear_flags": ["take"],
+  "value": [0, 0, 10, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 751,
+  "name": "",
+  "short_descr": "a blood-drained corpse",
+  "description": "A blood-drained corpse.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 6,
+  "cost": 350,
+  "extra_descr": [
+   {
+    "keyword": "corpse blood",
+    "description": "This corpse is of a young woman dressed in silver robes. She is completely\nwhite, save for two blood-red pierce marks on her neck.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 752,
+  "name": "fountain",
+  "short_descr": "a fountain",
+  "description": "A large, ornate fountain is here.",
+  "material": "stone",
+  "item_type": "fountain",
+  "value": [0, 0, "water", 0, 0],
+  "level": 47,
+  "weight": 9,
+  "cost": 470
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 753,
+  "name": "button",
+  "short_descr": "a Cthulhu-for-President button",
+  "description": "A Cthulhu-for-President button lies here.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 4,
+    "modifier": -2,
+    "level": 60
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "button cthulhu",
+    "description": "A small white button with a green picture of Cthulhu smiling and waving.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "item_type": "instrument"
+   }
+  },
+  "vnum": 754,
+  "name": "guitar",
+  "short_descr": "a guitar",
+  "description": "A guitar rests unused here.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 14,
+  "weight": 6,
+  "cost": 140,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 14
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "guitar",
+    "description": "A golden brown acoustic guitar with silver strings rests here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 755,
+  "name": "chicken",
+  "short_descr": "fried chicken",
+  "description": "A plate of fried chicken sits on the table.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [30, 0, 0, 0, 0],
+  "level": 14,
+  "weight": 4,
+  "cost": 140,
+  "extra_descr": [
+   {
+    "keyword": "chicken fried",
+    "description": "It seems to have been cooked recently, and its rich aroma fills the\nair.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 756,
+  "name": "cowl",
+  "short_descr": "a silver cowl",
+  "description": "A silver cowl lies crumpled on the floor.",
+  "material": "silver",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [16, 12, 16, 10, 0],
+  "level": 26,
+  "weight": 26,
+  "cost": 260,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 26
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cowl silver",
+    "description": "This silver cowl is covered with tiny red runes.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 757,
+  "name": "earrings",
+  "short_descr": "a pair of jewel-encrusted earrings",
+  "description": "A pair of jewel-encrusted earrings rest on the ground.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [15, 23, 19, 17, 0],
+  "level": 31,
+  "weight": 16,
+  "cost": 310,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 31
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 31
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "earrings",
+    "description": "They glow with a faint magical aura.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 758,
+  "name": "rosary",
+  "short_descr": "a rosary",
+  "description": "A rosary made of silver beads lies here.",
+  "material": "silver",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [1, 1, 1, 1, 0],
+  "level": 10,
+  "weight": 16,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 1,
+    "level": 10
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 10
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "rosary",
+    "description": "Looking closer, you notice that each bead is carved with a tiny rune.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 759,
+  "name": "beer",
+  "short_descr": "a bottle of beer",
+  "description": "A bottle of beer sits here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [1, 1, "water", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 760,
+  "name": "ale",
+  "short_descr": "a mug of ale",
+  "description": "A large mug of dark ale.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [1, 1, "water", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 761,
+  "name": "whiskey",
+  "short_descr": "a shot of whiskey",
+  "description": "A shot of whiskey sits on a table here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [1, 1, "water", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 762,
+  "name": "slime",
+  "short_descr": "a shot of slime mold juice",
+  "description": "A shot of slime mold juice sits on a table here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [1, 1, "water", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 763,
+  "name": "Blasphemy two-handed sword",
+  "short_descr": "the two-handed sword named \"Blasphemy\"",
+  "description": "A two-handed sword with the word \"Blasphemy\" engraved on the blade.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 6, 29, 33],
+  "level": 35,
+  "weight": 25,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": 30,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 764,
+  "name": "chair",
+  "short_descr": "the Arm-chair",
+  "description": "A big comfortable arm-chair is standing here.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [2, 0, 2336, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "chair",
+    "description": "This is a big wooden arm-chair covered in white fur rug.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 765,
+  "name": "bed",
+  "short_descr": "the big bed",
+  "description": "A big wooden bed is waiting here.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [2, 0, 1168, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 766,
+  "name": "raft",
+  "short_descr": "a small raft",
+  "description": "A small raft is here.",
+  "material": "wood",
+  "item_type": "boat",
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 25,
+  "cost": 750
+ }
+]

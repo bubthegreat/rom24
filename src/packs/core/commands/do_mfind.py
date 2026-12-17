@@ -1,30 +1,33 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, instance, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import game_utils
-from rom24 import instance
 
-
-def do_mfind(ctx):
+def do_mfind(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_mfind: list every mob template whose name matches the words, with vnum and short
+    description.
+    """
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    _, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Find whom?\n")
         return
     fAll = False  # !str_cmp( arg, "all" )
     found = False
-    nMatch = 0
     # Yeah, so iterating over all vnum's takes 10,000 loops.
     # Get_mob_index is fast, and I don't feel like threading another link.
     # Do you?
     # -- Furey
-    for pMobIndex in instance.npc_templates.values():
-        if fAll or game_utils.is_name(arg, pMobIndex.name):
+    # Stock walks the vnums upward from 0 and matches the whole argument
+    # (is_name(argument, ...)), not just its first word.
+    for vnum in sorted(instance.npc_templates):
+        pMobIndex = instance.npc_templates[vnum]
+        if fAll or game_utils.is_name(argument, pMobIndex.name):
             found = True
             ch.send("[[%5d]] %s\n" % (pMobIndex.vnum, pMobIndex.short_descr))
     if not found:

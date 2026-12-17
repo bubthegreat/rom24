@@ -1,0 +1,1066 @@
+[
+ {
+  "vnum": 25200,
+  "name": "Ouside a Strange Building",
+  "description": "Before you is a small structure.  Worn from age and the elements it\nappears to have been neglected for centuries.  A small hammer held in a fist\nis carved above the main doorway.  A broken sign peeks barely through the\ndirt upon the ground.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 25201,
+    "key": 0
+   },
+   "south": {
+    "to": 9783
+   }
+  }
+ },
+ {
+  "vnum": 25201,
+  "name": "Prison Entrance",
+  "description": "Symbols of order and persecution line the walls of this small outpost. \nVarious weapons line the walls.  A dusty trap door is set within the floor\nbeneath you, Grey-elf guards clad in dull armor standing above it.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 25200,
+    "key": 0
+   },
+   "down": {
+    "to": 25202,
+    "description": "You see a dusty trap door.\n",
+    "keyword": "'trap door'",
+    "key": 0,
+    "flags": ["isdoor", "closed", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 25202,
+  "name": "Corner of a Dark Hallway",
+  "description": "Above you is a decaying trap door.  Dimly lit rooms lie to your north and\nwest.  An eerie wind creates a ear piercing whistle as it billows through\nthe surrounding rooms.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 25203,
+    "key": 0
+   },
+   "west": {
+    "to": 25213,
+    "key": 0
+   },
+   "up": {
+    "to": 25201,
+    "description": "You see a trap door.\n",
+    "keyword": "'trap door'",
+    "key": 0,
+    "flags": ["isdoor", "closed", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 25203,
+  "name": "A Dark Hallway",
+  "description": "Torches line this hall lighting it with a subtle glow.  Strange scratches\nhave been been carved into the walls, perhaps by a prisoner trying to\nescape.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 25204,
+    "key": 0
+   },
+   "south": {
+    "to": 25202,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25204,
+  "name": "Corner of a Dark Hallway",
+  "description": "Dimly lit rooms lie to your south and west.  An eerie wind creates a ear\npiercing whistle as it billows through the surrounding rooms.  Screams of\npain and torture echo in your mind.  Have you gone mad?  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 25203,
+    "key": 0
+   },
+   "west": {
+    "to": 25205,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25205,
+  "name": "A Dark Hallway",
+  "description": "To the right of you is the remains of a broken cell.  The bars are\ntwisted and hanging off in different places, shredded pieces of clothing\nstrewn across the floor.  Something large obviously called this place\nhome....  Where is it now?  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 25204,
+    "key": 0
+   },
+   "west": {
+    "to": 25206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25206,
+  "name": "A Dark Hallway",
+  "description": "Torches line this hall lighting it with a subtle glow.  Strange scratches\nhave been been carved into the walls, perhaps by a prisoner trying to\nescape.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 25205,
+    "key": 0
+   },
+   "west": {
+    "to": 25207,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25207,
+  "name": "A Dark Hallway",
+  "description": "To the right of you is the remains of a broken cell.  The bars are\ntwisted and hanging off in different places, shredded pieces of clothing\nstrewn across the floor.  Something large obviously called this place\nhome....  Where is it now?  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 25206,
+    "key": 0
+   },
+   "west": {
+    "to": 25208,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25208,
+  "name": "Corner of a Dark Hallway",
+  "description": "Dimly lit rooms lie to your south and west.  An eerie wind creates a ear\npiercing whistleas it billows through cracks in the walls.  An old door\nrests in the floor beneath you.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 25207,
+    "key": 0
+   },
+   "south": {
+    "to": 25209,
+    "key": 0
+   },
+   "down": {
+    "to": 25214,
+    "description": "You see a dusty trap door.\n",
+    "keyword": "'trap door'",
+    "key": 0,
+    "flags": ["isdoor", "closed", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 25209,
+  "name": "A Dark Hallway",
+  "description": "Torches line this hall lighting it with a subtle glow.  Strange scratches\nhave been been carved into the walls, perhaps by a prisoner trying to\nescape.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 25208,
+    "key": 0
+   },
+   "south": {
+    "to": 25210,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25210,
+  "name": "A Dark Hallway",
+  "description": "Torches line this hall lighting it with a subtle glow.  Strange scratches\nhave been been carved into the walls, perhaps by a prisoner trying to\nescape.  Is it safe to continue?  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 25209,
+    "key": 0
+   },
+   "east": {
+    "to": 25211,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25211,
+  "name": "A Dark Hallway",
+  "description": "This part of the hall reeks with the smell of garbage.  All around you\nare rotting pieces of flesh, blood covers the walls slowly dripping to the\nfloor.  Rats run around rampant in this scrounging for food scraps.  Tiny\nred-eyed creatures stare at you from the shadows.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 25212,
+    "key": 0
+   },
+   "west": {
+    "to": 25210,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25212,
+  "name": "A Dark Hallway",
+  "description": "Torches line this hall lighting it with a subtle glow.  Strange scratches\nhave been been carved into the walls, perhaps by a prisoner trying to\nescape.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 25213,
+    "key": 0
+   },
+   "west": {
+    "to": 25211,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25213,
+  "name": "A Dark Hallway",
+  "description": "To the right of you is the remains of a broken cell.  The bars are\ntwisted and hanging off in different places, shredded pieces of clothing\nstrewn across the floor.  Something large obviously called this place\nhome....  Where is it now?  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 25202,
+    "key": 0
+   },
+   "west": {
+    "to": 25212,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25214,
+  "name": "Corner of a Dank Hallway",
+  "description": "This hall is in obvious disarray.  While the floor above you was not in\nthe greatest of shape, it seems that wear and tear have greatly affected\nthis area.  Water drips slowly from the ceiling, a stench hangs in the air. \nA door barely clings to it hinges above you.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 25215,
+    "key": 0
+   },
+   "south": {
+    "to": 25225,
+    "key": 0
+   },
+   "up": {
+    "to": 25208,
+    "description": "You see a trap door.\n",
+    "keyword": "'trap door'",
+    "key": 0,
+    "flags": ["isdoor", "closed", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 25215,
+  "name": "A Dank Hallway",
+  "description": "This hallway looks like is has been though a war.  Remains of what used\nto be cells are to your left and right, trashed beyond repair.  Scrawled on\nthe walls are various messages of unrest and animosity toward all.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 25216,
+    "key": 0
+   },
+   "west": {
+    "to": 25214,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25216,
+  "name": "A Dank Hallway",
+  "description": "To the right of you is the remains of a broken cell.  The bars are\ntwisted and hanging off in different places, shredded pieces of clothing\nstrewn across the floor.  Something large obviously called this place\nhome....  Where is it now?  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 25217,
+    "key": 0
+   },
+   "west": {
+    "to": 25215,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25217,
+  "name": "A Dank Hallway",
+  "description": "This hallway looks like is has been though a war.  Remains of what used\nto be cells are to your left and right, trashed beyond repair.  Scrawled on\nthe walls are various messages of unrest and animosity toward all.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 25218,
+    "key": 0
+   },
+   "west": {
+    "to": 25216,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25218,
+  "name": "Corner of a Dank Hallway",
+  "description": "There is a huge pile of rubble here.  The walls are covered in burn\nmarks, pieces of furniture thrown everywhere.  The hallway continues to the\nsouth and west.  Strange sounds echo all around you.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 25219,
+    "key": 0
+   },
+   "west": {
+    "to": 25217,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25219,
+  "name": "A Dank Hallway",
+  "description": "Above you is a decaying trap door.  Dimly lit rooms lie to your north and\nwest.  An eerie wind creates a ear piercing whistle as it billows through\nthe surrounding rooms.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 25218,
+    "key": 0
+   },
+   "south": {
+    "to": 25220,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25220,
+  "name": "Corner of a Dank Hallway",
+  "description": "This hall is in obvious disarray.  While the floor above you was not in\nthe greatest of shape, it seems that wear and tear have greatly effected\nthis area.  Water drips slowly from the ceiling, a stench hangs in the air. \nA door is set within the floor beneath you.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 25219,
+    "key": 0
+   },
+   "west": {
+    "to": 25221,
+    "key": 0
+   },
+   "down": {
+    "to": 25226,
+    "description": "You see a dusty trap door.\n",
+    "keyword": "'trap door'",
+    "key": 0,
+    "flags": ["isdoor", "closed", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 25221,
+  "name": "A Dank Hallway",
+  "description": "To the right of you is the remains of a broken cell.  The bars are\ntwisted and hanging off in different places, shredded pieces of clothing\nstrewn across the floor.  Something large obviously called this place\nhome....  Where is it now?  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 25220,
+    "key": 0
+   },
+   "west": {
+    "to": 25222,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25222,
+  "name": "A Dank Hallway",
+  "description": "Above you is a decaying trap door.  Dimly lit rooms lie to your north and\nwest.  An eerie wind creates a ear piercing whistle as it billows through\nthe surrounding rooms.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 25221,
+    "key": 0
+   },
+   "west": {
+    "to": 25223,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25223,
+  "name": "A Dank Hallway",
+  "description": "This hallway looks like is has been though a war.  Remains of what used\nto be cells are to your left and right, trashed beyond repair.  Scrawled on\nthe walls are various messages of unrest and animosity toward all.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 25222,
+    "key": 0
+   },
+   "west": {
+    "to": 25224,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25224,
+  "name": "Corner of a Dank Hallway",
+  "description": "A cage of some sort, lies broken here.  A freshly impaled head sits atop\none of it's bars.  A pool of blood has formed on the floor beneath your\nfeet....  It's seems fresh....  Hmmm.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 25225,
+    "key": 0
+   },
+   "east": {
+    "to": 25223,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25225,
+  "name": "A Dank Hallway",
+  "description": "This hallway looks like is has been though a war.  Remains of what used\nto be cells are to your left and right, trashed beyond repair.  Scrawled on\nthe walls are various messages of unrest and animosity toward all.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 25214,
+    "key": 0
+   },
+   "south": {
+    "to": 25224,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25226,
+  "name": "Foyer before the Courtyard",
+  "description": "Screams surround you......  Echos of torture fill the air....  Your eyes\ndecieve you, as the shadows themselves dance before you.  Was that something\nmoving over there?  Who's hand is that!?!?  You can just barely make out a\nwooden door above you.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25227,
+    "key": 0
+   },
+   "up": {
+    "to": 25220,
+    "description": "You see a small wooden door.\n",
+    "keyword": "'trap door'",
+    "key": 0,
+    "flags": ["isdoor", "closed", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 25227,
+  "name": "Entrance to the Prison Courtyard",
+  "description": "Darkness fills this room, the only light source emanates from a\nsmalltorch on the north wall.  Two HUGE guards block the door behind them. \nThe door is covered by various magical runes, who's meaning seems familiar\nbut you cant quite remember why.  An eerie feeling hits you as you think of\nwhat might be imprisoned here.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25228,
+    "description": "You see a large wooden door.\n",
+    "keyword": "door",
+    "key": 25200,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 25226,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25228,
+  "name": "Southwest Corner of the Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  A large door sits on the south\nwall.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25237,
+    "key": 0
+   },
+   "east": {
+    "to": 25229,
+    "key": 0
+   },
+   "south": {
+    "to": 25227,
+    "description": "You see a large wooden door.\n",
+    "keyword": "door",
+    "key": 25200,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 25229,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25236,
+    "key": 0
+   },
+   "east": {
+    "to": 25230,
+    "key": 0
+   },
+   "west": {
+    "to": 25228,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25230,
+  "name": "The Prison Courtyard",
+  "description": "Around you pieces of wood burn slowly.  There is a smell of incense in\nthe air.  On the floor is a huge pentagram, seemingly drawn out of dried\nblood.  Candles have been carefully placed on each of the five corners of\nthe pentagram.  A large coffin lies in the middle of the room in rather good\ncondition.  Perhaps the owner is not far from it?  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25235,
+    "key": 0
+   },
+   "east": {
+    "to": 25231,
+    "key": 0
+   },
+   "west": {
+    "to": 25229,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25231,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25234,
+    "key": 0
+   },
+   "east": {
+    "to": 25232,
+    "key": 0
+   },
+   "west": {
+    "to": 25230,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25232,
+  "name": "Southeast corner of the Courtyard",
+  "description": "On the walls are various pieces of weaponry.  Swords, staves, and\nunusually sharp objects adorn the wall in some sort of well planned pattern.\nThe floor below you seems to be strangly more firm compared to the rest of\nthe complex.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25233,
+    "key": 0
+   },
+   "west": {
+    "to": 25231,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25233,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25242,
+    "key": 0
+   },
+   "south": {
+    "to": 25232,
+    "key": 0
+   },
+   "west": {
+    "to": 25234,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25234,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25241,
+    "key": 0
+   },
+   "east": {
+    "to": 25233,
+    "key": 0
+   },
+   "south": {
+    "to": 25231,
+    "key": 0
+   },
+   "west": {
+    "to": 25235,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25235,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25240,
+    "key": 0
+   },
+   "east": {
+    "to": 25234,
+    "key": 0
+   },
+   "south": {
+    "to": 25230,
+    "key": 0
+   },
+   "west": {
+    "to": 25236,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25236,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25239,
+    "key": 0
+   },
+   "east": {
+    "to": 25235,
+    "key": 0
+   },
+   "south": {
+    "to": 25229,
+    "key": 0
+   },
+   "west": {
+    "to": 25237,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25237,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25238,
+    "key": 0
+   },
+   "east": {
+    "to": 25236,
+    "key": 0
+   },
+   "south": {
+    "to": 25228,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25238,
+  "name": "The Prison Courtyard",
+  "description": "There is a a gruesome scene before you.  In the middle of the room is a\ndecrepid table with chains and other implements of torture.  Various\ndecaying bodyparts lie across the table.  There seems to have been some sort\nof sacrifice made here, and by the stains of fresh blood on the floor, it\nhas been performed recently.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25247,
+    "key": 0
+   },
+   "east": {
+    "to": 25239,
+    "key": 0
+   },
+   "south": {
+    "to": 25237,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25239,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25246,
+    "key": 0
+   },
+   "east": {
+    "to": 25240,
+    "key": 0
+   },
+   "south": {
+    "to": 25236,
+    "key": 0
+   },
+   "west": {
+    "to": 25238,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25240,
+  "name": "The Center of the Prison Courtyard",
+  "description": "You now stand at the very center of the courtyard.  Various pieces of\ndebris lie on the ground.  A bunch of bones thrown have been tossed upon a\npile in the center of the room.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25245,
+    "key": 0
+   },
+   "east": {
+    "to": 25241,
+    "key": 0
+   },
+   "south": {
+    "to": 25235,
+    "key": 0
+   },
+   "west": {
+    "to": 25239,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25241,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25244,
+    "key": 0
+   },
+   "east": {
+    "to": 25242,
+    "key": 0
+   },
+   "south": {
+    "to": 25234,
+    "key": 0
+   },
+   "west": {
+    "to": 25240,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25242,
+  "name": "The Prison Courtyard",
+  "description": "In this part of the courtyard, there is a cluster of crude weapons and\ntools on the floor.  Different vulgar messages and pictures have been carved\ninto the ground.  One word stands out above the rest................ \n'Greed'.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "consecrated", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25243,
+    "key": 0
+   },
+   "south": {
+    "to": 25233,
+    "key": 0
+   },
+   "west": {
+    "to": 25241,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25243,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25252,
+    "key": 0
+   },
+   "south": {
+    "to": 25242,
+    "key": 0
+   },
+   "west": {
+    "to": 25244,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25244,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25251,
+    "key": 0
+   },
+   "east": {
+    "to": 25243,
+    "key": 0
+   },
+   "south": {
+    "to": 25241,
+    "key": 0
+   },
+   "west": {
+    "to": 25245,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25245,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25250,
+    "key": 0
+   },
+   "east": {
+    "to": 25244,
+    "key": 0
+   },
+   "south": {
+    "to": 25240,
+    "key": 0
+   },
+   "west": {
+    "to": 25246,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25246,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25249,
+    "key": 0
+   },
+   "east": {
+    "to": 25245,
+    "key": 0
+   },
+   "south": {
+    "to": 25239,
+    "key": 0
+   },
+   "west": {
+    "to": 25247,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25247,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "north": {
+    "to": 25248,
+    "key": 0
+   },
+   "east": {
+    "to": 25246,
+    "key": 0
+   },
+   "south": {
+    "to": 25238,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25248,
+  "name": "Northwest corner of the Courtyard",
+  "description": "In the middle of all this mayhem, you come across a clearing.  The ground\nseems have been recently swept.  Pieces of broken furniture and various\ntools have been neatly arranged into separate piles.  In the center of it\nall calmly sits a simple table and chair.  This scene seems quite unusual\nconsidering the chaos surrounding you.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 25249,
+    "key": 0
+   },
+   "south": {
+    "to": 25247,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25249,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 25250,
+    "key": 0
+   },
+   "south": {
+    "to": 25246,
+    "key": 0
+   },
+   "west": {
+    "to": 25248,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25250,
+  "name": "The Prison Courtyard",
+  "description": "A table has been set here.  A few spell components have been arranged,\nperhaps for a ritual of sorts.  Different flasks and magical herbs are\nstrewn about.  On the table a bunch of spellbooks slowly gather dust.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 25251,
+    "key": 0
+   },
+   "south": {
+    "to": 25245,
+    "key": 0
+   },
+   "west": {
+    "to": 25249,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25251,
+  "name": "The Prison Courtyard",
+  "description": "Screams of torture and pain echo through out the courtyard.  Puddles of\ndried blood are strewn across the walls and floor.  The head of a prison\nguard lies in the corner.  The dirt floor has become saturated with moisture\nover the years and is now more like mud.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 25252,
+    "key": 0
+   },
+   "south": {
+    "to": 25244,
+    "key": 0
+   },
+   "west": {
+    "to": 25250,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 25252,
+  "name": "Northeast corner of the Courtyard",
+  "description": "This part of the courtyard seems to have been made into some kind of\nfort.  A bunch of burned wreckage has been collected and arranged in the\nform of a crude wall.  Along this wall are pieces of wood and metal\nsharpened to a point, a small fire burning beside it.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 25243,
+    "key": 0
+   },
+   "west": {
+    "to": 25251,
+    "key": 0
+   }
+  }
+ }
+]

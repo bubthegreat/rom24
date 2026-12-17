@@ -1,6 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, merc
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
 
 
 @api.spell(
@@ -16,13 +21,11 @@ from rom24 import merc
     msg_off="!Detect Poison!",
     msg_obj="",
 )
-def spell_detect_poison(ctx):
-    sn = ctx.sn
-    level = ctx.level
+def spell_detect_poison(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_detect_poison: tell whether a food or drink container is poisoned."""
     ch = ctx.ch
     victim = ctx.target
-    target = ctx.target_type
-    obj = victim  # TAR_OBJ_INV: the target is the object
+    obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type == merc.ITEM_DRINK_CON or obj.item_type == merc.ITEM_FOOD:
         if obj.value[3] != 0:
             ch.send("You smell poisonous fumes.\n")

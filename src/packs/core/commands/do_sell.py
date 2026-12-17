@@ -1,17 +1,19 @@
-import random
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, game_utils, handler_game, hooks, merc, shop_utils
+from rom24.flags import ExtraFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import shop_utils
 
-
-def do_sell(ctx):
+def do_sell(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_sell: sell a carried item to the shopkeeper in the room, who must be willing to buy it."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -23,18 +25,16 @@ def do_sell(ctx):
         return
     item = ch.get_item_carry(arg, ch)
     if not item:
-        handler_game.act(
-            "$n tells you 'You don't have that item'.", keeper, None, ch, merc.TO_VICT
-        )
+        handler_game.act("$n tells you 'You don't have that item'.", keeper, None, ch, merc.TO_VICT)
         ch.reply = keeper
         return
     if not ch.can_drop_item(item):
         ch.send("You can't let go of it.\n")
         return
+    if hooks.refused(ch, "sell", item):
+        return
     if not keeper.can_see_item(item):
-        handler_game.act(
-            "$n doesn't see what you are offering.", keeper, None, ch, merc.TO_VICT
-        )
+        handler_game.act("$n doesn't see what you are offering.", keeper, None, ch, merc.TO_VICT)
         return
     cost = shop_utils.get_cost(keeper, item, False)
     if cost <= 0:
@@ -51,38 +51,38 @@ def do_sell(ctx):
         return
     handler_game.act("$n sells $p.", ch, item, None, merc.TO_ROOM)
     # haggle
-    roll = random.randint(1, 99)
-    if not item.flags.sell_extract and roll < ch.get_skill("haggle"):
+    roll = game_utils.number_percent()
+    if not item.extra_flags & ExtraFlag.SELL_EXTRACT and roll < ch.get_skill("haggle"):
         ch.send("You haggle with the shopkeeper.\n")
-        cost += item.cost // 2 * roll // 100
-        cost = min(cost, 95 * shop_utils.get_cost(keeper, item, True) // 100)
+        cost += game_utils.c_div(game_utils.c_div(item.cost, 2) * roll, 100)
+        cost = min(cost, game_utils.c_div(95 * shop_utils.get_cost(keeper, item, True), 100))
         cost = min(cost, (keeper.silver + 100 * keeper.gold))
         if ch.is_pc:
-            ch.check_improve("haggle", True, 4)
+            cast("Pc", ch).check_improve("haggle", True, 4)  # Pc: is_pc above (see Living.is_npc)
     handler_game.act(
         "You sell $p for %d silver and %d gold piece%s."
-        % (cost - (cost // 100) * 100, cost // 100, ("" if cost == 1 else "s")),
+        % (cost - game_utils.c_div(cost, 100) * 100, game_utils.c_div(cost, 100), ("" if cost == 1 else "s")),
         ch,
         item,
         None,
         merc.TO_CHAR,
     )
-    ch.gold += cost // 100
-    ch.silver += cost - (cost // 100) * 100
+    ch.gold += game_utils.c_div(cost, 100)
+    ch.silver += cost - game_utils.c_div(cost, 100) * 100
 
     keeper.deduct_cost(cost)
     if keeper.gold < 0:
         keeper.gold = 0
     if keeper.silver < 0:
         keeper.silver = 0
-    if item.item_type == merc.ITEM_TRASH or item.flags.sell_extract:
+    if item.item_type == merc.ITEM_TRASH or item.extra_flags & ExtraFlag.SELL_EXTRACT:
         item.extract()
     else:
         ch.get(item)
         if item.timer:
-            item.flags.had_timer = True
+            item.extra_flags |= ExtraFlag.HAD_TIMER
         else:
-            item.timer = random.randint(50, 100)
+            item.timer = game_utils.number_range(50, 100)
         shop_utils.obj_to_keeper(item, keeper)
     return
 

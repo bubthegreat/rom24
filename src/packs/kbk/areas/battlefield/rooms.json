@@ -1,0 +1,1616 @@
+[
+ {
+  "vnum": 23100,
+  "name": "Eastern Trail",
+  "description": "This dusty trail extends to the west towards great fields and hills. The\ntrodden dirt beneath you looks used by thousands of soldiers, carts, and\nhorses.\n",
+  "sector_type": 2,
+  "room_flags": ["no_newbie"],
+  "exits": {
+   "east": {
+    "to": 7802,
+    "key": 0
+   },
+   "west": {
+    "to": 23101,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23101,
+  "name": "Eastern Trail",
+  "description": "This dusty trail extends to the west towards great fields and hills. The\ntrodden dirt beneath you looks used by thousands of soldiers, carts, and\nhorses.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23100,
+    "key": 0
+   },
+   "west": {
+    "to": 23102,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23102,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. Fields\nextend in all directions, except a trail leads off in the eastern direction.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23114,
+    "key": 0
+   },
+   "east": {
+    "to": 23101,
+    "key": 0
+   },
+   "south": {
+    "to": 23103,
+    "key": 0
+   },
+   "west": {
+    "to": 23115,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23103,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23102,
+    "key": 0
+   },
+   "south": {
+    "to": 23104,
+    "key": 0
+   },
+   "west": {
+    "to": 23116,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23104,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23103,
+    "key": 0
+   },
+   "west": {
+    "to": 23105,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23105,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23116,
+    "key": 0
+   },
+   "east": {
+    "to": 23104,
+    "key": 0
+   },
+   "south": {
+    "to": 23117,
+    "key": 0
+   },
+   "west": {
+    "to": 23106,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23106,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23108,
+    "key": 0
+   },
+   "east": {
+    "to": 23105,
+    "key": 0
+   },
+   "south": {
+    "to": 23119,
+    "key": 0
+   },
+   "up": {
+    "to": 23126,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23107,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23112,
+    "key": 0
+   },
+   "east": {
+    "to": 23114,
+    "key": 0
+   },
+   "south": {
+    "to": 23115,
+    "key": 0
+   },
+   "west": {
+    "to": 23110,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23108,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23109,
+    "key": 0
+   },
+   "east": {
+    "to": 23116,
+    "key": 0
+   },
+   "south": {
+    "to": 23106,
+    "key": 0
+   },
+   "up": {
+    "to": 23128,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23109,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23110,
+    "key": 0
+   },
+   "east": {
+    "to": 23115,
+    "key": 0
+   },
+   "south": {
+    "to": 23108,
+    "key": 0
+   },
+   "up": {
+    "to": 23130,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23110,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23111,
+    "key": 0
+   },
+   "east": {
+    "to": 23107,
+    "key": 0
+   },
+   "south": {
+    "to": 23109,
+    "key": 0
+   },
+   "up": {
+    "to": 23132,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23111,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23136,
+    "key": 0
+   },
+   "east": {
+    "to": 23112,
+    "key": 0
+   },
+   "south": {
+    "to": 23110,
+    "key": 0
+   },
+   "west": {
+    "to": 23139,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23112,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23113,
+    "key": 0
+   },
+   "south": {
+    "to": 23107,
+    "key": 0
+   },
+   "west": {
+    "to": 23111,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23113,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 23114,
+    "key": 0
+   },
+   "west": {
+    "to": 23112,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23114,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23113,
+    "key": 0
+   },
+   "south": {
+    "to": 23102,
+    "key": 0
+   },
+   "west": {
+    "to": 23107,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23115,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23107,
+    "key": 0
+   },
+   "east": {
+    "to": 23102,
+    "key": 0
+   },
+   "south": {
+    "to": 23116,
+    "key": 0
+   },
+   "west": {
+    "to": 23109,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23116,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23115,
+    "key": 0
+   },
+   "east": {
+    "to": 23103,
+    "key": 0
+   },
+   "south": {
+    "to": 23105,
+    "key": 0
+   },
+   "west": {
+    "to": 23108,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23117,
+  "name": "Southern Trail",
+  "description": "This dusty trail is south of the great March Hill. The trodden dirt beneath\nyou looks used by thousands of soldiers, carts, and horses.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23105,
+    "key": 0
+   },
+   "south": {
+    "to": 23118,
+    "key": 0
+   },
+   "west": {
+    "to": 23119,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23118,
+  "name": "Southern Trail",
+  "description": "This dusty trail is south of the great March Hill. The trodden dirt beneath\nyou looks used by thousands of soldiers, carts, and horses.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23117,
+    "key": 0
+   },
+   "west": {
+    "to": 23120,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23119,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23106,
+    "key": 0
+   },
+   "east": {
+    "to": 23117,
+    "key": 0
+   },
+   "south": {
+    "to": 23120,
+    "key": 0
+   },
+   "west": {
+    "to": 23123,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23120,
+  "name": "Southern Trail",
+  "description": "This dusty trail is south of the great March Hill. The trodden dirt beneath\nyou looks used by thousands of soldiers, carts, and horses.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23119,
+    "key": 0
+   },
+   "east": {
+    "to": 23118,
+    "key": 0
+   },
+   "south": {
+    "to": 23121,
+    "key": 0
+   },
+   "west": {
+    "to": 23122,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23121,
+  "name": "Southern Trail",
+  "description": "This dusty trail is south of the great March Hill. The trodden dirt beneath\nyou looks used by thousands of soldiers, carts, and horses.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23120,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23122,
+  "name": "Southern Trail",
+  "description": "This dusty trail is south of the great March Hill. The trodden dirt beneath\nyou looks used by thousands of soldiers, carts, and horses.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23123,
+    "key": 0
+   },
+   "east": {
+    "to": 23120,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23123,
+  "name": "Southern Trail",
+  "description": "This dusty trail is south of the great March Hill. The trodden dirt beneath\nyou looks used by thousands of soldiers, carts, and horses.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23124,
+    "key": 0
+   },
+   "east": {
+    "to": 23119,
+    "key": 0
+   },
+   "south": {
+    "to": 23122,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23124,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23133,
+    "key": 0
+   },
+   "south": {
+    "to": 23123,
+    "key": 0
+   },
+   "west": {
+    "to": 23146,
+    "key": 0
+   },
+   "up": {
+    "to": 23125,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23125,
+  "name": "March Hill",
+  "description": "You are standing atop March Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see Storm Hill in the north west direction of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23127,
+    "key": 0
+   },
+   "east": {
+    "to": 23126,
+    "key": 0
+   },
+   "down": {
+    "to": 23124,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23126,
+  "name": "March Hill",
+  "description": "You are standing atop March Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see Storm Hill in the north west direction of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23128,
+    "key": 0
+   },
+   "west": {
+    "to": 23125,
+    "key": 0
+   },
+   "down": {
+    "to": 23106,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23127,
+  "name": "March Hill",
+  "description": "You are standing atop March Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see Storm Hill in the north west direction of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23129,
+    "key": 0
+   },
+   "east": {
+    "to": 23128,
+    "key": 0
+   },
+   "south": {
+    "to": 23125,
+    "key": 0
+   },
+   "down": {
+    "to": 23133,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23128,
+  "name": "March Hill",
+  "description": "You are standing atop March Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see Storm Hill in the north west direction of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23130,
+    "key": 0
+   },
+   "south": {
+    "to": 23126,
+    "key": 0
+   },
+   "west": {
+    "to": 23127,
+    "key": 0
+   },
+   "down": {
+    "to": 23108,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23129,
+  "name": "March Hill",
+  "description": "You are standing atop March Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see Storm Hill in the north west direction of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23131,
+    "key": 0
+   },
+   "east": {
+    "to": 23130,
+    "key": 0
+   },
+   "south": {
+    "to": 23127,
+    "key": 0
+   },
+   "down": {
+    "to": 23134,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23130,
+  "name": "March Hill",
+  "description": "You are standing atop March Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see Storm Hill in the north west direction of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23132,
+    "key": 0
+   },
+   "south": {
+    "to": 23128,
+    "key": 0
+   },
+   "west": {
+    "to": 23129,
+    "description": "Exit description\n",
+    "key": 0
+   },
+   "down": {
+    "to": 23109,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23131,
+  "name": "March Hill",
+  "description": "You are standing atop March Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see Storm Hill in the north west direction of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 23132,
+    "key": 0
+   },
+   "south": {
+    "to": 23129,
+    "key": 0
+   },
+   "down": {
+    "to": 23135,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23132,
+  "name": "March Hill",
+  "description": "You are standing atop March Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see Storm Hill in the north west direction of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "south": {
+    "to": 23130,
+    "key": 0
+   },
+   "west": {
+    "to": 23131,
+    "key": 0
+   },
+   "down": {
+    "to": 23110,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23133,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23134,
+    "key": 0
+   },
+   "south": {
+    "to": 23124,
+    "key": 0
+   },
+   "west": {
+    "to": 23147,
+    "key": 0
+   },
+   "up": {
+    "to": 23127,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23134,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23135,
+    "key": 0
+   },
+   "south": {
+    "to": 23133,
+    "key": 0
+   },
+   "west": {
+    "to": 23148,
+    "key": 0
+   },
+   "up": {
+    "to": 23127,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23135,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23139,
+    "key": 0
+   },
+   "south": {
+    "to": 23134,
+    "key": 0
+   },
+   "west": {
+    "to": 23149,
+    "key": 0
+   },
+   "up": {
+    "to": 23131,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23136,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23137,
+    "key": 0
+   },
+   "south": {
+    "to": 23111,
+    "key": 0
+   },
+   "west": {
+    "to": 23138,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23137,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 23136,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23138,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23166,
+    "key": 0
+   },
+   "east": {
+    "to": 23136,
+    "key": 0
+   },
+   "south": {
+    "to": 23139,
+    "key": 0
+   },
+   "west": {
+    "to": 23169,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23139,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23138,
+    "key": 0
+   },
+   "east": {
+    "to": 23111,
+    "key": 0
+   },
+   "south": {
+    "to": 23135,
+    "key": 0
+   },
+   "west": {
+    "to": 23140,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23140,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23139,
+    "key": 0
+   },
+   "south": {
+    "to": 23149,
+    "key": 0
+   },
+   "west": {
+    "to": 23141,
+    "key": 0
+   },
+   "up": {
+    "to": 23175,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23141,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23140,
+    "key": 0
+   },
+   "south": {
+    "to": 23142,
+    "key": 0
+   },
+   "west": {
+    "to": 23150,
+    "key": 0
+   },
+   "up": {
+    "to": 23174,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23142,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23141,
+    "key": 0
+   },
+   "east": {
+    "to": 23149,
+    "key": 0
+   },
+   "south": {
+    "to": 23143,
+    "key": 0
+   },
+   "west": {
+    "to": 23151,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23143,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23142,
+    "key": 0
+   },
+   "east": {
+    "to": 23148,
+    "key": 0
+   },
+   "south": {
+    "to": 23144,
+    "key": 0
+   },
+   "west": {
+    "to": 23152,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23144,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23143,
+    "key": 0
+   },
+   "east": {
+    "to": 23147,
+    "key": 0
+   },
+   "south": {
+    "to": 23145,
+    "key": 0
+   },
+   "west": {
+    "to": 23153,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23145,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23144,
+    "key": 0
+   },
+   "east": {
+    "to": 23146,
+    "key": 0
+   },
+   "south": {
+    "to": 23155,
+    "key": 0
+   },
+   "west": {
+    "to": 23154,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23146,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23147,
+    "key": 0
+   },
+   "east": {
+    "to": 23124,
+    "key": 0
+   },
+   "south": {
+    "to": 23156,
+    "key": 0
+   },
+   "west": {
+    "to": 23145,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23147,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23148,
+    "key": 0
+   },
+   "east": {
+    "to": 23133,
+    "key": 0
+   },
+   "south": {
+    "to": 23146,
+    "key": 0
+   },
+   "west": {
+    "to": 23144,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23148,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23149,
+    "key": 0
+   },
+   "east": {
+    "to": 23134,
+    "key": 0
+   },
+   "south": {
+    "to": 23147,
+    "key": 0
+   },
+   "west": {
+    "to": 23143,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23149,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23140,
+    "key": 0
+   },
+   "east": {
+    "to": 23135,
+    "key": 0
+   },
+   "south": {
+    "to": 23148,
+    "key": 0
+   },
+   "west": {
+    "to": 23142,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23150,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23141,
+    "key": 0
+   },
+   "south": {
+    "to": 23151,
+    "key": 0
+   },
+   "up": {
+    "to": 23173,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23151,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23150,
+    "key": 0
+   },
+   "east": {
+    "to": 23142,
+    "key": 0
+   },
+   "south": {
+    "to": 23152,
+    "key": 0
+   },
+   "west": {
+    "to": 23157,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23152,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23151,
+    "key": 0
+   },
+   "east": {
+    "to": 23143,
+    "key": 0
+   },
+   "south": {
+    "to": 23153,
+    "key": 0
+   },
+   "west": {
+    "to": 23158,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23153,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23152,
+    "key": 0
+   },
+   "east": {
+    "to": 23144,
+    "key": 0
+   },
+   "south": {
+    "to": 23154,
+    "key": 0
+   },
+   "west": {
+    "to": 23159,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23154,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23153,
+    "key": 0
+   },
+   "east": {
+    "to": 23145,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23155,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23145,
+    "key": 0
+   },
+   "east": {
+    "to": 23156,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23156,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23146,
+    "key": 0
+   },
+   "west": {
+    "to": 23155,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23157,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23160,
+    "key": 0
+   },
+   "east": {
+    "to": 23151,
+    "key": 0
+   },
+   "south": {
+    "to": 23158,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23158,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23157,
+    "key": 0
+   },
+   "east": {
+    "to": 23152,
+    "key": 0
+   },
+   "south": {
+    "to": 23159,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23159,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23158,
+    "key": 0
+   },
+   "east": {
+    "to": 23153,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23160,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23161,
+    "key": 0
+   },
+   "south": {
+    "to": 23157,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23161,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23162,
+    "key": 0
+   },
+   "east": {
+    "to": 23167,
+    "key": 0
+   },
+   "south": {
+    "to": 23160,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23162,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23163,
+    "key": 0
+   },
+   "south": {
+    "to": 23161,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23163,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23164,
+    "key": 0
+   },
+   "south": {
+    "to": 23167,
+    "key": 0
+   },
+   "west": {
+    "to": 23162,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23164,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23165,
+    "key": 0
+   },
+   "south": {
+    "to": 23168,
+    "key": 0
+   },
+   "west": {
+    "to": 23163,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23165,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 23166,
+    "key": 0
+   },
+   "south": {
+    "to": 23169,
+    "key": 0
+   },
+   "west": {
+    "to": 23164,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23166,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "south": {
+    "to": 23138,
+    "key": 0
+   },
+   "west": {
+    "to": 23165,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23167,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23163,
+    "key": 0
+   },
+   "east": {
+    "to": 23168,
+    "key": 0
+   },
+   "west": {
+    "to": 23161,
+    "key": 0
+   },
+   "up": {
+    "to": 23172,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23168,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23164,
+    "key": 0
+   },
+   "east": {
+    "to": 23169,
+    "key": 0
+   },
+   "west": {
+    "to": 23167,
+    "key": 0
+   },
+   "up": {
+    "to": 23171,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23169,
+  "name": "Bloody fields",
+  "description": "Shouts and screams pierce the air from near and afar. Metal clangs can be\nheard from all around. The filthy soil is wet, soaked with blood. The\nfields extend in all directions.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 23165,
+    "key": 0
+   },
+   "east": {
+    "to": 23138,
+    "key": 0
+   },
+   "west": {
+    "to": 23168,
+    "key": 0
+   },
+   "up": {
+    "to": 23170,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23170,
+  "name": "Storm Hill",
+  "description": "You are standing atop Storm Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see March Hill south of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "south": {
+    "to": 23175,
+    "key": 0
+   },
+   "west": {
+    "to": 23171,
+    "key": 0
+   },
+   "down": {
+    "to": 23169,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23171,
+  "name": "Storm Hill",
+  "description": "You are standing atop Storm Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see March Hill south of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 23170,
+    "key": 0
+   },
+   "south": {
+    "to": 23174,
+    "key": 0
+   },
+   "west": {
+    "to": 23172,
+    "key": 0
+   },
+   "down": {
+    "to": 23168,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23172,
+  "name": "Storm Hill",
+  "description": "You are standing atop Storm Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see March Hill south of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 23171,
+    "key": 0
+   },
+   "south": {
+    "to": 23173,
+    "key": 0
+   },
+   "down": {
+    "to": 23167,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23173,
+  "name": "Storm Hill",
+  "description": "You are standing atop Storm Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see March Hill south of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23172,
+    "key": 0
+   },
+   "east": {
+    "to": 23174,
+    "key": 0
+   },
+   "down": {
+    "to": 23150,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23174,
+  "name": "Storm Hill",
+  "description": "You are standing atop Storm Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see March Hill south of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23171,
+    "key": 0
+   },
+   "east": {
+    "to": 23175,
+    "key": 0
+   },
+   "west": {
+    "to": 23173,
+    "key": 0
+   },
+   "down": {
+    "to": 23141,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23175,
+  "name": "Storm Hill",
+  "description": "You are standing atop Storm Hill.  Fields strewn with blood surround you and\npiles of corpses cover the ground.  More metal clanging can be heard from\naround and beneath you.  You can see March Hill south of you.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 23170,
+    "key": 0
+   },
+   "west": {
+    "to": 23174,
+    "key": 0
+   },
+   "down": {
+    "to": 23140,
+    "key": 0
+   }
+  }
+ }
+]

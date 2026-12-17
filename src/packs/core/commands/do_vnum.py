@@ -1,15 +1,17 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import api
-
 
 # ofind and mfind replaced with vnum, vnum skill also added */
-def do_vnum(ctx):
+def do_vnum(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_vnum: find objects ("obj"), mobs ("mob") or skills ("skill") by name, or both
+    objects and mobs with no keyword.
+    """
     ch = ctx.ch
     argument = ctx.arg
     string, arg = game_utils.read_word(argument)

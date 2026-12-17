@@ -1,17 +1,16 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, handler_game, merc, settings
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import settings
-from rom24 import handler_game
 
 # RT anti-newbie code
-def do_newlock(ctx):
+def do_newlock(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_newlock: toggle the lock that keeps new characters out. Logs to wiznet."""
     ch = ctx.ch
-    argument = ctx.arg
     if not settings.NEWLOCK:
         handler_game.wiznet("$N locks out new characters.", ch, None, 0, 0, 0)
         ch.send("New characters have been locked out.\n")

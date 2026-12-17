@@ -1,0 +1,42 @@
+[
+ {
+  "command": "M",
+  "arg1": 27503,
+  "arg2": 1,
+  "arg3": 27507,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 27503,
+  "arg2": -1,
+  "arg3": 16
+ },
+ {
+  "command": "E",
+  "arg1": 27503,
+  "arg2": -1,
+  "arg3": 18,
+  "slot": "dual_wield"
+ },
+ {
+  "command": "M",
+  "arg1": 27502,
+  "arg2": 1,
+  "arg3": 27510,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 27502,
+  "arg2": -1,
+  "arg3": 16
+ },
+ {
+  "command": "E",
+  "arg1": 27502,
+  "arg2": -1,
+  "arg3": 18,
+  "slot": "dual_wield"
+ }
+]

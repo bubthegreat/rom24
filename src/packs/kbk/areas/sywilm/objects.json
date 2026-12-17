@@ -1,0 +1,80 @@
+[
+ {
+  "vnum": 26100,
+  "name": "spring clear water",
+  "short_descr": "a crystal clear spring",
+  "description": "A small pool of water bubbles up from between several rocks.",
+  "material": "stone",
+  "item_type": "fountain",
+  "value": [1000000, 1000000, "water", 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 26101,
+  "name": "water river",
+  "short_descr": "the cool, clear river",
+  "description": "",
+  "material": "unknown",
+  "item_type": "fountain",
+  "value": [1000000, 1000000, "water", 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 26102,
+  "name": "drab wool woolen cloak pile",
+  "short_descr": "a drab, woolen cloak",
+  "description": "A drab pile of wool lies in a heap on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 25],
+  "level": 0,
+  "weight": 7,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 26103,
+  "name": "bracer leather worn",
+  "short_descr": "a worn leather bracer",
+  "description": "A worn piece of leather lies on the ground here.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [6, 11, 7, 7, 2],
+  "level": 25,
+  "weight": 9,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 26153,
+  "name": "staff crystal",
+  "short_descr": "a crystal staff",
+  "description": "A beautiful crystaline staff lies here amongst the treasure.",
+  "material": "stone",
+  "item_type": "staff",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [70, 5, 5, "heal", 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 800
+ }
+]

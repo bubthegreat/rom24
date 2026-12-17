@@ -1,0 +1,71 @@
+[
+ {
+  "vnum": 26000,
+  "name": "pill health",
+  "short_descr": "a pill of health",
+  "description": "A small pill with 'HEALTH' written on it lies here.",
+  "material": "mineral",
+  "item_type": "pill",
+  "extra_flags": ["hum", "rot_death", "melt_drop"],
+  "wear_flags": ["take"],
+  "value": [60, "heal", "heal", "cure poison", "cure disease"],
+  "level": 60,
+  "weight": 8,
+  "cost": 3
+ },
+ {
+  "vnum": 26002,
+  "name": "shotgun sawed coliseum victory",
+  "short_descr": "a sawed-off shotgun named 'Coliseum Victory'",
+  "description": "A huge, stocky shotgun lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "no_remove", "rot_death", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 30, 2, 6, 1],
+  "level": 55,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -4,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 15,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 26010,
+  "name": "trophy %s arenatrophy",
+  "short_descr": "a trophy of the kill of %s",
+  "description": "The trophy of the kill of %s is here.",
+  "material": "flesh",
+  "item_type": "trash",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ }
+]

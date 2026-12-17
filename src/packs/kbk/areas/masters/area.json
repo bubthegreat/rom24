@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Arcana Cabal",
+ "credits": "{CABAL} Zornath Tower of Eternal Collective",
+ "file_name": "masters.are",
+ "index": 47,
+ "min_vnum": 5800,
+ "max_vnum": 5899
+}

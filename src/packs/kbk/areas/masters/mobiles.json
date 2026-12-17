@@ -1,0 +1,162 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 3,
+    "cabal": "arcana",
+    "progs": {
+     "greet": "greet_prog_inner_guardian",
+     "death": "death_prog_inner_guardian"
+    }
+   }
+  },
+  "vnum": 5800,
+  "name": "inner seneschal guardian",
+  "short_descr": "The Seneschal",
+  "long_descr": "The Seneschal of Magic stands here, silently guarding the Tower's secrets.\n",
+  "description": "This ghostly figure is among the strongest sorcerers of the land.  He\nwears thick, well-adorned robes bearing countless arcane runes and\nenchantments.  The very power of this wizard emanates forth from within him,\nforming an aura of pure magic about him.  He stands here, guarding the\nTower's secrets and the Orb of Magic with his very life.  \n",
+  "race": "elf",
+  "sex": 1,
+  "level": 60,
+  "alignment": 1000,
+  "act": ["npc", "sentinel", "mage", "nopurge", "changer", "inner_guardian", "banker"],
+  "off_flags": ["kick"],
+  "imm_flags": ["summon", "charm", "drowning"],
+  "res_flags": ["charm", "magic", "fire"],
+  "vuln_flags": ["iron"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 30,
+  "hit_dice": [2, 500, 5500],
+  "mana_dice": [1, 1, 3999],
+  "dam_dice": [10, 10, 10],
+  "dam_type": 19,
+  "armor": [-90, -90, -90, -200],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none",
+  "spec_fun": "spec_seneschal"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0,
+    "cabal": "arcana"
+   }
+  },
+  "vnum": 5801,
+  "name": "healer adept",
+  "short_descr": "an adept",
+  "long_descr": "An adept and healer of the Eternal Collective is here.\n",
+  "description": "He is an old, wise cleric giving aid to those of the Eternal Collective.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 60,
+  "alignment": 1000,
+  "act": ["npc", "sentinel", "cleric", "nopurge", "healer", "banker"],
+  "off_flags": ["dodge", "fast", "kick", "parry"],
+  "imm_flags": ["summon", "charm", "magic"],
+  "res_flags": ["weapon"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hit_dice": [1, 1, 1999],
+  "mana_dice": [1, 1, 999],
+  "dam_dice": [2, 4, 30],
+  "dam_type": 20,
+  "armor": [-150, -150, -150, -150],
+  "start_pos": 8,
+  "default_pos": 8,
+  "wealth": 1000,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 5802,
+  "name": "fiery red demon",
+  "short_descr": "a fiery demon",
+  "long_descr": "A red, fiery demon is looking around very angry.\n",
+  "description": "A big red demon, you feel like it is flaming.\n",
+  "race": "unique",
+  "sex": 1,
+  "level": 40,
+  "alignment": -1000,
+  "act": ["npc", "sentinel"],
+  "off_flags": ["dodge", "fast", "kick"],
+  "hitroll": 30,
+  "hit_dice": [1, 1, 1],
+  "mana_dice": [1, 1, 1],
+  "dam_dice": [2, 4, 20],
+  "dam_type": 3,
+  "armor": [-150, -150, -150, -150],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0,
+    "cabal": "arcana",
+    "progs": {
+     "greet": "greet_prog_outer_guardian",
+     "death": "death_prog_outer_guardian",
+     "attack": "attack_prog_outer_guardian",
+     "move": "move_prog_outer_guardian"
+    }
+   }
+  },
+  "vnum": 5803,
+  "name": "sorceress outer",
+  "short_descr": "the high sorceress",
+  "long_descr": "The high sorceress stands calmly before the gate to her tower.\n",
+  "description": "A tall elven sorceress stands garbed in gray robes. Her fists are laced in dark, thick charges of electricity.\n",
+  "race": "elf",
+  "sex": 0,
+  "level": 60,
+  "act": ["npc", "sentinel", "stay_area", "mage", "no_track", "outer_guardian"],
+  "affected_by": ["protect_evil", "pass_door", "haste"],
+  "imm_flags": ["summon", "charm"],
+  "res_flags": ["charm", "magic", "fire"],
+  "vuln_flags": ["iron"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 10,
+  "hit_dice": [2, 500, 4500],
+  "mana_dice": [1, 1, 4999],
+  "dam_dice": [1, 1, 40],
+  "dam_type": 19,
+  "armor": [-600, -600, -600, -600],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none",
+  "spec_fun": "spec_cast_mage"
+ }
+]

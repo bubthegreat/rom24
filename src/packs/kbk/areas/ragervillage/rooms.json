@@ -1,0 +1,174 @@
+[
+ {
+  "vnum": 5700,
+  "name": "A muddy track",
+  "description": "Water from the waterfall to the east has drained onto this path, changing\nwhat would have otherwise been dirt into thick mud.  Multitudes of deep\nfootprints create grooves within the muddy surface, making it apparent that\nthis hidden path is often trudged upon.  Fields of tall, swaying grass line\neither side of the track, and trees can be seen in the distance to the north\nand south.  To the west, the mud ends abruptly and a field of grass begins,\nand in the distance, what appear to be a number of huts dot the landscape. \nA sound reminiscent of clashing metal echoes throughout the fields.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_newbie", "no_gate", "no_consecrate"],
+  "mana_rate": 0,
+  "exits": {
+   "east": {
+    "to": 5281
+   },
+   "west": {
+    "to": 5701,
+    "description": "A path is overrun by grass and other plant life to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 5701,
+  "name": "Grassy fields",
+  "description": "Grass has slowly overgrown and overrun this section of the east-west\npath.  Certain areas of trampled grass leave evidence of regular travel and\nmovement.  Lining either side of the grassy path-like field are\nsignificantly taller grass and occasional trees.  Towards the east, the\ngrass fades onto a muddy path.  Westward, a small gate gives way to an\narrangement of primitive huts.  The sound of clashing metal echoes loudly\nfrom the village to the west and from a massive hut in the distant south,\nunreachable from here due to the overgrowth.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 5700,
+    "description": "A muddy track lies to the east.\n"
+   },
+   "west": {
+    "to": 5702,
+    "description": "A set of village gates lie to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 5702,
+  "name": "The village gates",
+  "description": "Gates to the village to the west stand erect here, decorated on either\nside by rows of skulls and bloody heads impaled on pikes.  The gates appear\nto be wide open, allowing easy access into and out of the village.  The\nadvance of the grass from the east ends here, giving way to a wide area of\ndirt and pebbles.  Spread out towards the west upon a wide dirt path are a\nnumber of man-made huts, occupied by the barbarians inhabitants of the\nvillage.  Some barbarians roam the village, carrying resources such as\nfirewood, meat, water, and even full-grown dead cattle, while others still\nspar within the village perimeter.  Towards the east, a grassy field\nblankets the landscape.  Southward, the entrance to a large hut, spewing\nsmoke from a hole in the roof, stands.  Towards the north, the entrance to a\nsecond large hut stands.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 5703,
+    "description": "The entrance to a large hut lies to the north.\n"
+   },
+   "east": {
+    "to": 5701,
+    "description": "A path leads out from the village into a grassy field to the east.  \n"
+   },
+   "south": {
+    "to": 5706,
+    "description": "The entrance to a large hut lies to the south.\n"
+   },
+   "west": {
+    "to": 5704,
+    "description": "The village square lies to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 5703,
+  "name": "A large wooden hut",
+  "description": "Furs, hides, and even human flesh hang from the walls of this grotesque\nhut.  An assortment of scalps and entire heads, beast and human, hang from\nhooks on the walls as trophies of barbarian victory.  The floor is composed\nof rough dirt and rock, stained red with dried blood near the walls as a\nresult of dripping blood from the barbarian trophies.  Barbarians enter the\nhut periodically to hang another body part on the walls, admire the\nsurroundings briefly, and leave as quickly as they came.  The exit to the\nhut is towards the south.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 5702,
+    "description": "The entrance to the village lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 5704,
+  "name": "The village square",
+  "description": "A wide area of dirt is spread out here.  Huts encircle and face a large\nbonfire site in the middle of the village, where barbarians carry out\nceremonies and customary rituals.  In the center of the bonfire site, a\nsmooth and massive iron pillar protrudes from the ground high into the air. \nTo the north, a rune-covered arch stands before a hut where wounded\nbarbarians appear to enter and be relieved of their injuries.  Southward an\nexpanse of empty space is laid out.  The sound of intense combat rings out\nfrom the dirt field, and a stench of blood attacks the nostrils.  Towards\nthe west, a hut stands taller than any other in the entire village.  The\nentrance is adorned with a large number of impaled heads and skulls lie on\nthe ground before it.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 5709,
+    "description": "The village temple lies to the north.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 5702,
+    "description": "The village gates lie to the east.\n"
+   },
+   "south": {
+    "to": 5708,
+    "description": "An open field lies to the south.  The sound of clashing swords and\nwarcries fill the air.  \n",
+    "key": 0
+   },
+   "west": {
+    "to": 5710,
+    "description": "The Shrine of Skulls lies to the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5706,
+  "name": "The entrance to the forge",
+  "description": "Loud clanging fills the air here.  The hot air is thick and dry, and\nsmoke spills out from towards the east.  Shattered weapons and armor, as\nwell as other indiscernable objects, of various materials litter the ground\nhere, forcing visitors' steps to be meticulous and well-placed.  Contrasting\nthe chaotic mess that has befallen the room, however, deadly weapons of\ngreat make adorn the walls in well-fashioned sheaths and cases.  From the\neast, an aura of immense heat and smoke permeates and the clanging noises\nreminiscent of a hammer grow ever louder.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 5702,
+    "description": "The entrance to the village lies to the north.\n"
+   },
+   "east": {
+    "to": 5707,
+    "description": "A forge seemingly lies in this direction.\n"
+   }
+  }
+ },
+ {
+  "vnum": 5707,
+  "name": "Grime's forge",
+  "description": "An immense heat fills this room, emanating from a primitively-crafted\nsteel forge.  Bright red rocks fill the forge and emit large amounts of\nsmoke, most of which escapes into the sky through a well-placed hole in the\nceiling over the forge.  Despite the hole, however, some smoke lingers,\nmaking the already thick, hot air even more difficult to breathe.  The walls\nare charred, black, and bare as a result of the heat and smoke.  A barbarian\nweaponsmith stands near the forge, making a living by tempering weapons of\nevery sort for the rest of the village to use.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "west": {
+    "to": 5706,
+    "description": "To the west lies the entrance to this forge.\n"
+   }
+  }
+ },
+ {
+  "vnum": 5708,
+  "name": "The brawling square",
+  "description": "The wide expanse of dirt here is covered in both dried and wet blood.  In\nthe center of the square, a behemoth of a barbarian stands unopposed,\nchallenging the other barbarians to test their strength against him in live\ncombat.  Other barbarians fight to determine the superior elsewhere in the\nsquare.  Towards the west end of the field, a pile of corpses lie rotting,\ngiving testament to those who were unprepared and defeated in combat. \nSwords and other weapons also litter the ground, left behind by those who\nhave fled and dishonored themselves.  The sounds of clashing swords can be\nheard all around and also towards the north, where the village square lies. \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 5704,
+    "description": "The village square lies to the north.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5709,
+  "name": "The village shrine",
+  "description": "Barbarians roam this room in an almost zombie-like fashion.  As one\nwounded barbarian enters, a healthy one leaves.  A line of barbarians stands\nin front of a robed human near the end of the room who is in deep\nconcentration, apparently healing wounds.  The rest of the hut is rather\nplainly decorated, with the exception of medicinal herbs and bandages strewn\nabout the floor occasionally.  An altar erected behind the healer indicates\nthat this hut is a shrine of some kind.  You can return to the village\nsquare to the south.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 5704,
+    "description": "The village square lies to the south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5710,
+  "name": "The Shrine of Skulls",
+  "description": "The walls of this massive hut are covered with dried blood and bones\nlitter the ground.  The floor is stained red with the blood of intruders and\ntraitors.  True to the Shrine's name, skulls and impaled heads cover the\nground here like grains of sand.  In the center of the room, the village's\ngreatest warrior, the Destructor, stands guarding the gruesome head of\nThera's greatest sorcerer, impaled upon a well-adorned silver pike.  The\nrest of the village lies back to the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "law", "no_gate", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 5704,
+    "description": "The village square lies to the east.\n",
+    "key": 0
+   }
+  }
+ }
+]

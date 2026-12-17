@@ -1,15 +1,39 @@
-from rom24 import api
-from rom24 import const
-from rom24 import instance
-from rom24 import merc
-from rom24.merc import (
-    affect_loc_name,
-    affect_bit_name,
-    extra_bit_name,
-    imm_bit_name,
-    weapon_bit_name,
-    cont_bit_name,
-)
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, flags, game_utils, handler_game, instance, merc
+from rom24.merc import affect_loc_name
+from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+
+# Stock's weapon-type switch. The port stores the weapon class by name;
+# "staff" is stock's WEAPON_SPEAR (const.c weapon_table).
+_WEAPON_TYPES = {
+    "exotic": "exotic",
+    "sword": "sword",
+    "dagger": "dagger",
+    "spear": "spear/staff",
+    "staff": "spear/staff",
+    "mace": "mace/club",
+    "axe": "axe",
+    "flail": "flail",
+    "whip": "whip",
+    "polearm": "polearm",
+}
+
+
+def _spell_name(value: int | str) -> str | None:
+    """Stock prints skill_table[value].name when 0 <= value < MAX_SKILL.
+    The port stores the spell's name; an empty slot is ""."""
+    if isinstance(value, str):
+        return const.skill_table[value].name if value in const.skill_table else None
+    if isinstance(value, int) and 0 <= value < len(const.skill_table):
+        return list(const.skill_table.values())[value].name
+    return None
+
 
 @api.spell(
     "identify",
@@ -24,144 +48,101 @@ from rom24.merc import (
     msg_off="!Identify!",
     msg_obj="",
 )
-def spell_identify(ctx):
-    sn = ctx.sn
-    level = ctx.level
+def spell_identify(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_identify, line for line."""
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    item = victim
+    item = cast("Items", ctx.target)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if type(item) is int:
         item = instance.items[item]
     ch.send(
-        "Item '{item.name}' is type {item.item_type}, "
-        "weight is {weight}\n".format(item=item, weight=(item.weight // 10))
-    )
-    ch.send("Equips to: {item.equips_to_names}\n".format(item=item))
-    ch.send("Item Attribute Flags: {item.item_attribute_names}\n".format(item=item))
-    ch.send("Item Restriction Flags: {item.item_restriction_names}\n".format(item=item))
-    ch.send("Value is {item.cost}, level is {item.level}.\n".format(item=item))
-    if (
-        item.item_type == merc.ITEM_SCROLL
-        or item.item_type == merc.ITEM_POTION
-        or item.item_type == merc.ITEM_PILL
-    ):
-        ch.send("Level {item.value[0]} spells of:".format(item=item))
-        for i in item.value[1:]:
-            if 0 <= i < merc.MAX_SKILL:
-                ch.send(" '{skill}'".format(skill=const.skill_table[i].name))
-        ch.send(".\n")
-    elif item.item_type == merc.ITEM_WAND or item.item_type == merc.ITEM_STAFF:
-        ch.send(
-            "Has {item.value[2]} charges of level {item.value[0]}".format(item=item)
+        "Object '%s' is type %s, extra flags %s.\n"
+        "Weight is %d, value is %d, level is %d.\n"
+        % (
+            # Stock magic.c 3234-3237: the object's name as typed.
+            terminal.as_typed(item.name),
+            item.item_type,
+            flags.text(item.extra_flags),
+            game_utils.c_div(item.weight, 10),
+            item.cost,
+            item.level,
         )
-        if 0 <= item.value[3] < merc.MAX_SKILL:
-            ch.send("' {skill}'".format(skill=const.skill_table[item.value[3]].name))
+    )
+
+    if item.item_type in (merc.ITEM_SCROLL, merc.ITEM_POTION, merc.ITEM_PILL):
+        ch.send("Level %d spells of:" % item.value[0])
+        for value in item.value[1:5]:
+            name = _spell_name(value)
+            if name is not None:
+                ch.send(" '%s'" % name)
+        ch.send(".\n")
+    elif item.item_type in (merc.ITEM_WAND, merc.ITEM_STAFF):
+        ch.send("Has %d charges of level %d" % (item.value[2], item.value[0]))
+        name = _spell_name(item.value[3])
+        if name is not None:
+            ch.send(" '%s'" % name)
         ch.send(".\n")
     elif item.item_type == merc.ITEM_DRINK_CON:
-        ch.send(
-            "It holds {color}-colored {liquid}.\n".format(
-                color=const.liq_table[item.value[2]].color,
-                liquid=const.liq_table[item.value[2]].name,
-            )
-        )
+        liquid = const.liq_table.get(item.value[2])
+        if liquid is not None:
+            ch.send("It holds %s-colored %s.\n" % (liquid.color, liquid.name))
     elif item.item_type == merc.ITEM_CONTAINER:
         ch.send(
-            "Capacity: {item.value[0]}#  "
-            "Maximum weight: {item.value[3]}#  "
-            "flags: {cflag}\n".format(item=item, cflag=cont_bit_name(item.value[1]))
+            "Capacity: %d#  Maximum weight: %d#  flags: %s\n"
+            % (
+                item.value[0],
+                item.value[3],
+                flags.text(flags.ContainerFlag(cast("int", item.value[1]))),
+            )  # a container (item type tested above): value[1] is its flags, a number
         )
         if item.value[4] != 100:
-            ch.send("Weight multiplier: {item.value[4]}%%\n".format(item=item))
+            ch.send("Weight multiplier: %d%%\n" % item.value[4])
     elif item.item_type == merc.ITEM_WEAPON:
-        ch.send("Weapon type is ")
-
-        weapons = {
-            merc.WEAPON_EXOTIC: "exotic",
-            merc.WEAPON_SWORD: "sword",
-            merc.WEAPON_DAGGER: "dagger",
-            merc.WEAPON_SPEAR: "spear//staff",
-            merc.WEAPON_MACE: "mace//club",
-            merc.WEAPON_AXE: "axe",
-            merc.WEAPON_FLAIL: "flail",
-            merc.WEAPON_WHIP: "whip",
-            merc.WEAPON_POLEARM: "polearm",
-        }
-
-        if item.value[0] not in weapons:
-            ch.send("unknown")
-        else:
-            ch.send(weapons[item.value[0]])
-
+        ch.send("Weapon type is %s.\n" % _WEAPON_TYPES.get(item.value[0], "unknown"))
         if item.new_format:
             ch.send(
-                "Damage is {item.value[1]}d{item.value[2]} "
-                "(average {average}).\n".format(
-                    item=item, average=((1 + item.value[2]) * item.value[1] // 2)
+                "Damage is %dd%d (average %d).\n"
+                % (
+                    item.value[1],
+                    item.value[2],
+                    game_utils.c_div(
+                        (1 + cast("int", item.value[2])) * cast("int", item.value[1]), 2
+                    ),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
                 )
             )
-
         else:
             ch.send(
-                "Damage is {item.value[1]} to {item.value[2]} "
-                "(average {average}).\n".format(
-                    item=item, average=((item.value[2] + item.value[1]) // 2)
+                "Damage is %d to %d (average %d).\n"
+                % (
+                    item.value[1],
+                    item.value[2],
+                    game_utils.c_div(
+                        cast("int", item.value[1]) + cast("int", item.value[2]), 2
+                    ),  # a weapon (item type tested above): value[1] and value[2] are its dice numbers (only value[0], its class, is a name)
                 )
             )
-
-        if item.weapon_attributes:  # weapon flags */
-            ch.send("Weapons flags: {item.weapon_attribute_names}\n".format(item=item))
+        if item.weapon_flags:
+            ch.send("Weapons flags: %s\n" % flags.text(item.weapon_flags))
     elif item.item_type == merc.ITEM_ARMOR:
         ch.send(
-            "Armor class is {item.value[0]} pierce, {item.value[1]} bash, "
-            "{item.value[2]} slash, and {item.value[3]} vs. magic.\n".format(item=item)
+            "Armor class is %d pierce, %d bash, %d slash, and %d vs. magic.\n"
+            % (item.value[0], item.value[1], item.value[2], item.value[3])
         )
 
-    affected = list(item.affected)
+    # Stock: the index affects first (only when not enchanted), then the
+    # object's own affects with their duration.
     if not item.enchanted:
-        affected.extend(instance.item_templates[item.vnum].affected)
+        for paf in instance.item_templates[item.vnum].affected:
+            if paf.location != merc.APPLY_NONE and paf.modifier != 0:
+                ch.send("Affects %s by %d.\n" % (affect_loc_name(paf.location), paf.modifier))
+                if paf.bitvector:
+                    ch.send(handler_game.bit_line(paf, weapon_case=False))
 
-    for paf in affected:
+    for paf in item.affected:
         if paf.location != merc.APPLY_NONE and paf.modifier != 0:
-            ch.send(
-                "Affects {aff_loc} by {modifier}.\n".format(
-                    aff_loc=affect_loc_name(paf.location), modifier=paf.modifier
-                )
-            )
+            ch.send("Affects %s by %d" % (affect_loc_name(paf.location), paf.modifier))
+            if paf.duration > -1:
+                ch.send(", %d hours.\n" % paf.duration)
+            else:
+                ch.send(".\n")
             if paf.bitvector:
-                if paf.where == merc.TO_AFFECTS:
-                    ch.send(
-                        "Adds {aff_name} affect.\n".format(
-                            aff_name=affect_bit_name(paf.bitvector)
-                        )
-                    )
-                elif paf.where == merc.TO_OBJECT:
-                    ch.send(
-                        "Adds {bit_name} item flag.\n".format(
-                            bit_name=extra_bit_name(paf.bitvector)
-                        )
-                    )
-                elif paf.where == merc.TO_IMMUNE:
-                    ch.send(
-                        "Adds immunity to {imm}.\n".format(
-                            imm=imm_bit_name(paf.bitvector)
-                        )
-                    )
-                elif paf.where == merc.TO_RESIST:
-                    ch.send(
-                        "Adds resistance to {res}.\n".format(
-                            res=imm_bit_name(paf.bitvector)
-                        )
-                    )
-                elif paf.where == merc.TO_VULN:
-                    ch.send(
-                        "Adds vulnerability to {vuln}.\n".format(
-                            vuln=imm_bit_name(paf.bitvector)
-                        )
-                    )
-                else:
-                    ch.send(
-                        "Unknown bit {bit_name}: {bit}\n".format(
-                            bit_name=paf.where, bit=paf.bitvector
-                        )
-                    )
+                ch.send(handler_game.bit_line(paf, weapon_case=True))

@@ -1,0 +1,108 @@
+[
+ {
+  "vnum": 1,
+  "name": "The Void",
+  "description": "You are floating in nothing.\n",
+  "sector_type": 3,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_gate", "no_summon"]
+ },
+ {
+  "vnum": 2,
+  "name": "The Realm of the Dead",
+  "description": "You are floating in a formless void, detached from all sensation of physical\nmatter, surrounded by swirling glowing light, which fades into the relative\ndarkness around you without any trace of edges or shadow.\n   There is a \"No Tipping\" notice pinned to the darkness.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "up": {
+    "to": 3001
+   }
+  }
+ },
+ {
+  "vnum": 3,
+  "name": "Graelik's Lair",
+  "description": "As you look around, you can't make out much of anything.  The air is\ncompletely dark.  However, a rich smell of acid overcomes you as a small\ndrop hits your arm causing your skin to burn slightly.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "no_recall", "nowhere", "no_summon", "no_consecrate"]
+ },
+ {
+  "vnum": 4,
+  "name": "Tracerah Land",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall", "nowhere", "no_gate", "no_summon", "no_magic"],
+  "exits": {
+   "north": {
+    "to": 3014,
+    "key": 0
+   },
+   "east": {
+    "to": 10961,
+    "key": 0
+   },
+   "south": {
+    "to": 11521,
+    "key": 0
+   },
+   "west": {
+    "to": 3800,
+    "key": 0
+   },
+   "up": {
+    "to": 27091,
+    "key": 0
+   },
+   "down": {
+    "to": 23112,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 5,
+  "name": "The Domain of Magic",
+  "description": "The vast hall before you expands in all directions. You feel that even if\nyou tried, moving from where you are now is hopeless.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "gods_only"],
+  "exits": {
+   "north": {
+    "to": 5,
+    "key": 0
+   },
+   "east": {
+    "to": 5,
+    "key": 0
+   },
+   "south": {
+    "to": 5,
+    "key": 0
+   },
+   "west": {
+    "to": 5,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 105,
+  "name": "",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob"]
+ },
+ {
+  "vnum": 110,
+  "name": "Infinity",
+  "description": "You stand upon a rock platform floating high above the earth.  Clouds and\nmist drift about the island perpetually, keeping it protected from detection\nfrom the ground below.  This chunk of floating earth is no mortal creation;\nthis, and the holy sword Infinity, are no doubt the products of the gods\nthemselves.  A chunk of rock juts out of the earth in the middle of the\neternally airborne, peaking at a swirling blue portal, the only way out.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob"],
+  "heal_rate": 140,
+  "mana_rate": 140,
+  "exits": {
+   "up": {
+    "to": 3001,
+    "key": 0
+   }
+  }
+ }
+]

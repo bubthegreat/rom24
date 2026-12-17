@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Nirvana",
+ "credits": "{30 35} Fstall  Nirvana",
+ "file_name": "nirvana.are",
+ "index": 96,
+ "min_vnum": 9000,
+ "max_vnum": 9099
+}

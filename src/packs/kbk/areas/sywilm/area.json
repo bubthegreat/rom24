@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Sywilm Woods",
+ "credits": "{ 1 51} Deomani Sywilm Woods",
+ "file_name": "sywilm.are",
+ "index": 2,
+ "min_vnum": 26100,
+ "max_vnum": 26199
+}

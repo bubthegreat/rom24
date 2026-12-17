@@ -1,0 +1,280 @@
+[
+ {
+  "vnum": 6502,
+  "name": "key green",
+  "short_descr": "a deep green key",
+  "description": "A deep green key is on the floor.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 6504,
+  "name": "dwarven hammer",
+  "short_descr": "a hammer",
+  "description": "There is a dwarven hammer laying here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 4, 7, 0],
+  "level": 17,
+  "weight": 18,
+  "cost": 880
+ },
+ {
+  "vnum": 6505,
+  "name": "dwarven plate",
+  "short_descr": "dwarven plate mail",
+  "description": "There is dwarven plate mail laying here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [9, 15, 10, 10, 0],
+  "level": 20,
+  "weight": 27,
+  "cost": 2900
+ },
+ {
+  "vnum": 6506,
+  "name": "stick",
+  "short_descr": "long, black stick",
+  "description": "There is a long, black stick lying here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "wear_flags": ["take", "hold"],
+  "value": [4, 10, 10, "cure critical", 0],
+  "level": 11,
+  "weight": 8,
+  "cost": 4800
+ },
+ {
+  "vnum": 6507,
+  "name": "stick",
+  "short_descr": "long, black stick",
+  "description": "There is a long, black stick here.",
+  "material": "mineral",
+  "item_type": "light",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 50, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 6508,
+  "name": "club",
+  "short_descr": "dwarven club",
+  "description": "There is a dwarven club laying here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 6, 7, 0],
+  "level": 10,
+  "weight": 18,
+  "cost": 510
+ },
+ {
+  "vnum": 6509,
+  "name": "two-handed dwarven axe",
+  "short_descr": "a two-handed dwarven axe",
+  "description": "A two-handed Dwarven axe is here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 2, 7, 21, 32],
+  "level": 17,
+  "weight": 28,
+  "cost": 4100,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 17
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 6510,
+  "name": "helmet",
+  "short_descr": "a dwarven helmet",
+  "description": "A dwarven helmet is here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 1450
+ },
+ {
+  "vnum": 6511,
+  "name": "ring golden dwarven",
+  "short_descr": "a dwarven golden ring",
+  "description": "A pretty golden ring is here.",
+  "material": "mineral",
+  "item_type": "gem",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 4,
+  "cost": 460,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 7
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 6512,
+  "name": "gloves",
+  "short_descr": "dwarven gloves",
+  "description": "Thick dwarven gloves lay here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [2, 4, 2, 2, 0],
+  "level": 13,
+  "weight": 16,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 13
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 13
+   }
+  ]
+ },
+ {
+  "vnum": 6513,
+  "name": "note",
+  "short_descr": "a note",
+  "description": "A crumpled note is here.",
+  "material": "mineral",
+  "item_type": "furniture",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "note letter letters",
+    "description": "It seems to be a hot love letter from the Queen.  Unfortunately,\nit's not suitable for transmission across a public data network.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 6514,
+  "name": "castle key",
+  "short_descr": "a castle key",
+  "description": "There is a key to Strangelove Castle here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 6516,
+  "name": "key mine",
+  "short_descr": "a mine key",
+  "description": "There is a key to the mines here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 6517,
+  "name": "coal",
+  "short_descr": "a chunk of coal",
+  "description": "There is a chunk of coal here.",
+  "material": "mineral",
+  "item_type": "trash",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 6518,
+  "name": "pick",
+  "short_descr": "a mining pick",
+  "description": "There is a mining pick here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 3, 11, 0],
+  "level": 3,
+  "weight": 18,
+  "cost": 240
+ },
+ {
+  "vnum": 6519,
+  "name": "pills",
+  "short_descr": "a box of birth control pills",
+  "description": "There is a box of birth control pills here.",
+  "material": "mineral",
+  "item_type": "pill",
+  "wear_flags": ["take"],
+  "value": [20, "", "", "change sex", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 300,
+  "extra_descr": [
+   {
+    "keyword": "birth control pills pill",
+    "description": "They are in a circular container, and there are numbers corresponding\nto the day that they are to be taken.  You can tell they haven't been\nused for a while.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 6520,
+  "name": "map castle strangelove",
+  "short_descr": "a map of Castle Strangelove",
+  "description": "A rolled up map is here.",
+  "material": "mineral",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 500,
+  "extra_descr": [
+   {
+    "keyword": "map castle strangelove",
+    "description": ".\n* * * Castle Strangelove * * *       __________\n = = ==================== = =        \\ Queen's \\\n      \t\t\t              \\ Bedroom \\\n                                       \\_________\\\n                                                *\n                               __________    ____\\_____\n     North  Up                 \\  Top of \\    \\ Waiting \\\n        \\   |                   \\ Stairs  \\----\\  Room   \\\n          \\ |                    \\_________\\    \\_________\\\n  West ---- + ---- East             |\n            | \\                _____|____\n            |   \\              \\         \\\n          Down  South           \\ Stairs  \\    [] - You need the Castle Key\n                                 \\_________\\        to get beyond this point.\n                                    |               The Castle Key can be\n                               _____|____           found on the Grinning\n                               \\         \\          Dwarves in the Barracks.\n                                \\ Stairs  \\\n                                 \\_________\\    * - You need the Deep Green\n                                    |               Key to get beyond this\n                __________     _____|____           point.  This key can be\n                \\ Door to \\    \\ Inside  \\          found on the Wraith in\n                 \\ Castle  \\-[]-\\ Castle  \\         the wine cellar or on one\n                  \\_________\\    \\_________\\        of the Dwarven Guards on\n                           \\                        the Dark path.\n                         ____\\_____\n                         \\ Path to \\\n                          \\ Castle  \\\n                           \\_________\\\n                                    \\\n                   __________     ____\\_____\n                   \\ Door to \\    \\ Path to \\\n                    \\ Kingdom \\----\\ Castle  \\\n                     \\_________\\    \\_________\\\n                              \\\n                           To Dwarven\n                             Kingdom\n"
+   }
+  ]
+ }
+]

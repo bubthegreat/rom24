@@ -1,19 +1,21 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, handler_ch, handler_game, hooks, instance, merc, settings
+from rom24.flags import CommFlag, ContainerFlag, ExitFlag, PlrFlag
+from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import game_utils
-from rom24 import handler_ch
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import interp
-from rom24 import api
-from rom24 import const
-from rom24 import instance
 
-
-def _show_container(ch, item):
+def _show_container(ch: Living, item: Items) -> bool:
     """Show a container/corpse/drink's contents or fill level.
 
     Returns True if ``item`` was such a type (and its contents were shown),
@@ -22,26 +24,34 @@ def _show_container(ch, item):
     """
     item_type = item.item_type
     if item_type == merc.ITEM_DRINK_CON:
-        if item.value[1] <= 0:
+        if (
+            cast("int", item.value[1]) <= 0
+        ):  # a drink container (item type tested above): value[1] is its amount, a number
             ch.send("It is empty.\n")
             return True
-        if item.value[1] < item.value[0] // 4:
+        if cast("int", item.value[1]) < game_utils.c_div(
+            cast("int", item.value[0]), 4
+        ):  # a drink container (item type tested above): value[1] is its amount, value[0] its capacity, numbers
             amnt = "less than half-"
-        elif item.value[1] < 3 * item.value[0] // 4:
-            amnt = "abount half-"
+        elif cast("int", item.value[1]) < game_utils.c_div(
+            3 * cast("int", item.value[0]), 4
+        ):  # a drink container (item type tested above): value[1] is its amount, value[0] its capacity, numbers
+            amnt = "about half-"
         else:
             amnt = "more than half-"
+        # Stock act_info.c 1084: "filled with  a" has two spaces.
         ch.send(
-            "It's %sfilled with a %s liquid.\n"
-            % (amnt, const.liq_table[item.value[2]].color)
+            "It's %sfilled with  a %s liquid.\n"
+            % (
+                amnt,
+                const.liq_table[cast("str", item.value[2])].color,
+            )  # a drink container (item type tested above): value[2] is its liquid's name
         )
         return True
-    if (
-        item_type == merc.ITEM_CONTAINER
-        or item_type == merc.ITEM_CORPSE_NPC
-        or item_type == merc.ITEM_CORPSE_PC
-    ):
-        if state_checks.IS_SET(item.value[1], merc.CONT_CLOSED):
+    if item_type == merc.ITEM_CONTAINER or item_type == merc.ITEM_CORPSE_NPC or item_type == merc.ITEM_CORPSE_PC:
+        if (
+            cast("int", item.value[1]) & ContainerFlag.CLOSED
+        ):  # a container or a corpse (item types tested above): value[1] is its flags, a number
             ch.send("It is closed.\n")
             return True
         handler_game.act("$p holds:", ch, item, None, merc.TO_CHAR)
@@ -50,10 +60,31 @@ def _show_container(ch, item):
     return False
 
 
-def do_look(ctx):
+_DIRECTIONS = {
+    "n": 0,
+    "north": 0,
+    "e": 1,
+    "east": 1,
+    "s": 2,
+    "south": 2,
+    "w": 3,
+    "west": 3,
+    "u": 4,
+    "up": 4,
+    "d": 5,
+    "down": 5,
+}
+
+
+def do_look(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_look: look at the room, an object, a character, a direction, or inside a
+    container. Fails when asleep, blind, or in the dark.
+    """
     ch = ctx.ch
     argument = ctx.arg
-    if ch.is_npc() or not ch.desc:
+    # Stock 993 returns only when there is no descriptor; a switched
+    # immortal's mob looks like anyone else.
+    if not ch.desc:
         return
     if ch.position < merc.POS_SLEEPING:
         ch.send("You can't see anything but stars!\n")
@@ -64,13 +95,11 @@ def do_look(ctx):
     if not ch.check_blind():
         return
     room = ch.in_room
-    if (
-        not ch.is_npc()
-        and not ch.act.is_set(merc.PLR_HOLYLIGHT)
-        and ch.in_room.is_dark()
-    ):
+    if hooks.too_dark(
+        ch, cast("Room", room)
+    ):  # Room: a looker in no room raises AttributeError there, as before: stock do_look (act_info.c 1013) hands room_is_dark the NULL in_room, which it dereferences (handler.c 2356)
         ch.send("It is pitch black ... \n")
-        handler_ch.show_char_to_char(room.people, ch)
+        handler_ch.show_char_to_char(cast("Room", room).people, ch)  # Room: as above
         return
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
@@ -78,22 +107,28 @@ def do_look(ctx):
     count = 0
     if not arg1 or arg1 == "auto":
         # 'look' or 'look auto'
-        ch.send(room.name)
-        if ch.is_immortal() and (
-            ch.is_npc()
-            or (ch.act.is_set(merc.PLR_HOLYLIGHT) or ch.act.is_set(merc.PLR_OMNI))
-        ):
+        ch.send(room.name)  # ty: ignore[missing-union-attribute] a looker in no room raises AttributeError here, as before: stock do_look (act_info.c 1028) reads the NULL in_room's name
+        ch.send(
+            hooks.room_mark(cast("Room", room), ch) + "\n"
+        )  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
+        # Stock 1038-1043: "  " and the description, which ends in its own
+        # newline (db.c fread_string keeps it).
+        if not arg1 or (not ch.is_npc() and not ch.comm & CommFlag.BRIEF):
             ch.send(
-                " Room[[{room.instance_id}]] Template[[{room.vnum}]]".format(room=room)
-            )
-        ch.send("\n")
-        if not arg1 or (not ch.is_npc() and not ch.comm.is_set(merc.COMM_BRIEF)):
-            ch.send("  %s\n" % room.description)
-        if not ch.is_npc() and ch.act.is_set(merc.PLR_AUTOEXIT):
+                "  " + cast("Room", room).description
+            )  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
+        lines = hooks.room_lines(cast("Room", room), ch)  # Room: as above
+        if lines:
+            ch.send(lines)
+        if not ch.is_npc() and ch.act & PlrFlag.AUTOEXIT:
             ch.send("\n")
             ch.do_exits("auto")
-        handler_ch.show_list_to_char(room.items, ch, False, False)
-        handler_ch.show_char_to_char(room.people, ch)
+        handler_ch.show_list_to_char(
+            cast("Room", room).items, ch, False, False
+        )  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
+        handler_ch.show_char_to_char(
+            cast("Room", room).people, ch
+        )  # Room: room is ch.in_room, whose name the send above read (it raises AttributeError for None)
         return
     if arg1 == "i" or arg1 == "in" or arg1 == "on":
         # 'look in'
@@ -111,78 +146,96 @@ def do_look(ctx):
     if victim:
         handler_ch.show_char_to_char_1(victim, ch)
         return
-    # A bare 'look <container/corpse>' defaults to look-in: show its contents.
-    # This takes precedence over the extra-description match below, so a pit
-    # or a corpse (which often carries a same-named extra_descr) shows what is
-    # inside rather than only its flavor text.
-    citem = ch.get_item_here(arg1)
-    if citem and citem.item_type in (
-        merc.ITEM_CONTAINER,
-        merc.ITEM_CORPSE_NPC,
-        merc.ITEM_CORPSE_PC,
-        merc.ITEM_DRINK_CON,
-    ):
-        _show_container(ch, citem)
-        return
-    item_list = list(ch.items) + list(room.items)
-    for obj_id in item_list:
-        item = instance.items[obj_id]
-        if ch.can_see_item(item):
-            # player can see object
-            pdesc = game_utils.get_extra_descr(arg3, item.extra_descr)
-            if pdesc:
+    # Port extra, off by default (wave-4 backlog item 6): a bare
+    # 'look <container/corpse>' defaults to look-in and shows its contents.
+    # Stock act_info.c 1111-1198 has no such default; a bare look falls
+    # through to the extra-description/name match below, which shows the
+    # item's own long description instead.
+    if settings.LOOK_CONTAINER_SHOWS_CONTENTS:
+        citem = ch.get_item_here(arg1)
+        if citem and citem.item_type in (
+            merc.ITEM_CONTAINER,
+            merc.ITEM_CORPSE_NPC,
+            merc.ITEM_CORPSE_PC,
+            merc.ITEM_DRINK_CON,
+        ):
+            _show_container(ch, citem)
+            return
+    # Stock 1117-1177: the object's own extra descriptions, then its index's.
+    # The carried loop moves on after one that is not the one asked for; the
+    # room loop does not (stock has no `else continue` there), so the next
+    # list, and then the name, can count again.
+    for obj_list, carried in (
+        (ch.items, True),
+        (cast("Room", room).items, False),
+    ):  # Room: room is ch.in_room, whose people get_char_room above walked (it raises AttributeError for None; "self" returned above)
+        for obj_id in obj_list:
+            item = instance.items[obj_id]
+            if not ch.can_see_item(item):
+                continue
+            index = instance.item_templates.get(item.vnum)
+            passed = False
+            # `string obj ... ed` and `string obj ... long` set these texts;
+            # stock sends them as they are (1125-1172), so they go out as
+            # typed. Stock tests `pdesc != NULL`: an empty text still
+            # matches (sewer.are object 7209 has one).
+            for texts in (item.extra_descr, index.extra_descr if index is not None else []):
+                pdesc = game_utils.get_extra_descr(arg3, texts)
+                if pdesc is None:
+                    continue
                 count += 1
                 if count == number:
-                    ch.send(pdesc)
+                    ch.send(terminal.as_typed(pdesc))
                     return
-                else:
-                    continue
+                if carried:
+                    passed = True
+                    break
+            if passed:
+                continue
             if game_utils.is_name(arg3, item.name.lower()):
                 count += 1
                 if count == number:
-                    ch.send("%s\n" % item.description)
+                    ch.send("%s\n" % terminal.as_typed(item.description))
                     return
-    pdesc = game_utils.get_extra_descr(arg3, room.extra_descr)
-    if pdesc:
+    pdesc = game_utils.get_extra_descr(
+        arg3, cast("Room", room).extra_descr
+    )  # Room: room is ch.in_room, whose people get_char_room above walked (it raises AttributeError for None; "self" returned above)
+    if pdesc is not None:  # stock act_info.c 1180
         count += 1
         if count == number:
             ch.send(pdesc)
             return
     if count > 0 and count != number:
         if count == 1:
-            ch.send("You only see one %s here.\n" % arg3)
+            # Stock 1192: the word the player typed, as typed.
+            ch.send("You only see one %s here.\n" % terminal.as_typed(arg3))
         else:
             ch.send("You only see %d of those here.\n" % count)
         return
-    if "north".startswith(arg1):
-        door = 0
-    elif "east".startswith(arg1):
-        door = 1
-    elif "south".startswith(arg1):
-        door = 2
-    elif "west".startswith(arg1):
-        door = 3
-    elif "up".startswith(arg1):
-        door = 4
-    elif "down".startswith(arg1):
-        door = 5
-    else:
+    # Stock 1200-1210: only the exact words "n"/"north" and so on.
+    door = _DIRECTIONS.get(arg1)
+    if door is None:
         ch.send("You do not see that here.\n")
         return
     # 'look direction'
-    if door not in room.exit or not room.exit[door]:
+    pexit = cast(
+        "Room", room
+    ).exit[
+        door
+    ]  # Room: room is ch.in_room, whose people get_char_room above walked (it raises AttributeError for None; "self" returned above)
+    if not pexit:
         ch.send("Nothing special there.\n")
         return
-    pexit = room.exit[door]
 
     if pexit.description:
         ch.send(pexit.description)
     else:
         ch.send("Nothing special there.\n")
-    if pexit.keyword and pexit.keyword.strip():
-        if pexit.exit_info.is_set(merc.EX_CLOSED):
+    # Stock 1224-1226: no door line when the keyword starts with a space.
+    if pexit.keyword and pexit.keyword[0] != " ":
+        if pexit.exit_info & ExitFlag.CLOSED:
             handler_game.act("The $d is closed.", ch, None, pexit.keyword, merc.TO_CHAR)
-        elif pexit.exit_info.is_set(merc.EX_ISDOOR):
+        elif pexit.exit_info & ExitFlag.ISDOOR:
             handler_game.act("The $d is open.", ch, None, pexit.keyword, merc.TO_CHAR)
     return
 

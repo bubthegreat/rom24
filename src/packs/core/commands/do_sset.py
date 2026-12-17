@@ -1,16 +1,20 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.const import skill_type
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import const
-from rom24 import game_utils
-from rom24 import state_checks
 
-
-def do_sset(ctx):
+def do_sset(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_sset: set one skill or spell, or all of them, of a player to a value from 0 to 100.
+    Not on mobs."""
     ch = ctx.ch
     argument = ctx.arg
     """Set a skill to a specific level.
@@ -59,20 +63,23 @@ def do_sset(ctx):
         return
 
     # Snarf the value.
-    if not arg3.isdigit():
+    # Stock is_number allows a sign, and atoi reads it (act_wiz.c 3294-3300).
+    if not game_utils.is_number(arg3):
         ch.send("Value must be numeric.\n")
         return
-    value = int(arg3)
+    value = game_utils.atoi(arg3)
     if value < 0 or value > 100:
         ch.send("Value range is 0 to 100.\n")
         return
 
     if fAll:
         for sn in const.skill_table.keys():
-            victim.learned[sn] = value
+            cast("Pc", victim).learned[sn] = value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     else:
-        victim.learned[sn.name] = value
-    ch.send("Skill set.\n")
+        cast("Pc", victim).learned[cast("skill_type", sn).name] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc); skill_type: the `not fAll and not sn` test above returned on a None sn
+        )
+    # Stock returns with no message.
 
 
 api.register("sset", do_sset, pos=merc.POS_DEAD, level=merc.L2, log=merc.LOG_ALWAYS, show=1)

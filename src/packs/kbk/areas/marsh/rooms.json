@@ -1,0 +1,419 @@
+[
+ {
+  "vnum": 8301,
+  "name": "Muddy Path",
+  "description": "This section of the path is slowly being drowned by the nearby swamp to the\nsouth, which is creeping slowly inland.  Several caved-in buildings sprawl\nhere, torn apart both by battle and the elements.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26128,
+    "description": "The path looks drier here.\n"
+   },
+   "south": {
+    "to": 8302,
+    "description": "A broken road leading southward into the marsh.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "swamp",
+    "description": "The swamp to the south even reaches as far as this point ... it makes the\nground and air about you moist and fetid.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8302,
+  "name": "Swamp's Edge",
+  "description": "Briars and marsh plants stick to your boots and clothes, and clouds cover the\nskies above the murky marsh, leaving the path before you dark and sinister.\nYou see some disturbances in the marsh, but after a few strangled screams,\nthe sounds stop.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 8301
+   },
+   "east": {
+    "to": 8303,
+    "description": "To the east lies a series of bogs and shallows that look rather threatening.\n"
+   },
+   "south": {
+    "to": 8304,
+    "description": "You notice a large hill rising out of the marsh to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 8303,
+  "name": "Marshy Forest",
+  "description": "This area is by no means a forest, but for those who dwell in these sparse\ntrees it is one.  Occasionally you see a whole humanoid form floating face down\nin the water, but mostly you only find pieces.  You hear a loud bellow in the\ndistance.  And feel fear creep into your heart.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 8305,
+    "description": "Eastward is the thick bog of ooze...\n"
+   },
+   "west": {
+    "to": 8302,
+    "description": "Westward lies the remanents of a broken and shattered roadway being swallowed\nby the marsh.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "pieces",
+    "description": "You see severed limbs and spongy intestines.\n"
+   },
+   {
+    "keyword": "humanoid corpse",
+    "description": "He looks mangled and shredded.  You see one large gash mark that looks\nlike it came from the claw of some huge beast.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8304,
+  "name": "On a hill.",
+  "description": "You stand atop a hill on the northwestern side of the evil swamp. Dark\nclouds whip around you and the wind raises its voice and assails you.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 8302,
+    "description": "To the north lies a damp broken roadway.\n"
+   },
+   "east": {
+    "to": 8309,
+    "description": "A dark pool congeals to the east.\n"
+   },
+   "south": {
+    "to": 8310,
+    "description": "A gloomy path leads down the hill into the swamp.\n"
+   }
+  }
+ },
+ {
+  "vnum": 8305,
+  "name": "An Oozing Bog",
+  "description": "You stand in an oozing quagmire.  A creaking beat fills the air, \naccompanied by groans and soughing of the air.  Several large winged\nbeasts flap over you and send chilling glares your way.  You feel out\nof place, and feel that the occupants of this realm will soon \nhave you for a feast.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 8306,
+    "description": "Eastward lies a horde of disgusting looking monsters.\n",
+    "keyword": "limb",
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 8303,
+    "description": "Westward lies a marshy area.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "beasts",
+    "description": "You see a large creature, possibly a demon, flapping heavily above you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8306,
+  "name": "An Oozing Bog",
+  "description": "The ground here is soft and oozing.  You feel slimy water seeping into your\nboots.  Better stop and check for leeches when you get out of here.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 8305,
+    "description": "You see a large tree limb that looks easily moved.\n",
+    "keyword": "limb",
+    "flags": ["isdoor"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "limb",
+    "description": "The limb looks like it is attached to a trap door in the ground.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8307,
+  "name": "Swamp Thing's Lair",
+  "description": "A horrible swamp thing resides here.  Mutilated corpses suffuse the air with\nthe overwhelming stench of putrid flesh.\n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 8308,
+    "description": "A pool of quick sand lies to the west.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "corpses",
+    "description": "You notice a note on one of the corpses reading:  'Best ye forget the temple,\nit is not for the likes of you...'\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8308,
+  "name": "Pool of Quick Sand",
+  "description": "You stand by a large oozing pool of quick sand.  Luckily only a complete\nklutz could not avoid it.  Dancing lights fly about you and one seems to\nbe taunting you towards the pool.\n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 8307,
+    "description": "The swamp thing's lair.\n"
+   },
+   "south": {
+    "to": 8314,
+    "description": "A murky bog.\n"
+   },
+   "west": {
+    "to": 8309,
+    "description": "A dark pool lies to the west.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "quicksand",
+    "description": "It looks deadly to the foolish.\n"
+   },
+   {
+    "keyword": "lights ",
+    "description": "From the stories you have heard, you recognize them as will-o-wisps.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8309,
+  "name": "A Dark Pool.",
+  "description": "You stand beside a large dark pond.  The water boils not with heat, but with\nmotion, as if it is alive.  A creaking beat pulses through the air, leaving\nyou with a cold sweat and fear in your heart.\n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 8308,
+    "description": "A large pool of quicksand lies to the east.\n"
+   },
+   "south": {
+    "to": 8311,
+    "description": "You see a cloud of darkness to the south.\n"
+   },
+   "west": {
+    "to": 8304,
+    "description": "A hill rises out of the swamp to the east.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "pond",
+    "description": "It looks ALIVE ...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8310,
+  "name": "Gloomy Path Through the Marsh.",
+  "description": "To the north lies a hill, shrouded in dark clouds, and to the south lies\na huge patch of vegetation.  You sense an evil presence and notice \na beast flying overhead to the south east, towards what looks to be a \nhuge fortress, half buried in the marsh.\n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 8304,
+    "description": "To the north a hill protrudes from the marshes.\n"
+   },
+   "south": {
+    "to": 8312,
+    "description": "To the south a huge mass of vegetation seems to quiver with life.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "vegetation",
+    "description": "It looks sentient.\n"
+   },
+   {
+    "keyword": "fortress",
+    "description": "It is surrounded by walls nearly 20 meters high.  In a tall tower on the\nnortheast side, a window glows blue with magical energy.\n"
+   },
+   {
+    "keyword": "beast",
+    "description": "It looks to be a demon of some foul breed.\n"
+   },
+   {
+    "keyword": "clouds",
+    "description": "The clouds look dark and foreboding.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8311,
+  "name": "Cloud of Darkness.",
+  "description": "As you travel through this cloud of darkness, a fear such as you have never\nknown before assails you.\n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 8309,
+    "description": "A dark pool lies to the north.\n"
+   },
+   "south": {
+    "to": 8313,
+    "description": "An obelisk lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 8312,
+  "name": "Near Vegetation from Hell.",
+  "description": "You stand near some of the strangest plant life you have ever seen, a mixture\nof tumescent vegetables, evil-smelling fruit trees, and malignant ferns.\n",
+  "sector_type": 6,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 8310,
+    "description": "To the north is a gloomy path through the marsh.\n"
+   },
+   "east": {
+    "to": 8313,
+    "description": "Eastward is a large, black stone monolith.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plant plants",
+    "description": "They look rather violent, and snap at you when you come near.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8313,
+  "name": "By the Monolith.",
+  "description": "You are standing near a monolith which protrudes some 20 feet from the\nmarsh into the air.  Its black obsidian surface shines darkly in the \nstrange, almost unearthly light that enters through the clouds above.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 8311,
+    "description": "To the north is a cloud of darkest evil.\n"
+   },
+   "east": {
+    "to": 8314,
+    "description": "Eastward lies a murky bog.\n"
+   },
+   "west": {
+    "to": 8312,
+    "description": "Near Vegetation from Hell.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "monolith",
+    "description": "This huge monolith resembles nothing you have ever seen before.\nYou have a strong feeling not to go within.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8314,
+  "name": "Murky Bog.",
+  "description": "A murky bog surrounds you.  To the east a black monolith juts forth from the\nground.  Far to the north lies a huge pool of quicksand.  Snarls can be heard\nechoing as if from a great distance.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 8308,
+    "description": "To the north lies a huge pool of quicksand.\n"
+   },
+   "east": {
+    "to": 8315,
+    "description": "To the east the marsh turns into a small lake.\n"
+   },
+   "west": {
+    "to": 8313,
+    "description": "Westward a large monolith awaits adventurers.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "monolith",
+    "description": "This is a huge obsidian stone block stuck in the marsh.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8315,
+  "name": "Northern Lake Side.",
+  "description": "Floating on this boiling lake is not what you would consider an enjoyable \nexperience.  Many a creature bumps the bottom of your boat, and glares \nat you through unblinking eyes from the waters below.  The southern \nportion of the lake looks calm and serene compared to this wild place.\n",
+  "sector_type": 7,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 8316,
+    "description": "The southern portion of the lake lies to the south.\n"
+   },
+   "west": {
+    "to": 8314,
+    "description": "To the west lies a murky bog.\n"
+   }
+  }
+ },
+ {
+  "vnum": 8316,
+  "name": "Southern Lake Side.",
+  "description": "You are floating on a calm section of blue crystal water.  You feel much more\nat ease then you were before in this area.  Then a wave of fear passes over\nyou.  You are not alone.\n",
+  "sector_type": 7,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 8315,
+    "description": "Northern lake side.\n"
+   },
+   "west": {
+    "to": 8317,
+    "description": "To the west is a beach where your boat can land.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "north",
+    "description": "The way to the north seems to be impassable, due to the rough water and\nstrange wild life.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8317,
+  "name": "Beach",
+  "description": "You are on a sandy shore.  Marsh life creeps across the surface.  To the west\nlies an evil fortress.  You see figures walking along the battlements.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 8316,
+    "description": "To the east lies the southern portion of a small lake.\n"
+   },
+   "west": {
+    "to": 8318,
+    "description": "The great gates.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "fortress",
+    "description": "It is hewn of black stone and heavily fortified.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8318,
+  "name": "Before the Great Gates.",
+  "description": "You stand before the gates of a huge fortress.  The drawbridge is up, the\ngates closed, and the portcullis down.  This place looks very dangerous,\nand you decide not to continue onward.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 8317,
+    "description": "To the east is a marshy beach.\n"
+   }
+  }
+ }
+]

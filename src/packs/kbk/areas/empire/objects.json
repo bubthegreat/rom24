@@ -1,0 +1,134 @@
+[
+ {
+  "vnum": 8100,
+  "name": "fountain",
+  "short_descr": "a fountain",
+  "description": "A large fountain flows crystal clear water from a closed fist.",
+  "material": "adamantite",
+  "item_type": "fountain",
+  "wear_flags": ["wield"],
+  "value": [2000000, 2000000, "water", 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 6,
+    "limit": 1,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 8101,
+  "name": "imperial codex",
+  "short_descr": "the Imperial Codex",
+  "description": "The Imperial Codex is here.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["no_purge", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 3,
+  "cost": 20000
+ },
+ {
+  "vnum": 8102,
+  "name": "throne obsidian emperor",
+  "short_descr": "the Emperor's Throne",
+  "description": "An exquisite obsidian throne towers over this chamber.",
+  "material": "bone",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["no_sac"],
+  "value": [1, 15, 1168, 350, 350],
+  "level": 60,
+  "weight": 8,
+  "cost": 20
+ },
+ {
+  "vnum": 8103,
+  "name": "pit",
+  "short_descr": "the pit for donations",
+  "description": "A pit for sacrifices is in front of the altar.",
+  "material": "ebony",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 8104,
+  "name": "tablet philosophy empire imperial",
+  "short_descr": "the obsidian tablet of Imperial philosophy",
+  "description": "A slab of obsidian commands your attention here.",
+  "material": "mineral",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "tablet philosophy empire imperial",
+    "description": "The principal concept of the Empire is to draw Thera under the\nEmperor's authority, which will, in effect, rid Thera of its plague\nof disorder.  Under the Emperor's reign, the chaotic influences will\nbe dispersed, creating order, peace, and prosperity.\n\nThe Bloodoathed, regardless of former path, are the foundation of\nthe Empire.  The Bloodoathing process unites them in the pursuit of\nthe Empire's goal.  Thus, even the Empire's greatest foes will\nbecome part of the Empire's inevitable glorious victory.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8105,
+  "name": "imperial plate",
+  "short_descr": "suit of platemail bearing the Imperial Codex",
+  "description": "A heavy suit of plate rusts away along the path.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_good", "anti_neutral", "metal"],
+  "wear_flags": ["take", "body"],
+  "value": [87, 58, 87, 54, 0],
+  "level": 51,
+  "weight": 34,
+  "cost": 150000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 8106,
+  "name": "no name",
+  "short_descr": "(no short description)",
+  "description": "(no description)",
+  "material": "unknown",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 8120,
+  "name": "flask orange",
+  "short_descr": "a flask containing a deep orange liquid",
+  "description": "A bubbling orange liquid froths inside it's glassy container.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take"],
+  "value": [51, "enlarge", "giant strength", "", ""],
+  "level": 51,
+  "weight": 7,
+  "cost": 80000
+ }
+]

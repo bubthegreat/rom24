@@ -1,23 +1,25 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, merc
+from rom24.flags import PlrFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
 
-
-def do_autosplit(ctx):
+def do_autosplit(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_autosplit: toggle splitting looted coins with the group. Players only."""
     ch = ctx.ch
-    argument = ctx.arg
     if ch.is_npc():
         return
 
-    if ch.act.is_set(merc.PLR_AUTOSPLIT):
+    if ch.act & PlrFlag.AUTOSPLIT:
         ch.send("Autosplitting removed.\n")
-        ch.act.rem_bit(merc.PLR_AUTOSPLIT)
+        ch.act &= ~PlrFlag.AUTOSPLIT
     else:
         ch.send("Automatic gold splitting set.\n")
-        ch.act.set_bit(merc.PLR_AUTOSPLIT)
+        ch.act |= PlrFlag.AUTOSPLIT
+
 
 api.register("autosplit", do_autosplit, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

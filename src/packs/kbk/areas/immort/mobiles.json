@@ -1,0 +1,170 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 80,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 1200,
+  "name": "nightwalker",
+  "short_descr": "a nightwalker",
+  "long_descr": "A shadowy nightwalker lurks here, encircling its master.\n",
+  "description": "An undead, ethereal-like being is here, emitting rays of black light.  It\npaces back and forth, awaiting a signal from its summoner.  \n",
+  "race": "lich",
+  "sex": 1,
+  "level": 0,
+  "alignment": -1000,
+  "act": ["npc", "pet", "undead", "nopurge"],
+  "off_flags": ["bash", "parry"],
+  "imm_flags": ["summon", "charm", "poison", "negative", "energy", "mental", "disease", "sleep"],
+  "vuln_flags": ["fire", "acid", "holy"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hit_dice": [25, 10, 1000],
+  "mana_dice": [0, 0, 0],
+  "dam_dice": [7, 7, 20],
+  "dam_type": 49,
+  "armor": [0, 0, 0, 0],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 1201,
+  "name": "WeaponHolder the Mighty",
+  "short_descr": "WeaponHolder the Mighty",
+  "long_descr": "WeaponHolder the Mighty..umm..holds a weapon here.\n",
+  "description": "Some poor sap is here, hanging onto a weapon, for some dude..\n",
+  "race": "human",
+  "sex": 0,
+  "level": 51,
+  "act": ["npc"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 1,
+  "hit_dice": [1, 1, 1000],
+  "mana_dice": [1, 1, 1000],
+  "dam_dice": [1, 1, 10],
+  "dam_type": 17,
+  "armor": [-100, -100, -100, -100],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 0,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 1202,
+  "name": "cervantes",
+  "short_descr": "cervantes",
+  "long_descr": "(no long description)\n",
+  "description": "",
+  "race": "human",
+  "sex": 0,
+  "level": 0,
+  "act": ["npc"],
+  "hit_dice": [0, 0, 0],
+  "mana_dice": [0, 0, 0],
+  "dam_dice": [0, 0, 0],
+  "dam_type": 0,
+  "armor": [0, 0, 0, 0],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 1207,
+  "name": "Huge Oak Tree",
+  "short_descr": "A massive Oak Tree stands in the center of the Glade",
+  "long_descr": "A Massive Oak Tree stands in the center of the Glade\n",
+  "description": "The Tree stands in the center of the glade making everything around it\nseem tiny.  It's branches sway in the wind making beautifull masic with it's\nbranches.  It's age could not be counted if you had all the time in the\nworld for this tree is as old as the world itself.  \n",
+  "race": "angel",
+  "sex": 0,
+  "level": 70,
+  "alignment": 1000,
+  "group": 12,
+  "act": ["npc", "healer"],
+  "off_flags": ["area_attack", "bash", "berserk", "disarm", "dodge", "fade", "fast", "kick", "dirt_kick", "parry", "tail", "trip", "crush", "assist_align"],
+  "imm_flags": ["summon", "magic", "weapon", "bash", "pierce", "slash", "fire", "cold", "lightning", "acid", "negative", "holy", "energy", "disease", "drowning", "sound", "wood", "silver", "iron"],
+  "vuln_flags": ["fire", "acid", "negative", "holy"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 1000,
+  "hit_dice": [5000, 50, 30000],
+  "mana_dice": [100, 100, 1000],
+  "dam_dice": [500, 50, 300],
+  "dam_type": 41,
+  "armor": [-200, -200, -200, -200],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 4,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 1210,
+  "name": "guardian newbie lone man",
+  "short_descr": "A Lone Guardian Of Newbies Stands Here With His Trophies",
+  "long_descr": "A Lone Guardian Of Newbies Stands Here With His Trophies\n",
+  "description": "",
+  "race": "human",
+  "sex": 0,
+  "level": 10,
+  "act": ["npc", "sentinel", "stay_area"],
+  "off_flags": ["dodge", "fast", "parry"],
+  "hit_dice": [10, 10, 10],
+  "mana_dice": [10, 10, 10],
+  "dam_dice": [0, 0, 0],
+  "dam_type": 0,
+  "armor": [0, 0, 0, 0],
+  "start_pos": 5,
+  "default_pos": 5,
+  "size": 2,
+  "material": "none"
+ }
+]

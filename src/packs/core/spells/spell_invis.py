@@ -1,8 +1,13 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, merc
+from rom24.flags import AffectFlag, ExtraFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.living import Living
 
 
 @api.spell(
@@ -18,7 +23,8 @@ from rom24 import state_checks
     msg_off="You are no longer invisible.",
     msg_obj="$p fades into view.",
 )
-def spell_invis(ctx):
+def spell_invis(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_invis: make an object or a character invisible for level + 12 ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
@@ -26,8 +32,8 @@ def spell_invis(ctx):
     target = ctx.target_type
     # object invisibility */
     if target == merc.TARGET_ITEM:
-        obj = victim
-        if obj.flags.invis:
+        obj = cast("Items", victim)  # Items: target is TARGET_ITEM, so the target is an object (see SpellCtx.target)
+        if obj.extra_flags & ExtraFlag.INVIS:
             handler_game.act("$p is already invisible.", ch, obj, None, merc.TO_CHAR)
             return
 
@@ -38,15 +44,17 @@ def spell_invis(ctx):
         af.duration = level + 12
         af.location = merc.APPLY_NONE
         af.modifier = 0
-        af.bitvector = merc.ITEM_INVIS
-        obj.affect_add(af)
+        af.bitvector = ExtraFlag.INVIS
+        ctx.put_affect(obj, af)
         handler_game.act("$p fades out of sight.", ch, obj, None, merc.TO_ALL)
         return
     # character invisibility */
-    if victim.is_affected(merc.AFF_INVISIBLE):
+    if cast("Living", victim).is_affected(
+        AffectFlag.INVISIBLE
+    ):  # Living: the TARGET_ITEM branch above returned, so the target is a character (see SpellCtx.target)
         return
 
-    handler_game.act("$n fades out of existence.", victim, None, None, merc.TO_ROOM)
+    handler_game.act("$n fades out of existence.", cast("Living", victim), None, None, merc.TO_ROOM)  # Living: as above
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
     af.type = sn
@@ -54,7 +62,7 @@ def spell_invis(ctx):
     af.duration = level + 12
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.AFF_INVISIBLE
-    victim.affect_add(af)
-    victim.send("You fade out of existence.\n")
+    af.bitvector = AffectFlag.INVISIBLE
+    ctx.put_affect(cast("Living", victim), af)  # Living: as above
+    cast("Living", victim).send("You fade out of existence.\n")  # Living: as above
     return

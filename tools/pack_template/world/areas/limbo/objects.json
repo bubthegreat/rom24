@@ -1,0 +1,433 @@
+[
+    {
+        "vnum": 1,
+        "name": "coin silver gcash",
+        "short_descr": "a silver coin",
+        "description": "One miserable silver coin.",
+        "material": "silver",
+        "item_type": "money",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            1,
+            0,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 0
+    },
+    {
+        "vnum": 2,
+        "name": "coin gold gcash",
+        "short_descr": "a gold coin",
+        "description": "One valuable gold coin.",
+        "material": "gold",
+        "item_type": "money",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            1,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 0
+    },
+    {
+        "vnum": 3,
+        "name": "coins gold gcash",
+        "short_descr": "%d gold coins",
+        "description": "A pile of gold coins.",
+        "material": "gold",
+        "item_type": "money",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 0
+    },
+    {
+        "vnum": 4,
+        "name": "coins silver gcash",
+        "short_descr": "%d silver coins",
+        "description": "A pile of silver coins.",
+        "material": "silver",
+        "item_type": "money",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 0
+    },
+    {
+        "vnum": 5,
+        "name": "coins silver gold gcash",
+        "short_descr": "%d silver coins and %d gold coins",
+        "description": "A pile of coins.",
+        "material": "gold",
+        "item_type": "money",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 0
+    },
+    {
+        "vnum": 10,
+        "name": "corpse",
+        "short_descr": "the corpse of %s",
+        "description": "The corpse of %s is lying here.",
+        "material": "meat",
+        "item_type": "npc_corpse",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            0,
+            0,
+            1,
+            0
+        ],
+        "level": 0,
+        "weight": 1000,
+        "cost": 0,
+        "condition": 25
+    },
+    {
+        "vnum": 11,
+        "name": "corpse",
+        "short_descr": "the corpse of %s",
+        "description": "The corpse of %s is lying here.",
+        "material": "meat",
+        "item_type": "pc_corpse",
+        "extra_flags": [
+            "no_purge"
+        ],
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            0,
+            0,
+            1,
+            0
+        ],
+        "level": 0,
+        "weight": 1000,
+        "cost": 0,
+        "condition": 25
+    },
+    {
+        "vnum": 12,
+        "name": "head",
+        "short_descr": "the head of %s",
+        "description": "The severed head of %s is lying here.",
+        "material": "meat",
+        "item_type": "trash",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 50,
+        "cost": 0,
+        "condition": 25
+    },
+    {
+        "vnum": 13,
+        "name": "heart",
+        "short_descr": "the heart of %s",
+        "description": "The torn-out heart of %s is lying here.",
+        "material": "meat",
+        "item_type": "food",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            16,
+            16,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 20,
+        "cost": 0,
+        "condition": 25
+    },
+    {
+        "vnum": 14,
+        "name": "arm",
+        "short_descr": "the arm of %s",
+        "description": "The sliced-off arm of %s is lying here.",
+        "material": "meat",
+        "item_type": "food",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            20,
+            20,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 50,
+        "cost": 0,
+        "condition": 25
+    },
+    {
+        "vnum": 15,
+        "name": "leg",
+        "short_descr": "the leg of %s",
+        "description": "The sliced-off leg of %s is lying here.",
+        "material": "meat",
+        "item_type": "food",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            20,
+            20,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 50,
+        "cost": 0,
+        "condition": 25
+    },
+    {
+        "vnum": 16,
+        "name": "guts entrails",
+        "short_descr": "the guts of %s",
+        "description": "A steaming pile of %s's entrails is lying here.",
+        "material": "meat",
+        "item_type": "food",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            5,
+            5,
+            0,
+            1,
+            0
+        ],
+        "level": 0,
+        "weight": 20,
+        "cost": 0,
+        "condition": 25
+    },
+    {
+        "vnum": 17,
+        "name": "brains brain",
+        "short_descr": "the brains of %s",
+        "description": "The splattered brains of %s are lying here.",
+        "material": "meat",
+        "item_type": "food",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            10,
+            10,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 20,
+        "cost": 0,
+        "condition": 25
+    },
+    {
+        "vnum": 20,
+        "name": "mushroom",
+        "short_descr": "a Magic Mushroom",
+        "description": "A delicious magic mushroom is here.",
+        "material": "food",
+        "item_type": "food",
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            8,
+            8,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 10,
+        "cost": 0
+    },
+    {
+        "vnum": 21,
+        "name": "ball light",
+        "short_descr": "a bright ball of light",
+        "description": "A bright ball of light shimmers in the air.",
+        "material": "energy",
+        "item_type": "light",
+        "extra_flags": [
+            "glow"
+        ],
+        "wear_flags": [
+            "take"
+        ],
+        "value": [
+            0,
+            0,
+            -1,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 0,
+        "cost": 0
+    },
+    {
+        "vnum": 22,
+        "name": "spring",
+        "short_descr": "a magical spring",
+        "description": "A magical spring flows from the ground here.",
+        "material": "water",
+        "item_type": "fountain",
+        "extra_flags": [
+            "magic"
+        ],
+        "value": [
+            100000,
+            100000,
+            "water",
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 0,
+        "cost": 0
+    },
+    {
+        "vnum": 23,
+        "name": "disc disk floating black",
+        "short_descr": "a floating disc",
+        "description": "A floating black disc hangs in the air.",
+        "material": "energy",
+        "item_type": "container",
+        "extra_flags": [
+            "magic",
+            "no_remove",
+            "rot_death",
+            "melt_drop",
+            "burn_proof",
+            "no_uncurse"
+        ],
+        "wear_flags": [
+            "take",
+            "float"
+        ],
+        "value": [
+            0,
+            16,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 0,
+        "cost": 0
+    },
+    {
+        "vnum": 25,
+        "name": "gate portal",
+        "short_descr": "a shimmering gate",
+        "description": "A shimmering black gate rises from the ground, leading to parts unknown.",
+        "material": "shadow",
+        "item_type": "portal",
+        "extra_flags": [
+            "magic",
+            "no_purge",
+            "no_locate"
+        ],
+        "value": [
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 0,
+        "cost": 0
+    },
+    {
+        "vnum": 1001,
+        "name": "rose",
+        "short_descr": "a red rose",
+        "description": "A red rose is lying on the ground.",
+        "material": "oldstyle",
+        "item_type": "treasure",
+        "wear_flags": [
+            "take",
+            "head"
+        ],
+        "value": [
+            6,
+            0,
+            0,
+            0,
+            0
+        ],
+        "level": 0,
+        "weight": 80,
+        "cost": 0,
+        "extra_descr": [
+            {
+                "keyword": "rose",
+                "description": "It's a beautiful red rose, with a soft and romantic fragrance.\n"
+            }
+        ]
+    }
+]

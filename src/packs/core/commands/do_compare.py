@@ -1,15 +1,26 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, game_utils, handler_game, instance, merc
+from rom24.flags import WearFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
 
 logger = logging.getLogger(__name__)
 
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import interp
-from rom24 import handler_game
-from rom24 import api
+
+def _share_wear_flag(obj1: Items, obj2: Items) -> bool:
+    """Stock act_info.c 2180."""
+    return bool(obj1.wear_flags & obj2.wear_flags & ~WearFlag.TAKE)
 
 
-def do_compare(ctx):
+def do_compare(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_compare: compare two carried items of the same type.
+    Armor is compared by the sum of its three AC values, weapons by average damage.
+    With one argument it picks the first worn item of the same type."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -24,14 +35,17 @@ def do_compare(ctx):
         return
     obj2 = None
     if not arg2:
-        for obj2 in ch.inventory[:]:
+        for obj2_id in ch.inventory[:]:
+            obj2 = instance.items[obj2_id]
             if (
                 obj2.equipped_to
                 and ch.can_see_item(obj2)
                 and obj1.item_type == obj2.item_type
-                and (obj1.equips_to & obj2.equips_to & ~merc.ITEM_TAKE) != 0
+                and _share_wear_flag(obj1, obj2)
             ):
                 break
+        else:
+            obj2 = None
 
         if not obj2:
             ch.send("You aren't wearing anything comparable.\n")
@@ -52,11 +66,19 @@ def do_compare(ctx):
         msg = "You can't compare $p and $P."
     else:
         if obj1.item_type == merc.ITEM_ARMOR:
-            value1 = obj1.value[0] + obj1.value[1] + obj1.value[2]
-            value2 = obj2.value[0] + obj2.value[1] + obj2.value[2]
+            value1 = (
+                cast("int", obj1.value[0]) + cast("int", obj1.value[1]) + cast("int", obj1.value[2])
+            )  # armor (item types tested above, obj2's equal to obj1's): value[0..2] are its AC numbers
+            value2 = (
+                cast("int", obj2.value[0]) + cast("int", obj2.value[1]) + cast("int", obj2.value[2])
+            )  # armor (item types tested above, obj2's equal to obj1's): value[0..2] are its AC numbers
         elif obj1.item_type == merc.ITEM_WEAPON:
-            value1 = (1 + obj1.value[2]) * obj1.value[1]
-            value2 = (1 + obj2.value[2]) * obj2.value[1]
+            value1 = (1 + cast("int", obj1.value[2])) * cast(
+                "int", obj1.value[1]
+            )  # a weapon (item types tested above, obj2's equal to obj1's): value[1] and value[2] are its dice numbers
+            value2 = (1 + cast("int", obj2.value[2])) * cast(
+                "int", obj2.value[1]
+            )  # a weapon (item types tested above, obj2's equal to obj1's): value[1] and value[2] are its dice numbers
         else:
             msg = "You can't compare $p and $P."
     if msg is None:

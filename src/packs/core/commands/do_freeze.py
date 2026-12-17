@@ -1,16 +1,20 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, game_utils, handler_game, merc
+from rom24.flags import PlrFlag, WizFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
 
-
-def do_freeze(ctx):
+def do_freeze(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_freeze: toggle the freeze flag on a player. It cannot hit a mob or an equal or
+    higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -27,32 +31,32 @@ def do_freeze(ctx):
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.act.is_set(merc.PLR_FREEZE):
-        victim.act.rem_bit(merc.PLR_FREEZE)
+    if victim.act & PlrFlag.FREEZE:
+        victim.act &= ~PlrFlag.FREEZE
         victim.send("You can play again.\n")
         ch.send("FREEZE removed.\n")
         handler_game.wiznet(
             "$N thaws %s." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     else:
-        state_checks.SET_BIT(victim.act, merc.PLR_FREEZE)
+        victim.act |= PlrFlag.FREEZE
         victim.send("You can't do ANYthing!\n")
         ch.send("FREEZE set.\n")
         handler_game.wiznet(
             "$N puts %s in the deep freeze." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
 
-    victim.save(force=True)
+    cast("Pc", victim).save(force=True)  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     return
 
 

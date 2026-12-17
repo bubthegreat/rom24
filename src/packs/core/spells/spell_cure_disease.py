@@ -1,9 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, handler_magic, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,26 +21,23 @@ from rom24 import state_checks
     msg_off="!Cure Disease!",
     msg_obj="",
 )
-def spell_cure_disease(ctx):
-    sn = ctx.sn
+def spell_cure_disease(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_disease: try to dispel plague on the target. Fails if the target has none."""
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if not state_checks.is_affected(victim, const.skill_table["plague"]):
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    if not state_checks.is_affected(victim, "plague"):
         if victim == ch:
             ch.send("You aren't ill.\n")
         else:
-            handler_game.act(
-                "$N doesn't appear to be diseased.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N doesn't appear to be diseased.", ch, None, victim, merc.TO_CHAR)
         return
 
-    if handler_magic.check_dispel(level, victim, const.skill_table["plague"]):
+    if handler_magic.check_dispel(level, victim, "plague"):
         victim.send("Your sores vanish.\n")
-        handler_game.act(
-            "$n looks relieved as $s sores vanish.", victim, None, None, merc.TO_ROOM
-        )
+        handler_game.act("$n looks relieved as $s sores vanish.", victim, None, None, merc.TO_ROOM)
         return
 
     ch.send("Spell failed.\n")

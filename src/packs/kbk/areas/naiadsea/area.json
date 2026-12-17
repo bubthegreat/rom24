@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Naiadian Sea",
+ "credits": "{20 40} Kyrissa The Naiadian Sea",
+ "file_name": "naiadsea.are",
+ "index": 71,
+ "min_vnum": 17800,
+ "max_vnum": 17899
+}

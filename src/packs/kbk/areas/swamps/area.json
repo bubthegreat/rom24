@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Southern Swamps",
+ "credits": "{30 51} Lichen  Southern Swamps",
+ "file_name": "swamps.are",
+ "index": 62,
+ "min_vnum": 1500,
+ "max_vnum": 1599
+}

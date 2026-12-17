@@ -1,0 +1,1151 @@
+[
+ {
+  "vnum": 1001,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above the ground north of the city.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "east": {
+    "to": 1006,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1002,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1021,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1002,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 20 meters above the inside wall of West Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1001,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1007,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1003,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1022,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1003,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 20 meters above the west gate of Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1002,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1008,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1004,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1023,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1004,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above Wall Road.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1003,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1009,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1005,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1024,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1005,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above Wall Road.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1004,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1010,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1025,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1006,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above the ground north of Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "east": {
+    "to": 1011,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1007,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1001,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1026,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1007,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 20 meters above the magic shop.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1006,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1012,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1008,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1002,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1027,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1008,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above Main Street.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1007,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1013,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1009,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1003,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1028,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1009,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 20 meters above the Mage Guild Hall.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1008,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1014,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1010,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1004,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1029,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1010,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above Poor Alley.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1009,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1015,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1005,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1030,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1011,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above the ground north of Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "east": {
+    "to": 1016,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1012,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1006,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1031,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1012,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 20 meters above the bakery.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1011,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1017,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1013,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1007,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1032,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1013,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above Main Street.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1012,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1018,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1014,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1008,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1033,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1014,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 20 meters above Armoury.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1013,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1019,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1015,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1009,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1034,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1015,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above Poor Alley.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1014,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1020,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1010,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1035,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1016,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 10 meters above the temple spire of Midgaard\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "south": {
+    "to": 1017,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1011,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1036,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1017,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above the Temple Square.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1016,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1018,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1012,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1037,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 3057,
+    "description": "More of the same\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1018,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above Market Square.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1017,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1019,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1013,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1038,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1019,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above Market and Commons.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1018,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1020,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1014,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1039,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1020,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above ground, overlooking the Common Square.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1019,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1015,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1040,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1021,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above the ground just north of Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "east": {
+    "to": 1026,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1022,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1001,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1022,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above the west gate of Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1021,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1027,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1023,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1002,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1023,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above west gate of Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1022,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1028,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1024,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1003,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1024,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above wall road.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1023,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1029,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1025,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1004,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1025,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above wall road.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1024,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1030,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1005,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1026,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above the ground north of Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "east": {
+    "to": 1031,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1027,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1021,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1006,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1027,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above the magic shop.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1026,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1032,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1028,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1022,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1007,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1028,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above main street.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1027,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1033,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1029,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1023,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1008,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1029,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above the mage guild.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1028,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1034,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1030,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1024,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1009,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1030,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above poor alley.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1029,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1035,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1025,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1010,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1031,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above the ground north of Midgaard.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "east": {
+    "to": 1036,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1032,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1026,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1011,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1032,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above bakery and cleric guild.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1031,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1037,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1033,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1027,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1012,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1033,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above main street.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1032,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1038,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1034,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1028,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1013,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1034,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 40 meters above the armoury.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1033,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1039,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1035,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1029,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1014,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1035,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above poor alley.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1034,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 1040,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1030,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1015,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1036,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 30 meters above the temple spire.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "south": {
+    "to": 1037,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1031,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 7700,
+    "description": "The rainbow leads onward and upward into the sky.\nIt looks safe to travel on.\n"
+   },
+   "down": {
+    "to": 1016,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1037,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above the temple square.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1036,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1038,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1032,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1017,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1038,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above market square.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1037,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1039,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1033,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1018,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1039,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above market square and commons square.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1038,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 1040,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1034,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1019,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 1040,
+  "name": "In the air ...",
+  "description": "You are flying!\nCurrently you are about 60 meters above commoners square and the dump.\nIt seems like you can see forever!\n",
+  "sector_type": 9,
+  "exits": {
+   "north": {
+    "to": 1039,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 1035,
+    "description": "More of the same.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 1020,
+    "description": "More of the same.\n",
+    "key": 0
+   }
+  }
+ }
+]

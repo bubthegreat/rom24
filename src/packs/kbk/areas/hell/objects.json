@@ -1,0 +1,2080 @@
+[
+ {
+  "vnum": 27000,
+  "name": "cigarettes",
+  "short_descr": "a pack of cigarettes",
+  "description": "A pack of cigarettes is laying here.",
+  "material": "plant",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 4,
+  "cost": 50
+ },
+ {
+  "vnum": 27001,
+  "name": "cigar",
+  "short_descr": "a cigar",
+  "description": "A cigar is lying here.",
+  "material": "plant",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 100
+ },
+ {
+  "vnum": 27002,
+  "name": "chewing tabacco",
+  "short_descr": "a package of chewing tabacco",
+  "description": "A package of chewing tabacco is laying here.",
+  "material": "plant",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 4,
+  "cost": 150
+ },
+ {
+  "vnum": 27003,
+  "name": "pipe",
+  "short_descr": "a pipe",
+  "description": "A pipe is lying here.",
+  "material": "plant",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 45,
+  "weight": 4,
+  "cost": 500
+ },
+ {
+  "vnum": 27004,
+  "name": "pipe tabacco",
+  "short_descr": "a package of pipe tabacco",
+  "description": "A package of pipe tabacco is laying here.",
+  "material": "plant",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 45,
+  "weight": 4,
+  "cost": 150
+ },
+ {
+  "vnum": 27005,
+  "name": "rock candy",
+  "short_descr": "a piece of rock candy",
+  "description": "A piece of rock candy tempts you to eat it.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 30,
+  "weight": 4,
+  "cost": 100
+ },
+ {
+  "vnum": 27006,
+  "name": "truffle",
+  "short_descr": "a truffle",
+  "description": "A truffle waits to be eaten.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 40,
+  "weight": 4,
+  "cost": 200
+ },
+ {
+  "vnum": 27007,
+  "name": "gummy bears",
+  "short_descr": "some gummy bears",
+  "description": "A bag of gummy bears entices you.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 500
+ },
+ {
+  "vnum": 27008,
+  "name": "peanut butter cup",
+  "short_descr": "a peanut butter cup",
+  "description": "A peanut butter cup waits to be eaten.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 30,
+  "weight": 4,
+  "cost": 100
+ },
+ {
+  "vnum": 27009,
+  "name": "marble fudge",
+  "short_descr": "a piece of marble fudge",
+  "description": "A piece of marble fudge tempts you to eat it.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 40,
+  "weight": 4,
+  "cost": 300
+ },
+ {
+  "vnum": 27010,
+  "name": "spiked flail",
+  "short_descr": "a spiked flail",
+  "description": "A small, spiked flail is here.",
+  "material": "bronze",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 1, 7, 7, 0],
+  "level": 30,
+  "weight": 20,
+  "cost": 125
+ },
+ {
+  "vnum": 27011,
+  "name": "double-edged sword",
+  "short_descr": "a double-edged sword",
+  "description": "A double edged sword is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 5, 3, 0],
+  "level": 35,
+  "weight": 16,
+  "cost": 250
+ },
+ {
+  "vnum": 27012,
+  "name": "sharp dagger",
+  "short_descr": "a sharp dagger",
+  "description": "A sharp sword is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 4, 3, 0],
+  "level": 34,
+  "weight": 6,
+  "cost": 200
+ },
+ {
+  "vnum": 27013,
+  "name": "cat-of-nine tails",
+  "short_descr": "a cat-of-nine tails",
+  "description": "A cat-of-nine tails is here.",
+  "material": "leather",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 1, 8, 26, 0],
+  "level": 37,
+  "weight": 7,
+  "cost": 350
+ },
+ {
+  "vnum": 27014,
+  "name": "barbed mace",
+  "short_descr": "a barbed mace",
+  "description": "A barbed mace is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 8, 27, 0],
+  "level": 40,
+  "weight": 23,
+  "cost": 500
+ },
+ {
+  "vnum": 27015,
+  "name": "sleek leather whip",
+  "short_descr": "a sleek, leather whip",
+  "description": "A sleek, leather whip is here, ready to bring someone pleasure.",
+  "material": "leather",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 2, 8, 26, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 1500
+ },
+ {
+  "vnum": 27016,
+  "name": "pillow book",
+  "short_descr": "a pillow book",
+  "description": "A pillow book is waiting to be read.",
+  "material": "paper",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 3,
+  "cost": 3500
+ },
+ {
+  "vnum": 27017,
+  "name": "satin-laced handcuffs",
+  "short_descr": "a pair of satin-laced handcuffs",
+  "description": "A pair of satin-laced handcuffs are lying here.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [34, 26, 37, 18, 0],
+  "level": 45,
+  "weight": 16,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 27018,
+  "name": "red satin teddy",
+  "short_descr": "a red, satin teddy",
+  "description": "A red, satin teddy trimmed in lace is lying here in a crumpled ball.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [22, 29, 22, 41, 0],
+  "level": 35,
+  "weight": 9,
+  "cost": 250,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 27019,
+  "name": "heels stilettos",
+  "short_descr": "a pair of stiletto heels",
+  "description": "A pair of stiletto heels are lying here.",
+  "material": "leather",
+  "item_type": "trash",
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 12,
+  "cost": 150
+ },
+ {
+  "vnum": 27020,
+  "name": "banana cream pie",
+  "short_descr": "a banana cream pie",
+  "description": "A banana cream pie entices you.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 500
+ },
+ {
+  "vnum": 27021,
+  "name": "german chocolate cake",
+  "short_descr": "a german chocolate cake",
+  "description": "A german chocolate cake sets your mouth to watering.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 500
+ },
+ {
+  "vnum": 27022,
+  "name": "double-fudge brownies",
+  "short_descr": "some double-fudge brownies",
+  "description": "Some double-fudge brownies tempt you to take a bite.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 500
+ },
+ {
+  "vnum": 27023,
+  "name": "strawberry cheescake",
+  "short_descr": "a strawberry cheesecake",
+  "description": "A strawberry cheescake waits to be eaten.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 500
+ },
+ {
+  "vnum": 27024,
+  "name": "boston cream pie",
+  "short_descr": "a boston cream pie",
+  "description": "A boston cream pie beckons to you.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 1, 0, 0, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 500
+ },
+ {
+  "vnum": 27025,
+  "name": "bottle champagne",
+  "short_descr": "a bottle of champagne",
+  "description": "A bottle of champagne is chilling here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [20, 20, "champagne", 0, 0],
+  "level": 40,
+  "weight": 7,
+  "cost": 1000
+ },
+ {
+  "vnum": 27026,
+  "name": "bottle rum",
+  "short_descr": "a bottle of rum",
+  "description": "A bottle of rum is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [8, 8, "rum", 0, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 2000
+ },
+ {
+  "vnum": 27027,
+  "name": "bottle whisky",
+  "short_descr": "a bottle of whisky",
+  "description": "A bottle of whisky is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [8, 8, "whisky", 0, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 2000
+ },
+ {
+  "vnum": 27028,
+  "name": "bottle vodka",
+  "short_descr": "a bottle of vodka",
+  "description": "A bottle of vodka is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [8, 8, "vodka", 0, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 2000
+ },
+ {
+  "vnum": 27029,
+  "name": "barrel beer",
+  "short_descr": "a barrel of beer",
+  "description": "A barrel of beer is cooling here.",
+  "material": "wood",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [200, 200, "beer", 0, 0],
+  "level": 35,
+  "weight": 6,
+  "cost": 500
+ },
+ {
+  "vnum": 27030,
+  "name": "shot rum",
+  "short_descr": "a shot of rum",
+  "description": "A shot of rum is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [2, 2, "rum", 0, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 2000
+ },
+ {
+  "vnum": 27031,
+  "name": "shot whisky",
+  "short_descr": "a shot of whisky",
+  "description": "A shot of whisky is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [2, 2, "whisky", 0, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 2000
+ },
+ {
+  "vnum": 27032,
+  "name": "shot vodka",
+  "short_descr": "a shot of vodka",
+  "description": "A shot of vodka is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [2, 2, "vodka", 0, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 2000
+ },
+ {
+  "vnum": 27033,
+  "name": "glass beer",
+  "short_descr": "a glass of beer",
+  "description": "A glass of beer is frothing over.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [60, 60, "beer", 0, 0],
+  "level": 35,
+  "weight": 7,
+  "cost": 500
+ },
+ {
+  "vnum": 27034,
+  "name": "snifter brandy",
+  "short_descr": "a snifter of brandy",
+  "description": "A snifter of brandy is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [2, 2, "brandy", 0, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 2000
+ },
+ {
+  "vnum": 27035,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A small key blazes brightly on the ground.",
+  "material": "magic",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 0
+ },
+ {
+  "vnum": 27036,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A tiny black key lays hidden in the dirt.",
+  "material": "ebony",
+  "item_type": "key",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 27037,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A tiny black key lays hidden in the dirt.",
+  "material": "ebony",
+  "item_type": "key",
+  "extra_flags": ["rot_death", "melt_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 27038,
+  "name": "bed",
+  "short_descr": "a king-sized bed",
+  "description": "A king-sized feather bed takes up most of the space available.",
+  "material": "cloth",
+  "item_type": "furniture",
+  "value": [2, 200, 9362, 150, 150],
+  "level": 0,
+  "weight": 2,
+  "cost": 0
+ },
+ {
+  "vnum": 27039,
+  "name": "gaming table",
+  "short_descr": "a gaming table",
+  "description": "A gaming table and stools lay symmetrical to all the tables around it.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [4, 300, 8265, 100, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 27040,
+  "name": "symbol baal",
+  "short_descr": "the Symbol of Baal",
+  "description": "The Symbol of Baal glints with a tumultuous fire.",
+  "material": "ebony",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "anti_neutral", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [52, 55, 52, 47, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 60
+   },
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 27041,
+  "name": "talisman baal",
+  "short_descr": "a Talisman Carved in Baal's Image",
+  "description": "A Talisman Carved in Baal's Imaged flashes evily at you.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [44, 66, 55, 49, 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 1048576
+   },
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27042,
+  "name": "upside-down crucifix",
+  "short_descr": "an Upside-Down Crucifix",
+  "description": "A deadly looking cross made of thorns lays here collecting dust.",
+  "material": "plant",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 4,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 65536
+   },
+   {
+    "location": 2,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27043,
+  "name": "bracer lies",
+  "short_descr": "a Bracer of Lies",
+  "description": "A Bracer of Lies lays neglected on the floor.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "wrist"],
+  "value": [38, 38, 38, 77, 0],
+  "level": 60,
+  "weight": 3,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 8
+   },
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 27044,
+  "name": "bracer edacity",
+  "short_descr": "a Bracer of Edacity",
+  "description": "A Bracer of Edacity lays forgotten in the dirt.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "wrist"],
+  "value": [38, 38, 38, 77, 0],
+  "level": 60,
+  "weight": 3,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 32
+   },
+   {
+    "location": 2,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27045,
+  "name": "demonic armguards",
+  "short_descr": "a Pair of Demonic Armguards",
+  "description": "A Pair of Demonic Armguards lays discarded in a corner.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "arms"],
+  "value": [44, 66, 36, 29, 0],
+  "level": 60,
+  "weight": 16,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": -10,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27046,
+  "name": "vice",
+  "short_descr": "Vice",
+  "description": "A corrupt looking ring lies fogotten on the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [41, 46, 41, 64, 0],
+  "level": 60,
+  "weight": 2,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 24576
+   },
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27047,
+  "name": "sin",
+  "short_descr": "Sin",
+  "description": "A vile looking ring catches your eye.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [41, 46, 41, 64, 0],
+  "level": 60,
+  "weight": 2,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 24576
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27048,
+  "name": "cape baal flesh",
+  "short_descr": "a Cape made from Baal's Flesh",
+  "description": "A Cape made from Baal's Flesh lays balled up in a corner.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [44, 66, 36, 29, 0],
+  "level": 60,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 32768
+   },
+   {
+    "location": 2,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27049,
+  "name": "cloven hooves baal",
+  "short_descr": "the Cloven Hooves of Baal",
+  "description": "The Cloven Hooves of Baal are covered in dust.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [51, 80, 64, 38, 0],
+  "level": 60,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 524288
+   },
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27050,
+  "name": "belt coiled tail baal",
+  "short_descr": "a Belt made from the Coiled Tail of Baal",
+  "description": "An wicked looking piece of flesh lays coiled on the ground.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "waist"],
+  "value": [33, 49, 27, 22, 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 2
+   },
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27051,
+  "name": "baal pitchfork",
+  "short_descr": "Baal's Pitchfork",
+  "description": "A flaming pitchfork from the depths of hell smoulders here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "no_drop", "anti_good", "no_remove", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 10, 6, 52, 32],
+  "level": 60,
+  "weight": 33,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 9,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27052,
+  "name": "tough hide baal",
+  "short_descr": "the Toughened Hide of Baal",
+  "description": "The Toughened Hide of Baal looks foreboding.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [60, 91, 50, 40, 0],
+  "level": 60,
+  "weight": 21,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 98304
+   },
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 2,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27053,
+  "name": "helm horns baal",
+  "short_descr": "a Helm made from the Horns of Baal",
+  "description": "A Helm made from the Horns of Baal rest on the ground.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [59, 92, 73, 44, 0],
+  "level": 60,
+  "weight": 21,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 40
+   },
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 2,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27054,
+  "name": "legplates damned",
+  "short_descr": "Legplates of the Damned",
+  "description": "Legplates of the Damned lay in a forgotten heap.",
+  "material": "magic",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "legs"],
+  "value": [45, 45, 45, 90, 0],
+  "level": 60,
+  "weight": 5,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 256
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 60
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27055,
+  "name": "clenched claws",
+  "short_descr": "the Clenched Claws of Baal",
+  "description": "The Clenched Claws of Baal lay in a crumpled heap.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [51, 80, 64, 38, 0],
+  "level": 60,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 60,
+    "where": 0,
+    "bitvector": 536870912
+   },
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 27056,
+  "name": "table",
+  "short_descr": "a gaming table",
+  "description": "A table and chairs is set haphazardly amongst all the other tables.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [6, 500, 8267, 100, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 27057,
+  "name": "bar",
+  "short_descr": "a gilded bar",
+  "description": "A gilded bar is lined with bar stools.",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [8, 700, 8267, 100, 100],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27058,
+  "name": "thanatos scythe",
+  "short_descr": "Thanatos' Scythe",
+  "description": "A wicked looking scythe gleams demonically up at you.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "no_drop", "anti_good", "no_remove", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 8, 7, 29, 0],
+  "level": 60,
+  "weight": 19,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27059,
+  "name": "robe illbegotten souls",
+  "short_descr": "a Robe made from Illbegotten Souls",
+  "description": "A Robe made from Illbegotten Souls screams in agony.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [66, 73, 66, 103, 0],
+  "level": 60,
+  "weight": 14,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 75,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 60
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27060,
+  "name": "money belt",
+  "short_descr": "a money belt",
+  "description": "A strong leather belt pouch lies here.",
+  "material": "metal",
+  "item_type": "container",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [200, 1, 0, 100, 0],
+  "level": 1,
+  "weight": 25,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 1
+   },
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 1
+   },
+   {
+    "location": 14,
+    "modifier": 35,
+    "level": 1
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27061,
+  "name": "royal flush",
+  "short_descr": "a royal flush",
+  "description": "The quintessential dead man's hand lays concealed in the corner.",
+  "material": "paper",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 3,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -9,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27062,
+  "name": "red velvet vest",
+  "short_descr": "a red velvet vest",
+  "description": "A heap of red velvet lays on the floor.",
+  "material": "plant",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [42, 42, 42, 42, 0],
+  "level": 50,
+  "weight": 15,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 6,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27063,
+  "name": "visor",
+  "short_descr": "a red velvet visor",
+  "description": "A visor, made of red velvet, rests on the ground.",
+  "material": "plant",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [30, 30, 30, 30, 0],
+  "level": 50,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -6,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27064,
+  "name": "quill",
+  "short_descr": "a quill",
+  "description": "A quilled pen flutter gently in the breeze.",
+  "material": "flesh",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 7, 0, 0],
+  "level": 50,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27065,
+  "name": "inkwell",
+  "short_descr": "an inkwell",
+  "description": "An inwell lays on the ground, partially tipped over, slowly leaking.",
+  "material": "ceramic",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 6,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27066,
+  "name": "spiked stiletto heels",
+  "short_descr": "a pair of spiked, stiletto heels",
+  "description": "A pair of spiked, stiletto heels lays tossed in the corner.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [37, 65, 40, 43, 0],
+  "level": 55,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 14,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27067,
+  "name": "fishnet stockings",
+  "short_descr": "a pair of french cut, fishnet stockings",
+  "description": "A pair of french cut, fishnet stockings lays in a forgotten heap.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "legs"],
+  "value": [35, 46, 35, 65, 0],
+  "level": 55,
+  "weight": 7,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27068,
+  "name": "lacy garter belt",
+  "short_descr": "a lacy garter belt",
+  "description": "A lacy garter belt lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [40, 52, 40, 74, 0],
+  "level": 55,
+  "weight": 7,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27069,
+  "name": "red velvet lace teddy",
+  "short_descr": "a red velvet teddy trimmed with lace",
+  "description": "A pile of red velvet and lace lays discarded on the floor.",
+  "material": "plant",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [51, 51, 51, 51, 0],
+  "level": 55,
+  "weight": 15,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 27070,
+  "name": "gold ring diamond",
+  "short_descr": "a gold ring with a large diamond embedded in it",
+  "description": "A gold ring with a large diamond embedded in it lies on the ground.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [32, 24, 35, 20, 0],
+  "level": 45,
+  "weight": 5,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 27071,
+  "name": "herringbone bracelet",
+  "short_descr": "a herringbone bracelet",
+  "description": "A thick gold band lays unnoticed on the floor.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wrist"],
+  "value": [38, 29, 42, 24, 0],
+  "level": 45,
+  "weight": 17,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 45
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 27072,
+  "name": "herringbone necklace",
+  "short_descr": "a herringbone necklace",
+  "description": "A thich strip of gold glints up from the dirt.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [38, 29, 42, 24, 0],
+  "level": 45,
+  "weight": 13,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27073,
+  "name": "satin gloves",
+  "short_descr": "a pair of red satin gloves",
+  "description": "Some red satin lays in a tiny heap on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [35, 46, 35, 65, 0],
+  "level": 55,
+  "weight": 5,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -7,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27074,
+  "name": "boa",
+  "short_descr": "a plumed, red boa",
+  "description": "A pile of bright red feathers ripples at the slightest breeze.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [27, 41, 23, 18, 0],
+  "level": 55,
+  "weight": 8,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 27075,
+  "name": "lycra minidress",
+  "short_descr": "a bright red, lycra minidress",
+  "description": "A bright red, lycra minidress shimmers on the floor.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [55, 72, 55, 102, 0],
+  "level": 55,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 65,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 27076,
+  "name": "tankard ale",
+  "short_descr": "a tankard of ale",
+  "description": "A tankard of ale is spilling onto the floor.",
+  "material": "glass",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 27077,
+  "name": "tattered parchment",
+  "short_descr": "a tattered parchment",
+  "description": "A tattered piece of parchment is here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["magic", "bless", "vis_death", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [45, "haste", "icy shards", "", ""],
+  "level": 51,
+  "weight": 3,
+  "cost": 10000
+ }
+]

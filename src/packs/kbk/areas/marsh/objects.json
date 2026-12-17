@@ -1,0 +1,133 @@
+[
+ {
+  "vnum": 8301,
+  "name": "spear long two-handed",
+  "short_descr": "a long spear",
+  "description": "A strange spear lies here.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 1, 12, 2, 32],
+  "level": 11,
+  "weight": 29,
+  "cost": 1330,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 11
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 11
+   }
+  ]
+ },
+ {
+  "vnum": 8302,
+  "name": "horned helmet",
+  "short_descr": "a dark horned helmet",
+  "description": "A wicked looking horned helmet lies here.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [2, 2, 2, 2, 0],
+  "level": 10,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": -3,
+    "level": 10
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "horns horn",
+    "description": "These horns appear to be made of adamantite."
+   }
+  ]
+ },
+ {
+  "vnum": 8303,
+  "name": "chain mail chainmail",
+  "short_descr": "a suit of chainmail",
+  "description": "An old suit of chainmail lies here, corroded by the marsh.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [11, 11, 11, 11, 0],
+  "level": 20,
+  "weight": 30,
+  "cost": 2700
+ },
+ {
+  "vnum": 8306,
+  "name": "scythe",
+  "short_descr": "a huge, wicked-looking scythe",
+  "description": "An evil, wicked-looking scythe lies in the shadows.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 4, 4, 1, 32],
+  "level": 19,
+  "weight": 36,
+  "cost": 1770,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 19
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 19
+   }
+  ]
+ },
+ {
+  "vnum": 8307,
+  "name": "green potion",
+  "short_descr": "a murky green potion",
+  "description": "A murky green potion lies here in the mud.",
+  "material": "none",
+  "item_type": "potion",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take"],
+  "value": [43, "cure critical", "", "", ""],
+  "level": 5,
+  "weight": 9,
+  "cost": 690,
+  "extra_descr": [
+   {
+    "keyword": "potion",
+    "description": "It looks really disgusting and doesn't smell very nice either."
+   }
+  ]
+ },
+ {
+  "vnum": 8308,
+  "name": "claymore rusty sword",
+  "short_descr": "a rusty claymore",
+  "description": "A huge rusted sword lies in a pool of water.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 7, 21, 32],
+  "level": 28,
+  "weight": 24,
+  "cost": 3000
+ }
+]

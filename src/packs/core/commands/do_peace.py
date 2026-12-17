@@ -1,24 +1,22 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, fight, instance, merc
+from rom24.flags import ActFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import fight
-from rom24 import interp
-from rom24 import state_checks
-from rom24 import instance
 
-
-def do_peace(ctx):
+def do_peace(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_peace: stop every fight in the room and strip aggressive from each mob there."""
     ch = ctx.ch
-    argument = ctx.arg
-    for rch_id in ch.in_room.people[:]:
+    for rch_id in ch.in_room.people[:]:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_peace (act_wiz.c 3109) walks the NULL in_room's people
         rch = instance.characters[rch_id]
         if rch.fighting:
             fight.stop_fighting(rch, True)
-        if rch.is_npc() and rch.act.is_set(merc.ACT_AGGRESSIVE):
-            rch.act = state_checks.REMOVE_BIT(rch.act, merc.ACT_AGGRESSIVE)
+        if rch.is_npc() and rch.act & ActFlag.AGGRESSIVE:
+            rch.act &= ~ActFlag.AGGRESSIVE
     ch.send("Ok.\n")
     return
 

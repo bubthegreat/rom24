@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Hell",
+ "credits": "{40 51} Kyrissa Hell",
+ "file_name": "hell.are",
+ "index": 58,
+ "min_vnum": 27000,
+ "max_vnum": 27099
+}

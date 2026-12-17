@@ -1,0 +1,22 @@
+[
+    {
+        "keyword": "GREETING",
+        "level": -1,
+        "text": ".\n\n                 Welcome to __PACK__.\n\n          A game built on rom24, a Python port of ROM 2.4.\n     ROM 2.4 copyright (c) 1993-1998 Russ Taylor; based on MERC 2.1\n         and DikuMUD (Staerfeldt, Nyboe, Madsen, Seifert, Hammer).\n\nBy what name do you wish to be known? "
+    },
+    {
+        "keyword": "MOTD",
+        "level": -1,
+        "text": "* Welcome to __PACK__. Type 'help' for the commands, 'hello' to say hello.\n* Use the delete command to erase unwanted characters.\n\n[[Hit Return to continue]]\n"
+    },
+    {
+        "keyword": "IMOTD",
+        "level": 52,
+        "text": "Welcome, Immortal. The world is in the __PACK__ pack's areas folder.\n\n[[Hit Return to continue]]\n"
+    },
+    {
+        "keyword": "NEWBIE INFO",
+        "level": -1,
+        "text": "You stand in the school. North is the practice room: type 'practice' and\n'train' there. Down the steps is the temple; 'recall' takes you back to it.\n"
+    }
+]

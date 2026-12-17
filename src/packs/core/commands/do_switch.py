@@ -1,16 +1,24 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, game_utils, handler_game, merc, state_checks
+from rom24.flags import WizFlag
+from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
+    from rom24.handler_room import Room
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
 
-
-def do_switch(ctx):
+def do_switch(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_switch: take control of a mob nobody else controls. Not into a player or a
+    private room.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -34,9 +42,11 @@ def do_switch(ctx):
         ch.send("You can only switch into mobiles.\n")
         return
     if (
-        not ch.is_room_owner(victim.in_room)
+        not ch.is_room_owner(
+            cast("Room", victim.in_room)
+        )  # Room: get_char_world gives a character in a room (it skips one in none, as stock get_char_world does, handler.c 2052; get_char_room's are in ch's room)
         and ch.in_room != victim.in_room
-        and victim.in_room.is_private()
+        and cast("Room", victim.in_room).is_private()  # Room: as above
         and not state_checks.IS_TRUSTED(ch, merc.MAX_LEVEL)
     ):
         ch.send("That character is in a private room.\n")
@@ -46,22 +56,34 @@ def do_switch(ctx):
         return
 
     handler_game.wiznet(
-        "$N switches into %s" % victim.short_descr,
+        # Stock act_wiz.c 2231: the short description as typed.
+        "$N switches into %s" % terminal.as_typed(victim.short_descr),
         ch,
         None,
-        merc.WIZ_SWITCHES,
-        merc.WIZ_SECURE,
+        WizFlag.SWITCHES,
+        WizFlag.SECURE,
         ch.trust,
     )
 
-    ch.desc.character = victim
-    ch.desc.original = ch
-    victim.desc = ch.desc
+    d = ch.desc
+    d.character = victim
+    d.original = ch
+    victim.desc = d
     ch.desc = None
+    # Link-dead convention (Task 15): a character with no desc drops
+    # output through the no-op Living.send. The original has no desc while
+    # switched, so unbind it; the switched mob needs the descriptor's send
+    # bound, or a switched immortal sees nothing.
+    vars(ch).pop("send", None)
+    victim.send = d.send  # ty: ignore[invalid-assignment] the switched mob takes its connection's output (do_return and comm.check_reconnect do the same); the two send methods differ only in their parameter's name
     # change communications to match
-    if ch.prompt:
-        victim.prompt = ch.prompt
-    victim.comm = ch.comm
+    if cast(
+        "Pc | Npc", ch
+    ).prompt:  # Pc | Npc: every Living is a Pc or an Npc (the only two subclasses), and both declare prompt
+        cast("Npc", victim).prompt = cast(
+            "Pc | Npc", ch
+        ).prompt  # Npc: the is_npc() test above returned for a player (see Living.is_npc); Pc | Npc: as above
+    victim.comm = ch.comm  # act_wiz.c 2241
     victim.lines = ch.lines
     victim.send("Ok.\n")
     return

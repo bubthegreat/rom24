@@ -1,9 +1,10 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import object_creator
-from rom24 import instance
+from __future__ import annotations
+
+import logging
+
+from rom24 import api, const, handler_game, instance, merc, object_creator
+
+logger = logging.getLogger(__name__)
 
 
 @api.spell(
@@ -19,15 +20,20 @@ from rom24 import instance
     msg_off="!Create Rose!",
     msg_obj="",
 )
-def spell_create_rose(ctx):
-    sn = ctx.sn
-    level = ctx.level
+def spell_create_rose(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_create_rose: put a red rose in your inventory. If this world has no rose object,
+    nothing happens.
+    """
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    rose = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_ROSE], 0)
-    handler_game.act(
-        "$n has created a beautiful red rose.", ch, rose, None, merc.TO_ROOM
-    )
+    template = instance.item_templates.get(merc.OBJ_VNUM_ROSE)
+    if template is None:
+        # Stock's world always has the rose (limbo.are). A pack's world may
+        # not: it may name 1001 and not load the area that holds it. C's
+        # create_object(NULL) would end the game there.
+        logger.warning("create rose: there is no object %d in this world", merc.OBJ_VNUM_ROSE)
+        ch.send("You try to create a rose, but nothing happens.\n")
+        return
+    rose = object_creator.create_item(template, 0)
+    handler_game.act("$n has created a beautiful red rose.", ch, rose, None, merc.TO_ROOM)
     ch.send("You create a beautiful red rose.\n")
     ch.put(rose)

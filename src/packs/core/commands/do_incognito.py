@@ -1,15 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, handler_game, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import game_utils
-from rom24 import handler_game
 
-
-def do_incognito(ctx):
+def do_incognito(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_incognito: hide from lower-trust characters.
+    With no argument it toggles. With a level (2 up to the player's trust) it sets that level."""
     ch = ctx.ch
     argument = ctx.arg
     # RT code for taking a level argument
@@ -26,7 +26,8 @@ def do_incognito(ctx):
             ch.send("You cloak your presence.\n")
     else:
         # do the level thing
-        level = int(arg) if arg.isdigit() else -1
+        # Stock act_wiz.c 4302: level = atoi(arg) ("5abc" is 5).
+        level = game_utils.atoi(arg)
         if level < 2 or level > ch.trust:
             ch.send("Incog level must be between 2 and your level.\n")
             return

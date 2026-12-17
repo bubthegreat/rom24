@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pyrom-config
+data:
+  PYROM_LOG_LEVEL: "DEBUG"
+  PYROM_ENV: "kbk-dev"

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pyrom-config
+data:
+  PYROM_LOG_LEVEL: "WARNING"
+  PYROM_ENV: "kbk-prod"

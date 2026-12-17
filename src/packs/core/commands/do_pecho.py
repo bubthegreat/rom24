@@ -1,14 +1,16 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, merc
+from rom24.miniboa import terminal
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
 
-
-def do_pecho(ctx):
+def do_pecho(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_pecho: send text to one character anywhere in the world.
+    The target sees a 'personal> ' tag when its trust is at least the sender's."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -22,7 +24,8 @@ def do_pecho(ctx):
     if victim.trust >= ch.trust != merc.MAX_LEVEL:
         victim.send("personal> ")
 
-    argument = argument.strip()
+    # Stock act_wiz.c 753 and 756 send the text as typed.
+    argument = terminal.as_typed(argument.strip())
     victim.send(argument)
     victim.send("\n")
     ch.send("personal> ")

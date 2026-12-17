@@ -1,9 +1,6 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import object_creator
-from rom24 import instance
+from __future__ import annotations
+
+from rom24 import api, const, game_utils, handler_game, hooks, instance, merc, object_creator
 
 
 @api.spell(
@@ -19,18 +16,17 @@ from rom24 import instance
     msg_off="!Create Food!",
     msg_obj="",
 )
-def spell_create_food(ctx):
-    sn = ctx.sn
+def spell_create_food(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_create_food: make a magic mushroom in the room. Its fullness is level / 2 and
+    its hunger level.
+    """
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    mushroom = object_creator.create_item(
-        instance.item_templates[merc.OBJ_VNUM_MUSHROOM], 0
-    )
-    mushroom.value[0] = level // 2
+    mushroom = object_creator.create_item(instance.item_templates[merc.OBJ_VNUM_MUSHROOM], 0)
+    mushroom.value[0] = game_utils.c_div(level, 2)
     mushroom.value[1] = level
-    ch.in_room.put(mushroom)
+    ch.in_room.put(mushroom)  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_create_food (magic.c 1487) passes the NULL in_room to obj_to_room, which reads it
+    hooks.brought(ch, mushroom)
     handler_game.act("$p suddenly appears.", ch, mushroom, None, merc.TO_ROOM)
     handler_game.act("$p suddenly appears.", ch, mushroom, None, merc.TO_CHAR)
     return

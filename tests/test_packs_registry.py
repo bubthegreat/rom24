@@ -46,7 +46,7 @@ def test_discover_skips_broken_manifest(tmp_path):
 
 
 def _pack(name, depends=None):
-    return packs.Pack(name=name, path="/nonexistent/%s" % name, depends=depends or [])
+    return packs.Pack(name=name, version="1", path="/nonexistent/%s" % name, depends=depends or [])
 
 
 def test_load_order_respects_depends():
@@ -56,10 +56,10 @@ def test_load_order_respects_depends():
     assert [p.name for p in order] == ["core", "necro"]
 
 
-def test_load_order_missing_dep_is_ignored():
+def test_load_order_missing_dep_is_refused():
     addon = _pack("necro", depends=["nonexistent"])
-    order = packs.resolve_load_order([addon])
-    assert [p.name for p in order] == ["necro"]
+    with pytest.raises(ValueError, match="pack 'necro' needs pack 'nonexistent'"):
+        packs.resolve_load_order([addon])
 
 
 def test_load_order_cycle_raises():

@@ -1,30 +1,25 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, comm, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import comm
-from rom24 import handler_ch
 
-
-def do_reboot(ctx):
+def do_reboot(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_reboot: tell the realm, save everyone and stop the game so it restarts."""
     ch = ctx.ch
-    argument = ctx.arg
     if ch.invis_level < merc.LEVEL_HERO:
         ch.do_echo("Reboot by %s." % ch.name)
     comm.done = True
-    for d in merc.descriptor_list[:]:
-        vch = handler_ch.CH(d)
-        if vch:
-            vch.save(logout=True, force=True)
-            comm.close_socket(d)
+    comm.shutdown_reason = "reboot by %s" % ch.name
+    comm.save_and_close_all()
 
 
-def do_reboo(ctx):
+def do_reboo(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_reboo: refuse the short form, so reboot must be typed in full."""
     ch = ctx.ch
-    argument = ctx.arg
     ch.send("If you want to REBOOT, spell it out.\n")
     return
 

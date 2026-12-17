@@ -1,17 +1,21 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, fight, game_utils, handler_game, merc
+from rom24.flags import PlrFlag, WizFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import api
 
-
-def do_deny(ctx):
+def do_deny(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_deny: set the deny flag on a player of lower trust, then save and quit them. Not
+    on mobs.
+    """
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -28,18 +32,20 @@ def do_deny(ctx):
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    victim.act = state_checks.SET_BIT(victim.act, merc.PLR_DENY)
+    victim.act |= PlrFlag.DENY
     victim.send("You are denied access!\n")
     handler_game.wiznet(
         "$N denies access to %s" % victim.name,
         ch,
         None,
-        merc.WIZ_PENALTIES,
-        merc.WIZ_SECURE,
+        WizFlag.PENALTIES,
+        WizFlag.SECURE,
         0,
     )
     ch.send("OK.\n")
-    victim.save(logout=True, force=True)
+    cast("Pc", victim).save(
+        logout=True, force=True
+    )  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
     fight.stop_fighting(victim, True)
     victim.do_quit("")
     return

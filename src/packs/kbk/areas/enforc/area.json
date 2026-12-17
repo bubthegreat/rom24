@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": true
+  }
+ },
+ "name": "Enforcer's Hall",
+ "credits": "{CABAL} Tracera The Enforcer's Hall",
+ "file_name": "enforc.are",
+ "index": 87,
+ "min_vnum": 4521,
+ "max_vnum": 4599
+}

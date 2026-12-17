@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Valley of the Elves",
+ "credits": "{ 5 20} Hatchet Valley of the Elves",
+ "file_name": "valley.are",
+ "index": 22,
+ "min_vnum": 7800,
+ "max_vnum": 7899
+}

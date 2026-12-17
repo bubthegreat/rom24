@@ -1,0 +1,23 @@
+[
+  "north", "east", "south", "west", "up", "down", "at", "cast", "auction", "buy", "channels", "exits", "get",
+  "goto", "group", "guild", "hit", "inventory", "kill", "look", "clan", "music", "order", "practice", "rest",
+  "sit", "sockets", "stand", "tell", "unlock", "wield", "wizhelp", "affects", "areas", "bug", "changes",
+  "commands", "compare", "consider", "count", "credits", "equipment", "examine", "help", "idea", "info",
+  "motd", "news", "read", "report", "rules", "score", "skills", "socials", "show", "spells", "story", "time",
+  "typo", "weather", "who", "whois", "wizlist", "worth", "alia", "alias", "autolist", "autoassist",
+  "autoexit", "autogold", "autoloot", "autosac", "autosplit", "brief", "combine", "compact", "description",
+  "delet", "delete", "nofollow", "noloot", "nosummon", "outfit", "password", "prompt", "scroll", "title",
+  "unalias", "wimpy", "afk", "answer", "deaf", "emote", "pmote", ".", "gossip", ",", "grats", "gtell", ";",
+  "note", "pose", "question", "quote", "quiet", "reply", "replay", "say", "'", "shout", "unread", "yell",
+  "brandish", "close", "drink", "drop", "eat", "envenom", "fill", "give", "heal", "hold", "list", "lock",
+  "open", "pick", "pour", "put", "quaff", "recite", "remove", "sell", "take", "sacrifice", "junk", "tap",
+  "value", "wear", "zap", "backstab", "bash", "bs", "berserk", "dirt", "disarm", "flee", "kick", "murde",
+  "murder", "rescue", "trip", "enter", "follow", "gain", "go", "groups", "hide", "play", "qui", "quit",
+  "recall", "/", "rent", "save", "sleep", "sneak", "split", "steal", "train", "visible", "wake", "where",
+  "advance", "dump", "trust", "violate", "allow", "ban", "deny", "disconnect", "flag", "freeze", "permban",
+  "protect", "reboo", "reboot", "set", "shutdow", "shutdown", "wizlock", "force", "load", "newlock",
+  "nochannels", "noemote", "noshout", "notell", "pecho", "pardon", "purge", "restore", "sla", "slay",
+  "teleport", "transfer", "poofin", "poofout", "gecho", "holylight", "incognito", "invis", "log", "memory",
+  "mwhere", "owhere", "peace", "penalty", "echo", "return", "snoop", "stat", "string", "switch", "wizinvis",
+  "vnum", "zecho", "clone", "wiznet", "immtalk", "imotd", ":", "smote", "prefi", "prefix"
+]

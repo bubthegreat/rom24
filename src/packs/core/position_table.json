@@ -1,38 +1,38 @@
 {
-    "0": [
-        "dead",
-        "dead"
-    ],
-    "1": [
-        "mortally wounded",
-        "mort"
-    ],
-    "2": [
-        "incapacitated",
-        "incap"
-    ],
-    "3": [
-        "stunned",
-        "stun"
-    ],
-    "4": [
-        "sleeping",
-        "sleep"
-    ],
-    "5": [
-        "resting",
-        "rest"
-    ],
-    "6": [
-        "sitting",
-        "sit"
-    ],
-    "7": [
-        "fighting",
-        "fight"
-    ],
-    "8": [
-        "standing",
-        "stand"
-    ]
+    "0": {
+        "name": "dead",
+        "short_name": "dead"
+    },
+    "1": {
+        "name": "mortally wounded",
+        "short_name": "mort"
+    },
+    "2": {
+        "name": "incapacitated",
+        "short_name": "incap"
+    },
+    "3": {
+        "name": "stunned",
+        "short_name": "stun"
+    },
+    "4": {
+        "name": "sleeping",
+        "short_name": "sleep"
+    },
+    "5": {
+        "name": "resting",
+        "short_name": "rest"
+    },
+    "6": {
+        "name": "sitting",
+        "short_name": "sit"
+    },
+    "7": {
+        "name": "fighting",
+        "short_name": "fight"
+    },
+    "8": {
+        "name": "standing",
+        "short_name": "stand"
+    }
 }

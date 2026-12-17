@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Varggin Shih",
+ "credits": "{40 51} Barsak  Varggin Shih",
+ "file_name": "trolls.are",
+ "index": 40,
+ "min_vnum": 22000,
+ "max_vnum": 22099
+}

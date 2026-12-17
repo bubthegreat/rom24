@@ -1,12 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_ch
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_ch, handler_game, handler_magic, merc
+from rom24.flags import AffectFlag, ImmFlag, RoomFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -22,29 +22,33 @@ from rom24 import state_checks
     msg_off="You feel more self-confident.",
     msg_obj="",
 )
-def spell_charm_person(ctx):
+def spell_charm_person(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_charm_person: make the target your follower for about level / 4 hours. Not
+    yourself, not a higher level, not in a law room, and a save or charm immunity stops it.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if fight.is_safe(ch, victim):
         return
 
     if victim == ch:
-        ch.send("You like yourself even better! \n")
+        ch.send("You like yourself even better!\n")
         return
 
     if (
-        victim.is_affected(merc.AFF_CHARM)
-        or ch.is_affected(merc.AFF_CHARM)
+        victim.is_affected(AffectFlag.CHARM)
+        or ch.is_affected(AffectFlag.CHARM)
         or level < victim.level
-        or state_checks.IS_SET(victim.imm_flags, merc.IMM_CHARM)
+        or victim.imm_flags & ImmFlag.CHARM
         or handler_magic.saves_spell(level, victim, merc.DAM_CHARM)
     ):
         return
 
-    if state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_LAW):
+    if victim.in_room.room_flags & RoomFlag.LAW:  # ty: ignore[missing-union-attribute] a victim in no room raises AttributeError here, as before: stock spell_charm_person (magic.c 1334) reads the NULL in_room's room_flags
         ch.send("The mayor does not allow charming in the city limits.\n")
         return
 
@@ -56,13 +60,11 @@ def spell_charm_person(ctx):
     af.where = merc.TO_AFFECTS
     af.type = sn
     af.level = level
-    af.duration = game_utils.number_fuzzy(level // 4)
+    af.duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
     af.location = 0
     af.modifier = 0
-    af.bitvector = merc.AFF_CHARM
-    victim.affect_add(af)
+    af.bitvector = AffectFlag.CHARM
+    ctx.put_affect(victim, af)
     handler_game.act("Isn't $n just so nice?", ch, None, victim, merc.TO_VICT)
     if ch is not victim:
-        handler_game.act(
-            "$N looks at you with adoring eyes.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("$N looks at you with adoring eyes.", ch, None, victim, merc.TO_CHAR)

@@ -1,0 +1,1588 @@
+[
+ {
+  "vnum": 13000,
+  "name": "A dusty path",
+  "description": "The dust on this path is making it quite difficult to gather in your   \nsurroundings. On both sides of you are trees and you think you hear   \nbirds chirp in the distance. Far to the north is what looks to be a castle, \nwhile south leads into the dwarven forests. \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13001,
+    "key": 0
+   },
+   "south": {
+    "to": 5277,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13001,
+  "name": "A dusty path",
+  "description": "The dust on this path is making it quite difficult to gather in your   \nsurroundings. On both sides of you are trees and you think you hear   \nbirds chirp in the distance. To the north is a clearing and you make out a   \ncastle in the distance.   \n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 13002,
+    "key": 0
+   },
+   "south": {
+    "to": 13000,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13002,
+  "name": "A peaceful clearing",
+  "description": "As you enter the clearing you are surprised at the silence. Unlike the   \ndusty road to the south or the castle to the north, it seems to fill  \nyour body with thoughts of peace and happiness. You can't understand what is   \ngiving off this sensation. The flowers? They are certainly plentiful here.   \nPerhaps the stone markers that seem to enclose this clearing from the rest of   \nthe forest. No matter. It makes you feel good... that's it.  \n",
+  "sector_type": 2,
+  "room_flags": ["no_mob"],
+  "heal_rate": 150,
+  "mana_rate": 150,
+  "exits": {
+   "north": {
+    "to": 13003,
+    "key": 0
+   },
+   "south": {
+    "to": 13001,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13003,
+  "name": "Before the Castle of the Giants",
+  "description": "Standing before the Castle of the Giants you gaze in awe at the splendid   \ndisplay of wealth and influence. Two stone lions are on each side of the  \nhuge adamantite door north of you and glow with a fierce life that sends a \nshiver down your spine. Off to the south you see a large, tranquil-looking \nclearing.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13004,
+    "keyword": "adamantite",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13002,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13004,
+  "name": "Just inside the Castle",
+  "description": "Standing just inside the castle, you can't help to think that the giants are  \na bit defensive about their castle. Iron-clad doors bar passage both east and  \nwest, while to the south the large adamantite door holds strong to keep out    \nintruders. Since their growth in power, the giants spare no expense to be   \nable to defend themselves against an attack. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13011,
+    "keyword": "iron-clad",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 13003,
+    "keyword": "Adamantite",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13005,
+    "keyword": "iron-clad",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13005,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from   \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. To the east there is the foyer of the castle and to   \nthe west the hallway continues.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13004,
+    "keyword": "iron-clad",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 13006,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13006,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from   \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13005,
+    "key": 0
+   },
+   "west": {
+    "to": 13007,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13007,
+  "name": "A turn in the hallway",
+  "description": "The turn here is lit by a single torch. The air is thick and quite   \nuncomfortable, seeming to interrupt your breathing. This is not a place   \nyou would like to stand around. Perhaps you should continue on your   \nway...  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13008,
+    "key": 0
+   },
+   "east": {
+    "to": 13006,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13008,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from   \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13009,
+    "key": 0
+   },
+   "south": {
+    "to": 13007,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13009,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. To the west, you see a wooden door. The hallway   \ncontinues to the north where it meets a stairwell and south to more hallway.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13010,
+    "key": 0
+   },
+   "south": {
+    "to": 13008,
+    "key": 0
+   },
+   "west": {
+    "to": 13048,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13010,
+  "name": "A stairwell",
+  "description": "The stairs here look as though laced with adamantite as they lead up   \nto the second floor of the castle. There are torches every few steps   \nto guide you as you go up the flight. To the south there is a hallway   \nand a stone doorway leads east into the castle garden.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13053,
+    "keyword": "iron",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13009,
+    "key": 0
+   },
+   "up": {
+    "to": 13017,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13011,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. To the west is the foyer and to the east the hall   \ncontinues.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13012,
+    "key": 0
+   },
+   "west": {
+    "to": 13004,
+    "keyword": "iron-clad",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13012,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13013,
+    "key": 0
+   },
+   "west": {
+    "to": 13011,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13013,
+  "name": "A turn in the hallway",
+  "description": "The turn here is lit by a single torch. The air is thick and quite   \nuncomfortable, seeming to interupt your breathing. This is not a place   \nyou would like to stand around. Perhaps you should continue on your   \nway...  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13014,
+    "key": 0
+   },
+   "west": {
+    "to": 13012,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13014,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from   \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13015,
+    "key": 0
+   },
+   "south": {
+    "to": 13013,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13015,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from   \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. To the east you see a wooden door.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13016,
+    "key": 0
+   },
+   "east": {
+    "to": 13049,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13014,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13016,
+  "name": "A stairwell",
+  "description": "The stairs here look as though laced with adamantite as they lead up   \nto the second floor of the castle. There are torches every few steps   \nto guide you as you go up the flight. To the south there is a hallway   \nand a stone doorway leads west into the castle garden.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13015,
+    "key": 0
+   },
+   "west": {
+    "to": 13050,
+    "keyword": "iron",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 13021,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13017,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13018,
+    "key": 0
+   },
+   "down": {
+    "to": 13010,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13018,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. There is a door to the west.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13019,
+    "key": 0
+   },
+   "south": {
+    "to": 13017,
+    "key": 0
+   },
+   "west": {
+    "to": 13082,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13019,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13020,
+    "key": 0
+   },
+   "south": {
+    "to": 13018,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13020,
+  "name": "A turn in the hallway",
+  "description": "The turn here is lit by a single torch. The air is thick and quite   \nuncomfortable, seeming to interupt your breathing. This is not a place   \nyou would like to stand around. Perhaps you should continue on your   \nway...  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13025,
+    "key": 0
+   },
+   "south": {
+    "to": 13019,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13021,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13022,
+    "key": 0
+   },
+   "down": {
+    "to": 13016,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13022,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. There is a door to the east.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13023,
+    "key": 0
+   },
+   "east": {
+    "to": 13083,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13021,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13023,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13024,
+    "key": 0
+   },
+   "south": {
+    "to": 13022,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13024,
+  "name": "A turn in the hallway",
+  "description": "The turn here is lit by a single torch. The air is thick and quite   \nuncomfortable, seeming to interupt your breathing. This is not a place   \nyou would like to stand around. Perhaps you should continue on your   \nway...  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13023,
+    "key": 0
+   },
+   "west": {
+    "to": 13028,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13025,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13026,
+    "key": 0
+   },
+   "west": {
+    "to": 13020,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13026,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13027,
+    "key": 0
+   },
+   "west": {
+    "to": 13025,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13027,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. To the north you see a stairwell.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13029,
+    "key": 0
+   },
+   "east": {
+    "to": 13028,
+    "key": 0
+   },
+   "west": {
+    "to": 13026,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13028,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13024,
+    "key": 0
+   },
+   "west": {
+    "to": 13027,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13029,
+  "name": "A stairwell",
+  "description": "The steps here lead to the third floor of the castle. The torches make  \nyour shadow seem to dance to an ethereal music, providing entertainment  \nfor those seeking a unique perspective of themselves. The hallway is   \nto the south and the stairwell leads up and down.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 13027,
+    "key": 0
+   },
+   "up": {
+    "to": 13030,
+    "key": 0
+   },
+   "down": {
+    "to": 13054,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13030,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13031,
+    "key": 0
+   },
+   "down": {
+    "to": 13029,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13031,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. There are doors to the east and west.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13030,
+    "key": 0
+   },
+   "east": {
+    "to": 13078,
+    "keyword": "gold door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13032,
+    "key": 0
+   },
+   "west": {
+    "to": 13077,
+    "keyword": "dark door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13032,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13031,
+    "key": 0
+   },
+   "south": {
+    "to": 13033,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13033,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. There are doors to the east and west.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13032,
+    "key": 0
+   },
+   "east": {
+    "to": 13075,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13034,
+    "key": 0
+   },
+   "west": {
+    "to": 13076,
+    "keyword": "ivory door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13034,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13033,
+    "key": 0
+   },
+   "south": {
+    "to": 13035,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13035,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own. There are doors to the east and west.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13034,
+    "key": 0
+   },
+   "east": {
+    "to": 13073,
+    "keyword": "iron door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13036,
+    "key": 0
+   },
+   "west": {
+    "to": 13074,
+    "keyword": "black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13036,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13035,
+    "key": 0
+   },
+   "south": {
+    "to": 13037,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13037,
+  "name": "A hallway in the castle",
+  "description": "The hallway is glittering with adamantite and various paintings from  \naround the world. Torches line the walls making your shadow seem to   \nhave a life of its own.   \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13036,
+    "key": 0
+   },
+   "south": {
+    "to": 13038,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13038,
+  "name": "The Lord's Stairwell",
+  "description": "The Lord of the Giants seems to have spared no expense when decorating  \nthis stairwell. Golden curtains adorn the windows which look over a vast  \nforest. Adamantite laces the paintings and makes them seem to hum with   \ninternal power. Even the torches leading to the fourth floor here are   \nwrapped in gold. The hallway is to the north.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13037,
+    "key": 0
+   },
+   "up": {
+    "to": 13039,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13039,
+  "name": "Top of the Lord's Stairwell",
+  "description": "The top of the stairwell is as spectacular as the rest of the castle.  \nPaintings, tapestries, sculptures, various busts of the Lord and other  \nimportant people all decorate it with a marvelous display of wealth. Torches  \nfollow the steps to the third floor and a hallway continues north.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13040,
+    "key": 0
+   },
+   "down": {
+    "to": 13038,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13040,
+  "name": "The Hallway of Giants",
+  "description": "This hallway is much different than the others you have seen. No elaborately  \ndecorated paintings are to be found. Only a titanium door to the east with  \nthe insignia of the Captain of the Guard and an obsidian door to the west with  \na strange, black signal you are unable to understand atop it. \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13041,
+    "key": 0
+   },
+   "east": {
+    "to": 13047,
+    "keyword": "titanium door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13039,
+    "key": 0
+   },
+   "west": {
+    "to": 13045,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13041,
+  "name": "The Hallway of Giants",
+  "description": "This hallway is much different than the others you have seen. No elaborately  \ndecorated paintings are to be found. Only a strong iron door to the west.  \nTo the east is an ivory door with a picture of a cleric praying to his   \ngod above it. A HUGE adamantite door is north of you, scratches and dried   \nblood cover this door and a bone or two can be seen tossed a few feet from   \nit.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 13042,
+    "keyword": "adamantite door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13046,
+    "keyword": "ivory door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13040,
+    "key": 0
+   },
+   "west": {
+    "to": 13044,
+    "keyword": "iron door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13042,
+  "name": "The Lord's Chamber",
+  "description": "You are totally blown away as you are hit with, not only the immense size\nand vastness of the chamber, but the scent of dried meat and blood wafting\nyour way from an unknown direction.  On the north wall you notice a large\nfireplace blazing like an inferno, providing ample heat for the Lord on cold\nnights.  You also notice a large window looking out over a vast display of\ntrees and sky on the north wall.  A large table extends in the middle of\nthis chamber from the west to east wall, with a large throne seated at the\nwestern side of the table.  \n \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13041,
+    "keyword": "adamantite door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 13043,
+    "keyword": "map",
+    "key": 13032,
+    "flags": ["isdoor", "closed", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 13043,
+  "name": "The Treasure Room",
+  "description": "You are shocked at the amount of, not only gold, but other rare and valuable  \nitems here. The ceiling looks as though it goes on forever since you can't  \nseem to see it, only darkness. There is a ladder that gives you the ability  \nto climb back up to the Lord's Chamber.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_mob", "indoors", "no_recall", "consecrated"],
+  "exits": {
+   "up": {
+    "to": 13042,
+    "keyword": "map secret",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13044,
+  "name": "Battle Grounds",
+  "description": "You are overcome with the smell of blood and rotting bodies as you enter  \nthis area. Made with different terrains to help the Battle Mistress become  \nthe best fighter in any circumstance. You see a rack of weapons on the   \nwall next to the door and look out onto the field. You see hills, a   \nmountainous area, a plains area, a small stream running through, and a  \ngranite arena in the center... All within this room. It is time to prove \nyourself.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 13041,
+    "keyword": "iron door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13045,
+  "name": "The Dark Room",
+  "description": "Only one torch is lit in this dark room and it is the one next to the   \ndoor. All except the small table in the center of the room, the whole place  \nis dark. On the table appears to be a map of the Castle, showing red checks   \nnear certain parts of it. After glancing it over and understanding nothing  \nabout it other than that it's a map, you turn to the rest of the room.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 13040,
+    "keyword": "obsidian door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13046,
+  "name": "The Holy Room",
+  "description": "The walls all around you glow and hum with a peaceful aura. Ivory laced   \nwith adamantite adorns an altar to the back of this room. Incense can be   \nsmelled emitting from a small bowl on the altar. This room seems to be the   \nliving quarters of a cleric or holy man and a rather rich one, at that.    \nPriceless chalices and outstanding offerings are lying all around the room,  \nsparkling greatly.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 13041,
+    "keyword": "ivory",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13047,
+  "name": "The Captain's Quarters",
+  "description": "Bookshelves line the walls with books of law and order in this room. It  \nserves more as an office to the Captain rather than living quarters. The  \ncaptain is a bit smaller than the giants he commands, but is a superb leader,  \nso they follow him wherever he takes them. There is a desk at the far wall  \nand alot of paperwork sitting on top of it, waiting to be done.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 13040,
+    "keyword": "titanium door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13048,
+  "name": "The kitchen",
+  "description": "The smells of excellent dishes waft toward you as you enter the castle   \nkitchen. Pots bubble and pans sizzle with activity as they create an sound  \nlike an orchestra of sizzles and splashes. Dried fruit hangs in baskets from  \nthe ceiling. The cook get's most of her ingredients from nearby villages,  \nusing the influence of the giant's to get very good deals. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13009,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13049,
+  "name": "The storage room",
+  "description": "Boxes, furniture and other things that usually just take up space have   \nbeen placed here out of the way. It looks like the maid doesn't get here too   \noften.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 13015,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13050,
+  "name": "The decrepit garden",
+  "description": "Walking in this garden is close to torture for your senses. Rotting fruits, \ndecaying vegetables, and dying flowers all produce a very strong, pungent \nsmell that seems to turn the stomach. \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13016,
+    "keyword": "iron",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 13051,
+    "key": 0
+   },
+   "west": {
+    "to": 13053,
+    "keyword": "iron",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13051,
+  "name": "The decrepit garden",
+  "description": "Walking in this garden is close to torture for your senses. Rotting fruits, \ndecaying vegetables, and dying flowers all produce a very strong, pungent \nsmell that seems to turn the stomach. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13050,
+    "key": 0
+   },
+   "west": {
+    "to": 13052,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13052,
+  "name": "The decrepit garden",
+  "description": "Walking in this garden is close to torture for your senses. Rotting fruits, \ndecaying vegetables, and dying flowers all produce a very strong, pungent \nsmell that seems to turn the stomach. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 13050,
+    "key": 0
+   },
+   "east": {
+    "to": 13051,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13053,
+  "name": "The decrepit garden",
+  "description": "Walking in this garden is close to torture for your senses. Rotting fruits, \ndecaying vegetables, and dying flowers all produce a very strong, pungent \nsmell that seems to turn the stomach. \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 13050,
+    "keyword": "iron",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 13052,
+    "key": 0
+   },
+   "west": {
+    "to": 13010,
+    "keyword": "iron",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13054,
+  "name": "The bottom of a stairwell",
+  "description": "There is a definate difference between this stairwell and the others you  \nhave seen. It not only smells different, but also has no torches on the   \nwalls. You see a faint glow coming from above and to the south you see  \ndarkness.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 13055,
+    "key": 0
+   },
+   "up": {
+    "to": 13029,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13055,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13054,
+    "key": 0
+   },
+   "east": {
+    "to": 13056,
+    "key": 0
+   },
+   "south": {
+    "to": 13063,
+    "key": 0
+   },
+   "west": {
+    "to": 13071,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13056,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture.  \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13057,
+    "key": 0
+   },
+   "south": {
+    "to": 13062,
+    "key": 0
+   },
+   "west": {
+    "to": 13055,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13057,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture. To the north and east are   \ncell doors.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13058,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13059,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13061,
+    "key": 0
+   },
+   "west": {
+    "to": 13056,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13058,
+  "name": "A dungeon cell",
+  "description": "This is where the giants keep their prisoners. Be it treason, murder,   \nthievery, or prisoner of war, your cell is the same. Small and Cold.  \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13057,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13059,
+  "name": "A dungeon cell",
+  "description": "This is where the giants keep their prisoners. Be it treason, murder,   \nthievery, or prisoner of war, your cell is the same. Small and Cold.  \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13057,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13060,
+  "name": "A dungeon cell",
+  "description": "This is where the giants keep their prisoners. Be it treason, murder,   \nthievery, or prisoner of war, your cell is the same. Small and Cold.  \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13061,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13061,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13057,
+    "key": 0
+   },
+   "east": {
+    "to": 13060,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 13064,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13062,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13062,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13056,
+    "key": 0
+   },
+   "east": {
+    "to": 13061,
+    "key": 0
+   },
+   "west": {
+    "to": 13063,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13063,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13055,
+    "key": 0
+   },
+   "east": {
+    "to": 13062,
+    "key": 0
+   },
+   "south": {
+    "to": 13079,
+    "key": 0
+   },
+   "west": {
+    "to": 13066,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13064,
+  "name": "A dungeon cell",
+  "description": "This is where the giants keep their prisoners. Be it treason, murder,   \nthievery, or prisoner of war, your cell is the same. Small and Cold.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13061,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13065,
+  "name": "A dungeon cell",
+  "description": "This is where the giants keep their prisoners. Be it treason, murder,   \nthievery, or prisoner of war, your cell is the same. Small and Cold.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13067,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13066,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13071,
+    "key": 0
+   },
+   "east": {
+    "to": 13063,
+    "key": 0
+   },
+   "west": {
+    "to": 13067,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13067,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture. There is a cell door to the  \nsouth and west.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13070,
+    "key": 0
+   },
+   "east": {
+    "to": 13066,
+    "key": 0
+   },
+   "south": {
+    "to": 13065,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13068,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13068,
+  "name": "A dungeon cell",
+  "description": "This is where the giants keep their prisoners. Be it treason, murder,   \nthievery, or prisoner of war, your cell is the same. Small and Cold.  \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13067,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13069,
+  "name": "A dungeon cell",
+  "description": "This is where the giants keep their prisoners. Be it treason, murder,   \nthievery, or prisoner of war, your cell is the same. Small and Cold.  \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13070,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13070,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture. There is a cell door to the  \nnorth and west.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13072,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 13071,
+    "key": 0
+   },
+   "south": {
+    "to": 13067,
+    "key": 0
+   },
+   "west": {
+    "to": 13069,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13071,
+  "name": "The castle dungeon",
+  "description": "The smell of this place is dreadful indeed. Death hangs in a thick mist  \nall around you. Blood and waste litter the floor in various spots. Off  \nin the distance you hear screams of torture.  \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13055,
+    "key": 0
+   },
+   "south": {
+    "to": 13066,
+    "key": 0
+   },
+   "west": {
+    "to": 13070,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13072,
+  "name": "A dungeon cell",
+  "description": "This is where the giants keep their prisoners. Be it treason, murder,   \nthievery, or prisoner of war, your cell is the same. Small and Cold.  \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13070,
+    "keyword": "cell door \n\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13073,
+  "name": "The Castle War Conference Room",
+  "description": "This is where the giants meet to discuss the relations with other races,   \nas well as where to move their troops. A large table dominates the center   \nof the room. On it you see maps of Ofcol, New Thalos, Arkham, Elvenhame   \nand various other towns and villages from around the realm. You look and see  \nthat Thalos has been crossed off a list on a board on the wall.  \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13035,
+    "keyword": "iron door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13074,
+  "name": "The lounge",
+  "description": "This room looks like that of leisure and comfort. Soft cotton pillows with  \nsilk-laced sheets drape the surroundings. In the four corners of this room  \nthere is each a different chair. A throne, cushioned with a pillow of the  \nfinest elven silk, an ivory rocking chair bearing a cross at the top of it,  \na very uncomfortable looking spiked chair made of adamantite, and a chair that   \nis very hard to focus on, it shifts and changes color while blending into   \nthe background.  \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13035,
+    "keyword": "black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13075,
+  "name": "The Library",
+  "description": "This is where the king keeps his vast collection of books he has gathered   \nfrom the far reaches of the realms. Long ladders climb up to frightening  \nheights to reach those books higher up. Each wall has a book shelf on it  \nas well as many rows of shelves in the room itself. Those books that are   \na bit more rare and hard to get are kept in the back room.  \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13033,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13076,
+  "name": "The Altar Room",
+  "description": "This room is dominated by a large altar in the center of it. It is made   \nof pure adamantite with ivory lacing the sides. Candles burn all around you   \ngiving off an eerie glow. This is where the giants come to worship their god. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13033,
+    "keyword": "ivory door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13077,
+  "name": "A dark room",
+  "description": "The only light available in this room is your own. You try to adjust your  \neyes to the darkness and begin to make out shapes along the walls, which   \nyou assume to be paintings. You bump into a few things, break a few things,   \nand decide that you might want to leave this room.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13031,
+    "keyword": "dark door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13078,
+  "name": "Art Gallery",
+  "description": "This room is where the Lord keeps all of his most prized art pieces. Statues  \nmade of pure gold, paintings of kings from other kingdoms, and also the   \nbanners of other cities and regions of the world, most likely kept as   \nwar trophies.   \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13031,
+    "keyword": "gold door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13079,
+  "name": "A dark hallway",
+  "description": "The smell in this hallway seems double that of the dungeon. Dried blood and  \nrotting corpses litter the floor. You hear screams to the south and know  \nthat someone is being tortured.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13063,
+    "key": 0
+   },
+   "south": {
+    "to": 13080,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 13080,
+  "name": "A dark hallway",
+  "description": "The smell in this hallway seems double that of the dungeon. Dried blood and  \nrotting corpses litter the floor. You hear screams coming from a door to the   \nsouth and know that someone is being tortured.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13079,
+    "key": 0
+   },
+   "south": {
+    "to": 13081,
+    "keyword": "iron door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13081,
+  "name": "The Torture Room",
+  "description": "Every type of torture device thinkable is in this room and some that you   \ncould have never dreamed of. There is a furnace on one of the walls and you  \nsee branding sticks, chains and whips on a rack in the corner. Bloody,  \ndisemboweled limbs hang on hooks from the ceiling. This is definately a   \nplace of torture.  \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13080,
+    "keyword": "iron door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13082,
+  "name": "The storage room",
+  "description": "Boxes, furniture and other things that usually just take up space have been  \nplaced here out of the way. It looks like the maid doesn't get here too   \noften.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 13018,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13083,
+  "name": "The Guest Room",
+  "description": "The giants seemed to spare no expense in making their 'guests' feel as \ncomfortable as possible. A dim glow radiates from a candle that rests upon a  \ndesk in the corner. Numerous papers also litter the desk and surrounding \nfloor in what looks like a frenzy of parchment, many of which have the seal \nof the Obsidian Order. To the west is a wooden door. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13022,
+    "keyword": "wooden door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 13084,
+  "name": "The Misty Room",
+  "description": "The mist in this room makes you gasp for air. It is thick with a chromatic \nmist that seems to burn your lungs. You see twinkles of strange light that \nflash all around you. The hazy mist burns also at your eyes as you find you \ncan no longer focus on anything. Through teary and blood-shot eyes, you see \na glowing cube floating in the middle of the room, seemingly the source of  \nthe mist. \n",
+  "sector_type": 10,
+  "room_flags": ["no_mob", "no_recall"],
+  "extra_descr": [
+   {
+    "keyword": "cube",
+    "description": "The cube floats magically in front of you, humming loudly. It emits a  \nstrange mist that tears at your eyes and lungs.  \n"
+   }
+  ]
+ }
+]

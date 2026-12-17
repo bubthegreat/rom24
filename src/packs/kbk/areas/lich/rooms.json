@@ -1,0 +1,441 @@
+[
+ {
+  "vnum": 29300,
+  "name": "",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob"]
+ },
+ {
+  "vnum": 29350,
+  "name": "Before the Tower",
+  "description": "You stand before a grand, black tower.  The terror rising up inside of\nyour soul is nearly overwhelming as you stare at its obsidian form.  The\ntower walls project an aura of death and evil making you feel quite\ninsignificant.  To the north a large mountain has sprouted from the ground\nto block all hopes of passage.  You may go back east to the path, or\ncontinue west under an archway.  (LOOK CROSS!!!)\n",
+  "sector_type": 0,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "west": {
+    "to": 29351,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29351,
+  "name": "Beneath the Archway",
+  "description": "The walls of this room disappear above you, completing an arch somewhere\nin the darkness over your head.  Thorn covered vines hang from the walls in\nthick entanglements; you find yourself getting scratched in the most\nannoying of places.  From the west comes the faint light of torches, and\nfrom the north you hear what can only be described as an unholy growl.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29352,
+    "key": 0
+   },
+   "east": {
+    "to": 29350,
+    "key": 0
+   },
+   "west": {
+    "to": 29353,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29352,
+  "name": "The Dracolich's Lair",
+  "description": "You find yourself in awe of the treasure and artifacts amassed in this\nroom.  One object of truly unusual looks catches your eye.  It appears to be\na set of gigantic riding equipment, including a large saddle.  Just as you\nare wondering what could possibly fill that saddle, you notice the tremendous\nform of a dracolich towering above you.  The only exit is south, under the\narchway.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29351,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29353,
+  "name": "The Entrance Hall",
+  "description": "A large carpet covers the floor in this room.  The carpet depicts armies\nof humans and demi-humans being slaughtered by horrible undead hoards. \nTorches hang on the walls surrounded by old shields and weapons, artifacts\nfrom battles long past.  Two exits lead from the room, one south and one\nwest.  From where you stand it is impossible to see what type of rooms lie\nbeyond.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29351,
+    "key": 0
+   },
+   "south": {
+    "to": 29354,
+    "key": 0
+   },
+   "west": {
+    "to": 29356,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29354,
+  "name": "The Dining Hall",
+  "description": "This room looks like what used to be a dining hall.  A thick layer of\ndust lines the table settings, stating that the hall is never used anymore. \nTo the west is the entrance to the kitchen and to your north is the entrance\nhall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29353,
+    "key": 0
+   },
+   "west": {
+    "to": 29355,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29355,
+  "name": "The Kitchen",
+  "description": "You reflexively reach for your nose as the stench of rotting food\nassaults your senses.  You break into a run towards the nearest exit, hoping\nfor fresh air.  To the north are the stairs, east is the dining hall, and a\nlarge storage room lies open to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29356,
+    "key": 0
+   },
+   "east": {
+    "to": 29354,
+    "key": 0
+   },
+   "south": {
+    "to": 29369,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29356,
+  "name": "The Bottom of the Stairs",
+  "description": "A flight of stairs winds away into the darkness above you.  A stronger\nsense of evil comes from up the steps.  You can go south to the kitchen,\neast to the entrance hall, or up into the unknown.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29353,
+    "key": 0
+   },
+   "south": {
+    "to": 29355,
+    "key": 0
+   },
+   "up": {
+    "to": 29357,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29357,
+  "name": "On the Stairs",
+  "description": "The steps continue into blackness up or down and there is a small flicker\nof light entering the room from a doorway east.  This whole area seems\nunnaturally quiet scaring you more than any screams of death you have ever\nheard.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29362,
+    "key": 0
+   },
+   "up": {
+    "to": 29358,
+    "key": 0
+   },
+   "down": {
+    "to": 29356,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29358,
+  "name": "On the Stairs",
+  "description": "You continue your way on the stairs.  Listening intently, you think you\nhear what sounds like the screams of damned and tortured souls to the south\nand east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29365,
+    "key": 0
+   },
+   "south": {
+    "to": 29363,
+    "key": 0
+   },
+   "up": {
+    "to": 29359,
+    "key": 0
+   },
+   "down": {
+    "to": 29357,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29359,
+  "name": "The Top of the Stairs",
+  "description": "You have reached the top of the stairs.  To the south and east are long\nhallways and the stairs lead back down into darkness.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29368,
+    "key": 0
+   },
+   "south": {
+    "to": 29366,
+    "key": 0
+   },
+   "down": {
+    "to": 29358,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29360,
+  "name": "Lich's Study",
+  "description": "This small room is virtually covered in books and scrolls, each marked in\nvarious places with notes.  A few oil lamps burn here and there, providing\nlight for the owner of the tower.  A large desk sits near the western wall,\nwhile a closet has been carved into the wall to the south.  The only exit\nappears to be back into the library to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 29361,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29361,
+  "name": "The Library",
+  "description": "Even after seeing the first room of the library, you are still in\nastonishment of the racks of scrolls that are scattered about this room. \nVarious tables line the walls, providing study space for anyone doing\nresearch here.  The library continues to the north and a small archway leads\nwest into a study.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29362,
+    "key": 0
+   },
+   "west": {
+    "to": 29360,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29362,
+  "name": "The Library",
+  "description": "The size of the shelves in this library is astounding.  They span the\nentire length of both the north and east walls.  The collection of books\naccumulated here is amazing.  To the south the library continues, while the\nstairs are back to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29361,
+    "key": 0
+   },
+   "west": {
+    "to": 29357,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29363,
+  "name": "A Summoning Room",
+  "description": "Various runes and pentagrams have been scrawled into the stone at your\nfeet.  A large golden brazier blasts flames in the middle of the room.  The\nonly exits are north, to the stairs, and east, to the torture chamber.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29358,
+    "key": 0
+   },
+   "east": {
+    "to": 29364,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29364,
+  "name": "The Torture Chamber",
+  "description": "Assorted torture devices clutter this room.  Against the eastern wall,\nthree rotting bodies hang, each with its guts strewn across the floor.  You\nfeel a tinge of remorse for the poor men before your heart rises in anger,\nnow the only thing that matters to you is to avenge their deaths.  The\nsummoning rooms provide exit to the north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29365,
+    "key": 0
+   },
+   "west": {
+    "to": 29363,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29365,
+  "name": "A Summoning Room",
+  "description": "Various runes and pentagrams have been scrawled into the stone at your\nfeet.  Towards the middle of the room, a large silver brazier spouts fire. \nThe only exits are west, back to the stairs, and south, to the torture\nchamber.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29364,
+    "key": 0
+   },
+   "west": {
+    "to": 29358,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29366,
+  "name": "A Large Hall",
+  "description": "You stand in a large, elaborately decorated hallway.  The stairs are back\nto the north and a large set of double doors are to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29359,
+    "key": 0
+   },
+   "east": {
+    "to": 29367,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29367,
+  "name": "The Lich's Throne Room",
+  "description": "Entering this room, your eyes lock on a large bone throne and its\noccupent sitting against the eastern wall.  The room is handsomely decorated.\nAncient grimoires and scrolls catch your eye for a brief second, just long\nenough for Myzelak the Lich Lord to attack.  The only exits are through the\ndoors to your north or west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 29368,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29366,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29368,
+  "name": "A Large Hall",
+  "description": "You stand in a large, elaborately decorated hallway.  The stairs are back\nto the west and a large set of doors block your way south.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29367,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29359,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29369,
+  "name": "A Storage Room",
+  "description": "This room appears to be what is left of the kitchen's storage room.  An\nold door has been knocked off of its hinges to the south, revealing an\nancient tunnel sloping down into the ground.  You can go back north to the\nkitchen or south into the dark tunnel.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29355,
+    "key": 0
+   },
+   "south": {
+    "to": 29370,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29370,
+  "name": "Above a Pit",
+  "description": "A large torch hangs against the wall glowing brightly.  In front of you\nthe floor disappears, leaving a large hole in the ground.  You can go north\ninto the storage room, or down an old rope ladder into the blackness of the\npit.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29369,
+    "key": 0
+   },
+   "down": {
+    "to": 29371,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29371,
+  "name": "Under a Pit",
+  "description": "You stand underneath the pit.  In this pitch black room the only thing\nthat you can make out is a tunnel running in a south direction.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 29372,
+    "key": 0
+   },
+   "up": {
+    "to": 29370,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29372,
+  "name": "A Darkened Tunnel",
+  "description": "You stand in an ancient and dark tunnel.  From the south light shines\ninto the room.  You may go back north to the pit, or, south towards\nthe light.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 29371,
+    "key": 0
+   },
+   "south": {
+    "to": 29373,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29373,
+  "name": "Before the Caverns",
+  "description": "You have found it and it's just as the legends say.  This is the entrance\nto the Caverns of the Damned.  A large pit lies hollowed into the ground,\nmagical glyphs and wards surround it, keeping this realm safe from any\nwandering spirits.  It is said that the only way for a mortal to enter the\nrealms of hell is for them to make it through the maze of caverns below you.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 29372,
+    "key": 0
+   },
+   "down": {
+    "to": 22000,
+    "key": 0
+   }
+  }
+ }
+]

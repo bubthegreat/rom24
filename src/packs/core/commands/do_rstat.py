@@ -1,15 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, instance, merc, state_checks
+from rom24.miniboa import terminal
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import game_utils
-from rom24 import state_checks
-from rom24 import instance
 
-def do_rstat(ctx):
+def do_rstat(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_rstat (1101-1200)."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -37,24 +37,28 @@ def do_rstat(ctx):
             location.mana_rate,
         )
     )
-    ch.send(
-        "Room flags: %d.\nDescription:\n%s"
-        % (location.room_flags, location.description)
-    )
+    # Stock prints the description as it is; area text ends in its own
+    # newline (db.c fread_string keeps it).
+    ch.send("Room flags: %d.\nDescription:\n%s" % (location.room_flags, location.description))
     if location.extra_descr:
+        # Stock: a space between the keywords, none after the last.
         ch.send("Extra description keywords: '")
-        [ch.send(ed.keyword + " ") for ed in location.extra_descr]
+        ch.send(" ".join(ed.keyword for ed in location.extra_descr))
         ch.send("'.\n")
 
+    # Stock: " " and one_argument(name) -- the first word, lowercased --
+    # for each visible character, then for each object in the room.
     ch.send("Characters:")
     for rch_id in location.people:
         rch = instance.characters[rch_id]
         if ch.can_see(rch):
-            ch.send("%s " % rch.name if not rch.is_npc() else rch.short_descr)
+            # Stock act_wiz.c 1165-1166 and 1174-1175 copy the first word
+            # of each name as it is; `string` can set it: as typed.
+            ch.send(" " + terminal.as_typed(game_utils.read_word(rch.name)[1]))
     ch.send(".\nObjects:   ")
-    for obj_id in location.inventory[:]:
-        obj = instance.global_instances[obj_id]
-        ch.send("'%s' " % obj.name)
+    for obj_id in location.items:
+        obj = instance.items[obj_id]
+        ch.send(" " + terminal.as_typed(game_utils.read_word(obj.name)[1]))
     ch.send(".\n")
     for door, pexit in enumerate(location.exit):
         if pexit:

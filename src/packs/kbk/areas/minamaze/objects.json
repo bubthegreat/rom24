@@ -1,0 +1,735 @@
+[
+ {
+  "vnum": 17900,
+  "name": "water barrel",
+  "short_descr": "a water barrel",
+  "description": "A barrel rests in the middle of the path, full of rain water.",
+  "material": "wood",
+  "item_type": "fountain",
+  "extra_flags": ["magic"],
+  "value": [100000, 100000, "water", 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 17901,
+  "name": "blue mushroom",
+  "short_descr": "a blue mushroom",
+  "description": "A large, blue mushroom disturbs the perfectly manicured grass.",
+  "material": "food",
+  "item_type": "food",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, 8, 0, 1, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 17902,
+  "name": "chain-link collar",
+  "short_descr": "a chain-link collar",
+  "description": "A chain-link collar glints dully on the ground.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [20, 16, 22, 11, 0],
+  "level": 35,
+  "weight": 13,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 17903,
+  "name": "opalescent ball",
+  "short_descr": "an opalescent ball",
+  "description": "A fist sized ball glitters with an opalescent sheen.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 6,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 30
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 17904,
+  "name": "jade bracelet",
+  "short_descr": "a jade bracelet",
+  "description": "A green bracelet lies neglected on the floor.",
+  "material": "stone",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "wrist"],
+  "value": [34, 19, 29, 14, 0],
+  "level": 40,
+  "weight": 16,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -7,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 40
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 17905,
+  "name": "studded cuff links",
+  "short_descr": "some studded cuff links",
+  "description": "A pair of studded cuff links lays discarded in a corner.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "arms"],
+  "value": [26, 35, 26, 49, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 17906,
+  "name": "mother's ring",
+  "short_descr": "a mother's ring",
+  "description": "A gold studded ring lies fogotten on the ground.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [25, 19, 27, 16, 0],
+  "level": 40,
+  "weight": 5,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -4,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 40
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 17907,
+  "name": "wool cloak",
+  "short_descr": "a wool cloak",
+  "description": "A pile of wool lays balled up in a corner.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "about"],
+  "value": [26, 35, 26, 49, 0],
+  "level": 45,
+  "weight": 7,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 45
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 17908,
+  "name": "steel-toed boots",
+  "short_descr": "some steel-toed boots",
+  "description": "A pair of steel-toed boots is covered in dust.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [31, 53, 33, 35, 0],
+  "level": 50,
+  "weight": 12,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 14,
+    "modifier": 10,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 17909,
+  "name": "gleaming belt buckle",
+  "short_descr": "a gleaming belt buckle",
+  "description": "An oddly shaped piece of iron reflects the light.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "waist"],
+  "value": [46, 30, 46, 28, 0],
+  "level": 50,
+  "weight": 13,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 50
+   },
+   {
+    "location": 6,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 17910,
+  "name": "watchman's cudgel",
+  "short_descr": "a watchman's cudgel",
+  "description": "A thick club lays menacingly in the dirt.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["invis", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 6, 8, 28, 0],
+  "level": 50,
+  "weight": 20,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 17911,
+  "name": "minotaur commander's combat uniform",
+  "short_descr": "the minotaur commander's combat uniform",
+  "description": "A dashing uniform lays untouched on the floor.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "no_locate"],
+  "wear_flags": ["take", "body"],
+  "value": [55, 72, 55, 102, 0],
+  "level": 55,
+  "weight": 9,
+  "cost": 15000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 75,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 17912,
+  "name": "minotaur commander's combat crest",
+  "short_descr": "the minotaur commander's combat crest",
+  "description": "A militant helm with a leaders insignia rests on the ground.",
+  "material": "ebony",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "no_locate"],
+  "wear_flags": ["take", "head"],
+  "value": [58, 62, 58, 52, 0],
+  "level": 55,
+  "weight": 21,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 17913,
+  "name": "minotaur commander's combat sollerets",
+  "short_descr": "the minotaur commander's combat sollerets",
+  "description": "A mass of material lays in a forgotten heap.",
+  "material": "ebony",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "no_locate"],
+  "wear_flags": ["take", "legs"],
+  "value": [51, 54, 51, 46, 0],
+  "level": 55,
+  "weight": 22,
+  "cost": 18000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 14,
+    "modifier": 100,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 17914,
+  "name": "minotaur commander's combat gloves",
+  "short_descr": "the minotaur commander's combat gloves",
+  "description": "A pair of gauntlets lies in a crumpled heap.",
+  "material": "ebony",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "no_locate"],
+  "wear_flags": ["take", "hands"],
+  "value": [51, 54, 51, 46, 0],
+  "level": 55,
+  "weight": 16,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 55
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 17915,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A tiny black key lays hidden in the dirt.",
+  "material": "ebony",
+  "item_type": "key",
+  "extra_flags": ["rot_death", "vis_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 17916,
+  "name": "janitor's stick",
+  "short_descr": "a janitor's stick",
+  "description": "A thin piece of wood with a sharp, pointed end lies in the grass.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 6, 7, 0, 0],
+  "level": 45,
+  "weight": 12,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 17917,
+  "name": "belt sack",
+  "short_descr": "a gardener's belt sack",
+  "description": "A metalic, mesh sack lies here.",
+  "material": "metal",
+  "item_type": "container",
+  "wear_flags": ["take", "about"],
+  "value": [300, 1, 0, 100, 0],
+  "level": 1,
+  "weight": 25,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 1
+   },
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 1
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 1
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 17918,
+  "name": "thin gold necklace",
+  "short_descr": "a thin gold necklace",
+  "description": "A thin gold necklace glints brightly in the dirt.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [17, 13, 18, 11, 0],
+  "level": 30,
+  "weight": 13,
+  "cost": 1500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 17919,
+  "name": "thin gold bracelet",
+  "short_descr": "a thin gold bracelet",
+  "description": "A thin gold bracelet lies neglected in the dirt.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wrist"],
+  "value": [17, 13, 18, 11, 0],
+  "level": 30,
+  "weight": 17,
+  "cost": 1500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 17920,
+  "name": "thin gold ring",
+  "short_descr": "a thin gold ring",
+  "description": "A thin gold ring lies fogotten in the dirt.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "finger"],
+  "value": [14, 10, 15, 9, 0],
+  "level": 30,
+  "weight": 5,
+  "cost": 1500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 30
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 30
+   }
+  ]
+ }
+]

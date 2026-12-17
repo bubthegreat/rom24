@@ -1,9 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, handler_game, merc
+from rom24.flags import ExtraFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
 
 
 @api.spell(
@@ -19,30 +22,26 @@ from rom24 import state_checks
     msg_off="",
     msg_obj="$p's protective aura fades.",
 )
-def spell_fireproof(ctx):
+def spell_fireproof(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_fireproof: make an object burn proof for about level/4 ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
-    target = ctx.target_type
-    obj = victim
-    if obj.flags.burn_proof:
-        handler_game.act(
-            "$p is already protected from burning.", ch, obj, None, merc.TO_CHAR
-        )
+    obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
+    if obj.extra_flags & ExtraFlag.BURN_PROOF:
+        handler_game.act("$p is already protected from burning.", ch, obj, None, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_OBJECT
     af.type = sn
     af.level = level
-    af.duration = game_utils.number_fuzzy(level // 4)
+    af.duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.ITEM_BURN_PROOF
+    af.bitvector = ExtraFlag.BURN_PROOF
 
-    obj.affect_add(af)
+    ctx.put_affect(obj, af)
 
     handler_game.act("You protect $p from fire.", ch, obj, None, merc.TO_CHAR)
-    handler_game.act(
-        "$p is surrounded by a protective aura.", ch, obj, None, merc.TO_ROOM
-    )
+    handler_game.act("$p is surrounded by a protective aura.", ch, obj, None, merc.TO_ROOM)

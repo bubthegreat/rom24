@@ -1,23 +1,25 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, merc
+from rom24.flags import PlrFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
 
-
-def do_autoexit(ctx):
+def do_autoexit(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_autoexit: toggle showing the exits when you look at a room. Players only."""
     ch = ctx.ch
-    argument = ctx.arg
     if ch.is_npc():
         return
 
-    if ch.act.is_set(merc.PLR_AUTOEXIT):
+    if ch.act & PlrFlag.AUTOEXIT:
         ch.send("Exits will no longer be displayed.\n")
-        ch.act.rem_bit(merc.PLR_AUTOEXIT)
+        ch.act &= ~PlrFlag.AUTOEXIT
     else:
         ch.send("Exits will now be displayed.\n")
-        ch.act.set_bit(merc.PLR_AUTOEXIT)
+        ch.act |= PlrFlag.AUTOEXIT
+
 
 api.register("autoexit", do_autoexit, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

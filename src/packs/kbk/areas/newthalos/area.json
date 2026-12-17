@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "New Thalos",
+ "credits": "{10 35} Conner  New Thalos",
+ "file_name": "newthalos.are",
+ "index": 18,
+ "min_vnum": 9500,
+ "max_vnum": 9899
+}

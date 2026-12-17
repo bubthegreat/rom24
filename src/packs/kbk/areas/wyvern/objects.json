@@ -1,0 +1,441 @@
+[
+ {
+  "vnum": 1601,
+  "name": "rusty cleaver",
+  "short_descr": "a rusty cleaver",
+  "description": "A rusty cleaver lies on a counter top.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 1, 6, 25, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 230
+ },
+ {
+  "vnum": 1602,
+  "name": "fine mace",
+  "short_descr": "the fine mace",
+  "description": "There is a large mace of fine quality here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 6, 7, 0],
+  "level": 10,
+  "weight": 18,
+  "cost": 570,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 1603,
+  "name": "elven dagger",
+  "short_descr": "a long elven dagger",
+  "description": "A long elven dagger made of adamantite is here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 5, 11, 0],
+  "level": 8,
+  "weight": 5,
+  "cost": 700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 8
+   }
+  ]
+ },
+ {
+  "vnum": 1604,
+  "name": "massive broadsword",
+  "short_descr": "a massive broadsword of dark steel",
+  "description": "A fine steel broad sword is lying on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 6, 3, 32],
+  "level": 51,
+  "weight": 25,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 1605,
+  "name": "steel broad sword",
+  "short_descr": "a steel broad sword",
+  "description": "A very fine steel broad sword is lying on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 7, 3, 0],
+  "level": 15,
+  "weight": 17,
+  "cost": 1510,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 15
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "vnum": 1606,
+  "name": "rod might",
+  "short_descr": "the rod of might",
+  "description": "A Rod of Might is lying here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 7, 6, 0],
+  "level": 14,
+  "weight": 18,
+  "cost": 1550,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 14
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 14
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 1612,
+  "name": "engraved scabbard belt",
+  "short_descr": "a stout leather belt dangling a beautifully engraved scabbard",
+  "description": "A heap of black leather and steel rests along the path.",
+  "material": "leather",
+  "item_type": "container",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "waist"],
+  "value": [15, 0, 0, 15, 0],
+  "level": 13,
+  "weight": 7,
+  "cost": 1530,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 5,
+    "level": 13
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 13
+   }
+  ]
+ },
+ {
+  "vnum": 1614,
+  "name": "helm",
+  "short_descr": "a commander's helm",
+  "description": "A commander's helm rests on a table here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "head"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 2300,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "helm",
+    "description": "This elegant helm is plated in mithril and silver."
+   }
+  ]
+ },
+ {
+  "vnum": 1615,
+  "name": "bracer",
+  "short_descr": "a mithril bracer",
+  "description": "A magical bracer made from mithril lies on the ground!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [1, 3, 1, 2, 0],
+  "level": 12,
+  "weight": 13,
+  "cost": 1540,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 1616,
+  "name": "dark blue cloak",
+  "short_descr": "a dark blue cloak",
+  "description": "A valuable cloak of dark blue cloth lies on the floor.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 100,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": 6,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 1621,
+  "name": "dark red potion",
+  "short_descr": "a dark red potion",
+  "description": "A dark red potion rests on the ground.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, "cure blindness", "cure critical", "", ""],
+  "level": 5,
+  "weight": 8,
+  "cost": 320
+ },
+ {
+  "vnum": 1651,
+  "name": "bronze chest",
+  "short_descr": "a bronze chest",
+  "description": "There is a sturdy bronze chest in the corner.",
+  "material": "mineral",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [30, 5, 0, 10, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 100
+ },
+ {
+  "vnum": 1652,
+  "name": "ale barrel",
+  "short_descr": "a barrel of ale",
+  "description": "There is a small barrel in one corner.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [150, 2, "ale", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 10
+ },
+ {
+  "vnum": 1691,
+  "name": "key twin towers",
+  "short_descr": "the twin towers key",
+  "description": "There is a shiny skeleton key on the ground here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 1692,
+  "name": "strange key",
+  "short_descr": "a strange key",
+  "description": "There is a very strange-looking key on the ground here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 12,
+  "weight": 8,
+  "cost": 750,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 12
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "strange key",
+    "description": "This key is of an unusual shape ... must go to an unusual lock!"
+   }
+  ]
+ },
+ {
+  "vnum": 1701,
+  "name": "short bow",
+  "short_descr": "a short bow",
+  "description": "A short bow has been carelessly left here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 2, 4, 11, 0],
+  "level": 5,
+  "weight": 16,
+  "cost": 730,
+  "extra_descr": [
+   {
+    "keyword": "short bow",
+    "description": "It looks like the bows used by rustin hunters.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1702,
+  "name": "long bow",
+  "short_descr": "a long bow",
+  "description": "A long bow has been foolishly abandoned here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 2, 6, 7, 0],
+  "level": 12,
+  "weight": 17,
+  "cost": 220,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 1704,
+  "name": "ancient sword",
+  "short_descr": "an ancient long sword",
+  "description": "An ancient long sword has been left here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 8, 3, 0],
+  "level": 19,
+  "weight": 13,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 19
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 19
+   }
+  ]
+ },
+ {
+  "vnum": 1711,
+  "name": "fur cap",
+  "short_descr": "a fur cap",
+  "description": "A fur cap lies here on the ground.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 21,
+  "cost": 168
+ },
+ {
+  "vnum": 1712,
+  "name": "travelling boots",
+  "short_descr": "a pair of travelling boots",
+  "description": "A sturdy pair of travelling boots lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "feet"],
+  "value": [2, 3, 2, 2, 0],
+  "level": 12,
+  "weight": 18,
+  "cost": 880,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 10,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 1713,
+  "name": "bronze ring",
+  "short_descr": "a bronze ring",
+  "description": "A ring of etched bronze gleams dimly on the ground.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 4,
+  "cost": 55,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 5,
+    "level": 5
+   }
+  ]
+ }
+]

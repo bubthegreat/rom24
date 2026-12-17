@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Sewers",
+ "credits": "{ 5 30} Diku    Sewer",
+ "file_name": "sewer.are",
+ "index": 98,
+ "min_vnum": 7000,
+ "max_vnum": 7499
+}

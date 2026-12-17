@@ -5,13 +5,10 @@ the fix, ``interpret`` lived only on ``Pc`` so any NPC victim raised
 ``AttributeError``. These tests boot the full world and prove an ``Npc`` can now
 dispatch a command through its own ``interpret`` method.
 """
-import random
-
-import pytest
 
 
 def _make_mob(vnum):
-    from rom24 import instance, object_creator, merc
+    from rom24 import instance, merc, object_creator
 
     template = instance.npc_templates[vnum]
     mob = object_creator.create_mobile(template)
@@ -73,7 +70,7 @@ def test_do_force_on_npc_victim_does_not_raise(booted_world, command):
 
     # First keyword of the victim's name is how do_force locates it in the room.
     target = victim.name.split()[0]
-    command('force')(ch, "%s look" % target)
+    command("force")(ch, "%s look" % target)
 
     assert victim_dispatched, "do_force never reached victim.interpret"
     # do_force passes the remaining argument verbatim (leading space intact);

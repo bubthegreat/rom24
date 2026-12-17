@@ -1,0 +1,329 @@
+[
+ {
+  "vnum": 1100,
+  "name": "rainbow staff",
+  "short_descr": "the rainbow staff",
+  "description": "The rainbow staff lies here.",
+  "material": "mineral",
+  "item_type": "light",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 5,
+  "weight": 8,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 1101,
+  "name": "sting",
+  "short_descr": "sting",
+  "description": "Sting lies here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 7, 10, 0],
+  "level": 17,
+  "weight": 6,
+  "cost": 3500,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 1102,
+  "name": "sign",
+  "short_descr": "a sign",
+  "description": "A sign demands your attention.",
+  "material": "mineral",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "Welcome to the Shire.  As you enter the Shire from Haon-Dor you come under\nthe jurisdiction of the Thain, the peacekeeper of the Shire.  Consequently,\nby entering these lands you agree to obey our laws.  If you break these laws,\nyou will be severely punished.  We do not like riff raff in our peaceful\ntown.\n\n\t\t\t\t\tThe Thain\n\t\t\t\t\tPeacekeeper of the Shire\n\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1103,
+  "name": "pipeweed bread",
+  "short_descr": "a pipeweed bread",
+  "description": "A loaf of pipeweed bread arouses your hunger.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [30, 24, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 15
+ },
+ {
+  "vnum": 1104,
+  "name": "silvery cloak",
+  "short_descr": "a silvery cloak",
+  "description": "A silvery cloak lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "about"],
+  "value": [3, 6, 4, 4, 0],
+  "level": 15,
+  "weight": 21,
+  "cost": 1320,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "vnum": 1105,
+  "name": "one ring",
+  "short_descr": "the One Ring",
+  "description": "The One Ring is here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 4,
+  "cost": 1660,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 20
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 20,
+    "where": 0,
+    "bitvector": 2
+   }
+  ]
+ },
+ {
+  "vnum": 1106,
+  "name": "elven spear",
+  "short_descr": "an elven spear",
+  "description": "An elven spear lies here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 2, 1, 34, 0],
+  "level": 16,
+  "weight": 13,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 1107,
+  "name": "mithril axe",
+  "short_descr": "a mithril axe",
+  "description": "A mithril axe lies here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "dark", "no_remove", "no_purge"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 2, 8, 25, 0],
+  "level": 17,
+  "weight": 23,
+  "cost": 1440,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 1108,
+  "name": "thain girth",
+  "short_descr": "the thain girth",
+  "description": "The girth of the thain lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [3, 6, 3, 4, 0],
+  "level": 17,
+  "weight": 10,
+  "cost": 3600,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 1109,
+  "name": "tiny dagger",
+  "short_descr": "a tiny dagger",
+  "description": "A tiny dagger lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 1, 6, 11, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 230
+ },
+ {
+  "vnum": 1110,
+  "name": "egg",
+  "short_descr": "an egg",
+  "description": "An egg lies here.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [12, 12, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 2
+ },
+ {
+  "vnum": 1111,
+  "name": "bag",
+  "short_descr": "a bag",
+  "description": "A bag is on the floor.",
+  "material": "mineral",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [50, 0, 0, 5, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 11
+ },
+ {
+  "vnum": 1112,
+  "name": "lantern",
+  "short_descr": "a lantern",
+  "description": "A lantern is on the floor.",
+  "material": "mineral",
+  "item_type": "light",
+  "wear_flags": ["take"],
+  "value": [0, 0, 200, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 60
+ },
+ {
+  "vnum": 1113,
+  "name": "bardiche",
+  "short_descr": "a bardiche",
+  "description": "A long weapon with a sharp end is on the floor.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 2, 11, 21, 32],
+  "level": 21,
+  "weight": 25,
+  "cost": 1810,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 1114,
+  "name": "flail",
+  "short_descr": "a flail",
+  "description": "A flail is on the floor.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 2, 4, 27, 0],
+  "level": 5,
+  "weight": 19,
+  "cost": 390
+ },
+ {
+  "vnum": 1115,
+  "name": "wooden bardiche",
+  "short_descr": "a wooden bardiche",
+  "description": "A long weapon with a wooden blade is on the floor.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 2, 3, 7, 32],
+  "level": 3,
+  "weight": 25,
+  "cost": 980,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 3
+   }
+  ]
+ },
+ {
+  "vnum": 1116,
+  "name": "dagger shiriff",
+  "short_descr": "a shiriff's dagger",
+  "description": "A tiny but very sharp dagger lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 4, 11, 0],
+  "level": 6,
+  "weight": 6,
+  "cost": 480,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 6
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 6
+   }
+  ]
+ },
+ {
+  "vnum": 1117,
+  "name": "club heavy",
+  "short_descr": "the Thain's club",
+  "description": "You see see a heavy club. Looks just right for whomping heads.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 7, 7, 0],
+  "level": 12,
+  "weight": 14,
+  "cost": 620
+ }
+]

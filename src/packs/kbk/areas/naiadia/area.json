@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Naiadia",
+ "credits": "{ 1 25} Kyrissa Naiadia",
+ "file_name": "naiadia.are",
+ "index": 52,
+ "min_vnum": 20400,
+ "max_vnum": 20599
+}

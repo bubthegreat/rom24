@@ -1,0 +1,492 @@
+[
+ {
+  "vnum": 23230,
+  "name": "Entrance to the Blue tower",
+  "description": "You are standing within the confines of a tower built from blue tinged stones.\nThe colour seems to almost glow with power as if magic were stored within the\nvery walls themselves. The hallway leads east into the tower, and there is\na large blue door in the west wall.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 23231,
+    "key": 0
+   },
+   "west": {
+    "to": 13766,
+    "keyword": "blue door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 23231,
+  "name": "Within the Blue tower",
+  "description": "This room is almost humming with power. The walls around you glow softly the\nblue colour of magic. Somewhere above you on the stairs leading up there is the\nsound of whispered incantations. Soft blue light filters down from above, like\nthe room were being bathed in a blue sun.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 23230,
+    "key": 0
+   },
+   "up": {
+    "to": 23236,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23232,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light. At\nfirst glance it would appear to be some sort of physical substance hanging in\nthe air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel.Above you a column of searing blue light\ncan be seen.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23233,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 23235,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 23241,
+    "description": "In a blinding blue light.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23233,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light. At\nfirst glance it would appear to be some sort of physical substance hanging in\nthe air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23234,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 23236,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 23232,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23234,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light. At\nfirst glance it would appear to be some sort of physical substance hanging in\nthe air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel. Above you a column of searing blue light\ncan be seen.\n\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 23237,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 23233,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 23243,
+    "description": "In a blinding blue light.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23235,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light. At\nfirst glance it would appear to be some sort of physical substance hanging in\nthe air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23232,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 23236,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 23238,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23236,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light. At\nfirst glance it would appear to be some sort of physical substance hanging in\nthe air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel. There is a column of searing blue light\ncoming from the roof here.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23233,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 23237,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 23239,
+    "key": 0
+   },
+   "west": {
+    "to": 23235,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23237,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light. At\nfirst glance it would appear to be some sort of physical substance hanging in\nthe air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23234,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 23240,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 23236,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23238,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light. At\nfirst glance it would appear to be some sort of physical substance hanging in\nthe air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel. Above you a column of searing blue light\ncan be seen.\n\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23235,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 23239,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 23247,
+    "description": "In a blinding blue light.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23239,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light. At\nfirst glance it would appear to be some sort of physical substance hanging in\nthe air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23236,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 23240,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 23238,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23240,
+  "name": "A room bathed in blue light",
+  "description": "You are standing in the middle of what feels like a warm sea of blue light.\nAt first glance it would appear to be some sort of physical substance hanging\nin the air, but after being in it for just a short time you come to understand\nthat it is pure energy that you are bathed in. Somehow the tower itself is not\nphysically existing, but merely the product of so much magical force that it\nis solid enough to walk on and feel. Above you a column of searing blue light\ncan be seen.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23237,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 23239,
+    "description": "Bathed in a blue light.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 23245,
+    "description": "In a blinding blue light.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23241,
+  "name": "Standing within a blinding blue light",
+  "description": "The room is filled with a crackling blue energy that tingles your skin and\nblinds your eyes. All around you the magic building up within the tower swirls\nand crackles. A column of blue light descends through the floor here to a\nlevel lower down.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23242
+   },
+   "south": {
+    "to": 23248
+   },
+   "down": {
+    "to": 23232
+   }
+  }
+ },
+ {
+  "vnum": 23242,
+  "name": "Standing within a blinding blue light",
+  "description": "The room is filled with a crackling blue energy that tingles your skin and\nblinds your eyes. All around you the magic building up within the tower\nswirls and crackles. Above you there is a clear tunnel through the light.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23243
+   },
+   "west": {
+    "to": 23241
+   },
+   "up": {
+    "to": 23250
+   }
+  }
+ },
+ {
+  "vnum": 23243,
+  "name": "Standing within a blinding blue light",
+  "description": "The room is filled with a crackling blue energy that tingles your skin and\nblinds your eyes. All around you the magic building up within the tower\nswirls and crackles. A column of blue light descends through the floor here\nto a level lower down.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 23244
+   },
+   "west": {
+    "to": 23242
+   },
+   "down": {
+    "to": 23234
+   }
+  }
+ },
+ {
+  "vnum": 23244,
+  "name": "Standing within a blinding blue light",
+  "description": "The room is filled with a crackling blue energy that tingles your skin and\nblinds your eyes. All around you the magic building up within the tower\nswirls and crackles. Above you there is a clear tunnel through the light.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23243
+   },
+   "south": {
+    "to": 23245
+   },
+   "up": {
+    "to": 23251
+   }
+  }
+ },
+ {
+  "vnum": 23245,
+  "name": "Standing within a blinding blue light",
+  "description": "The room is filled with a crackling blue energy that tingles your skin and\nblinds your eyes. All around you the magic building up within the tower\nswirls and crackles. A column of blue light descends through the floor here\nto a level lower down.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23244
+   },
+   "west": {
+    "to": 23246
+   },
+   "down": {
+    "to": 23240
+   }
+  }
+ },
+ {
+  "vnum": 23246,
+  "name": "Standing within a blinding blue light",
+  "description": "The room is filled with a crackling blue energy that tingles your skin and\nblinds your eyes. All around you the magic building up within the tower\nswirls and crackles. Above you there is a clear tunnel through the light.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23245
+   },
+   "west": {
+    "to": 23247
+   },
+   "up": {
+    "to": 23252
+   }
+  }
+ },
+ {
+  "vnum": 23247,
+  "name": "Standing within a blinding blue light",
+  "description": "The room is filled with a crackling blue energy that tingles your skin and\nblinds your eyes. All around you the magic building up within the tower\nswirls and crackles. A column of blue light descends through the floor here\nto a level lower down.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23248
+   },
+   "east": {
+    "to": 23246
+   },
+   "down": {
+    "to": 23238
+   }
+  }
+ },
+ {
+  "vnum": 23248,
+  "name": "Standing within a blinding blue light",
+  "description": "The room is filled with a crackling blue energy that tingles your skin and\nblinds your eyes. All around you the magic building up within the tower\nswirls and crackles. Above you there is a clear tunnel through the light.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23241
+   },
+   "south": {
+    "to": 23247
+   },
+   "up": {
+    "to": 23249
+   }
+  }
+ },
+ {
+  "vnum": 23249,
+  "name": "On a shimmering blue platform",
+  "description": "You are standing upon a flat platform suspended above the warm blue energy\nfields below.  The sounds of sizzling energy crackle in the air, and the smell\nof burning ozone reeks all around you. A tunnel of light leads back down, or\nyou can go east to what looks like a stairwell.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23253
+   },
+   "down": {
+    "to": 23248
+   }
+  }
+ },
+ {
+  "vnum": 23250,
+  "name": "On a shimmering blue platform",
+  "description": "You are standing upon a flat platform suspended above the warm blue energy\nfields below.  The sounds of sizzling energy crackle in the air, and the smell\nof burning ozone reeks all around you. A tunnel of light leads back down, or\nyou can go south to what looks like a stairwell.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 23253
+   },
+   "down": {
+    "to": 23242
+   }
+  }
+ },
+ {
+  "vnum": 23251,
+  "name": "On a shimmering blue platform",
+  "description": "You are standing upon a flat platform suspended above the warm blue energy\nfields below.  The sounds of sizzling energy crackle in the air, and the smell\nof burning ozone reeks all around you. A tunnel of light leads back down, or\nyou can go west to what looks like a stairwell.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 23253
+   },
+   "down": {
+    "to": 23244
+   }
+  }
+ },
+ {
+  "vnum": 23252,
+  "name": "On a shimmering blue platform",
+  "description": "You are standing upon a flat platform suspended above the warm blue energy\nfields below.  The sounds of sizzling energy crackle in the air, and the smell\nof burning ozone reeks all around you. A tunnel of light leads back down, or\nyou can go north to what looks like a stairwell.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23253
+   },
+   "down": {
+    "to": 23246
+   }
+  }
+ },
+ {
+  "vnum": 23253,
+  "name": "Before the burning blue stairwell",
+  "description": "You are at the bottom of a stairwell wreathed in blue flames. Strangely there\nis no heat of smoke, and the flames that lick the stairs do not seem to be\nfuelled by anything. The magic at this part of the tower is obviously so strong\nthat it manifests itself as raw fire, but blue and without the heat. The stairs\nhead upwards.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23250
+   },
+   "east": {
+    "to": 23251
+   },
+   "south": {
+    "to": 23252
+   },
+   "west": {
+    "to": 23249
+   },
+   "up": {
+    "to": 23254
+   }
+  }
+ },
+ {
+  "vnum": 23254,
+  "name": "On a balcony wreathed in blue fire",
+  "description": "You are at the top of a stairwell covered in flickering blue flames. The room\nhere is more of a balcony overlooking the shimmering blue lake of energy below.\nThere is a door to the south.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 23255,
+    "keyword": "door",
+    "key": 23237,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "down": {
+    "to": 23253
+   }
+  }
+ },
+ {
+  "vnum": 23255,
+  "name": "The Witch Queen's Watch",
+  "description": "This room is unlike any other in the tower. There is no energy shimmering in\nthe air, no crackling sounds or burning blue flames. Rather it is a plain and\nempty study with nothing of interest but a single pentegram inscribed in the\nfloor for protection against some kind of unholy beast. The only exit is to\nthe north through the door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23254,
+    "keyword": "door",
+    "key": 23237,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ }
+]

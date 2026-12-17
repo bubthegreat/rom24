@@ -6,6 +6,7 @@ so they slip past import and most tests. pyflakes catches them statically. This
 test fails until every such bug is fixed — the same class the ctx-conversion
 surfaced.
 """
+
 import glob
 import os
 import subprocess
@@ -16,10 +17,16 @@ TARGET_DIRS = [
     "src/packs/core/commands",
     "src/packs/core/spells",
 ]
+# Engine modules whose code only runs on game ticks (mob specials, regen,
+# plague, weather), so a NameError there stays hidden until a mob acts.
+TARGET_FILES = [
+    "src/rom24/special.py",
+    "src/rom24/update.py",
+]
 
 
 def _pack_files():
-    files = []
+    files = [os.path.join(ROOT, f) for f in TARGET_FILES]
     for d in TARGET_DIRS:
         files.extend(glob.glob(os.path.join(ROOT, d, "*.py")))
     return sorted(f for f in files if not os.path.basename(f).startswith("__"))
@@ -33,9 +40,7 @@ def test_no_undefined_names_in_pack_code():
         capture_output=True,
         text=True,
     )
-    undefined = [
-        line for line in result.stdout.splitlines() if "undefined name" in line
-    ]
+    undefined = [line for line in result.stdout.splitlines() if "undefined name" in line]
     assert not undefined, "undefined names (latent NameErrors) found:\n" + "\n".join(
         line.replace(ROOT + "/", "") for line in undefined
     )

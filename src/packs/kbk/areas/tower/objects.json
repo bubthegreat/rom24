@@ -1,0 +1,1819 @@
+[
+ {
+  "vnum": 11400,
+  "name": "talon chipped",
+  "short_descr": "a chipped talon",
+  "description": "A small, chipped talon is here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "anti_good", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 4, 9, 22, 8],
+  "level": 35,
+  "weight": 5,
+  "cost": 800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "talon",
+    "description": "It is in decent condition considering the circumstances. It looks as though \nit was chipped in battle.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11401,
+  "name": "bracer strong iron",
+  "short_descr": "a strong iron bracer",
+  "description": "A small iron bracer rests here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "bless"],
+  "wear_flags": ["take", "wrist"],
+  "value": [20, 16, 22, 11, 0],
+  "level": 35,
+  "weight": 16,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 11402,
+  "name": "black iron longsword sword",
+  "short_descr": "a black iron longsword",
+  "description": "A dark piece of iron has been forged into a longsword.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 9, 2, 0],
+  "level": 35,
+  "weight": 16,
+  "cost": 700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 11403,
+  "name": "spiral dragon ring",
+  "short_descr": "a spiral dragon ring",
+  "description": "A small dragon spirals around in the shape of the ring.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "bless"],
+  "wear_flags": ["take", "finger"],
+  "value": [15, 23, 12, 10, 0],
+  "level": 45,
+  "weight": 3,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 45
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 11404,
+  "name": "ornate plate dragon draconian",
+  "short_descr": "an ornately designed dragonplate",
+  "description": "An ornately designed piece of dragonplate is here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "no_remove"],
+  "wear_flags": ["take", "body"],
+  "value": [59, 77, 62, 51, 0],
+  "level": 45,
+  "weight": 27,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 11405,
+  "name": "ornate dragon draconian plates leg legplates",
+  "short_descr": "some ornate dragon legplates",
+  "description": "Some ornately designed legplates are here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "bless"],
+  "wear_flags": ["take", "legs"],
+  "value": [38, 49, 39, 32, 0],
+  "level": 45,
+  "weight": 22,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 11406,
+  "name": "ornate dragon draconian plates arm armplates",
+  "short_descr": "a pair of ornate dragon armplates",
+  "description": "A pair of ornately designed armplates are here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "bless"],
+  "wear_flags": ["take", "arms"],
+  "value": [43, 56, 45, 37, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 11407,
+  "name": "royal claw",
+  "short_descr": "the Royal claw",
+  "description": "A very finely crafted claw is here.",
+  "material": "dragonscale",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "anti_neutral", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 2, 25, 22, 0],
+  "level": 45,
+  "weight": 16,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 11408,
+  "name": "potion shimmering",
+  "short_descr": "a shimmering potion",
+  "description": "A strange looking potion shimmers here with power.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic", "no_drop", "no_locate", "melt_drop"],
+  "wear_flags": ["take"],
+  "value": [50, "protective shield", "curse", "", ""],
+  "level": 51,
+  "weight": 7,
+  "cost": 10000
+ },
+ {
+  "vnum": 11409,
+  "name": "shimmering key small",
+  "short_descr": "a small shimmering key",
+  "description": "A small key is here.",
+  "material": "magic",
+  "item_type": "key",
+  "extra_flags": ["glow", "hum", "rot_death", "melt_drop"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 1,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 11410,
+  "name": "hide protection silver",
+  "short_descr": "the Silver Hide of protection",
+  "description": "A strong, tough-looking, silver hide is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["dark", "bless", "anti_good", "anti_evil", "vis_death"],
+  "wear_flags": ["take", "body"],
+  "value": [45, 68, 38, 30, 0],
+  "level": 52,
+  "weight": 21,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -35,
+    "level": 52
+   },
+   {
+    "location": 23,
+    "modifier": -10,
+    "level": 52
+   },
+   {
+    "location": 4,
+    "modifier": -6,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11411,
+  "name": "scales tiamat",
+  "short_descr": "the tight-looking scales of Tiamat",
+  "description": "A large pile of beautiful scales sit here, glinting.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless", "anti_good", "no_remove", "vis_death"],
+  "wear_flags": ["take", "body"],
+  "value": [80, 102, 83, 68, 0],
+  "level": 52,
+  "weight": 27,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 70,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11412,
+  "name": "talisman heads five-headed",
+  "short_descr": "the five-headed talisman",
+  "description": "A talisman is here with five dragon heads protruding from it, hissing.",
+  "material": "dragonscale",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum", "magic", "no_remove", "vis_death"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 52,
+  "weight": 10,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "talisman heads",
+    "description": "The heads are of five different dragons, each screaming as if being trapped\ninside the talisman by some magical force.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 11413,
+  "name": "bracelet influence draconian",
+  "short_descr": "bracelet of draconian influence",
+  "description": "A small bracelet made of dragon bones, emitting raw power, is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "magic", "no_remove", "vis_death"],
+  "wear_flags": ["take", "wrist"],
+  "value": [33, 51, 41, 24, 0],
+  "level": 52,
+  "weight": 13,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11414,
+  "name": "claw tiamat",
+  "short_descr": "the Claw of Tiamat",
+  "description": "A huge, very sharp claw of the great five-headed dragon, Tiamat, is here.",
+  "material": "dragonscale",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "bless", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 8, 7, 5, 0],
+  "level": 52,
+  "weight": 16,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 11415,
+  "name": "platinum signet ring",
+  "short_descr": "a platinum signet ring",
+  "description": "A small platinum ring is here, bearing a diamond studded signet.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "no_remove"],
+  "wear_flags": ["take", "finger"],
+  "value": [38, 30, 38, 19, 0],
+  "level": 50,
+  "weight": 4,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 50
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 11416,
+  "name": "crown dragon black scales",
+  "short_descr": "the Great Crown of dragon scales",
+  "description": "Some dark scales have been hammered into a crown here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "no_locate"],
+  "wear_flags": ["take", "head"],
+  "value": [53, 69, 56, 46, 0],
+  "level": 50,
+  "weight": 21,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": 10,
+    "level": 50
+   },
+   {
+    "location": 3,
+    "modifier": -4,
+    "level": 50
+   },
+   {
+    "location": 5,
+    "modifier": -4,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 11417,
+  "name": "scorched black robe fire",
+  "short_descr": "a black and scorched robe",
+  "description": "A black robe that has been scorched by some fire is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "about"],
+  "value": [11, 15, 11, 22, 0],
+  "level": 30,
+  "weight": 7,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 23,
+    "modifier": -10,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11418,
+  "name": "flame mace",
+  "short_descr": "a huge mace named 'Flame of the Tower'",
+  "description": "A flaming mace is here, glowing with a strange magic.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 10, 29, 0],
+  "level": 50,
+  "weight": 4,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 11419,
+  "name": "skull bloody head green",
+  "short_descr": "the bloody skull of the Green Dragon",
+  "description": "A bloody, severed skull of the Green Dragon is here.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "vis_death"],
+  "wear_flags": ["take", "head"],
+  "value": [32, 48, 26, 21, 0],
+  "level": 51,
+  "weight": 16,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 11420,
+  "name": "gloves green dragon",
+  "short_descr": "a pair of green dragonskin gloves",
+  "description": "A pair of green dragonskin gloves are here, bleeding strangely.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["no_remove", "vis_death"],
+  "wear_flags": ["take", "hands"],
+  "value": [26, 40, 22, 17, 0],
+  "level": 50,
+  "weight": 12,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 11421,
+  "name": "red dragon ribcage rib cage",
+  "short_descr": "the ribcage of the Red Dragon",
+  "description": "A large ribcage of some enormous beast is here steaming.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["anti_good", "anti_neutral", "vis_death"],
+  "wear_flags": ["take", "body"],
+  "value": [58, 91, 73, 43, 0],
+  "level": 51,
+  "weight": 27,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 11422,
+  "name": "sleeves dark red dragon",
+  "short_descr": "the pair dark, red dragonsleeves",
+  "description": "A pair of dark red sleeves emitting horror and rage are here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_remove", "vis_death"],
+  "wear_flags": ["take", "arms"],
+  "value": [20, 26, 21, 17, 0],
+  "level": 31,
+  "weight": 21,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 31
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 31
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 31
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 9
+   }
+  },
+  "vnum": 11423,
+  "name": "girdle white dragon frozen freezing",
+  "short_descr": "the freezing girdle of the White Dragon",
+  "description": "The frozen bones of the White Dragon are here in the form of a girdle.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["glow", "bless", "vis_death"],
+  "wear_flags": ["take", "waist"],
+  "value": [42, 54, 44, 36, 0],
+  "level": 51,
+  "weight": 10,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -25,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11424,
+  "name": "orb dragon dragonkind",
+  "short_descr": "the Orb of Dragonkind",
+  "description": "A small, strange-looking Orb is here, humming intensively.",
+  "material": "glass",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 52,
+  "weight": 7,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 52
+   },
+   {
+    "location": 3,
+    "modifier": 7,
+    "level": 52
+   },
+   {
+    "location": 4,
+    "modifier": 7,
+    "level": 52
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "orb dragonkind",
+    "description": "It hums loudly when you touch the outer surface. The orb is cold to the \ntouch, yet is warm, as well. Feelings of passiveness and aggression mingle as\npeace, harmony, love, rage, destruction, darkness, light and balance all\nflow within you. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 17
+   }
+  },
+  "vnum": 11425,
+  "name": "bracelet frost ice",
+  "short_descr": "a bracelet of frost",
+  "description": "A small wrist bone seems to have been encased in ice here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "vis_death"],
+  "wear_flags": ["take", "wrist"],
+  "value": [24, 38, 31, 18, 0],
+  "level": 45,
+  "weight": 13,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 45
+   },
+   {
+    "location": 23,
+    "modifier": -10,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 11426,
+  "name": "blue dragon talon",
+  "short_descr": "the talon of the Blue Dragon",
+  "description": "A sharp talon of the Ancient Blue Dragon is here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["no_remove", "vis_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 6, 8, 28, 8],
+  "level": 50,
+  "weight": 5,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 50
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 50,
+    "where": 3,
+    "bitvector": 512
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 11427,
+  "name": "blue leggings legs scales dragon",
+  "short_descr": "the scaled Leggings of the Blue Dragon",
+  "description": "A pair of scales from the Ancient Blue Dragon are here in the form of legs.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["bless", "vis_death"],
+  "wear_flags": ["take", "legs"],
+  "value": [47, 60, 49, 40, 0],
+  "level": 50,
+  "weight": 22,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 11428,
+  "name": "hide black dragon",
+  "short_descr": "the Hide of the Ancient Black Dragon",
+  "description": "A hide of a black dragon is here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["bless", "vis_death"],
+  "wear_flags": ["take", "body"],
+  "value": [73, 95, 77, 63, 0],
+  "level": 50,
+  "weight": 27,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 11429,
+  "name": "claws black dragon",
+  "short_descr": "the Claws of the Black Dragon",
+  "description": "A pair of dark claws of a huge beast are here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["glow", "vis_death"],
+  "wear_flags": ["take", "hands"],
+  "value": [47, 60, 49, 40, 0],
+  "level": 50,
+  "weight": 16,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11430,
+  "name": "talons black dragon",
+  "short_descr": "the Talons of the Black Dragon",
+  "description": "A pair of dark talons of a huge beast are here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death"],
+  "wear_flags": ["take", "feet"],
+  "value": [47, 60, 49, 40, 0],
+  "level": 50,
+  "weight": 18,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 20,
+    "modifier": 10,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 11431,
+  "name": "hide shadow dragon",
+  "short_descr": "the Hide of the Shadow Dragon",
+  "description": "A dark hide is sitting here in the corner of the room.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["vis_death"],
+  "wear_flags": ["take", "body"],
+  "value": [73, 95, 77, 63, 0],
+  "level": 50,
+  "weight": 27,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 80,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11432,
+  "name": "claw dark dragon",
+  "short_descr": "the Dark claw",
+  "description": "A dark and deadly looking claw rests here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_remove", "vis_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 6, 33, 4],
+  "level": 51,
+  "weight": 16,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 11433,
+  "name": "belt tongues grotesque",
+  "short_descr": "a grotesque belt of tongues",
+  "description": "A pile of hideous tongues sit in the corner.",
+  "material": "flesh",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "magic", "no_drop", "bless", "anti_good", "no_remove"],
+  "wear_flags": ["take", "waist"],
+  "value": [23, 34, 19, 15, 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11434,
+  "name": "knife demon-headed demonic",
+  "short_descr": "the demon-headed knife",
+  "description": "A strange-looking knife is here, evil oozing from it.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "magic", "no_drop", "bless", "anti_good", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 10, 5, 31, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -2,
+    "level": 60
+   },
+   {
+    "location": 1,
+    "modifier": -3,
+    "level": 60
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "knife demon-headed",
+    "description": "The knife looks to be extremely evil, radiating a red aura and almost \nenveloping the surrounding good. A strange humming can be heard as you\nhold it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11435,
+  "name": "diamond necklace beautiful",
+  "short_descr": "a beautiful diamond necklace",
+  "description": "A beautiful diamond necklace is here.",
+  "material": "gem",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 11436,
+  "name": "bracelet chain gold gold-chained",
+  "short_descr": "a gold-chained bracelet",
+  "description": "A piece of chain is here, wrapped exclusively in gold.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 17,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 18
+   }
+  },
+  "vnum": 11437,
+  "name": "fine collar",
+  "short_descr": "a fine-looking collar",
+  "description": "A fine-looking collar is here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "neck"],
+  "value": [58, 44, 62, 37, 0],
+  "level": 55,
+  "weight": 13,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["mage"]
+   }
+  },
+  "vnum": 11438,
+  "name": "white wizard robe magic",
+  "short_descr": "the white robe of wizardry",
+  "description": "A powerful looking white robe is here, glowing with magical energy.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "about"],
+  "value": [55, 62, 55, 86, 0],
+  "level": 55,
+  "weight": 14,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 55
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 55,
+    "where": 3,
+    "bitvector": 4096
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11439,
+  "name": "symbol greater magic",
+  "short_descr": "the symbol of Greater Magic",
+  "description": "A strange symbol glows on the floor.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "no_drop", "bless", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 55,
+  "weight": 5,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 55
+   },
+   {
+    "location": 24,
+    "modifier": -15,
+    "level": 55
+   },
+   {
+    "location": 4,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 17,
+    "modifier": -14,
+    "level": 55
+   },
+   {
+    "location": 3,
+    "modifier": 5,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 11440,
+  "name": "spiked staff wood glades",
+  "short_descr": "a spiked staff of glades",
+  "description": "A long, spiked staff is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 2, 28, 27, 0],
+  "level": 50,
+  "weight": 13,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 11441,
+  "name": "wooden bracers warrior forest",
+  "short_descr": "the bracers of the forest",
+  "description": "A pair of wooden bracers are here, reminding you of the forest.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "arms"],
+  "value": [41, 30, 48, 25, 0],
+  "level": 50,
+  "weight": 16,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 55,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 11442,
+  "name": "boots forest walk",
+  "short_descr": "the boots of forest walk",
+  "description": "A pair of light cloth boots sit here in the corner.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [29, 38, 29, 53, 0],
+  "level": 50,
+  "weight": 6,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 30,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 11443,
+  "name": "vine bracelet",
+  "short_descr": "a vine bracelet",
+  "description": "A small piece of vine has been wrapped into a bracelet here.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wrist"],
+  "value": [15, 11, 17, 9, 0],
+  "level": 35,
+  "weight": 10,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -14,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 11444,
+  "name": "juggling balls",
+  "short_descr": "a set of juggling balls",
+  "description": "A small pile of juggling balls sit here.",
+  "material": "wood",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 90,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 11445,
+  "name": "jester hat",
+  "short_descr": "the jester hat",
+  "description": "A large, floppy hat with bright colors and a ball attached is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "head"],
+  "value": [5, 6, 5, 9, 0],
+  "level": 20,
+  "weight": 7,
+  "cost": 90,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 11446,
+  "name": "scroll",
+  "short_descr": "scroll",
+  "description": "A slightly unraveled scroll is here, moving with the breeze.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "scroll",
+    "description": "You look at the writing on the scroll. It appears to be a letter.\n"
+   },
+   {
+    "keyword": "letter",
+    "description": "Dear Kinsdragon,\nHow is life serving the great Lady of Magic? Surely not as\ninteresting as guarding a hidden hoard within the Tower of\nthe Dragons. I brag this day because I have done a perfectly\nevil thing, and nobody ever comes around to visit and hear of\nmy evil deeds.\nRecently a mage wandered in, one not devoted to any of the\ngods nor goddess, and saw the ancient tome I guard, the\nAncient Grimoire of the True Dragons. It is, of course,\nwritten in the tongue of our people. This mage seemed to\nhave some knowledge of our tongue, for he read through some\nof it, got an excited look on his face, and asked me politely\nif he could translate it for his own use, leaving me the\noriginal.\nHe amused me, Shadows, so I let him live and work in the\n\n\nsafety of my wing and breath. All who entered were toasted\nor roasted, and sometimes we ate well although if his own\nkind ended up dead on the floor he did not dine with me.\nWhen he finished his copy of the Ancient Grimoire of the\nTrue Dragons, I asked to see his translation. It was a very\ngood rendering of the Old Tongue.\nSuffice it to say, translator mages are very delicious.\nWish you had been here to share the victuals. I trust\nthe elf-Lady keeps you well-fed?\nDeep-Shadow\nTower of the Dragons\nP.S.--Send the messenger who bears this scroll to visit our\nkinsdragon Garna. He stole a trinket of mine when he thought\nI wasn't looking, the fool. Garna will return it if she\nvalues her life after enjoying elf-meat.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11447,
+  "name": "grimoire dragons translation",
+  "short_descr": "translation of the Ancient Grimoire of the True Dragons",
+  "description": "A small book is on the ground.",
+  "material": "flesh",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "vis_death", "burn_proof"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "grimoire translation",
+    "description": "This is all I managed to translate from ancient texts found while\nsearching for a way to enhance our magic to such strength that it\nwould defy spellbane utterly, as well as counter some of the twisted\nmagics used by the killers who call themselves Ancient. I had heard\na rumor in childhood which led me to believe the dragons of old had\nthe answer, so I wandered the Tower and found this ancient tome\nwithin the greedy grasp of an evil shadow dragon. The dragon was kind\nenough to let me stay and translate. This is my translation copy,\nwhich I will probably share with draconian mages, as I know it will\nfeed upon some of their desires.\nREVERSION MAGIC: Spell to undo the process of turning dragon into\npart-hominid/part-dragon (called by commoners draconians). The spell\nrequires various reagents in specific quantities.\nTo revert a draconian to dragon form it is *absolutely necessary* to\ngain 10 scales of a true dragon the same color as the draconian to\nbe reverted.\nIn addition, various colors of draconians will require different\nreagents to revert them to the right color true dragon. Failure to\nuse the proper reagent will result in the draconian being exploded,\nits soul so decimated it cannot re-congeal into another mortal shell.\nFor a red draconian, a bit of fire is required. Best results have\ncome from the use of a ring of fire. \nA green draconian's reversion will require something poisonous. In\nthe margin of the original Grimoire were words penned in somewhat\nslanted: 'hydrocyanic acid' (?)\nA blue draconian requires the aid of nature's electricity. A very\npowerful implement which sets off a chain reaction of lightning bolts\nworks best for the blue. Mere single bolts from lesser wands have \ncaused the premature death of the blue desiring reversion.\nThe reversion of a white draconian requires something powerful which\nsucks in the heat of the Light, leaving Shadow and coldness. In the\nmargin words penned at a slant read: 'ring of ice' (?)\nBlack draconians require something that eats away at metals. Very\npowerful acids are to be found in the world but are well-guarded. \nSlaves have lost their lives in retrieval of such things as hydro-\nfluoric acid.\nIN ADDITION to the scales and special reagents, the draconian\nrequesting the reversion needs a specially brewed reagent. It is\nsaid that only the Lady's chosen among the great learned ArchMages of\nthe world are capable of creating such brews. Not everything an\nArchMage brews will work, however. Experience has shown that these\nitems when brewed serve best for the reversion spell:\nHarp of Dragonsong\nRing of Dragons\nDragon Crest signet ring\nRing of the Diamond Dragon\nThey must be brewed under specific circumstances, also. One very\nimportant requirement often skimped upon (and if not done this\nway, the whole reversion spell turns into an annihilation of the\ndraconian wishing reversion), is that the ArchMage must brew the\nobject within the view of the powerful one who will work the\nreversion magic. While successful reversions have occurred under\nthe watchful eyes of a mortal mage, more often than not the mortal\nhas not the strength needed to command the magical weave. If a god\nwould watch over the reversion, it has a better chance of succeeding.\nDragon magic being very powerful, it is advised that weak gods, no\nmatter how evil, not be asked to oversee the process. They have\nbeen known to ruin the entire thing and leave the draconian crippled\nor worse, because they are not powerful enough to weave the magic\nnecessary to work with the draconic reagents. It is said that long\nago Elminster once wove the magic for a reversion, and barely\nsucceeded. The resulting true dragon had scales that would not\npolish to a fine lustre, and his breath did not proceed from his maw\nbeyond the length of an average gnome, thus limiting him to 'in-your-\nface' combat. His wings were also mangled, making him aerodynamically\nunsound and therefore landbound.\nSucceed in mixing all these necessary ingredients in a cauldron of\nobsidian, and have all the powerful magics necessary nearby, and the\nreversion spell should not fail.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11448,
+  "name": "dragonscale scale red",
+  "short_descr": "red dragonscale",
+  "description": "You see a large red scale glowing with heat.",
+  "material": "dragonscale",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "evil", "magic", "rot_death", "vis_death", "no_locate", "melt_drop", "burn_proof", "no_disarm"],
+  "wear_flags": ["take"],
+  "value": [1, 1, 1, 1, 5],
+  "level": 53,
+  "weight": 8,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "red dragonscale scale",
+    "description": "It appears to have once been a part of the natural body armor of the\nAncient Red Dragon. Its red glow is warmth, a residual from the nature\nof the original owner.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11449,
+  "name": "dragonscale scale green",
+  "short_descr": "green dragonscale",
+  "description": "You see a large green scale, from which a wispy green mist rises.",
+  "material": "dragonscale",
+  "item_type": "treasure",
+  "extra_flags": ["evil", "magic", "rot_death", "vis_death", "no_locate", "melt_drop", "burn_proof", "no_disarm"],
+  "wear_flags": ["take"],
+  "value": [1, 1, 1, 1, 5],
+  "level": 53,
+  "weight": 8,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "green dragonscale scale",
+    "description": "It appears to have once been part of the natural body armor of the\nAncient Green Dragon. The wispy green mist which rises from it is\nnoxious, reminiscent of poison.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11450,
+  "name": "dragonscale scale blue",
+  "short_descr": "blue dragonscale",
+  "description": "A huge blue scale on the ground emits tiny sparks.",
+  "material": "dragonscale",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "evil", "magic", "rot_death", "vis_death", "no_locate", "melt_drop", "burn_proof", "no_disarm"],
+  "wear_flags": ["take"],
+  "value": [1, 1, 1, 1, 5],
+  "level": 54,
+  "weight": 8,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "blue dragonscale scale",
+    "description": "It appears to have once been part of the natural body armor of the\nAncient Blue Dragon. >From the sparks which it emits, you know that\nit could be shocking to touch it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11451,
+  "name": "dragonscale scale white",
+  "short_descr": "white dragonscale",
+  "description": "An ice-encrusted white scale is here, sucking in the heat around it.",
+  "material": "dragonscale",
+  "item_type": "treasure",
+  "extra_flags": ["evil", "magic", "rot_death", "vis_death", "no_locate", "melt_drop", "burn_proof", "no_disarm"],
+  "wear_flags": ["take"],
+  "value": [1, 1, 1, 1, 5],
+  "level": 53,
+  "weight": 8,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "dragonscale scale white",
+    "description": "It is very cold to the touch, as though it were itself made of ice.\nOnce a part of the natural armor of the Ancient White Dragon, it\nseeks heat from its current surroundings.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11452,
+  "name": "dragonscale scale black",
+  "short_descr": "black dragonscale",
+  "description": "A large black scale is here, oozing acid.",
+  "material": "dragonscale",
+  "item_type": "treasure",
+  "extra_flags": ["evil", "magic", "rot_death", "vis_death", "no_locate", "melt_drop", "burn_proof", "no_disarm"],
+  "wear_flags": ["take"],
+  "value": [1, 1, 1, 1, 5],
+  "level": 54,
+  "weight": 8,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "dragonscale scale black",
+    "description": "It appears to have been at one time part of the natural armor of the\nAncient Black Dragon. Now it oozes a liquid which appears to be very\nharmful to metals.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "progs": {
+     "fight": "fight_prog_etched_pendant"
+    }
+   }
+  },
+  "vnum": 11453,
+  "name": "etched pendant",
+  "short_descr": "an etched dragonscale pendant",
+  "description": "You see a pendant deeply etched by what appears to have been dragon breath.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["anti_good", "anti_neutral", "no_locate"],
+  "wear_flags": ["take", "neck"],
+  "value": [30, 48, 38, 23, 0],
+  "level": 50,
+  "weight": 10,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 50
+   },
+   {
+    "location": 23,
+    "modifier": -10,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "etched",
+    "description": "You can barely make out the phrase \"o'goth uns'aa\" scratched into the pendant.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "progs": {
+     "fight": "fight_prog_cure_critical"
+    }
+   }
+  },
+  "vnum": 11454,
+  "name": "hammer pendant",
+  "short_descr": "a black hammer pendant",
+  "description": "You see a pendant with a large black hammer engraved upon it.",
+  "material": "adamantite",
+  "item_type": "armor",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "neck"],
+  "value": [49, 38, 49, 34, 0],
+  "level": 50,
+  "weight": 14,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 50
+   }
+  ]
+ }
+]

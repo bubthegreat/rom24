@@ -1,9 +1,13 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, handler_game, handler_magic, merc, state_checks
+from rom24.flags import AffectFlag, OffFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,20 +23,27 @@ from rom24 import state_checks
     msg_off="You feel yourself slow down.",
     msg_obj="",
 )
-def spell_haste(ctx):
+def spell_haste(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_haste: speed up the target, with dexterity +1 (+2 at level 18, +3 at 25, +4 at
+    32). It lasts level / 2 hours on yourself and level / 4 on others. On a slowed target it tries to
+    dispel slow instead.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     # RT haste spell */
     if (
         state_checks.is_affected(victim, sn)
-        or victim.is_affected(merc.AFF_HASTE)
-        or (victim.is_npc() and state_checks.IS_SET(victim.off_flags, merc.OFF_FAST))
+        or victim.is_affected(AffectFlag.HASTE)
+        or (
+            victim.is_npc() and cast("Npc", victim).off_flags & OffFlag.FAST
+        )  # Npc: is_npc() on the line (see Living.is_npc)
     ):
         if victim == ch:
-            ch.send("You can't move any faster! \n")
+            ch.send("You can't move any faster!\n")
         else:
             handler_game.act(
                 "$N is already moving as fast as $E can.",
@@ -42,8 +53,8 @@ def spell_haste(ctx):
                 merc.TO_CHAR,
             )
         return
-    if victim.is_affected(merc.AFF_SLOW):
-        if not handler_magic.check_dispel(level, victim, const.skill_table["slow"]):
+    if victim.is_affected(AffectFlag.SLOW):
+        if not handler_magic.check_dispel(level, victim, "slow"):
             if victim != ch:
                 ch.send("Spell failed.\n")
             victim.send("You feel momentarily faster.\n")
@@ -55,13 +66,13 @@ def spell_haste(ctx):
     af.type = sn
     af.level = level
     if victim == ch:
-        af.duration = level // 2
+        af.duration = game_utils.c_div(level, 2)
     else:
-        af.duration = level // 4
+        af.duration = game_utils.c_div(level, 4)
     af.location = merc.APPLY_DEX
     af.modifier = 1 + (level >= 18) + (level >= 25) + (level >= 32)
-    af.bitvector = merc.AFF_HASTE
-    victim.affect_add(af)
+    af.bitvector = AffectFlag.HASTE
+    ctx.put_affect(victim, af)
     victim.send("You feel yourself moving more quickly.\n")
     handler_game.act("$n is moving more quickly.", victim, None, None, merc.TO_ROOM)
     if ch != victim:

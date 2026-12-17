@@ -1,0 +1,1301 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13200,
+  "name": "sword blade flame flaming efreeti",
+  "short_descr": "the Flaming Sword of Efreeti",
+  "description": "A mass of swirling flames forms a mysterious looking blade.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "evil", "bless", "melt_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 6, 29, 1],
+  "level": 52,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 52,
+    "where": 3,
+    "bitvector": 128
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 52,
+    "where": 4,
+    "bitvector": 256
+   }
+  ]
+ },
+ {
+  "vnum": 13201,
+  "name": "massive platinum plate breastplate spiked spikes",
+  "short_descr": "a massive breastplate covered with spikes",
+  "description": "a platinum breastplate with large spikes about it sits here on the ground.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["hum", "no_drop", "vis_death", "melt_drop"],
+  "wear_flags": ["take", "body"],
+  "value": [91, 72, 91, 45, 0],
+  "level": 52,
+  "weight": 31,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -9,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 52
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 52
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13202,
+  "name": "hero helm mask massive",
+  "short_descr": "a massive face mask named 'Hero's Helm'",
+  "description": "A massive spiked face mask sits in the dirt, upon the top is inscribed \n'Hero'",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_drop", "bless", "no_remove", "no_uncurse"],
+  "wear_flags": ["take", "head"],
+  "value": [66, 52, 66, 33, 0],
+  "level": 52,
+  "weight": 25,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 52
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 52,
+    "where": 0,
+    "bitvector": 32
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 52
+   },
+   {
+    "location": 12,
+    "modifier": -100,
+    "level": 52
+   },
+   {
+    "location": 4,
+    "modifier": -6,
+    "level": 52
+   },
+   {
+    "location": 3,
+    "modifier": -6,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13203,
+  "name": "greaves massive spiked spikes",
+  "short_descr": "a pair of massive spiked greaves",
+  "description": "A set of massive spiked greaves glow with darkness as they collect dust on \nthe ground.",
+  "material": "metal",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "no_drop"],
+  "wear_flags": ["take", "legs"],
+  "value": [58, 46, 58, 29, 0],
+  "level": 52,
+  "weight": 26,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 52
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "vnum": 13204,
+  "name": "sceptre abyss dark",
+  "short_descr": "the Sceptre of the Abyss",
+  "description": "Pulsating with an evil glow, a Sceptre lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "bless", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 6, 8, 31, 148],
+  "level": 52,
+  "weight": 16,
+  "cost": 2000
+ },
+ {
+  "vnum": 13205,
+  "name": "chainmail abyss",
+  "short_descr": "the chainmail of the Abyss",
+  "description": "Pulsating with an evil glow, a suit of chainmail lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [58, 102, 65, 69, 0],
+  "level": 51,
+  "weight": 27,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 51,
+    "where": 0,
+    "bitvector": 16384
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 13206,
+  "name": "helm abyss",
+  "short_descr": "the helm of the Abyss",
+  "description": "Pulsating with an evil glow, a helm lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [42, 74, 48, 50, 0],
+  "level": 51,
+  "weight": 21,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 13207,
+  "name": "greaves abyss",
+  "short_descr": "the greaves of the Abyss",
+  "description": "Pulsating with an evil glow, a pair of greaves lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "legs"],
+  "value": [37, 65, 41, 44, 0],
+  "level": 51,
+  "weight": 22,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -30,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13208,
+  "name": "boots abyss",
+  "short_descr": "the boots of the Abyss",
+  "description": "Pulsating with an evil glow, a pair of boots lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "feet"],
+  "value": [37, 65, 41, 44, 0],
+  "level": 51,
+  "weight": 18,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 300,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13209,
+  "name": "gauntlets abyss",
+  "short_descr": "the gauntlets of the Abyss",
+  "description": "Pulsating with an evil glow, a pair of gauntlets lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "hands"],
+  "value": [37, 65, 41, 44, 0],
+  "level": 51,
+  "weight": 16,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13210,
+  "name": "vambraces abyss",
+  "short_descr": "the vambraces of the Abyss",
+  "description": "Pulsating with an evil glow, a pair of vambraces lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "arms"],
+  "value": [42, 74, 48, 50, 0],
+  "level": 51,
+  "weight": 21,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13211,
+  "name": "belt abyss",
+  "short_descr": "the pitch-black belt of the Abyss",
+  "description": "Pulsating with an evil glow, a belt lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "waist"],
+  "value": [32, 56, 36, 38, 0],
+  "level": 51,
+  "weight": 10,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -11,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13212,
+  "name": "bracelet abyss",
+  "short_descr": "the bracelet of the Abyss",
+  "description": "Pulsating with an evil glow, a bracelet lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "wrist"],
+  "value": [32, 56, 36, 38, 0],
+  "level": 51,
+  "weight": 13,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 13213,
+  "name": "signet ring fire",
+  "short_descr": "the signet ring of the Fire giant village",
+  "description": "A signet ring embossed with a fiery red bronze stone is here.",
+  "material": "bronze",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "evil", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "finger"],
+  "value": [9, 7, 9, 5, 0],
+  "level": 25,
+  "weight": 5,
+  "cost": 50,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 13214,
+  "name": "dual-bladed dual fiery dagger",
+  "short_descr": "a fiery dual-bladed dagger",
+  "description": "A bloodied dagger with two blades rests here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "evil", "bless", "anti_good", "melt_drop", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 9, 29, 1],
+  "level": 45,
+  "weight": 6,
+  "cost": 5800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 13215,
+  "name": "tail ice dragon",
+  "short_descr": "the tail from a young ice dragon",
+  "description": "A tail covered with freezing dragonscales is here.",
+  "material": "dragonscale",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "magic", "bless", "anti_good", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 11, 3, 30, 138],
+  "level": 45,
+  "weight": 10,
+  "cost": 1340,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 45
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 45,
+    "where": 2,
+    "bitvector": 256
+   }
+  ]
+ },
+ {
+  "vnum": 13216,
+  "name": "potion bubbling elixir",
+  "short_descr": "a bubbling elixir",
+  "description": "A small vial is filled with a white bubbling liquid.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [60, "plague", "curse", "", ""],
+  "level": 60,
+  "weight": 7,
+  "cost": 4000,
+  "extra_descr": [
+   {
+    "keyword": "elixir black quartz",
+    "description": "The potion has a small label 'Speed'.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13217,
+  "name": "double blade bladed mithril broadsword",
+  "short_descr": "a heavy double-bladed mithril broadsword",
+  "description": "A huge sword made of the finest mithril and craftsmanship.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 6, 1, 8],
+  "level": 51,
+  "weight": 16,
+  "cost": 4500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13218,
+  "name": "insignia slavemaster slavemaster's",
+  "short_descr": "the slavemaster's insignia",
+  "description": "An unholy insignia bearing the slavemaster's marking awaits to be worn.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "neck"],
+  "value": [32, 48, 40, 36, 0],
+  "level": 51,
+  "weight": 8,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13219,
+  "name": "ivory armguards arm",
+  "short_descr": "a pair of thick ivory armguards",
+  "description": "Smooth ivory wrapped together forming perfect arm shaped figures.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "arms"],
+  "value": [14, 25, 16, 17, 0],
+  "level": 30,
+  "weight": 21,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 30,
+    "where": 0,
+    "bitvector": 1048576
+   },
+   {
+    "location": 12,
+    "modifier": 60,
+    "level": 30
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "restrict": ["giant"]
+   }
+  },
+  "vnum": 13220,
+  "name": "dark robe etch etched skull",
+  "short_descr": "a darkened robe etched with a white skull",
+  "description": "A pitch-black robe is draped upon the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "about"],
+  "value": [40, 52, 40, 74, 0],
+  "level": 55,
+  "weight": 7,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 55,
+    "where": 0,
+    "bitvector": 65536
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 55,
+    "where": 0,
+    "bitvector": 32768
+   },
+   {
+    "location": 13,
+    "modifier": -100,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": -100,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "vnum": 13221,
+  "name": "book",
+  "short_descr": "a tax collection book",
+  "description": "A huge tax collection book.",
+  "material": "leather",
+  "item_type": "container",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [100, 1, 0, 100, 1],
+  "level": 0,
+  "weight": 5,
+  "cost": 9
+ },
+ {
+  "vnum": 13222,
+  "name": "vial black quartz",
+  "short_descr": "a smooth black quartz vial",
+  "description": "A vial of fine black quartz is filled with a bubbling liquid.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [60, "protection good", "protection evil", "plague", ""],
+  "level": 60,
+  "weight": 7,
+  "cost": 4000,
+  "extra_descr": [
+   {
+    "keyword": "vial black quartz",
+    "description": "The potion has a small label 'Toughened Skin'.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 13223,
+  "name": "golden gold necklace",
+  "short_descr": "a shinning gold necklace",
+  "description": "A gold necklace shimmers with brilliant color.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "neck"],
+  "value": [1, 1, 2, 1, 0],
+  "level": 10,
+  "weight": 13,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -12,
+    "level": 10
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 24
+   }
+  },
+  "vnum": 13224,
+  "name": "golden gold bracelet",
+  "short_descr": "a shinning gold bracelet",
+  "description": "A gold bracelet shimmers with brilliant color.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wrist"],
+  "value": [1, 1, 2, 1, 0],
+  "level": 10,
+  "weight": 17,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -12,
+    "level": 10
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 13225,
+  "name": "ragged brown cloak",
+  "short_descr": "a ragged brown cloak",
+  "description": "Torn cloth and beeds have been sewn together to form a cloak.",
+  "material": "leather",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [1, 2, 1, 1, 0],
+  "level": 10,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -7,
+    "level": 10
+   },
+   {
+    "location": 24,
+    "modifier": -7,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 13226,
+  "name": "staff knowledge protection",
+  "short_descr": "the staff of knowledge and protection",
+  "description": "A staff has carelessly been laid upon the ground.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["glow", "magic", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [60, 5, 20, "slow", 0],
+  "level": 20,
+  "weight": 6,
+  "cost": 1300,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -25,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": -35,
+    "level": 20
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 13227,
+  "name": "large gold golden cane",
+  "short_descr": "a large golden cane embedded with diamonds",
+  "description": "A sparkling gold cane embedded with diamonds has been left here.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 10,
+  "cost": 6000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13228,
+  "name": "huge axe battleaxe flame",
+  "short_descr": "a dual-bladed battleaxe with tips of flame",
+  "description": "A war ready axe lies here with flames spitting from the tips.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "bless", "no_remove", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 4, 13, 29, 0],
+  "level": 51,
+  "weight": 4,
+  "cost": 7890,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 8,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 13229,
+  "name": "battle armor chestplate",
+  "short_descr": "a suit of flaming battle armor",
+  "description": "A thick chestplate made of copper, speckled with dried blood is here.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "evil", "bless", "no_remove", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [76, 58, 76, 51, 0],
+  "level": 51,
+  "weight": 30,
+  "cost": 9770,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13230,
+  "name": "battle ring loop",
+  "short_descr": "a battle ring shimmering with black flames",
+  "description": "Impurities and unholy magics come together and form a small loop.",
+  "material": "copper",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "bless", "anti_good", "anti_neutral", "no_remove", "burn_proof"],
+  "wear_flags": ["take", "finger"],
+  "value": [35, 26, 35, 23, 0],
+  "level": 51,
+  "weight": 4,
+  "cost": 6840,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 13231,
+  "name": "blindfold",
+  "short_descr": "a blindfold",
+  "description": "A large black leather blindfold lies here.",
+  "material": "leather",
+  "item_type": "armor",
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 5,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 1,
+    "where": 0,
+    "bitvector": 1
+   },
+   {
+    "location": 18,
+    "modifier": -25,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 13232,
+  "name": "mystical water gourd",
+  "short_descr": "a large mystical gourd filled with water",
+  "description": "Gleaming with the brilliance of magic, this gourd shimmers and glows with \nenergy.",
+  "material": "wood",
+  "item_type": "drink",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take"],
+  "value": [1000, 1000, "water", 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 24
+ },
+ {
+  "vnum": 13233,
+  "name": "lantern",
+  "short_descr": "a hooded brass lantern",
+  "description": "A hooded brass lantern has been left here.",
+  "material": "metal",
+  "item_type": "light",
+  "wear_flags": ["take"],
+  "value": [0, 0, 250, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 75,
+  "extra_descr": [
+   {
+    "keyword": "letters",
+    "description": "They say, \"Use 'hold lantern' to activate.\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13234,
+  "name": "bag",
+  "short_descr": "a bag",
+  "description": "A small bag.",
+  "material": "leather",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [100, 0, 0, 100, 50],
+  "level": 0,
+  "weight": 5,
+  "cost": 9
+ },
+ {
+  "vnum": 13235,
+  "name": "steak",
+  "short_descr": "a large juicy steak",
+  "description": "Sizzling with herbs and spices enhances the perfectness of this steak.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [16, 12, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 5
+ },
+ {
+  "vnum": 13236,
+  "name": "lamb leg",
+  "short_descr": "a roasted lamb leg",
+  "description": "A leg of a lamb lets off a mouth watering scent.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [16, 12, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 5
+ },
+ {
+  "vnum": 13237,
+  "name": "platemail",
+  "short_descr": "some steel platemail",
+  "description": "A suit of heavy steel platemail is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [3, 2, 3, 2, 0],
+  "level": 10,
+  "weight": 34,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 13238,
+  "name": "helm",
+  "short_descr": "a steel helm",
+  "description": "A heavy steel helm is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [2, 1, 2, 1, 0],
+  "level": 10,
+  "weight": 27,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 13239,
+  "name": "leg legplates",
+  "short_descr": "some steel legplates",
+  "description": "A pair of heavy steel legplates lie here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [2, 1, 2, 1, 0],
+  "level": 10,
+  "weight": 24,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 13240,
+  "name": "boots",
+  "short_descr": "some steel boots",
+  "description": "A pair of heavy steel boots are here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [2, 1, 2, 1, 0],
+  "level": 10,
+  "weight": 24,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 13241,
+  "name": "broadsword",
+  "short_descr": "a large steel broadsword",
+  "description": "A large steel broadsword.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 5, 3, 0],
+  "level": 10,
+  "weight": 17,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 13242,
+  "name": "dagger",
+  "short_descr": "a small dagger",
+  "description": "A small dagger.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 5, 11, 0],
+  "level": 10,
+  "weight": 6,
+  "cost": 1000
+ },
+ {
+  "vnum": 13243,
+  "name": "mace",
+  "short_descr": "a small mace",
+  "description": "A small mace.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 5, 27, 0],
+  "level": 10,
+  "weight": 24,
+  "cost": 1000
+ },
+ {
+  "vnum": 13244,
+  "name": "blackwood staff",
+  "short_descr": "a blackwood staff",
+  "description": "A large blackwood staff is here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["no_remove", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 7, 7, 52, 8],
+  "level": 40,
+  "weight": 13,
+  "cost": 2300
+ },
+ {
+  "vnum": 13245,
+  "name": "gold coins",
+  "short_descr": "a pile of gold",
+  "description": "A heap of gold coins is here.",
+  "material": "gold",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13246,
+  "name": "black dragonscale boots",
+  "short_descr": "a pair of black dragonscale boots",
+  "description": "A pair of boots made of black dragonscale are here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "feet"],
+  "value": [48, 62, 51, 41, 0],
+  "level": 51,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 51
+   },
+   {
+    "location": 29,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 51
+   }
+  ]
+ }
+]

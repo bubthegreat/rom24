@@ -1,34 +1,31 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, channels, handler_game, hooks, merc
+from rom24.flags import CommFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import nanny
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import api
 
-
-def do_yell(ctx):
+def do_yell(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_yell: yell to everyone in your area who is not quiet. Refused with noshout."""
     ch = ctx.ch
     argument = ctx.arg
-    if ch.comm.is_set(merc.COMM_NOSHOUT):
+    if ch.comm & CommFlag.NOSHOUT:
         ch.send("You can't yell.\n")
         return
     if not argument:
         ch.send("Yell what?\n")
         return
-    handler_game.act("You yell '$t'", ch, argument, None, merc.TO_CHAR)
-    for d in merc.descriptor_list:
-        if (
-            d.is_connected(nanny.con_playing)
-            and d.character != ch
-            and d.character.in_room is not None
-            and d.character.in_room.area == ch.in_room.area
-            and not state_checks.IS_SET(d.character.comm, merc.COMM_QUIET)
-        ):
-            handler_game.act("$n yells '$t'", ch, argument, d.character, merc.TO_VICT)
+    said = channels.words(ch, argument, "yell")
+    if said is None:
+        return
+    handler_game.act("You yell '$t'", ch, said, None, merc.TO_CHAR)
+    for listener, _player in channels.listeners(ch):
+        if channels.same_area(ch, listener) and not listener.comm & CommFlag.QUIET:
+            channels.hear(ch, listener, said, "$n yells '$t'", "yell")
+    hooks.spoke(ch, said, "yell")
 
 
 api.register("yell", do_yell, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

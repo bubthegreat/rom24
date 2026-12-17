@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Wild Woods",
+ "credits": "{40 51} Cawper  The Wild Woods",
+ "file_name": "wild.are",
+ "index": 78,
+ "min_vnum": 26200,
+ "max_vnum": 26320
+}

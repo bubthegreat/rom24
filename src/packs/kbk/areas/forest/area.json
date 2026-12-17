@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Dead Forest",
+ "credits": "{10 40} Ceran   The Dead Forest",
+ "file_name": "forest.are",
+ "index": 27,
+ "min_vnum": 24200,
+ "max_vnum": 24299
+}

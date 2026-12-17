@@ -1,1568 +1,328 @@
 [
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "A circular, glowing key radiates a bright aura around it.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "hum",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "glowing key",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a glowing key",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        39,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 2001,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 2,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3600,
-      "count": 0,
-      "description": "A suit of platemail hewn from granite stands by itself in the corner.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "hum",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_good"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 23,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "granite plate mail platemail",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a suit of granite platemail",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        8,
-        8,
-        8,
-        2,
-        0
-      ],
-      "vnum": 2002,
-      "was_in_room": null,
-      "weight": 550,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 4,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 800,
-      "count": 0,
-      "description": "A ring with a very dark onyx stone in it has been left in the dirt.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "left_finger",
-              "right_finger"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_good"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "jewelry",
-      "level": 7,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "onyx ring",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "an onyx ring",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 2003,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1280,
-      "count": 0,
-      "description": "A long thin sword with a wide blade makes you wonder.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "hum",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_evil",
-              "anti_good"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 16,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "neutralizer sword",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the neutralizer",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        3,
-        5,
-        3,
-        0
-      ],
-      "vnum": 2004,
-      "was_in_room": null,
-      "weight": 90,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 1,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 3,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3400,
-      "count": 0,
-      "description": "A sword gleams by the light of its magical silvery blade.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": [
-              "anti_evil",
-              "anti_neutral"
-            ]
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 24,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "sword excalibur",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the sword Excalibur",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        5,
-        4,
-        3,
-        0
-      ],
-      "vnum": 2005,
-      "was_in_room": null,
-      "weight": 150,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -6,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1850,
-      "count": 0,
-      "description": "The crown of a long lost King lies forgotten here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "head"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "bless",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "key",
-      "level": 24,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "crown",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a kingly crown",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "vnum": 2006,
-      "was_in_room": null,
-      "weight": 100,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 0,
-      "count": 0,
-      "description": "The stone is surrounded by a bright glow, better look closer.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": []
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "container",
-      "level": 0,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "stone",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "stone",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        15,
-        15,
-        2006,
-        15,
-        100
-      ],
-      "vnum": 2007,
-      "was_in_room": null,
-      "weight": 0,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 880,
-      "count": 0,
-      "description": "A flask of holy water is here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 11,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "holy water flask",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a flask of holy water",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        25,
-        "bless",
-        "sanctuary",
-        "",
-        ""
-      ],
-      "vnum": 2008,
-      "was_in_room": null,
-      "weight": 20,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1450,
-      "count": 0,
-      "description": "A nice suit of chainmail has been left behind.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "bless",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 10,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "chainmail chain mail suit",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a suit of chainmail",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        5,
-        5,
-        5,
-        0,
-        0
-      ],
-      "vnum": 2009,
-      "was_in_room": null,
-      "weight": 200,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1000,
-      "count": 0,
-      "description": "A blazing cape of white lies in a careful pile.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "collar",
-              "neck"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 12,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "white cape",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a white cape",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        5,
-        5,
-        5,
-        0,
-        0
-      ],
-      "vnum": 2010,
-      "was_in_room": null,
-      "weight": 30,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 19,
-            "modifier": -1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": -2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 13,
-            "modifier": 10,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 12,
-            "modifier": 10,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        },
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 17,
-            "modifier": -2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 1920,
-      "count": 0,
-      "description": "A large shield lies protecting the ground.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "off_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 13,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "shield defense",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "the shield of defense",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        6,
-        6,
-        6,
-        4,
-        0
-      ],
-      "vnum": 2011,
-      "was_in_room": null,
-      "weight": 150,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 20,
-            "modifier": -2,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 3500,
-      "count": 0,
-      "description": "A shield from from the scales of a large dragon lies here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "off_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 22,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "scale shield dragonscale",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a dragonscale shield",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        7,
-        7,
-        7,
-        4,
-        0
-      ],
-      "vnum": 2012,
-      "was_in_room": null,
-      "weight": 180,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 2200,
-      "count": 0,
-      "description": "A wand made of a triangular prism twinkles in the dust.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "glow",
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "wand",
-      "level": 12,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "prism wand",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a prism wand",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        11,
-        4,
-        4,
-        "colour spray",
-        0
-      ],
-      "vnum": 2013,
-      "was_in_room": null,
-      "weight": 40,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 14,
-            "modifier": -30,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 210,
-      "count": 0,
-      "description": "The shadows in the corner of the room seems strange ...",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "about_body"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "magic",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "armor",
-      "level": 14,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "shadow cloak",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a shadow cloak",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        7,
-        7,
-        7,
-        2,
-        0
-      ],
-      "vnum": 2014,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 920,
-      "count": 0,
-      "description": "A potion of swirling mist-like substance is here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "held"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "potion",
-      "level": 12,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "misty potion",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a misty potion",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        10,
-        "pass door",
-        "faerie fire",
-        "",
-        ""
-      ],
-      "vnum": 2015,
-      "was_in_room": null,
-      "weight": 10,
-      "zone": 0,
-      "zone_template": ""
-    }
-  },
-  {
-    "__class__/rom24.handler_item.Items": {
-      "_environment": null,
-      "_equipped": null,
-      "_equipped_to": null,
-      "_equips_to": null,
-      "_room_vnum": null,
-      "affected": [
-        {
-          "__class__/rom24.handler_game.AFFECT_DATA": {
-            "bitvector": 0,
-            "duration": -1,
-            "level": 20,
-            "location": 18,
-            "modifier": 1,
-            "type": -1,
-            "valid": true,
-            "where": 1
-          }
-        }
-      ],
-      "area": "Catacombs",
-      "available_light": 0,
-      "carry_number": 0,
-      "carry_weight": 0,
-      "condition": 100,
-      "cost": 830,
-      "count": 0,
-      "description": "A sword made of wood has been left here.",
-      "enchanted": false,
-      "extra_descr": [],
-      "flags": {
-        "__class__/rom24.item_flags.ItemFlags": {
-          "equips_to": {
-            "__type__/set": [
-              "main_hand"
-            ]
-          },
-          "item_attributes": {
-            "__type__/set": [
-              "bless",
-              "take"
-            ]
-          },
-          "item_restrictions": {
-            "__type__/set": []
-          },
-          "weapon_attributes": {
-            "__type__/set": []
-          }
-        }
-      },
-      "form": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "form_flags"
-        }
-      },
-      "instance_id": null,
-      "inventory": [],
-      "is_area": false,
-      "is_item": true,
-      "is_living": false,
-      "is_room": false,
-      "item_type": "weapon",
-      "level": 10,
-      "long_descr": "",
-      "material": "oldstyle",
-      "name": "templar templars sword wooden",
-      "new_format": true,
-      "on": null,
-      "owner": "",
-      "parts": {
-        "__class__/rom24.bit.Bit": {
-          "bits": 0,
-          "flags_ref": "part_flags"
-        }
-      },
-      "reset_num": 0,
-      "short_descr": "a templar's sword",
-      "size": 0,
-      "timer": 0,
-      "valid": false,
-      "value": [
-        "sword",
-        2,
-        6,
-        3,
-        0
-      ],
-      "vnum": 2016,
-      "was_in_room": null,
-      "weight": 60,
-      "zone": 0,
-      "zone_template": ""
-    }
-  }
+ {
+  "vnum": 2001,
+  "name": "glowing key",
+  "short_descr": "a glowing key",
+  "description": "A circular, glowing key radiates a bright aura around it.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["take"],
+  "value": [39, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 2002,
+  "name": "granite plate mail platemail",
+  "short_descr": "a suit of granite platemail",
+  "description": "A suit of platemail hewn from granite stands by itself in the corner.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [8, 8, 8, 2, 0],
+  "level": 23,
+  "weight": 550,
+  "cost": 3600,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 2003,
+  "name": "onyx ring",
+  "short_descr": "an onyx ring",
+  "description": "A ring with a very dark onyx stone in it has been left in the dirt.",
+  "material": "oldstyle",
+  "item_type": "jewelry",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 10,
+  "cost": 800,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -1,
+    "level": 7
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 2004,
+  "name": "neutralizer sword",
+  "short_descr": "the neutralizer",
+  "description": "A long thin sword with a wide blade makes you wonder.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 5, 3, 0],
+  "level": 16,
+  "weight": 90,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 16
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 2005,
+  "name": "sword excalibur",
+  "short_descr": "the sword Excalibur",
+  "description": "A sword gleams by the light of its magical silvery blade.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 4, 3, 0],
+  "level": 24,
+  "weight": 150,
+  "cost": 3400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 24
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 2006,
+  "name": "crown",
+  "short_descr": "a kingly crown",
+  "description": "The crown of a long lost King lies forgotten here.",
+  "material": "oldstyle",
+  "item_type": "key",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 24,
+  "weight": 100,
+  "cost": 1850,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -6,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 2007,
+  "name": "stone",
+  "short_descr": "stone",
+  "description": "The stone is surrounded by a bright glow, better look closer.",
+  "material": "oldstyle",
+  "item_type": "container",
+  "extra_flags": ["glow"],
+  "value": [15, 15, 2006, 15, 100],
+  "level": 0,
+  "weight": 0,
+  "cost": 0
+ },
+ {
+  "vnum": 2008,
+  "name": "holy water flask",
+  "short_descr": "a flask of holy water",
+  "description": "A flask of holy water is here.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "hold"],
+  "value": [25, "bless", "sanctuary", "", ""],
+  "level": 11,
+  "weight": 20,
+  "cost": 880
+ },
+ {
+  "vnum": 2009,
+  "name": "chainmail chain mail suit",
+  "short_descr": "a suit of chainmail",
+  "description": "A nice suit of chainmail has been left behind.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "body"],
+  "value": [5, 5, 5, 0, 0],
+  "level": 10,
+  "weight": 200,
+  "cost": 1450
+ },
+ {
+  "vnum": 2010,
+  "name": "white cape",
+  "short_descr": "a white cape",
+  "description": "A blazing cape of white lies in a careful pile.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [5, 5, 5, 0, 0],
+  "level": 12,
+  "weight": 30,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 2011,
+  "name": "shield defense",
+  "short_descr": "the shield of defense",
+  "description": "A large shield lies protecting the ground.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "shield"],
+  "value": [6, 6, 6, 4, 0],
+  "level": 13,
+  "weight": 150,
+  "cost": 1920,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 13
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 13
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 13
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 13
+   },
+   {
+    "location": 19,
+    "modifier": -1,
+    "level": 13
+   }
+  ]
+ },
+ {
+  "vnum": 2012,
+  "name": "scale shield dragonscale",
+  "short_descr": "a dragonscale shield",
+  "description": "A shield from from the scales of a large dragon lies here.",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [7, 7, 7, 4, 0],
+  "level": 22,
+  "weight": 180,
+  "cost": 3500,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 2013,
+  "name": "prism wand",
+  "short_descr": "a prism wand",
+  "description": "A wand made of a triangular prism twinkles in the dust.",
+  "material": "oldstyle",
+  "item_type": "wand",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [11, 4, 4, "colour spray", 0],
+  "level": 12,
+  "weight": 40,
+  "cost": 2200
+ },
+ {
+  "vnum": 2014,
+  "name": "shadow cloak",
+  "short_descr": "a shadow cloak",
+  "description": "The shadows in the corner of the room seems strange ...",
+  "material": "oldstyle",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "about"],
+  "value": [7, 7, 7, 2, 0],
+  "level": 14,
+  "weight": 10,
+  "cost": 210,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": -30,
+    "level": 14
+   }
+  ]
+ },
+ {
+  "vnum": 2015,
+  "name": "misty potion",
+  "short_descr": "a misty potion",
+  "description": "A potion of swirling mist-like substance is here.",
+  "material": "oldstyle",
+  "item_type": "potion",
+  "wear_flags": ["take", "hold"],
+  "value": [10, "pass door", "faerie fire", "", ""],
+  "level": 12,
+  "weight": 10,
+  "cost": 920
+ },
+ {
+  "vnum": 2016,
+  "name": "templar templars sword wooden",
+  "short_descr": "a templar's sword",
+  "description": "A sword made of wood has been left here.",
+  "material": "oldstyle",
+  "item_type": "weapon",
+  "extra_flags": ["bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 6, 3, 0],
+  "level": 10,
+  "weight": 60,
+  "cost": 830,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ }
 ]

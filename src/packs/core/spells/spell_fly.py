@@ -1,7 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, merc
+from rom24.flags import AffectFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -17,19 +22,19 @@ from rom24 import merc
     msg_off="You slowly float to the ground.",
     msg_obj="",
 )
-def spell_fly(ctx):
+def spell_fly(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_fly: let the target fly for level + 3 ticks."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if victim.is_affected(merc.AFF_FLYING):
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    if victim.is_affected(AffectFlag.FLYING):
         if victim == ch:
             ch.send("You are already airborne.\n")
         else:
-            handler_game.act(
-                "$N doesn't need your help to fly.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N doesn't need your help to fly.", ch, None, victim, merc.TO_CHAR)
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
@@ -38,8 +43,8 @@ def spell_fly(ctx):
     af.duration = level + 3
     af.location = 0
     af.modifier = 0
-    af.bitvector = merc.AFF_FLYING
-    victim.affect_add(af)
+    af.bitvector = AffectFlag.FLYING
+    ctx.put_affect(victim, af)
     victim.send("Your feet rise off the ground.\n")
     handler_game.act("$n's feet rise off the ground.", victim, None, None, merc.TO_ROOM)
     return

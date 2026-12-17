@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Skills",
+ "credits": "{ IMM } Immorta Odd Immortal Stuff",
+ "file_name": "skills.are",
+ "index": 29,
+ "min_vnum": 2900,
+ "max_vnum": 2999
+}

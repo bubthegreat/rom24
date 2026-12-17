@@ -1,7 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -17,12 +21,12 @@ from rom24 import merc
     msg_off="!Know Alignment!",
     msg_obj="",
 )
-def spell_know_alignment(ctx):
-    sn = ctx.sn
-    level = ctx.level
+def spell_know_alignment(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_know_alignment: tell the caster how good or evil the target is, in words."""
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     ap = victim.alignment
 
     if ap > 700:
@@ -38,7 +42,7 @@ def spell_know_alignment(ctx):
     elif ap > -700:
         msg = "$N is a black-hearted murderer."
     else:
-        msg = "$N is the embodiment of pure evil! ."
+        msg = "$N is the embodiment of pure evil!."
 
     handler_game.act(msg, ch, None, victim, merc.TO_CHAR)
     return

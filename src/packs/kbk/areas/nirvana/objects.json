@@ -1,0 +1,54 @@
+[
+ {
+  "vnum": 9000,
+  "name": "sword long the",
+  "short_descr": "THE long sword",
+  "description": "THE long sword of Primus is here.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "anti_good", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 6, 3, 48],
+  "level": 39,
+  "weight": 27,
+  "cost": 8800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 39
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 39
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword long the",
+    "description": "This is an extremely long and heavy sword, with many magical runes inscribed\non it.  It glows with the power of Primus, Lord of the Plane of Nirvana.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 9001,
+  "name": "moonstone moon stone white",
+  "short_descr": "a luminescent moonstone",
+  "description": "A softly glowing white stone rests on the floor.",
+  "material": "gem",
+  "item_type": "warp_stone",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [24, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 500,
+  "extra_descr": [
+   {
+    "keyword": "moonstone moon stone white",
+    "description": "Looking into the smooth surface of this moonstone, you feel strangely at \npeace and balance with the world around you.\n"
+   }
+  ]
+ }
+]

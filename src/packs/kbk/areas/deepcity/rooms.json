@@ -1,0 +1,907 @@
+[
+ {
+  "vnum": 29900,
+  "name": "Crudely cut tunnel",
+  "description": "This tunnel has been hacked haphazardly into the solid rock which glints\nwith some unknown ore in the sparse light.  The sounds of the forest have\nall but faded away, leaving only an oppressing silence.  From further down\nthe darkened passage to the west, the faint sounds of dripping water ring\nsteadily.  Upon the rubble strewn ground, it seems the builder of this\ntunnel has left his broken tools here, which now rust away slowly.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie"],
+  "exits": {
+   "east": {
+    "to": 5270,
+    "key": 0
+   },
+   "west": {
+    "to": 29901,
+    "description": "The darkness of the tunnel continues west.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "tools",
+    "description": "Welcome to Charnag Che'el, the deep city of the dark-elves. Beware of what roams and\nfills these underground tunnels, for they might be your undoing. Hope you have fun and\nthanks to Tracerah for the help on this area. Now go on, git! --Ormthrak--\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29901,
+  "name": "A damp intersection",
+  "description": "The darkness of the tunnel engulfs this room, making lightsources strain\nto penetrate it's veil.  The air is cool and carries a damp mist that drips\nfrom the crude rock entrance to another tunnel to the north.  The rest of\nthe passage has been more carefully cut and seems to become even more well\nconstructed the further you press on to the west.  \n",
+  "sector_type": 0,
+  "room_flags": ["nowhere", "no_newbie"],
+  "exits": {
+   "north": {
+    "to": 29902,
+    "description": "A damp breeze drifts in from the north.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 29900,
+    "description": "Faint light can be seen from the beginning of the tunnel.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29906,
+    "description": "From the darkness, a massive adamantite gate rises to the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29902,
+  "name": "A damp passage",
+  "description": "Water drips and trails down the jagged rock walls to form small puddles\nupon the soggy ground.  Various moss and fungus have taken hold in the\ndarkest recesses of this passage some of which emit a soft glow.  The air is\nfull of moisture and it seems to instantly coat anything it comes in contact\nwith.  A faint splashing resonates from the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie"],
+  "exits": {
+   "north": {
+    "to": 29903,
+    "description": "The air grows even heavier with moisture to the north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29901,
+    "description": "The main tunnel is towards the south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29903,
+  "name": "Underground lake",
+  "description": "The dark surface of an underground lake sprawls out before you, a tiny\nrivulet of water pouring into it from some unseen opening above.  The\nsplashing of the water is almost deafening compared to the utter silence of\nthe rest of the tunnels.  Water weeds grow along the shores nearly bent over\nfrom the constant breeze the tiny waterfall produces.  Deep within the lake,\nyou believe you see a large shadow lumbering about.  Then again it could\njust be the darkness playing tricks on your eyes.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie"],
+  "exits": {
+   "south": {
+    "to": 29902,
+    "description": "You can retreat back into the tunnels to the south.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 29904,
+    "description": "A large shadow can barely be made out within the depths of the lake.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "water",
+    "description": "These weeds hang limp from the moisture they have collected from the air. Growing in thick\npatches, you could easily grab a handful and nobody would notice.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29904,
+  "name": "Beneath the surface",
+  "description": "The cold and dark waters of the lake continue on all around with shadowy\nshapes darting just out of sight.  Flickering specks of light float lazily\nwithin the utter darkness of the water, making this place seem more like a\nnight sky than a lake.  Barely visible to the north, the dark outline of a\nrecessed cavern's entrance can be made out.  \n",
+  "sector_type": 12,
+  "room_flags": ["indoors", "nowhere", "no_newbie"],
+  "exits": {
+   "north": {
+    "to": 29905,
+    "description": "The faint outline of an underwater cavern looms northward.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 29903,
+    "description": "You can swim back to the surface of the lake.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29905,
+  "name": "An underwater cavern",
+  "description": "The cavern opens up all around you, filled to the jagged ceiling with the\nsame murky waters that swirl about the lake.  Bubbles surge from the shadow\nthat dwells in the corner of this cavern, and the lumbering hulk of a beast\nthat now charges ahead to protect it's refuge from the surface world would\nmake even the brave falter.  \n",
+  "sector_type": 12,
+  "room_flags": ["indoors", "nowhere", "no_newbie"],
+  "exits": {
+   "south": {
+    "to": 29904,
+    "description": "The cold waters of the lake await you outside the cavern.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29906,
+  "name": "The gates of Charnag Che'el",
+  "description": "A massive gate of adamantite sprawls across the path depicting a giant\nspider with it's legs outspread.  While the gate is imposing it seems easily\nknocked down with a proper amount of force, until the faint violet glow\nabout it shimmers across each leg.  Strong magic buzzes in the air, and\nunseen runes flicker into existence across the crossbeam.  What could lie\nbeyond this gate only the wildest dreams could imagine, but as well guarded\nas it is, it must be something of worth.  \n",
+  "sector_type": 0,
+  "room_flags": ["nowhere", "no_newbie"],
+  "exits": {
+   "east": {
+    "to": 29901,
+    "description": "The tunnels lead away from the city.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29907,
+    "description": "The darkened path of the city is toward the west.\n",
+    "key": 29901,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 29907,
+  "name": "Atop the stone stairs",
+  "description": "A spartan room of finely cut stone walls serves as a guards room inside\nthe massive gate to the east.  It is here the defenders can size up a\nraiding party and pick them apart with mutiple crossbows that hang upon\nhooks on the north wall.  The floor creaks and groans as the wooden trapdoor\ngives under the weight of ages of booted feet marching across it.  Given\nthis rooms intent on keeping invaders out, only the most cautious hand\nshould open the trapdoor.  \n",
+  "sector_type": 0,
+  "room_flags": ["nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29906,
+    "description": "The massive gates of the city rise to the east.\n",
+    "key": 29901,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "down": {
+    "to": 29908,
+    "description": "Through the trapdoor, lies the deeper sections of the city.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "trapdoor",
+    "description": "A battered trapdoor of ancient oak creaks upon the ground, hiding untold secrets below,\nor just perhaps hiding something. A few runes are carved into the hinges, though they\nare quite weathered. The only way to find out if it is safe or not is to pry it open.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29908,
+  "name": "Along the stairs",
+  "description": "The light from above does little to penetrate the utter darkness that\nshrouds this portion of the stairs.  The next step could be hurtling into a\npit, or it could be the satisfaction of hearing a boot on a step.  The pitch\nblack plays tricks here, at times towards the bottom strange purple shapes\ndart back and forth, of course it could just be nothing at all.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "up": {
+    "to": 29907,
+    "description": "A tiny bit of light filters in from the trapdoor above.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 29909,
+    "description": "Flickering lights and the ringing of steel erupts from below.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29909,
+  "name": "Between the Magtheres",
+  "description": "The darkness lifts briefly as towards the north and south doorways pour\nlight outward from them into this hall.  The distant murmur of strange\nvoices can be heard from either door though from the south the clash of\nblades rings clearly upon the stone walls.  The glow from the northern door\nshimmers into a multitude of colors, and upon the doorframe tiny glyphs\nglimmer into existence and fade in a slow rhythm.  The dark stairs loom\nupward.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29910,
+    "description": "A multitude of lights shimmer from beyond the door.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29924,
+    "description": "The sounds of battle echoes from the south.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29939,
+    "description": "A tunnel branches off from this intersection.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 29908,
+    "description": "The stairs wind towards a tiny pinpoint of light.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 29934,
+    "description": "A simple trapdoor with an engraving of a spider rests in the floor.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29910,
+  "name": "Within the Magthere d' Faer",
+  "description": "A slow steady hum resonates off the walls that shower this narrow\nentrance with a swirling array of multicolored lights.  Along the chiseled\ndoorframe numerous glyphs slowly flicker and fade in time with the walls. \nThe haphazard design of the outside tunnels are lost here and there doesn't\nseem to be one speck of filth or dirt marring the ground.  The same lights\nflicker towards the north and an unseen electricity can be felt in the air. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29911,
+    "description": "A mind boggling spectacle of lights shimmer from the walls north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29909,
+    "description": "You can escape the bizarre lights to the south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29911,
+  "name": "A shimmering hallway of lights",
+  "description": "An unexplainable energy courses through the air and even the slightest\nnoise seems to echo into eternity within this strange hallway.  The strange\nwalls of light seem to make the narrow hallway much bigger than it seems,\nand the faint outlines of creatures can be caught for a blink of an eye\nwithin the fantastic lights.  The strange lights seem to shun the hallway\ntowards the west and strange guttural voices drift in from that direction.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29916,
+    "description": "The breeze grows stronger to the north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29910,
+    "description": "The entrance lies to the south.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29912,
+    "description": "A darker hallway looms in this direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29912,
+  "name": "A darkened hallway",
+  "description": "The shimmering lights from the hallway to the east seem to fade away at\nthe edges of this corridor.  The same darkness of the outside tunnels have\nonce again taken hold and an eerie chill sweeps through bringing on it deep\nwhispers of a strange tongue.  A door of solid onyx towers towards the\nnorth, smooth to the touch and etched with bizarre symbols that even the\nmost accomplished scholar would have trouble deciphering.  An even darker\nportion of this corridor stretches west, while the lights rest back to the\neast.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29913,
+    "description": "Deep muffled voices resonate from behind a solid onyx door.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 29911,
+    "description": "The beguiling lights of the hallway lay east.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29914,
+    "description": "The darkened corridor continues.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29913,
+  "name": "The Zenphe d' Oloth",
+  "description": "This chamber is surrounded by slowly burning torches held in place by\nonyx sconces along the top of all four walls.  The uneasy light brings into\nview a terrible scene of blood and violence.  The floor is stained crimson\nand is rather sticky while along the east wall shelves hold grim trophies\nfrom former masters who taught their dark art here.  Battered shields\nbearing templar crosses and the skeletal remains of many a foe line them,\nand they are all a tool to teach the new drow in the ways of the dark\ntemplar.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 29912,
+    "description": "The onyx door to your south is your only means of escape.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "trophies",
+    "description": "The severed heads of many a foe line the shelves as well as various shining armors. In\nthe grasp of a battered mithril gauntlets is a dark, round shape that seems interesting.\n"
+   },
+   {
+    "keyword": "gauntlets",
+    "description": "The gauntlets have seen better days, but the black, round shape they hold within them\nseems to be the real treasure here. Now just to pry it from the gauntlets grip..\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29914,
+  "name": "End of the darkened hallway",
+  "description": "The corridor comes to an end here as the shadows seem to grow darker and\nthe voices floating along the breeze become more intensified and harmonic\nfrom behind the solid door of pale bone to the north.  The door bears no\nmarkings of any kind, though what kind of beast could have bones big enough\nto fashion into this grand portal is beyond your grasp.  The dark of the\ncorridor stretches back east, while the chanting from behind the door is\nnorth.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29915,
+    "description": "The towering door of pale bone stands before you.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 29912,
+    "description": "The dark corridor stretches east.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29915,
+  "name": "The Zenphe d' Illingen",
+  "description": "The reek of rotting flesh and embalming fluid runs rampant throughout\nthis chamber while the chains holding half animated corpses from the ceiling\ndoes nothing to lighten the mood.  A simple wooden table stands in the\nmiddle of this chamber, littered with remains and entrails of recently\ndeceased as a gaunt figure runs a skeletal looking hand over them while\nreciting cryptic phrases.  Various fluids boil and bubble in flasks and\nvials upon a mantle that hangs above a long forgotten hearth.  The lack of a\nfire within adds to the emptiness of the room as the bone door swings in the\nbreeze to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 29914,
+    "description": "You may retreat through the bone door into the dark corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29916,
+  "name": "Along the strangely lit hall",
+  "description": "The same lights flow within this portion of the hall along the seamless\nwall of magical enchantments.  The temperature fluctuates here between\nscorching heat and a bone chilling cold for some reason.  Perhaps a sign of\nstrong magic, or it could just be a bizarre trait of being so far below the\nsurface.  The twisting lights stretch onward towards the north illuminating\nthe far hall in an eerie cascade of colors and shadows.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29917,
+    "description": "The chill breeze picks up and then reduces into a stale heat north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29911,
+    "description": "The flickering lights of the hall play along the walls south.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29917,
+  "name": "A weathered stretch of hallway",
+  "description": "The once smooth walls of the hallway show visible signs of abuse here, in\nplaces giant scorch marks are to be seen, while in other places puddles of\nwater gather in cracks in the stone floor.  Along the eastern wall a\ndoorframe has been chiseled and from the top icicles drip steadily upon the\nground.  Towards the east the chill wind picks up while to the north the\nonce strange lights seem a welcome sight from this odd scene.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29919,
+    "description": "The same strange lights continue to the north.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 29918,
+    "description": "Through the frost covered doorway, the chill wind picks up.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29916,
+    "description": "A strange coldness and heat resonate from the southern hall at the same time.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29918,
+  "name": "The Zenphe d' Raxollen",
+  "description": "Upon entering this chamber, the temperature drops rapidly only to warm up\nagain just as quickly.  The strange room gets only more bizarre from the\nicicles that hang from the ceiling drip into a circle of fire upon the\nground.  The far eastern wall is nothing more than wet mud, with several\nhalf-formed hands reaching from it.  In the middle of this chaos stands a\nslender robed figure illuminated by a crackling and sizzling aura about him.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "west": {
+    "to": 29917,
+    "description": "The hallways lights beckon from the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29919,
+  "name": "Hallway of twisting colors",
+  "description": "Another stretch of the same strange material illuminates the halls in the\nnow comforting lights that seep from the walls.  A strange scent begins to\nfloat in from the hall that stretches towards the north, while an unseen\nenergy buzzes from the western doorway.  Certainly the most noise heard so\nfar along these halls ring out from here, from the low buzz to the slow\nhowls and screams that occasionally follow that strange smell drifting in\nthe air.  The strange energy awaits you to the west, while the howls echo\nfrom the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29921,
+    "description": "There seems to be a bend in the hall further ahead.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29917,
+    "description": "A strange stretch of hallway fluctuates in temperature south.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29920,
+    "description": "A steady buzz issues out from the west doorway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29920,
+  "name": "The Zenphe d' Flasmix",
+  "description": "The steady buzz grows in power and volume within this stark and pale\ncolored room.  The flickering lights of the hallways have ceased here and\nthere is nothing as far as furniture or creature comforts within.  Written\nwith some strange black ink is an oversized glyph painted upon the exact\ncenter of the smooth floor.  Standing in the middle of this lone adornment\nis a stout figure with its eyes closed and its hands outstretched palms up. \nApparently in some sort of deep meditation and point of origin of all the\nstrange buzzing perhaps it would be wise to leave him be.  The lights of the\nhallway glimmer eastward.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "mana_rate": 115,
+  "exits": {
+   "east": {
+    "to": 29919,
+    "description": "The fantastic lights flicker and fade to the east.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29921,
+  "name": "A smooth bend in the hall",
+  "description": "The lights of the hallway have grown in intensity here, and pulse rapidly\nin a myriad of colors.  The quick moving lights play havoc on any who dwell\nhere too long, as they seem to be almost hypnotizing.  The same random\nscreams and moans grow more frequent and more bloody nearer the eastern hall\nyou become.  Gazing in that direction does little, as the flickering lights\nmask anything beyond this length of hallway.  Escape from the pulsing lights\ncan be made to the south, or toward the cries of agony echoing in from the\neast.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29922,
+    "description": "The mournful wailing echoes in from the east.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29919,
+    "description": "The lights return to their usual pace southward.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29922,
+  "name": "The Zenphe d'lil Jabbuk",
+  "description": "A circlular room widens out from the western hall, revealing in the dim\nflicker of candlelight strange tortures being performed upon several beings\nhanging from chains on the northern most point of the room.  A quick moving\nblack mist flutters back and forth between the subjects and a stone slab in\nthe middle of the room.  The slab is packed with vials and beakers and a\nheavy smoke billows out from a shallow basin filled with what seems to be\nhair and other unrecognizable pieces of the poor souls on the wall.  The\nthick smoke coats the room and the sickening smell could make even the most\ndisgusting troll retch in pain.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29923,
+    "description": "Candlelight flickers from beyond the doorway to the east.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29921,
+    "description": "The wild lights pulse violently to the west.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "slab",
+    "description": "A sturdy stone slab is covered with a multitude of vials and beakers, all of which contain\nsome sort of fizzing or bubbling liquid. It seems this table holds experimental potions\nthat are tested on the poor fools that dangle from the wall moaning pitifully.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29923,
+  "name": "The Zenphe d' Obsul'en",
+  "description": "This room, similar to the one to the west seems to be much larger, but at\nthe same time a sense of confinement radiates.  Around the circular room are\nsconces barely casting any light at all.  What can be made out, are three\nebon swirling portals at the northern, southern and eastern most parts of\nthe circle.  Gazing within them shows nothing but a stark darkness, but it\nis though other eyes peer back at you from within them.  Perhaps one might\nbe able to enter them, but where one would end up is nothing more than a\nguess.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "west": {
+    "to": 29922,
+    "description": "Screams ring out from the westward chamber.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "north",
+    "description": "A pulsing vortex lines the wall within it's ebon frame.\n"
+   },
+   {
+    "keyword": "east",
+    "description": "A rather large painting of a cavern decorates the eastern wall.\n"
+   },
+   {
+    "keyword": "painting",
+    "description": "Painted directly onto the smooth walls, this scene is a darkened cavern in deep blues\nand mutiple shades of purple. It is big enough that one could simple walk through it\nif it was more than a painting.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29924,
+  "name": "Within the Magthere d' Thalack",
+  "description": "An arched stone entrance leads into what seems to be another dimly lit\ntunnel, though the sounds of battle and the ring of blades is evident\nechoing from within.  On each side of the hallway hanging from the smooth\nwalls are bucklers that lead off down the hallway.  Perhaps for decoration,\nor perhaps the trophies of former battles one can never be to sure.  The\ndimly lit hallway stretches on to the south, towards the grunts and cries of\nbattle, while back through the archway to the north are the tiny dark\nstairs.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29909,
+    "description": "The stairs can barely be made out to the north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29925,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29925,
+  "name": "Natural stone hallway",
+  "description": "Much different from the fine entrance, this hall seems to have been\nformed naturally in the brown colored rock that makes up this section of the\ncaverns.  Untouched by mortal hands the walls are rough and narrow, perhaps\nmade by an ancient underground river that once cut through here.  Judging\nfrom the faint light, the tunnel seems to bend to the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29924,
+    "description": "The entrance to the magthere is north.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 29926,
+    "description": "The stone halls continue on.@\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29926,
+  "name": "A crude intersection",
+  "description": "The jagged path of stone continues drawing ever more close and narrow,\nthough a simple entrance seems to have been chipped into the rock to the\neast.  The same brown stone makes up this section of the path and other than\nthe crude crafting of the door east, it remains as it was when it was first\nformed by running water, miles below the surface world.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29927,
+    "description": "A roughly cut chamber has been chiseled out of the rock to the east.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29928,
+    "description": "The natural stone walkway continues into darkness.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29925,
+    "description": "The natural stone walkway continues west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29927,
+  "name": "A crudely-cut chamber",
+  "description": "This small chamber has been haphazardly hacked into the hard brown stone\nthat makes up most of this section of the caverns.  Almost nothing more than\na crude cave, jagged rocks jut from the walls and the ceiling resembles a\nsinister row of sharpened teeth above.  A presence can be felt within the\ndarkness of this chamber, but from where in the shadows it comes from, if\nthere is anything within at all is almost impossible to judge.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "west": {
+    "to": 29926,
+    "description": "The natural stone tunnels await westward.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29928,
+  "name": "A meeting of tunnels",
+  "description": "The floors of this cavern are heavily worn from the footfalls of many,\nmany booted feet marching through here.  Tunnels branch off from the center,\nand this seems to be a main intersection judging from the signs of heavy\ntraffic.  The entrances to the tunnel offshoots await to the west, east and\nfurther towards the south into the usual encompassing darkness.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29926,
+    "description": "The tunnel weaves it's way north.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 29930,
+    "description": "A murmur of noise and the distinct sound of voices comes from the east.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29932,
+    "description": "A dark branch leads off in this direction.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29929,
+    "description": "The western way seems darker than the rest.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29929,
+  "name": "A silent chamber",
+  "description": "The darkness of this chamber seems to absorb every sound that attempts to\nbreak the eerie silence.  The bewildering silence and pitch black alone is\nenough to drive the bravest adventurer insane, but the feeling that someone\nis closing in from the shadows does little to improve the situation within\nthis creepy chamber.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29928,
+    "description": "The natural stone tunnel is towards the east.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29930,
+  "name": "Meeting chamber",
+  "description": "A crude slab of rock stretches down the middle of this cavernous chamber,\nserving as a makeshift table.  Upon the table rest tattered maps and other\ncryptic documents, serving as a crucial part of the drows planning in\nupcoming sieges to the topside world.  Hunched down over this table is a\nrather tall drow focusing intently upon the battle plans.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29931,
+    "description": "A circular room seems busy with activity.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 29928,
+    "description": "The tunnels rest westward.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29931,
+  "name": "Room of Invasion",
+  "description": "Multiple tunnels branch off into darkness from this circular room.  If\none was able to look down upon this place, the round chamber and it's\ntunnels might resemble a spider and it's legs.  A small party of drow\nprepare themselves as they look into the tunnels ready to lay siege to\nwhatever unlucky destination rests at the end of the tunnel.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 26128,
+    "description": "Muddy path through the waterlogged timber.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 8112,
+    "key": 0
+   },
+   "south": {
+    "to": 5281,
+    "description": "By the beautiful waterfall\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29930,
+    "description": "The meeting room is west of here.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 9310,
+    "description": "The throne room of the Nebula king.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 3044,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29932,
+  "name": "Bend in the tunnel",
+  "description": "The natural stone of this underground network bends to a gaping entrance\nto what seems to be a cave.  Faint light can be seen through the entrance,\nbut there is no sounds coming from within.  Even this faint light seems a\nwelcome relief to the miles of darkness and uneasiness of the rest of the\ntunnels.  The cave entrance can be entered to the west while the rest of the\ntunnels and caverns are bathed in darkness toward the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29928,
+    "description": "The tunnel stretches onward.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29933,
+    "description": "Dim light pours in from the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29933,
+  "name": "A dimly-lit chamber",
+  "description": "Compared to the rest of the caverns, this is the lap of luxury, even if\nit is miles below the surface.  The floors are covered with ancient rugs and\nall around the room hang banners of royal houses of the topside, most likely\ntrophies taken in successful raids.  A few battered dummies, painted to\nresemble high elves hang in the western corner of the cavern, and in the\nexact center is seated upon a posh throne is a sneering drow that radiates\nconfidence and power.  Noticing an intrusion into his sanctuary, he readies\nhis blades and strikes out, a strange purple glow escaping his flaring eyes.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29932,
+    "description": "Escape can be had to the east into the tunnels.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29934,
+  "name": "A narrow corridor",
+  "description": "This corridor does not allow for much movement at all, obviously built\nfor a smaller stature of beings, or beasts.  There is absolutely no light\nhere, only the small shafts of pale light that beam in from above and\nthrough the trapdoor.  Even though pitch black, the corridor is easily\nnavigated by simply tracing a finger down the smooth walls as one proceeds\nforward.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 29935,
+    "description": "Following the darkened walls, the hallway leads south.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 29909,
+    "description": "The trapdoor rests above you, well within reach.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 29935,
+  "name": "Along the narrow corridor",
+  "description": "The narrow corridor grows even tighter as the weight of armors and packs\nhinder any who struggle down this cramped path.  A dim speck of light shines\nfrom what seems an eternity away to the south.  The utter darkness still\nsurrounds this tiny space and wisps of webbing brush against any exposed\nflesh.  Pushing towards the south it seems the tangling mess of silk grows\nheavier, while to the north the tunnel presses on to the open intersection. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29934,
+    "description": "The beginning of the darkened tunnel awaits you to the north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29936,
+    "description": "The tunnel presses on to the south into darkness.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29936,
+  "name": "Along the narrow corridor",
+  "description": "The darkness continues to shroud this tunnel branch, as your eyes\nstruggle to adjust to it, the slightest sounds seem to be intensified.  The\nsounds of deep voices in unison richochet off the stone walls.  Faint\nstrands of sticky, silken webbing begin to criss-cross the southern most\nexpanse of the tunnel, and seem to become thicker in that particular\ndirection.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29935,
+    "description": "More of the darkened tunnel is to the north.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 29937,
+    "description": "Thick strands of silk begin to coat the southern passage.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29937,
+  "name": "Bend in the corridor",
+  "description": "The corridor comes to an abrupt turn towards the west, which seems to be\nthe source of all the chanting and moans heard throught the hall.  Silvery\nstrands of webbing hang down from the ceiling brushing against any exposed\nflesh.  An eerie feeling that many sets of unseen eyes peer down from above\nsends a shiver down your spine as you continue.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29936,
+    "description": "The corridor stretches to the north.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29938,
+    "description": "Low moaning and chanting resonates from the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29938,
+  "name": "Chapel of Spiders",
+  "description": "Carved from the stone itself, the ceiling rises high into the darkness\nvanishing from sight.  The craftsmanship of this place is beyond perfection\nand it would take an army of slaves an eternity to match it anywhere else. \nRaised in the exact center of this chamber sits a throbbing altar that is\nsurrounded by a throng of dark skinned zealots.  Leading the chants, is an\nimposing figure garbed in a silvery robe and as his voice rises the violet\nglow from within the altar grows in intensity, bathing the chamber in color.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "mana_rate": 120,
+  "exits": {
+   "east": {
+    "to": 29937,
+    "description": "The corridor is toward the east.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29939,
+  "name": "A rounded passage",
+  "description": "This passage widens out and resembles a great sewer pipe below a city. \nThe perfection of it's cylindrical shape is a feat of stonework, and how it\nwas made is impossible to fathom.  The smooth stone floor looks as though\nnot one foot has ever stepped on it, and the lack of debris or the slightest\nhint of dirt this far below the surface is quite strange.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29909,
+    "description": "The intersection of corridors is east.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29940,
+    "description": "This passage continues to the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29940,
+  "name": "Middle of the rounded passage",
+  "description": "The passage stretches on in all it's supreme craftmanship here, though\ntowards the north is a side tunnel that appears a bit more shoddy and in ill\nrepair than the rest of this passage.  A cool breeze blows in from the\nnorthern branch, filling this passage with a chill wind.  The passage\nstretches on to the west, or back to the east with the side branch of a\ntunnel, the source of the bitter winds, lays directly to the north of here. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 29942,
+    "description": "A side tunnel branches off to the north, but the flooring looks weak in that direction.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 29939,
+    "description": "The rounded passage stretches on to the east.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 29941,
+    "description": "It appears the passage continues on to the west.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 29941,
+  "name": "End of the rounded passage",
+  "description": "The tube-like tunnel continues and if possible it appears to be even more\nwell-maintained and spotless.  About waist high along the northern side of\nthe passage has been written a line of strange text that glimmers with dim\npurple glow.  Towards the west the faint sounds of something, or someone\nfilter in, though it is too dark too see much in that direction.  The rest\nof this passage heads back the way you came towards the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "nowhere", "no_newbie", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 29940,
+    "description": "The middle of this passage and a little intersection is due east.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 29943,
+    "description": "Looking upward you notice a strange difference in the texture of the ceiling.\n",
+    "key": 0,
+    "flags": ["isdoor", "nonobvious"]
+   }
+  }
+ },
+ {
+  "vnum": 29942,
+  "name": "Bottom of a deep hole",
+  "description": "As you take a step into this dark chamber, your foot fails to find\nanything but the wide open air.  Bouncing off crags and the walls of this\ndeep shaft, you seem to fall forever.  Finally coming to a bonecrushing stop\nat the bottom of this forgotten chasm.  As your wounds begin to take their\ntoll, it seems your only company will be the broken bones of some other\nunlucky fool that took a wrong step and perished in this void.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_mob", "indoors", "no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"]
+ },
+ {
+  "vnum": 29943,
+  "name": "A make-shift tunnel",
+  "description": "It seems this tunnel has been quickly made, and the forces of light have\nmade it, as a siege party awaits their chance to strike at the city below. \nThe tunnel is crude and was made in haste it seems, but for the powerful\nchampions of the light that ready their blades it seems to be just the thing\nto score a victory over these vile drow below.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate"],
+  "exits": {
+   "down": {
+    "to": 29941,
+    "description": "Through a false door, the corridors lie below.\n",
+    "key": 0,
+    "flags": ["isdoor", "nonobvious"]
+   }
+  }
+ }
+]

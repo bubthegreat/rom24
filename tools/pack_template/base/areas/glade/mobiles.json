@@ -1,0 +1,25 @@
+[
+    {
+        "vnum": 60000,
+        "name": "sprite glade",
+        "short_descr": "a glade sprite",
+        "long_descr": "A glade sprite hovers here, humming to itself.\n",
+        "description": "The sprite is no bigger than your hand. Its wings hum like a bee's.\n",
+        "race": "sprite",
+        "sex": 2,
+        "level": 3,
+        "alignment": 500,
+        "act": ["npc", "sentinel"],
+        "form": ["edible", "sentient", "biped", "mammal"],
+        "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye", "wings"],
+        "hit_dice": [2, 8, 20],
+        "mana_dice": [1, 10, 100],
+        "dam_dice": [1, 4, 1],
+        "dam_type": 0,
+        "armor": [6, 6, 6, 8],
+        "start_pos": 8,
+        "default_pos": 8,
+        "wealth": 20,
+        "size": 1
+    }
+]

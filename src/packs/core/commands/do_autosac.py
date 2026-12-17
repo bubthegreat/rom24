@@ -1,22 +1,24 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, merc
+from rom24.flags import PlrFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
 
-
-def do_autosac(ctx):
+def do_autosac(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_autosac: toggle sacrificing the corpse of each kill for you. Players only."""
     ch = ctx.ch
-    argument = ctx.arg
     if ch.is_npc():
         return
-    if ch.act.is_set(merc.PLR_AUTOSAC):
+    if ch.act & PlrFlag.AUTOSAC:
         ch.send("Autosacrificing removed.\n")
-        ch.act.rem_bit(merc.PLR_AUTOSAC)
+        ch.act &= ~PlrFlag.AUTOSAC
     else:
         ch.send("Automatic corpse sacrificing set.\n")
-        ch.act.set_bit(merc.PLR_AUTOSAC)
+        ch.act |= PlrFlag.AUTOSAC
+
 
 api.register("autosac", do_autosac, pos=merc.POS_DEAD, level=0, log=merc.LOG_NORMAL, show=1)

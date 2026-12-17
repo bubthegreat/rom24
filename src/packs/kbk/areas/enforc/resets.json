@@ -1,0 +1,67 @@
+[
+ {
+  "command": "M",
+  "arg1": 4523,
+  "arg2": 1,
+  "arg3": 4521,
+  "arg4": 1
+ },
+ {
+  "command": "M",
+  "arg1": 4525,
+  "arg2": 1,
+  "arg3": 4522,
+  "arg4": 1
+ },
+ {
+  "command": "G",
+  "arg1": 4525,
+  "arg2": -1,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 4528,
+  "arg2": -1,
+  "arg3": 0
+ },
+ {
+  "command": "G",
+  "arg1": 4527,
+  "arg2": -1,
+  "arg3": 0
+ },
+ {
+  "command": "M",
+  "arg1": 4521,
+  "arg2": 1,
+  "arg3": 4523,
+  "arg4": 1
+ },
+ {
+  "command": "E",
+  "arg1": 4524,
+  "arg2": -1,
+  "arg3": 16
+ },
+ {
+  "command": "E",
+  "arg1": 4524,
+  "arg2": -1,
+  "arg3": 18,
+  "slot": "dual_wield"
+ },
+ {
+  "command": "O",
+  "arg1": 4522,
+  "arg2": 0,
+  "arg3": 4523
+ },
+ {
+  "command": "M",
+  "arg1": 4522,
+  "arg2": 1,
+  "arg3": 4524,
+  "arg4": 1
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Dwarven Kingdom",
+ "credits": "{10 25} Anon    Dwarven Kingdom",
+ "file_name": "dwarven.are",
+ "index": 10,
+ "min_vnum": 6500,
+ "max_vnum": 6599
+}

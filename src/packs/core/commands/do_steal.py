@@ -1,19 +1,21 @@
-import random
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_game, hooks, merc, state_checks
+from rom24.flags import AffectFlag, ExtraFlag, PlrFlag, WizFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import const
 
-
-def do_steal(ctx):
+def do_steal(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_steal: steal coins or an item from a character in the room.
+    Costs lag. The roll gets easier against a sleeping victim. A player outside a clan always fails.
+    A failure shouts about the thief and may start a fight."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -33,12 +35,10 @@ def do_steal(ctx):
         return
 
     if victim.is_npc() and victim.position == merc.POS_FIGHTING:
-        ch.send(
-            "Kill stealing is not permitted.\nYou'd better not -- you might get hit.\n"
-        )
+        ch.send("Kill stealing is not permitted.\nYou'd better not -- you might get hit.\n")
         return
-    state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats)
-    percent = random.randint(1, 99)
+    state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats, "steal")
+    percent = game_utils.number_percent()
 
     if not state_checks.IS_AWAKE(victim):
         percent -= 10
@@ -48,25 +48,17 @@ def do_steal(ctx):
         percent += 50
 
     if (
-        (
-            (ch.level + 7 < victim.level or ch.level - 7 > victim.level)
-            and not victim.is_npc()
-            and not ch.is_npc()
-        )
-        or (not ch.is_npc() and percent > ch.get_skill("steal"))
+        ((ch.level + 7 < victim.level or ch.level - 7 > victim.level) and not victim.is_npc() and not ch.is_npc())
+        or (not ch.is_npc() and percent > hooks.skill_chance(ch, victim, "steal", ch.get_skill("steal")))
         or (not ch.is_npc() and not ch.is_clan())
     ):
         # Failure.
         ch.send("Oops.\n")
         ch.affect_strip("sneak")
-        ch.affected_by = ch.affected_by.rem_bit(merc.AFF_SNEAK)
-        handler_game.act(
-            "$n tried to steal from you.\n", ch, None, victim, merc.TO_VICT
-        )
-        handler_game.act(
-            "$n tried to steal from $N.\n", ch, None, victim, merc.TO_NOTVICT
-        )
-        outcome = random.randint(0, 3)
+        ch.affected_by &= ~AffectFlag.SNEAK
+        handler_game.act("$n tried to steal from you.\n", ch, None, victim, merc.TO_VICT)
+        handler_game.act("$n tried to steal from $N.\n", ch, None, victim, merc.TO_NOTVICT)
+        outcome = game_utils.number_range(0, 3)
         buf = ""
         if outcome == 0:
             buf = "%s is a lousy thief!" % ch.name
@@ -86,26 +78,26 @@ def do_steal(ctx):
         if not ch.is_npc():
             if victim.is_npc():
                 if ch.is_pc:
-                    ch.check_improve("steal", False, 2)
+                    cast("Pc", ch).check_improve("steal", False, 2)  # Pc: is_pc above (see Living.is_npc)
                 fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
             else:
                 handler_game.wiznet(
                     "$N tried to steal from %s." % victim.name,
                     ch,
                     None,
-                    merc.WIZ_FLAGS,
+                    WizFlag.FLAGS,
                     0,
                     0,
                 )
-                if not ch.act.is_set(merc.PLR_THIEF):
-                    ch.act.set_bit(merc.PLR_THIEF)
+                if not ch.act & PlrFlag.THIEF:
+                    ch.act |= PlrFlag.THIEF
                     ch.send("*** You are now a THIEF!! ***\n")
-                    ch.save()
+                    cast("Pc", ch).save()  # Pc: not is_npc() above (see Living.is_npc)
         return
     currency = ["coins", "coin", "gold", "silver"]
     if arg1 in currency:
-        gold = victim.gold * random.randint(1, ch.level) // merc.MAX_LEVEL
-        silver = victim.silver * random.randint(1, ch.level) // merc.MAX_LEVEL
+        gold = game_utils.c_div(victim.gold * game_utils.number_range(1, ch.level), merc.MAX_LEVEL)
+        silver = game_utils.c_div(victim.silver * game_utils.number_range(1, ch.level), merc.MAX_LEVEL)
         if gold <= 0 and silver <= 0:
             ch.send("You couldn't get any coins.\n")
             return
@@ -120,13 +112,13 @@ def do_steal(ctx):
         else:
             ch.send("Bingo!  You got %d silver and %d gold coins.\n" % (silver, gold))
         if ch.is_pc:
-            ch.check_improve("steal", True, 2)
+            cast("Pc", ch).check_improve("steal", True, 2)  # Pc: is_pc above (see Living.is_npc)
         return
     item = victim.get_item_carry(arg1, ch)
     if not item:
         ch.send("You can't find it.\n")
         return
-    if not ch.can_drop_item(item) or item.flags.shop_inventory or item.level > ch.level:
+    if not ch.can_drop_item(item) or item.extra_flags & ExtraFlag.INVENTORY or item.level > ch.level:
         ch.send("You can't pry it away.\n")
         return
     if ch.carry_number + item.get_number() > ch.can_carry_n():
@@ -135,11 +127,13 @@ def do_steal(ctx):
     if ch.carry_weight + item.get_weight() > ch.can_carry_w():
         ch.send("You can't carry that much weight.\n")
         return
-    item.get()
+    if hooks.refused(ch, "take", item):
+        return
+    victim.get(item)
     ch.put(item)
     handler_game.act("You pocket $p.", ch, item, None, merc.TO_CHAR)
     if ch.is_pc:
-        ch.check_improve("steal", True, 2)
+        cast("Pc", ch).check_improve("steal", True, 2)  # Pc: is_pc above (see Living.is_npc)
     ch.send("Got it!\n")
     return
 

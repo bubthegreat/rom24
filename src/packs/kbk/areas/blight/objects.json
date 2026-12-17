@@ -1,0 +1,821 @@
+[
+ {
+  "vnum": 15001,
+  "name": "sword huge curved blade",
+  "short_descr": "a massive scimitar of iron",
+  "description": "A very large curved blade lies here in a pool of blood.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 7, 3, 0],
+  "level": 35,
+  "weight": 16,
+  "cost": 350,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": -3,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 15002,
+  "name": "key blackened",
+  "short_descr": "a blood-stained key",
+  "description": "A key, darkened by dried blood, lies here.",
+  "material": "steel",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 43,
+  "weight": 10,
+  "cost": 430
+ },
+ {
+  "vnum": 15003,
+  "name": "key heavy iron",
+  "short_descr": "a heavy iron key",
+  "description": "A large iron key lies here.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 43,
+  "weight": 9,
+  "cost": 430
+ },
+ {
+  "vnum": 15004,
+  "name": "key smooth",
+  "short_descr": "an often used key",
+  "description": "A key, smoothed from being often used, lies here.",
+  "material": "steel",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 43,
+  "weight": 10,
+  "cost": 430
+ },
+ {
+  "vnum": 15005,
+  "name": "key blackened",
+  "short_descr": "a blood-stained key",
+  "description": "A key, darkened by dried blood, lies here.",
+  "material": "steel",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 43,
+  "weight": 10,
+  "cost": 430
+ },
+ {
+  "vnum": 15006,
+  "name": "key heavy iron",
+  "short_descr": "a heavy iron key",
+  "description": "A large iron key lies here.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 43,
+  "weight": 9,
+  "cost": 430
+ },
+ {
+  "vnum": 15007,
+  "name": "key smooth",
+  "short_descr": "an often used key",
+  "description": "A key, smoothed from being often used, lies here.",
+  "material": "steel",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 43,
+  "weight": 10,
+  "cost": 430
+ },
+ {
+  "vnum": 15008,
+  "name": "black sword blade",
+  "short_descr": "a black sword",
+  "description": "A black sword calls for you to put it to use.",
+  "material": "gem",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "evil", "magic", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 8, 3, 0],
+  "level": 40,
+  "weight": 10,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 15009,
+  "name": "cloak unmoving black",
+  "short_descr": "an unmoving black cloak",
+  "description": "A pile of black cloth lies on the ground, untouched by the wind.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "about"],
+  "value": [22, 39, 24, 26, 0],
+  "level": 40,
+  "weight": 14,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 15010,
+  "name": "overlapping black plates snake",
+  "short_descr": "snake-like overlapping black plates",
+  "description": "Several black plates lie on the ground.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["lock", "evil", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [54, 36, 54, 33, 0],
+  "level": 40,
+  "weight": 34,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 15011,
+  "name": "sword fine",
+  "short_descr": "a finely crafted sword",
+  "description": "A well-honed blade of mithril",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 9, 1, 8],
+  "level": 40,
+  "weight": 16,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 15012,
+  "name": "cloak shift shifting colors",
+  "short_descr": "a cloak of shifting colors",
+  "description": "A pile of cloth blends into it surroundings here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "about"],
+  "value": [29, 32, 29, 45, 0],
+  "level": 40,
+  "weight": 14,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 15013,
+  "name": "key platinum",
+  "short_descr": "a shiny platinum key",
+  "description": "A shiny platinum key lies on the ground here.",
+  "material": "metal",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 45,
+  "weight": 9,
+  "cost": 450
+ },
+ {
+  "vnum": 15014,
+  "name": "key golden",
+  "short_descr": "a shiny golden key",
+  "description": "A shiny golen key lies on the ground.",
+  "material": "gold",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 10,
+  "cost": 500
+ },
+ {
+  "vnum": 15015,
+  "name": "great golden chest",
+  "short_descr": "a great golden chest",
+  "description": "A great golden chest sits at the foot of the bed.",
+  "material": "gold",
+  "item_type": "container",
+  "extra_flags": ["glow", "magic"],
+  "value": [2000, 0, 2416, 100, 100],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 15016,
+  "name": "key lord",
+  "short_descr": "the lord's key",
+  "description": "A very important key lies here.",
+  "material": "metal",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 15017,
+  "name": "great golden chest",
+  "short_descr": "a great golden chest",
+  "description": "A great golden chest sits at the foot of the bed.",
+  "material": "gold",
+  "item_type": "container",
+  "extra_flags": ["glow", "magic"],
+  "value": [2000, 0, 2418, 100, 100],
+  "level": 0,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 15018,
+  "name": "key lord",
+  "short_descr": "the lord's key",
+  "description": "A very important key lies here.",
+  "material": "metal",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 15019,
+  "name": "angreal small figurine",
+  "short_descr": "an ivory figurine of a rabbit",
+  "description": "A small figurine sits on the ground humming with power.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["hum", "invis", "magic", "bless"],
+  "wear_flags": ["take", "hold"],
+  "value": [45, 2, 2, "haste", 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 60
+   },
+   {
+    "location": 24,
+    "modifier": -12,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 15020,
+  "name": "heron marked blade sword",
+  "short_descr": "a Heron marked blade",
+  "description": "The blade of a swordmaster lies at your feet.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "bless", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 6, 3, 24],
+  "level": 60,
+  "weight": 17,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 15021,
+  "name": "malkierian battle helm crane",
+  "short_descr": "a helm stylized into a golden crane",
+  "description": "A mallkerian battle helm lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [92, 70, 99, 59, 0],
+  "level": 60,
+  "weight": 27,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 15022,
+  "name": "suit battle armor",
+  "short_descr": "a suit of Malkerian battle armor",
+  "description": "A suit of highly pollished armor lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [126, 96, 136, 81, 0],
+  "level": 60,
+  "weight": 34,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 60
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 15023,
+  "name": "cuendillar heartstone dagger",
+  "short_descr": "a heartstone dagger",
+  "description": "A dagger made of a strange material is here.",
+  "material": "gem",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 6, 11, 8],
+  "level": 60,
+  "weight": 4,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "vnum": 15024,
+  "name": "lord sceptre",
+  "short_descr": "a Lord's sceptre",
+  "description": "A finely crafted sceptre lies on the ground.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 600,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 15025,
+  "name": "circular band silver",
+  "short_descr": "a circular band of seamless silver",
+  "description": "An endless loop of silver hovers slightly above the ground.",
+  "material": "silver",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_remove", "no_locate"],
+  "wear_flags": ["take", "strap"],
+  "value": [12, 9, 12, 7, 0],
+  "level": 33,
+  "weight": 23,
+  "cost": 330,
+  "affects": [
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 33,
+    "where": 3,
+    "bitvector": 4
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 33
+   }
+  ]
+ },
+ {
+  "vnum": 15026,
+  "name": "spring",
+  "short_descr": "the spring",
+  "description": "",
+  "material": "mineral",
+  "item_type": "fountain",
+  "extra_flags": ["magic"],
+  "value": [50, 50, "water", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 15027,
+  "name": "alcove banner banners",
+  "short_descr": "the small alcove",
+  "description": "The small alcove lies here.",
+  "material": "gem",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [10, 0, 0, 2, 100],
+  "level": 43,
+  "weight": 6,
+  "cost": 430,
+  "extra_descr": [
+   {
+    "keyword": "banner banners",
+    "description": "One of the banners cover a small alcove.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 15028,
+  "name": "staff cheetah",
+  "short_descr": "an engraved staff",
+  "description": "A staff carved with spotted felines rests here.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, 2, 2, "aura", 0],
+  "level": 43,
+  "weight": 6,
+  "cost": 430
+ },
+ {
+  "vnum": 15029,
+  "name": "muck",
+  "short_descr": "encased in the lakes muck",
+  "description": "The mud bubbles and churns, but you believe you see something in the muck.",
+  "material": "dirt",
+  "item_type": "container",
+  "extra_flags": ["dark", "hidden"],
+  "wear_flags": ["no_sac"],
+  "value": [30, 0, 0, 1, 100],
+  "level": 33,
+  "weight": 0,
+  "cost": 330,
+  "extra_descr": [
+   {
+    "keyword": "mck",
+    "description": "The entire lakes bottom is thick black muck.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 15030,
+  "name": "skeleton",
+  "short_descr": "a skeleton",
+  "description": "A skeleton lies below the bloody writing.",
+  "material": "bone",
+  "item_type": "container",
+  "extra_flags": ["dark"],
+  "value": [10, 0, 0, 10, 100],
+  "level": 43,
+  "weight": 8,
+  "cost": 430,
+  "extra_descr": [
+   {
+    "keyword": "skeleton",
+    "description": "A skeleton lies here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 15031,
+  "name": "skeleton",
+  "short_descr": "a skeleton",
+  "description": "A skeleton lies below the bloody writing.",
+  "material": "bone",
+  "item_type": "container",
+  "extra_flags": ["dark"],
+  "value": [10, 0, 0, 10, 100],
+  "level": 43,
+  "weight": 8,
+  "cost": 430,
+  "extra_descr": [
+   {
+    "keyword": "skeleton",
+    "description": "A skeleton lies here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 15032,
+  "name": "a'dam",
+  "short_descr": "an A'dam",
+  "description": "A small silver bracelet and collar lay here connected by a small silver chain.",
+  "material": "silver",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [40, 10, 10, "cure blindness", 0],
+  "level": 40,
+  "weight": 9,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 15033,
+  "name": "panelled plain dress",
+  "short_descr": "a plain dress pannelled with lightning bolts",
+  "description": "A simple dress lies crumpled here, strange symbols sewn into it's panels.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "body"],
+  "value": [29, 38, 29, 54, 0],
+  "level": 40,
+  "weight": 9,
+  "cost": 400,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 15034,
+  "name": "smile seductive",
+  "short_descr": "a seductive smile",
+  "description": "A very strange object lies at your feet.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 10, 6, 0],
+  "level": 50,
+  "weight": 20,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 15035,
+  "name": "wicked knife",
+  "short_descr": "a wicked-looking knife",
+  "description": "A very sharp knife lies on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 9, 11, 0],
+  "level": 45,
+  "weight": 6,
+  "cost": 450,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 15036,
+  "name": "fox headed fox-headed medallion",
+  "short_descr": "a fox-headed medallion",
+  "description": "A medallion bearing a symbol of a fox is here.",
+  "material": "stone",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [43, 24, 37, 18, 0],
+  "level": 45,
+  "weight": 13,
+  "cost": 450,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 45
+   }
+  ]
+ }
+]

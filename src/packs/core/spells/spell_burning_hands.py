@@ -1,9 +1,11 @@
-import random
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import handler_magic
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_magic, merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,12 +21,15 @@ from rom24 import merc
     msg_off="!Burning Hands!",
     msg_obj="",
 )
-def spell_burning_hands(ctx):
+def spell_burning_hands(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_burning_hands: fire damage taken from a table by level,
+    rolled between half and double that number. A save halves it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     dam_each = [
         0,
         0,
@@ -81,7 +86,9 @@ def spell_burning_hands(ctx):
 
     level = min(level, len(dam_each) - 1)
     level = max(0, level)
-    dam = random.randint(dam_each[level] // 2, dam_each[level] * 2)
+    dam = ctx.roll_damage(
+        victim, level, lambda: game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
+    )
     if handler_magic.saves_spell(level, victim, merc.DAM_FIRE):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_FIRE, True)

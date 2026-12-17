@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "Tracerah",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "New City",
+ "credits": "(null)",
+ "file_name": "newcity.are",
+ "index": 95,
+ "min_vnum": 23600,
+ "max_vnum": 23999
+}

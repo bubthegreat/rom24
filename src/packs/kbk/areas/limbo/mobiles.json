@@ -1,0 +1,75 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 3,
+  "name": "massive lich",
+  "short_descr": "a massive lich",
+  "long_descr": "A massive lich stands here holding a potion, offering to sell you a way out.\n",
+  "description": "",
+  "race": "lich",
+  "sex": 1,
+  "level": 100,
+  "act": ["npc"],
+  "off_flags": ["area_attack", "bash", "berserk", "disarm", "dodge", "fast", "kick", "dirt_kick", "parry", "trip"],
+  "imm_flags": ["summon", "charm", "magic", "weapon", "bash", "pierce", "slash", "fire", "cold", "lightning", "acid", "poison", "negative", "holy", "energy", "mental", "disease", "drowning", "light", "sound", "wood", "silver", "iron", "sleep"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 60,
+  "hit_dice": [100, 100, 1000],
+  "mana_dice": [100, 100, 1000],
+  "dam_dice": [100, 100, 50],
+  "dam_type": 42,
+  "armor": [-1000, -1000, -1000, -1000],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 5,
+  "material": "none",
+  "spec_fun": "spec_breath_acid"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 5,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 4,
+  "name": "trogdor burninator dragon",
+  "short_descr": "Trogdor the Burninator",
+  "long_descr": "Trogdor the Burninator is here burninating everything!\n",
+  "description": "",
+  "race": "dragon",
+  "sex": 0,
+  "level": 100,
+  "alignment": -1000,
+  "act": ["npc", "nopurge"],
+  "off_flags": ["area_attack", "bash", "berserk", "dodge", "fast", "tail", "crush"],
+  "res_flags": ["charm", "bash", "fire"],
+  "form": ["edible", "sentient", "dragon"],
+  "parts": ["head", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye", "wings", "tail", "claws", "fangs", "scales"],
+  "hitroll": 77,
+  "hit_dice": [100, 100, 1000],
+  "mana_dice": [100, 100, 1000],
+  "dam_dice": [77, 77, 77],
+  "dam_type": 5,
+  "armor": [1000, 1000, 1000, 1000],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 5,
+  "material": "dragonscale",
+  "spec_fun": "spec_breath_fire"
+ }
+]

@@ -1,0 +1,2454 @@
+[
+ {
+  "vnum": 21600,
+  "name": "crown",
+  "short_descr": "The Crown",
+  "description": "The Crown lies covered in blood.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "anti_good", "anti_neutral", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [41, 71, 46, 48, 12],
+  "level": 50,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -1,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "crown",
+    "description": "The Crown is covered in blood, dripping from one certain red stone. As you look at it, an overwhelming sense of power grasps you."
+   }
+  ]
+ },
+ {
+  "vnum": 21601,
+  "name": "gem green gemstone",
+  "short_descr": "The Green Gemstone",
+  "description": "The Green Gemstone glistens, with bits of flesh hanging off the back.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_drop", "anti_evil", "no_remove", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [27, 41, 34, 31, 13],
+  "level": 35,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 4,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 3,
+    "modifier": -1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 21602,
+  "name": "pillar gem marble white",
+  "short_descr": "a white marble pillar",
+  "description": "A white marble pillar stands broken here, covered in glowing gemstones.",
+  "material": "mineral",
+  "item_type": "furniture",
+  "extra_flags": ["glow"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pillar gem",
+    "description": "The gems glow with an unearthly, almost evil hue. You sense great godly power coming from each of them, but also great evil power."
+   }
+  ]
+ },
+ {
+  "vnum": 21603,
+  "name": "ale tankard",
+  "short_descr": "a tankard of dark ale",
+  "description": "There is a tankard of dark ale on the table.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [6, 6, "dark ale", 0, 0],
+  "level": 10,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 21604,
+  "name": "whisky shot",
+  "short_descr": "a shot of whisky",
+  "description": "There is a small shot of whisky waiting for someone.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [1, 1, "whisky", 0, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 21605,
+  "name": "liquor jar glass",
+  "short_descr": "a glass jar of liquor",
+  "description": "There is a glass jar of liquor here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [5, 5, "firebreather", 0, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 21606,
+  "name": "snifter brandy",
+  "short_descr": "a snifter of brandy",
+  "description": "There is a delicate snifter of brandy for the rich.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [6, 6, "brandy", 0, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 21607,
+  "name": "cordial light almond glass",
+  "short_descr": "a light almond cordial",
+  "description": "There is a small glass of light almond cordial here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [3, 3, "cordial", 0, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 21608,
+  "name": "sword blade lightbane",
+  "short_descr": "a blade engraved with the Insignia of the Dark Queen",
+  "description": "A sword hovers above the ground, point down, immersed in shadow.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "magic", "no_drop", "anti_good", "anti_neutral", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 12, 42, 128],
+  "level": 37,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 37
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 37
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 37
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 37
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 37
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "blade sword",
+    "description": "It is plunged into shadow and appears to absorb the light around it completely. No light reflects off it, and the surface is eerily flat."
+   }
+  ]
+ },
+ {
+  "vnum": 21609,
+  "name": "chicken leg",
+  "short_descr": "a chicken leg",
+  "description": "There is a half-cooked chicken leg sitting in the dirt.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 6, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21610,
+  "name": "rack beef meat",
+  "short_descr": "a rack of beef",
+  "description": "A large, bloody rack of beef is lying in its own juices.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [6, 12, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21611,
+  "name": "leg lamb",
+  "short_descr": "a leg of lamb",
+  "description": "There is a fairly large leg of lamb detached from the lamb.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [4, 9, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21612,
+  "name": "mixed goods meat",
+  "short_descr": "some mixed meat",
+  "description": "Some various meats sit in a bloody pile.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [3, 7, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21613,
+  "name": "fish massive blue",
+  "short_descr": "a massive blue fish",
+  "description": "There is a massive blue fish lying dead on the ground.",
+  "material": "food",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 6, 7, 13, 0],
+  "level": 25,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "fish",
+    "description": "It is an enormous fish, and it weighs a lot in your hand. The smell from it is horrible; it would do better as a weapon than food."
+   }
+  ]
+ },
+ {
+  "vnum": 21614,
+  "name": "bottle amber beer",
+  "short_descr": "a bottle of amber beer",
+  "description": "A bottle of clear amber beer tempts you.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [8, 8, "beer", 0, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 21615,
+  "name": "mead honey mug",
+  "short_descr": "a mug of honey mead",
+  "description": "A big mug of honey mead is here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [10, 10, "mead", 0, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 21616,
+  "name": "bowl nuts",
+  "short_descr": "a bowl of nuts",
+  "description": "A small wooden bowl of nondescript nuts sits on a table.",
+  "material": "wood",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [1, 1, 0, 0, 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "nuts bowl",
+    "description": "The bowl is carved from wood, and the nuts are mixed."
+   }
+  ]
+ },
+ {
+  "vnum": 21617,
+  "name": "ale mug",
+  "short_descr": "a mug of ale",
+  "description": "There is a warm mug of ale close by.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [12, 12, "ale", 0, 0],
+  "level": 1,
+  "weight": 7,
+  "cost": 0
+ },
+ {
+  "vnum": 21618,
+  "name": "key special daily",
+  "short_descr": "the daily special",
+  "description": "A key labelled \"the daily special\" rests here.",
+  "material": "bronze",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 15,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "daily special key",
+    "description": "How odd ... it's a key ..."
+   }
+  ]
+ },
+ {
+  "vnum": 21619,
+  "name": "dagger bartender",
+  "short_descr": "a bartender's dagger",
+  "description": "A bartender's dagger is jammed into the wood.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 7, 5, 2, 0],
+  "level": 45,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 21620,
+  "name": "gemstone chromatic",
+  "short_descr": "a Chromatic Gemstone",
+  "description": "A single chromatic gemstone lays on the floor.",
+  "material": "gem",
+  "item_type": "staff",
+  "extra_flags": ["hum", "evil", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [32, 15, 15, "harm", 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 1
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 1
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 1
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 1
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gemstone",
+    "description": "It pulses and hums with all the colors of the chromatic dragons: red, green, blue, black and white. It has an aura of evil and darkness to it. As you look at it more closely, you can feel the colors swirling about, trying to drag you inside it."
+   }
+  ]
+ },
+ {
+  "vnum": 21621,
+  "name": "chain mail white steel",
+  "short_descr": "a white steel chainmail",
+  "description": "A suit of white steel chain mail lies in a pile on the floor.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [21, 14, 21, 13, 12],
+  "level": 25,
+  "weight": 34,
+  "cost": 0
+ },
+ {
+  "vnum": 21622,
+  "name": "white steel leggings",
+  "short_descr": "a pair of white steel leggings",
+  "description": "A pair of white steel leggings lie piled in a heap here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [13, 8, 13, 8, 9],
+  "level": 25,
+  "weight": 29,
+  "cost": 0
+ },
+ {
+  "vnum": 21623,
+  "name": "steel broad sword white",
+  "short_descr": "a white steel broadsword",
+  "description": "A steel broadsword has been tossed on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 9, 3, 0],
+  "level": 25,
+  "weight": 17,
+  "cost": 0
+ },
+ {
+  "vnum": 21624,
+  "name": "white steel gauntlets gloves",
+  "short_descr": "a pair of white steel gauntlets",
+  "description": "A pair of white steel-chain gauntlets lay folded together.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [13, 8, 13, 8, 10],
+  "level": 25,
+  "weight": 20,
+  "cost": 0
+ },
+ {
+  "vnum": 21625,
+  "name": "shard gem stone gemstone green",
+  "short_descr": "a green gemstone shard",
+  "description": "A small shard of a green stone is barely noticeable.",
+  "material": "gem",
+  "item_type": "key",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "shard green gemstone",
+    "description": "It looks to be chipped off from some large emerald."
+   }
+  ]
+ },
+ {
+  "vnum": 21626,
+  "name": "spear long black",
+  "short_descr": "a long, black spear",
+  "description": "A long, black steel spear lies on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 5, 9, 11, 32],
+  "level": 25,
+  "weight": 32,
+  "cost": 0
+ },
+ {
+  "vnum": 21627,
+  "name": "pole polearm long black",
+  "short_descr": "a long, black polearm",
+  "description": "A long, black steel polearm lies in the dust.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 9, 5, 34, 32],
+  "level": 25,
+  "weight": 39,
+  "cost": 0
+ },
+ {
+  "vnum": 21628,
+  "name": "iron hammered hard plate",
+  "short_descr": "a hammered iron plate mail",
+  "description": "A suit of hard hammered iron platemail lies on the floor.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [19, 14, 21, 10, 12],
+  "level": 25,
+  "weight": 33,
+  "cost": 0
+ },
+ {
+  "vnum": 21629,
+  "name": "hard hammered iron helm helmet",
+  "short_descr": "a hammered iron helmet",
+  "description": "A hard, hammered iron helmet collects dust.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [14, 10, 15, 7, 9],
+  "level": 25,
+  "weight": 26,
+  "cost": 0
+ },
+ {
+  "vnum": 21630,
+  "name": "hammered iron hard gauntlets gloves",
+  "short_descr": "a pair of hammered iron gauntlets",
+  "description": "A pair of hard iron gauntlets has been tossed down.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [7, 6, 8, 4, 9],
+  "level": 20,
+  "weight": 19,
+  "cost": 0
+ },
+ {
+  "vnum": 21631,
+  "name": "sword hammered iron sword",
+  "short_descr": "a hammered iron sword",
+  "description": "A hammered iron sword is laying on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 7, 3, 0],
+  "level": 30,
+  "weight": 17,
+  "cost": 0
+ },
+ {
+  "vnum": 21632,
+  "name": "bow black long longbow",
+  "short_descr": "a black longbow",
+  "description": "A black longbow has been carelessly dropped.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 6, 7, 0, 32],
+  "level": 26,
+  "weight": 32,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "vnum": 21633,
+  "name": "whip slavemaster sadistic",
+  "short_descr": "a sadistic whip",
+  "description": "A sadistic-looking slavemaster's whip is coiled up in the corner.",
+  "material": "leather",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 4, 12, 0, 152],
+  "level": 35,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "whip slavemaster sadistic",
+    "description": "This evil-looking whip has seven tails, each with a barbed hook on it, so as to rip off a victim's skin forcefully, and from quite a distance, it's so long."
+   }
+  ]
+ },
+ {
+  "vnum": 21634,
+  "name": "coinpurse coins",
+  "short_descr": "a bulging coinpurse",
+  "description": "A bulging coinpurse is about to tear from the coins it holds.",
+  "material": "metal",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [300, 0, 0, 0, 0],
+  "level": 26,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 21635,
+  "name": "cot bed small",
+  "short_descr": "a small cot",
+  "description": "A small cot is in the corner.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge"],
+  "value": [1, 300, 1168, 110, 110],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 21636,
+  "name": "table long wooden",
+  "short_descr": "long wooden table",
+  "description": "A long, wooden table is set in the middle of the tent.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge"],
+  "value": [20, 10000, 72, 110, 100],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 21637,
+  "name": "pot",
+  "short_descr": "a large pot",
+  "description": "A pot full of boiling water is over a fire.",
+  "material": "metal",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [100, 0, 0, 1, 100],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 21638,
+  "name": "box rations",
+  "short_descr": "a box of rations",
+  "description": "A box of army rations has been dropped.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [4, 4, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21639,
+  "name": "crate wooden large",
+  "short_descr": "a large wooden crate",
+  "description": "A large wooden crate is here, the top pried off.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [1000, 1, 0, 1, 100],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 21640,
+  "name": "meat boiled soggy",
+  "short_descr": "a piece of soggy meat",
+  "description": "A soggy piece of boiled meat has been left.",
+  "material": "food",
+  "item_type": "food",
+  "value": [6, 3, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21641,
+  "name": "desk table",
+  "short_descr": "a small desk",
+  "description": "A small wooden desk is in the middle of the tent.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [100, 5, 0, 1, 100],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 21642,
+  "name": "paper paperwork assorted",
+  "short_descr": "a pile of assorted paperwork",
+  "description": "A large pile of assorted paperwork is about to be blown away.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "paper paperwork",
+    "description": "This looks boring ... thank the gods that you don't have this job."
+   }
+  ]
+ },
+ {
+  "vnum": 21643,
+  "name": "papers paperwork reports",
+  "short_descr": "a pile of prisoner of war reports",
+  "description": "A pile of prisoner of war reports sits here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "papers report paperwork",
+    "description": "All these reports are mundane ... and all of the elf reports are marked, \"DEATH.\""
+   }
+  ]
+ },
+ {
+  "vnum": 21644,
+  "name": "papers paper paperwork reports leave",
+  "short_descr": "a pile of soldier leave reports",
+  "description": "A pile of soldier's leave reports are here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "papers leave reports",
+    "description": "A stack of leave reports are here, with names scribbled all across them."
+   }
+  ]
+ },
+ {
+  "vnum": 21645,
+  "name": "quiver arrows black",
+  "short_descr": "a quiver of black arrows",
+  "description": "A quiver full of black arrow lies on the floor.",
+  "material": "leather",
+  "item_type": "treasure",
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 1
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 21646,
+  "name": "apron bloody cook",
+  "short_descr": "a bloody apron",
+  "description": "A bloody cook's apron is crumpled in a heap.",
+  "material": "cloth",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 10],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "apron bloody ",
+    "description": "How could a cook's apron get so bloody?"
+   }
+  ]
+ },
+ {
+  "vnum": 21647,
+  "name": "spoon large stirring",
+  "short_descr": "a large stirring spoon",
+  "description": "A large dirty spoon is getting even dirtier on the ground.",
+  "material": "metal",
+  "item_type": "staff",
+  "wear_flags": ["take", "hold"],
+  "value": [30, 20, 20, "create food", 0],
+  "level": 15,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 21648,
+  "name": "bloody cleaver cook",
+  "short_descr": "a bloody cleaver",
+  "description": "An enormous cleaver rests in a pool of blood.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 7, 21, 8],
+  "level": 20,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 20
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cleaver bloody",
+    "description": "This thing is so big it could probably take a dragon's forearm off in one blow ... Dried black blood covers the blade and the handle. Fresher blood slowly oozes off the thing."
+   }
+  ]
+ },
+ {
+  "vnum": 21649,
+  "name": "entrails lump bloody",
+  "short_descr": "a lump of bloody entrails",
+  "description": "A lump of bloody entrails rots in a puddle of blood.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [1, 1, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21650,
+  "name": "fountain black blood massive grotesque",
+  "short_descr": "a black fountain of blood",
+  "description": "A massive grotesque black fountain is built in the center of the room, gurgling out blood.",
+  "material": "mineral",
+  "item_type": "fountain",
+  "extra_flags": ["no_purge", "burn_proof"],
+  "value": [1000000, 1000000, "blood", 0, 0],
+  "level": 10,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "fountain blood dark massive",
+    "description": "The fountain is carved from a single piece of utterly black stone, constantly spewing dark red blood. The blood spurts from a statue in the center, one of a decapitated elf. The statue's head lies at its feet, an expression of absolute horror on its face. Blood pours from the open mouth. It looks so real you could swear that the figure of the statue was once alive ..."
+   }
+  ]
+ },
+ {
+  "vnum": 21651,
+  "name": "key underhall",
+  "short_descr": "a key to the Underhalls",
+  "description": "A black key attached to a large keyring has been tossed down.",
+  "material": "metal",
+  "item_type": "key",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 21652,
+  "name": "scimitar sword jailer thick",
+  "short_descr": "a jailer's scimitar",
+  "description": "A thick-bladed scimitar is on the floor.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 12, 1, 64],
+  "level": 28,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 28
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 28
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 28
+   }
+  ]
+ },
+ {
+  "vnum": 21653,
+  "name": "altar black blackened",
+  "short_descr": "a blackened altar",
+  "description": "A round blackened altar is centered in the room.",
+  "material": "bone",
+  "item_type": "container",
+  "extra_flags": ["evil", "no_purge", "no_locate"],
+  "value": [250, 16, 0, 50, 100],
+  "level": 1,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "altar black blackened",
+    "description": "It is made of obsidian and is inscribed with countless illegible runes and runescripts. Dark green slime covers the top and drips off the edges."
+   }
+  ]
+ },
+ {
+  "vnum": 21654,
+  "name": "bed wooden hard",
+  "short_descr": "a hard wooden bed",
+  "description": "A hard-looking bed is in the corner of the room.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge"],
+  "value": [2, 500, 1168, 30, 45],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 21655,
+  "name": "ear elf",
+  "short_descr": "the ear of an elf",
+  "description": "The severed ear of an elf has been tossed down.",
+  "material": "food",
+  "item_type": "treasure",
+  "extra_flags": ["no_drop"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 15,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 15
+   },
+   {
+    "location": 13,
+    "modifier": -50,
+    "level": 15
+   },
+   {
+    "location": 12,
+    "modifier": -20,
+    "level": 15
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ear",
+    "description": "It has a rune on the back of it ... a rune of cursing."
+   }
+  ]
+ },
+ {
+  "vnum": 21656,
+  "name": "mace large bone spiked",
+  "short_descr": "the bone-headed spiked mace",
+  "description": "A large spiked mace sits on the ground.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "invis"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 11, 27, 1],
+  "level": 34,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 34
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 34
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 34
+   },
+   {
+    "location": 24,
+    "modifier": -10,
+    "level": 34
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "mace large blades",
+    "description": "Instead of the many spikes of a morning star, it has nine large spikes surrounding the head. It looks to be a very powerful and evil weapon indeed."
+   }
+  ]
+ },
+ {
+  "vnum": 21657,
+  "name": "wand black skull skeleton bone",
+  "short_descr": "a wand made from a bone and a skull",
+  "description": "A long wand lays here, made from a single bone and a small skull.",
+  "material": "bone",
+  "item_type": "wand",
+  "wear_flags": ["take", "hold"],
+  "value": [30, 7, 7, "blindness", 0],
+  "level": 14,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 21658,
+  "name": "chest box small",
+  "short_descr": "a small chest",
+  "description": "A small black chest is on the floor.",
+  "material": "steel",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [10, 5, 0, 10, 100],
+  "level": 23,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 21659,
+  "name": "armor dragon dragonscale blue",
+  "short_descr": "a blue dragonscale armor",
+  "description": "A suit of midnight-blue dragonscale armor rests on the floor.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [17, 21, 17, 14, 10],
+  "level": 24,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 23,
+    "modifier": -5,
+    "level": 24
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21660,
+  "name": "armor black dragonscale dragon",
+  "short_descr": "a black dragonscale armor",
+  "description": "A suit of jet-black dragonscale armor has been dropped.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [17, 21, 17, 14, 11],
+  "level": 24,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 24
+   },
+   {
+    "location": 23,
+    "modifier": -5,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21661,
+  "name": "armor red dragonscale dragon",
+  "short_descr": "a red dragonscale armor",
+  "description": "A suit of deep red dragonscale armor has been tossed on the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [17, 21, 17, 14, 11],
+  "level": 24,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 23,
+    "modifier": -5,
+    "level": 24
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21662,
+  "name": "armor green dragonscale dragon",
+  "short_descr": "a green dragonscale armor",
+  "description": "A suit of dark green dragonscale armor is laying on the floor.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [15, 20, 16, 13, 11],
+  "level": 23,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 23
+   },
+   {
+    "location": 23,
+    "modifier": -5,
+    "level": 23
+   }
+  ]
+ },
+ {
+  "vnum": 21663,
+  "name": "armor white dragonscale dragon",
+  "short_descr": "a white dragonscale armor",
+  "description": "A suit of cold white dragonscale armor is laying on the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "body"],
+  "value": [17, 21, 17, 14, 11],
+  "level": 24,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 23,
+    "modifier": -5,
+    "level": 24
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21664,
+  "name": "helmet helm blue dragonscale dragon",
+  "short_descr": "a blue dragonscale helmet",
+  "description": "A midnight-blue dragonscale helm is upturned on the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [12, 15, 12, 10, 0],
+  "level": 24,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21665,
+  "name": "black dragonscale helm dragon full",
+  "short_descr": "a black dragonhelm",
+  "description": "A full helmet of jet-black dragonscale collects dust on the floor.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [12, 15, 12, 10, 11],
+  "level": 24,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21666,
+  "name": "red dragonscale dragon helm",
+  "short_descr": "a helm of red dragonscale",
+  "description": "A helm made from red dragonscale rests here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [12, 15, 12, 10, 11],
+  "level": 24,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21667,
+  "name": "green helmet dragon dragonscale",
+  "short_descr": "a green dragonscale helm",
+  "description": "A helmet made from bile-green dragonscale is on the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "head"],
+  "value": [12, 15, 12, 10, 11],
+  "level": 24,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21668,
+  "name": "white helmet dragonscale dragon",
+  "short_descr": "a white dragonscale helmet",
+  "description": "An ice-white helmet of dragonscale has been left.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [12, 15, 12, 10, 10],
+  "level": 24,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21669,
+  "name": "blue dragonscale dragon gauntlets",
+  "short_descr": "a pair of blue dragonscale gauntlets",
+  "description": "Two deep-blue dragonscale gauntlets have fallen here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -4,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21670,
+  "name": "black dragonscale dragon gauntlets",
+  "short_descr": "a pair of black dragonscale gauntlets",
+  "description": "A pair of night-black dragonscale gauntlets lay here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21671,
+  "name": "red dragonscale gloves dragon",
+  "short_descr": "a pair of red dragonscale gloves",
+  "description": "A pair of gloves made from red dragonscale are on the floor.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21672,
+  "name": "green gauntlets dragonscale dragon",
+  "short_descr": "a pair of green dragonscale gauntlets",
+  "description": "Some gauntlets of dark green dragonscale lie abandoned.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21673,
+  "name": "white gauntlets dragonscale dragon",
+  "short_descr": "a pair of white dragonscale gauntlets",
+  "description": "Two gauntlets of white dragonscale lie here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "hands"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21674,
+  "name": "blue dragonscale dragon armguards ",
+  "short_descr": "a pair of blue dragonscale armguards",
+  "description": "A pair of midnight-blue dragonscale armguards lay together.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "arms"],
+  "value": [12, 15, 12, 10, 10],
+  "level": 24,
+  "weight": 21,
+  "cost": 0
+ },
+ {
+  "vnum": 21675,
+  "name": "black dragonscale dragon armguards",
+  "short_descr": "a set of black dragonscale armguards",
+  "description": "A pair of black dragonscale armguards lay here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "arms"],
+  "value": [12, 15, 12, 10, 11],
+  "level": 24,
+  "weight": 21,
+  "cost": 0
+ },
+ {
+  "vnum": 21676,
+  "name": "red dragonscale armguards dragon",
+  "short_descr": "a pair of red dragonscale armguards",
+  "description": "A pair of dark red armguards of dragonscale lay unused.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "arms"],
+  "value": [26, 33, 27, 22, 10],
+  "level": 35,
+  "weight": 21,
+  "cost": 0
+ },
+ {
+  "vnum": 21677,
+  "name": "green sleeves dragonscale dragon",
+  "short_descr": "a pair of green dragonscale sleeves",
+  "description": "A pair of flexible sleeves made from dark green dragonscale lie on the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "arms"],
+  "value": [12, 15, 12, 10, 10],
+  "level": 24,
+  "weight": 21,
+  "cost": 0
+ },
+ {
+  "vnum": 21678,
+  "name": "white sleeves dragonscale dragon",
+  "short_descr": "a pair of white dragonscale sleeves",
+  "description": "A pair of frosty white dragonscale sleeves lie in a pile.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "arms"],
+  "value": [12, 15, 12, 10, 10],
+  "level": 24,
+  "weight": 21,
+  "cost": 0
+ },
+ {
+  "vnum": 21679,
+  "name": "blue boots dragonscale dragon",
+  "short_descr": "a pair of blue dragonscale boots",
+  "description": "A pair of blue dragonscale boots has been set down.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21680,
+  "name": "black boots dragonscale dragon",
+  "short_descr": "some black dragonscale boots",
+  "description": "A pair of black dragonscale boots has been dropped.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21681,
+  "name": "red boots dragonscale dragon",
+  "short_descr": "a pair of red dragonscale boots",
+  "description": "Two fire-red boots of dragonscale are laying on the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21682,
+  "name": "green dragonscale dragon boots",
+  "short_descr": "a pair of green dragonscale boots",
+  "description": "Some green dragonscale boots have been carelessly left here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21683,
+  "name": "white boots dragonscale dragon",
+  "short_descr": "a pair of white dragonscale boots",
+  "description": "Some white dragonscale boots have been dropped here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "feet"],
+  "value": [10, 13, 11, 9, 10],
+  "level": 24,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 20,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 21684,
+  "name": "chromatic armor dragonscale dragon",
+  "short_descr": "a suit of chromatic dragonscale armor",
+  "description": "A suit of chromatic dragonscale armor is on the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "body"],
+  "value": [40, 52, 42, 34, 17],
+  "level": 37,
+  "weight": 27,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 23,
+    "modifier": -3,
+    "level": 37
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 37
+   }
+  ]
+ },
+ {
+  "vnum": 21685,
+  "name": "chromatic helmet dragonscale dragon",
+  "short_descr": "a chromatic dragonscale helmet",
+  "description": "A chromatic dragonscale helm has fallen to the floor.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "head"],
+  "value": [29, 37, 30, 25, 13],
+  "level": 37,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 37
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 37
+   }
+  ]
+ },
+ {
+  "vnum": 21686,
+  "name": "chromatic gauntlets dragonscale dragon",
+  "short_descr": "a pair of chromatic dragonscale gauntlets",
+  "description": "Two gauntlets of chromatic dragonscale lie unused in the corner.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic", "no_locate", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hands"],
+  "value": [24, 31, 25, 20, 13],
+  "level": 36,
+  "weight": 16,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 36
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 36
+   }
+  ]
+ },
+ {
+  "vnum": 21687,
+  "name": "chromatic armguards dragonscale dragon",
+  "short_descr": "a chromatic dragonscale armguards",
+  "description": "A pair of chromatic dragonscale armguards lie on the ground.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "arms"],
+  "value": [27, 35, 29, 23, 13],
+  "level": 36,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 36
+   }
+  ]
+ },
+ {
+  "vnum": 21688,
+  "name": "chromatic boots dragonscale dragon",
+  "short_descr": "a pair of chromatic dragonscale boots",
+  "description": "A pair of chromatic dragonscale boots sits here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "feet"],
+  "value": [24, 31, 25, 20, 12],
+  "level": 36,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 100,
+    "level": 36
+   }
+  ]
+ },
+ {
+  "vnum": 21689,
+  "name": "altar broken",
+  "short_descr": "a broken altar",
+  "description": "A massive altar is in the center of the room, broken in half.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "altar broken",
+    "description": "It is a long, black wooden altar, carved and engraved with many mystical symbols of strength and fear. However, the draconians who are training to be fighters have shattered it in half accidentally."
+   }
+  ]
+ },
+ {
+  "vnum": 21690,
+  "name": "altar glowing",
+  "short_descr": "the glowing altar",
+  "description": "A glowing altar is in the center of the room.",
+  "material": "iron",
+  "item_type": "container",
+  "extra_flags": ["glow", "no_purge", "no_locate"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "altar glowing",
+    "description": "This altar glows with an odd sort of light ... it's not really white, but it's not the evil light that's been surrounding you ever since you set foot in this Temple. You think a bit, then, looking at the runes on the altar, realize that this is the glow of pure magic."
+   }
+  ]
+ },
+ {
+  "vnum": 21691,
+  "name": "egg dragon gold",
+  "short_descr": "a gold dragon's egg",
+  "description": "A bright gold dragon's egg has rolled out of its box.",
+  "material": "gold",
+  "item_type": "treasure",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral", "no_locate", "melt_drop", "burn_proof", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 10,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 23,
+    "modifier": -6,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gold egg",
+    "description": "This golden orb pulses with life force and energy. It is a dragon's egg, one that will never hatch because of what was done to it by Takhisis' clerics. But the baby dragon still sleeps inside, only to be wakened by a spell ..."
+   }
+  ]
+ },
+ {
+  "vnum": 21692,
+  "name": "pit donation",
+  "short_descr": "a donation pit",
+  "description": "A pit for donations to Takhisis' Army has been carved into the floor here.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "value": [10000, 0, 0, 10000, 1],
+  "level": 30,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pit donation",
+    "description": "This pit is deep and fairly wide, covering most of the floor space inside this narrow alcove."
+   }
+  ]
+ },
+ {
+  "vnum": 21693,
+  "name": "amulet blind",
+  "short_descr": "Amulet of the Blind",
+  "description": "An amulet depicting a closed eye lays on the ground.",
+  "material": "bronze",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "magic", "no_drop", "no_remove", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "neck"],
+  "value": [21, 16, 21, 13, 0],
+  "level": 35,
+  "weight": 13,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "amulet eye",
+    "description": "The eye on this amulet is closed, and as you touch it, you feel your sight starting to blur. Maybe it's not a good idea to wear it."
+   }
+  ]
+ },
+ {
+  "vnum": 21694,
+  "name": "shield blue dragon dragonscale",
+  "short_descr": "a shield forged with evil intent",
+  "description": "An elaborate shield made of blue dragonscale is laying in the corner.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "no_locate", "burn_proof"],
+  "wear_flags": ["take", "shield"],
+  "value": [33, 22, 33, 20, 16],
+  "level": 24,
+  "weight": 41,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "shield",
+    "description": "It is outlined in pure silver, bearing two crests. One is five clenched dragon claws, and the second is a stylized blue dragon. Behind them both is the coat of arms of the Majere family."
+   }
+  ]
+ },
+ {
+  "vnum": 21695,
+  "name": "scroll necromancy black",
+  "short_descr": "a scroll of necromancy",
+  "description": "A black scroll mysteriously floats a few feet above the ground.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["evil", "anti_good"],
+  "wear_flags": ["take", "hold"],
+  "value": [30, "fly", "energy drain", "harm", "chill touch"],
+  "level": 10,
+  "weight": 3,
+  "cost": 0
+ },
+ {
+  "vnum": 21696,
+  "name": "box metal crate large",
+  "short_descr": "a large metal crate",
+  "description": "A large metal crate stands in the corner, full of various weapons.",
+  "material": "metal",
+  "item_type": "container",
+  "extra_flags": ["burn_proof"],
+  "value": [1000, 0, 0, 25, 100],
+  "level": 30,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 21697,
+  "name": "scimitar sword curved blade blue lightning",
+  "short_descr": "a sparkling blue steel scimitar",
+  "description": "A curved blade lies here, blue as the midnight sky.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 12, 28, 64],
+  "level": 29,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 29
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 29
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 29
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "scimitar blade",
+    "description": "A stylized bolt of silver lightning runs the length of the blade, embossed with tiny golden runes."
+   }
+  ]
+ },
+ {
+  "vnum": 21698,
+  "name": "dagger assassin claw",
+  "short_descr": "the claw of unseen death",
+  "description": "You barely notice the dagger laying on the floor, made from a detached claw.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "evil", "invis", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 3, 15, 2, 136],
+  "level": 32,
+  "weight": 5,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 32
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 32
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "vnum": 21699,
+  "name": "box strong beaten steel",
+  "short_descr": "a beaten steel strong box",
+  "description": "A beaten steel strong box lies anchored in rubble.",
+  "material": "steel",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "burn_proof"],
+  "value": [100, 5, 0, 10, 100],
+  "level": 30,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "box steel strong",
+    "description": "It's made of very hard steel and looks like it could take quite a beating, which it already has. The contents are probably intact, then, too."
+   }
+  ]
+ },
+ {
+  "vnum": 21700,
+  "name": "mixed pill pills fused",
+  "short_descr": "some fused pills",
+  "description": "A few pills sit fused together.",
+  "material": "food",
+  "item_type": "pill",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [25, "slow", "cause serious", "cure poison", "armor"],
+  "level": 25,
+  "weight": 4,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pill pills fused",
+    "description": "They all look quite different ... wonder what kind of effect they might have?"
+   }
+  ]
+ },
+ {
+  "vnum": 21701,
+  "name": "potion flask remnants",
+  "short_descr": "a flask of remnants",
+  "description": "A flask of assorted remnants of potions is bubbling rapidly.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [27, "change sex", "stone skin", "create food", "curse"],
+  "level": 27,
+  "weight": 7,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "potion flask remnants",
+    "description": "The liquids refuse to mix one moment, then combine the next, all the while bubbling unstably. A wave of nervousness washes over you as you contemplate quaffing it down."
+   }
+  ]
+ },
+ {
+  "vnum": 21702,
+  "name": "bottle mixed brew brews",
+  "short_descr": "a bottle of mixed brews",
+  "description": "A bottle of mixed brews shudders of its own instability.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [31, "cancellation", "detect invis", "poison", "mass invis"],
+  "level": 31,
+  "weight": 7,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "bottle mixed brew brews",
+    "description": "This bottle vibrates and hums rapidly ... perhaps it's unstable, perhaps it's very powerful. Who can say?"
+   }
+  ]
+ },
+ {
+  "vnum": 21703,
+  "name": "powder dust packet colorful",
+  "short_descr": "a packet of colorful dust",
+  "description": "A small packet of colorful dust collects even more dust at your feet.",
+  "material": "paper",
+  "item_type": "pill",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [25, "create spring", "create food", "remove curse", "sleep"],
+  "level": 25,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "packet powder dust",
+    "description": "What an odd little thing to have."
+   }
+  ]
+ },
+ {
+  "vnum": 21704,
+  "name": "pills fused",
+  "short_descr": "some fused pills",
+  "description": "A few pills have been melted together into a lumpy mass.",
+  "material": "ceramic",
+  "item_type": "pill",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [30, "giant strength", "faerie fog", "chill touch", "continual light"],
+  "level": 30,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pills fused",
+    "description": "They look like you can't pull them apart ... and they look like they'd be uncomfortable as you swallowed them."
+   }
+  ]
+ },
+ {
+  "vnum": 21705,
+  "name": "throne seat white",
+  "short_descr": "the White Throne",
+  "description": "The White Highlord's Throne is raised above the ground.",
+  "material": "dragonscale",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "value": [1, 300, 0, 130, 130],
+  "level": 35,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "throne",
+    "description": "It is a pure ebony throne, with white cushions and backing, and inlaid with the purest silver."
+   }
+  ]
+ },
+ {
+  "vnum": 21706,
+  "name": "throne seat green",
+  "short_descr": "the Green Throne",
+  "description": "The Green Highlord's Throne is raised above floor level.",
+  "material": "dragonscale",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "value": [1, 300, 0, 130, 130],
+  "level": 30,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "throne",
+    "description": "The throne is constructed of ebony, with sharp green cushions and beautiful gold inlay."
+   }
+  ]
+ },
+ {
+  "vnum": 21707,
+  "name": "throne seat red",
+  "short_descr": "the Red Throne",
+  "description": "The Throne of Ariakas is raised far above the floor.",
+  "material": "dragonscale",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "value": [1, 300, 0, 130, 130],
+  "level": 30,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "throne",
+    "description": "The throne is carved from ebony, with blood-red cushioning and backing, and inset with rubies and white gold."
+   }
+  ]
+ },
+ {
+  "vnum": 21708,
+  "name": "throne blue seat kitiara",
+  "short_descr": "the Blue Throne",
+  "description": "The Blue Highlord's Throne is raised slightly higher than the other thrones.",
+  "material": "dragonscale",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "no_locate", "burn_proof"],
+  "value": [1, 300, 0, 130, 130],
+  "level": 30,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "throne",
+    "description": "The throne is built from ebony wood, and the cushion is midnight-blue, accented with bright silver."
+   }
+  ]
+ },
+ {
+  "vnum": 21709,
+  "name": "throne seat black",
+  "short_descr": "the Black Throne",
+  "description": "A Throne of burning night is carved out of the wall.",
+  "material": "dragonscale",
+  "item_type": "furniture",
+  "extra_flags": ["evil", "anti_good", "anti_neutral", "no_purge", "no_locate"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 35,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "throne",
+    "description": "The Throne is ebony wood, and it radiates evil. The cushions are non-existent, and nothing but onyx and blood-ruby accentuate it. This throne is for someone very special ..."
+   }
+  ]
+ },
+ {
+  "vnum": 21710,
+  "name": "metal blob chunk",
+  "short_descr": "a massive chunk of metal",
+  "description": "A large chunk of solidified metal is against a wall.",
+  "material": "steel",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [100, 5, 0, 1, 100],
+  "level": 34,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "metal chunk",
+    "description": "It looks as if it can be pried open."
+   }
+  ]
+ },
+ {
+  "vnum": 21711,
+  "name": "axe forge hammer flattened",
+  "short_descr": "a forge-axe",
+  "description": "A flattened forge-hammer lies in soot, blade wedged in.",
+  "material": "metal",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 8, 3, 40],
+  "level": 32,
+  "weight": 33,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 32
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 32
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 12,
+    "modifier": -25,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "hammer forge flattened axe",
+    "description": "The hammer head has been melted and crushed to form a crude but enormous axe head, a sword's length wide."
+   }
+  ]
+ },
+ {
+  "vnum": 21712,
+  "name": "key copper melted",
+  "short_descr": "a melted copper key",
+  "description": "A melted key of copper is coated with black soot.",
+  "material": "copper",
+  "item_type": "key",
+  "extra_flags": ["no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 24,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key copper melted",
+    "description": "It still looks usable."
+   }
+  ]
+ },
+ {
+  "vnum": 21713,
+  "name": "table small chairs wooden",
+  "short_descr": "a small wooden table",
+  "description": "A small wooden table is in the corner, surrounded by four chairs.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "burn_proof"],
+  "value": [4, 2000, 72, 120, 120],
+  "level": 10,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "table",
+    "description": "It looks accomodating enough for a short rest."
+   }
+  ]
+ },
+ {
+  "vnum": 21714,
+  "name": "coin silver",
+  "short_descr": "a strange silver coin",
+  "description": "A glinting disc catches your eye.",
+  "material": "silver",
+  "item_type": "treasure",
+  "extra_flags": ["hum", "magic", "burn_proof"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 32,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 32
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 32
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 32
+   },
+   {
+    "location": 24,
+    "modifier": -7,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "coin",
+    "description": "It looks strange ... on one side are the three heads of a chimera, and on the other side is a shield."
+   }
+  ]
+ },
+ {
+  "vnum": 21715,
+  "name": "dried beef piece",
+  "short_descr": "a piece of dried beef",
+  "description": "A small piece of dried beef lays on the floor.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [1, 2, 0, 0, 0],
+  "level": 1,
+  "weight": 4,
+  "cost": 0
+ },
+ {
+  "vnum": 21716,
+  "name": "canteen small",
+  "short_descr": "a small canteen",
+  "description": "A small canteen has been dropped.",
+  "material": "steel",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [10, 10, "water", 0, 0],
+  "level": 1,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 21717,
+  "name": "canteen large",
+  "short_descr": "a large canteen",
+  "description": "A large canteen lies in the corner.",
+  "material": "steel",
+  "item_type": "drink",
+  "wear_flags": ["take", "hold"],
+  "value": [25, 25, "water", 0, 0],
+  "level": 10,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 21718,
+  "name": "stick walking wooden",
+  "short_descr": "a wooden walking stick",
+  "description": "A long, sturdy walking stick has been thrown aside.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["magic", "no_disarm"],
+  "wear_flags": ["take", "hold"],
+  "value": [30, 12, 12, "refresh", 0],
+  "level": 22,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 150,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 21719,
+  "name": "black robes necromancer",
+  "short_descr": "the black robes of a necromancer",
+  "description": "A pile of soft black cloth lays discarded.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["hum", "evil", "magic", "no_drop", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "about"],
+  "value": [8, 10, 8, 15, 6],
+  "level": 25,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 25
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 25
+   },
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 25
+   },
+   {
+    "location": 24,
+    "modifier": -7,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 21720,
+  "name": "silver flask",
+  "short_descr": "a small silver flask",
+  "description": "A small silver flask has been left here.",
+  "material": "silver",
+  "item_type": "potion",
+  "extra_flags": ["dark", "magic"],
+  "wear_flags": ["take"],
+  "value": [48, "haste", "fumble", "fumble", "fumble"],
+  "level": 51,
+  "weight": 9,
+  "cost": 500
+ }
+]

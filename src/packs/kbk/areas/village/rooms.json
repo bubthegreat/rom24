@@ -1,0 +1,1135 @@
+[
+ {
+  "vnum": 13200,
+  "name": "A Gloomy Secluded Path",
+  "description": "A dark haze looms over this dirt path which is partially filled with small \ncritters, possibly poisionous.  A few dead trees stand off to the side of \nthe dirt trail, one or two patches of dead grass.  To the west is a Southern \nSwamps, and to the east is a long stretch of dirt road.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13201
+   },
+   "west": {
+    "to": 1590
+   }
+  }
+ },
+ {
+  "vnum": 13201,
+  "name": "A Narrow Secluded Path",
+  "description": "More careless scenery with tasteless dead trees and grass.  You think you\nhear the sound of crickets, but it's just the sound of the Lost Souls from \nthe river to the west.  To the west is more secluded trails and to the east \nis a wide dirt path.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13202
+   },
+   "west": {
+    "to": 13200
+   }
+  }
+ },
+ {
+  "vnum": 13202,
+  "name": "A Wide Dirt Path",
+  "description": "A single live tree stands here, making the background glow with \ncheerfulness. Though the area is still very dry and somewhat gloomy.  \nThe temperature is quite warm here, nearly unbearable to the human man.  \nTo the west are gloomy secluded paths and to the east is a dirt road intersection.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13203
+   },
+   "west": {
+    "to": 13201
+   }
+  }
+ },
+ {
+  "vnum": 13203,
+  "name": "A Dirt Road Intersection",
+  "description": "The entire area has been cleared away of any nature, leaving nothing but wet\ndirt.  A small wooden sign pointing to the north stands here, inscribed with \nthe words 'Fire Giant Village'.  To the north is a rough trail leading into \ngates.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13213
+   },
+   "west": {
+    "to": 13202
+   }
+  }
+ },
+ {
+  "vnum": 13204,
+  "name": "A Dirt Road",
+  "description": "A plain and simple dirt track which leads West and East.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13205
+   }
+  }
+ },
+ {
+  "vnum": 13205,
+  "name": "A Second Intersection in the Dirt Road",
+  "description": "Very dull and plain, this area has been scorched by the sun, leaving once \naliveanimals and plants dead.  To the south appears to be a pleasant scenery,\ncompared to where you stand.  To the South is the Cloud giants village, and \nto the East lies more bland dirt road.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13206
+   }
+  }
+ },
+ {
+  "vnum": 13206,
+  "name": "A Dirt Road",
+  "description": "This room is very plain and simple.  Large red rocks sit off in the \nbackground, doing nothing but being scorched by the sun.  To the East and \nWest, the dirt road continues.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13207
+   },
+   "west": {
+    "to": 13205
+   }
+  }
+ },
+ {
+  "vnum": 13207,
+  "name": "Information Point",
+  "description": "This room is a continuance of the dirt road, though several signs stand \nhere, big enough that you continue to read them.   A broken down wooden sign, \na large stone tablet and a beautifully crafted marble pillar stand here.\n\n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 13208
+   },
+   "west": {
+    "to": 13206
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "marble pillar",
+    "description": "Storm Giant Village:  The Storm giants are preparing raids against the Fire \ngiants, so they may retrieve their brothern inmates.  Once this has been \naccomplished, they will ally with the Cloud giants, and demand the upkeep \nof the Fire giants.\n"
+   },
+   {
+    "keyword": "stone tablet",
+    "description": "Cloud Giant Village: These giants are peaceful, one with nature.  They feel \nas though nature is the purest mental state, and meditation is needed.\n"
+   },
+   {
+    "keyword": "sign",
+    "description": "Fire Giant Village: The Fire giants are crude beings, and hold several Storm\ngiants captive within their imprisonment camp.  Their leader, and guide to\nsuccess is the Infamous Efreeti.  They wish to achieve ruling over the two \nvillages, though have been unsuccessful against them, until the Efreeti came.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13208,
+  "name": "A Dark Dirt Road",
+  "description": "The road is covered in a slimy, thick mud.  For some reason, the sun, nor\nweather is visible from this room, it seems as though it is almost a portal \nto some place, though it is not.  You can see the light of the sun to the east \nand west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13209
+   },
+   "west": {
+    "to": 13207
+   }
+  }
+ },
+ {
+  "vnum": 13209,
+  "name": "A Dirt Road",
+  "description": "A thin layer of dirt blows in the wind, somewhat like a dirt storm.  The \nroad continues east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13210
+   },
+   "west": {
+    "to": 13208
+   }
+  }
+ },
+ {
+  "vnum": 13210,
+  "name": "A Dirt Road",
+  "description": "You are standing on a plain and simple looking dirt road, it is very dry \nhere. The path leads to the east and west.\n",
+  "sector_type": 10,
+  "exits": {
+   "east": {
+    "to": 13211
+   },
+   "west": {
+    "to": 13209
+   }
+  }
+ },
+ {
+  "vnum": 13211,
+  "name": "A Dirt Road",
+  "description": "A gust of wind raises, blowing in your eyes.  You see a lizard scury off \nunder a crumbling boulder.  The path continues to the east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13212
+   },
+   "west": {
+    "to": 13210
+   }
+  }
+ },
+ {
+  "vnum": 13212,
+  "name": "A Turn in the Dirt Road",
+  "description": "The roads plainess seems to be leaving as you walk further down the path.  \nA single tree, grows healthily, providing birds a small home.  The path \ncontinues south and west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 13211
+   }
+  }
+ },
+ {
+  "vnum": 13213,
+  "name": "Entrance to the Fire Giant Village",
+  "description": "A large iron gate is before you, keeping intruders out and prisoners in.  \nTwo large gargoyles are on either side of the walkway leading in.  Several \nblood splatters cover the statues, you notice a single hand print on the \ngargoyle's face, an image caught forever.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13214
+   },
+   "south": {
+    "to": 13203
+   }
+  }
+ },
+ {
+  "vnum": 13214,
+  "name": "The Inner Gateway",
+  "description": "Entering the Village, you notice much hatred in everyone's eyes, the common\npeople mostly.  The background coloring is quite simple, very dull.  To your\nsouth is a heavy iron gateway.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13215
+   },
+   "east": {
+    "to": 13219
+   },
+   "south": {
+    "to": 13213
+   }
+  }
+ },
+ {
+  "vnum": 13215,
+  "name": "The Village Street",
+  "description": "A plain looking street with small, loose rocks covering the walkway.  There \nare a few burning patches of wood, left over from the homeless children and\nvillagers.  To the east is the village square and to the north continues the\nvillage street.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13216
+   },
+   "east": {
+    "to": 13232
+   },
+   "south": {
+    "to": 13214
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look west",
+    "description": "There is a single tree there, burning down to ash.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13216,
+  "name": "The Village Street",
+  "description": "A plain looking street with small, loose rocks covering the walkway.  There \nare a few burning patches of wood, left over from the homeless children and\nvillagers.  To the north and south continue the village street.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13217
+   },
+   "south": {
+    "to": 13215
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look west",
+    "description": "A raccoon stands here, sniffing a pile of ash, which was once a grand staw \nhome.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13217,
+  "name": "The Village Street",
+  "description": "A plain looking street with small, loose rocks covering the walkway.  A\ndescecrated wagon made of solid oak is off to the side, with a large pile of \ndirt within it.  The street continues north and south, and eastwards lies the \nVillage Square.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 13218
+   },
+   "east": {
+    "to": 13242
+   },
+   "south": {
+    "to": 13216
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look wagon",
+    "description": "A wagon made of solid oak, carrying a load of gravel and dirt sits here, \ndoing nothing.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13218,
+  "name": "A Bend in the Trail",
+  "description": "A rocky craig forces your progression soley to the east and south.  Off in \nthe distance the steady rumble of village life echos, along with the faint caw \nof a crow.  The ground is firm and cracked, the wind blows the barren dust around\nyour boots.  Leaning on an awkward slant, a delapedated signpost stands.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13243
+   },
+   "south": {
+    "to": 13217
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look sign",
+    "description": "Fire giant village to the south, slave pens to the east.\n"
+   },
+   {
+    "keyword": "look crow",
+    "description": "You see a dark black crow, calling out with a faint caw.  Depressing, huh?\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13219,
+  "name": "The Shopkeeper's Lane",
+  "description": "A street filled with merchants and shopkeepers, villagers and guards.  \nSeeing all the people, few notice the worn down trail and broken down \nshops.  To the north, you smell the auroma of freshly cooked lamb legs, \nand burning wood.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13220
+   },
+   "east": {
+    "to": 13221
+   },
+   "west": {
+    "to": 13214
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look north",
+    "description": "You see a crazed man, enjoying his job of gutting a partially alive chicken.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13220,
+  "name": "The Butcher's Quarters",
+  "description": "A sweet smell of roasted chicken, and grilled beef fills the air.  A ceiling \nwhich is pitch-black due to the flames of the stone grill.  Freshly killed cows \nhang in the back, most of them appear to be gutted and cleaved.  A huge giant walks\naround the room, cleaving, flipping and skining his meat.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13219
+   }
+  }
+ },
+ {
+  "vnum": 13221,
+  "name": "The Shopkeeper's Lane",
+  "description": "A street filled with merchants and shopkeepers, villagers and guards.  \nSeeing all the people, few notice the worn down trail and broken down shops.  \nTo the north you hear pounding, metal clashing onto metal, it's an armory.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13222
+   },
+   "east": {
+    "to": 13223
+   },
+   "west": {
+    "to": 13219
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look north",
+    "description": "You see a burly man pounding his large iron hammer and forging armor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13222,
+  "name": "The Fire Giant Armory",
+  "description": "The room is filled with battered iron breastplates and legplates, though \nthere are few platemail which gleam with perfection.  Most of the armors are huge,\nfor the giants of the village.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13221
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look breastplate",
+    "description": "You see a large breastplate, glowing and pulsing with energy.  On the front \nof the plate you see a pair of axes crossing one another.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13223,
+  "name": "The Shopkeeper's Lane",
+  "description": "A street filled with merchants and shopkeepers, villagers and guards.  \nSeeing all the people, few notice the worn down trail and broken down shops.  To \nthe north you see a foreign man selling various weapons.  Whereas to the east \nand west the lane continues.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13224
+   },
+   "east": {
+    "to": 13225
+   },
+   "west": {
+    "to": 13221
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look north",
+    "description": "You see a foreign man standing there, holding a shiny broadsword in his \nhands.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13224,
+  "name": "The Weaponsmith's Hut",
+  "description": "This room is filled with both nice looking and bad looking weapons.  There \nare racks hanging from the wooden walls, holding the items.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13223
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look weapons",
+    "description": "You see an array of daggers, maces and broadswords laying on the ground and\nhanging from racks.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13225,
+  "name": "The Shopkeeper's Lane",
+  "description": "A street filled with merchants and shopkeepers, villagers and guards.  \nSeeing all the people, few notice the worn down trail and broken down shops.  To \nthe north you see a foreign man selling various weapons.  Whereas to the west the \nlane continues.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13226
+   },
+   "east": {
+    "to": 13227
+   },
+   "west": {
+    "to": 13223
+   }
+  }
+ },
+ {
+  "vnum": 13226,
+  "name": "The General Store",
+  "description": "This room is filled with items to assist the common folk survive.  The room \nis black with a large white counter, where a giant sells his supplies.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 13225
+   }
+  }
+ },
+ {
+  "vnum": 13227,
+  "name": "A Bend in the Shopkeeper's Lane",
+  "description": "This street leads to both the village square, to the north.  And to the\nshopkeepers of the Fire giant village, to the west.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13228
+   },
+   "west": {
+    "to": 13225
+   }
+  }
+ },
+ {
+  "vnum": 13228,
+  "name": "The Southeastern Corner of the Village Square",
+  "description": "This room has a nice view of the sunset.  Off to the side is a gravel \nsidewalk and the rest is covered with dry dirt.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13237
+   },
+   "south": {
+    "to": 13227
+   },
+   "west": {
+    "to": 13229
+   }
+  }
+ },
+ {
+  "vnum": 13229,
+  "name": "The Southern Side of the Village Square",
+  "description": "A large statue stands off in the southern most side, a statue of the \nmysterious Efreeti.  A gravel walkway loops around the statue and then continues \nboth eastward and westward.  A dirt road leads north, into the central part of \nthe village square.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13236
+   },
+   "east": {
+    "to": 13228
+   },
+   "west": {
+    "to": 13230
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look statue",
+    "description": "A solid, marble statue standing nearly eighteen feet in height of the \nInfamous Efreeti.  The statue alone sends a shiver down your spine.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13230,
+  "name": "The Southcentral part of the Village Square",
+  "description": "Three large mounds of dirt are here in the middle of the road, their \npresence does absolutely nothing except for the village children to play around on.\nLooking beyond the mounds, a gravel walkway continues west, and a dirt road\nleads northward to the center of the village square, where the water \nfountain is.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13235
+   },
+   "east": {
+    "to": 13229
+   },
+   "west": {
+    "to": 13231
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look mound",
+    "description": "They are just large piles of dirt.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13231,
+  "name": "The Southern Side of the Village Square",
+  "description": "There is a gravel walkway at the southern end of this side of the village \nsquare, and a dirt roads leads west, north and east.  A single tree stands to \nthe side of the walkway, glowing with lovely green coloring.  Nearly fifteen \nfeet away there is a sundial.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13234
+   },
+   "east": {
+    "to": 13230
+   },
+   "west": {
+    "to": 13232
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look tree",
+    "description": "This appears to be the only tree within the village square, and it is a very \nhealthy tree too.\n"
+   },
+   {
+    "keyword": "look sundial",
+    "description": "It isn't a very good sundial, seems as though kids have set it up, but it \ndoes it's own function very well.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13232,
+  "name": "The Southwestern Corner of the Village Square",
+  "description": "This seems to be the main entrance to the village square, the dirt road \nwhich leads to the rest of the village square here is very worn down.  Most of the\ngravel has been scattered about over the dirt road.  There is a small wooden\nsign standing here, with splattered red blotches over it.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13233
+   },
+   "east": {
+    "to": 13231
+   },
+   "west": {
+    "to": 13215
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look sign",
+    "description": "Welcome to the Fire Giant Village Square.  There are various items which \nmake this the living center of the village square, and there has been an attempt \nto make this place as nice as possible.  If you are a traveller in need of water, \nthere is a fountain within the center of the village square.  Signed:  Efreeti\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13233,
+  "name": "The Western Side of the Village Square",
+  "description": "As you enter this edge of the village square, you are stunned by the \nhorrible stench, and then see a large mound of hot garbage.  This is obviously their\ndump, though it's in a bad location.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13234
+   },
+   "south": {
+    "to": 13232
+   }
+  }
+ },
+ {
+  "vnum": 13234,
+  "name": "Westcentral Section of the Village Square",
+  "description": "Within the middle of this section you see a circular gravel walkway, and \ninside the walkway is a garden of several pitch-black roses.  You hear a faint \nsound of splashing water to the east, and you see a large fountain.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13241
+   },
+   "east": {
+    "to": 13235
+   },
+   "south": {
+    "to": 13231
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look roses",
+    "description": "A heap of irregular pitch-black roses, they must be symbolic for something.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13235,
+  "name": "The Center of the Village Square",
+  "description": "This is the intersection of the village square, it leads to every direction.\nChildren and villagers wonder around, some carrying buckets full of water \nand others bathing in the white water of the stoned-hedged fountain.  A flock of\nbirds rest on top of the statue within the middle of the fountain.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13240
+   },
+   "east": {
+    "to": 13236
+   },
+   "south": {
+    "to": 13230
+   },
+   "west": {
+    "to": 13234
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look statue",
+    "description": "This is a statue of a large woman, both in height and muscular build.  Upon \nthe insignia around the neck, resembles the Mistress who has enslaved the Storm\ngiant prisoners.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13236,
+  "name": "Eastcentral Section of the Village Square",
+  "description": "Within the middle of this section you see a circular gravel walkway, and \ninside the walkway is a garden of several pitch-black roses.  You hear a faint \nsound of splashing water to the west, and you see a large fountain.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 13239
+   },
+   "east": {
+    "to": 13237
+   },
+   "south": {
+    "to": 13229
+   },
+   "west": {
+    "to": 13235
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look roses",
+    "description": "A heap of irregular pitch-black roses, they must be symbolic for something.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13237,
+  "name": "The Village Altar",
+  "description": "A large marble table with a white cloth sits here, and behind the altar is a\nPriest healing those whom ask and pay him.  A fancy set of gold plates and\ncups set up on the altar.  It is rumored that the altar is considered the \n\"altar of the damned\".\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "safe", "no_recall", "law", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 13238
+   },
+   "south": {
+    "to": 13228
+   },
+   "west": {
+    "to": 13236
+   }
+  }
+ },
+ {
+  "vnum": 13238,
+  "name": "The Northeastern Corner of the Village Square",
+  "description": "This room has a nice view of the sunset.  Off to the side is a gravel \nsidewalk and the rest is covered with dry dirt.\n",
+  "sector_type": 1,
+  "exits": {
+   "south": {
+    "to": 13237
+   },
+   "west": {
+    "to": 13239
+   }
+  }
+ },
+ {
+  "vnum": 13239,
+  "name": "The Northern Side of the Village Square",
+  "description": "There is a gravel walkway at the northern end of this side of the village \nsquare, and a dirt roads leads west, south and east.  A patch of ivy grows over the\ntrees in the near distance.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 13238
+   },
+   "south": {
+    "to": 13236
+   },
+   "west": {
+    "to": 13240
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look ivy",
+    "description": "The ivy appears to be suffocating the trees, killing them slowly, but surely.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13240,
+  "name": "The Northern Side of the Village Square",
+  "description": "There is a gravel walkway at the northern end of this side of the village \nsquare, and a dirt roads leads west, south and east.  A patch of ivy grows over the\ntrees in the near distance.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 13239
+   },
+   "south": {
+    "to": 13235
+   },
+   "west": {
+    "to": 13241
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look ivy",
+    "description": "Off in the near distance, a patch of ivy is noticeable.  The ivy seems to \novertake the trees and suffocates them, and they die slowly, but surely.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13241,
+  "name": "The Northern Side of the Village Square",
+  "description": "There is a gravel walkway at the northern end of this side of the village \nsquare, and a dirt roads leads west, south and east.  A patch of ivy grows over the\ntrees in the near distance.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13240
+   },
+   "south": {
+    "to": 13234
+   },
+   "west": {
+    "to": 13242
+   }
+  }
+ },
+ {
+  "vnum": 13242,
+  "name": "The Northwestern Corner of the Village Square",
+  "description": "This seems to be the main exit to the village square, the dirt road which \nleads to the rest of the village square here is very worn down.  Most of the \ngravel has been scattered about over the dirt road.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 13241
+   },
+   "west": {
+    "to": 13217
+   }
+  }
+ },
+ {
+  "vnum": 13243,
+  "name": "A worn trail",
+  "description": "Little more than a dirt track, this road leads east and west.  Cold, near \nlifeless trees of grey bark stretch thier long bony limbs to mesh and intertwine \nabove you.  All around you can hear the echoing clammour of the village to the \nsouth.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13244
+   },
+   "west": {
+    "to": 13218
+   }
+  }
+ },
+ {
+  "vnum": 13244,
+  "name": "The Hangman's Stump",
+  "description": "A grim sight unfolds before your eyes.  The path opens somewhat, arching\naround a large tree stump.  Twenty five feet from the ground a tall sturdy \nlimb stretches across the path, a hemp rope tied into a hangman's noose dangles\nfreely tossed by the gentle wind.  The noose seems a bit too short, and you\nfigure that a fall from that distance would not break a giant's neck, most \nwho meet thier fate here probably spend a few days in strangulation.  The path\ncontinues east and west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13245
+   },
+   "west": {
+    "to": 13243
+   }
+  }
+ },
+ {
+  "vnum": 13245,
+  "name": "A worn trail",
+  "description": "Little more than a dirt track, this road leads east and west.  The ground \nhere is soggy and damp, the stark yellow mud slurps in protest as you walk.  Cold,\nnear lifeless trees of grey bark stretch theirr long bony limbs to mesh and\nintertwine above you.  All around you can hear the echoing clammour of the\nvillage to the south.  At a glance to the west you see a large stump in the\nmiddle of the road.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13246
+   },
+   "west": {
+    "to": 13244
+   }
+  }
+ },
+ {
+  "vnum": 13246,
+  "name": "A Muddy Track",
+  "description": "The mud here makes the east and west trail difficult to navigate.  Each step\nneeding a touch more concentration and balance to avoid slipping into this\ndank muck.  Huge boot prints riddle the ground, some even deep enough to\nbegin collecting the soil's water and forming footshaped puddles.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13247
+   },
+   "west": {
+    "to": 13245
+   }
+  }
+ },
+ {
+  "vnum": 13247,
+  "name": "An Open Trail",
+  "description": "The trees seem to give way now to weeds and other tangled undergrowth.  A\nfew stumps pock-mark the edge of the trail.  The muddy ground is torn and\nslick, making it seem like an army had marched through this place.  You also\nnotice that to boot prints are of various sizes and depths now, no longer \nsouly the mark of giants, but other races aswell.  A strange awful smell reaches \nyour nose, causing you to momentarily hold your breath.  From here you can only\nwander east or west.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13248
+   },
+   "west": {
+    "to": 13246
+   }
+  }
+ },
+ {
+  "vnum": 13248,
+  "name": "An Open Trail",
+  "description": "The trees seem to give way now to weeds and other tangled undergrowth.  A\nfew stumps pock-mark the edge of the trail.  The muddy ground is torn and\nslick, making it seem like an army had marched through this place.  You also\nnotice that to boot prints are of various sizes and depths now, no longer \nsouly the mark of giants, but other races aswell.  A strange awful smell reaches \nyour nose, causing you to momentarily hold your breath.  To the east the trail \ntakes a turn, though west allows you straight passage.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 13249
+   },
+   "west": {
+    "to": 13247
+   }
+  }
+ },
+ {
+  "vnum": 13249,
+  "name": "A Muddy Bend",
+  "description": "A small group of slaves work quietly here clearing the sides of the trail \nfrom the under brush and stumps.  Omniously quiet, the only sound they seem to make\nis the rattle of the chains they wear.  To the south you can clearly see the\nentrance to the slave pens, the west offers you means to return to the \nvillage.\n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 13250
+   },
+   "west": {
+    "to": 13248
+   }
+  }
+ },
+ {
+  "vnum": 13250,
+  "name": "Entering the Slave Pens",
+  "description": "You are greeted with a tremendous stench.  This place seems to have been\ncarved out of a giant boulder, in stead of actually being built.  The walls, \nfloor and ceiling are uneaven and awkward, playing tricks on your equalibrium.  \nVery little light from a few small fires and cracks in the door above you filter \nabout the pens.  Dark forms mill about thier daily life, awaiting thier masters\ncommands.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 13249
+   },
+   "east": {
+    "to": 13256
+   },
+   "south": {
+    "to": 13251
+   }
+  }
+ },
+ {
+  "vnum": 13251,
+  "name": "Inside the Slave Pens",
+  "description": "Large iron rings are set into the floor here, creating a suitable place to \nlock away slaves.  The spatters of dried blood on the walls, and small row of\nstocks, give the impression that this place is reserved for those slaves in \nneed of dicipline.  Here the slave pens look more like a torture chamber, set in \nthe middle of the stone rooms, to display the fate of those slaves who do not\ncooperate.  Looking around nearly confused you, as there doesn't seem to be\na right angle in this place.  The room is devoid of decoration, save for the\ncobwebs on the ceiling.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 13250
+   },
+   "east": {
+    "to": 13255
+   },
+   "south": {
+    "to": 13252
+   }
+  }
+ },
+ {
+  "vnum": 13252,
+  "name": "A Dark Corner in the Slave Pens",
+  "description": "Urine stains and other unmentionables litter the cold floor and walls here. \nThe stench is nearly unbearable, none the less you notice a few spots on the \nfloor which look like they serve as sleeping areas.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 13251
+   },
+   "east": {
+    "to": 13253
+   }
+  }
+ },
+ {
+  "vnum": 13253,
+  "name": "Inside the Slave Pens",
+  "description": "Large iron rings are set into the floor here, creating a suitable place to \nlock away slaves.  The spatters of dried blood on the walls, and small row of\nstocks, give the impression that this place is reserved for those slaves in \nneed of dicipline.  Here the slave pens look more like a torture chamber, set in \nthe middle of the stone rooms, to display the fate of those slaves who do not\ncooperate.  Looking around nearly confused you, as there doesn't seem to be\na right angle in this place.  The room is devoid of decoration, save for the\ncobwebs on the ceiling.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 13255
+   },
+   "east": {
+    "to": 13259
+   },
+   "south": {
+    "to": 13254,
+    "description": "You see a large iron door.\n",
+    "keyword": "iron door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 13252
+   }
+  }
+ },
+ {
+  "vnum": 13254,
+  "name": "Efreeti's Domain",
+  "description": "This is a large room filled with the blazing heat of the sun.  The \ntemperature is unbearable living conditions, though standing in the back is \nan elemental.  The walls are made of thick, burning iron, and the ceiling \nstretches nearly two stories high.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "law", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 13253,
+    "keyword": "iron door",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 13255,
+  "name": "The Center of the Slave Pens",
+  "description": "A large pit occupies the middle of the cold stone floor here. This room is \nvast and spans two stories in height.  Against the southern face is a large \ncluttered altar, it stretches nearly to the ceiling and resembles a gigantic dragon \nskull. Large bronze brasiers light the room in a hazy orange and yellow glow.  You\nsence that this place was built with reverance, a strange feeling to be \ndirected to anything Giant.  This room itself seems to inspire a sense of awe that \nfills you and beckons to you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 13256
+   },
+   "east": {
+    "to": 13258
+   },
+   "south": {
+    "to": 13253
+   },
+   "west": {
+    "to": 13251
+   }
+  }
+ },
+ {
+  "vnum": 13256,
+  "name": "Inside the Slave Pens",
+  "description": "Large iron rings are set into the floor here, creating a suitable place to \nlock away slaves.  The spatters of dried blood on the walls, and small row of\nstocks, give the impression that this place is reserved for those slaves in \nneed of dicipline.  Here the slave pens look more like a torture chamber, set in \nthe middle of the stone rooms, to display the fate of those slaves who do not\ncooperate.  Looking around nearly confused you, as there doesn't seem to be\na right angle in this place.  The room is devoid of decoration, save for the\ncobwebs on the ceiling.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 13257
+   },
+   "south": {
+    "to": 13255
+   },
+   "west": {
+    "to": 13250
+   }
+  }
+ },
+ {
+  "vnum": 13257,
+  "name": "A Dark Corner in the Slave Pens",
+  "description": "Urine stains and other unmentionables litter the cold floor and walls here. \nThe stench is nearly unbearable, none the less you notice a few spots on the \nfloor which look like they serve as sleeping areas.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 13258
+   },
+   "west": {
+    "to": 13256
+   }
+  }
+ },
+ {
+  "vnum": 13258,
+  "name": "Inside the Slave Pens",
+  "description": "Large iron rings are set into the floor here, creating a suitable place to \nlock away slaves.  The spatters of dried blood on the walls, and small row of\nstocks, give the impression that this place is reserved for those slaves in \nneed of dicipline.  Here the slave pens look more like a torture chamber, set in \nthe middle of the stone rooms, to display the fate of those slaves who do not\ncooperate.  Looking around nearly confused you, as there doesn't seem to be\na right angle in this place.  The room is devoid of decoration, save for the\ncobwebs on the ceiling.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 13257
+   },
+   "south": {
+    "to": 13259
+   },
+   "west": {
+    "to": 13255
+   }
+  }
+ },
+ {
+  "vnum": 13259,
+  "name": "A Dark Corner in the Slave Pens",
+  "description": "Urine stains and other unmentionables litter the cold floor and walls here. \nThe stench is nearly unbearable, none the less you notice a few spots on the \nfloor which look like they serve as sleeping areas.  There is a small boulder \nwhich slides off to the side, leading to a dark passage.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 13258
+   },
+   "east": {
+    "to": 13260
+   },
+   "west": {
+    "to": 13253
+   }
+  }
+ },
+ {
+  "vnum": 13260,
+  "name": "A Dark Passage",
+  "description": "A secluded dark path, which seems to be in a small cave, leads further into\ndarkness eastwards and back to the slave pens west.  A small sign of stone\nwith etchings in it stands off to the side.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 13261
+   },
+   "west": {
+    "to": 13259
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look sign",
+    "description": "Enter at your own risk!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 13261,
+  "name": "A Dark Passage",
+  "description": "A steep slope causes you to fall downwards into a large pool of water.  You \nare able to travel outwards to the west, and looking southwards you see nothing, \nit is pitch-black.\n",
+  "sector_type": 6,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "consecrated"],
+  "exits": {
+   "south": {
+    "to": 13262
+   },
+   "west": {
+    "to": 13260
+   }
+  }
+ },
+ {
+  "vnum": 13262,
+  "name": "The Unholy Magicians Vault",
+  "description": "All the water you were just in has been drained from this vault.  The walls \nare made of heavy iron, the ceiling is made of rock and moss.  To the eastern \nside of the vault is a large picture.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "law", "no_gate", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 13261
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "look picture",
+    "description": "This is a picture of the one who calls himself the Unholy Magician.  He is\nobviously a giant due to his large face and stout shoulders.  He is wearing \nlong black robes and a large mantle peice around his neck.\n"
+   }
+  ]
+ }
+]

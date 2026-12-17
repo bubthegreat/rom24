@@ -1,30 +1,39 @@
-import random
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_game, hooks, merc, state_checks
+from rom24.flags import OffFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import merc
-from rom24 import const
-from rom24 import interp
-from rom24 import fight
-from rom24 import api
 
-
-def do_disarm(ctx):
+def do_disarm(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_disarm: try to knock your opponent's weapon away. Needs the skill, a fight, and a
+    weapon on them.
+    """
     ch = ctx.ch
-    argument = ctx.arg
     hth = 0
     chance = ch.get_skill("disarm")
     if chance == 0:
         ch.send("You don't know how to disarm opponents.\n")
         return
-    hth = ch.get_skill("hand to hand")
-    if (
-        not ch.get_eq("main_hand")
-        and hth == 0
-        or (ch.is_npc() and not ch.off_flags.is_set(merc.OFF_DISARM))
+    # Stock fight.c do_disarm: `get_eq_char(ch,WEAR_WIELD) == NULL &&
+    # ((hth = get_skill(ch,gsn_hand_to_hand)) == 0 || (IS_NPC(ch) &&
+    # !IS_SET(ch->off_flags,OFF_DISARM)))`. The OFF_DISARM test applies
+    # only to an unarmed NPC; an armed mob may always try.
+    if not ch.get_eq("main_hand"):
+        hth = ch.get_skill("hand to hand")
+    if not ch.get_eq("main_hand") and (
+        hth == 0
+        or (
+            ch.is_npc() and not cast("Npc", ch).off_flags & OffFlag.DISARM
+        )  # Npc: is_npc() on the line (see Living.is_npc)
     ):
         ch.send("You must wield a weapon to disarm.\n")
         return
@@ -46,11 +55,13 @@ def do_disarm(ctx):
 
     # skill
     if not ch.get_eq("main_hand"):
-        chance = chance * hth // 150
+        chance = game_utils.c_div(chance * hth, 150)
     else:
-        chance = chance * ch_weapon // 100
+        chance = game_utils.c_div(chance * ch_weapon, 100)
 
-    chance += (ch_vict_weapon // 2 - vict_weapon) // 2
+    # ch_vict_weapon // 2 - vict_weapon can go negative; c_div matches
+    # stock's truncating `/` instead of Python's floor `//`.
+    chance += game_utils.c_div(game_utils.c_div(ch_vict_weapon, 2) - vict_weapon, 2)
 
     # dex vs. strength
     chance += ch.stat(merc.STAT_DEX)
@@ -59,23 +70,20 @@ def do_disarm(ctx):
     # level
     chance += (ch.level - victim.level) * 2
 
+    chance = hooks.skill_chance(ch, victim, "disarm", chance)
     # and now the attack
-    if random.randint(1, 99) < chance:
-        state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats)
+    if game_utils.number_percent() < chance:
+        state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats, "disarm")
         fight.disarm(ch, victim)
         if ch.is_pc:
-            ch.check_improve("disarm", True, 1)
+            cast("Pc", ch).check_improve("disarm", True, 1)  # Pc: is_pc above (see Living.is_npc)
     else:
-        state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats)
+        state_checks.WAIT_STATE(ch, const.skill_table["disarm"].beats, "disarm")
         handler_game.act("You fail to disarm $N.", ch, None, victim, merc.TO_CHAR)
-        handler_game.act(
-            "$n tries to disarm you, but fails.", ch, None, victim, merc.TO_VICT
-        )
-        handler_game.act(
-            "$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT
-        )
+        handler_game.act("$n tries to disarm you, but fails.", ch, None, victim, merc.TO_VICT)
+        handler_game.act("$n tries to disarm $N, but fails.", ch, None, victim, merc.TO_NOTVICT)
         if ch.is_pc:
-            ch.check_improve("disarm", False, 1)
+            cast("Pc", ch).check_improve("disarm", False, 1)  # Pc: is_pc above (see Living.is_npc)
     fight.check_killer(ch, victim)
     return
 

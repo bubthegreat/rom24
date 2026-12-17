@@ -1,0 +1,15 @@
+[
+ {
+  "vnum": 200,
+  "name": "Skills",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "gods_only", "no_gate", "no_summon"],
+  "exits": {
+   "up": {
+    "to": 3054,
+    "key": 0
+   }
+  }
+ }
+]

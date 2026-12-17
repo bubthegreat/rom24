@@ -1,12 +1,11 @@
+from __future__ import annotations
+
 import logging
 import time
 
-logger = logging.getLogger(__name__)
+from rom24 import api, handler_game, merc
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import handler_game
-from rom24 import api
+logger = logging.getLogger(__name__)
 
 
 day_name = [
@@ -38,9 +37,10 @@ month_name = [
     "the Great Evil",
 ]
 
-def do_time(ctx):
+
+def do_time(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_time: show the game hour, day and month, the server start time and the system time."""
     ch = ctx.ch
-    argument = ctx.arg
     day = handler_game.time_info.day + 1
     suf = ""
     if day > 4 and day < 20:
@@ -57,9 +57,7 @@ def do_time(ctx):
     ch.send(
         "It is %d o'clock %s, Day of %s, %d%s the Month of %s.\n"
         % (
-            12
-            if (handler_game.time_info.hour % 12 == 0)
-            else handler_game.time_info.hour % 12,
+            12 if (handler_game.time_info.hour % 12 == 0) else handler_game.time_info.hour % 12,
             "pm" if handler_game.time_info.hour >= 12 else "am",
             day_name[day % 7],
             day,
@@ -67,11 +65,18 @@ def do_time(ctx):
             month_name[handler_game.time_info.month],
         )
     )
-    from rom24 import pyom
-
+    # Stock act_info.c 1706-1709: str_boot_time and ctime() both end in a
+    # newline, so stock prints a blank line after the boot time and the
+    # closing period on a line of its own. The time is current_time; the
+    # boot time is current_time as main() stamped it before boot
+    # (merc.boot_time, set in comm.boot_game: the virtual epoch under the
+    # harness clock). time.ctime has C ctime's format.
     ch.send(
         "ROM started up at %s\nThe system time is %s.\n"
-        % (time.ctime(pyom.startup_time), time.ctime(time.time()))
+        % (
+            time.ctime(merc.boot_time) + "\n",
+            time.ctime(merc.current_time) + "\n",
+        )
     )
     return
 

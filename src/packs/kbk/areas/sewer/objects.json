@@ -1,0 +1,802 @@
+[
+ {
+  "vnum": 7190,
+  "name": "ring silver",
+  "short_descr": "a glinting ring of silver",
+  "description": "A lovely silver ring has been left here.",
+  "material": "none",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 4,
+  "cost": 468,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   },
+   {
+    "location": 17,
+    "modifier": -1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 7200,
+  "name": "rod devil",
+  "short_descr": "the devil rod",
+  "description": "The mysterious devil rod lies on the floor.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 3, 4, 7, 4],
+  "level": 15,
+  "weight": 18,
+  "cost": 2300,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 15
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 15
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "devil rod",
+    "description": "This is indeed a mysterious rod.  It is dark black at the base but has four\nvery sharp purple tentacles at the end.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7201,
+  "name": "mace large",
+  "short_descr": "the large mace",
+  "description": "A large mace lies here.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 1, 10, 8, 0],
+  "level": 8,
+  "weight": 21,
+  "cost": 610,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 8
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "large mace",
+    "description": "The mace is pretty large with a weight of 10 lbs.  The head is actually four\npurple tentacles tied together.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7202,
+  "name": "mace small",
+  "short_descr": "the small mace",
+  "description": "A small mace has been left here.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 5, 8, 0],
+  "level": 8,
+  "weight": 21,
+  "cost": 480,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 8
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "small mace",
+    "description": "This weapon doesn't look like it does a lot of damage, but then you never know.\nIt consists of a black handle and a purple head.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7203,
+  "name": "cloak purple",
+  "short_descr": "a purple cloak",
+  "description": "A purple cloak lies on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [3, 3, 3, 3, 0],
+  "level": 15,
+  "weight": 12,
+  "cost": 1250,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 15
+   }
+  ]
+ },
+ {
+  "vnum": 7204,
+  "name": "potion neon blue",
+  "short_descr": "an neon blue potion",
+  "description": "A neon blue potion stands on the floor.",
+  "material": "none",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [14, "cure critical", "invisibility", "word of recall", ""],
+  "level": 17,
+  "weight": 9,
+  "cost": 1490
+ },
+ {
+  "vnum": 7205,
+  "name": "key black",
+  "short_descr": "a black key",
+  "description": "A black key has been left on the floor.",
+  "material": "none",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 7206,
+  "name": "skull white",
+  "short_descr": "a strange white skull",
+  "description": "A strange white skull lies on the floor looking at you.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "no_drop"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 24,
+  "cost": 10,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -4,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "writing text",
+    "description": "You read the number '666'.\n"
+   },
+   {
+    "keyword": "white skull",
+    "description": "The skull has two small horns in the forehead. You notice some writing on\nthe inside.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7208,
+  "name": "stick small light",
+  "short_descr": "a small stick",
+  "description": "A small stick lies here.",
+  "material": "none",
+  "item_type": "light",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 120, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 5,
+  "extra_descr": [
+   {
+    "keyword": "letters letter",
+    "description": "It reads 'Hold me'.\n"
+   },
+   {
+    "keyword": "small stick",
+    "description": "The small stick does not look interesting at all.  But just as you are going\nto throw it away you notice some small letters.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7209,
+  "name": "boots muddy",
+  "short_descr": "a pair of muddy boots",
+  "description": "A pair of muddy boots has been dropped here.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 21,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 7
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "The boots are muddy and they look well worn, but also very comfortable.",
+    "description": ""
+   }
+  ]
+ },
+ {
+  "vnum": 7210,
+  "name": "treasure coins",
+  "short_descr": "a huge treasure",
+  "description": "There is a huge treasure here, looking very valuable.",
+  "material": "none",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [400, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "treasure",
+    "description": "This looks like a whole lot of coins.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7211,
+  "name": "sword short",
+  "short_descr": "a short sword",
+  "description": "There lies a short sword.",
+  "material": "none",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 4, 11, 0],
+  "level": 5,
+  "weight": 15,
+  "cost": 540,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 7216,
+  "name": "claw red redclaw",
+  "short_descr": "a red dragon claw",
+  "description": "On the floor rests an enormous red claw.",
+  "material": "none",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 2, 15, 5, 0],
+  "level": 31,
+  "weight": 18,
+  "cost": 5800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 31
+   },
+   {
+    "location": 17,
+    "modifier": 2,
+    "level": 31
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "claw red redclaw",
+    "description": "This big claw looks like a part of a dragon.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7217,
+  "name": "plate breast silvery",
+  "short_descr": "a silvery breast plate",
+  "description": "There is a silvery breast plate on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [28, 28, 28, 28, 0],
+  "level": 32,
+  "weight": 30,
+  "cost": 12400,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "plate breast silvery",
+    "description": "On the breast plate you notice a relief of large rose. The metal seems to be \nsome kind of silver or platinum.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7218,
+  "name": "plates leg silvery",
+  "short_descr": "some silvery leg plates",
+  "description": "On the floor you see some silvery leg plates.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "legs"],
+  "value": [18, 18, 18, 18, 0],
+  "level": 32,
+  "weight": 25,
+  "cost": 10100,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "leg plates silvery",
+    "description": "They seem to be made from silver or platinum.  You see the outline of a rose.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7219,
+  "name": "gloves silvery",
+  "short_descr": "a pair of silvery gloves",
+  "description": "You can see a pair of silvery gloves on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "hands"],
+  "value": [13, 13, 13, 13, 0],
+  "level": 27,
+  "weight": 18,
+  "cost": 3700,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 27
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 27
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gloves silvery",
+    "description": "The gloves are made of silver threads.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7220,
+  "name": "helmet silvery",
+  "short_descr": "a silvery helmet",
+  "description": "The silvery helmet lies here.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "head"],
+  "value": [21, 21, 21, 21, 0],
+  "level": 32,
+  "weight": 24,
+  "cost": 10600,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "helmet silvery",
+    "description": "The helmet is made from platinum or silver and has a white fur brush attached\non the top.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7221,
+  "name": "shield",
+  "short_descr": "the shield of the rose",
+  "description": "The shield of the rose rests on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "shield"],
+  "value": [43, 43, 43, 43, 0],
+  "level": 30,
+  "weight": 36,
+  "cost": 5800,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -7,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shield",
+    "description": "On the shield you see a clear and perfect painting of a dark red rose on a white\nbackground. You also notice the inscription :'Pax Est Sanctuum'.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7222,
+  "name": "boots silvery",
+  "short_descr": "a pair of silvery boots",
+  "description": "A pair of silvery boots stand on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "feet"],
+  "value": [18, 18, 18, 18, 0],
+  "level": 32,
+  "weight": 21,
+  "cost": 10100,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "boots silvery",
+    "description": "The boots are made from a silvery metal.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7223,
+  "name": "plates arm silvery",
+  "short_descr": "some silvery arm plates",
+  "description": "On the floor you see some silvery arm plates.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "arms"],
+  "value": [21, 21, 21, 21, 0],
+  "level": 32,
+  "weight": 24,
+  "cost": 10100,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 32
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "plates arm silvery",
+    "description": "They seem to be made from silver or platinum. You see the outline of a rose.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7224,
+  "name": "cloak white",
+  "short_descr": "a white cloak",
+  "description": "A white cloak lies on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "about"],
+  "value": [19, 19, 19, 19, 0],
+  "level": 31,
+  "weight": 24,
+  "cost": 3700,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 31
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cloak white",
+    "description": "This is a very fine made cloak from an unknown material, in a bright white\ncolor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7298,
+  "name": "treasure coins",
+  "short_descr": "a huge treasure",
+  "description": "A huge treasure is lying here, looking very valuable.",
+  "material": "none",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [400, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "treasure",
+    "description": "Looks like a LOT of coins.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7299,
+  "name": "sword short",
+  "short_descr": "a short sword",
+  "description": "There lies a short sword.",
+  "material": "none",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 5, 2, 0],
+  "level": 7,
+  "weight": 15,
+  "cost": 610,
+  "extra_descr": [
+   {
+    "keyword": "short sword",
+    "description": "This is a very nice little weapon.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 7300,
+  "name": "backpack pack back",
+  "short_descr": "a backpack",
+  "description": "A backpack stands upright here.",
+  "material": "none",
+  "item_type": "container",
+  "wear_flags": ["take", "about"],
+  "value": [60, 5, 0, 6, 100],
+  "level": 0,
+  "weight": 24,
+  "cost": 100
+ },
+ {
+  "vnum": 7301,
+  "name": "beltpouch pouch",
+  "short_descr": "a large beltpouch",
+  "description": "A large beltpouch lies here on the ground.",
+  "material": "none",
+  "item_type": "container",
+  "wear_flags": ["take", "waist"],
+  "value": [5, 5, 0, 1, 100],
+  "level": 0,
+  "weight": 12,
+  "cost": 20
+ },
+ {
+  "vnum": 7303,
+  "name": "orb dragonorb",
+  "short_descr": "the Red DragonOrb",
+  "description": "A large reddish sphere is in the center of the room.",
+  "material": "none",
+  "item_type": "staff",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "hold"],
+  "value": [13, 10, 10, "frenzy", 0],
+  "level": 21,
+  "weight": 9,
+  "cost": 18600,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 21
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 7304,
+  "name": "red torso",
+  "short_descr": "a red dragon torso",
+  "description": "There is a pile of red dragonscale on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [23, 23, 23, 23, 0],
+  "level": 29,
+  "weight": 30,
+  "cost": 6400,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 7305,
+  "name": "leggings red",
+  "short_descr": "red dragonscale leggings",
+  "description": "On the floor you see two red dragonscale leggings.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "legs"],
+  "value": [15, 15, 15, 15, 0],
+  "level": 29,
+  "weight": 25,
+  "cost": 3700,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 7306,
+  "name": "claws dragonclaws red",
+  "short_descr": "a pair of red dragon claws",
+  "description": "You can see a pair of large red dragon claws on the floor.",
+  "material": "none",
+  "item_type": "furniture",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "hands"],
+  "value": [9, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 18,
+  "cost": 1150,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 7307,
+  "name": "skull dragonhelm red",
+  "short_descr": "a red dragonhelm",
+  "description": "A helmet fashioned into the likeness of a dragon skull is here.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [17, 17, 17, 17, 0],
+  "level": 29,
+  "weight": 24,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 29
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 7308,
+  "name": "shield red",
+  "short_descr": "the red dragon shield",
+  "description": "A large red dragon shield rests on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "shield"],
+  "value": [58, 58, 58, 58, 0],
+  "level": 35,
+  "weight": 36,
+  "cost": 6900,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 7309,
+  "name": "greaves red",
+  "short_descr": "a pair of a red dragon's rear claws",
+  "description": "A pair of a red dragon's rear claws is on the floor.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "feet"],
+  "value": [15, 15, 15, 15, 0],
+  "level": 29,
+  "weight": 21,
+  "cost": 3700,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 29
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   }
+  ]
+ },
+ {
+  "vnum": 7310,
+  "name": "arm guards red",
+  "short_descr": "red dragon arm guards",
+  "description": "On the ground you see two red arm guards.",
+  "material": "none",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good"],
+  "wear_flags": ["take", "arms"],
+  "value": [17, 17, 17, 17, 0],
+  "level": 29,
+  "weight": 24,
+  "cost": 3700,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 29
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   }
+  ]
+ }
+]

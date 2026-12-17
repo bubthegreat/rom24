@@ -1,0 +1,1089 @@
+[
+ {
+  "vnum": 13100,
+  "name": "The Holy of Holy's",
+  "description": "You have stepped into a place feeling unlike any other.  Your very being seems\nquestioned.  In every direction you glance, there seems to be endless stars. \nThe floor that had been present suddenly begins wavering in an eerie fashion.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 13101
+   }
+  }
+ },
+ {
+  "vnum": 13101,
+  "name": "A waiting room",
+  "description": "This room is lined with many luxurious furnishings and wall hangings.  The\nfloor is decorated in the same checkered layout that is found in other sections\nof the temple.  To the north is a door that reads 'All Power to Pope Medius.'\n",
+  "sector_type": 0,
+  "room_flags": ["safe"],
+  "exits": {
+   "north": {
+    "to": 13100
+   },
+   "east": {
+    "to": 13108
+   },
+   "south": {
+    "to": 13120
+   },
+   "west": {
+    "to": 13102
+   }
+  }
+ },
+ {
+  "vnum": 13102,
+  "name": "A waiting room",
+  "description": "This room is lined with many luxurious furnishings and wall hangings.  The floor\nis decorated in the same checkered layout that is found in other sections of the\ntemple.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13101
+   },
+   "south": {
+    "to": 13121
+   },
+   "west": {
+    "to": 13103
+   }
+  }
+ },
+ {
+  "vnum": 13103,
+  "name": "The Holy Chamber of Frost",
+  "description": "This room is very plain and unfurnished.  The floor seems to have concentric\ncircles drawn upon it.  In the center of these circles there stands a small\npyramid shaped structure that flashes with energy.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13102
+   },
+   "south": {
+    "to": 13122
+   },
+   "west": {
+    "to": 13104
+   }
+  }
+ },
+ {
+  "vnum": 13104,
+  "name": "A waiting room",
+  "description": "This room is lined with many luxurious furnishings and wall hangings.  The floor\nis decorated in the same checkered layout that is found in other sections of the\ntemple.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13103
+   },
+   "south": {
+    "to": 13123
+   },
+   "west": {
+    "to": 13105
+   }
+  }
+ },
+ {
+  "vnum": 13105,
+  "name": "The Holy Chamber of Water",
+  "description": "This room is very plain and unfurnished.  The floor seems to have concentric\ncircles drawn upon it.  In the center of these circles there stands a small\npyramid shaped structure that flashes with energy.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 13104
+   },
+   "south": {
+    "to": 13124
+   },
+   "west": {
+    "to": 13106
+   }
+  }
+ },
+ {
+  "vnum": 13106,
+  "name": "A waiting room",
+  "description": "This room is lined with many luxurious furnishings and wall hangings.  The floor\nis decorated in the same checkered layout that is found in other sections of the\ntemple.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13105
+   },
+   "south": {
+    "to": 13125
+   },
+   "west": {
+    "to": 13107
+   }
+  }
+ },
+ {
+  "vnum": 13107,
+  "name": "The Holy Chamber of Earth",
+  "description": "This room is very plain and unfurnished.  The floor seems to have concentric\ncircles drawn upon it.  In the center of these circles there stands a small\npyramid shaped structure that flashes with energy.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13106
+   },
+   "south": {
+    "to": 13126
+   }
+  }
+ },
+ {
+  "vnum": 13108,
+  "name": "A waiting room",
+  "description": "This room is lined with many luxurious furnishings and wall hangings.  The floor\nis decorated in the same checkered layout that is found in other sections of the\ntemple.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13109
+   },
+   "south": {
+    "to": 13119
+   },
+   "west": {
+    "to": 13101
+   }
+  }
+ },
+ {
+  "vnum": 13109,
+  "name": "The Holy Chamber of Air",
+  "description": "This room is very plain and unfurnished.  The floor seems to have concentric\ncircles drawn upon it.  In the center of these circles there stands a small\npyramid shaped structure that flashes with energy.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13110
+   },
+   "south": {
+    "to": 13118
+   },
+   "west": {
+    "to": 13108
+   }
+  }
+ },
+ {
+  "vnum": 13110,
+  "name": "A waiting room",
+  "description": "This room is lined with many luxurious furnishings and wall hangings.  The floor\nis decorated in the same checkered layout that is found in other sections of the\ntemple.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13111
+   },
+   "south": {
+    "to": 13117
+   },
+   "west": {
+    "to": 13109
+   }
+  }
+ },
+ {
+  "vnum": 13111,
+  "name": "The Holy Chamber of Fire",
+  "description": "This room is very plain and unfurnished.  The floor seems to have concentric\ncircles drawn upon it.  In the center of these circles there stands a small\npyramid shaped structure that flashes with energy.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13112
+   },
+   "south": {
+    "to": 13116
+   },
+   "west": {
+    "to": 13110
+   }
+  }
+ },
+ {
+  "vnum": 13112,
+  "name": "A waiting room",
+  "description": "This room is lined with many luxurious furnishings and wall hangings.  The floor\nis decorated in the same checkered layout that is found in other sections of the\ntemple.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13113
+   },
+   "south": {
+    "to": 13115
+   },
+   "west": {
+    "to": 13111
+   }
+  }
+ },
+ {
+  "vnum": 13113,
+  "name": "The Holy Chamber of Electricity",
+  "description": "This room is very plain and unfurnished.  The floor seems to have concentric\ncircles drawn upon it.  In the center of these circles there stands a small\npyramid shaped structure that flashes with energy.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13114
+   },
+   "west": {
+    "to": 13112
+   }
+  }
+ },
+ {
+  "vnum": 13114,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo. Barely discernable to the\nnorth is a heavy oaken door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13113
+   },
+   "west": {
+    "to": 13115
+   }
+  }
+ },
+ {
+  "vnum": 13115,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13112
+   },
+   "east": {
+    "to": 13114
+   },
+   "west": {
+    "to": 13116
+   }
+  }
+ },
+ {
+  "vnum": 13116,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo. Barely discernable to the\nnorth is a heavy oaken door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13111
+   },
+   "east": {
+    "to": 13115
+   },
+   "west": {
+    "to": 13117
+   }
+  }
+ },
+ {
+  "vnum": 13117,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13110
+   },
+   "east": {
+    "to": 13116
+   },
+   "west": {
+    "to": 13118
+   }
+  }
+ },
+ {
+  "vnum": 13118,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo. Barely discernable to the\nnorth is a heavy oaken door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13109
+   },
+   "east": {
+    "to": 13117
+   },
+   "west": {
+    "to": 13119
+   }
+  }
+ },
+ {
+  "vnum": 13119,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13108
+   },
+   "east": {
+    "to": 13118
+   },
+   "south": {
+    "to": 13127
+   },
+   "west": {
+    "to": 13120
+   }
+  }
+ },
+ {
+  "vnum": 13120,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13101
+   },
+   "east": {
+    "to": 13119
+   },
+   "west": {
+    "to": 13121
+   }
+  }
+ },
+ {
+  "vnum": 13121,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13102
+   },
+   "east": {
+    "to": 13120
+   },
+   "west": {
+    "to": 13122
+   }
+  }
+ },
+ {
+  "vnum": 13122,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo. Barely discernable to the\nnorth is a heavy oaken door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13103
+   },
+   "east": {
+    "to": 13121
+   },
+   "west": {
+    "to": 13123
+   }
+  }
+ },
+ {
+  "vnum": 13123,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13104
+   },
+   "east": {
+    "to": 13122
+   },
+   "west": {
+    "to": 13124
+   }
+  }
+ },
+ {
+  "vnum": 13124,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo. Barely discernable to the\nnorth is a heavy oaken door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13105
+   },
+   "east": {
+    "to": 13123
+   },
+   "west": {
+    "to": 13125
+   }
+  }
+ },
+ {
+  "vnum": 13125,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13106
+   },
+   "east": {
+    "to": 13124
+   },
+   "west": {
+    "to": 13126
+   }
+  }
+ },
+ {
+  "vnum": 13126,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo. Barely discernable to the\nnorth is a heavy oaken door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13107
+   },
+   "east": {
+    "to": 13125
+   }
+  }
+ },
+ {
+  "vnum": 13127,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo. Barely discernable to the\nnorth is a heavy oaken door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13119
+   },
+   "south": {
+    "to": 13128
+   }
+  }
+ },
+ {
+  "vnum": 13128,
+  "name": "A candlelit hallway",
+  "description": "Candles line the walls here.  The artwork is exquisite depicting many scenes of\ndragons and mages.  The hallway is silent, lacking even the most basic of sound. \nEvery step you take fails to emit any resounding echo.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13127
+   },
+   "south": {
+    "to": 13129
+   }
+  }
+ },
+ {
+  "vnum": 13129,
+  "name": "The Temple Altar",
+  "description": "This section of the sanctuary seems much like all the rest.  It holds the same\nbeautifully laid checkerboard pattern upon the floor.  Here in the center of\nthis area, you find a large golden altar.  Barely discernible here you can make\nout the shape of a door behind the altar.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13128
+   },
+   "east": {
+    "to": 13144
+   },
+   "south": {
+    "to": 13152
+   },
+   "west": {
+    "to": 13130
+   }
+  }
+ },
+ {
+  "vnum": 13130,
+  "name": "Northern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  To the east there stands a large altar, while to the\nsouth there can been seen a statue standing. Standing before you is a large\nstatue of a cloaked figure with the name 'Arch-Bishop Lirthyn' inscribed at its\nbase.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13129
+   },
+   "south": {
+    "to": 13153
+   },
+   "west": {
+    "to": 13131
+   }
+  }
+ },
+ {
+  "vnum": 13131,
+  "name": "Northern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  To the east there stands a large altar, while to the\nsouth there can been seen a statue standing.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13130
+   },
+   "south": {
+    "to": 13154
+   },
+   "west": {
+    "to": 13132
+   }
+  }
+ },
+ {
+  "vnum": 13132,
+  "name": "Northwest Corner of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13131
+   },
+   "south": {
+    "to": 13155
+   },
+   "west": {
+    "to": 13133
+   }
+  }
+ },
+ {
+  "vnum": 13133,
+  "name": "A small hallway",
+  "description": "The passageway here is simple and humble.  Unlike other areas of the Temple\nthere are no signs of expense or extravagance.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13132
+   },
+   "west": {
+    "to": 13134
+   }
+  }
+ },
+ {
+  "vnum": 13134,
+  "name": "A small hallway",
+  "description": "The passageway here is simple and humble.  Unlike other areas of the Temple\nthere are no signs of expense or extravagance.  There are doors here leading\nelsewhere.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13136
+   },
+   "east": {
+    "to": 13133
+   },
+   "south": {
+    "to": 13143
+   },
+   "west": {
+    "to": 13135
+   }
+  }
+ },
+ {
+  "vnum": 13135,
+  "name": "An Acolyte's Chambers",
+  "description": "The lighting in this room is considerably dimmer than the rest of the temple.\nThere is a small cot sitting on one corner of this room.  In the other there is\na small area with a pillow.  The walls are plain and simple with nothing\nadorning them.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13134
+   }
+  }
+ },
+ {
+  "vnum": 13136,
+  "name": "An Acolyte's Chambers",
+  "description": "The lighting in this room is considerably dimmer than the rest of the temple.\nThere is a small cot sitting on one corner of this room.  In the other there is\na small area with a pillow.  The walls are plain and simple with nothing\nadorning them.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13134
+   }
+  }
+ },
+ {
+  "vnum": 13143,
+  "name": "An Acolyte's Chambers",
+  "description": "The lighting in this room is considerably dimmer than the rest of the temple.\nThere is a small cot sitting on one corner of this room.  In the other there is\na small area with a pillow.  The walls are plain and simple with nothing\nadorning them.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13134
+   }
+  }
+ },
+ {
+  "vnum": 13144,
+  "name": "Northern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  To the west there stands a large altar, while to the\nsouth there can been seen a statue standing. Standing before you is a large\nstatue of a cloaked figure with the name 'Arch-Bishop Wyndstrom' inscribed at\nits base.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13145
+   },
+   "west": {
+    "to": 13129
+   }
+  }
+ },
+ {
+  "vnum": 13145,
+  "name": "Northern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  To the west there stands a large altar, while to the\nsouth there can been seen a statue standing.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13146
+   },
+   "south": {
+    "to": 13156
+   },
+   "west": {
+    "to": 13144
+   }
+  }
+ },
+ {
+  "vnum": 13146,
+  "name": "Northeast Corner of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13147
+   },
+   "south": {
+    "to": 13157
+   },
+   "west": {
+    "to": 13145
+   }
+  }
+ },
+ {
+  "vnum": 13147,
+  "name": "A small hallway",
+  "description": "The passageway here is simple and humble.  Unlike other areas of the Temple\nthere are no signs of expense or extravagance.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13148
+   },
+   "south": {
+    "to": 13158
+   },
+   "west": {
+    "to": 13146
+   }
+  }
+ },
+ {
+  "vnum": 13148,
+  "name": "A small hallway",
+  "description": "The passageway here is simple and humble.  Unlike other areas of the Temple\nthere are no signs of expense or extravagance.  There are doors here leading\nelsewhere.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13150
+   },
+   "east": {
+    "to": 13149
+   },
+   "south": {
+    "to": 13151
+   },
+   "west": {
+    "to": 13147
+   }
+  }
+ },
+ {
+  "vnum": 13149,
+  "name": "An Acolyte's Chambers",
+  "description": "The lighting in this room is considerably dimmer than the rest of the temple.\nThere is a small cot sitting on one corner of this room.  In the other there is\na small area with a pillow.  The walls are plain and simple with nothing\nadorning them.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 13148
+   }
+  }
+ },
+ {
+  "vnum": 13150,
+  "name": "An Acolyte's Chambers",
+  "description": "The lighting in this room is considerably dimmer than the rest of the temple.\nThere is a small cot sitting on one corner of this room.  In the other there is\na small area with a pillow.  The walls are plain and simple with nothing\nadorning them.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 13148
+   }
+  }
+ },
+ {
+  "vnum": 13151,
+  "name": "An Acolyte's Chambers",
+  "description": "The lighting in this room is considerably dimmer than the rest of the temple.\nThere is a small cot sitting on one corner of this room.  In the other there is\na small area with a pillow.  The walls are plain and simple with nothing\nadorning them.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13148
+   }
+  }
+ },
+ {
+  "vnum": 13152,
+  "name": "Center Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place. Standing before you is a large statue. This statue\nstands taller than all the others in the sanctuary.  Upon the base of this\nstructure lies the name 'Pope Medius' at its base.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13129
+   },
+   "east": {
+    "to": 13156
+   },
+   "south": {
+    "to": 13159
+   },
+   "west": {
+    "to": 13153
+   }
+  }
+ },
+ {
+  "vnum": 13153,
+  "name": "Center Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13130
+   },
+   "east": {
+    "to": 13152
+   },
+   "south": {
+    "to": 13160
+   },
+   "west": {
+    "to": 13154
+   }
+  }
+ },
+ {
+  "vnum": 13154,
+  "name": "Western Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place. Standing before you is a large statue of a cloaked\nfigure with the name 'Arch-Bishop Kraken' inscribed at its base.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13131
+   },
+   "east": {
+    "to": 13153
+   },
+   "south": {
+    "to": 13161
+   },
+   "west": {
+    "to": 13155
+   }
+  }
+ },
+ {
+  "vnum": 13155,
+  "name": "Western Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13132
+   },
+   "east": {
+    "to": 13154
+   },
+   "south": {
+    "to": 13162
+   }
+  }
+ },
+ {
+  "vnum": 13156,
+  "name": "Center Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13145
+   },
+   "east": {
+    "to": 13157
+   },
+   "south": {
+    "to": 13163
+   },
+   "west": {
+    "to": 13152
+   }
+  }
+ },
+ {
+  "vnum": 13157,
+  "name": "Eastern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place. To the west and south there can been seen statues\nstanding.  Standing before you is a large statue of a cloaked figure with the\nname 'Arch-Bishop Shiamoor' inscribed at its base.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13146
+   },
+   "east": {
+    "to": 13158
+   },
+   "south": {
+    "to": 13164
+   },
+   "west": {
+    "to": 13156
+   }
+  }
+ },
+ {
+  "vnum": 13158,
+  "name": "Eastern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  To the west and south there can been seen statues\nstanding.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13147
+   },
+   "south": {
+    "to": 13165
+   },
+   "west": {
+    "to": 13157
+   }
+  }
+ },
+ {
+  "vnum": 13159,
+  "name": "Southern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13152
+   },
+   "east": {
+    "to": 13163
+   },
+   "west": {
+    "to": 13160
+   }
+  }
+ },
+ {
+  "vnum": 13160,
+  "name": "Southern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  Standing before you is a large statue of a cloaked\nfigure with the name 'Arch-Bishop Shiamoor' inscribed at its base.  To the south\nis the largest iron door inside the temple.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13153
+   },
+   "east": {
+    "to": 13159
+   },
+   "south": {
+    "to": 13166
+   },
+   "west": {
+    "to": 13161
+   }
+  }
+ },
+ {
+  "vnum": 13161,
+  "name": "Southwest Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  To your west stands a simple wooden door while to your\nnorth and east stand large statues.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13154
+   },
+   "east": {
+    "to": 13160
+   },
+   "west": {
+    "to": 13162
+   }
+  }
+ },
+ {
+  "vnum": 13162,
+  "name": "Southwest Corner of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  In the southern side, the wall is somewhat broken down\nto where you might be able to squeeze through.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13155
+   },
+   "east": {
+    "to": 13161
+   },
+   "south": {
+    "to": 13167
+   }
+  }
+ },
+ {
+  "vnum": 13163,
+  "name": "Southern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  Standing before you is a large statue of a cloaked\nfigure with the name 'Arch-Bishop Shiamoor' inscribed at its base.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13156
+   },
+   "east": {
+    "to": 13164
+   },
+   "west": {
+    "to": 13159
+   }
+  }
+ },
+ {
+  "vnum": 13164,
+  "name": "Southern Section of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.  To the south is the exit of the Elemental Temple, while\nto the west stands a large statue.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13157
+   },
+   "east": {
+    "to": 13165
+   },
+   "south": {
+    "to": 13171
+   },
+   "west": {
+    "to": 13163
+   }
+  }
+ },
+ {
+  "vnum": 13165,
+  "name": "Southeastern Corner of the Sanctuary",
+  "description": "This room is spacious and heavily adorned.  The ceilings are incredibly high,\nseemingly able to house even the largest of dragons.  The floor is tiled in a\ncheckerboard fashion of silver and gold.  There resounds the echoes of lightly\nuttered sounds all about.  The air carries a light scent of burned incense that\nis impossible to place.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13158
+   },
+   "west": {
+    "to": 13164
+   }
+  }
+ },
+ {
+  "vnum": 13166,
+  "name": "A Blood Stained Hall",
+  "description": "You find yourself caught in a moment of morbid fascination as you behold a vast\nhall of Polished marble. Bas-reliefs and corded stone sequences dance and frolic\nin splendid array around the base of both the floor and ceiling. The decorative\ntrim is set in pictograms depicting jolly cherubs and harp wielding angels,\nseemingly calm and serene. As you gaze to the floor however, your stomach\nwretches. A thick sticky trail of old blood streaks the once proud marble floor.\nSplatters of blood line the once chaste pillars as pools of dried caked blood\npool about their base. This room has been desecrated in ways only read about in\nfaerie tale. Streaks of blood paint the cold marble wall, you think you see a\nhand print, forever caught upon it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13160
+   }
+  }
+ },
+ {
+  "vnum": 13167,
+  "name": "A Dark Hallway",
+  "description": "Dark marble covers this room, on either side of you there are pillars that hold\nup this hallway. It too dark to make much of anything out, but as you walk, you\nhear a crunching sound, like the sound of stepped on pests.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13162
+   },
+   "south": {
+    "to": 13168
+   }
+  }
+ },
+ {
+  "vnum": 13168,
+  "name": "A Dark Hallway",
+  "description": "Dark marble covers this room, on either side of you there are pillars that hold\nup this hallway. It too dark to make much of anything out, but as you walk, you\nhear a crunching sound, like the sound of stepped on pests.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13167
+   },
+   "south": {
+    "to": 13169
+   }
+  }
+ },
+ {
+  "vnum": 13169,
+  "name": "A Dark Hallway",
+  "description": "Dark marble covers this room, on either side of you there are pillars that hold\nup this hallway. It too dark to make much of anything out, but as you walk, you\nhear a crunching sound, like the sound of stepped on pests. Through the cracks\nof a large wooden door, you see a faint shimmer of light.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13168
+   },
+   "west": {
+    "to": 13170
+   }
+  }
+ },
+ {
+  "vnum": 13170,
+  "name": "A Shadowy Room",
+  "description": "A stout wooden perimeter encircles this room. The center area has been dropped\ndown about a foot and a half with a single step leading down. The lowered floor\nseems oddly warm to the touch. Upon close inspection you notice the wood has\nbeen worn to a fine grain, save for the occasional knick and gouge caused by\nweapons. A tattered war banner of a forgotten general flaps in a gentle breeze,\nmounted on a sturdy iron bar in the northern part of the room. While standing on\nthe raised perimeter you get the impression that you're in an audience, the view\nof the center seems prominent, and functional.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 13169
+   }
+  }
+ },
+ {
+  "vnum": 13171,
+  "name": "Hallway leading to the Sanctuary",
+  "description": "This room is considerably smaller than the foyer entrance next to it. The walls\nare plain and unadorned, drastically contrasting with the exquisite murals found\nelsewhere.  To the north there is a large door leading to a dimly lit sanctuary. \nLight murmers and gutteral tones can be heard coming from beyond the door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13164
+   },
+   "south": {
+    "to": 13172
+   }
+  }
+ },
+ {
+  "vnum": 13172,
+  "name": "The Foyer of the Temple",
+  "description": "You are in a large room leading to a large golden door to the north. As you\nlook around you notice that barely discernible in the dankly lit foyer there is a\nmural etched into the ceiling with great care.  The floor beneath your feet is\nalso of the highest quality being tiled in the finest of mithril.  In the center\nof the foyer there stands a small plaque.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 13171
+   },
+   "east": {
+    "to": 1300
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plaque ",
+    "description": "This Temple was Erected by Amlaruil and Deomanix"
+   }
+  ]
+ }
+]

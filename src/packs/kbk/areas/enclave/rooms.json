@@ -1,0 +1,1534 @@
+[
+ {
+  "vnum": 18100,
+  "name": "Outside the howling hole",
+  "description": "A strong chilling wind blows over you as it rushes down into a gaping hole\nin the ground. The dark ruins above you prevents any real view of what\nlies down below. All you know is that some terrible howling is coming from\nwithin. Above you soft grey light filters in from the ruins.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "no_mob"],
+  "exits": {
+   "up": {
+    "to": 13852,
+    "keyword": "rock boulder secret",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "down": {
+    "to": 18101,
+    "description": "Only pitch-black night can be seen.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18101,
+  "name": "Inside the howling hole",
+  "description": "This hole is dark and confined and the chilling winds from above blow down\nthe hole with stunning force. A small pile of torn, crushed bones has been\nthrown in here like garbage. A hole leads up out of the hole and some dried\nencrusted bones have been piled up to the west, partly blocking out a tunnel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18102,
+    "description": "Some bones have been piled up, partly blocking the view of a tunnel.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 18100,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18102,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building.\nThe darkness is almost total and cruel howling echoes all around you. In\nthe distance you can hear the sounds of flesh being rendered apart. A pile\nof bones has been stacked to the east, partly blocking out some dark room\nbeyond.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18103,
+    "key": 0
+   },
+   "east": {
+    "to": 18101,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 18111,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18103,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building.\nThe darkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18102,
+    "key": 0
+   },
+   "west": {
+    "to": 18104,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18104,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building. The\ndarkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18103,
+    "description": "a dark hallway.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 18105,
+    "description": "a dark hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18105,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building. The\ndarkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18104,
+    "description": "a dark hallway.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 18106,
+    "description": "a dark hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18106,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building. The\ndarkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18105,
+    "description": "a dark hallway.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 18107,
+    "description": "a dark hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18107,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building. The\ndarkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart. Someone has\npiled up bones to the east, blocking out a room of some sort.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18106,
+    "description": "a dark hallway.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 18112,
+    "description": "a pile of bones partly block the view of a dark room.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 18108,
+    "description": "a dark hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18108,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building. The\ndarkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18107,
+    "description": "a dark hallway.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 18109,
+    "description": "a dark hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18109,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building.\nThe darkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18110,
+    "description": "a dark hallway.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 18108,
+    "description": "a dark hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18110,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building. The\ndarkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18111,
+    "description": "a dark hallway.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 18109,
+    "description": "a dark hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18111,
+  "name": "In a dark hallway",
+  "description": "This hallway appears to have been part of some old, long gone building. The\ndarkness is almost total and cruel howling echoes all around you. In the\ndistance you can hear the sounds of flesh being rendered apart.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18102,
+    "description": "a dark hallway.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 18110,
+    "description": "a dark hallway.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18112,
+  "name": "In a collapsed room",
+  "description": "This room has been crushed in by the surrounding mountains and is much the\nworse for wear. Through a hole below you there comes the sounds of demonic\nscreaming and insidious snarling. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18107,
+    "description": "a pile of bones partly block the view of a dark room.\n",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 18113,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18113,
+  "name": "The entrance to the enclaves",
+  "description": "The darkness here is absolute, and there is a stench of decay in the air.\nAll around you the walls close in and the darkness clings to your soul.\nThere is a way up here or you can head west into the enclave.\n ",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18126,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 18112,
+    "description": "A dark room lies above.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18114,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18115,
+    "description": "It's too dark to see.\n"
+   },
+   "up": {
+    "to": 13852,
+    "key": 0,
+    "flags": ["isdoor", "closed", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 18115,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18116,
+    "description": "It's too dark to see.\n"
+   },
+   "east": {
+    "to": 18114,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18116,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18117,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18115,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18117,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18121,
+    "description": "It's too dark to see.\n"
+   },
+   "east": {
+    "to": 18124,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18116,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18120,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18118,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18119,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18119,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18120,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18118,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18120,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18117,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18119,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18121,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18122,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18117,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18122,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18121,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18123,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18123,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18122,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18124,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18125,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18117,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18125,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18126,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18124,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18126,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it. A small side corridor leads east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18127,
+    "description": "It's too dark to see.\n"
+   },
+   "east": {
+    "to": 18113,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18125,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18127,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18128,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18126,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18128,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18132,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18127,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18129,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18129,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18130,
+    "description": "It's too dark to see.\n"
+   },
+   "east": {
+    "to": 18128,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18130,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18131,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18129,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18131,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18130,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18132,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18133,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18128,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18133,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18134,
+    "description": "It's too dark to see.\n"
+   },
+   "east": {
+    "to": 18143,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18132,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18134,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18135,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18133,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18135,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18136,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18134,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18136,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18137,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18135,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18137,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18142,
+    "description": "It's too dark to see.\n"
+   },
+   "east": {
+    "to": 18138,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18141,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18136,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18138,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18139,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18137,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18139,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18140,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18138,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18140,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18139,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18141,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18137,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18142,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18137,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18143,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18144,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18133,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18144,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18145,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18143,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18145,
+  "name": "Within the darkened enclaves",
+  "description": "The darkness clings to your very soul and the walls seem to be moving in on\nyou. Somewhere a creature lets out a howl of anguish, and sounds of tearing\nflesh accompany it. Some thick spider webs have been strung across the\ncorridor to the east while to the south faint trails of webbing hang from\nthe roof.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18144,
+    "description": "It's too dark to see.\n"
+   },
+   "east": {
+    "to": 18146,
+    "description": "Something seems to have blocked the way with thick webs.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 18148,
+    "description": "Some thick sticky webs hang cascade down the corridor.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18146,
+  "name": "It's too dark to see!",
+  "description": "You can't see a thing, the darkness is almost total.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18147,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 18145,
+    "description": "Something seems to have blocked the way with thick webs.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18147,
+  "name": "It's too dark to see!",
+  "description": "You can't see a thing, the darkness is almost total.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18146,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18148,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18145,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 18149,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18149,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18148,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 18150,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 18154,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18150,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18151,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 18149,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18151,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18150,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 18152,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18152,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18151,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 18153,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18153,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18152,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18154,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18149,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 18155,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18155,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18154,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 18156,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18156,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18155,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 18157,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18157,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18156,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 18161,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 18166,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18158,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18158,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18157,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 18159,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18159,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18160,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 18158,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18160,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18159,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18161,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18162,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 18157,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 18162,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18163,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 18161,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18163,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18162,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 18164,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18164,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18163,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 18165,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18165,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard. A section of the floor has been caved in to\nmake a large jagged hole.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18164,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 18169,
+    "description": "The darkness is total in that direction.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18166,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18157,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 18167,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18167,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18166,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 18168,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18168,
+  "name": "A webbed corridor in the enclaves",
+  "description": "Thick sticky spider webs hang from the roof and floor, trying to catch you\nlike some insect. The darkness makes it hard to see them and you are soon\ntotally wrapped in the silky fine strands. Small spiders the size of your\nhand crawl over and around you but seem uninterested. All around you loud\nclicking sounds can be heard....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18167,
+    "description": "It's too dark to see.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18169,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18170,
+    "description": "It's too dark to see.\n"
+   },
+   "up": {
+    "to": 18165,
+    "description": "It's too dark to see.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 18170,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18171,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18181,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18169
+   }
+  }
+ },
+ {
+  "vnum": 18171,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18172,
+    "description": "It's too dark to see.\n"
+   },
+   "south": {
+    "to": 18170,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18172,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...To the north is a mass of thick webs that seem as tough as\niron.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18173,
+    "description": "Massive thick strands of spider web.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 18174,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18171,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18173,
+  "name": "On a huge web",
+  "description": "The corridor has opened out onto a huge web spanning a vast bottomless pit.\nWebs extend in all directions and leave almost nothing untouched. Large\nspiders of all sizes crawl across it in response to your prescence. Somewhere\nin the distance a huge round shape uncurls and rises up on huge hairy legs.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18172,
+    "description": "Large thick webs block the way.\n",
+    "keyword": "web",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18174,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 18175,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18172,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18175,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...a huge black door is in the eastern wall.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18174,
+    "description": "Its too dark to see.\n"
+   },
+   "east": {
+    "to": 18176,
+    "description": "It's too dark to see.\n",
+    "keyword": "black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 18178,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18176,
+  "name": "In a throne room",
+  "description": "A huge throne of ebonite set into the eastern wall dominates this room.\nScattered around it are dozens of corpses, ranging from small to gigantic,\nbut all ripped and shredded. The aura of evil that resides here is so total\nthat you feel your very soul shrivel up. A door leads west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18177,
+    "keyword": "throne",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 18175,
+    "description": "It's too dark to see.\n",
+    "keyword": "black door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18177,
+  "name": "In the altar room",
+  "description": "Darkness and silence. This room seems almost tranquil, as if somehow\nseperated in space from the rest of the area.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 18176,
+    "keyword": "throne",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 18178,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18175,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18179,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18179,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 18178,
+    "description": "It's too dark to see.\n"
+   },
+   "west": {
+    "to": 18181,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ },
+ {
+  "vnum": 18181,
+  "name": "In the Lower enclaves",
+  "description": "A soft chill breeze rustles through the corridor. Your light flickers and\ndies, only to flare back up again in the darkness. Around you the cries of\ndemonkind intensify. From the back of your mind you sense something evil\ncomes this way...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 18170,
+    "description": "It's too dark to see.\n"
+   },
+   "east": {
+    "to": 18179,
+    "description": "It's too dark to see.\n"
+   }
+  }
+ }
+]

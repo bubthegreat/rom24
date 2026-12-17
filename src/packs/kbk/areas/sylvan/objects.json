@@ -1,0 +1,89 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 8,
+    "limit": 1,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 8900,
+  "name": "young sapling",
+  "short_descr": "the Young Sapling",
+  "description": "the Young Sapling is here.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["glow", "no_purge", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, "", 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 8901,
+  "name": "pit",
+  "short_descr": "a deep pit in the earth",
+  "description": "A deep pit has been shoveled here into the earth.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_locate", "burn_proof"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10,
+    "restrict": ["sylvan"]
+   }
+  },
+  "vnum": 8903,
+  "name": "An herbal balm",
+  "short_descr": "an herbal balm",
+  "description": "A frothing mess oozes out of a leather skin here.",
+  "material": "leather",
+  "item_type": "potion",
+  "extra_flags": ["hum", "inventory"],
+  "wear_flags": ["take"],
+  "value": [51, "cure disease", "refresh", "refresh", ""],
+  "level": 51,
+  "weight": 5,
+  "cost": 30500
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10,
+    "restrict": ["sylvan"]
+   }
+  },
+  "vnum": 8913,
+  "name": "A tightly packed bundle of herbs",
+  "short_descr": "a tightly packed bundle of herbs",
+  "description": "A tiny bundle of herbs lies forgotten on the floor.",
+  "material": "plant",
+  "item_type": "pill",
+  "extra_flags": ["inventory", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [51, "fly", "detect invis", "poison", ""],
+  "level": 51,
+  "weight": 4,
+  "cost": 50000,
+  "extra_descr": [
+   {
+    "keyword": "herbs",
+    "description": "The herbs are bundled tightly in catgut and smell rather pungent. You can see a lone\nberry of the deepest shade of crimson tucked firmly in the middle of the bundle. You\nthink you recognize the berry as being dangerous, but you can never tell.\n"
+   }
+  ]
+ }
+]

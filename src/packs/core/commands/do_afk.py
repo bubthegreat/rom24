@@ -1,21 +1,23 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, merc
+from rom24.flags import CommFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-
 
 # afk command
-def do_afk(ctx):
+def do_afk(ctx: api.CommandCtx) -> None:
+    """Toggle AFK mode. Turning it off reminds the player to type 'replay' for missed tells."""
     ch = ctx.ch
-    argument = ctx.arg
-    if ch.comm.is_set(merc.COMM_AFK):
+    if ch.comm & CommFlag.AFK:
         ch.send("AFK mode removed. Type 'replay' to see tells.\n")
-        ch.comm.rem_bit(merc.COMM_AFK)
+        ch.comm &= ~CommFlag.AFK
     else:
         ch.send("You are now in AFK mode.\n")
-        ch.comm.set_bit(merc.COMM_AFK)
+        ch.comm |= CommFlag.AFK
+
 
 api.register("afk", do_afk, pos=merc.POS_SLEEPING, level=0, log=merc.LOG_NORMAL, show=1)

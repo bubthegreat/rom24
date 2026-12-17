@@ -1,0 +1,1537 @@
+[
+ {
+  "vnum": 16100,
+  "name": "A trail leading up the mountain",
+  "description": "Up this side trail through the Vingaard Mountains, elevation increases\nslowly but steadily, so little that you are not quite going up the mountain,\nbut enough so that you're not on a hillside. You can't see too well to the\neast, but something is up there ... Something that you can feel here. Cold\nfog and mist blankets the ground, condensing on your armor, chilling you\nmore than it should. It is, after all, just mist. Maybe there's a place that\nyou can rest up ahead. Back west lie the mountains. \n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 900,
+    "key": 0
+   },
+   "east": {
+    "to": 16101,
+    "description": "The path heads up a mountain. \n"
+   },
+   "south": {
+    "to": 11000
+   }
+  }
+ },
+ {
+  "vnum": 16101,
+  "name": "A trail leading up the mountain",
+  "description": "Up this side trail through the Vingaard Mountains, elevation increases\nslowly but steadily, so little that you are not quite going up the mountain,\nbut enough so that you're not on a hillside. You can't see too well to the\neast, but something is up there ... Something that you can feel here, very\nstrongly. Cold fog and mist blankets the ground, condensing on your armor,\nchilling you more than it should. It is, after all, just mist. Maybe there's\na place that you can rest up ahead. Back west lie the mountains. \n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16102,
+    "description": "It looks like it leads to a castle of some sort. \n"
+   },
+   "west": {
+    "to": 16100,
+    "description": "The path leads back to the mountains. \n"
+   }
+  }
+ },
+ {
+  "vnum": 16102,
+  "name": "Before a stone keep",
+  "description": "You stand before a mighty fortress of cold, hard grey stone. A feeling of\ndread and chill overtakes you upon looking at its tall spires and high\nfortifications. A large wooden door is the only visible entrance into this\nkeep. Wind howls all about, cold wind mixed with cold rain. It beats on your\nskin mercilessly. Overhead, the sky darkens and thunder rolls in the\ndistance. And you notice that there are very few footprints in the dusty\nsoil of the Vingaard mountains here; only deep, heavy impressions in the\nground and some fairly gaunt-looking steps, as if a creature with bony feet\nwalked here. Back west, the trail through the Vingaard mountains goes back\nto what feels much safer. \n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16103,
+    "description": "Large wooden doors mark the entrance into the Keep. \n",
+    "keyword": "wooden door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 16101,
+    "description": "The trail leads back down the mountain. \n"
+   }
+  }
+ },
+ {
+  "vnum": 16103,
+  "name": "Foyer of Dargaard Keep",
+  "description": "Horror. Destruction. Hate. Nothing else can shove its way into your mind.\nThis is Dargaard Keep, or it was. How long has it stood undiscovered? Cries\necho across the ruins. They sound unearthly and undead, and you get the\ndistinct feeling that he is here ... Lord Soth. Damned by his elven wife as\nthe Cataclysm struck Krynn to wander the realm in an eternal, dreadful life\nin this very place ... The man who was once the bravest and most honorable\nSolamnic Knight, now cursed to unlife until Krynn is destroyed again. To the\nwest, regardless of what may be there, it is much safer, in the Vingaard\nmountains, even in the dark. Up here, nobody can hear you scream. Nobody can\ncome help you. Nobody will find your body. Up here all alone, let alone in\nthe dark. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16104,
+    "description": "The hallway continues to the east. \n"
+   },
+   "west": {
+    "to": 16102,
+    "description": "The Vingaard range is back west. \n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16104,
+  "name": "Inside the Keep",
+  "description": "Footsteps echo faintly in the distant, narrow stone halls of the Keep. An\ninsubstantial shadow moves before you, brushing your cheek, freezing it for\na moment or two. Cries echo in the night, torches flicker eerie bluish-white\nlight all about the keep, casting shadows that look like they're moving ...\nOr are they doing that on their own? The darkness overwhelms you when you\nlook at one of them, lancing your eyes and stabbing into your skull. Back\nwest, where it's safe, no matter what lies there, is the Vingaard mountain\nrange. North, south and east, the halls stretch on, stretching on when you\nlook at them. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16105
+   },
+   "east": {
+    "to": 16107
+   },
+   "south": {
+    "to": 16106
+   },
+   "west": {
+    "to": 16103
+   }
+  }
+ },
+ {
+  "vnum": 16105,
+  "name": "Inside the Keep",
+  "description": "Footsteps echo faintly in the distant, narrow stone halls of the Keep. An\ninsubstantial shadow moves before you, brushing your cheek, freezing it for\na moment or two. Cries echo in the night, torches flicker eerie bluish-white\nlight all about the keep, casting shadows that look like they're moving ...\nOr are they doing that on their own? The darkness overwhelms you when you\nlook at one of them, lancing your eyes and stabbing into your skull. North\nand south, the hall stretches on, seeming to stretch even more when you look\ndown its length. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16108,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 16104
+   }
+  }
+ },
+ {
+  "vnum": 16106,
+  "name": "Inside the Keep",
+  "description": "Footsteps echo faintly in the distant, narrow stone halls of the Keep. An\ninsubstantial shadow moves before you, brushing your cheek, freezing it for\na moment or two. Cries echo in the night, torches flicker eerie bluish-white\nlight all about the keep, casting shadows that look like they're moving ...\nOr are they doing that on their own? The darkness overwhelms you when you\nlook at one of them, lancing your eyes and stabbing into your skull. North\nand south, the hall stretches on, seeming to stretch even more when you look\ndown its length. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16104
+   },
+   "south": {
+    "to": 16109,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16107,
+  "name": "The main hallway of Dargaard",
+  "description": "You walk down a large, wide hallway that is covered with old tapestries\nand paintings. Torches burn mysteriously, lighting the hall with blue-white\nflame. A strange mist hangs low to the floor, chilling your legs as you walk\nthrough it. It seems to exist on its own volition. A coldness fills the air,\nan unnatural coldness; it is like the coldness of death. Cries echo through\nthe ruins of the stone keep. They sound sad and mournful, singing a\nterrifyingly beautiful song in an elven voice. The hall looms on to the\neast, and the entrance to the keep is west. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16110
+   },
+   "west": {
+    "to": 16104
+   }
+  }
+ },
+ {
+  "vnum": 16108,
+  "name": "Inside the Keep",
+  "description": "Footsteps echo faintly in the distant, narrow stone halls of the Keep. An\ninsubstantial shadow moves before you, brushing your cheek, freezing it for\na moment or two. Cries echo in the night, torches flicker eerie bluish-white\nlight all about the keep, casting shadows that look like they're moving ...\nOr are they doing that on their own? The darkness overwhelms you when you\nlook at one of them, lancing your eyes and stabbing into your skull. South,\nthe hall stretches on, seeming to stretch even more when you look down its\nlength. A small stair winds its way up into the next floor above you. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16105,
+    "flags": ["isdoor"]
+   },
+   "up": {
+    "to": 16118
+   }
+  }
+ },
+ {
+  "vnum": 16109,
+  "name": "Inside the Keep",
+  "description": "Footsteps echo faintly in the distant, narrow stone halls of the Keep. An\ninsubstantial shadow moves before you, brushing your cheek, freezing it for\na moment or two. Cries echo in the night, torches flicker eerie bluish-white\nlight all about the keep, casting shadows that look like they're moving ...\nOr are they doing that on their own? The darkness overwhelms you when you\nlook at one of them, lancing your eyes and stabbing into your skull. North,\nthe hall stretches on, seeming to stretch even more when you look down its\nlength. A small stair winds its way up into the next floor above you. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16106,
+    "flags": ["isdoor"]
+   },
+   "up": {
+    "to": 16119
+   }
+  }
+ },
+ {
+  "vnum": 16110,
+  "name": "The main hallway of Dargaard",
+  "description": "You walk down a large, wide hallway that is covered with old tapestries\nand paintings. Torches burn mysteriously, lighting the hall with blue-white\nflame. A strange mist hangs low to the floor, chilling your legs as you walk\nthrough it. It seems to exist on its own volition. A coldness fills the air,\nan unnatural coldness; it is like the coldness of death. Cries echo through\nthe ruins of the stone keep. They sound sad and mournful, singing a\nterrifyingly beautiful song in an elven voice. The hall looms on to the\neast, and the entrance to the keep is west. A stairwell, which is set in the\nnorth wall, leads to a second floor. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16112
+   },
+   "west": {
+    "to": 16107
+   },
+   "up": {
+    "to": 16111
+   }
+  }
+ },
+ {
+  "vnum": 16111,
+  "name": "Second floor landing",
+  "description": "At the top of the main stair, no fog floats low to the ground. It is\nreplaced by a mist that takes no notice of the solidarity of the world or of\nitself, it only clings to anything that it can, then moves on, like a cat\nthat is restless and wandering about for no reason other than to keep moving\nat all costs. From in the shadows it crawls, and in the shadows it finds a\nway to go where it wants to go. To the west the passage extends, trying not\nto collapse under the psychic emotional pressure that forces it to stand\nbeyond time, beyond life, beyond anything that is natural and good. And down\nlies the first floor, down lies the fog that clutches to your legs like a\nsmall lost child. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16113
+   },
+   "down": {
+    "to": 16110
+   }
+  }
+ },
+ {
+  "vnum": 16112,
+  "name": "The main hallway of Dargaard",
+  "description": "You walk down a large, wide hallway that is covered with old tapestries\nand paintings. Torches burn mysteriously, lighting the hall with blue-white\nflame. A strange mist hangs low to the floor, chilling your legs as you walk\nthrough it. It seems to exist on its own volition. A coldness fills the air,\nan unnatural coldness; it is like the coldness of death. Cries echo through\nthe ruins of the stone keep. They sound sad and mournful, singing a\nterrifyingly beautiful song in an elven voice. The hall looms on to the\nwest. North and south, another hallway extends ominously, and to the east\nseems to be a dining hall. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16176
+   },
+   "east": {
+    "to": 16136
+   },
+   "south": {
+    "to": 16179
+   },
+   "west": {
+    "to": 16110
+   }
+  }
+ },
+ {
+  "vnum": 16113,
+  "name": "Second floor hallway",
+  "description": "The second floor is colder than the first, and the fog is strangely gone.\nIn its place is an odd sort of ether in the air, a few wisps of it here and\nthere. The torches on the wall light the grey stone hallways in an odd sort\nof blue-white light, one that gives off no heat, only light. A few\ntapestries line the walls, with the occasional painting that must have been\ndone by an artist well-known in his time. No windows are in this hall, no\nsign of life graces the floor. The only thing here is the feel of death, of\nfear, of something ancient and ageless. You can hear or discern anything\nabout the outside world, as if it did not exist at this point in time. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16111
+   },
+   "west": {
+    "to": 16114
+   }
+  }
+ },
+ {
+  "vnum": 16114,
+  "name": "Second floor hallway",
+  "description": "The second floor is colder than the first, and the fog is strangely gone.\nIn its place is an odd sort of ether in the air, a few wisps of it here and\nthere. The torches on the wall light the grey stone hallways in an odd sort\nof blue-white light, one that gives off no heat, only light. A few\ntapestries line the walls, with the occasional painting that must have been\ndone by an artist well-known in his time. No windows are in this hall, no\nsign of life graces the floor. The only thing here is the feel of death, of\nfear, of something ancient and ageless. You can hear or discern anything\nabout the outside world, as if it did not exist at this point in time.\nHallways branch off from this main hall here, one to the north, the other to\nthe south. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16116
+   },
+   "east": {
+    "to": 16113
+   },
+   "south": {
+    "to": 16115
+   },
+   "west": {
+    "to": 16117
+   }
+  }
+ },
+ {
+  "vnum": 16115,
+  "name": "Southern wing of the Keep",
+  "description": "This is a dreamscape, something not real, something time should have\nforgotten about but couldn't. Bolted footsteps seem to follow you, but\nnothing is there to see, nothing is there to make those sounds of pensive\nwalking and pondering. Life is just a dream of the waking, a dream long\nforgotten about in these halls of madness and sorrow. Mists wrap around\nnothing, float in some sort of twisted purpose through the air and through\nthe silent stony walls of the hall. To the south lies the rest of this wing\nof the keep, and to the north is another hallway of dreams altogether. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16114
+   },
+   "south": {
+    "to": 16150
+   }
+  }
+ },
+ {
+  "vnum": 16116,
+  "name": "Northern wing of the Keep",
+  "description": "In this hallway, screams echo too loudly, footsteps echo too near to you.\nThings seem too loud to be real, things are too mysterious and intangible to\nbe here. There is no life save your own, no breathing but yours, nothing\nhere that would make anything comfortable. Darkness settles in and makes its\nhome here, mists trail through the air and through the walls. Great sadness\nand pain assail your mind, burning an image of lost love, of lost goodness\nand light. Torches burn blue, burning without heat or purpose other than to\ngive an inkling of what life once was. South, another wing of the keep\nextends, and north is the rest of this part. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16147
+   },
+   "south": {
+    "to": 16114
+   }
+  }
+ },
+ {
+  "vnum": 16117,
+  "name": "Second floor hallway",
+  "description": "The second floor is colder than the first, and the fog is strangely gone.\nIn its place is an odd sort of ether in the air, a few wisps of it here and\nthere. The torches on the wall light the grey stone hallways in an odd sort\nof blue-white light, one that gives off no heat, only light. A few\ntapestries line the walls, with the occasional painting that must have been\ndone by an artist well-known in his time. No windows are in this hall, no\nsign of life graces the floor. The only thing here is the feel of death, of\nfear, of something ancient and ageless. You cannot hear or discern anything\nabout the outside world, as if it did not exist at this point in time. An\nopen arch leads west, the rest of the hall stretches on to the east, and\nwhat appears to be stairs are a short way north and south. In addition, a\nwide staircase leads up to the third floor of the Keep. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16118
+   },
+   "east": {
+    "to": 16114
+   },
+   "south": {
+    "to": 16119
+   },
+   "west": {
+    "to": 16120
+   },
+   "up": {
+    "to": 16121
+   }
+  }
+ },
+ {
+  "vnum": 16118,
+  "name": "At the top of a short staircase",
+  "description": "You stand at the top of a short staircase that links the first and second\nfloors. The stairs wind down from here, illuminated by a few smokeless\ntorches that bestow an odd blue light over the area. The second floor\nhallway leads south from this point. The fog that was so prominent on the\nfirst floor is gone now, and only a few wisps of some ethereal material\nfloat through the air and the walls. The air has grown colder on this floor,\nand it is somewhat harder to breathe here, probably because of whatever is\nin the air. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16117
+   },
+   "down": {
+    "to": 16108
+   }
+  }
+ },
+ {
+  "vnum": 16119,
+  "name": "At the top of a short staircase",
+  "description": "You stand at the top of a short staircase that links the first and second\nfloors. The stairs wind down from here, illuminated by a few smokeless\ntorches that bestow an odd blue light over the area. The second floor\nhallway leads north from this point. The fog that was so prominent on the\nfirst floor is gone now, and only a few wisps of some ethereal material\nfloat through the air and the walls. The air has grown colder on this floor,\nand it is somewhat harder to breathe here, probably because of whatever is\nin the air. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16117
+   },
+   "down": {
+    "to": 16109
+   }
+  }
+ },
+ {
+  "vnum": 16120,
+  "name": "On a balcony overlooking the mountains",
+  "description": "On this stone balcony, with the cold air all around you and the sky\ngrowing dark with night, you feel somehow at peace. A haunting song echoes\nin the distance somewhere, a song sung by elven voices to Lord Soth. You can\nsee most of the Vingaard mountains from here, and looking straight down, you\ncan see the main gate of the keep. You might even be able to jump down\nthere; it can't be more than a 15 foot fall. Back east, the keep reaches on,\ncold and dark. And somewhere, the undead elven maidens sing to Lord Soth all\nnight long. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16117
+   },
+   "down": {
+    "to": 16102
+   }
+  }
+ },
+ {
+  "vnum": 16121,
+  "name": "Third floor landing",
+  "description": "Choices overwhelm you here, just like the overwhelming feel of hate on\nthis, the third floor. North, south, east and west lie cold stone hallways,\nup and down lie imposingly wide staircases that lead to old places consumed\nby old tradition and the pain of a time when something good dwelled here.\nNow there is nothing ... Nothing. Only memories of a warm hearth, of life\nand love that cannot exist here anymore. They were forced out when death and\ncorruption were forced in. It doesn't take much to rip the air, thick as it\nis with a cramped longing for a glimpse of the grand bastion of light that\nit once was. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16122
+   },
+   "east": {
+    "to": 16130
+   },
+   "south": {
+    "to": 16125
+   },
+   "west": {
+    "to": 16128
+   },
+   "up": {
+    "to": 16137
+   },
+   "down": {
+    "to": 16117
+   }
+  }
+ },
+ {
+  "vnum": 16122,
+  "name": "Northern hallway",
+  "description": "You are north of the center of the floor, where halls converge and then\nsplit apart again. Energies seem to streak through the halls here, strange\nmists materialize and dissipate before you can focus your eyes on them. The\nmists sometimes have faces in them, faces of horror and pain and screaming\nagony. The walls have the same emotions, the same feelings; they were never\nallowed to fall during the Cataclysm, but were forced to stand and become\nsomething that they shouldn't have been. Nothing is right; the hallways\nseems to almost rotate and twist before your eyes, but when you blink, all\nis right again for a time. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16123
+   },
+   "south": {
+    "to": 16121
+   }
+  }
+ },
+ {
+  "vnum": 16123,
+  "name": "Northern hallway",
+  "description": "You are north of the center of the floor, where halls converge and then\nsplit apart again. Energies seem to streak through the halls here, strange\nmists materialize and dissipate before you can focus your eyes on them. The\nmists sometimes have faces in them, faces of horror and pain and screaming\nagony. The walls have the same emotions, the same feelings; they were never\nallowed to fall during the Cataclysm, but were forced to stand and become\nsomething that they shouldn't have been. Nothing is right; the hallways\nseems to almost rotate and twist before your eyes, but when you blink, all\nis right again for a time. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16124
+   },
+   "south": {
+    "to": 16122
+   }
+  }
+ },
+ {
+  "vnum": 16124,
+  "name": "End of the northern hallway",
+  "description": "You are north of the center of the floor, where halls converge and then\nsplit apart again. Energies seem to streak through the halls here, strange\nmists materialize and dissipate before you can focus your eyes on them. The\nmists sometimes have faces in them, faces of horror and pain and screaming\nagony. The walls have the same emotions, the same feelings; they were never\nallowed to fall during the Cataclysm, but were forced to stand and become\nsomething that they shouldn't have been. Nothing is right; the hallways\nseems to almost rotate and twist before your eyes, but when you blink, all\nis right again for a time. A window is here, through which you can look out\nand see the outside, see the black seething clouds overhead before you have\nto turn around and brave the hallway and the fear and hate of Dargaard\nagain. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16123
+   }
+  }
+ },
+ {
+  "vnum": 16125,
+  "name": "Southern hallway",
+  "description": "Just south of the main vortex of halls that span this level of Dargaard\nKeep, the walls are blank, the floor is blank, and there is nothing but a\nfew torches to light the halls and bathe it in cold blue light. Behind you\nsomething walks, but you cannot see it. You are being trailed by something\nbehind you. The sadness thick in the air burns it, chilling it as it slides\ndown your throat with every inhale that you take. It chokes you, forcing you\nto fight for your own life even when you are not fighting. No one dared, no\none cared to tell the keep that it had to stand after the Cataclysm, that it\nhad to stay and be something twisted and evil. And so it still stands. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16121
+   },
+   "south": {
+    "to": 16126
+   }
+  }
+ },
+ {
+  "vnum": 16126,
+  "name": "Southern hallway",
+  "description": "Just south of the main vortex of halls that span this level of Dargaard\nKeep, the walls are blank, the floor is blank, and there is nothing but a\nfew torches to light the halls and bathe it in cold blue light. Behind you\nsomething walks, but you cannot see it. You are being trailed by something\nbehind you. The sadness thick in the air burns it, chilling it as it slides\ndown your throat with every inhale that you take. It chokes you, forcing you\nto fight for your own life even when you are not fighting. No one dared, no\none cared to tell the keep that it had to stand after the Cataclysm, that it\nhad to stay and be something twisted and evil. And so it still stands. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16125
+   },
+   "south": {
+    "to": 16127
+   }
+  }
+ },
+ {
+  "vnum": 16127,
+  "name": "End of the southern hallway",
+  "description": "Just south of the main vortex of halls that span this level of Dargaard\nKeep, the walls are blank, the floor is blank, and there is nothing but a\nfew torches to light the halls and bathe it in cold blue light. Behind you\nsomething walks, but you cannot see it. You are being trailed by something\nbehind you. The sadness thick in the air burns it, chilling it as it slides\ndown your throat with every inhale that you take. It chokes you, forcing you\nto fight for your own life even when you are not fighting. No one dared, no\none cared to tell the keep that it had to stand after the Cataclysm, that it\nhad to stay and be something twisted and evil. And so it still stands. Here\nis a window, where you can gaze out at the outside world and see what you\ncan before you have to turn around and face the rest of the halls. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16126
+   }
+  }
+ },
+ {
+  "vnum": 16128,
+  "name": "Western hallway",
+  "description": "In this short hallway, you get a feeling of more comfort than you have\nfelt in the rest of the keep, but it is still hateful towards you and it\ndecidedly wants you to leave now. Here, you get the feeling that the Keep\nitself is alive, given life by the intensely evil presence that occupies it.\nRather, perhaps the Keep is undead, like all that is inside it. Regardless,\nyou are unwanted and despised. The Keep is a mystery of time and of the\nrealm, something filled with knowledge held only by Gilean. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16121
+   },
+   "west": {
+    "to": 16129
+   }
+  }
+ },
+ {
+  "vnum": 16129,
+  "name": "Between two oaken doors",
+  "description": "You are between two large doors of thick oak, one north and one south.\nThe hallway is back to the east. This area of the keep feels more\ncomfortable for some reason; it feels lived in. That's the only real way to\ndescribe it; not as much ill will and hatred is here as compared to the rest\nof the Keep. But still, something is wrong, something is terribly hateful\nand discordiant. The spirits of the old seem to be pushing you away because\nyou are something alive and you have that spark of life in you, and that is\nsomething that is foreign, fearful and unwanted here. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16134,
+    "keyword": "oak door",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 16128
+   },
+   "south": {
+    "to": 16135,
+    "keyword": "oak door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16130,
+  "name": "Eastern hall",
+  "description": "There is somewhat of an aura of comfort surrounding these stone walls,\nbut the evil mists still drift through them and choke the air and your\nthroat with their presence. They get trapped there, and don't want to leave\nuntil you force them out with your breath. It is almost as if the mists were\nsome sort of tangible emotion of hate and despise. Life like your own is\nsomething foreign here, just as the undead are foreign to the common\ncitizens of Palanthas. Shrieks echo in the night that is eternal here,\nthunder somehow shakes the foundations of the stone walls and echoes through\nthem, flickering the blue light of the torches that gives no heat, no\ncomfort. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16131
+   },
+   "west": {
+    "to": 16121
+   }
+  }
+ },
+ {
+  "vnum": 16131,
+  "name": "Eastern hall",
+  "description": "There is somewhat of an aura of comfort surrounding these stone walls,\nbut the evil mists still drift through them and choke the air and your\nthroat with their presence. They get trapped there, and don't want to leave\nuntil you force them out with your breath. It is almost as if the mists were\nsome sort of tangible emotion of hate and despise. Life like your own is\nsomething foreign here, just as the undead are foreign to the common\ncitizens of Palanthas. Shrieks echo in the night that is eternal here,\nthunder somehow shakes the foundations of the stone walls and echoes through\nthem, flickering the blue light of the torches that gives no heat, no\ncomfort. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16132
+   },
+   "west": {
+    "to": 16130
+   }
+  }
+ },
+ {
+  "vnum": 16132,
+  "name": "Before a large oak door",
+  "description": "To the east is a large doorway, filled with a thick oaken door. The rest\nof the hallway stretches out to the west. When compared to the rest of the\nKeep, this hallway almost feels comfortable. Severe regret and pain emanate\nfrom the east, from behind the large oaken door. And when compared to the\nrest of the Keep, it almost doesn't register with you at all, since it feels\nso much less worse here. But lest you forget, you are in the fortress of the\neternally damned Lord Soth, who commands an army of the undead. And you are\nalive, which is more odious than anything else to the inhabitants of this\nbastion of hate and death. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16133,
+    "keyword": "large oak door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 16131
+   }
+  }
+ },
+ {
+  "vnum": 16133,
+  "name": "The master bedroom",
+  "description": "The bedroom is large and filled with a musty odor of decay. The fog that\nsoaks the first floor is here now, somehow flowing inside the room but not\nout of the door. It latches onto you, weighing you down and wanting to drag\nyou into the floor and crush you from the ankles up, grinding you until you\nare nothing more than a mass of bone and gore on the floor, energies of\ndeath to be sucked up by the mist and reinforce the powers of Dargaard Keep\nand of Lord Soth. Comfort would be here were it not for the mist that hates\nyou so, it is something alien and not of this world, somehow stemming from\nthe Abyss to this realm but not back again. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16132,
+    "keyword": "large oak door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16134,
+  "name": "An old bedroom",
+  "description": "This old bedroom is filled with the fog, the fog that creeps out of\neverything and up your legs, trying to drag you down with it. It is a fairly\nnondescript bedroom, with a bed, nightstand, a torch, and a window. It is\nall very old, and it seems to be saying something to you that it is\ninsistent be heard and spread about Krynn. It seems to want you to stay\nuntil it is heard ... But something inside you says to run away from it, and\nto never come back this way again, no matter what the cost. Outside the\nwindow, the wind howls wildly, the storm boils overhead, and a flash of\nlightning strikes a mountaintop in the distance. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16129,
+    "keyword": "oak door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16135,
+  "name": "An old bedroom",
+  "description": "This old bedroom is filled with the fog, the fog that creeps out of\neverything and up your legs, trying to drag you down with it. It is a fairly\nnondescript bedroom, with a bed, nightstand, a torch, and a window. It is\nall very old, and it seems to be saying something to you that it is\ninsistent be heard and spread about Krynn. It seems to want you to stay\nuntil it is heard ... But something inside you says to run away from it, and\nto never come back this way again, no matter what the cost. Outside the\nwindow, the wind howls wildly, the storm boils overhead, and a flash of\nlightning strikes a mountaintop in the distance. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16129,
+    "keyword": "oak door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16136,
+  "name": "An ancient dining hall",
+  "description": "Inside this grey dining hall, one that used to be draped with fine\ntapestries and banners of the Knights of Solamnia, you get the feeling of\nnostalgia, then hate. The old wooden table still stretches down most of the\nlength of this great hall, and it is still set with silver plates, goblets,\ncandelabras, and utensils. What used to be the finest linen is used as a\ntablecloth. Now, there's no telling what kind of feasts are held here, or\nwhat is drunk from those fine silver goblets. A chill fills the air and\nflows all around you. The mist present in the main hall isn't as thick as it\nis here. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16182,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 16112
+   },
+   "down": {
+    "to": 27000
+   }
+  }
+ },
+ {
+  "vnum": 16137,
+  "name": "Fourth floor landing",
+  "description": "The mist is still missing from the fourth floor of the Keep. The halls\necho strange voices in the night, strange faces by the day. It is as a dream\nthat never ends, a dream that you can't wake up from. The undead citizens of\nthis fortress all roam about in the same manner, all convinced that they are\nmerely dreaming and that you are but a figure in the dream, perhaps sharing\nthe same dream. Below you, the stairwell is dark, but to the east and west,\nthe now-familiar blue-white glow of the cold torches lights the halls and\nshadows things in a way that doesn't seem quite right. And all about, the\nsame elven song travels lightly on the dark air. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16138
+   },
+   "west": {
+    "to": 16197
+   },
+   "down": {
+    "to": 16121
+   }
+  }
+ },
+ {
+  "vnum": 16138,
+  "name": "The fourth floor of the Keep",
+  "description": "The mist is gone from this floor of the Keep. The halls echo strange\nscreams in the night and the day. It is a dream that never ends, a dream\nthat you can't wake up from. The undead citizens of this fortress all roam\nabout in the same manner, all convinced that they are merely dreaming and\nthat you are but a figure in the dream, perhaps sharing the same dream. This\ncruel trick of the mind does much to comfort the souls that are still\ntrapped in the decaying bodies and rotting corpses. To the west, the\nnow-familiar blue-white glow of the cold torches lights the halls and\nshadows things in a way that doesn't seem quite right. And all about, the\nsame elven song travels lightly on the dark air. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16139
+   },
+   "east": {
+    "to": 16141
+   },
+   "south": {
+    "to": 16140
+   },
+   "west": {
+    "to": 16137
+   }
+  }
+ },
+ {
+  "vnum": 16139,
+  "name": "Inside a waiting hall",
+  "description": "You are in what appears to be a waiting hall for persons seeking an\naudience with the Lord Soth of yore, the kind, benevolent Knight of\nSolamnia. The hall looks as if it were comfortable in its day, well-lit and\nwarm. A few chairs still stand around the room, and they mostly look as if\nthey could still be used. The hall extends east and south. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16142
+   },
+   "south": {
+    "to": 16138
+   }
+  }
+ },
+ {
+  "vnum": 16140,
+  "name": "Inside a waiting hall",
+  "description": "You are in what appears to be a waiting hall for persons seeking an\naudience with the Lord Soth of yore, the kind, benevolent Knight of\nSolamnia. The hall looks as if it were comfortable in its day, well-lit and\nwarm. A few chairs still stand around the room, and they mostly look as if\nthey could still be used. The hall extends east and north. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16138
+   },
+   "east": {
+    "to": 16143
+   }
+  }
+ },
+ {
+  "vnum": 16141,
+  "name": "Inside a waiting hall",
+  "description": "You are in what appears to be a waiting hall for persons seeking an\naudience with the Lord Soth of yore, the kind, benevolent Knight of\nSolamnia. The hall looks as if it were comfortable in its day, well-lit and\nwarm. A few chairs still stand around the room, and they mostly look as if\nthey could still be used. The hall extends west, north, and south, and a\ndark-looking staircase is to the east. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16142
+   },
+   "east": {
+    "to": 16144
+   },
+   "south": {
+    "to": 16143
+   },
+   "west": {
+    "to": 16138
+   }
+  }
+ },
+ {
+  "vnum": 16142,
+  "name": "Inside a waiting hall",
+  "description": "You are in what appears to be a waiting hall for persons seeking an\naudience with the Lord Soth of yore, the kind, benevolent Knight of\nSolamnia. The hall looks as if it were comfortable in its day, well-lit and\nwarm. A few chairs still stand around the room, and they mostly look as if\nthey could still be used. The hall extends west and south. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16141
+   },
+   "west": {
+    "to": 16139
+   }
+  }
+ },
+ {
+  "vnum": 16143,
+  "name": "Inside a waiting hall",
+  "description": "You are in what appears to be a waiting hall for persons seeking an\naudience with the Lord Soth of yore, the kind, benevolent Knight of\nSolamnia. The hall looks as if it were comfortable in its day, well-lit and\nwarm. A few chairs still stand around the room, and they mostly look as if\nthey could still be used. The hall stretches west and north. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16141
+   },
+   "west": {
+    "to": 16140
+   }
+  }
+ },
+ {
+  "vnum": 16144,
+  "name": "Before a long staircase",
+  "description": "Just east of the waiting hall lies this staircase, so long that you\ncannot see the top of it. Thick fog rolls down it, like some sort of twisted\nwaterfall, cold and evil, glowing with an unearthly white light and further\nilluminated by the blue glow of the torches that line the halls and give no\nwarmth, just light. A heavy, resonant moaning can be heard from up above,\nbut no sign is here as to its source. The entire stairwell is dark, and the\nlight only penetrates a few feet up the staircase. A feeling of evil washes\nover the room as silence falls suddenly, as a portent of doom like the\nflaming mountain cast down upon the city of Istar. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16141
+   },
+   "up": {
+    "to": 16145
+   }
+  }
+ },
+ {
+  "vnum": 16145,
+  "name": "On the staircase",
+  "description": "All is dark, and you can see nothing above or below. No torches line\nthese walls, no heat is felt here. The temperature causes your breath to\ncrystallize heavily on the air and fall to the floor to be joined with the\nthick fog that rolls down the staircase and up your legs, tendrils of it\ngrasping at anything that it can latch onto. It seems to not be inhibited by\nthe walls or by you, going right through anything in its way like an evil\nnightfall from which the sun will never rise again, in which the three moons\nwill never be seen. The evil emanations from up above almost grab you by the\nneck and throttle the life out of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "up": {
+    "to": 16146
+   },
+   "down": {
+    "to": 16144
+   }
+  }
+ },
+ {
+  "vnum": 16146,
+  "name": "Before the Great Hall",
+  "description": "You stand before a great set of iron doors, bolted firmly to the stone\nwall. Below you lies the impressively grand stairwell. Cold air flows all\nabout you, mist rising from the floor only to melt again in the frigid air.\nHere especially is the atmosphere fearful and evil, here it is cold and\nshivering. And out of the shadows, a pair of eyes watches you, watches your\nevery move, watches the fear, the cold, the panic in you, in your soul. Your\nlimbs grow stiff and your entire body is caught in spasms of quaking of\ncold. There is but a single torch above the doorway to the east, causing\nshadows to flicker about uncontrollably. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16161,
+    "keyword": "double iron door",
+    "key": 16112,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "down": {
+    "to": 16145
+   }
+  }
+ },
+ {
+  "vnum": 16147,
+  "name": "Northern wing of the Keep",
+  "description": "In this hallway, screams echo too loudly, footsteps echo too near to you.\nThings seem too loud to be real, things are too mysterious and intangible to\nbe here. There is no life save your own, no breathing but yours, nothing\nhere that would make anything comfortable. Darkness settles in and makes its\nhome here, mists trail through the air and through the walls. Great sadness\nand pain assail your mind, burning an image of lost love, of lost goodness\nand light. Torches burn blue, burning without heat or purpose other than to\ngive an inkling of what life once was. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16148
+   },
+   "south": {
+    "to": 16116
+   }
+  }
+ },
+ {
+  "vnum": 16148,
+  "name": "Northern wing of the Keep",
+  "description": "In this hallway, screams echo too loudly, footsteps echo too near to you.\nThings seem too loud to be real, things are too mysterious and intangible to\nbe here. There is no life save your own, no breathing but yours, nothing\nhere that would make anything comfortable. Darkness settles in and makes its\nhome here, mists trail through the air and through the walls. Great sadness\nand pain assail your mind, burning an image of lost love, of lost goodness\nand light. Torches burn blue, burning without heat or purpose other than to\ngive an inkling of what life once was. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16149
+   },
+   "south": {
+    "to": 16147
+   }
+  }
+ },
+ {
+  "vnum": 16149,
+  "name": "Northern wing of the Keep",
+  "description": "In this hallway, screams echo too loudly, footsteps echo too near to you.\nThings seem too loud to be real, things are too mysterious and intangible to\nbe here. There is no life save your own, no breathing but yours, nothing\nhere that would make anything comfortable. Darkness settles in and makes its\nhome here, mists trail through the air and through the walls. Great sadness\nand pain assail your mind, burning an image of lost love, of lost goodness\nand light. Torches burn blue, burning without heat or purpose other than to\ngive an inkling of what life once was. East and west, short halls lie. South\nis the rest of this wing. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16153
+   },
+   "south": {
+    "to": 16148
+   },
+   "west": {
+    "to": 16155
+   }
+  }
+ },
+ {
+  "vnum": 16150,
+  "name": "Southern wing of the Keep",
+  "description": "This is a dreamscape, something not real, something time should have\nforgotten about but couldn't. Bolted footsteps seem to follow you, but\nnothing is there to see, nothing is there to make those sounds of pensive\nwalking and pondering. Life is just a dream of the waking, a dream long\nforgotten about in these halls of madness and sorrow. Mists wrap around\nnothing, float in some sort of twisted purpose through the air and through\nthe silent stony walls of the hall. To the south lies the rest of this wing\nof the keep, and to the north is another hallway of dreams altogether. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16115
+   },
+   "south": {
+    "to": 16151
+   }
+  }
+ },
+ {
+  "vnum": 16151,
+  "name": "Southern wing of the Keep",
+  "description": "This is a dreamscape, something not real, something time should have\nforgotten about but couldn't. Bolted footsteps seem to follow you, but\nnothing is there to see, nothing is there to make those sounds of pensive\nwalking and pondering. Life is just a dream of the waking, a dream long\nforgotten about in these halls of madness and sorrow. Mists wrap around\nnothing, float in some sort of twisted purpose through the air and through\nthe silent stony walls of the hall. To the south lies the rest of this wing\nof the keep, and to the north is another hallway of dreams altogether. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16150
+   },
+   "south": {
+    "to": 16152
+   }
+  }
+ },
+ {
+  "vnum": 16152,
+  "name": "Southern wing of the Keep",
+  "description": "This is a dreamscape, something not real, something time should have\nforgotten about but couldn't. Bolted footsteps seem to follow you, but\nnothing is there to see, nothing is there to make those sounds of pensive\nwalking and pondering. Life is just a dream of the waking, a dream long\nforgotten about in these halls of madness and sorrow. Mists wrap around\nnothing, float in some sort of twisted purpose through the air and through\nthe silent stony walls of the hall. To the north is another hallway of\ndreams, to the east and west are shorter, darker halls that end abruptly. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16151
+   },
+   "east": {
+    "to": 16157
+   },
+   "west": {
+    "to": 16159
+   }
+  }
+ },
+ {
+  "vnum": 16153,
+  "name": "East branch of the northern hallway",
+  "description": "You feel pain, you feel sorrow. These emotions are not your own, but of\nthe cold stone that was mined, shaped and fitted together to form this\nimposing and dark keep. Once it was comfortable and a place of light,\nlaughter and peace, but now ... Nothing. You are the only sign of life in\nthis hall, everything else is a mere shadow of reality. Mist clings to the\nair and passes through the walls as if they were not there. The door to the\neast is silent, the hall to the west is quiet. Anything here is just a\npicture of the past, a picture of a life long forgotten in the realm of life\nand love. This is the realm of death and hate, of a fall from a grace so\nhigh that only one punishment could fit the crime. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16154,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 16149
+   }
+  }
+ },
+ {
+  "vnum": 16154,
+  "name": "Servants' quarters",
+  "description": "This must have been the servants' room when the servants were still\nneeded. Without a doubt, they were cursed as Soth was, or perhaps they were\ncursed by Soth in anger and rage at his contemptible new state of being. The\nstory will never be told, will never be known except by the gods and by\nSoth, none of whom are speaking about this dark chapter in the history of\nKrynn. The elven song does not echo in these rooms, the footsteps do not\nresound in this stone cell. The wind howls menacingly through the window\nthat is in the room, the window that would have awaken the servants at\nsunrise every morning. But now, that does not happen. The sky is an endless\ndark mass, writhing and boiling above the cursed fearscape of Dargaard Keep.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16153,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16155,
+  "name": "West branch of the north hallway",
+  "description": "You feel pain, you feel sorrow. These emotions are not your own, but of\nthe cold stone that was mined, shaped and fitted together to form this\nimposing and dark keep. Once it was comfortable and a place of light,\nlaughter and peace, but now ... Nothing. You are the only sign of life in\nthis hall, everything else is a mere shadow of reality. Mist clings to the\nair and passes through the walls as if they were not there. The door to the\nwest is silent, the hall to the east is quiet. Anything here is just a\npicture of the past, a picture of a life long forgotten in the realm of life\nand love. This is the realm of death and hate, of a fall from a grace so\nhigh that only one punishment could fit the crime. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16149
+   },
+   "west": {
+    "to": 16156,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16156,
+  "name": "Servants' quarters",
+  "description": "This must have been the servants' room when the servants were still\nneeded. Without a doubt, they were cursed as Soth was, or perhaps they were\ncursed by Soth in anger and rage at his contemptible new state of being. The\nstory will never be told, will never be known except by the gods and by\nSoth, none of whom are speaking about this dark chapter in the history of\nKrynn. The elven song does not echo in these rooms, the footsteps do not\nresound in this stone cell. The wind howls menacingly through the window\nthat is in the room, the window that would have awaken the servants at\nsunrise every morning. But now, that does not happen. The sky is an endless\ndark mass, writhing and boiling above the cursed fearscape of Dargaard Keep.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16155,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16157,
+  "name": "Eastern side of the south hall",
+  "description": "This side of the hallway is dark and short, almost fearsome in its\nclaustrophobic tendencies. A door is to the east, the rest of the hall to\nthe west. This southern part is odd, something not felt anywhere else.\nSomething here gives you the mental picture of something wrong, something\nthat should not exist in this realm. The living might well have forgotten\nabout the evil that dwells here, but time had no choice in the matter. The\nstone walls echo with madness and too many memories of the past. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16158,
+    "keyword": "wooden door",
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 16152
+   }
+  }
+ },
+ {
+  "vnum": 16158,
+  "name": "Inside a small library",
+  "description": "This library is sparsely lit and decorated, though it is still beautiful\nin design; overall, very spartan. A window shows a glimpse of the outside\nworld, and a small lamp that is beside the chair gives light to the room,\nthe same eerie blue light that fills the rest of the halls here. This must\nhave been one of Lord Soth's favorite rooms when he was alive, as it has a\nvery comfortable feel to it at times ... However, this is not one of those\ntimes. Now the room is mysteriously colder than the rest of the hallways, as\nif you were not wanted here. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16157,
+    "keyword": "wooden door",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16159,
+  "name": "West side of the southern hall",
+  "description": "This side of the hallway is dark and short, almost fearsome in its\nclaustrophobic tendencies. A door is to the west, the rest of the hall to\nthe east. This southern part is odd, something not felt anywhere else.\nSomething here gives you the mental picture of something wrong, something\nthat should not exist in this realm. The living might well have forgotten\nabout the evil that dwells here, but time had no choice in the matter. The\nstone walls echo with madness and too many memories of the past. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16152
+   },
+   "west": {
+    "to": 16160,
+    "keyword": "wooden door",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16160,
+  "name": "A private study",
+  "description": "The study is cold, colder than the majority of the Keep. A window shows a\nsmall look at the outside world, of grey storm clouds boiling overhead and\nof black shadows winging about in the cold air. An oak desk is also in the\nroom, cluttered with a few papers, but most of them are on the floor now,\nblown off by the chill wind that pours in through the window. Something here\nmakes you feel unwanted, something here makes you feel as if you were being\nwatched. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16159,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16161,
+  "name": "The Great Hall of Dargaard Keep",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16162
+   },
+   "east": {
+    "to": 16164
+   },
+   "south": {
+    "to": 16163
+   },
+   "west": {
+    "to": 16146,
+    "key": 16112,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 16162,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16167
+   },
+   "south": {
+    "to": 16161
+   }
+  }
+ },
+ {
+  "vnum": 16163,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16161
+   },
+   "east": {
+    "to": 16166
+   }
+  }
+ },
+ {
+  "vnum": 16164,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16167
+   },
+   "east": {
+    "to": 16165
+   },
+   "south": {
+    "to": 16166
+   },
+   "west": {
+    "to": 16161
+   }
+  }
+ },
+ {
+  "vnum": 16165,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16168
+   },
+   "east": {
+    "to": 16194
+   },
+   "south": {
+    "to": 16170
+   },
+   "west": {
+    "to": 16164
+   }
+  }
+ },
+ {
+  "vnum": 16166,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16164
+   },
+   "east": {
+    "to": 16170
+   },
+   "west": {
+    "to": 16163
+   }
+  }
+ },
+ {
+  "vnum": 16167,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16168
+   },
+   "south": {
+    "to": 16164
+   },
+   "west": {
+    "to": 16162
+   }
+  }
+ },
+ {
+  "vnum": 16168,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16169
+   },
+   "south": {
+    "to": 16165
+   },
+   "west": {
+    "to": 16167
+   }
+  }
+ },
+ {
+  "vnum": 16169,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. North and east,\ndoors are set into the walls and a force behind them sends images of death\nand sheer terror into your mind. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16172,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 16175,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 16168
+   }
+  }
+ },
+ {
+  "vnum": 16170,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16165
+   },
+   "south": {
+    "to": 16171
+   },
+   "west": {
+    "to": 16166
+   }
+  }
+ },
+ {
+  "vnum": 16171,
+  "name": "The Great Hall of Dargaard",
+  "description": "In this, the Great Hall, you feel nothing but absolute terror and hate\nliterally flowing from the walls in the form of the white fog that is so\nthick and cold on the ground that there is a real danger of your feet and\nlegs going numb and you will be left to crawl away from the Keep, to be at\nthe mercy of the undead minions that dwell here. Great tapestries line the\nwalls, enormous paintings are mixed with them. You are not wanted here, you\nare not needed here, and whatever the driving force behind the thick fog it\nwill do its best to drag you down into it and leave you there to die and\nthen undie, to become just another horrible creature of the night and to\nterrify children in their sleep at the mere thought of you. South and east,\ndoors bar the way into other rooms where something dwells that does not want\nyou to disturb it, lest it be forced to abandon all thought of the little\nlife that it still clings to and to devour you into the stony silence of\nDargaard Keep. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16170
+   },
+   "east": {
+    "to": 16174,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 16173,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16172,
+  "name": "A private counsel room",
+  "description": "The room is small enough for only two people at one time, but that puts\nno limit on the number of malevolent spirits that can inhabit the space. The\nsame fog rolls all around this room, up to waist level on a human, nearly up\nto a dwarf's or a kender's neck. It has no inhibitions as it did, because it\nknows somehow that you cannot escape it now and there is no possible way\nthat you can run to get away from it. The deaths plotted in this room, all\nthe negative energies and thought engineered over the years have sat and\nfermented here, building up over time and culminating in an evil so powerful\nthat it alone can give power to Lord Soth for centuries to come. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16169,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16173,
+  "name": "A private counsel room",
+  "description": "The room is small enough for only two people at one time, but that puts\nno limit on the number of malevolent spirits that can inhabit the space. The\nsame fog rolls all around this room, up to waist level on a human, nearly up\nto a dwarf's or a kender's neck. It has no inhibitions as it did, because it\nknows somehow that you cannot escape it now and there is no possible way\nthat you can run to get away from it. The deaths plotted in this room, all\nthe negative energies and thought engineered over the years have sat and\nfermented here, building up over time and culminating in an evil so powerful\nthat it alone can give power to Lord Soth for centuries to come. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16171,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16174,
+  "name": "A pious altar",
+  "description": "This holy place still retains its holy feel; no fog lies here, forcing no\nfeel of hate, but it is replaced by the ethereal mist that drifts through\nthe walls and air. Two torches light the room with a blue glow, and a feel\nof something sad is here, the sounds of a forsaken being fill the room with\nutter despair and a wondering of why. The door to the hall is in the west\nwall, but whatever is sad here wants you to feel its pain and to do\nsomething for it before you leave ... \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16171,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16175,
+  "name": "A quiet shrine",
+  "description": "This room is quiet except for what seems like the sounds of something\nquietly weeping in an indeterminable place. It comes from all around and yet\nnowhere at once. The sound of it is maddeningly unreal, it should not exist\nat this place in time, not at a holy place like this. A shrine is in the\nroom, a quiet place of prayer and peace. The fog is gone from this room, but\nthe wisps of mist and ether drift through here. The door to the rest of the\nGreat Hall is to the west, but something here wants your attention before\nyou do anything else ... \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16169,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16176,
+  "name": "A hallway of Dargaard",
+  "description": "You are walking in a small hallway that has a few old tapestries. Torches\nburn mysteriously, lighting the hall with blue-white flame. A strange mist\nhangs low to the floor, chilling your legs as you walk through it. It seems\nto exist on its own volition. A coldness fills the air, an unnatural\ncoldness; it is like the coldness of death. Cries echo through the ruins of\nthe stone keep. They sound sad and mournful, singing a terrifyingly\nbeautiful song in an elven voice. The hall curves to the south, where the\nentrance to the dining hall is, or east, around the dining hall. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16177
+   },
+   "south": {
+    "to": 16112
+   }
+  }
+ },
+ {
+  "vnum": 16177,
+  "name": "A hallway of Dargaard",
+  "description": "You are walking in a small hallway that has a few old tapestries. Torches\nburn mysteriously, lighting the hall with blue-white flame. A strange mist\nhangs low to the floor, chilling your legs as you walk through it. It seems\nto exist on its own volition. A coldness fills the air, an unnatural\ncoldness; it is like the coldness of death. Cries echo through the ruins of\nthe stone keep. They sound sad and mournful, singing a terrifyingly\nbeautiful song in an elven voice. The hall stretches east and west. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16178
+   },
+   "west": {
+    "to": 16176
+   }
+  }
+ },
+ {
+  "vnum": 16178,
+  "name": "A hallway of Dargaard",
+  "description": "You are walking in a small hallway that has a few old tapestries. Torches\nburn mysteriously, lighting the hall with blue-white flame. A strange mist\nhangs low to the floor, chilling your legs as you walk through it. It seems\nto exist on its own volition. A coldness fills the air, an unnatural\ncoldness; it is like the coldness of death. Cries echo through the ruins of\nthe stone keep. They sound sad and mournful, singing a terrifyingly\nbeautiful song in an elven voice. The hall curves to the south, where the\nrear entrance to the dining hall is, or west, around the dining hall. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16182
+   },
+   "west": {
+    "to": 16177
+   }
+  }
+ },
+ {
+  "vnum": 16179,
+  "name": "A hallway of Dargaard",
+  "description": "You are walking in a small hallway that has a few old tapestries. Torches\nburn mysteriously, lighting the hall with blue-white flame. A strange mist\nhangs low to the floor, chilling your legs as you walk through it. It seems\nto exist on its own volition. A coldness fills the air, an unnatural\ncoldness; it is like the coldness of death. Cries echo through the ruins of\nthe stone keep. They sound sad and mournful, singing a terrifyingly\nbeautiful song in an elven voice. The hall curves to the north, where the\nentrance to the dining hall is, or west, around the dining hall. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16112
+   },
+   "east": {
+    "to": 16180
+   }
+  }
+ },
+ {
+  "vnum": 16180,
+  "name": "A hallway of Dargaard",
+  "description": "You are walking in a small hallway that has a few old tapestries. Torches\nburn mysteriously, lighting the hall with blue-white flame. A strange mist\nhangs low to the floor, chilling your legs as you walk through it. It seems\nto exist on its own volition. A coldness fills the air, an unnatural\ncoldness; it is like the coldness of death. Cries echo through the ruins of\nthe stone keep. They sound sad and mournful, singing a terrifyingly\nbeautiful song in an elven voice. The hall stretches to the east and west\nfor a short distance. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16181
+   },
+   "west": {
+    "to": 16179
+   }
+  }
+ },
+ {
+  "vnum": 16181,
+  "name": "A hallway of Dargaard",
+  "description": "You are walking in a small hallway that has a few old tapestries. Torches\nburn mysteriously, lighting the hall with blue-white flame. A strange mist\nhangs low to the floor, chilling your legs as you walk through it. It seems\nto exist on its own volition. A coldness fills the air, an unnatural\ncoldness; it is like the coldness of death. Cries echo through the ruins of\nthe stone keep. They sound sad and mournful, singing a terrifyingly\nbeautiful song in an elven voice. The hall curves to the north, where the\nrear entrance to the dining hall is, or west, around the dining hall. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16182
+   },
+   "west": {
+    "to": 16180
+   }
+  }
+ },
+ {
+  "vnum": 16182,
+  "name": "A hallway of Dargaard",
+  "description": "You are walking in a small hallway that has a few old tapestries. Torches\nburn mysteriously, lighting the hall with blue-white flame. A strange mist\nhangs low to the floor, chilling your legs as you walk through it. It seems\nto exist on its own volition. A coldness fills the air, an unnatural\ncoldness; it is like the coldness of death. Cries echo through the ruins of\nthe stone keep. They sound sad and mournful, singing a terrifyingly\nbeautiful song in an elven voice. The hall extends north and south. To the\nwest is a oak door that leads to the dining hall, and an iron gate is set in\nthe eastern wall. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16178
+   },
+   "east": {
+    "to": 16183,
+    "keyword": "iron gate",
+    "key": 16114,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 16181
+   },
+   "west": {
+    "to": 16136,
+    "keyword": "oaken door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16183,
+  "name": "Entrance to the courtyard",
+  "description": "You are just to the east of the iron gate that kept you from the\ncourtyard. Now that you are in the courtyard, you can see the mist is much\nthicker here. Dead grey trees rise up out of the fog, dead flowers and herbs\nlie black in it. Below your feet is a stone pathway that leads east into the\ncourtyard. You hear water gurgling somewhere from within. The chill outdoors\nis more natural, since you are very high up in the Dargaard mountains, but\nit is still teeming with the feel of death and something else that you can't\ndefine. But still, something is warm here. There are black scorches on the\nstone and some of the trees around here. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16184
+   },
+   "west": {
+    "to": 16182,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16184,
+  "name": "In the courtyard",
+  "description": "In the cold, dead courtyard that must have once been a beautiful, green\ngarden, not a sound is to be heard save your own. The song echoes more\nfaintly here, the footsteps and cries from the ruins are not as evident.\nPain and fear hang heavy in the frigid air, like the translucent white fog\nthat gives you chills and makes your legs feel heavier than they are. Great\ntrees rise up, ones that must have been wonderful shade trees in their time.\nNow they are leafless and twisted, warped from the undead presence that\npervades every mote of Dargaard Keep. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16185
+   },
+   "east": {
+    "to": 16189
+   },
+   "south": {
+    "to": 16187
+   },
+   "west": {
+    "to": 16183
+   }
+  }
+ },
+ {
+  "vnum": 16185,
+  "name": "In the courtyard",
+  "description": "In the cold, dead courtyard that must have once been a beautiful, green\ngarden, not a sound is to be heard save your own. The song echoes more\nfaintly here, the footsteps and cries from the ruins are not as evident.\nPain and fear hang heavy in the frigid air, like the translucent white fog\nthat gives you chills and makes your legs feel heavier than they are. Great\ntrees rise up, ones that must have been wonderful shade trees in their time.\nNow they are leafless and twisted, warped from the undead presence that\npervades every mote of Dargaard Keep. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16186
+   },
+   "east": {
+    "to": 16190
+   },
+   "south": {
+    "to": 16184
+   }
+  }
+ },
+ {
+  "vnum": 16186,
+  "name": "Before a fountain in the courtyard",
+  "description": "You stand in a clearing ringed by dead trees, their trunks warped and\nmutated by the undeath here. The strange white fog is especially thick here.\nAnd in the darkness that exists even during the day, it glows with an\notherworldly aura. You can make out a marble fountain in the center of the\nclearing, covered with black moss. The liquid looks dark, but then again, it\nis dark outside all of the time. The fountain continues to gurgle, and on\nthe air you can detect a faint odor of iron. To the south, the rest of the\ncourtyard exists, and a tall stone wall blocks passage east. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16185
+   }
+  }
+ },
+ {
+  "vnum": 16187,
+  "name": "In the courtyard",
+  "description": "In the cold, dead courtyard that must have once been a beautiful, green\ngarden, not a sound is to be heard save your own. The song echoes more\nfaintly here, the footsteps and cries from the ruins are not as evident.\nPain and fear hang heavy in the frigid air, like the translucent white fog\nthat gives you chills and makes your legs feel heavier than they are. Great\ntrees rise up, ones that must have been wonderful shade trees in their time.\nNow they are leafless and twisted, warped from the undead presence that\npervades every mote of Dargaard Keep. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16184
+   },
+   "east": {
+    "to": 16192
+   },
+   "south": {
+    "to": 16188
+   }
+  }
+ },
+ {
+  "vnum": 16188,
+  "name": "A small orchard",
+  "description": "At the southern end of the garden lies this small orchard, with some tall\nfruit trees planted amongst what used to be flowers and shrubbery. Now\neverything is dead and grey and cold. The translucent mist laps at your\nfeet, like some sort of living entity that feeds on your lifeforce. It is\nthick here. The fruit trees are now twisted and grey, like all the other\ntrees that are in this courtyard. Their bark doesn't look real, as if it\nwere an outer casing made by the evil that flows through Dargaard Keep. The\norchard appears to continue on to the east, and the rest of the courtyard is\nnorth. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16187
+   },
+   "east": {
+    "to": 16193
+   }
+  }
+ },
+ {
+  "vnum": 16189,
+  "name": "In the courtyard",
+  "description": "In the cold, dead courtyard that must have once been a beautiful, green\ngarden, not a sound is to be heard save your own. The song echoes more\nfaintly here, the footsteps and cries from the ruins are not as evident.\nPain and fear hang heavy in the frigid air, like the translucent white fog\nthat gives you chills and makes your legs feel heavier than they are. Great\ntrees rise up, ones that must have been wonderful shade trees in their time.\nNow they are leafless and twisted, warped from the undead presence that\npervades every mote of Dargaard Keep. To the east, a great wall rises up out\nof the fog, and from behind that wall emanates an evil power greater than\nany that you may have met. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16190
+   },
+   "east": {
+    "to": 16195,
+    "keyword": "stone wall",
+    "key": 16119,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 16192
+   },
+   "west": {
+    "to": 16184
+   }
+  }
+ },
+ {
+  "vnum": 16190,
+  "name": "In the courtyard",
+  "description": "In the cold, dead courtyard that must have once been a beautiful, green\ngarden, not a sound is to be heard save your own. The song echoes more\nfaintly here, the footsteps and cries from the ruins are not as evident.\nPain and fear hang heavy in the frigid air, like the translucent white fog\nthat gives you chills and makes your legs feel heavier than they are. Great\ntrees rise up, ones that must have been wonderful shade trees in their time.\nNow they are leafless and twisted, warped from the undead presence that\npervades every mote of Dargaard Keep. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16191
+   },
+   "south": {
+    "to": 16189
+   },
+   "west": {
+    "to": 16185
+   }
+  }
+ },
+ {
+  "vnum": 16191,
+  "name": "Before a pool of blood",
+  "description": "At this alcove of the gardens, which at one time must have been quite\ncosy, a high wall stands to the west. And from underneath it, a pool of\nblood is trickling. The trees here seem to feed off the foul liquid,\nabsorbing its energies like they once used to absorb water through their\nroots. Perhaps it is through this nourishment that the plants are now\ntwisted and corrupt. All around, strange sounds echo. To the west, you hear\nthe sounds of liquid splashing. South, the rest of the courtyard drones on. \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 16190
+   }
+  }
+ },
+ {
+  "vnum": 16192,
+  "name": "In the courtyard",
+  "description": "In the cold, dead courtyard that must have once been a beautiful, green\ngarden, not a sound is to be heard save your own. The song echoes more\nfaintly here, the footsteps and cries from the ruins are not as evident.\nPain and fear hang heavy in the frigid air, like the translucent white fog\nthat gives you chills and makes your legs feel heavier than they are. Great\ntrees rise up, ones that must have been wonderful shade trees in their time.\nNow they are leafless and twisted, warped from the undead presence that\npervades every mote of Dargaard Keep. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16189
+   },
+   "south": {
+    "to": 16193
+   },
+   "west": {
+    "to": 16187
+   }
+  }
+ },
+ {
+  "vnum": 16193,
+  "name": "A small orchard",
+  "description": "At the southern end of the garden lies this small orchard, with some tall\nfruit trees planted amongst what used to be flowers and shrubbery. Now\neverything is dead and grey and cold. The translucent mist laps at your\nfeet, like some sort of living entity that feeds on your lifeforce. It is\nthick here. The fruit trees are now twisted and grey, like all the other\ntrees that are in this courtyard. Their bark doesn't look real, as if it\nwere an outer casing made by the evil that flows through Dargaard Keep. The\norchard appears to continue on to the west, and the rest of the courtyard is\nnorth. \n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 16192
+   },
+   "west": {
+    "to": 16188
+   }
+  }
+ },
+ {
+  "vnum": 16194,
+  "name": "Before Lord Soth's Black Throne",
+  "description": "Raised up on a platform is a black throne that seems to be the focal\npoint of the room, the focal point for all the undead legions controlled by\nthe fallen knight that could not overcome his base selfishness in Krynn's\nhour of need. The fog is too thick to breathe, too thick to even think. Some\nsort of base survival instinct is in the very air, controlling what you\nthink and feel at this moment in time. Nothing here can change the feeling\nin the Keep, nothing here can match the sheer terror and evil that radiates\nfrom the black throne of Lord Soth. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16165
+   }
+  }
+ },
+ {
+  "vnum": 16195,
+  "name": "In a short, dark hall",
+  "description": "Inside this dark passageway, the chill becomes a hundredfold more\npronounced and vicious. Evil intent radiates from the east, and fog lies\nthick on the ground like the smoke from burning green wood. It creeps up\nyour legs and seems to want to pull you down into it, so it can devour you\nin its life-sapping essence. There is no light here, all is dark. It is not\njust because you are inside; it is because something is absorbing the light.\nSomething sinister and evil is close, so close you can feel it, and it knows\nthat you are coming. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16196,
+    "description": "Something evil this way lies. \n"
+   },
+   "west": {
+    "to": 16189,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16196,
+  "name": "Lord Soth's Private Chamber",
+  "description": "Here, at the eastern end of the courtyard behind Dargaard Keep, is Lord\nSoth's private chamber. Here he broods during the day, and at night, he\nlistens to the never-ending song of the undead elven maidens that were\ncursed to spent forever with him. His seat is here and his arctic presence\nis here, chilling you deep down to the core of your soul, glaring into your\nmind with blazing orange eyes, ones that could appear any moment in front of\nyou, appear with a look and a word of death for you, and with that single\nword of power keep you here with him until Krynn is utterly destroyed, keep\nyou here body and soul. \n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 16195
+   }
+  }
+ },
+ {
+  "vnum": 16197,
+  "name": "The fourth floor of the Keep",
+  "description": "The mist is gone from this floor of the Keep. The halls echo strange\nscreams in the night and the day. It is a dream that never ends, a dream\nthat you can't wake up from. The undead citizens of this fortress all roam\nabout in the same manner, all convinced that they are merely dreaming and\nthat you are but a figure in the dream, perhaps sharing the same dream. This\ncruel trick of the mind does much to comfort the souls that are still\ntrapped in the decaying bodies and rotting corpses. To the east, the\nnow-familiar blue-white glow of the cold torches lights the halls and\nshadows things in a way that doesn't seem quite right. And all about, the\nsame elven song travels lightly on the dark air. West is a door that is not\nvery special-looking, but a cold draft comes from under it. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16137
+   },
+   "west": {
+    "to": 16198,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16198,
+  "name": "On a high balcony overlooking the mountains",
+  "description": "On this stone balcony, with the cold air all around you and the sky\ngrowing dark with night, you feel somehow at peace. A haunting song echoes\nin the distance somewhere, a song sung by elven voices to Lord Soth. You can\nsee most of the Vingaard mountains from here, and looking straight down, you\ncan see the main gate of the keep. It is a long fall, one that would be\nfatal to you. Back east, the keep reaches on, cold and dark. And somewhere,\nthe undead elven maidens sing to Lord Soth all night long. \n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 16197,
+    "flags": ["isdoor"]
+   }
+  }
+ }
+]

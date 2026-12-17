@@ -1,0 +1,21 @@
+[
+ {
+  "vnum": 29400,
+  "name": "corpses bodies",
+  "short_descr": "a pile of bodies",
+  "description": "A pile of bodies lie floating in the muddy water.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "corpses bodies corpse",
+    "description": "Looks like the villagers who once lived here didn't all escape when whoever\nattacked them came by.\n"
+   }
+  ]
+ }
+]

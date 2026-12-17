@@ -1,5 +1,13 @@
 """ctx-style pilot: the armor spell (defensive buff)."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from rom24 import api
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -13,8 +21,11 @@ from rom24 import api
     beats=12,
     msg_off="You feel less armored.",
 )
-def spell_armor(ctx):
-    victim = ctx.target
+def spell_armor(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_armor: lower the target's armor class by 20 for 24 ticks. Not stackable."""
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if ctx.engine.state_checks.is_affected(victim, ctx.sn):
         if victim == ctx.ch:
             ctx.send("You are already armored.")
@@ -30,7 +41,7 @@ def spell_armor(ctx):
     af.modifier = -20
     af.location = api.APPLY_AC
     af.bitvector = 0
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You feel someone protecting you.\n")
     if ctx.ch is not victim:
         ctx.act("$N is protected by your magic.", None, victim, to=api.TO_CHAR)

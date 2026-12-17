@@ -1,47 +1,41 @@
-from collections import OrderedDict, namedtuple
+"""The engine's lookup tables. They start empty and are filled at boot from the packs' JSON files."""
+
+from __future__ import annotations
+
 import logging
+from collections import OrderedDict
+
+from rom24.const import Row
 
 logger = logging.getLogger(__name__)
 
-clan_type = namedtuple("clan_type", "name, who_name, hall, independent")
-clan_table: dict = OrderedDict()
+# The tables below start empty. database.read.read_tables fills them in
+# place from each pack's <name>.json at boot. A key that is all digits is
+# read as an int (read_tables), so tables keyed by number have int keys.
 
-position_type = namedtuple("position_type", "name, short_name")
-position_table: dict = OrderedDict()
 
-sex_table: dict = OrderedDict()
+class clan_type(Row):
+    """One clan: its name, who-list name, hall room and whether it is independent."""
+
+    name: str
+    who_name: str
+    hall: int  # the clan hall's room vnum
+    independent: bool
+
+
+clan_table: OrderedDict[str, clan_type] = OrderedDict()
+
+
+class position_type(Row):
+    """One position: its full name and short name."""
+
+    name: str
+    short_name: str
+
+
+position_table: OrderedDict[int, position_type] = OrderedDict()
+
+sex_table: OrderedDict[int, str] = OrderedDict()
 
 # for sizes */
-size_table: list = []
-
-# various flag tables */
-flag_type = namedtuple("flag_type", "name, bit, settable")
-act_flags: dict = OrderedDict()
-plr_flags: dict = OrderedDict()
-affect_flags: dict = OrderedDict()
-off_flags: dict = OrderedDict()
-imm_flags: dict = OrderedDict()
-form_flags: dict = OrderedDict()
-part_flags: dict = OrderedDict()
-comm_flags: dict = OrderedDict()
-exit_flags: dict = OrderedDict()
-vuln_flags: dict = OrderedDict()
-
-# Register the shared flag tables so bit.Bit can serialize a short name
-# reference instead of embedding the whole table. read_tables fills these
-# OrderedDicts in place, preserving identity, so the references stay valid.
-from rom24 import flag_registry as _flag_registry
-
-for _flag_name, _flag_table in (
-    ("act_flags", act_flags),
-    ("plr_flags", plr_flags),
-    ("affect_flags", affect_flags),
-    ("off_flags", off_flags),
-    ("imm_flags", imm_flags),
-    ("form_flags", form_flags),
-    ("part_flags", part_flags),
-    ("comm_flags", comm_flags),
-    ("exit_flags", exit_flags),
-    ("vuln_flags", vuln_flags),
-):
-    _flag_registry.register(_flag_name, _flag_table)
+size_table: list[str] = []

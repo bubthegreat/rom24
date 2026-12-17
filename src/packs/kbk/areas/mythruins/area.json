@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Ruins of Drannor",
+ "credits": "{30 51} Ceran   Ruins of Myth Drannor",
+ "file_name": "mythruins.are",
+ "index": 33,
+ "min_vnum": 13700,
+ "max_vnum": 13899
+}

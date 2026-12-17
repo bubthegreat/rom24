@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 1,
+   "explore": true
+  }
+ },
+ "name": "Latenburrow Downs",
+ "credits": "{50 51} Ormthra Latenburrow Downs",
+ "file_name": "latenbur.are",
+ "index": 83,
+ "min_vnum": 111,
+ "max_vnum": 199
+}

@@ -1,0 +1,2952 @@
+[
+ {
+  "vnum": 29700,
+  "name": "key",
+  "short_descr": "a black key",
+  "description": "A small black key is here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 29701,
+  "name": "key",
+  "short_descr": "a black key",
+  "description": "A small black key is here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 29702,
+  "name": "key",
+  "short_descr": "a black key",
+  "description": "A small black key is here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 29703,
+  "name": "key",
+  "short_descr": "a black key",
+  "description": "A small black key is here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 29704,
+  "name": "key",
+  "short_descr": "a black key",
+  "description": "A small black key is here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 29705,
+  "name": "guardian sword",
+  "short_descr": "a guardian sword",
+  "description": "A guardian sword lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "wield", "no_sac"],
+  "value": ["sword", 5, 7, 3, 32],
+  "level": 35,
+  "weight": 25,
+  "cost": 700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "guardian sword",
+    "description": "This sword is heavy but deadly.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29706,
+  "name": "suit plate darkened",
+  "short_descr": "a suit of darkened platemail",
+  "description": "A suit of darkened platemail rests here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [37, 29, 41, 20, 3],
+  "level": 35,
+  "weight": 33,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 35
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "darkened platemail",
+    "description": "It is dark and heavy, but polished to a brilliant sheen.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 29707,
+  "name": "helm darkened",
+  "short_descr": "a darkened helm",
+  "description": "A darkened helm is on the ground.",
+  "material": "iron",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [20, 15, 22, 11, 2],
+  "level": 30,
+  "weight": 26,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "darkened helm",
+    "description": "The helm looks heavy and strong.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29708,
+  "name": "tesar guardian bow",
+  "short_descr": "a guardian bow",
+  "description": "A finely made bow is resting on the ground here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 7, 41, 32],
+  "level": 52,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "guardian bow",
+    "description": "The bow appears to be made of some magically preserved wood. There is an almost\nholy warmth that can be felt coming off it's surface.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29709,
+  "name": "green battlemail battle mail suit",
+  "short_descr": "a suit of green tinted battlemail",
+  "description": "A bulky suit of frest green battlemail is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [87, 58, 87, 54, 5],
+  "level": 51,
+  "weight": 34,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29710,
+  "name": "green boots",
+  "short_descr": "a pair of green boots",
+  "description": "A pair of fine forest green boots are here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "feet"],
+  "value": [26, 45, 28, 30, 5],
+  "level": 46,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 46
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 46
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 46
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 46
+   },
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 46
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "progs": {
+     "wear": "wear_prog_gauntlets_striking",
+     "remove": "remove_prog_gauntlets_striking",
+     "fight": "fight_prog_gauntlets_striking"
+    }
+   }
+  },
+  "vnum": 29711,
+  "name": "gauntlets gauntlet blood spiked striking",
+  "short_descr": "the gauntlets of striking",
+  "description": "A spiked gauntlet lies in a pool of sticky red blood.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "no_remove"],
+  "wear_flags": ["take", "hands"],
+  "value": [58, 38, 58, 36, 15],
+  "level": 52,
+  "weight": 20,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 29712,
+  "name": "guardian sword",
+  "short_descr": "a guardian sword",
+  "description": "A guardian sword lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 11, 3, 3, 32],
+  "level": 35,
+  "weight": 25,
+  "cost": 4700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "guardian sword",
+    "description": "This sword is heavy but deadly.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29713,
+  "name": "darkened shield",
+  "short_descr": "a darkened shield",
+  "description": "A large darkened shield is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [92, 61, 92, 57, 4],
+  "level": 40,
+  "weight": 41,
+  "cost": 4700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29714,
+  "name": "double double-edged bastard sword",
+  "short_descr": "a double-edged bastard sword",
+  "description": "A huge double-edged bastard sword is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "bless", "anti_evil", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 6, 1, 0],
+  "level": 46,
+  "weight": 17,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 46
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29715,
+  "name": "suit darkened platemail",
+  "short_descr": "a suit of darkened platemail",
+  "description": "A suit of darkened platemail is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "bless", "anti_evil", "no_locate"],
+  "wear_flags": ["take", "body"],
+  "value": [81, 54, 81, 50, 0],
+  "level": 49,
+  "weight": 34,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 49
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 49
+   },
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 49
+   },
+   {
+    "location": 17,
+    "modifier": -9,
+    "level": 49
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 49
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 49
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "suit darkened platemail",
+    "description": "This is the standard battlearmor given to the commanders of Arkham's guard. In\ntimes past many other such suits have been made and been passed on, although\nsome, such as Shadar Lunn's, have since become corrupt like their owners and\nnow serve use for only the dark rather than the light.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29716,
+  "name": "wide belt darkened",
+  "short_descr": "a wide darkened belt",
+  "description": "A wide belt made of some darkened metal is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [22, 15, 22, 14, 0],
+  "level": 35,
+  "weight": 13,
+  "cost": 15000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 35
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "belt darkened",
+    "description": "This belt seems to be made of some stretched and bent pierce of darkened steel.\nIt is not as flexible as normal belts but it provides much better protection\nand strength.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 29717,
+  "name": "black longsword sword",
+  "short_descr": "a black longsword",
+  "description": "A black longsword is here on the ground.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 7, 3, 0],
+  "level": 40,
+  "weight": 13,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 29718,
+  "name": "black axe",
+  "short_descr": "a black axe",
+  "description": "A large black axe is lying here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 5, 7, 1, 0],
+  "level": 40,
+  "weight": 18,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29719,
+  "name": "wicked whip",
+  "short_descr": "a wicked whip",
+  "description": "An evil looking whip is here waiting to be used on someone.",
+  "material": "leather",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 6, 7, 13, 0],
+  "level": 43,
+  "weight": 7,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 43
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 43
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 29720,
+  "name": "chainmail legion",
+  "short_descr": "chainmail marked with the symbol of Legion",
+  "description": "A set of chainmail marked with an inverted cross is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["dark", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "body"],
+  "value": [51, 34, 51, 32, 5],
+  "level": 39,
+  "weight": 34,
+  "cost": 800,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 39
+   },
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 39
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29721,
+  "name": "crescent moon crescent-moon scimitar",
+  "short_descr": "a crescent-moon shaped scimitar",
+  "description": "A deadly scimitar in the shape of a crescent moon is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "magic", "no_drop", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 6, 1, 0],
+  "level": 40,
+  "weight": 17,
+  "cost": 15000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 29722,
+  "name": "rune death",
+  "short_descr": "a rune of death",
+  "description": "A small rune with strange symbols of necromancy lies here.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["dark", "evil", "magic", "no_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [45, "fireball", "iceball", "lifebane", ""],
+  "level": 40,
+  "weight": 8,
+  "cost": 2000,
+  "extra_descr": [
+   {
+    "keyword": "rune death",
+    "description": "The symbols depict fire, ice and darkness, all combined into a single object\nof death.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 29723,
+  "name": "pitch-black black robes",
+  "short_descr": "some pitch-black robes",
+  "description": "A pile of pitch-black robes is lying here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [37, 48, 37, 68, 18],
+  "level": 45,
+  "weight": 9,
+  "cost": 11000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29724,
+  "name": "strife spear",
+  "short_descr": "the Strife spear",
+  "description": "A large jagged spear of pure black material is here.",
+  "material": "ebony",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "evil", "magic", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 2, 30, 31, 32],
+  "level": 53,
+  "weight": 26,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 53
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 53
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 15
+   }
+  },
+  "vnum": 29725,
+  "name": "pitch-black black ring",
+  "short_descr": "a pitch-black ring",
+  "description": "A small pitch-black ring lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "finger"],
+  "value": [12, 21, 14, 14, 0],
+  "level": 35,
+  "weight": 4,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 35
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29726,
+  "name": "bloodstone dagger",
+  "short_descr": "a bloodstone dagger",
+  "description": "A dagger made from blood-red rock is here.",
+  "material": "stone",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "magic", "no_drop", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 10, 6, 33, 0],
+  "level": 40,
+  "weight": 6,
+  "cost": 9000,
+  "extra_descr": [
+   {
+    "keyword": "bloodstone dagger",
+    "description": "This dagger is made from the stone upon which an innocent victim was sacrificed\nin the name of the dark. The soul of the damned victim now resides within it\nforever seeking to drink upon the warm souls of the living.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29727,
+  "name": "obsidian  steel hexagram staff",
+  "short_descr": "a hexagram-headed steel staff",
+  "description": "A long steel staff tipped with an obsidian hexagram is here.",
+  "material": "steel",
+  "item_type": "staff",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "no_drop"],
+  "wear_flags": ["take", "hold"],
+  "value": [45, 3, 3, "deathspell", 0],
+  "level": 40,
+  "weight": 10,
+  "cost": 2000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29728,
+  "name": "eyes darkness",
+  "short_descr": "eyes of darkness",
+  "description": "An obsidian rock carved into the shape of an eye is here.",
+  "material": "mineral",
+  "item_type": "wand",
+  "extra_flags": ["dark", "evil", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, 3, 3, "blindness", 0],
+  "level": 40,
+  "weight": 8,
+  "cost": 2000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29729,
+  "name": "eclipsed-moon eclipsed moon ring",
+  "short_descr": "an eclipsed-moon signet ring",
+  "description": "A ring with the picture of an eclipsed-moon on it is lying here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "finger"],
+  "value": [27, 18, 27, 16, 5],
+  "level": 42,
+  "weight": 5,
+  "cost": 12500,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 42
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 42
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 42
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29730,
+  "name": "shadow shield",
+  "short_descr": "a Nightwalker's shadow shield",
+  "description": "A shield of pure black is lying on the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "shield"],
+  "value": [99, 110, 99, 155, 5],
+  "level": 48,
+  "weight": 21,
+  "cost": 18000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 48
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 48
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 48
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29731,
+  "name": "butchers butcher blade",
+  "short_descr": "a butcher's blade",
+  "description": "A large serated butcher's blade is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "wield", "no_sac"],
+  "value": ["exotic", 5, 9, 1, 32],
+  "level": 40,
+  "weight": 31,
+  "cost": 11000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": 10,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29732,
+  "name": "suit legion battle armor",
+  "short_descr": "a suit of Legion battle armor",
+  "description": "A huge set of armor with an inverted cross burnt into it is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [21, 14, 21, 13, 15],
+  "level": 25,
+  "weight": 34,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 25
+   },
+   {
+    "location": 13,
+    "modifier": 18,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29733,
+  "name": "thuringwethil cloak",
+  "short_descr": "thuringwethil's cloak",
+  "description": "A strange cloak lies on the ground.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "magic", "no_drop"],
+  "wear_flags": ["take", "about"],
+  "value": [46, 51, 46, 71, 5],
+  "level": 50,
+  "weight": 14,
+  "cost": 13000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29734,
+  "name": "wings demon black feather",
+  "short_descr": "wings of black demon feather",
+  "description": "A huge pair of wings made from black demon feathers is here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["dark", "magic"],
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 14,
+  "cost": 14000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 17,
+    "modifier": 15,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": 10,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "wings demon black feather",
+    "description": "These wings are HUGE. They provide little protecton, in fact they even hinder\nmovement and are probably going to get their wearer caught in some bad places\nwhen movement is desirable. But they do have some razor sharp feathers that\nprovide extremely sharp edges.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29735,
+  "name": "claw demon burnt sigils",
+  "short_descr": "a massive claw etched with burnt sigils",
+  "description": "A huge claw from some unspeakable beast lies here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "wield", "no_sac"],
+  "value": ["exotic", 7, 7, 5, 32],
+  "level": 51,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -4,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29737,
+  "name": "sword demonslayer",
+  "short_descr": "a Demonslayer",
+  "description": "A large sword is lying here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "no_drop", "no_remove", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 6, 20, 0],
+  "level": 51,
+  "weight": 17,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29738,
+  "name": "helm black horn",
+  "short_descr": "a helm with a single black horn",
+  "description": "A helm adorned with a single sharp black horn is here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic"],
+  "wear_flags": ["take", "head"],
+  "value": [36, 27, 39, 19, 5],
+  "level": 40,
+  "weight": 26,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 24,
+    "modifier": 4,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29739,
+  "name": "scroll ancient necromancy",
+  "short_descr": "a scroll of Ancient Necromancy",
+  "description": "A scroll with arcane symbols of necromancy is lying here.",
+  "material": "paper",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "hum", "dark", "evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [52, "animate dead", "animate dead", "animate dead", ""],
+  "level": 52,
+  "weight": 3,
+  "cost": 4000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 29740,
+  "name": "robes undead",
+  "short_descr": "robes of undeath",
+  "description": "A pile of black cloth sits motionless in the room.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "invis"],
+  "wear_flags": ["take", "body"],
+  "value": [45, 59, 45, 84, 10],
+  "level": 50,
+  "weight": 9,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -100,
+    "level": 50
+   },
+   {
+    "location": 14,
+    "modifier": 100,
+    "level": 50
+   },
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 50
+   },
+   {
+    "location": 3,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 5,
+    "modifier": -4,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": -15,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29741,
+  "name": "lich hand",
+  "short_descr": "the severed hand of a lich",
+  "description": "A horrible twitching hand is lying on the ground.",
+  "material": "flesh",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "magic", "no_drop", "anti_good", "anti_neutral", "no_remove", "vis_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 13, 3, 30, 6],
+  "level": 48,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -6,
+    "level": 48
+   },
+   {
+    "location": 17,
+    "modifier": 10,
+    "level": 48
+   },
+   {
+    "location": 24,
+    "modifier": -7,
+    "level": 48
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "hand lich",
+    "description": "This hand provides a deadly conduit to the negative planes, unfortunately it\nis very hard to make contact with a victim as it has little range. This also\nmakes it very poor for defending oneself with, although by virtue of it's\npowerful magic it provides very good protection against magics.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 29742,
+  "name": "pitch-black black bracelet",
+  "short_descr": "a pitch-black bracelet",
+  "description": "A pitch-black bracelet is here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "wrist"],
+  "value": [15, 27, 17, 18, 0],
+  "level": 36,
+  "weight": 13,
+  "cost": 1400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 36
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 36
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 36
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 36
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29743,
+  "name": "sickle bone",
+  "short_descr": "a sickle of carved human bone",
+  "description": "A large bone in the shape of a sickle is here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 7, 1, 36],
+  "level": 51,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29744,
+  "name": "armguards arm demon scale greater",
+  "short_descr": "armguards of greater demon scale",
+  "description": "Some armguards fashioned from hardened demon scale is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [42, 66, 53, 32, 5],
+  "level": 51,
+  "weight": 21,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 14,
+    "modifier": -40,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "armguards arm demon scale greater",
+    "description": "These scales have been forged into a set of extermely strong, very sharp\narmguards. The edges are sharp enough to cut steel and in combat would be\ndeadly. Unfortunately their massive weight and bulk make them quite hard to\nmove about in, and greatly hinder ones ability to actually hit.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29745,
+  "name": "cloak shadows",
+  "short_descr": "a cloak of shadows",
+  "description": "A strange shadowy cloak is floating in the air here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "about"],
+  "value": [40, 45, 40, 63, 5],
+  "level": 47,
+  "weight": 14,
+  "cost": 14000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 47
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 47
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 47
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 47
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29746,
+  "name": "figurine death",
+  "short_descr": "a figurine of death",
+  "description": "A small figurine of a hooded man is sitting here.",
+  "material": "gem",
+  "item_type": "staff",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, 1, 1, "", 0],
+  "level": 40,
+  "weight": 6,
+  "cost": 4000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29747,
+  "name": "unholy avenger sword",
+  "short_descr": "a two-handed Unholy avenger",
+  "description": "A large two-handed sword with dark inscriptions upon it is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "evil", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield", "no_sac"],
+  "value": ["sword", 7, 7, 52, 38],
+  "level": 52,
+  "weight": 25,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 52
+   },
+   {
+    "location": 5,
+    "modifier": -2,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "unholy avenger",
+    "description": "This dark blade appears to be made for pure destruction and hasn't even been\ngiven a basic cross-piece for defence. The blade, however, is of superb make\nand thrums with an inner power that only the darkest mages could have empowered.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29748,
+  "name": "razor-edged razor ring",
+  "short_descr": "a razor-edged ring",
+  "description": "A small ring with sharp razor-edges is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "evil"],
+  "wear_flags": ["take", "finger"],
+  "value": [18, 12, 18, 11, 0],
+  "level": 35,
+  "weight": 5,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29749,
+  "name": "cloak underworld",
+  "short_descr": "a cloak of the Underworld",
+  "description": "A deathly black cloak lies here unused and unmoving.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_remove"],
+  "wear_flags": ["take", "about"],
+  "value": [34, 45, 34, 64, 10],
+  "level": 51,
+  "weight": 7,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29750,
+  "name": "sceptre dead",
+  "short_descr": "the sceptre of the Dead",
+  "description": "A long bone sceptre is here.",
+  "material": "bone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "no_drop", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 8],
+  "level": 51,
+  "weight": 8,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sceptre dead",
+    "description": "This piece of bone is one of the specially enchanted relics of the underworld.\nLord of the dead use them to hold sway over their minions, and it is rumoured\nthat such an item can command respect even from the most powerful undead.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 29751,
+  "name": "hammer black flames",
+  "short_descr": "a hammer shrouded in black flames",
+  "description": "A hammer shrouded in black flames is laying here, absorbing the light.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 8, 6, 8, 32],
+  "level": 51,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29752,
+  "name": "girdle titanic strength",
+  "short_descr": "a girdle of titanic strength",
+  "description": "A huge girdle from some giant is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "waist"],
+  "value": [46, 30, 46, 28, 5],
+  "level": 50,
+  "weight": 13,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 50
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "vnum": 29753,
+  "name": "",
+  "short_descr": "the corpse of an elf",
+  "description": "A corpse of a slain elf is here.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 29754,
+  "name": "",
+  "short_descr": "the corpse of a dwarf",
+  "description": "A corpse of burnt dwarf is lying here.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 29755,
+  "name": "",
+  "short_descr": "the corpse of a creature",
+  "description": "A corpse of some creature is rotting away here.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "item_type": "skeleton"
+   }
+  },
+  "vnum": 29756,
+  "name": "skeleton",
+  "short_descr": "a skeleton of a decayed creature",
+  "description": "A skeleton with sticky bits of decayed flesh is here.",
+  "material": "bone",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 29757,
+  "name": "pile bodies",
+  "short_descr": "a pile of bodies",
+  "description": "A pile of hacked and blood drenched bodies is here.",
+  "material": "flesh",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pile bodies",
+    "description": "This pile of corpses seems to be arranged in a ritualistic pattern, as if being\nprepared for some kind of dark sacrifice. From the looks of it there seems to\nbe several elf girls, some dwarf children and a baby of some kind here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29759,
+  "name": "scroll paper",
+  "short_descr": "a scroll of paper",
+  "description": "A scroll of paper with a few words written on it is here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "scroll paper",
+    "description": "There is a diagram of a pentegram and the words in the centre of it:\n\t'Yal Dagon Nar Sothoth'\n\nBeneath this is a diagram of 4 small pentegrams with arrows going from\none to another and the word, 'karguska'.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29760,
+  "name": "dark scroll paper",
+  "short_descr": "a scroll of paper",
+  "description": "A dark scroll of paper with a few words written on it is here.",
+  "material": "paper",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "dark scroll paper",
+    "description": "The scroll reads:\nUpon the bodies of three elf maidens, two dwarf children and a human baby speak\nthe words of raising after the final preprations have been done.\n\n\t'Yal nosferatu vampyri sothoth'\n\nBeneath this is a diagram of 4 small pentegrams with arrows going from\none to another and the word, 'karguska'.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29763,
+  "name": "guardian bow",
+  "short_descr": "a guardian bow",
+  "description": "A finely made bow is resting on the ground here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "wield", "no_sac"],
+  "value": ["exotic", 5, 7, 11, 32],
+  "level": 33,
+  "weight": 18,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 33
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 33
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "guardian bow",
+    "description": "The bow appears to be made of some magically preserved wood. There is an almost\nholy warmth that can be felt coming off it's surface.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29764,
+  "name": "cowl black",
+  "short_descr": "a grim reaper's cowl",
+  "description": "A pure black cowl of strange material is here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "anti_good", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [29, 32, 29, 45, 10],
+  "level": 40,
+  "weight": 14,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 40
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 29765,
+  "name": "razor-edged razor ring",
+  "short_descr": "a razor-edged ring",
+  "description": "A small ring with sharp razor-edges is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "finger"],
+  "value": [18, 12, 18, 11, 0],
+  "level": 35,
+  "weight": 5,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 29766,
+  "name": "",
+  "short_descr": "the corpse of an arkham guard",
+  "description": "A corpse of an arkham guard is lying here.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "",
+    "description": "Looks like one of the guards of arkham has done his last day of duty.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29767,
+  "name": "",
+  "short_descr": "the corpse of a young girl",
+  "description": "A corpse of young girl is lying here.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "",
+    "description": "Looks like the youth of this victim had some kind of appeal to the necromancers\nperforming the deadly rituals in here.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29769,
+  "name": "cowl black",
+  "short_descr": "the grim reaper's cowl",
+  "description": "A pure black cowl of strange material is here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [48, 53, 48, 74, 11],
+  "level": 51,
+  "weight": 14,
+  "cost": 15000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -9,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8
+   }
+  },
+  "vnum": 29770,
+  "name": "gold dragon orb",
+  "short_descr": "a gold dragon orb",
+  "description": "A large orb of glinting gold is lying here.",
+  "material": "gold",
+  "item_type": "staff",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, 4, 4, "shield", 0],
+  "level": 35,
+  "weight": 10,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "gold dragon orb",
+    "description": "It looks almost like pure gold, but as you look closer at it you realise it\nis in fact the product of a gold dragon's magical influence on the rocks around\nit.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29771,
+  "name": "helm gold dragon skull",
+  "short_descr": "a helm stylized into a gold dragon skull",
+  "description": "A beautifully crafted helm shaped like a gold dragon's skull is here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [64, 48, 69, 41, 0],
+  "level": 50,
+  "weight": 27,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -12,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 50
+   },
+   {
+    "location": 6,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 50
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gold dragon skull helm",
+    "description": "This helm looks like the pride and honor of some extremely exceptional smith.\nThe workmanship is superb and it is a great tribute to the race of Gold dragons.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29772,
+  "name": "gold dragon scale shield curved",
+  "short_descr": "a curved gold dragon scale",
+  "description": "A large piece of curved gold scale is on the ground.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "shield"],
+  "value": [121, 92, 131, 77, 5],
+  "level": 45,
+  "weight": 41,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -6,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29773,
+  "name": "gold dragon scale leggings",
+  "short_descr": "the leg scales of a gold dragon",
+  "description": "Some large golden scales shaped to fit legs are here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [45, 34, 49, 29, 5],
+  "level": 45,
+  "weight": 29,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 45
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -7,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 29777,
+  "name": "wood wooden barricade",
+  "short_descr": "a wooden barricade",
+  "description": "A large wooden barricade has been erected here.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "wooden barricade",
+    "description": "It looks pretty fragile but provides some small protection against normal arrows\nand rocks.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29778,
+  "name": "rubble",
+  "short_descr": "a pile of rubble",
+  "description": "A huge pile of rocks and rubble lie here.",
+  "material": "stone",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 29779,
+  "name": "",
+  "short_descr": "the corpse of an arkham guard",
+  "description": "The corpse of a badly mangled Arkham guard is here.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "",
+    "description": "This body seems to have been killed by some tremendous force. Strangely enough\nthe other bodies nearby are all also of Arkham soldiers and there is a lack\nof Legion bodies.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29780,
+  "name": "catapult",
+  "short_descr": "a catapult",
+  "description": "A large catapult is standing here loaded for battle.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "catapult",
+    "description": "This machine has seen some heavy use recently. The elastic windings used to\npower it are worn and frayed and there are scorch marks all over it from where\nLegion mages have blasted it. Many of the parts seem recently bolted on as if\nit has been rebuilt multiple times.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29781,
+  "name": "",
+  "short_descr": "the corpse of an arkham guard",
+  "description": "An Arkham guard's corpse lies half buried in the mud.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 29782,
+  "name": "",
+  "short_descr": "the corpse of an arkham knight",
+  "description": "A knight's corpse lies face down in the swampy waters.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 29783,
+  "name": "trebuchet",
+  "short_descr": "a trebuchet",
+  "description": "A trebuchet with a broken draw-string is here.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "trebuchet",
+    "description": "This huge crossbow is aimed inward at the blackened gates north of here. It\nseems broken now from constant use in the earlier battles.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29784,
+  "name": "hammer judgement",
+  "short_descr": "the Hammer of Judgement",
+  "description": "A massive hammer is here thrumming with power!",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "invis", "magic", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 11, 5, 52, 36],
+  "level": 51,
+  "weight": 16,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": -100,
+    "level": 51
+   },
+   {
+    "location": 5,
+    "modifier": -10,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "hammer judgement",
+    "description": "This is the hammer of Final judgement, used to condemn souls to the abyss. On\nthe Final day of Judgement when all souls are judged this hammer is one of the\nweapons that will be used to smite the accursed and to send them to hell for\nall eternity.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 50
+   }
+  },
+  "vnum": 29785,
+  "name": "flask damnation",
+  "short_descr": "a flask of damnation",
+  "description": "A flask of black liquid is here.",
+  "material": "steel",
+  "item_type": "potion",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, "curse", "atrophy", "power word kill", ""],
+  "level": 1,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "damnation flask",
+    "description": "This contains the essence of damnation and the destruction of all life.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 50
+   }
+  },
+  "vnum": 29786,
+  "name": "redemption",
+  "short_descr": "a flask of redemption",
+  "description": "A flash of black liquid is here.",
+  "material": "steel",
+  "item_type": "potion",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, "remove curse", "word of recall", "heal", ""],
+  "level": 1,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "flask redemption",
+    "description": "This contains the essence of redemption to be granted to those who's souls are\njudged worthy of eternal reward.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29788,
+  "name": "blood red dragonstar amulet",
+  "short_descr": "the red Dragonstar",
+  "description": "A blood-red amulet is lying here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29789,
+  "name": "black dragonstar amulet",
+  "short_descr": "the black Dragonstar",
+  "description": "A pitch-black amulet is lying here.",
+  "material": "energy",
+  "item_type": "trash",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 29792,
+  "name": "black key",
+  "short_descr": "a black key",
+  "description": "A large black key is here.",
+  "material": "iron",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 29793,
+  "name": "belt interlinking rose thorns",
+  "short_descr": "a belt of interlinking rose thorns",
+  "description": "A blood soaked belt made from some interlinking rose thorns is here.",
+  "material": "wood",
+  "item_type": "trash",
+  "extra_flags": ["dark", "magic"],
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 8,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 40
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "belt interlinking rose thorns",
+    "description": "This belt is soaked in blood from it's previous owner. It seems to be made for\ntorture rather than armor although anyone fighting with it could easily tear\ntheir opponents skin on it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29794,
+  "name": "white sacrificial gown",
+  "short_descr": "a white sacrificial gown",
+  "description": "A white gown covered in arcane runes is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["dark", "magic", "no_remove"],
+  "wear_flags": ["take", "body"],
+  "value": [22, 29, 22, 41, 0],
+  "level": 35,
+  "weight": 9,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": -3,
+    "level": 35
+   },
+   {
+    "location": 13,
+    "modifier": -25,
+    "level": 35
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "white sacrificial gown",
+    "description": "It seems to be decorated in dark runes of pain and sacrifice. Not a nice item\nat all.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29795,
+  "name": "light harmony",
+  "short_descr": "a light called Harmony",
+  "description": "A brilliant white light shines here against the darkness.",
+  "material": "energy",
+  "item_type": "light",
+  "extra_flags": ["glow", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 900, 0, 0],
+  "level": 40,
+  "weight": 5,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 40
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "harmony light",
+    "description": "This light is the lasting peace of an elven maiden's inner soul. It has\ngathered her energy and built into a real power that helps the elf in a\ntime of great need.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 29796,
+  "name": "chewed flesh",
+  "short_descr": "a bit of half-chewed flesh",
+  "description": "A large bit of half-eaten flesh is here.",
+  "material": "flesh",
+  "item_type": "pill",
+  "extra_flags": ["dark", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, "poison", "", "", ""],
+  "level": 1,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "chewed flesh",
+    "description": "It's disgusting, who knows what sort of germs are on it...\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 29797,
+  "name": "ring flesh",
+  "short_descr": "a ring embedded with flesh",
+  "description": "A large ring with flesh grafted onto it is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_drop"],
+  "wear_flags": ["take", "finger"],
+  "value": [31, 20, 31, 19, 5],
+  "level": 45,
+  "weight": 5,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": 10,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 29798,
+  "name": "cap abbott",
+  "short_descr": "a plain abbott's cap",
+  "description": "A plain cloth cap is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [21, 27, 21, 39, 5],
+  "level": 40,
+  "weight": 7,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 29799,
+  "name": "talisman inner strength",
+  "short_descr": "talisman of inner strength",
+  "description": "A small talisman is here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [27, 20, 29, 14, 5],
+  "level": 40,
+  "weight": 13,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 40
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 40
+   },
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 29801,
+  "name": "spiked boots",
+  "short_descr": "a pair of spiked boots",
+  "description": "A pair of large boots with a mean spike in them is here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["hum", "bless"],
+  "wear_flags": ["take", "feet"],
+  "value": [41, 32, 45, 22, 0],
+  "level": 46,
+  "weight": 23,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 46
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 46
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29802,
+  "name": "iron shackles",
+  "short_descr": "some heavy iron shackles",
+  "description": "A set of iron shackles lie here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "no_drop"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 7, 7, 13, 0],
+  "level": 50,
+  "weight": 19,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -3,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 50
+   },
+   {
+    "location": 19,
+    "modifier": -3,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 29803,
+  "name": "firebrand sword",
+  "short_descr": "a Firebrand sword",
+  "description": "A sword flickering with orange flames is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "dark", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 7, 29, 32],
+  "level": 35,
+  "weight": 25,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29805,
+  "name": "mist misty essence",
+  "short_descr": "a misty essence",
+  "description": "A strange mist is floating in the air here.",
+  "material": "energy",
+  "item_type": "trash",
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 51,
+  "weight": 14,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 29806,
+  "name": "infinite libram conjuration",
+  "short_descr": "the Libram of Infinite Conjuration",
+  "description": "A strange libram with glowing runes lies on the ground.",
+  "material": "energy",
+  "item_type": "scroll",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, "armor", "detect invis", "fly", ""],
+  "level": 50,
+  "weight": 5,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 50
+   }
+  ]
+ }
+]

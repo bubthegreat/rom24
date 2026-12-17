@@ -1,34 +1,45 @@
-import time
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, db, flags, game_utils, instance, merc, state_checks, tables
+from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import tables
-from rom24 import const
-from rom24 import game_utils
-from rom24 import state_checks
 
-
-def do_mstat(ctx):
+def do_mstat(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_mstat: show an immortal everything about a character, found anywhere in the world."""
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    _, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Stat whom?\n")
         return
-    victim = ch.get_char_world(arg)
+    # Stock act_wiz.c 1539: get_char_world(ch, argument), the whole line.
+    victim = ch.get_char_world(argument)
     if not victim:
         ch.send("They aren't here.\n")
         return
-    ch.send("Name: %s\n" % victim.name)
+    # Stock act_wiz.c 1545-1697 copies the names and descriptions as they
+    # are; `string` can set a mob's, so they go in as typed.
+    ch.send("Name: %s\n" % terminal.as_typed(victim.name))
+    # Stock pIndexData->new_format. Every JSON area mob is new format.
+    new_format = victim.is_npc() and getattr(
+        instance.npc_templates.get(cast("Npc", victim).vnum),
+        "new_format",
+        True,  # Npc: is_npc() on the line above (see Living.is_npc)
+    )
     ch.send(
         "Vnum: %d  Format: %s  Race: %s  Group: %d  Sex: %s  Room: %d\n"
         % (
-            0 if not victim.is_npc() else victim.vnum,
-            "pc" if not victim.is_npc() else "new",
+            0 if not victim.is_npc() else cast("Npc", victim).vnum,  # Npc: is_npc() on the line (see Living.is_npc)
+            "pc" if not victim.is_npc() else ("new" if new_format else "old"),
             victim.race.name,
             0 if not victim.is_npc() else victim.group,
             tables.sex_table[victim.sex],
@@ -37,7 +48,15 @@ def do_mstat(ctx):
     )
 
     if victim.is_npc():
-        ch.send("Count: %d  Killed: %d\n" % (victim.count, victim.killed))
+        # stock pIndexData->count/killed: the template's totals, not this
+        # instance's (fight.py increments npc_templates[vnum].killed).
+        ch.send(
+            "Count: %d  Killed: %d\n"
+            % (
+                db.npc_count(cast("Npc", victim).vnum),
+                instance.npc_templates[cast("Npc", victim).vnum].killed,
+            )  # Npc: the is_npc() test above (see Living.is_npc)
+        )
     ch.send(
         "Str: %d(%d)  Int: %d(%d)  Wis: %d(%d)  Dex: %d(%d)  Con: %d(%d)\n"
         % (
@@ -62,14 +81,16 @@ def do_mstat(ctx):
             victim.max_mana,
             victim.move,
             victim.max_move,
-            0 if victim.is_npc() else victim.practice,
+            # Stock act_wiz.c 1584: IS_NPC(ch), the viewer, not the victim. A mob
+            # has a practice count too (0 unless mset gave it one).
+            0 if ch.is_npc() else getattr(victim, "practice", 0),
         )
     )
     ch.send(
         "Lv: %d  Class: %s  Align: %d  Gold: %ld  Silver: %ld  Exp: %d\n"
         % (
             victim.level,
-            "mobile" if victim.is_npc() else victim.guild.name,
+            "mobile" if victim.is_npc() else victim.guild.name,  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
             victim.alignment,
             victim.gold,
             victim.silver,
@@ -96,68 +117,79 @@ def do_mstat(ctx):
             victim.wimpy,
         )
     )
-    if victim.is_npc():
+    if victim.is_npc() and new_format:
         ch.send(
             "Damage: %dd%d  Message:  %s\n"
             % (
-                victim.damage[merc.DICE_NUMBER],
-                victim.damage[merc.DICE_TYPE],
+                cast("Npc", victim).damage[merc.DICE_NUMBER],  # Npc: the is_npc() test above (see Living.is_npc)
+                cast("Npc", victim).damage[merc.DICE_TYPE],  # Npc: the is_npc() test above (see Living.is_npc)
                 const.attack_table[victim.dam_type].noun,
             )
         )
-    ch.send("Fighting: %s\n" % (victim.fighting.name if victim.fighting else "(none)"))
+    ch.send("Fighting: %s\n" % (terminal.as_typed(victim.fighting.name) if victim.fighting else "(none)"))
     if not victim.is_npc():
         ch.send(
             "Thirst: %d  Hunger: %d  Full: %d  Drunk: %d\n"
             % (
-                victim.condition[merc.COND_THIRST],
-                victim.condition[merc.COND_HUNGER],
-                victim.condition[merc.COND_FULL],
-                victim.condition[merc.COND_DRUNK],
+                cast("Pc", victim).condition[merc.COND_THIRST],  # Pc: the not is_npc() test above (see Living.is_npc)
+                cast("Pc", victim).condition[merc.COND_HUNGER],  # Pc: the not is_npc() test above (see Living.is_npc)
+                cast("Pc", victim).condition[merc.COND_FULL],  # Pc: the not is_npc() test above (see Living.is_npc)
+                cast("Pc", victim).condition[merc.COND_DRUNK],  # Pc: the not is_npc() test above (see Living.is_npc)
             )
         )
     ch.send(
         "Carry number: %d  Carry weight: %ld\n"
-        % (victim.carry_number, state_checks.get_carry_weight(victim) // 10)
+        % (victim.carry_number, game_utils.c_div(state_checks.get_carry_weight(victim), 10))
     )
     if not victim.is_npc():
         ch.send(
             "Age: %d  Played: %d  Last Level: %d  Timer: %d\n"
             % (
-                victim.get_age(),
-                (int)(victim.played + time.time() - victim.logon) // 3600,
+                cast("Pc", victim).get_age(),  # Pc: the not is_npc() test above (see Living.is_npc)
+                # Stock 1639: current_time, the game clock, not the wall clock.
+                game_utils.c_div(
+                    int(cast("Pc", victim).played + merc.current_time - cast("Pc", victim).logon), 3600
+                ),  # Pc: the not is_npc() test above (see Living.is_npc)
                 victim.last_level,
                 victim.timer,
             )
         )
-    ch.send("Act: %s\n" % repr(victim.act))
+    # Stock act_wiz.c 1645-1686: the handler.c *_bit_name text.
+    ch.send("Act: %s\n" % flags.text(victim.act))
     if victim.comm:
-        ch.send("Comm: %s\n" % repr(victim.comm))
-    if victim.is_npc() and victim.off_flags:
-        ch.send("Offense: %s\n" % repr(victim.off_flags))
+        ch.send("Comm: %s\n" % flags.text(victim.comm))
+    if victim.is_npc() and cast("Npc", victim).off_flags:  # Npc: is_npc() on the line (see Living.is_npc)
+        ch.send(
+            "Offense: %s\n" % flags.text(cast("Npc", victim).off_flags)
+        )  # Npc: the is_npc() test above (see Living.is_npc)
     if victim.imm_flags:
-        ch.send("Immune: %s\n" % repr(victim.imm_flags))
+        ch.send("Immune: %s\n" % flags.text(victim.imm_flags))
     if victim.res_flags:
-        ch.send("Resist: %s\n" % repr(victim.res_flags))
+        ch.send("Resist: %s\n" % flags.text(victim.res_flags))
     if victim.vuln_flags:
-        ch.send("Vulnerable: %s\n" % repr(victim.vuln_flags))
-    ch.send("Form: %s\nParts: %s\n" % (repr(victim.form), repr(victim.parts)))
+        ch.send("Vulnerable: %s\n" % flags.text(victim.vuln_flags))
+    ch.send("Form: %s\nParts: %s\n" % (flags.text(victim.form), flags.text(victim.parts)))
     if victim.affected_by:
-        ch.send("Affected by %s\n" % repr(victim.affected_by))
+        ch.send("Affected by %s\n" % flags.text(victim.affected_by))
     ch.send(
         "Master: %s  Leader: %s  Pet: %s\n"
         % (
-            victim.master.name if victim.master else "(none)",
-            victim.leader.name if victim.leader else "(none)",
-            victim.pet.name if victim.pet else "(none)",
+            terminal.as_typed(instance.characters[victim.master].name) if victim.master else "(none)",
+            terminal.as_typed(instance.characters[victim.leader].name) if victim.leader else "(none)",
+            terminal.as_typed(instance.characters[victim.pet].name) if victim.pet else "(none)",
         )
     )
+    # Stock act_wiz.c 1695-1697 prints the long description as it is: in a
+    # stock area it ends in a newline (db.c fread_string keeps it).
+    long_descr = victim.long_descr
     ch.send(
         "Short description: %s\nLong  description: %s"
-        % (victim.short_descr, victim.long_descr if victim.long_descr else "(none)\n")
+        % (terminal.as_typed(victim.short_descr), terminal.as_typed(long_descr) if long_descr else "(none)\n")
     )
-    if victim.is_npc() and victim.spec_fun is not None:
-        ch.send("Npc has special procedure %s.\n" % victim.spec_fun.__name__)
+    if victim.is_npc() and cast("Npc", victim).spec_fun is not None:  # Npc: is_npc() on the line (see Living.is_npc)
+        ch.send(
+            "Mobile has special procedure %s.\n" % cast("Npc", victim).spec_fun
+        )  # Npc: the is_npc() test above (see Living.is_npc)
 
     for paf in victim.affected:
         ch.send(
@@ -167,7 +199,7 @@ def do_mstat(ctx):
                 merc.affect_loc_name(paf.location),
                 paf.modifier,
                 paf.duration,
-                merc.affect_bit_name(paf.bitvector),
+                flags.text(flags.AffectFlag(paf.bitvector)),
                 paf.level,
             )
         )

@@ -1,6 +1,6 @@
 [project]
 name = "rom24"
-version = "0.0.1.alpha3"
+version = "0.0.1.alpha4"
 description = "ROM 2.4 Python MUD Server - A modern Python implementation of the classic ROM MUD"
 readme = "README.md"
 authors = [
@@ -8,20 +8,19 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "jsonschema>=4.26.0",
-    "psutil>=6.1.1",
+    "pluggy>=1.6",
+    "pydantic>=2.14.4",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "black>=24.10.0",
     "ipdb>=0.13.13",
     "pre-commit>=4.0.1",
     "pytest>=9.0.2",
     "pytest-xdist>=3.6.1",
     "pytest-cov>=6.0.0",
-    "ruff>=0.8.4",
-    "ty>=0.0.14",
+    "ruff>=0.15.0",
+    "ty>=0.0.109",
 ]
 
 [project.scripts]
@@ -39,54 +38,70 @@ line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "W"]
-ignore = ["E501"]  # Line too long (handled by formatter)
+# The build fails on any of these (`make check`). D1: a docstring is there.
+select = ["E", "F", "I", "N", "W", "ANN", "D1"]
+ignore = [
+    "E501",  # a long line: a row of a table or a text of the game reads better whole
+    # Names that are stock C's own (WAIT_STATE, skill_type, pShop, fAll) stay as the C has them.
+    "N801",
+    "N802",
+    "N803",
+    "N806",
+    "N815",
+    "N816",
+    "N805",  # a method of a thing calls it by what it is (`item`, `room`), not `self`
+    "D105",  # a magic method does what Python says it does
+    "D107",  # the class's docstring tells how to make one
+]
 
-[tool.black]
-line-length = 120
-target-version = ["py312"]
+[tool.ruff.format]
+exclude = ["docs/superpowers/**"]  # plans and specs of finished work: a record, kept as written
+
+[tool.ruff.lint.isort]
+combine-as-imports = true  # one statement for a module's re-exports (rom24/api.py)
+
+[tool.ruff.lint.per-file-ignores]
+# Tests are exempt from the strict profile (permanent). Their names say what they test.
+"tests/**" = ["ANN", "D1", "F811"]  # F811: a pytest fixture is imported, then named as an argument
+"src/areas/*/tests/**" = ["ANN", "D1", "F811"]
+"src/packs/*/tests/**" = ["ANN", "D1", "F811"]
+"**/conftest.py" = ["ANN", "D1"]
+# One command or spell in each file: its function's docstring says it all.
+"src/packs/core/commands/*.py" = ["D100"]
+"src/packs/core/spells/*.py" = ["D100"]
 
 [tool.ty.environment]
 python-version = "3.12"
 
 [tool.ty.src]
-# Per-area test files live under src/areas/<name>/tests/ but are pytest files,
+# Tests under src/areas/<name>/tests/ and src/packs/<name>/tests/ are pytest files,
 # not shipped game logic. They import the gameplay `helpers` module off sys.path
 # (wired in the repo-root conftest), which ty cannot resolve statically. CI runs
-# `ty check src`, so exclude these test dirs to keep it meaningful for real code.
-exclude = ["src/areas/*/tests/"]
+# `ty check src tools`, so exclude these test dirs to keep it meaningful for real code.
+exclude = ["src/areas/*/tests/", "src/packs/*/tests/"]
 
-# This is a legacy ROM 2.4 port with almost no type annotations. These rules
-# fire pervasively (~460 diagnostics) on the un-annotated engine — the dynamic
-# JSON to_json/from_json codec, attribute injection, positional flag tables —
-# not on real defects. They are disabled so CI is meaningful (catches syntax /
-# import / undefined-name breakage) rather than drowning in legacy noise.
-# Re-enable per-rule as the codebase is incrementally typed.
+# The strict profile (wave 7, ruled 2026-11-24): every ty rule is an error,
+# except the three below. A rule named after `all` wins over it.
+# Every file under src and tools is strict. There are no overrides and no
+# per-file ANN ignores, except for area and pack tests. New code is strict from
+# its first commit. tests/tools/test_typing_ratchet.py runs this profile over
+# every file in src and tools (untracked ones too) and pins these settings.
 [tool.ty.rules]
-unresolved-attribute = "ignore"
-invalid-argument-type = "ignore"
-unresolved-reference = "ignore"
-missing-argument = "ignore"
-invalid-parameter-default = "ignore"
-invalid-assignment = "ignore"
-index-out-of-bounds = "ignore"
-call-non-callable = "ignore"
-no-matching-overload = "ignore"
-too-many-positional-arguments = "ignore"
-not-subscriptable = "ignore"
-not-iterable = "ignore"
-# living.Living.unequip intentionally widens the Equipment base signature.
-invalid-method-override = "ignore"
+all = "error"
+# A preview rule: not stable in ty yet.
+missing-direct-dependency = "ignore"
+# Flags defensive checks that match stock's NULL checks; redundant-condition is on.
+redundant-condition-strict = "ignore"
+# `if arg:` on `str | None` is the port's form of stock's empty-or-NULL test; rewriting it risks behavior.
+truthiness-test-of-none-union = "ignore"
 
 [tool.pytest.ini_options]
 # tests/ is the core suite; src/areas is where each self-contained area ships
 # its own behavior tests (progs, area commands). The area contract test enforces
 # that any area with progs has tests here.
-testpaths = ["tests", "src/areas"]
+testpaths = ["tests", "src/areas", "src/packs"]
 python_files = ["test_*.py", "*_test.py"]
 addopts = "-v --cov=rom24 --cov-report=term-missing"
-
-[dependency-groups]
-dev = [
-    "pyflakes>=3.4.0",
+markers = [
+    "stock_c: needs the stock ROM 2.4b6 C build in .superpowers/stock_c (tools/stock_c/build.py); skips when it is missing",
 ]

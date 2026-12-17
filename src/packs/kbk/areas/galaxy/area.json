@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Galaxy",
+ "credits": "{20 30} Doctor  Galaxy",
+ "file_name": "galaxy.are",
+ "index": 12,
+ "min_vnum": 9300,
+ "max_vnum": 9399
+}

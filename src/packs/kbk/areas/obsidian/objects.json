@@ -1,0 +1,1003 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "get": "get_prog_palace_key_one"
+    }
+   }
+  },
+  "vnum": 28000,
+  "name": "soul key",
+  "short_descr": "a tortured soul",
+  "description": "The tortured soul lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "get": "get_prog_palace_key_two"
+    }
+   }
+  },
+  "vnum": 28001,
+  "name": "soul key",
+  "short_descr": "a tortured soul",
+  "description": "The tortured soul lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "get": "get_prog_palace_key_three"
+    }
+   }
+  },
+  "vnum": 28002,
+  "name": "soul key",
+  "short_descr": "a tortured soul",
+  "description": "The tortured soul lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "get": "get_prog_palace_key_four"
+    }
+   }
+  },
+  "vnum": 28003,
+  "name": "soul key",
+  "short_descr": "a tortured soul",
+  "description": "The tortured soul lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "get": "get_prog_palace_key_five"
+    }
+   }
+  },
+  "vnum": 28004,
+  "name": "soul key",
+  "short_descr": "a tortured soul",
+  "description": "The tortured soul lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 28005,
+  "name": "key redemption",
+  "short_descr": "the Key of Redemption",
+  "description": "Your redemption lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "get": "get_prog_palace_key_six"
+    }
+   }
+  },
+  "vnum": 28006,
+  "name": "key lich bone",
+  "short_descr": "a Key made from a Lich's skull",
+  "description": "A key made from a lich's skull lies here.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 28007,
+  "name": "black obsidian blade sword",
+  "short_descr": "a sword made of pure black obsidian",
+  "description": "A sword that seems to suck the light out of the room lies on the ground.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 8, 21, 8],
+  "level": 52,
+  "weight": 13,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 28008,
+  "name": "black obsidian mace",
+  "short_descr": "a mace made of pure black obsidian",
+  "description": "A mace that seems to suck the light out of the room lies on the ground.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 8, 8, 7, 8],
+  "level": 52,
+  "weight": 18,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10,
+    "progs": {
+     "fight": "fight_prog_crystal_talon"
+    }
+   }
+  },
+  "vnum": 28009,
+  "name": "crystal talon",
+  "short_descr": "a talon carved from pure crystal",
+  "description": "A talon carved from pure crystal gleams brightly.",
+  "material": "gem",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "invis", "vis_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 9, 8, 46, 8],
+  "level": 55,
+  "weight": 4,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 55
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5,
+    "progs": {
+     "fight": "fight_prog_sword_belal"
+    }
+   }
+  },
+  "vnum": 28010,
+  "name": "sword tortured soul unholy be'lal dark",
+  "short_descr": "the Dark Sword of Be'lal",
+  "description": "A blade on the ground seems to writhe with energy.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_drop", "anti_good", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 9, 33, 140],
+  "level": 60,
+  "weight": 9,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 28011,
+  "name": "apocalypse cloak",
+  "short_descr": "the Cloak of the Apocalypse",
+  "description": "A bloody cloak lies here reminding you of death and destruction.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["no_remove"],
+  "wear_flags": ["take", "neck"],
+  "value": [49, 55, 49, 77, 0],
+  "level": 60,
+  "weight": 7,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 28012,
+  "name": "ring eternal power",
+  "short_descr": "the Ring of Eternal Power",
+  "description": "A ring here pulses with power.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "no_remove"],
+  "wear_flags": ["take", "finger"],
+  "value": [41, 46, 41, 64, 0],
+  "level": 60,
+  "weight": 2,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 75,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 75,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -18,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6,
+    "progs": {
+     "fight": "fight_prog_bracer_diamond"
+    }
+   }
+  },
+  "vnum": 28013,
+  "name": "bracer pure diamond",
+  "short_descr": "a Bracer of Pure Diamond",
+  "description": "A gleaming bracelet lies here shining brightly.",
+  "material": "gem",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_remove"],
+  "wear_flags": ["take", "wrist"],
+  "value": [44, 66, 55, 49, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6,
+    "restrict": ["mage"],
+    "progs": {
+     "fight": "fight_prog_gloves_fortitude"
+    }
+   }
+  },
+  "vnum": 28014,
+  "name": "gloves mental",
+  "short_descr": "the Gloves of Mental Fortitude",
+  "description": "A pair of gloves here appeal to your mind.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "no_remove"],
+  "wear_flags": ["take", "hands"],
+  "value": [58, 64, 58, 90, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 12,
+    "modifier": 175,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -15,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28015,
+  "name": "carapace armored agamemnon",
+  "short_descr": "the armored carapace of Agamemnon",
+  "description": "A thick shell that looks quite protective lies here.",
+  "material": "bone",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [59, 92, 73, 44, 0],
+  "level": 60,
+  "weight": 21,
+  "cost": 1000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "progs": {
+     "fight": "fight_prog_belt_fire_demon"
+    }
+   }
+  },
+  "vnum": 28016,
+  "name": "belt fire demon",
+  "short_descr": "a belt containing an enslaved Fire Demon",
+  "description": "A fire demon lies on the floor, trapped inside a belt.",
+  "material": "ebony",
+  "item_type": "armor",
+  "wear_flags": ["take", "waist"],
+  "value": [52, 55, 52, 47, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 10000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 28017,
+  "name": "aura pure darkness",
+  "short_descr": "an Aura of Pure Darkness",
+  "description": "You see what appears to be a shape of pure darkness upon the floor.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["no_drop", "no_remove", "vis_death"],
+  "wear_flags": ["take", "body"],
+  "value": [107, 119, 107, 166, 0],
+  "level": 65,
+  "weight": 18,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": -10,
+    "level": 65
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 65
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 65
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 65
+   },
+   {
+    "location": 20,
+    "modifier": -20,
+    "level": 65
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "fight": "fight_prog_sword_baalzebub"
+    }
+   }
+  },
+  "vnum": 28018,
+  "name": "sword baalzebub unholy",
+  "short_descr": "the Unholy Sword of Baalzebub",
+  "description": "A dark sword pulses with pure power on the ground.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "no_drop", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 10, 11, 20, 141],
+  "level": 65,
+  "weight": 9,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 15,
+    "level": 65
+   },
+   {
+    "location": 19,
+    "modifier": 15,
+    "level": 65
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 65,
+    "where": 0,
+    "bitvector": 1572872
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28019,
+  "name": "claw lich",
+  "short_descr": "the blackened Claw of a Lich",
+  "description": "A twisted claw lies on the ground.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "no_remove", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 9, 9, 33, 132],
+  "level": 65,
+  "weight": 16,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 65
+   },
+   {
+    "location": 20,
+    "modifier": -15,
+    "level": 65
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28020,
+  "name": "helm pure gold",
+  "short_descr": "a helm of pure shining gold",
+  "description": "A shining helm of pure gold lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [92, 70, 99, 59, 0],
+  "level": 60,
+  "weight": 27,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28021,
+  "name": "armor pure gold",
+  "short_descr": "armor of pure shining gold",
+  "description": "A shining set of armor made of pure gold lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "body"],
+  "value": [126, 96, 136, 81, 0],
+  "level": 60,
+  "weight": 34,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 70,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 70,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28022,
+  "name": "leggings pure gold",
+  "short_descr": "leggings of pure shining gold",
+  "description": "A shining set of leggings made of pure gold lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "legs"],
+  "value": [80, 61, 87, 51, 0],
+  "level": 60,
+  "weight": 29,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28023,
+  "name": "armguards pure gold",
+  "short_descr": "armguards of pure shining gold",
+  "description": "A shining set of leggings made of pure gold lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "arms"],
+  "value": [92, 70, 99, 59, 0],
+  "level": 60,
+  "weight": 27,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 12,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 28024,
+  "name": "boots pure gold",
+  "short_descr": "boots of pure shining gold",
+  "description": "A shining set of leggings made of pure gold lies here.",
+  "material": "gold",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "feet"],
+  "value": [80, 61, 87, 51, 0],
+  "level": 60,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 12,
+    "level": 60
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "wear": "wear_prog_sword_infinity",
+     "remove": "remove_prog_sword_infinity",
+     "sac": "sac_prog_sword_infinity",
+     "fight": "fight_prog_sword_infinity",
+     "death": "death_prog_sword_infinity",
+     "speech": "speech_prog_sword_infinity",
+     "entry": "entry_prog_sword_infinity",
+     "get": "get_prog_sword_infinity",
+     "pulse": "pulse_prog_sword_infinity"
+    }
+   }
+  },
+  "vnum": 28025,
+  "name": "holy sword infinity",
+  "short_descr": "a shining holy sword made of pure light named 'Infinity'",
+  "description": "A holy sword pulses with pure goodness and compels you to take it.",
+  "material": "gold",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "anti_evil", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 10, 11, 40, 105],
+  "level": 65,
+  "weight": 25,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 15,
+    "level": 65
+   },
+   {
+    "location": 19,
+    "modifier": 15,
+    "level": 65
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 65,
+    "where": 0,
+    "bitvector": 2105344
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "fight": "fight_prog_sword_prince",
+     "speech": "speech_prog_sword_prince"
+    }
+   }
+  },
+  "vnum": 28026,
+  "name": "blade flaming",
+  "short_descr": "the flaming blade of the Obsidian Prince",
+  "description": "As a flame flickers along it's edge a fiery blade dares you to wield it.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_drop", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 12, 12, 41, 205],
+  "level": 65,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 15,
+    "level": 65
+   },
+   {
+    "location": 19,
+    "modifier": 15,
+    "level": 65
+   },
+   {
+    "location": 0,
+    "modifier": 0,
+    "level": 65,
+    "where": 0,
+    "bitvector": 16416
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "flame",
+    "description": "As you look within the flames of the blades the words \"my vengeance is inexorable\" form.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "fight": "fight_prog_crown_prince",
+     "speech": "speech_prog_crown_prince"
+    }
+   }
+  },
+  "vnum": 28027,
+  "name": "crown prince obsidian",
+  "short_descr": "the spiked crown of the Obsidian Prince",
+  "description": "A spiked helm of unspeakable power lies here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["hum", "no_drop", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [66, 73, 66, 103, 0],
+  "level": 60,
+  "weight": 14,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 60
+   },
+   {
+    "location": 13,
+    "modifier": 100,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -25,
+    "level": 60
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "spike",
+    "description": "One of the spikes along the crown has the word \"Suffer!\" engraved on it.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "fight": "fight_prog_devil_shield"
+    }
+   }
+  },
+  "vnum": 28028,
+  "name": "grinning devil shield",
+  "short_descr": "the Grinning Devil Shield",
+  "description": "A black shield, its surfaced engraved with grinning devils, lies here.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "no_drop", "bless", "no_remove", "no_locate", "burn_proof", "no_uncurse", "metal"],
+  "wear_flags": ["take", "shield"],
+  "value": [182, 203, 182, 284, 0],
+  "level": 65,
+  "weight": 21,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 65
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 65
+   },
+   {
+    "location": 18,
+    "modifier": 12,
+    "level": 65
+   },
+   {
+    "location": 19,
+    "modifier": 12,
+    "level": 65
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 28029,
+  "name": "scimitar flames",
+  "short_descr": "an acid-etched scimitar wreathed in flames",
+  "description": "An acid-etched scimitar is here, dark runes barely visible through the flickering of infernal flames.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 12, 4, 29, 0],
+  "level": 53,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 53
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 53
+   },
+   {
+    "location": 27,
+    "modifier": 5,
+    "level": 53
+   }
+  ]
+ }
+]

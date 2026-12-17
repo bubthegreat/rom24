@@ -1,0 +1,734 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 13100,
+  "name": "heavy robe",
+  "short_descr": "a heavy hooded robe",
+  "description": "A heavy leather robe with an attached hood lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "about"],
+  "value": [34, 45, 34, 64, 0],
+  "level": 51,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 13101,
+  "name": "pike adamantite",
+  "short_descr": "a adamantite pike inscribed with a dragon",
+  "description": "An adamantite polearm with dragon inscriptions lies here, collecting dust.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 8, 6, 25, 32],
+  "level": 0,
+  "weight": 43,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 13102,
+  "name": "arcane robe",
+  "short_descr": "a heavy hooded robe with Arcane symbols",
+  "description": "An ancient robe with Arcane symbols about it is here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "about"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": -8,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": -5,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 0
+   },
+   {
+    "location": 12,
+    "modifier": 100,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13103,
+  "name": "mantle water",
+  "short_descr": "the mantle of water",
+  "description": "Covered with sprinkles of water, a mantle piece lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13104,
+  "name": "mace water",
+  "short_descr": "a mace made of shimmering water",
+  "description": "A shimmering mound of water formed into a mace lies here.",
+  "material": "liquid",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 6, 48, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13105,
+  "name": "mantle electricity",
+  "short_descr": "the mantle of electricity",
+  "description": "Crackling and sparkling with electricity, a mantle piece lies.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13106,
+  "name": "hammer electricity",
+  "short_descr": "a hammer crackling with electricity",
+  "description": "Loud cracks and pops come from a halo of electricity formed into a mace.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 5, 28, 64],
+  "level": 51,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13107,
+  "name": "mantle air",
+  "short_descr": "the mantle of air",
+  "description": "A gust of air swirls a mantle that lies here on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13108,
+  "name": "mace air",
+  "short_descr": "a long handled mace surrounded in swirling air",
+  "description": "A long steel mace is surrounded in swirling air.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 5, 12, 0],
+  "level": 0,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 0
+   },
+   {
+    "location": 2,
+    "modifier": 5,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13109,
+  "name": "mantle earth",
+  "short_descr": "the mantle of earth",
+  "description": "A mound of earth is collected here to form a mantle.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 60,
+    "level": 0
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13110,
+  "name": "hammer earth",
+  "short_descr": "a large hammer made of solid earth",
+  "description": "Solid earth and rock in the form of a hammer lies here.",
+  "material": "stone",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 5, 27, 0],
+  "level": 51,
+  "weight": 23,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13111,
+  "name": "mantle fire",
+  "short_descr": "the mantle of fire",
+  "description": "Ablazing hot mantle lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "no_locate"],
+  "wear_flags": ["take", "neck"],
+  "value": [24, 32, 24, 46, 0],
+  "level": 50,
+  "weight": 3,
+  "cost": 3490,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13112,
+  "name": "mace flame",
+  "short_descr": "a mace pulsating with flames",
+  "description": "A mace flickers and flares with flames on the ground here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 5, 29, 1],
+  "level": 51,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13113,
+  "name": "mantle ice",
+  "short_descr": "the mantle of ice",
+  "description": "An ice-cold mantle lies here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 13114,
+  "name": "mace freezing",
+  "short_descr": "a freezing cold mace",
+  "description": "A freezing cold mace lies here.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 5, 30, 2],
+  "level": 51,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 13115,
+  "name": "ring draco draconian",
+  "short_descr": "the ring of Draconian Kind",
+  "description": "An evil looking ring lies here radiating with darkness.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 0
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 0
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 0
+   },
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 13116,
+  "name": "mantle pope medius",
+  "short_descr": "the mantle of Pope Medius",
+  "description": "A large mantle with the inscriptions 'Pope Medius' is resting here.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "neck"],
+  "value": [26, 34, 26, 48, 0],
+  "level": 51,
+  "weight": 3,
+  "cost": 15000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 13117,
+  "name": "staff pope medius",
+  "short_descr": "the staff of pope medius",
+  "description": "An exotic looking staff with the inscriptions 'Pope Medius' is sitting here.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 10, 6, 27, 9],
+  "level": 52,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 52
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 25
+   }
+  },
+  "vnum": 13118,
+  "name": "wristguard crimson spiked",
+  "short_descr": "a spiked crimson wristguard",
+  "description": "A hoop of deep crimson dragonscale with large spikes lies here.",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "wrist"],
+  "value": [37, 47, 38, 31, 0],
+  "level": 48,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 48
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 48
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 48
+   },
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 48
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 30
+   }
+  },
+  "vnum": 13119,
+  "name": "katana crimson",
+  "short_descr": "a razor sharp crimson katana",
+  "description": "A crimson katana awaits to be held.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 5, 19, 8],
+  "level": 51,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 13120,
+  "name": "incinerator large axe",
+  "short_descr": "a blazing axe named 'Incinerator'",
+  "description": "A deadly looking axe surrounded by heat sits here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 11, 5, 29, 1],
+  "level": 51,
+  "weight": 23,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 13121,
+  "name": "dragon tooth",
+  "short_descr": "a dragon's tooth",
+  "description": "a large tooth is here on the ground.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 5, 6, 11, 4],
+  "level": 0,
+  "weight": 5,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 0
+   }
+  ]
+ }
+]

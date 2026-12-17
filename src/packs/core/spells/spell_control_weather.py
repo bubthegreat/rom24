@@ -1,8 +1,6 @@
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
+from __future__ import annotations
+
+from rom24 import api, const, game_utils, handler_game, handler_magic, merc
 
 
 @api.spell(
@@ -18,16 +16,18 @@ from rom24 import merc
     msg_off="!Control Weather!",
     msg_obj="",
 )
-def spell_control_weather(ctx):
-    sn = ctx.sn
+def spell_control_weather(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_control_weather: with the word "better" or "worse", push the weather change up
+    or down by (level / 3)d4.
+    """
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if victim.lower() == "better":
-        handler_game.weather_info.change += game_utils.dice(level // 3, 4)
-    elif victim.lower() == "worse":
-        handler_game.weather_info.change -= game_utils.dice(level // 3, 4)
+    # Stock: !str_cmp(target_name, "better") -- the TAR_IGNORE vo is NULL;
+    # the argument lives in target_name (case-insensitive compare).
+    if handler_magic.target_name.lower() == "better":
+        handler_game.weather_info.change += game_utils.dice(game_utils.c_div(level, 3), 4)
+    elif handler_magic.target_name.lower() == "worse":
+        handler_game.weather_info.change -= game_utils.dice(game_utils.c_div(level, 3), 4)
     else:
         ch.send("Do you want it to get better or worse?\n")
 

@@ -1,0 +1,18 @@
+[
+ {
+  "keeper": 306,
+  "buy_type": [1, 10, 11, 19, 0],
+  "profit_buy": 120,
+  "profit_sell": 60,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 308,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 110,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ }
+]

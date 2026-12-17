@@ -1,72 +1,72 @@
+"""Affects on a character: add, join, remove, check, modify and strip (stock handler.c)."""
+
+from __future__ import annotations
+
 import copy
-import json
 import logging
+from typing import TYPE_CHECKING
+
+from rom24 import const, game_utils, handler_game, hooks, instance, merc
+from rom24.flags import AffectFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 logger = logging.getLogger(__name__)
 
-from rom24 import bit
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import tables
-from rom24 import instance
+# Stock handler.c affect_modify 984: `static int depth;`, the guard against
+# recursion when a wield grown too heavy is dropped. The port read this
+# global without defining it (NameError).
+depth = 0
 
 
 class Affects:
-    def __init__(self, **kwargs):
+    """The part of a character that holds its affects (``affected``) and the bits they set (``affected_by``)."""
+
+    affected: list[handler_game.AFFECT_DATA]
+    affected_by: AffectFlag
+
+    # Affects is mixed into Living only (living.py), so the methods that
+    # read a character's other parts take a Living.
+    def __init__(self, **kwargs: object) -> None:
         super().__init__()
         self.affected = []
-        self.affected_by = bit.Bit(flags=tables.affect_flags)
+        self.affected_by = AffectFlag(0)
         if kwargs:
             [setattr(self, k, copy.deepcopy(v)) for k, v in kwargs.items()]
 
-    def to_json(self, outer_encoder=None):
-        if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
-
-        tmp_dict = {}
-        for k, v in self.__dict__.items():
-            if str(type(v)) in ("<class 'function'>", "<class 'method'>"):
-                continue
-            else:
-                tmp_dict[k] = v
-
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: outer_encoder(tmp_dict)}
-
-    @classmethod
-    def from_json(cls, data, outer_decoder=None):
-        if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
-
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            tmp_data = outer_decoder(data[cls_name])
-            return cls(**tmp_data)
-        return data
-
-    def is_affected(self, aff):
+    def is_affected(self, aff: const.skill_type | str | int) -> bool | int:
+        """Is it on the character? A skill (its row or its name) gives True when an affect of that skill is on.
+        A number is an AffectFlag bit, and gives the bit when set (0 when not)."""
         if isinstance(aff, const.skill_type):
             aff = aff.name
-        if type(aff) == str:
-            return (
-                True if [paf for paf in self.affected if paf.type == aff][:1] else False
-            )
-        return self.affected_by.is_set(aff)
+        if isinstance(aff, str):
+            return True if [paf for paf in self.affected if paf.type == aff][:1] else False
+        return self.affected_by & aff
 
-    def affect_add(self, paf):
+    def affect_add(self: Living, paf: handler_game.AFFECT_DATA) -> None:
+        """Stock handler.c affect_to_char: put a copy of ``paf`` first in ``affected`` and apply it.
+        A pack may refuse it first (hooks.affect_refused), and nothing is added."""
+        if hooks.affect_refused(self, paf):
+            return
         paf_new = handler_game.AFFECT_DATA()
         paf_new.__dict__ = paf.__dict__.copy()
-        self.affected.append(paf_new)
+        paf_new.packs = copy.deepcopy(paf.packs)  # its own, as stock's struct copy
+        # Stock handler.c affect_to_char 1109-1110: the new affect goes at
+        # the head of ch->affected (newest first). The port appended.
+        self.affected.insert(0, paf_new)
         self.affect_modify(paf_new, True)
         return
 
     # * Add or enhance an affect.
-    def affect_join(self, paf):
+    def affect_join(self: Living, paf: handler_game.AFFECT_DATA) -> None:
+        """Stock handler.c affect_join: add ``paf``, and fold in an affect of the same skill already on.
+        The level is the mean of both, the modifier is the sum, and the duration comes from
+        hooks.joined_duration. The old affect is removed first."""
         for paf_old in self.affected:
             if paf_old.type == paf.type:
-                paf.level = (paf.level + paf_old.level) // 2
-                paf.duration += paf_old.duration
+                paf.level = game_utils.c_div(paf.level + paf_old.level, 2)
+                paf.duration = hooks.joined_duration(paf_old, paf, self)
                 paf.modifier += paf_old.modifier
                 self.affect_remove(paf_old)
                 break
@@ -75,7 +75,9 @@ class Affects:
         return
 
     # * Remove an affect from a char.
-    def affect_remove(self, paf):
+    def affect_remove(self: Living, paf: handler_game.AFFECT_DATA) -> None:
+        """Stock handler.c affect_remove: undo ``paf``, take it off ``affected`` and set its bit again if
+        something else still gives it. Logs an error and stops if the character has no such affect."""
         if not self.affected:
             logger.error("BUG: Affect_remove: no affect.")
             return
@@ -88,24 +90,27 @@ class Affects:
             logger.error("Affect_remove: cannot find paf.")
             return
         self.affected.remove(paf)
-        del paf
         self.affect_check(where, vector)
+        hooks.character_affect_ended(self, paf)
         return
 
-    def affect_check(self, where, vector):
+    def affect_check(self: Living, where: int, vector: int) -> None:
+        """Stock handler.c affect_check: after an affect goes, set the bit ``vector`` of ``where`` again if
+        another affect gives it. It looks at the character's affects, then at worn items (and, for an
+        item not enchanted, at its template). Object and weapon bits are not kept on the character."""
         if where in [merc.TO_OBJECT, merc.TO_WEAPON] or not vector:
             return
 
         for paf in self.affected:
             if paf.where == where and paf.bitvector == vector:
                 if where == merc.TO_AFFECTS:
-                    self.affected_by.set_bit(vector)
+                    self.affected_by |= vector
                 elif where == merc.TO_IMMUNE:
-                    self.imm_flags.set_bit(vector)
+                    self.imm_flags |= vector
                 elif where == merc.TO_RESIST:
-                    self.res_flags.set_bit(vector)
+                    self.res_flags |= vector
                 elif where == merc.TO_VULN:
-                    self.vuln_flags.set_bit(vector)
+                    self.vuln_flags |= vector
                 return
 
         for item_id in self.inventory[:]:
@@ -115,49 +120,53 @@ class Affects:
             for paf in item.affected:
                 if paf.where == where and paf.bitvector == vector:
                     if where == merc.TO_AFFECTS:
-                        self.affected_by.set_bit(vector)
+                        self.affected_by |= vector
                     elif where == merc.TO_IMMUNE:
-                        self.imm_flags.set_bit(vector)
+                        self.imm_flags |= vector
                     elif where == merc.TO_RESIST:
-                        self.res_flags.set_bit(vector)
+                        self.res_flags |= vector
                     elif where == merc.TO_VULN:
-                        self.vuln_flags.set_bit(vector)
+                        self.vuln_flags |= vector
                     return
             if item.enchanted:
                 continue
             for paf in instance.item_templates[item.vnum].affected:
                 if paf.where == where and paf.bitvector == vector:
                     if where == merc.TO_AFFECTS:
-                        self.affected_by.set_bit(vector)
+                        self.affected_by |= vector
                     elif where == merc.TO_IMMUNE:
-                        self.imm_flags.set_bit(vector)
+                        self.imm_flags |= vector
                     elif where == merc.TO_RESIST:
-                        self.res_flags.set_bit(vector)
+                        self.res_flags |= vector
                     elif where == merc.TO_VULN:
-                        self.vuln_flags.set_bit(vector)
+                        self.vuln_flags |= vector
                     return
 
     # * Apply or remove an affect to a character.
-    def affect_modify(self, paf, fAdd):
+    def affect_modify(self: Living, paf: handler_game.AFFECT_DATA, fAdd: bool) -> None:
+        """Stock handler.c affect_modify: apply (``fAdd``) or undo one affect: its bit, then its change
+        to a stat, mana, hit points, moves, armor, hitroll, damroll or saves. An APPLY_ type that a pack
+        adds goes to hooks.affect_location. Then a main-hand weapon too heavy for the character is
+        dropped (hooks.weapon_too_heavy), once, not again from inside that drop."""
         mod = paf.modifier
         if fAdd:
             if paf.where == merc.TO_AFFECTS:
-                self.affected_by.set_bit(paf.bitvector)
+                self.affected_by |= paf.bitvector
             elif paf.where == merc.TO_IMMUNE:
-                self.imm_flags.set_bit(paf.bitvector)
+                self.imm_flags |= paf.bitvector
             elif paf.where == merc.TO_RESIST:
-                self.res_flags.set_bit(paf.bitvector)
+                self.res_flags |= paf.bitvector
             elif paf.where == merc.TO_VULN:
-                self.vuln_flags.set_bit(paf.bitvector)
+                self.vuln_flags |= paf.bitvector
         else:
             if paf.where == merc.TO_AFFECTS:
-                self.affected_by.rem_bit(paf.bitvector)
+                self.affected_by &= ~paf.bitvector
             elif paf.where == merc.TO_IMMUNE:
-                self.imm_flags.rem_bit(paf.bitvector)
+                self.imm_flags &= ~paf.bitvector
             elif paf.where == merc.TO_RESIST:
-                self.res_flags.rem_bit(paf.bitvector)
+                self.res_flags &= ~paf.bitvector
             elif paf.where == merc.TO_VULN:
-                self.vuln_flags.rem_bit(paf.bitvector)
+                self.vuln_flags &= ~paf.bitvector
             mod = 0 - mod
 
         if paf.location == merc.APPLY_NONE:
@@ -213,6 +222,8 @@ class Affects:
             self.saving_throw += mod
         elif paf.location == merc.APPLY_SPELL_AFFECT:
             pass
+        elif hooks.affect_location(self, paf.location, mod):
+            pass
         else:
             logger.error("Affect_modify: unknown location %d." % paf.location)
             return
@@ -220,24 +231,21 @@ class Affects:
         # * Check for weapon wielding.
         # * Guard against recursion (for weapons with affects).
         wield = self.slots.main_hand
-        if (
-            not self.is_npc()
-            and wield
-            and wield.get_weight()
-            > (const.str_app[self.stat(merc.STAT_STR)].wield * 10)
-        ):
+        if not self.is_npc() and wield and wield.get_weight() > hooks.wield_weight(self):
             global depth
             if depth == 0:
                 depth += 1
-                handler_game.act("You drop $p.", self, wield, None, merc.TO_CHAR)
-                handler_game.act("$n drops $p.", self, wield, None, merc.TO_ROOM)
-                self.get(wield)
-                self.in_room.put(wield)
-                depth -= 1
+                # try/finally: an exception mid-drop must not leave the
+                # guard set, or no later wield would ever drop.
+                try:
+                    hooks.weapon_too_heavy(self, wield)
+                finally:
+                    depth -= 1
         return
 
     # * Strip all affects of a given sn.
-    def affect_strip(self, sn):
+    def affect_strip(self: Living, sn: str) -> None:
+        """Stock handler.c affect_strip: remove every affect of the skill named ``sn``."""
         for paf in self.affected[:]:
             if paf.type == sn:
                 self.affect_remove(paf)

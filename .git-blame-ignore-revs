@@ -1,0 +1,4 @@
+# Commits that change only the layout. GitHub skips them in blame; for git:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# ruff format on every file
+3f90038b019f432c1952fcfa90ad81fd35483b01

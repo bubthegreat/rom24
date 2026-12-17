@@ -1,0 +1,243 @@
+[
+ {
+  "vnum": 5800,
+  "name": "tome large",
+  "short_descr": "the Tome of Infinity",
+  "description": "The Tome of Infinity rests here upon a rune-covered altar.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["glow", "no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["no_sac"],
+  "value": [10, 15, 5802, 15, 100],
+  "level": 60,
+  "weight": 8,
+  "cost": 20
+ },
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 3,
+    "limit": 1,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 5801,
+  "name": "orb magic arcana",
+  "short_descr": "the Orb of Magic",
+  "description": "The Orb of Magic lies here.",
+  "material": "ebony",
+  "item_type": "staff",
+  "extra_flags": ["glow", "no_purge", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, "", 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 20000
+ },
+ {
+  "vnum": 5802,
+  "name": "key",
+  "short_descr": "a spider shaped key",
+  "description": "A spider shaped  key is on the ground.",
+  "material": "steel",
+  "item_type": "key",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 5803,
+  "name": "potion crimson",
+  "short_descr": "a bloody crimson potion",
+  "description": "A small crimson potion overflows with what seems to be blood.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, "shield", "armor", "giant strength", "bless"],
+  "level": 51,
+  "weight": 7,
+  "cost": 2000,
+  "extra_descr": [
+   {
+    "keyword": "potion crimson",
+    "description": "A small crimson potion overflows with what seems to be blood.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 5804,
+  "name": "scrying orb",
+  "short_descr": "the scrying orb of Arcana",
+  "description": "A crystalline scrying orb hovers here, swirling with profound energy.",
+  "material": "magic",
+  "item_type": "trash",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 1,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "scrying",
+    "description": "Peering into the orb alone reveals nothing.  One must first conjure the\nimage of the one he seeks to target and then focus his energy into the orb\nto utilize its magic.  \n"
+   },
+   {
+    "keyword": "orb",
+    "description": "Peering into the orb alone reveals nothing.  One must first conjure the\nimage of the one he seeks to target and then focus his energy into the orb\nto utilize its magic.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 5850,
+  "name": "phylactery tactics",
+  "short_descr": "phylactery of tactics",
+  "description": "An ancient symbol of evil hovers here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["glow", "hum", "evil", "no_drop", "rot_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, 1, 1, "minion tactics", 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5851,
+  "name": "phylactery sanctuary",
+  "short_descr": "phylactery of sanctuary",
+  "description": "An ancient symbol of evil hovers here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["glow", "hum", "evil", "no_drop", "rot_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, 1, 1, "minion sanc", 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5852,
+  "name": "phylactery flight",
+  "short_descr": "phylactery of flight",
+  "description": "An ancient symbol of evil hovers here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["glow", "hum", "evil", "no_drop", "rot_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, 1, 1, "minion flight", 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5853,
+  "name": "phylactery silence",
+  "short_descr": "phylactery of silence",
+  "description": "An ancient symbol of evil hovers here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["glow", "hum", "evil", "no_drop", "rot_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, 1, 1, "minion sneak", 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5854,
+  "name": "phylactery recall",
+  "short_descr": "phylactery of recall",
+  "description": "An ancient symbol of evil hovers here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["glow", "hum", "evil", "no_drop", "rot_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, 1, 1, "minion recall", 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5855,
+  "name": "phylactery quickness",
+  "short_descr": "phylactery of quickness",
+  "description": "An ancient symbol of evil hovers here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["glow", "hum", "evil", "no_drop", "rot_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, 1, 1, "minion haste", 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 5856,
+  "name": "phylactery transparency",
+  "short_descr": "phylactery of transparency",
+  "description": "An ancient symbol of evil hovers here.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["glow", "hum", "evil", "no_drop", "rot_death", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "hold"],
+  "value": [50, 1, 1, "minion trans", 0],
+  "level": 50,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "fight": "fight_prog_arcana_sword"
+    }
+   }
+  },
+  "vnum": 5857,
+  "name": "sword scimitar flaming dis",
+  "short_descr": "\"Shadow's Touch\" the Flaming Scimitar of Dis",
+  "description": "Elmer's leader weapon is here, return it or Tracerah will slay you a whole lot.",
+  "material": "ebony",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "magic", "no_drop", "anti_good", "anti_neutral", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 7, 31, 4],
+  "level": 60,
+  "weight": 13,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 60
+   },
+   {
+    "location": 5,
+    "modifier": 5,
+    "level": 60
+   },
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 60
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 60
+   }
+  ]
+ }
+]

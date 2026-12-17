@@ -1,0 +1,296 @@
+[
+ {
+  "vnum": 3800,
+  "name": "key skull black",
+  "short_descr": "skull hilted black key",
+  "description": "a Skull hilted black key is on the ground.",
+  "material": "bone",
+  "item_type": "key",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 40,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 1,
+    "limit": 1,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 3801,
+  "name": "ancient prophecies",
+  "short_descr": "the Ancient Prophecies",
+  "description": "A leather-bound book of ancient prophecies lies here.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["glow", "no_purge", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 3,
+  "cost": 20000
+ },
+ {
+  "vnum": 3802,
+  "name": "altar",
+  "short_descr": "an altar",
+  "description": "an altar is hidden in the shadows here.",
+  "material": "bone",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "wear_flags": ["no_sac"],
+  "value": [10, 15, 3800, 15, 100],
+  "level": 60,
+  "weight": 8,
+  "cost": 20
+ },
+ {
+  "vnum": 3803,
+  "name": "urn",
+  "short_descr": "the collection urn",
+  "description": "The collection urn is here.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 60,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 3804,
+  "name": "decayed skull rigamortis",
+  "short_descr": "a decayed skull suffering from rigamortis",
+  "description": "a decayed skull lies here rotting further.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "evil", "no_drop", "anti_good", "anti_neutral", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 9, 6, 33, 12],
+  "level": 51,
+  "weight": 16,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 3805,
+  "name": "black murky potion",
+  "short_descr": "a murky black potion",
+  "description": "a black potion rests here.",
+  "material": "energy",
+  "item_type": "potion",
+  "extra_flags": ["glow", "hum", "evil", "magic", "rot_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, "cure blindness", "armor", "bless", ""],
+  "level": 51,
+  "weight": 5,
+  "cost": 6000
+ },
+ {
+  "vnum": 3806,
+  "name": "sign wooden",
+  "short_descr": "a wooden sign",
+  "description": "",
+  "material": "wood",
+  "item_type": "furniture",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "sign wooden",
+    "description": "The Cave of Shadows was conceived and created by Lestregus.\nThis area is not to be traded or used in any other mud without the\npermission of the author. Author reachable at JLein@mindspring.com\nc1999\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["ancient"]
+   }
+  },
+  "vnum": 3807,
+  "name": "manuscript uteroi unholy darkness ancient ancients pages",
+  "short_descr": "the unholy manuscript of the Ancients",
+  "description": "An odd formation of pages is laying here, surrounded by darkness.",
+  "material": "flesh",
+  "item_type": "treasure",
+  "extra_flags": ["hum", "dark", "evil", "no_remove", "melt_drop", "no_uncurse"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "manuscript",
+    "description": "An assortment of pages have been bound together to form an unholy manuscript\ngoverning the religion of the Dracolich. Each page is formed from the flesh of\nan existing race within these realms, and written upon with their own \nlifeblood. Perhaps start by reading the cover...\n"
+   },
+   {
+    "keyword": "cover",
+    "description": "The cover, as well as back, is formed from two scales of an onyx colored\ndragon. Some have rumored it to be two existing scales of Lord Erifdel's once\nmortal form. Uteroi is engraved at the very top in a crimson color while\ndirectly below are the words:\n \nThe Uteroi is only for the strong willed. Any else risk death.\n \nWith those words ringing in your head, you have the option of looking at the\nfirstpage.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["ancient"]
+   }
+  },
+  "vnum": 3810,
+  "name": "writhing whip",
+  "short_descr": "a writhing whip of shadows",
+  "description": "A dark whip lays here.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 9, 6, 42, 4],
+  "level": 55,
+  "weight": 2,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 55,
+    "where": 0,
+    "bitvector": 8192
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["ancient"]
+   }
+  },
+  "vnum": 3811,
+  "name": "writhing sword",
+  "short_descr": "a writhing sword of shadows",
+  "description": "A dark sword lays here.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 6, 42, 12],
+  "level": 55,
+  "weight": 3,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 9,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["ancient"]
+   }
+  },
+  "vnum": 3812,
+  "name": "writhing dagger",
+  "short_descr": "a writhing dagger of shadows",
+  "description": "A dark shadow lays here.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 9, 6, 42, 4],
+  "level": 55,
+  "weight": 1,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 9,
+    "level": 55
+   },
+   {
+    "location": 19,
+    "modifier": 9,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["ancient"]
+   }
+  },
+  "vnum": 3813,
+  "name": "horn maiming",
+  "short_descr": "'streea linath' the Horn of Maiming",
+  "description": "Sylus' weapon is here.",
+  "material": "bone",
+  "item_type": "trash",
+  "extra_flags": ["hum", "dark", "evil", "no_drop", "anti_good", "anti_neutral", "no_remove", "no_uncurse", "no_disarm"],
+  "wear_flags": ["hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "fight": "fight_prog_cure_critical"
+    }
+   }
+  },
+  "vnum": 3814,
+  "name": "demon hammer ruren malg rahn",
+  "short_descr": "'Malg'Rahn', Demon Hammer of Ruren",
+  "description": "Ruren's leader weapon is here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["fixed", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 10, 6, 33, 4112],
+  "level": 52,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 15,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 15,
+    "level": 52
+   }
+  ]
+ }
+]

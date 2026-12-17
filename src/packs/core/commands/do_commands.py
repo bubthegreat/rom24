@@ -1,17 +1,18 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, interp, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
 
-
-def do_commands(ctx):
+def do_commands(ctx: api.CommandCtx) -> None:
+    """Stock interp.c do_commands: list the commands you may use below hero level, six to a row."""
     ch = ctx.ch
-    argument = ctx.arg
     col = 0
-    for key, cmd in interp.cmd_table.items():
+    # Stock interp.c do_commands (747-769) walks cmd_table in stock order.
+    for key, cmd in interp.ordered_commands():
         if cmd.level < merc.LEVEL_HERO and cmd.level <= ch.trust and cmd.show:
             ch.send("%-12s" % key)
             col += 1

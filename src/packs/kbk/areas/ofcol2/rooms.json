@@ -1,0 +1,1953 @@
+[
+ {
+  "vnum": 600,
+  "name": "Granny's Still Room",
+  "description": "You are in Granny Jenkins' still room. The smell of whiskey is heady, and\nthe bottles of it on the floor make your mouth water and your mind swirl.\nYou also see a very large still. So THIS is why there are so many grain\nfields! The exit is to the east. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 616,
+    "description": "You see the storage shed. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 601,
+  "name": "The Big Intersection",
+  "description": "You are in the big intersection between Raff Way and Impy Way. Crowds of\npeople walk past you as they go on their daily tasks. Raff Way continues\neast and west, and Impy Way runs north and south. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 625,
+    "description": "Impy Way continues north. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 666,
+    "description": "Raff Way continues east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 602,
+    "description": "Impy Way continues south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 5553,
+    "description": "Raff Way continues west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 602,
+  "name": "Impy Way",
+  "description": "You are on Impy Way. You can see a leather shop east and a blacksmith\nwest. To the north you see a big intersection, and Impy Way continues south.\n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 601,
+    "description": "You see the big intersection. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 604,
+    "description": "You see the leather shop. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 605,
+    "description": "Impy Way continues south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 603,
+    "description": "You see the blacksmith. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 603,
+  "name": "The Blacksmith",
+  "description": "You are in a black and smelly room. Pieces of metal are strewn all over\nthe floor, and a wave of heat from a big furnace hits you. An anvil sits on\none side of the room, and on the other side is a workbench. The exit is\neast. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 602,
+    "description": "You see Impy Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 604,
+  "name": "The Leather Shop",
+  "description": "You are in a brown and smelly room. Pieces of leather are strewn all over\nthe floor. The smell of burnt hide assaults your nose. You can tell by the\nlooks that the tanning is done VERY CLOSE to here! A table is near the\nentrance. The exit is west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 602,
+    "description": "You see Impy Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 605,
+  "name": "Impy Way",
+  "description": "You are on Impy Way. To the east is a meat store, and to the west is a\npawn shop. Impy Way continues north and south. People are rushing around you\nto go to these stores. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 602,
+    "description": "Impy Way continues North. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 607,
+    "description": "You see the Meat Store. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 608,
+    "description": "Impy Way continues south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 606,
+    "description": "You see the Pawn Shop. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 606,
+  "name": "The Pawn Shop.",
+  "description": "You are in a little shop filled with a lot of knick knacks and semi-\nvaluable goods. There is a display case full of little treasures that you\nare sure that you or any other little kid would like to touch! The exit is\neast. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 605,
+    "description": "You see Impy Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 607,
+  "name": "The Meat Store",
+  "description": "You are in a meat store. Hanging on hooks are meats of many kinds of\nanimals. In the background, you can hear the sound of blade against flesh.\nIt smells like meat here (which is not a good smell). The exit is west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 605,
+    "description": "You see Impy Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 608,
+  "name": "Impy Way",
+  "description": "You are on Impy Way. To the east is Farmer's Market, and to the west is\nNyles' House of Ale. Impy Way runs north and ends south of here. You can\nhear the sound of housewives gossiping at the market. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 605,
+    "description": "Impy Way continues north. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 610,
+    "description": "You see the Farmer's Market. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 611,
+    "description": "You see the end of Impy Way. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 609,
+    "description": "You see Nyles' House of Ale. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 609,
+  "name": "Nyles' House of Ale",
+  "description": "This is a very busy bar, with everyone holding homemade bottles of ale.\nYou see even the more gentile persons here, laughing along with Nyles, who\noffers you a quart of ale too. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 608,
+    "description": "You see Impy Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 610,
+  "name": "Farmer's Market",
+  "description": "You see many carts filled with fruits and vegetables. Many farmers are\nall trying to sell you their produce, each saying their's is better. The\nexit is west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 608,
+    "description": "You see Impy Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 611,
+  "name": "The End of Impy Way",
+  "description": "You are at the end of Impy and of the city part of Ofcol. To the east is\na dirt road leading toward the farm animals. West from here are fields. Impy\nWay continues north. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 608,
+    "description": "Impy Way continues north. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 668,
+    "description": "You see the dirt road. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 612,
+    "description": "You see the fields. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 612,
+  "name": "Fields",
+  "description": "You are in a corn field. You can't see far, since the corn stalks are\ntaller than you are. You remember that the end of Impy Way is east of here,\nand you think you see a building to the north. The field continues south and\nwest. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 616,
+    "description": "You think you see a building north of here. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 611,
+    "description": "You remember that the end of Impy Way is east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 613,
+    "description": "You can make a path to the fields south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 615,
+    "description": "You can make a path to the fields west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 613,
+  "name": "Fields",
+  "description": "You are among fruit trees in a field. You see many apple and orange\ntrees. You can make out the corn fields north and some vegetable patches\nwest. The sight of the fruit makes your mouth water. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 612,
+    "description": "You see the corn fields. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 614,
+    "description": "You see the vegetable fields. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 614,
+  "name": "Fields",
+  "description": "You are among the vegetable fields. You see many cabbage and lettuce\npatches, along with tomato bushes and potato plants. To the east are some\nfruit trees, and north are some wheat fields. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 615,
+    "description": "You see the wheat fields. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 613,
+    "description": "You see the fruit trees. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 615,
+  "name": "Fields",
+  "description": "You are among the wheat fields. The gentle caress of the wheat and the\ncool shadow from the tall stalks and scarecrow lulls you to sleep and dream\nof a little girl and little dog from a faraway place. To the east are the\ncorn stalks, and south of you are the vegetable patches. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 612,
+    "description": "You see the corn fields. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 614,
+    "description": "You see the vegetable patches. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 616,
+  "name": "The Shed",
+  "description": "You are in the storage shed. Bales of wheat, corn and hay are piled\nagainst the wall, and some vegetables are in carts. You see a small door to\nthe west. The main exit is south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 612,
+    "description": "You see the corn fields. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 600,
+    "description": "You see the door. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 617,
+  "name": "Slaughterhouse",
+  "description": "You are in the slaughterhouse, where all the animals are slaughtered so\nthat they can be sold or their skins be tanned. The scream of dying animals\nmakes your stomach churn. The exit is to the west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 668,
+    "description": "You see the dirt road. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 618,
+  "name": "Dirt Road",
+  "description": "You are on a dirt road. To the east is a barn, and you see a big chicken\ncoop south of you. The dirt road continues north and west. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 668,
+    "description": "You see the dirt road. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 620,
+    "description": "You see the barn. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 619,
+    "description": "You see the chicken coop. \n",
+    "keyword": "coop",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 621,
+    "description": "You see the dirt road. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 619,
+  "name": "Chicken Coop",
+  "description": "You are in the chicken coop. The smell of chickens and chicken droppings\nmakes you gasp. The exit is north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 618,
+    "description": "You can sense the fresh air. \n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 620,
+  "name": "Barn",
+  "description": "You are in a barn. There are some cows here, munching on mounds of hay.\nMilk is milked and bottled here. You see the exit west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 618,
+    "description": "You see the dirt road. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 621,
+  "name": "Dirt Road",
+  "description": "You are on a dirt road. To the north and south, you see some grass\nfields. There is a pigsty west, and the dirt road continues east. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 622,
+    "description": "You see some grass fields. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 618,
+    "description": "You see the dirt road. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 623,
+    "description": "You see some grass fields. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 624,
+    "description": "You see the pigsty. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 622,
+  "name": "Grass Field",
+  "description": "You are in a grass field. Fences block the way north, east, and west. The\ndirt road is to the south. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 621,
+    "description": "You see the dirt road. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 623,
+  "name": "Grass Field",
+  "description": "You are in a grass field. Fences block the way south, east, and west. The\ndirt road is to the north. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 621,
+    "description": "You see the dirt road. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 624,
+  "name": "Pig Sty",
+  "description": "For some reason, you are in a pig sty. You wonder why you are standing in\nmuck. To realize your senses and notice the dirt road is to the east. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 621,
+    "description": "You see the dry dirt road. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 625,
+  "name": "Impy Way",
+  "description": "You are on Impy Way. East and west of you are big houses. Impy Way\ncontinues north and reaches a big intersection south. Children are running\nto from home to home. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 632,
+    "description": "Impy Way continues north. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 626,
+    "description": "You see a big house. \n",
+    "keyword": "door",
+    "key": 665,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 601,
+    "description": "You see a big intersection. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 629,
+    "description": "You see a big house. \n",
+    "keyword": "door",
+    "key": 665,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 626,
+  "name": "Big House",
+  "description": "You are in a big house. Evidently, the owners of this house are richer\nthan the average citizen, since there is more than one room to this house. A\ndoor leads to the kitchen east, and a bedroom is upstairs. The exit is to\nthe west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 628,
+    "description": "You see the kitchen. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 625,
+    "description": "You see Impy Way. \n",
+    "keyword": "door",
+    "key": 665,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "up": {
+    "to": 627,
+    "description": "You see the bedroom. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 627,
+  "name": "Bedroom",
+  "description": "You are in the bedroom. There isn't much of interest except for a bed and\na closet. The stairs lead back down. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "down": {
+    "to": 626,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 628,
+  "name": "Kitchen",
+  "description": "You are in a kitchen. There isn't much of interest here. The main room is\nwest of here. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 626,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 629,
+  "name": "Big House",
+  "description": "You are in a big house. Evidently, the owners of this house are richer\nthan the average citizen, since there is more than one room to this house. A\ndoor leads to the kitchen west, and a bedroom is upstairs. The exit is to\nthe east. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 625,
+    "description": "You see Impy Way. \n",
+    "keyword": "door",
+    "key": 665,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 631,
+    "description": "You see the kitchen. \n",
+    "key": 0
+   },
+   "up": {
+    "to": 630,
+    "description": "You see the bedroom. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 630,
+  "name": "Bedroom",
+  "description": "You are in the bedroom. There isn't much of interest except for a bed and\na closet. The stairs lead back down. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "down": {
+    "to": 629,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 631,
+  "name": "Kitchen",
+  "description": "You are in a kitchen. There isn't much of interest here. The main room is\neast of here. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 629,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 632,
+  "name": "Impy Way",
+  "description": "You are on Impy Way. Houses are to the east and west of here. Impy Way\ncontinues north and south. There are many people walking along the streets. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 637,
+    "description": "Impy Way continues north. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 633,
+    "description": "You see a house. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 625,
+    "description": "Impy Way continues south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 635,
+    "description": "You see a house. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 633,
+  "name": "House",
+  "description": "You are in a house. The living room and kitchen are all bundled into this\nroom. There is a bedroom south of here. The exit is west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 634,
+    "description": "You see the bedroom. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 632,
+    "description": "You see Impy Way. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 634,
+  "name": "Bedroom",
+  "description": "You are in a bedroom. There isn't much of interest here except for a bed\nand a dresser. The main room of the house is north of here. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 633,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 635,
+  "name": "House",
+  "description": "You are in a house. The living room and kitchen are all bundled into this\nroom. There is a bedroom south of here. The exit is east. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 632,
+    "description": "You see Impy Way. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 636,
+    "description": "You see the bedroom. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 636,
+  "name": "Bedroom",
+  "description": "You are in a bedroom. There isn't much of interest here except for a bed\nand a dresser. The main room of the house is north of here. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 635,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 637,
+  "name": "Impy Way",
+  "description": "You are on Impy Way. Houses are to the east and west of here. Impy Way\ncontinues south. To the north is a big intersection. There are many people\nwalking along the streets. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 642,
+    "description": "You see a big intersection. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 638,
+    "description": "You see a house. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 632,
+    "description": "Impy Way continues south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 640,
+    "description": "You see a house. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 638,
+  "name": "House",
+  "description": "You are in a house. The living room and kitchen are all bundled into this\nroom. There is a bedroom south of here. The exit is west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 639,
+    "description": "You see the bedroom. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 637,
+    "description": "You see Impy Way. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 639,
+  "name": "Bedroom",
+  "description": "You are in a bedroom. There isn't much of interest here except for a bed\nand a dresser. The main room of the house is north of here. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 638,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 640,
+  "name": "House",
+  "description": "You are in a house. The living room and kitchen are all bundled into this\nroom. There is a bedroom south of here. The exit is east. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 637,
+    "description": "You see Impy Way. \n",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 641,
+    "description": "You see the bedroom. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 641,
+  "name": "Bedroom",
+  "description": "You are in a bedroom. There isn't much of interest here except for a bed\nand a dresser. The main room of the house is north of here. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 640,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 642,
+  "name": "The Big Intersection",
+  "description": "You are on the intersection of Impy Way and Swiftest Way. To the north of\nyou is a big house. Swiftest Way runs east and west, and Impy way continues\nsouth. There are quite a few people on this intersection. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 643,
+    "description": "You see the big house. \n",
+    "keyword": "door",
+    "key": 665,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 646,
+    "description": "Swiftest Way continues east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 637,
+    "description": "Impy Way continues south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 649,
+    "description": "Swiftest Way continues west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 643,
+  "name": "Big House",
+  "description": "You are in a big house. Evidently, the owners of this house are richer\nthan the average citizen, since there is more than one room to this house. A\ndoor leads to the kitchen north, and a bedroom is upstairs. The exit is to\nthe south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 645,
+    "description": "You see the kitchen. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 642,
+    "description": "You see Impy Way. \n",
+    "keyword": "door",
+    "key": 665,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "up": {
+    "to": 644,
+    "description": "You see the bedroom. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 644,
+  "name": "Bedroom",
+  "description": "You are in the bedroom. There isn't much of interest except for a bed and\na closet. The stairs lead back down. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "down": {
+    "to": 643,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 645,
+  "name": "Kitchen",
+  "description": "You are in a kitchen. There isn't much of interest here. The main room is\neast of here. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 22000,
+    "description": "You see a dark trail.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 643,
+    "description": "You see the main room of the house. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 646,
+  "name": "Swiftest Way",
+  "description": "You are on Swiftest Way, the commoner's residential area. Small houses\nare north and south of you. Swiftest Way continues east, and west is a big\nintersection. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 652,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 647,
+    "description": "Swiftest Way continues east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 653,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 642,
+    "description": "You see a big intersection. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 647,
+  "name": "Swiftest Way",
+  "description": "You are on Swiftest Way, the commoner's residential area. Small houses\nare north and south of you. Swiftest Way continues east and west. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 654,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 648,
+    "description": "You see the end of Swiftest Way. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 655,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 646,
+    "description": "Swiftest Way continues west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 648,
+  "name": "End of Swiftest Way",
+  "description": "You are on Swiftest Way, the commoner's residential area. Small houses\nare north, south, and east of you. Swiftest Way continues west. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 656,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 657,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 658,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 647,
+    "description": "Swiftest Way continues west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 649,
+  "name": "Swiftest Way",
+  "description": "You are on Swiftest Way, the commoner's residential area. Small houses\nare north and south of you. Swiftest Way continues west, and to the east you\nsee a big intersection. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 659,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 642,
+    "description": "You see the big intersection. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 660,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 650,
+    "description": "Swiftest Way continues west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 650,
+  "name": "Swiftest Way",
+  "description": "You are on Swiftest Way, the commoner's residential area. Small houses\nare north and south of you. Swiftest Way continues east and west. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 661,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 649,
+    "description": "Swiftest Way continues east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 662,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 651,
+    "description": "You see the end of Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 651,
+  "name": "The end of Swiftest Way",
+  "description": "You are on Swiftest Way, the commoner's residential area. Small houses\nare north, south, and west of you. Swiftest Way continues east. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 663,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 650,
+    "description": "Swiftest Way continues east. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 664,
+    "description": "You see a small house. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 4521,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 652,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 646,
+    "description": "You see Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 653,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 646,
+    "description": "You see Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 654,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 647,
+    "description": "You see Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 655,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 647,
+    "description": "You see Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 656,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 648,
+    "description": "You see the end of Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 657,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 648,
+    "description": "You see the end of Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 658,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 648,
+    "description": "You see the end of Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 659,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 649,
+    "description": "You see Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 660,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 649,
+    "description": "You see Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 661,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 650,
+    "description": "You see Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 662,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 650,
+    "description": "You see Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 663,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 651,
+    "description": "You see the end of Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 664,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 651,
+    "description": "You see the end of Swiftest Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 665,
+  "name": "Small House",
+  "description": "You are in a small house, owned by a commoner of Ofcol. There isn't much\nof value here to you, but you'd bet that the owner really cherishes the pile\nof stuff here. The exit is to the east. \n",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "law"]
+ },
+ {
+  "vnum": 666,
+  "name": "Raff Way",
+  "description": "You are on Raff Way. To the west, you can see a big intersection. To the\neast, you see Raff Way continue toward the Golden Citadel. There are\nbeautiful flowers growing along the road here, making this more of a garden\nthan a road. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 667,
+    "description": "Raff Way continues east. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 601,
+    "description": "You see the big intersection. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 667,
+  "name": "Raff Way",
+  "description": "You are on Raff Way. Raff Way continues west to the city of Ofcol. To the\neast, you see Raff Way continue toward the Golden Citadel. There are\nbeautiful flowers growing along the road here, making this more of a garden\nthan a road. \n",
+  "sector_type": 1,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 699,
+    "description": "You see the entrance of the Golden Citadel. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 666,
+    "description": "Raff Way continues west. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 668,
+  "name": "Dirt Road",
+  "description": "You are on a dirt road. To the east is a large building with a bad smell\nemanating from it. To the west is the end of Impy Way, and this road\ncontinues south. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 617,
+    "description": "You see the large building with the bad smell. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 618,
+    "description": "The dirt road continues south. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 611,
+    "description": "You see the end of Impy Way. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 669,
+  "name": "The Temple of Ofcol",
+  "description": "You are in the Temple of Ofcol. Golden tiles cover the floor, and solid\ngold columns reach the twelve foot ceiling of this vast chamber. Servants in\ngolden livery wander this place, making even the raggiest messenger boy look\nricher than you are. Exits lead to the anterooms in the cardinal directions.\n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 670,
+    "key": 0
+   },
+   "east": {
+    "to": 672,
+    "key": 0
+   },
+   "south": {
+    "to": 673,
+    "key": 0
+   },
+   "west": {
+    "to": 671,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 670,
+  "name": "The Anteroom to the Temple of Ofcol",
+  "description": "You are in an anteroom to the Temple of Ofcol. Gold tiles cover the\nfloor, and servants in golden livery pass you by peaceably. The temple is to\nthe south, and to the north is a hallway. A stairways leads up. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 675,
+    "key": 0
+   },
+   "south": {
+    "to": 669,
+    "key": 0
+   },
+   "up": {
+    "to": 686,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 671,
+  "name": "The Anteroom to the Temple of Ofcol",
+  "description": "You are in an anteroom to the Temple of Ofcol. Gold tiles cover the\nfloor, and servants in golden livery pass you by peaceably. The temple is to\nthe east, and to the west is a hallway. A stairways leads up. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 669,
+    "key": 0
+   },
+   "west": {
+    "to": 679,
+    "key": 0
+   },
+   "up": {
+    "to": 687,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 672,
+  "name": "The Anteroom to the Temple of Ofcol",
+  "description": "You are in an anteroom to the Temple of Ofcol. Gold tiles cover the\nfloor, and servants in golden livery pass you by peaceably. The temple is to\nthe west, and to the east is a hallway. A stairways leads up. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 680,
+    "key": 0
+   },
+   "west": {
+    "to": 669,
+    "key": 0
+   },
+   "up": {
+    "to": 689,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 673,
+  "name": "The Anteroom to the Temple of Ofcol",
+  "description": "You are in an anteroom to the Temple of Ofcol. Gold tiles cover the\nfloor, and servants in golden livery pass you by peaceably. The temple is to\nthe north, and to the south is a hallway. A stairways leads up. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 669,
+    "key": 0
+   },
+   "south": {
+    "to": 684,
+    "key": 0
+   },
+   "up": {
+    "to": 690,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 674,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead east and south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 675,
+    "key": 0
+   },
+   "south": {
+    "to": 677,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 675,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead east, west, and south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 676,
+    "key": 0
+   },
+   "south": {
+    "to": 670,
+    "key": 0
+   },
+   "west": {
+    "to": 674,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 676,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead west and south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 678,
+    "key": 0
+   },
+   "west": {
+    "to": 675,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 677,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead north and south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 674,
+    "key": 0
+   },
+   "south": {
+    "to": 679,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 678,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead north and south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 676,
+    "key": 0
+   },
+   "south": {
+    "to": 680,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 679,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead to the cardinal directions, with the east\nleading toward the Temple of Ofcol, and west leading toward the City of\nOfcol. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 677,
+    "key": 0
+   },
+   "east": {
+    "to": 671,
+    "key": 0
+   },
+   "south": {
+    "to": 681,
+    "key": 0
+   },
+   "west": {
+    "to": 698,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 680,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead west, north and south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 678,
+    "key": 0
+   },
+   "south": {
+    "to": 682,
+    "key": 0
+   },
+   "west": {
+    "to": 672,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 681,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead north and south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 679,
+    "key": 0
+   },
+   "south": {
+    "to": 683,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 682,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead north and south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 680,
+    "key": 0
+   },
+   "south": {
+    "to": 685,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 683,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead north and east. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 681,
+    "key": 0
+   },
+   "east": {
+    "to": 684,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 684,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead east, west, and north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 673,
+    "key": 0
+   },
+   "east": {
+    "to": 685,
+    "key": 0
+   },
+   "west": {
+    "to": 683,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 685,
+  "name": "A Hallway of the Golden Citadel",
+  "description": "You are in a hallway of the Golden Citadel. Gold tiles cover the floors,\nand rich golden tapestries drape the walls. Servants in golden livery pass\nyou by peaceably. Exits lead west and north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 682,
+    "key": 0
+   },
+   "west": {
+    "to": 684,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 686,
+  "name": "An Upper Chamber of the Golden Citadel",
+  "description": "You are in one of the upper chambers of the Golden Citadel. The decora-\ntions of this place surpass even those of the first floor. Gold tiles etched\nwith platinum cover the floor, walls and the ceiling. The lights from\nnumerous torches reflect from these shimmering planes, giving the illusion\nthat you are standing in a gem. Stairways lead up and down, and the hall\nleads south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 688,
+    "key": 0
+   },
+   "up": {
+    "to": 691,
+    "key": 0
+   },
+   "down": {
+    "to": 670,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 687,
+  "name": "An Upper Chamber of the Golden Citadel",
+  "description": "You are in one of the upper chambers of the Golden Citadel. The decora-\ntions of this place surpass even those of the first floor. Gold tiles etched\nwith platinum cover the floor, walls and the ceiling. The lights from\nnumerous torches reflect from these shimmering planes, giving the illusion\nthat you are standing in a gem. Stairways lead up and down, and the hall\nleads east. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 688,
+    "key": 0
+   },
+   "up": {
+    "to": 692,
+    "key": 0
+   },
+   "down": {
+    "to": 671,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 688,
+  "name": "The Hall of the DragonLords",
+  "description": "You are in a vast hall, filled with the commanders of the Golden Citadel.\nGolden tiles etched with platinum cover the floors, and weapons of all types\nare mounted on the walls of this meeting hall. Surrounding a solid gold\ntable are four sons of the Keeper of the Golden Citadel. They smile at you\nand ask you to join them in lunch. Exits lead to the cardinal directions. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 686,
+    "key": 0
+   },
+   "east": {
+    "to": 689,
+    "key": 0
+   },
+   "south": {
+    "to": 690,
+    "key": 0
+   },
+   "west": {
+    "to": 687,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 689,
+  "name": "An Upper Chamber of the Golden Citadel",
+  "description": "You are in one of the upper chambers of the Golden Citadel. The decora-\ntions of this place surpass even those of the first floor. Gold tiles etched\nwith platinum cover the floor, walls and the ceiling. The lights from\nnumerous torches reflect from these shimmering planes, giving the illusion\nthat you are standing in a gem. Stairways lead up and down, and the hall\nleads west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 688,
+    "key": 0
+   },
+   "up": {
+    "to": 694,
+    "key": 0
+   },
+   "down": {
+    "to": 672,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 690,
+  "name": "An Upper Chamber of the Golden Citadel",
+  "description": "You are in one of the upper chambers of the Golden Citadel. The decora-\ntions of this place surpass even those of the first floor. Gold tiles etched\nwith platinum cover the floor, walls and the ceiling. The lights from\nnumerous torches reflect from these shimmering planes, giving the illusion\nthat you are standing in a gem. Stairways lead up and down, and the hall\nleads north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 688,
+    "key": 0
+   },
+   "up": {
+    "to": 695,
+    "key": 0
+   },
+   "down": {
+    "to": 673,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 691,
+  "name": "A Top Chamber of the Golden Citadel",
+  "description": "You are in one of the top chambers of the Golden Citadel. The decorations\nof this room looks like a dragon's hoard. The whole room is carved out of\npure gold, and gems of all types glitter from the walls, ceiling, even the\nfloor. It is obvious that this room was not meant for you to intrude upon. A\nstair- case leads back down, and a doorway leads south. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "south": {
+    "to": 693,
+    "key": 0
+   },
+   "down": {
+    "to": 686,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 692,
+  "name": "A Top Chamber of the Golden Citadel",
+  "description": "You are in one of the top chambers of the Golden Citadel. The decorations\nof this room looks like a dragon's hoard. The whole room is carved out of\npure gold, and gems of all types glitter from the walls, ceiling, even the\nfloor. It is obvious that this room was not meant for you to intrude upon. A\nstair- case leads back down, and a doorway leads east. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 693,
+    "key": 0
+   },
+   "down": {
+    "to": 687,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 693,
+  "name": "The Dragon Chamber",
+  "description": "You are in a vast chamber carved from gold and platinum. Gems the size of\na man's fist protrude from the walls, ceiling, and the floor, making your\nstep painful. A vast open sky-light lets fresh air come in from the top. In\nthe center of this chamber, you see a great wealth of coins, and on top of\nthat pile of coins, you see a golden dragon squinting at you. Exits lead to\nthe cardinal directions to the anterooms. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 691,
+    "key": 0
+   },
+   "east": {
+    "to": 694,
+    "key": 0
+   },
+   "south": {
+    "to": 695,
+    "key": 0
+   },
+   "west": {
+    "to": 692,
+    "key": 0
+   },
+   "up": {
+    "to": 696,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 694,
+  "name": "A Top Chamber of the Golden Citadel",
+  "description": "You are in one of the top chambers of the Golden Citadel. The decorations\nof this room looks like a dragon's hoard. The whole room is carved out of\npure gold, and gems of all types glitter from the walls, ceiling, even the\nfloor. It is obvious that this room was not meant for you to intrude upon. A\nstair- case leads back down, and a doorway leads west. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "west": {
+    "to": 693,
+    "key": 0
+   },
+   "down": {
+    "to": 689,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 695,
+  "name": "A Top Chamber of the Golden Citadel",
+  "description": "You are in one of the top chambers of the Golden Citadel. The decorations\nof this room looks like a dragon's hoard. The whole room is carved out of\npure gold, and gems of all types glitter from the walls, ceiling, even the\nfloor. It is obvious that this room was not meant for you to intrude upon. A\nstair- case leads back down, and a doorway leads north. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 693,
+    "key": 0
+   },
+   "down": {
+    "to": 690,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 696,
+  "name": "Above the Dragon Chamber",
+  "description": "You are above the Dragon Chamber. You curiously note that this shaft that\nconnects the chamber to the sky is wide enough that even a dragon can fit\nthrough. This shaft leads up and down. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "up": {
+    "to": 697,
+    "key": 0
+   },
+   "down": {
+    "to": 693,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 697,
+  "name": "In the Shaft from the Dragon Chamber",
+  "description": "You are in the shaft leading from the Dragon Chambers.  Below you lies\nthe Dragon Chamber of the Golden Citadel.  Above you, a rift leads to the\nunknown.  An opening has been bashed through the side of the shaft to the\nnorth, leading to a manmade path through the tall mountains to the north of\nOfcol.  \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "north": {
+    "to": 4518,
+    "key": 0
+   },
+   "down": {
+    "to": 696,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 698,
+  "name": "Inside the Entrance to the Golden Citadel",
+  "description": "You are inside the entrance to the Golden Citadel. Rich golden tapestries\nline the walls, and golden tiles cover the floors. The exit to this citadel\nis to the west, while the citadel itself is to the east. \n",
+  "sector_type": 0,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 679,
+    "key": 0
+   },
+   "west": {
+    "to": 699,
+    "keyword": "gate",
+    "key": 651,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 699,
+  "name": "Outside the Entrance to the Golden Citadel",
+  "description": "You are outside the entrance to the Golden Citadel. A great gate is to to\nthe east, marking the entranceway into the citadel. The road also leads back\nwest to Raff Way. \n",
+  "sector_type": 2,
+  "room_flags": ["law"],
+  "exits": {
+   "east": {
+    "to": 698,
+    "key": 651,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 667,
+    "key": 0
+   }
+  }
+ }
+]

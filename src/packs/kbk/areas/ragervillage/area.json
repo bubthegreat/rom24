@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Rager Village",
+ "credits": "{CABAL} Zornath Rager Village",
+ "file_name": "ragervillage.are",
+ "index": 50,
+ "min_vnum": 5700,
+ "max_vnum": 5799
+}

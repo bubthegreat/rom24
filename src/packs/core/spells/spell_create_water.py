@@ -1,7 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, handler_game, merc
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
 
 
 @api.spell(
@@ -17,30 +21,36 @@ from rom24 import merc
     msg_off="!Create Water!",
     msg_obj="",
 )
-def spell_create_water(ctx):
-    sn = ctx.sn
+def spell_create_water(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_create_water: fill a drink container with water, up to level x 2 units (x 4 if
+    it is raining). Not into a container that holds another liquid.
+    """
     level = ctx.level
     ch = ctx.ch
     victim = ctx.target
-    target = ctx.target_type
-    obj = victim
+    obj = cast("Items", victim)  # Items: a TAR_OBJ_INV spell's target is an object (see SpellCtx.target)
     if obj.item_type != merc.ITEM_DRINK_CON:
         ch.send("It is unable to hold water.\n")
         return
 
-    if obj.value[2] != 0 and obj.value[1] != 0:
+    # Stock: obj->value[2] != LIQ_WATER. The port keeps the liquid's name.
+    if obj.value[2] != "water" and obj.value[1] != 0:
         ch.send("It contains some other liquid.\n")
         return
 
     water = min(
         level * (4 if handler_game.weather_info.sky >= merc.SKY_RAINING else 2),
-        obj.value[0] - obj.value[1],
+        cast("int", obj.value[0])
+        - cast(
+            "int", obj.value[1]
+        ),  # a drink container (item type tested above): value[0] is its capacity, value[1] its amount, numbers
     )
 
     if water > 0:
-        obj.value[2] = 0
-        obj.value[1] += water
-        if "water" in obj.name.lower():
+        obj.value[2] = "water"
+        obj.value[1] += water  # ty: ignore[unsupported-operator] a drink container (item type tested above): value[1] is its amount, a number; an augmented assignment cannot take a cast; a name raises TypeError, as before
+        # Stock: if (!is_name("water", obj->name)) append " water".
+        if not game_utils.is_name("water", obj.name):
             obj.name = "%s water" % obj.name
 
         handler_game.act("$p is filled.", ch, obj, None, merc.TO_CHAR)

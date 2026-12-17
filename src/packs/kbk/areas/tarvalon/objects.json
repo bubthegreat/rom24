@@ -1,0 +1,406 @@
+[
+ {
+  "vnum": 1800,
+  "name": "beef brisket",
+  "short_descr": "a beef brisket",
+  "description": "Some strips of meat have been left here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [20, 40, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 100
+ },
+ {
+  "vnum": 1801,
+  "name": "mutton chop",
+  "short_descr": "a mutton chop",
+  "description": "A mutton chop has been left here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [20, 40, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 100
+ },
+ {
+  "vnum": 1802,
+  "name": "wooden chair",
+  "short_descr": "a wooden chair",
+  "description": "A wooden chair is waiting someone to sit.",
+  "material": "wood",
+  "item_type": "furniture",
+  "wear_flags": ["take"],
+  "value": [1, 700, 1170, 105, 105],
+  "level": 0,
+  "weight": 6,
+  "cost": 456
+ },
+ {
+  "vnum": 1803,
+  "name": "sheperd pie",
+  "short_descr": "a sheperd pie",
+  "description": "A big sheperd pie has been left here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [20, 40, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 22
+ },
+ {
+  "vnum": 1804,
+  "name": "loaf bread",
+  "short_descr": "a loaf bread",
+  "description": "A loaf of bread is here. It doesn't look too stale.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [18, 12, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 9
+ },
+ {
+  "vnum": 1805,
+  "name": "sword long",
+  "short_descr": "a steel long sword",
+  "description": "A long sword made from good steel with heron markings on the blade is here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 7, 3, 0],
+  "level": 20,
+  "weight": 17,
+  "cost": 610,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1806,
+  "name": "shield",
+  "short_descr": "a shield of steel",
+  "description": "A shield made from good heavy steel is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [23, 15, 23, 14, 2],
+  "level": 20,
+  "weight": 41,
+  "cost": 750,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1807,
+  "name": "shirt",
+  "short_descr": "a steel mail shirt",
+  "description": "A shirt made from steel links is lying here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [13, 9, 13, 8, 2],
+  "level": 20,
+  "weight": 34,
+  "cost": 750,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 20
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1808,
+  "name": "sleeves",
+  "short_descr": "some steel sleeves",
+  "description": "A set of steel sleeves is lying here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [9, 6, 9, 6, 2],
+  "level": 20,
+  "weight": 27,
+  "cost": 750,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1809,
+  "name": "helmet",
+  "short_descr": "a steel helmet",
+  "description": "A helmet made from sturdy steel is lying here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [9, 6, 9, 6, 2],
+  "level": 20,
+  "weight": 27,
+  "cost": 750,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 8,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1810,
+  "name": "gauntlets",
+  "short_descr": "some steel gauntlets",
+  "description": "A pair of steel gauntlets is lying here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "hands"],
+  "value": [8, 5, 8, 5, 2],
+  "level": 20,
+  "weight": 20,
+  "cost": 750,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1811,
+  "name": "skirt",
+  "short_descr": "a steel skirt",
+  "description": "A skirt of steel is here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [8, 5, 8, 5, 2],
+  "level": 20,
+  "weight": 29,
+  "cost": 750,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 1812,
+  "name": "wine red",
+  "short_descr": "a bottle of red wine",
+  "description": "A red wine bottle has been left here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [16, 16, "red wine", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 5
+ },
+ {
+  "vnum": 1813,
+  "name": "bottle white",
+  "short_descr": "a bottle of white wine",
+  "description": "A dark bottle of white wine has been left here.",
+  "material": "glass",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [16, 16, "white wine", 0, 0],
+  "level": 0,
+  "weight": 7,
+  "cost": 6
+ },
+ {
+  "vnum": 1814,
+  "name": "map tarvalon",
+  "short_descr": "a map of the city of TarValon",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 500,
+  "extra_descr": [
+   {
+    "keyword": "map tarvalon",
+    "description": ".                          *** Tar Valon ***\n                                by Rhax\n\n                 On the docks -- On the docks -- Docks -- Dockmaster's\n                  |       |       |       |       |         Office\n               Warehouse WH    Sailor    WH      WH\n \n                      Tavern -- Way -- Tavern\n                                  |\n                         Inn      |   Tavern\n                          |       |      |\n               Tavern - Great - Great - Great - Inn\n                        Road   Square   Road\n          Tavern  Inn     |       |     |       Inn       Tavern\n             |      |    Inn    Sailor Tavern     |         |\nBridge--Square - Bridge   |       Way          Bridge -- Square---Bridge\n           |      Road  Kitchen    |            Road        |\n           |       |      |        |              |         |\n       Merchant    W   A   L   L      R   O   A   D       Tower\n  Shop -- Way -Shop |                            |  Home - Road - Home\n           |        WR                           WR         |\n  Shop -- MW - Shop |         E M P T Y          |  Home - TR -- Home\n           |        |                            |          |\nBridge--Market--Gates to                         WR  ----  Tower -- Bridge\n        Square   White        F I E L D          |       Square\n           |     Tower                           |          |\n  Shop -- MW - Shop |                            |  Home - TR -- Home\n           |       WR                           WR          |\n  Shop -- MW - Shop |                            |  Home - TR -- Home\n           |       W   A   L   L      R   O   A   D         |\n           |                       |                        |\n   Inn -- MW - Inn  Headquarters Harbor   City             TR \n           |          of guards-- Road -- Hall              |\n           |               |       |       |                |\nBridge - Square - C  O  M  M  O  N    R  O  A  D--Ogier - Ogier --- Bridge\n           |       |               |               Road   Square\n   Inn -- MW -- Tavern   Shop - Harbor - Shop       |       |\n           |                     Road              OR  ---  O   G   I   E   R\n           |                       |                |\n   Inn -- MW -- Tavern   Shop --- HR --- Shop      OR  ---  G   R   O   V   E\n           |                       |                \n           O N     T H E   D O C K S    \n\n\n\nThis map shows approximately how the rooms of Tar Valon connect together, this\narea is best for chars between the levels of 8-15, 22 or 23 and 29 and up,\nor so.  Have fun!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1815,
+  "name": "pit",
+  "short_descr": "the donation pit",
+  "description": "A pit for sacrifices is in front of the altar.",
+  "material": "ebony",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pit",
+    "description": "This is where you put money and items to help Doz expand this shrine,\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1816,
+  "name": "fountain water",
+  "short_descr": "a fountain",
+  "description": "A small white fountain gushes forth here.",
+  "material": "ceramic",
+  "item_type": "fountain",
+  "value": [0, 0, "water", 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "fountain",
+    "description": "It is very nice.  Made from fine white marble.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1817,
+  "name": "dice",
+  "short_descr": "a dice",
+  "description": "There is a dice forgotten on one corner.",
+  "material": "bone",
+  "item_type": "treasure",
+  "wear_flags": ["take", "hold"],
+  "value": [6, 1, 0, 0, 0],
+  "level": 1,
+  "weight": 8,
+  "cost": 700
+ },
+ {
+  "vnum": 1818,
+  "name": "axe soulslayer",
+  "short_descr": "a battle axe named \"Soulslayer\"",
+  "description": "A battle axe named \"Soulslayer\" rests here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "no_purge", "no_locate"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 8, 7, 3, 184],
+  "level": 40,
+  "weight": 34,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 23,
+    "modifier": -20,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 40
+   },
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 40
+   },
+   {
+    "location": 1,
+    "modifier": 4,
+    "level": 40
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "axe",
+    "description": "This large axe is intricately carved with hideous runes.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 1819,
+  "name": "staff",
+  "short_descr": "Ranger's Staff",
+  "description": "A Ranger's Staff is waiting his ranger to serve him well.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "no_purge", "no_locate", "burn_proof"],
+  "value": ["sword", 4, 7, 27, 8],
+  "level": 32,
+  "weight": 16,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 32
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 32
+   }
+  ]
+ }
+]

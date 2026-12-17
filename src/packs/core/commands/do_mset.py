@@ -1,22 +1,26 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import const
-from rom24 import interp
-from rom24 import tables
-from rom24 import game_utils
-from rom24 import state_checks
 
-
-def do_mset(ctx):
+def do_mset(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_mset: set a field (stat, sex, class, level, race, gold, hp, ...) on a character."""
     ch = ctx.ch
     argument = ctx.arg
+    # Stock act_wiz.c 3333-3336: smash_tilde, two words, and arg3 is the
+    # rest of the line as typed (strcpy), not one more word.
+    argument = game_utils.smash_tilde(argument)
     argument, arg1 = game_utils.read_word(argument)
     argument, arg2 = game_utils.read_word(argument)
-    argument, arg3 = game_utils.read_word(argument)
+    arg3 = argument
 
     if not arg1 or not arg2 or not arg3:
         ch.send("Syntax:\n")
@@ -33,24 +37,20 @@ def do_mset(ctx):
     # clear zones for mobs
     victim.zone = None
     # Snarf the value (which need not be numeric).
-    value = int(arg3) if arg3.isdigit() else -1
+    # Stock act_wiz.c 3361: is_number allows a leading sign ("align -500").
+    value = game_utils.atoi(arg3) if game_utils.is_number(arg3) else -1
+    # Stock returns from every field it sets with no message.
     # Set something.
     if arg2 == "str":
         if value < 3 or value > victim.get_max_train(merc.STAT_STR):
-            ch.send(
-                "Strength range is 3 to %d\n." % victim.get_max_train(merc.STAT_STR)
-            )
+            ch.send("Strength range is 3 to %d\n." % victim.get_max_train(merc.STAT_STR))
             return
         victim.perm_stat[merc.STAT_STR] = value
-        ch.send("Str set to %d.\n" % value)
         return
     if arg2 == "int":
         if value < 3 or value > victim.get_max_train(merc.STAT_INT):
-            ch.send(
-                "Intelligence range is 3 to %d.\n" % victim.get_max_train(merc.STAT_INT)
-            )
+            ch.send("Intelligence range is 3 to %d.\n" % victim.get_max_train(merc.STAT_INT))
             return
-        ch.send("Int set to %d.\n" % value)
         victim.perm_stat[merc.STAT_INT] = value
         return
     if arg2 == "wis":
@@ -61,20 +61,14 @@ def do_mset(ctx):
         return
     if arg2 == "dex":
         if value < 3 or value > victim.get_max_train(merc.STAT_DEX):
-            ch.send(
-                "Dexterity range is 3 to %d.\n" % victim.get_max_train(merc.STAT_DEX)
-            )
+            ch.send("Dexterity range is 3 to %d.\n" % victim.get_max_train(merc.STAT_DEX))
             return
-        ch.send("Dex set to %d.\n" % value)
         victim.perm_stat[merc.STAT_DEX] = value
         return
     if arg2 == "con":
         if value < 3 or value > victim.get_max_train(merc.STAT_CON):
-            ch.send(
-                "Constitution range is 3 to %d.\n" % victim.get_max_train(merc.STAT_CON)
-            )
+            ch.send("Constitution range is 3 to %d.\n" % victim.get_max_train(merc.STAT_CON))
             return
-        ch.send("Con set to %d.\n" % value)
         victim.perm_stat[merc.STAT_CON] = value
         return
     if "sex".startswith(arg2):
@@ -84,7 +78,6 @@ def do_mset(ctx):
         victim.sex = value
         if not victim.is_npc():
             victim.true_sex = value
-        ch.send("Sex set to %s.\n" % tables.sex_table[value])
         return
     if "class".startswith(arg2):
         if victim.is_npc():
@@ -92,12 +85,9 @@ def do_mset(ctx):
             return
         guild = state_checks.prefix_lookup(const.guild_table, arg3)
         if not guild:
-            ch.send("Possible classes are: ")
-            for guild in const.guild_table.keys():
-                ch.send("%s " % guild)
-            ch.send(".\n")
+            # Stock act_wiz.c 3468-3478: one line, the names joined by single spaces.
+            ch.send("Possible classes are: %s.\n" % " ".join(const.guild_table.keys()))
             return
-        ch.send("Guild set to %s\n" % guild.name)
         victim.guild = guild
         return
     if "level".startswith(arg2):
@@ -107,23 +97,19 @@ def do_mset(ctx):
         if value < 0 or value > merc.MAX_LEVEL:
             ch.send("Level range is 0 to %d.\n" % merc.MAX_LEVEL)
             return
-        ch.send("Level set to %d.\n" % value)
         victim.level = value
         return
     if "gold".startswith(arg2):
         victim.gold = value
-        ch.send("Gold set to %d\n" % victim.gold)
         return
     if "silver".startswith(arg2):
         victim.silver = value
-        ch.send("Silver set to %d\n" % victim.silver)
         return
     if "hp".startswith(arg2):
         if value < -10 or value > 30000:
             ch.send("Hp range is -10 to 30,000 hit points.\n")
             return
         victim.max_hit = value
-        ch.send("Max Hitpoints set to %d\n" % value)
         if not victim.is_npc():
             victim.perm_hit = value
         return
@@ -132,7 +118,6 @@ def do_mset(ctx):
             ch.send("Mana range is 0 to 30,000 mana points.\n")
             return
         victim.max_mana = value
-        ch.send("Max Mana set to %d\n" % value)
         if not victim.is_npc():
             victim.perm_mana = value
         return
@@ -141,7 +126,6 @@ def do_mset(ctx):
             ch.send("Move range is 0 to 30,000 move points.\n")
             return
         victim.max_move = value
-        ch.send("Max Move set to %d.\n" % value)
         if not victim.is_npc():
             victim.perm_move = value
         return
@@ -149,22 +133,19 @@ def do_mset(ctx):
         if value < 0 or value > 250:
             ch.send("Practice range is 0 to 250 sessions.\n")
             return
-        victim.practice = value
-        ch.send("Victims practices set to %d.\n" % value)
+        victim.practice = value  # ty: ignore[invalid-assignment] a PC-only field in the port: stock do_mset sets it on any character (act_wiz.c 3561); the port's Npc has none until this sets it
         return
     if "train".startswith(arg2):
         if value < 0 or value > 50:
             ch.send("Training session range is 0 to 50 sessions.\n")
             return
-        victim.train = value
-        ch.send("Trains set to %d.\n" % value)
+        victim.train = value  # ty: ignore[invalid-assignment] a PC-only field in the port: stock do_mset sets it on any character (act_wiz.c 3572); the port's Npc has none until this sets it
         return
     if "align".startswith(arg2):
         if value < -1000 or value > 1000:
             ch.send("Alignment range is -1000 to 1000.\n")
             return
         victim.alignment = value
-        ch.send("Alignment set to %d.\n" % value)
         return
     if "thirst".startswith(arg2):
         if victim.is_npc():
@@ -173,8 +154,9 @@ def do_mset(ctx):
         if value < -1 or value > 100:
             ch.send("Thirst range is -1 to 100.\n")
             return
-        victim.condition[merc.COND_THIRST] = value
-        ch.send("Victims thirst set to %d.\n" % value)
+        cast("Pc", victim).condition[merc.COND_THIRST] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        )
         return
     if "drunk".startswith(arg2):
         if victim.is_npc():
@@ -183,8 +165,9 @@ def do_mset(ctx):
         if value < -1 or value > 100:
             ch.send("Drunk range is -1 to 100.\n")
             return
-        victim.condition[merc.COND_DRUNK] = value
-        ch.send("Victims Drunk set to %d.\n" % value)
+        cast("Pc", victim).condition[merc.COND_DRUNK] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        )
         return
     if "full".startswith(arg2):
         if victim.is_npc():
@@ -193,8 +176,9 @@ def do_mset(ctx):
         if value < -1 or value > 100:
             ch.send("Full range is -1 to 100.\n")
             return
-        ch.send("Full condition set to %d\n" % value)
-        victim.condition[merc.COND_FULL] = value
+        cast("Pc", victim).condition[merc.COND_FULL] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        )
         return
     if "hunger".startswith(arg2):
         if victim.is_npc():
@@ -203,18 +187,20 @@ def do_mset(ctx):
         if value < -1 or value > 100:
             ch.send("Full range is -1 to 100.\n")
             return
-        ch.send("Hunger set to %d.\n" % value)
-        victim.condition[merc.COND_HUNGER] = value
+        cast("Pc", victim).condition[merc.COND_HUNGER] = (
+            value  # Pc: the is_npc() test above returned for a mob (see Living.is_npc)
+        )
         return
     if "race".startswith(arg2):
         race = state_checks.prefix_lookup(const.race_table, arg3)
-        if not race:
+        # Stock race_lookup returns 0 both for no match and for race 0
+        # ("unique"), and 0 is "not a valid race" (act_wiz.c 3663-3668).
+        if not race or race is next(iter(const.race_table.values())):
             ch.send("That is not a valid race.\n")
             return
         if not victim.is_npc() and race.name not in const.pc_race_table:
             ch.send("That is not a valid player race.\n")
             return
-        ch.send("Race set to %s.\n" % race.name)
         victim.race = race
         return
     if "group".startswith(arg2):

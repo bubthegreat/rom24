@@ -1,19 +1,19 @@
-import random
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_game, hooks, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.handler_pc import Pc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import const
-from rom24 import fight
-from rom24 import interp
-from rom24 import api
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
 
-
-def do_rescue(ctx):
+def do_rescue(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_rescue: step in front of an ally so the ally's attacker fights the rescuer instead.
+    Costs lag. A player cannot rescue a mob. A failed skill roll does nothing."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -38,20 +38,22 @@ def do_rescue(ctx):
     if not fch:
         ch.send("That person is not fighting right now.\n")
         return
-    if state_checks.IS_NPC(fch) and not ch.is_same_group(victim):
+    if state_checks.IS_NPC(fch) and not hooks.may_join_fight(ch, fch, victim):
         ch.send("Kill stealing is not permitted.\n")
         return
-    state_checks.WAIT_STATE(ch, const.skill_table["rescue"].beats)
-    if random.randint(1, 99) > ch.get_skill("rescue"):
+    if hooks.refused(ch, "rescue", victim):
+        return
+    state_checks.WAIT_STATE(ch, const.skill_table["rescue"].beats, "rescue")
+    if game_utils.number_percent() > hooks.skill_chance(ch, victim, "rescue", ch.get_skill("rescue")):
         ch.send("You fail the rescue.\n")
         if ch.is_pc:
-            ch.check_improve("rescue", False, 1)
+            cast("Pc", ch).check_improve("rescue", False, 1)  # Pc: is_pc above (see Living.is_npc)
         return
     handler_game.act("You rescue $N!", ch, None, victim, merc.TO_CHAR)
     handler_game.act("$n rescues you!", ch, None, victim, merc.TO_VICT)
     handler_game.act("$n rescues $N!", ch, None, victim, merc.TO_NOTVICT)
     if ch.is_pc:
-        ch.check_improve("rescue", True, 1)
+        cast("Pc", ch).check_improve("rescue", True, 1)  # Pc: is_pc above (see Living.is_npc)
 
     fight.stop_fighting(fch, False)
     fight.stop_fighting(victim, False)

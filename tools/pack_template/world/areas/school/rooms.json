@@ -1,0 +1,39 @@
+[
+    {
+        "vnum": 3700,
+        "name": "Entrance to the School",
+        "description": "This is the entrance to the school, where new adventurers begin. The\npractice room is to the north; the temple is down the steps.\n",
+        "sector_type": 0,
+        "room_flags": [
+            "no_mob",
+            "indoors"
+        ],
+        "exits": {
+            "north": {
+                "to": 3701,
+                "description": "You see the practice room.\n"
+            },
+            "down": {
+                "to": 3001,
+                "description": "You see the temple.\n"
+            }
+        }
+    },
+    {
+        "vnum": 3701,
+        "name": "The Practice Room",
+        "description": "Two teachers wait here: one helps you practice your skills, the other\ntrains your attributes. Type 'practice' or 'train'.\n",
+        "sector_type": 0,
+        "room_flags": [
+            "no_mob",
+            "indoors",
+            "safe"
+        ],
+        "exits": {
+            "south": {
+                "to": 3700,
+                "description": "You see the entrance.\n"
+            }
+        }
+    }
+]

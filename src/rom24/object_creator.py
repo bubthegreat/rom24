@@ -1,24 +1,55 @@
-__author__ = "syn"
+"""Makes live rooms, mobs and objects from their templates, as stock db.c and handler.c do."""
 
-import random
-import sys
+from __future__ import annotations
+
+import copy
 import logging
+import sys
+from typing import TYPE_CHECKING, cast
+
+from rom24 import (
+    game_utils,
+    handler_game,
+    handler_item,
+    handler_npc,
+    handler_room,
+    hooks,
+    instance,
+    merc,
+    state_checks,
+    world_classes,
+)
+from rom24.flags import ActFlag, AffectFlag, CommFlag, ExtraFlag, OffFlag, WearFlag
+
+if TYPE_CHECKING:
+    from typing import TypedDict
+
+    from rom24.handler_item import Items
+    from rom24.handler_npc import Npc
+    from rom24.handler_room import Room
+
+    class IndexFields(TypedDict):
+        """index_fields' result: what create_object(index, -1) gives the
+        fields fwrite_obj writes only when they differ."""
+
+        name: str
+        short_descr: str
+        description: str
+        item_type: str | int
+        weight: int
+        level: int
+        value: list[int | str]
+        extra_flags: ExtraFlag
+        wear_flags: WearFlag
+
+
+__author__ = "syn"
 
 logger = logging.getLogger(__name__)
 
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_item
-from rom24 import handler_room
-from rom24 import world_classes
-from rom24 import merc
-from rom24 import handler_npc
-from rom24 import special
-from rom24 import state_checks
-from rom24 import instance
 
-
-def create_room(room_template):
+def create_room(room_template: Room) -> Room:
+    """Make a room instance from its template. Stops the program when given None."""
     if room_template is None:
         logger.critical("Create_room: No roomTemplate given.")
         sys.exit(1)
@@ -27,18 +58,8 @@ def create_room(room_template):
     return room
 
 
-def clone_room(parent, clone):
-    if not parent or not clone:
-        return
-    """Clone a room, minus contents and exits"""
-    clone = handler_room.Room(parent)
-    clone.inventory = None
-    clone.people = None
-    clone.inventory = []
-    clone.people = []
-
-
-def setup_exits():
+def setup_exits() -> None:
+    """Turn each room's exit templates into live Exit objects."""
     for room in instance.rooms.values():
         if room.exit:
             for door, pexit in enumerate(room.exit):
@@ -47,59 +68,40 @@ def setup_exits():
                     room.exit[door] = iexit
 
 
-def create_shop(shopTemplate, keeper, room):
-    shop = world_classes.Shop()
-    shop.buy_type = shopTemplate.template_buy_type
-    shop.mobTemplate = shopTemplate.template_keeper
-    shop.keeper_instance = keeper.instance_id
-    shop.room_instance = room.instance_id
-    shop.close_hour = shopTemplate.template_close_hour
-    shop.open_hour = shopTemplate.template_open_hour
-    shop.profit_buy = shopTemplate.template_profit_buy
-    shop.profit_sell = shopTemplate.template_profit_sell
-
-
-def clone_shop(parent, clone, room, keeper):
-    clone.buy_type = parent.buy_type
-    clone.mobTemplate = parent.keeper
-    clone.keeper_instance = keeper.instance_id
-    clone.room_instance = room.instance_id
-    clone.close_hour = parent.close_hour
-    clone.open_hour = parent.open_hour
-    clone.profit_buy = parent.profit_buy
-    clone.profit_sell = parent.profit_sell
-
-
-def create_mobile(npc_template):
+def create_mobile(npc_template: Npc) -> Npc:
+    """Stock db.c create_mobile: make a mob from its template, with its wealth, dice-rolled stats and flags. Stops the
+    program when given None."""
     if npc_template is None:
         logger.critical("Create_mobile: None pMobIndex.")
         sys.exit(1)
 
     npc = handler_npc.Npc(npc_template)
     npc.id = game_utils.get_mob_id()
-    if npc_template.spec_fun:
-        npc.spec_fun = special.spec_table[npc_template.spec_fun]
+    npc.spec_fun = npc_template.spec_fun
     npc.prompt = None
 
     if npc_template.wealth == 0:
         npc.silver = 0
         npc.gold = 0
     else:
-        wealth = random.randint(npc_template.wealth // 2, 3 * npc_template.wealth // 2)
-        npc.gold = random.randint(wealth // 200, wealth // 100)
+        wealth = game_utils.number_range(
+            game_utils.c_div(npc_template.wealth, 2), game_utils.c_div(3 * npc_template.wealth, 2)
+        )
+        npc.gold = game_utils.number_range(game_utils.c_div(wealth, 200), game_utils.c_div(wealth, 100))
         npc.silver = wealth - (npc.gold * 100)
 
     if npc_template.new_format:
         # load in new style */
         # read from prototype */
         # npc.group = npc_template.group
-        # npc.act.bits = npc_template.act.bits
-        npc.comm.set_bit(merc.COMM_NOCHANNELS | merc.COMM_NOSHOUT | merc.COMM_NOTELL)
-        # npc.affected_by.bits = npc_template.affected_by.bits
+        # Stock db.c 1562 assigns comm. The template's comm is Living's
+        # default (COMM_PROMPT | COMM_COMBINE), which a stock index has not.
+        npc.comm = CommFlag(hooks.mob_comm(npc))
         # npc.alignment = npc_template.alignment
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
-        # npc.damroll = npc_template.dam_dice[merc.DICE_BONUS]
+        # Stock db.c 1567: the damage dice's bonus is the mob's damroll.
+        npc.damroll = npc_template.dam_dice[merc.DICE_BONUS]
         npc.max_hit = (
             game_utils.dice(
                 npc_template.hit_dice[merc.DICE_NUMBER],
@@ -120,7 +122,7 @@ def create_mobile(npc_template):
         npc.damage[merc.DICE_TYPE] = npc_template.dam_dice[merc.DICE_TYPE]
         # npc.dam_type = npc_template.dam_type
         if npc.dam_type == 0:
-            num = random.randint(1, 3)
+            num = game_utils.number_range(1, 3)
             if num == 1:
                 npc.dam_type = 3  # slash */
             elif num == 2:
@@ -129,106 +131,104 @@ def create_mobile(npc_template):
                 npc.dam_type = 11  # pierce */
         for i in range(4):
             npc.armor[i] = npc_template.armor[i]
-        # npc.off_flags.bits = npc_template.off_flags.bits
-        # npc.imm_flags.bits = npc_template.imm_flags.bits
-        # npc.res_flags.bits = npc_template.res_flags.bits
-        # npc.vuln_flags.bits = npc_template.vuln_flags.bits
         # npc.start_pos = npc_template.start_pos
         # npc.default_pos = npc_template.default_pos
         # npc.sex = npc_template.sex
-        if type(npc_template.sex) != int or npc.sex == 3:  # random sex */
-            npc.sex = random.randint(1, 2)
+        # Stock db.c 1594-1596: "either" (3) becomes male or female.
+        if npc.sex == 3:  # random sex */
+            npc.sex = game_utils.number_range(1, 2)
         # npc.race = npc_template.race
-        # npc.form.bits = npc_template.form.bits
-        # npc.parts.bits = npc_template.parts.bits
         # npc.size = int(npc_template.size)
         # npc.material = npc_template.material
 
         # computed on the spot */
         for i in range(merc.MAX_STATS):
-            npc.perm_stat[i] = min(25, 11 + npc.level // 4)
+            npc.perm_stat[i] = min(25, 11 + game_utils.c_div(npc.level, 4))
 
-        if npc.act.is_set(merc.ACT_WARRIOR):
+        if npc.act & ActFlag.WARRIOR:
             npc.perm_stat[merc.STAT_STR] += 3
             npc.perm_stat[merc.STAT_INT] -= 1
             npc.perm_stat[merc.STAT_CON] += 2
 
-        if npc.act.is_set(merc.ACT_THIEF):
+        if npc.act & ActFlag.THIEF:
             npc.perm_stat[merc.STAT_DEX] += 3
             npc.perm_stat[merc.STAT_INT] += 1
             npc.perm_stat[merc.STAT_WIS] -= 1
 
-        if npc.act.is_set(merc.ACT_CLERIC):
+        if npc.act & ActFlag.CLERIC:
             npc.perm_stat[merc.STAT_WIS] += 3
             npc.perm_stat[merc.STAT_DEX] -= 1
             npc.perm_stat[merc.STAT_STR] += 1
 
-        if npc.act.is_set(merc.ACT_MAGE):
+        if npc.act & ActFlag.MAGE:
             npc.perm_stat[merc.STAT_INT] += 3
             npc.perm_stat[merc.STAT_STR] -= 1
             npc.perm_stat[merc.STAT_DEX] += 1
 
-        if npc.is_npc() and npc.off_flags.is_set(merc.OFF_FAST):
+        if npc.is_npc() and npc.off_flags & OffFlag.FAST:
             npc.perm_stat[merc.STAT_DEX] += 2
 
         npc.perm_stat[merc.STAT_STR] += npc.size - merc.SIZE_MEDIUM
-        npc.perm_stat[merc.STAT_CON] += (npc.size - merc.SIZE_MEDIUM) // 2
+        # npc.size - SIZE_MEDIUM is negative for SIZE_TINY/SMALL; c_div
+        # truncates toward zero like stock's `/` instead of floor `//`.
+        npc.perm_stat[merc.STAT_CON] += game_utils.c_div(npc.size - merc.SIZE_MEDIUM, 2)
         af = handler_game.AFFECT_DATA()
         # let's get some spell action */
-        if npc.is_affected(merc.AFF_SANCTUARY):
+        if npc.is_affected(AffectFlag.SANCTUARY):
             af.where = merc.TO_AFFECTS
             af.type = "sanctuary"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_NONE
             af.modifier = 0
-            af.bitvector = merc.AFF_SANCTUARY
+            af.bitvector = AffectFlag.SANCTUARY
             npc.affect_add(af)
 
-        if npc.is_affected(merc.AFF_HASTE):
+        if npc.is_affected(AffectFlag.HASTE):
             af.where = merc.TO_AFFECTS
             af.type = "haste"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_DEX
             af.modifier = 1 + (npc.level >= 18) + (npc.level >= 25) + (npc.level >= 32)
-            af.bitvector = merc.AFF_HASTE
+            af.bitvector = AffectFlag.HASTE
             npc.affect_add(af)
 
-        if npc.is_affected(merc.AFF_PROTECT_EVIL):
+        if npc.is_affected(AffectFlag.PROTECT_EVIL):
             af.where = merc.TO_AFFECTS
             af.type = "protection evil"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_SAVES
             af.modifier = -1
-            af.bitvector = merc.AFF_PROTECT_EVIL
+            af.bitvector = AffectFlag.PROTECT_EVIL
             npc.affect_add(af)
 
-        if npc.is_affected(merc.AFF_PROTECT_GOOD):
+        if npc.is_affected(AffectFlag.PROTECT_GOOD):
             af.where = merc.TO_AFFECTS
             af.type = "protection good"
             af.level = npc.level
             af.duration = -1
             af.location = merc.APPLY_SAVES
             af.modifier = -1
-            af.bitvector = merc.AFF_PROTECT_GOOD
+            af.bitvector = AffectFlag.PROTECT_GOOD
             npc.affect_add(af)
     else:  # read in old format and convert */
-        # npc.act.bits = npc_template.act.bits
-        # npc.affected_by.bits = npc_template.affected_by.bits
         # npc.alignment = npc_template.alignment
         # npc.level = npc_template.level
         # npc.hitroll = npc_template.hitroll
         npc.damroll = 0
-        npc.max_hit = npc.level * 8 + random.randint(
-            npc.level * npc.level // 4, npc.level * npc.level
+        npc.max_hit = npc.level * 8 + game_utils.number_range(
+            game_utils.c_div(npc.level * npc.level, 4), npc.level * npc.level
         )
-        npc.max_hit *= 0.9
+        # Stock assigns a float multiply back into an int field
+        # (mob->max_hit *= .9), which truncates toward zero on assignment;
+        # `*= 0.9` alone leaves npc.max_hit a Python float.
+        npc.max_hit = int(npc.max_hit * 0.9)
         npc.hit = npc.max_hit
         npc.max_mana = 100 + game_utils.dice(npc.level, 10)
         npc.mana = npc.max_mana
-        num = random.randint(1, 3)
+        num = game_utils.number_range(1, 3)
         if num == 1:
             npc.dam_type = 3  # slash */
         elif num == 2:
@@ -239,20 +239,14 @@ def create_mobile(npc_template):
             npc.armor[i] = game_utils.interpolate(npc.level, 100, -100)
         npc.armor[3] = game_utils.interpolate(npc.level, 100, 0)
         # npc.race = npc_template.race
-        # npc.off_flags.bits = npc_template.off_flags.bits
-        # npc.imm_flags.bits = npc_template.imm_flags.bits
-        # npc.res_flags.bits = npc_template.res_flags.bits
-        # npc.vuln_flags.bits = npc_template.vuln_flags.bits
         # npc.start_pos = npc_template.start_pos
         # npc.default_pos = npc_template.default_pos
         # npc.sex = npc_template.sex
-        # npc.form.bits = npc_template.form.bits
-        # npc.parts.bits = npc_template.parts.bits
         npc.size = merc.SIZE_MEDIUM
         npc.material = ""
 
-        for i in merc.MAX_STATS:
-            npc.perm_stat[i] = 11 + npc.level // 4
+        for i in range(merc.MAX_STATS):
+            npc.perm_stat[i] = 11 + game_utils.c_div(npc.level, 4)
     npc.position = npc.start_pos
 
     # link the mob to the world list */
@@ -260,7 +254,9 @@ def create_mobile(npc_template):
 
 
 # duplicate a mobile exactly -- except inventory */
-def clone_mobile(parent, clone):
+def clone_mobile(parent: Npc, clone: Npc) -> None:
+    """Stock db.c clone_mobile: copy a mob's stats, flags, pack data and affects onto another mob. Its inventory is not
+    copied. Does nothing if either is missing or the parent is not a mob."""
     if not parent or not clone or not state_checks.IS_NPC(parent):
         return
 
@@ -295,8 +291,8 @@ def clone_mobile(parent, clone):
     clone.invis_level = parent.invis_level
     clone.affected_by = parent.affected_by
     clone.position = parent.position
-    clone.practice = getattr(parent, "practice", 0)  # PC-only fields
-    clone.train = getattr(parent, "train", 0)
+    clone.practice = getattr(parent, "practice", 0)  # ty: ignore[invalid-assignment] a PC-only field: stock clone_mobile copies practice (db.c 1783); the port's Npc has none until this sets it on the clone
+    clone.train = getattr(parent, "train", 0)  # ty: ignore[invalid-assignment] a PC-only field: stock clone_mobile copies train (db.c 1784); the port's Npc has none until this sets it on the clone
     clone.saving_throw = parent.saving_throw
     clone.alignment = parent.alignment
     clone.hitroll = parent.hitroll
@@ -311,6 +307,7 @@ def clone_mobile(parent, clone):
     clone.start_pos = parent.start_pos
     clone.default_pos = parent.default_pos
     clone.spec_fun = parent.spec_fun
+    clone.packs = copy.deepcopy(parent.packs)
 
     for i in range(4):
         clone.armor[i] = parent.armor[i]
@@ -328,12 +325,52 @@ def clone_mobile(parent, clone):
 
 
 # * Create an instance of an object.
-def create_item(item_template, level, prev_instance_id: int = None):
+def index_fields(item_template: Items) -> IndexFields:
+    """What stock db.c create_object(pObjIndex, -1) (1824-1966) gives the
+    fields save.c fwrite_obj writes only when they differ (433-467: Name,
+    ShD, Desc, ExtF, WeaF, Ityp, Wt, Lev and Val).
+    fread_obj starts from create_object(index, -1) (save.c 1375), so these
+    are what a field the pfile did not write reads as. Level -1 draws no
+    random number: no fuzzed level, cost or value."""
+    value: list[int | str] = list(item_template.value)
+    if item_template.item_type == merc.ITEM_LIGHT:
+        # db.c 1877-1880.
+        if value[2] == 999:
+            value[2] = -1
+    elif item_template.item_type == merc.ITEM_JUKEBOX:
+        # db.c 1906-1909.
+        value = [-1] * 5
+    elif item_template.item_type == merc.ITEM_MONEY and not item_template.new_format:
+        # db.c 1951-1954: the cost, which is the index's at level -1.
+        value[0] = item_template.cost
+    return {
+        "name": item_template.name,
+        "short_descr": item_template.short_descr,
+        "description": item_template.description,
+        "item_type": item_template.item_type,
+        "weight": item_template.weight,
+        # db.c 1842-1845: an old-format index gives UMAX(0, level).
+        "level": item_template.level if item_template.new_format else 0,
+        "value": value,
+        "extra_flags": item_template.extra_flags,
+        "wear_flags": item_template.wear_flags,
+    }
+
+
+def create_item(item_template: Items, level: int, prev_instance_id: int | None = None) -> Items:
+    """Stock db.c create_object: make an object from its template at the given level, with its type's usual changes.
+    Stops the program when given None."""
     if not item_template:
         logger.critical("Create_object: No objTemplate.")
         sys.exit(1)
 
     item = handler_item.Items(item_template)
+    # Stock db.c create_object copies only the index's APPLY_SPELL_AFFECT
+    # affects (1956-1958, below); an object that is not enchanted reads the
+    # rest from its index live (handler.c equip_char, unequip_char,
+    # reset_char, affect_check). Copying them all here made those readers
+    # count each index affect twice.
+    item.affected = []
     if not prev_instance_id:
         pass  # item.instancer()
     else:
@@ -343,13 +380,13 @@ def create_item(item_template, level, prev_instance_id: int = None):
 
     if item_template.new_format is False:
         item.level = max(0, level)
+    # Stock create_object never sets obj->condition (new_obj zeroes it).
+    item.condition = 0
 
-    if level == -1 or not item_template.new_format:
-        item.cost = (
-            game_utils.number_fuzzy(10)
-            * game_utils.number_fuzzy(level)
-            * game_utils.number_fuzzy(level)
-        )
+    # Stock db.c 1862-1866: the index's cost (already copied) when level is
+    # -1 or the index is new format; a fuzzed one only for an old index.
+    if level != -1 and not item_template.new_format:
+        item.cost = game_utils.number_fuzzy(10) * game_utils.number_fuzzy(level) * game_utils.number_fuzzy(level)
 
         # Mess with object properties.
     if item.item_type == merc.ITEM_LIGHT:
@@ -371,7 +408,7 @@ def create_item(item_template, level, prev_instance_id: int = None):
         or item.item_type == merc.ITEM_PORTAL
     ):
         if not item_template.new_format:
-            item.cost //= 5
+            item.cost = game_utils.c_div(item.cost, 5)
     elif (
         item.item_type == merc.ITEM_TREASURE
         or item.item_type == merc.ITEM_WARP_STONE
@@ -382,63 +419,99 @@ def create_item(item_template, level, prev_instance_id: int = None):
         pass
     elif item.item_type == merc.ITEM_JUKEBOX:
         item.value = [-1 for i in range(5)]
+    # value[0] of a scroll, wand, staff, potion or pill is its level, and
+    # value[1] of a wand or staff its charges: numbers (only value[1..4] of
+    # a scroll, potion or pill and value[3] of a wand or staff are spells).
     elif item.item_type == merc.ITEM_SCROLL:
         if level != -1 and not item_template.new_format:
-            item.value[0] = game_utils.number_fuzzy(item.value[0])
+            item.value[0] = game_utils.number_fuzzy(cast(int, item.value[0]))
     elif item.item_type == merc.ITEM_WAND or item.item_type == merc.ITEM_STAFF:
         if level != -1 and not item_template.new_format:
-            item.value[0] = game_utils.number_fuzzy(item.value[0])
-            item.value[1] = game_utils.number_fuzzy(item.value[1])
+            item.value[0] = game_utils.number_fuzzy(cast(int, item.value[0]))
+            item.value[1] = game_utils.number_fuzzy(cast(int, item.value[1]))
             item.value[2] = item.value[1]
         if not item_template.new_format:
             item.cost *= 2
     elif item.item_type == merc.ITEM_WEAPON:
         if level != -1 and not item_template.new_format:
-            item.value[1] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(1 * level // 4 + 2)
-            )
-            item.value[2] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(3 * level // 4 + 6)
-            )
+            item.value[1] = game_utils.number_fuzzy(game_utils.number_fuzzy(game_utils.c_div(1 * level, 4) + 2))
+            item.value[2] = game_utils.number_fuzzy(game_utils.number_fuzzy(game_utils.c_div(3 * level, 4) + 6))
     elif item.item_type == merc.ITEM_ARMOR:
         if level != -1 and not item_template.new_format:
-            item.value[0] = game_utils.number_fuzzy(level // 5 + 3)
-            item.value[1] = game_utils.number_fuzzy(level // 5 + 3)
-            item.value[2] = game_utils.number_fuzzy(level // 5 + 3)
+            item.value[0] = game_utils.number_fuzzy(game_utils.c_div(level, 5) + 3)
+            item.value[1] = game_utils.number_fuzzy(game_utils.c_div(level, 5) + 3)
+            item.value[2] = game_utils.number_fuzzy(game_utils.c_div(level, 5) + 3)
     elif item.item_type == merc.ITEM_POTION or item.item_type == merc.ITEM_PILL:
         if level != -1 and not item_template.new_format:
-            item.value[0] = game_utils.number_fuzzy(
-                game_utils.number_fuzzy(item.value[0])
-            )
+            item.value[0] = game_utils.number_fuzzy(game_utils.number_fuzzy(cast(int, item.value[0])))
     elif item.item_type == merc.ITEM_MONEY:
         if not item_template.new_format:
             item.value[0] = item.cost
     else:
-        logger.error(
-            "Bad item_type objTemplate vnum: %s(%s)"
-            % (item_template.vnum, item.item_type)
-        )
+        logger.error("Bad item_type objTemplate vnum: %s(%s)" % (item_template.vnum, item.item_type))
 
-    # for paf in item_template.affected:
-    #   if paf.location == merc.APPLY_SPELL_AFFECT:
-    #      item.affect_add(paf)
+    # Stock db.c create_object 1957-1959: affect_to_obj for each index
+    # affect at APPLY_SPELL_AFFECT. equip_char gives those spells only
+    # through this copy (handler.c 1604-1612 skips them in the index loop).
+    for paf in item_template.affected:
+        if paf.location == merc.APPLY_SPELL_AFFECT:
+            item.affect_add(paf)
     return item
 
 
 # duplicate an object exactly -- except contents */
-def clone_item(parent, clone):
+def clone_item(parent: Items, clone: Items) -> None:
+    """Stock db.c clone_object (1969-2011): fill `clone` in place with the
+    parent's values. It used to build a new Items(parent) and return it,
+    and every caller threw that away: the clone kept its template's
+    values, and the copy stayed registered as an orphan item."""
     if not parent or not clone:
         return
 
     # start fixing the object */
-    clone = handler_item.Items(parent)
-    return clone
+    clone.name = parent.name
+    clone.short_descr = parent.short_descr
+    clone.description = parent.description
+    clone.item_type = parent.item_type
+    clone.extra_flags = parent.extra_flags
+    clone.wear_flags = parent.wear_flags
+    clone.weight = parent.weight
+    clone.cost = parent.cost
+    clone.level = parent.level
+    clone.condition = parent.condition
+    clone.material = parent.material
+    clone.timer = parent.timer
+    clone.value = list(parent.value)
+    clone.packs = copy.deepcopy(parent.packs)
+
+    # affects */
+    clone.enchanted = parent.enchanted
+    # Stock db.c clone_object 1998-1999: affect_to_obj(clone, paf) for each
+    # of the parent's affects, added to whatever the clone already holds.
+    # Every caller makes the clone with create_object first, so it holds
+    # its index's APPLY_SPELL_AFFECT copies (1956-1958) and nothing else;
+    # stock keeps those, so an object whose index has such an affect is
+    # cloned with two copies. (Task 13 cleared the list first, because the
+    # port then copied every index affect into a new object; it no longer
+    # does.)
+    for paf in parent.affected:
+        clone.affect_add(paf)
+
+    # extended desc */
+    # Stock db.c 2003-2010 puts a copy of each of the parent's own extra
+    # descriptions at the head of the clone's list, so they end up reversed.
+    clone.extra_descr = [
+        world_classes.ExtraDescrData(keyword=ed.keyword, description=ed.description)
+        for ed in reversed(parent.extra_descr)
+    ]
 
 
 # * Create a 'money' obj.
-def create_money(gold, silver):
+def create_money(gold: int, silver: int) -> Items:
+    """Stock handler.c create_money: make the coin pile for the given gold and silver. A zero or negative amount is
+    logged and raised to 1."""
     if gold < 0 or silver < 0 or (gold == 0 and silver == 0):
-        logger.warn("BUG: Create_money: zero or negative money. %d ", min(gold, silver))
+        logger.warning("BUG: Create_money: zero or negative money. %d ", min(gold, silver))
         gold = max(1, gold)
         silver = max(1, silver)
 
@@ -451,18 +524,18 @@ def create_money(gold, silver):
         item.short_descr = item.short_descr % gold
         item.value[1] = gold
         item.cost = gold
-        item.weight = gold // 5
     elif gold == 0:
         item = create_item(instance.item_templates[merc.OBJ_VNUM_SILVER_SOME], 0)
         item.short_descr = item.short_descr % silver
         item.value[0] = silver
         item.cost = silver
-        item.weight = silver // 20
     else:
         item = create_item(instance.item_templates[merc.OBJ_VNUM_COINS], 0)
-        item.short_descr = item.short_descr % (gold, silver)
+        # Stock handler.c create_money 2290: sprintf(buf, short_descr,
+        # silver, gold) on "%d silver coins and %d gold coins".
+        item.short_descr = item.short_descr % (silver, gold)
         item.value[0] = silver
         item.value[1] = gold
         item.cost = 100 * gold + silver
-        item.weight = gold // 5 + silver // 20
+    item.weight = hooks.money_weight(gold, silver)  # stock: gold / 5 + silver / 20, or a lone coin's own
     return item

@@ -1,0 +1,377 @@
+[
+ {
+  "vnum": 23260,
+  "name": "In a foyer filled with a green aura",
+  "description": "This room in the tower foyer has a sickly green light radiating from the\nwalls. A feeling of unholy dread seeps through you, and it is as if there\nwere some kind of divine force watching from nearbye. To the south is a\nlarge green door leading back to the ruins.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23262,
+    "key": 0
+   },
+   "east": {
+    "to": 23261,
+    "key": 0
+   },
+   "south": {
+    "to": 13767,
+    "keyword": "green door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 23261,
+  "name": "In a foyer filled with a green aura",
+  "description": "This room in the tower foyer has a sickly green light radiating from the\nwalls. A feeling of unholy dread seeps through you, and it is as if there\nwere some kind of divine force watching from nearbye.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23263,
+    "key": 0
+   },
+   "west": {
+    "to": 23260,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23262,
+  "name": "In a foyer filled with a green aura",
+  "description": "This room in the tower foyer has a sickly green light radiating from the\nwalls. A feeling of unholy dread seeps through you, and it is as if there\nwere some kind of divine force watching from nearbye.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23263,
+    "key": 0
+   },
+   "south": {
+    "to": 23260,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23263,
+  "name": "In a foyer filled with a green aura",
+  "description": "This room in the tower foyer has a sickly green light radiating from the\nwalls. A feeling of unholy dread seeps through you, and it is as if there\nwere some kind of divine force watching from nearbye.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 23261,
+    "key": 0
+   },
+   "west": {
+    "to": 23262,
+    "key": 0
+   },
+   "up": {
+    "to": 23264,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23264,
+  "name": "In a corridor bathed in a green glow",
+  "description": "There is a strong hazy glow of sickly green light filtering through the air\nand bathing you in warm energy. All around you there is a strong feeling of\na divine prescence watching you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23265,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 23263,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23265,
+  "name": "In a corridor bathed in a green glow",
+  "description": "There is a strong hazy glow of sickly green light filtering through the air\nand bathing you in warm energy. All around you there is a strong feeling of\na divine prescence watching you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23266,
+    "key": 0
+   },
+   "south": {
+    "to": 23264,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 23266,
+  "name": "In a corridor bathed in a green glow",
+  "description": "There is a strong hazy glow of sickly green light filtering through the air\nand bathing you in warm energy. All around you there is a strong feeling of\na divine prescence watching you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23267,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 23265,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23267,
+  "name": "In a corridor bathed in a green glow",
+  "description": "There is a strong hazy glow of sickly green light filtering through the air\nand bathing you in warm energy. All around you there is a strong feeling of\na divine prescence watching you.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23268,
+    "key": 0
+   },
+   "south": {
+    "to": 23266,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 23268,
+  "name": "In a corridor bathed in a green glow",
+  "description": "There is a strong hazy glow of sickly green light filtering through the air\nand bathing you in warm energy. All around you there is a strong feeling of\na divine prescence watching you.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23269,
+    "key": 0
+   },
+   "west": {
+    "to": 23267,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23269,
+  "name": "In a corridor bathed in a green glow",
+  "description": "There is a strong hazy glow of sickly green light filtering through the air\nand bathing you in warm energy. All around you there is a strong feeling of\na divine prescence watching you.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 23268,
+    "key": 0
+   },
+   "up": {
+    "to": 23271,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23271,
+  "name": "In a room with a green fountain",
+  "description": "This room is humming with the sound of magical energy of some divine nature.\nIn the centre is a fountain which is glowing with a sickly green aura. In\nall directions around you there are strong steel doors, and a stairwell leads\ndown.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23273,
+    "keyword": "door",
+    "key": 23268,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "east": {
+    "to": 23272,
+    "keyword": "door",
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "south": {
+    "to": 23275,
+    "keyword": "door",
+    "key": 23270,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "west": {
+    "to": 23274,
+    "keyword": "door",
+    "key": 23269,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "down": {
+    "to": 23269,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23272,
+  "name": "In a sparse room",
+  "description": "The room is empty except for the insistent glow of sickly green that hangs\nthroughout the tower air. The only exit is a door in the west wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 23271,
+    "keyword": "door",
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 23273,
+  "name": "In a meditation room",
+  "description": "This room has the trappings of a cleric's retreat. Except the symbols hanging\non the walls are dusty with neglect and the cross that hangs over the door\nis inverted and covered in blood. The only exit is back south through the\ndoorway.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 23271,
+    "keyword": "door",
+    "key": 23268,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 23274,
+  "name": "In a room of healing",
+  "description": "This room has been set up for the recuperation of patients who may have been\nhurt during fights or on hunting trips. Except that right now it appears the\nbeds are soaked in blood and there are no patients, just long dead skeletons\nof elves who were brought here for aid. The only exit is east through the\ndoorway.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 23271,
+    "keyword": "door",
+    "key": 23269,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 23275,
+  "name": "In the holy place",
+  "description": "This shrine is bathed in a glaring sickly green light that warms you with it's\nunholy energy. The holy symbols and tablets scattered about the room are dust\ncovered and bloody, signs that the times of peace are long gone in this place.\nThere is a door leading north, and a stairway heading up.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23271,
+    "keyword": "door",
+    "key": 23270,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "up": {
+    "to": 23276,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23276,
+  "name": "Ascending into an unholy green light",
+  "description": "You have stepped into a glaring green light that sends flowing warmth through\nyour body. Despite this warm feeling it has sends a sickly shudder through\nyou as it penetrates your very bones. Below you is a stairwell leading down\ninto a room, and there are doors in the north and south walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23278,
+    "keyword": "door",
+    "key": 23271,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "south": {
+    "to": 23277,
+    "keyword": "door",
+    "key": 23271,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "down": {
+    "to": 23275,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23277,
+  "name": "In an unholy green light",
+  "description": "You stand in the flowing green light that permeates this tower. From here you\ncan see the glaring green light is filtering in from above you. There is a\ndoor to the north that helps to stem the flood of light into the lower\nlevel.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23276,
+    "keyword": "door",
+    "key": 23271,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "up": {
+    "to": 23279,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23278,
+  "name": "In an unholy green light",
+  "description": "You stand in the flowing green light that permeates this tower. From here you\ncan see the glaring green light is filtering in from above you. There is a\ndoor to the south that helps to stem the flood of light into the lower\nlevel.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 23276,
+    "keyword": "door",
+    "key": 23271,
+    "flags": ["isdoor", "pickproof"]
+   },
+   "up": {
+    "to": 23279,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23279,
+  "name": "In a burning green light of unholy fire",
+  "description": "You have stepped into a light of sickly green that is so intense it burns the\nskin and sears your eyes. All around you there is the ringing sound of deep\nchanting in some arcane tongue, but you are able to hear that the tone is\none of dark evil. Below you is a way down through the light, and to the south\nis the source of the unholy energy that surges around you.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 23281,
+    "key": 0
+   },
+   "down": {
+    "to": 23278,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23280,
+  "name": "In a burning green light of unholy fire",
+  "description": "You have stepped into a light of sickly green that is so intense it burns the\nskin and sears your eyes. All around you there is the ringing sound of deep\nchanting in some arcane tongue, but you are able to hear that the tone is\none of dark evil. Below you is a way down through the light, and to the north\nis the source of the unholy energy that surges around you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23281,
+    "key": 0
+   },
+   "down": {
+    "to": 23277,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 23281,
+  "name": "Within the unholy fire",
+  "description": "The room here is burning in unholy green fire. The light from it blasts out\nof the room north and south into the rest of the tower, but it is here that\nthe green light is of burning intensity. You can practically feel the heat\nof the flames searing your soul, and a divine prescence can be felt watching\nand enjoying the light as it gathers power.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 23279,
+    "key": 0
+   },
+   "south": {
+    "to": 23280,
+    "key": 0
+   }
+  }
+ }
+]

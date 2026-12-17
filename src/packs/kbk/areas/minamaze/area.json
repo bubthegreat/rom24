@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Minotaur Maze",
+ "credits": "{25 50} Kyrissa The Minotaur Maze",
+ "file_name": "minamaze.are",
+ "index": 72,
+ "min_vnum": 17900,
+ "max_vnum": 17999
+}

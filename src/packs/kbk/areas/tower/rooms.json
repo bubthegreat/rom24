@@ -1,0 +1,2453 @@
+[
+ {
+  "vnum": 11400,
+  "name": "The Gate Before the Tower",
+  "description": "The clouds are heavy and dark around this huge, crudely designed rock tower.\nShrill cries can be heard far above coming from an unknown source. Before you\nis a huge silver gate, behind which lies the Dragon Tower. To the west is a \ndark grove.\n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 11401,
+    "keyword": "silver gate",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 1304,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11401,
+  "name": "The Foyer of the Tower",
+  "description": "Dark candles rest in holders on the walls. The foyer of the tower is a decent\nsized hall as your footsteps echo loudly throughout it. Grand tapestries hang\nfrom the walls adorned with fine fabrics from around the world. There are \nthree doors to the north, east and west. To the south is the gate to the \ntower.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11402,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 11412,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 11400,
+    "keyword": "gate",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 11413,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11402,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the south is a doorway and to the north the hall continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11403,
+    "key": 0
+   },
+   "south": {
+    "to": 11401,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11403,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north and south the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11404,
+    "key": 0
+   },
+   "south": {
+    "to": 11402,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11404,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the south the hallway continues and to the north the hallway ends\nat two doors.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11405,
+    "key": 0
+   },
+   "south": {
+    "to": 11403,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11405,
+  "name": "Hall's end",
+  "description": "The air in this room is well insolated. Warm and dry. The walls themselves \nseem to have been created magically. The doors to your east and west are \nboth made of the strong wood of Arkham while to the south a hall continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11406,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 11404,
+    "key": 0
+   },
+   "west": {
+    "to": 11424,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 11406,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west is a door and to the east the hall turns.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11407,
+    "key": 0
+   },
+   "west": {
+    "to": 11405,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11407,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and \nstones. The hallways from the west and south meet here in a junction that\nlets you go in either direction.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 11408,
+    "key": 0
+   },
+   "west": {
+    "to": 11406,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11408,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north you notice the hall forms a turn and to the south there \nis a split in the hallway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11407,
+    "key": 0
+   },
+   "south": {
+    "to": 11409,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11409,
+  "name": "At a junction",
+  "description": "The hallway here connects with another hallway making a three-way junction.\nThe walls are cold to the touch and made of some strange, glass-like material\nthat sends a chill down your spine. To the east a hallway breaks away from \nthe north-south hallway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11408,
+    "key": 0
+   },
+   "east": {
+    "to": 11425,
+    "key": 0
+   },
+   "south": {
+    "to": 11410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11410,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north there is a junction and to the south is a turn.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11409,
+    "key": 0
+   },
+   "south": {
+    "to": 11411,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11411,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the west and north meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11410,
+    "key": 0
+   },
+   "west": {
+    "to": 11412,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11412,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east is a junction and to the west is a door.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11411,
+    "key": 0
+   },
+   "west": {
+    "to": 11401,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11413,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west is a junction and to the east is a door. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11401,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 11414,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11414,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the east and north meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11415,
+    "key": 0
+   },
+   "east": {
+    "to": 11413,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11415,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the south is a junction and to the north the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11416,
+    "key": 0
+   },
+   "south": {
+    "to": 11414,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11416,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. The hallway continues to the north and south.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11417,
+    "key": 0
+   },
+   "south": {
+    "to": 11415,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11417,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north is a junction and to the south the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11418,
+    "key": 0
+   },
+   "south": {
+    "to": 11416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11418,
+  "name": "At a junction",
+  "description": "The hallway here connects with another hallway making a three-way junction.\nThe walls are cold to the touch and made of some strange, glass-like material\nthat sends a chill down your spine. To the south a hallway breaks away from\nthe east-west hallway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11424,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 11417,
+    "key": 0
+   },
+   "west": {
+    "to": 11419,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11419,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east is a junction and to the west the hall ends.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11418,
+    "key": 0
+   },
+   "west": {
+    "to": 11420,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11420,
+  "name": "the dead end",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. Abruptly, the hallway comes to an end here, though there is faint\nscuffing on the floor.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11419,
+    "key": 0
+   },
+   "down": {
+    "to": 11421,
+    "keyword": "floor",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11421,
+  "name": "a small tunnel",
+  "description": "Dust covers the floor and fills the air in this small and cramped tunnel.\nLooking up you see that a light shines through from above.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "west": {
+    "to": 11422,
+    "key": 0
+   },
+   "up": {
+    "to": 11420,
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11422,
+  "name": "a small tunnel",
+  "description": "Dust covers the floor and fills the air in this small and cramped tunnel. \nThe dropping of water can be heard off in the distance which begins to \nslowly tear away at your mind. The silence... The water... \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11421,
+    "key": 0
+   },
+   "west": {
+    "to": 11423,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11423,
+  "name": "a small tunnel's end",
+  "description": "The dust in this end of the tunnel is a little less frequent than it is \noff to the east. The dropping of water is much louder here and your mind \nraces with ways to escape this madness. To the east the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11422,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11424,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. The hallway continues to the north and west while to the east is a \ndoor.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11474,
+    "key": 0
+   },
+   "east": {
+    "to": 11405,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 11418,
+    "keyword": "door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 11425,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west is a junction in the hallway while to the east the hallway\ncontinues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11426,
+    "key": 0
+   },
+   "west": {
+    "to": 11409,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11426,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west and east the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11427,
+    "key": 0
+   },
+   "west": {
+    "to": 11425,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11427,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west and east the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11428,
+    "key": 0
+   },
+   "west": {
+    "to": 11426,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11428,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west the hallway continues and to the east there is a junction\nin the hallway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11429,
+    "key": 0
+   },
+   "west": {
+    "to": 11427,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11429,
+  "name": "At a junction",
+  "description": "Two hallways connect here, making a three-way junction. The walls are made of\na strange, glass-like material that is cold to the touch and sends a chill \ndown your spine. To the west a hallway breaks away to the north while to the\nsouth there is a tunnel.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11440,
+    "key": 0
+   },
+   "south": {
+    "to": 11430,
+    "key": 0
+   },
+   "west": {
+    "to": 11428,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11430,
+  "name": "an ice-covered tunnel",
+  "description": "The walls in this tunnel are strangely covered in ice. Fog covers the floor\nmaking it difficult to see where your feet are. Loud cries and shreaks can \nbe heard from a general southern direction. To the north there is a junction \nin the tunnel.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11429,
+    "key": 0
+   },
+   "south": {
+    "to": 11431,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11431,
+  "name": "an ice-covered tunnel",
+  "description": "The walls in this tunnel are strangely covered in ice. Fog covers the floor\nmaking it difficult to see where your feet are. Loud cries and shreaks can \nbe heard from a general southern direction. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11430,
+    "key": 0
+   },
+   "south": {
+    "to": 11432,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11432,
+  "name": "an ice-covered tunnel",
+  "description": "The walls in this tunnel are strangely covered in ice. Fog covers the floor\nmaking it difficult to see where your feet are. Loud cries and shreaks can \nbe heard from a general southern direction. The tunnel makes a turn here to\nthe east where it meets with a stairway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11431,
+    "key": 0
+   },
+   "east": {
+    "to": 11433,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11433,
+  "name": "an ice-covered Stairway",
+  "description": "The tunnel here comes to an end as it connects to a stairway leading into the\ndepths of the Tower. An ice-covered railing leading down helps with the \nstairs so you do not slip, although since it is covered with ice as well, you\nwonder how much aid it would give. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "west": {
+    "to": 11432,
+    "key": 0
+   },
+   "down": {
+    "to": 11434,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11434,
+  "name": "an ice-covered Stairway",
+  "description": "Ice covers everything around you and the chilly air bites at your skin. It\nseems the further down you go, the colder it gets. An ice-covered railing \nfollows the steps up and down with you, but you wonder how much aid it would \nprovide since it is frozen, as well.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "up": {
+    "to": 11433,
+    "key": 0
+   },
+   "down": {
+    "to": 11435,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11435,
+  "name": "an ice-covered Stairway",
+  "description": "The tunnel here comes to an end as it connects to a stairway leading up into \nthe Tower. An ice-covered railing leading up helps with the stairs so you do \nnot slip, although since it is covered with ice as well, you wonder how much \naid it would give. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11436,
+    "key": 0
+   },
+   "up": {
+    "to": 11434,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11436,
+  "name": "an ice-covered tunnel",
+  "description": "The walls in this tunnel are strangely covered in ice. Fog covers the floor\nmaking it difficult to see where your feet are. Loud cries and shreaks can \nbe heard to the east of here, while to the west you see a stairway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11437,
+    "key": 0
+   },
+   "west": {
+    "to": 11435,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11437,
+  "name": "an ice-covered tunnel",
+  "description": "The walls in this tunnel are strangely covered in ice. Fog covers the floor\nmaking it difficult to see where your feet are. Loud cries and shreaks can \nbe heard to the east of here.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11438,
+    "key": 0
+   },
+   "west": {
+    "to": 11436,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11438,
+  "name": "an ice-covered tunnel",
+  "description": "The walls in this tunnel are strangely covered in ice. Fog covers the floor\nmaking it difficult to see where your feet are. Loud cries and shreaks can \nbe heard directly east of here. It looks as though the tunnel opens up into\na cave, the lair of some beast.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11439,
+    "key": 0
+   },
+   "west": {
+    "to": 11437,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11439,
+  "name": "The Ice-Covered Cave",
+  "description": "Ice covers everything in this room. The high ceiling reaches almost into the\nheavens as you stare in awe at the intricate murals and sculptures chiseled\ninto the ice. The cold air in this room makes it perfect home to the large\nand ancient white dragon. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "consecrated"],
+  "exits": {
+   "west": {
+    "to": 11438,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11440,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the south there is a junction in the hallway, while to the north\nthe hallway makes a turn.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11441,
+    "key": 0
+   },
+   "south": {
+    "to": 11429,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11441,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the east and south meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11442,
+    "key": 0
+   },
+   "south": {
+    "to": 11440,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11442,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway continues while to the west it makes a turn.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11443,
+    "key": 0
+   },
+   "west": {
+    "to": 11441,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11443,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11444,
+    "key": 0
+   },
+   "west": {
+    "to": 11442,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11444,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway makes a turn and to the west the hallway\ncontinues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11445,
+    "key": 0
+   },
+   "west": {
+    "to": 11443,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11445,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the west and south meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 11446,
+    "key": 0
+   },
+   "west": {
+    "to": 11444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11446,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north the hallway turns west, while to the south it continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11445,
+    "key": 0
+   },
+   "south": {
+    "to": 11447,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11447,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north hallway continues, while to the south it turns west.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11446,
+    "key": 0
+   },
+   "south": {
+    "to": 11448,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11448,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the west and north meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11447,
+    "key": 0
+   },
+   "west": {
+    "to": 11449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11449,
+  "name": "A stairway",
+  "description": "A cold drip can be heard off in a corner somewhere as you notice how \ndark and lonely this small corner of the Tower is. Some type of diamond\nmaterial has been carved and placed in a way that you can climb up them\nlike stairs. To the east is a hallway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11448,
+    "key": 0
+   },
+   "up": {
+    "to": 11450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11450,
+  "name": "Top of a stairway",
+  "description": "Strange shimmering scales cover the walls at the top of this stairway. A\nrailing resembling the tail of some huge dragon beast follows the stairs\ndown below. To the west the hallway follows to a turn.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "west": {
+    "to": 11451,
+    "key": 0
+   },
+   "down": {
+    "to": 11449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11451,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east there is a stairway and to the west is a turn in the \nhallway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11450,
+    "key": 0
+   },
+   "west": {
+    "to": 11452,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11452,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the east and north meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11453,
+    "key": 0
+   },
+   "east": {
+    "to": 11451,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11453,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north there is a junction in the hallway and to the south it\nturns.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11454,
+    "key": 0
+   },
+   "south": {
+    "to": 11452,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11454,
+  "name": "At a junction",
+  "description": "Two hallways connect here, making a three-way junction. The walls are made of\na strange, glass-like material that is cold to the touch and sends a chill \ndown your spine. To the south a hallway breaks away to the east and west \nhallways.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11461,
+    "key": 0
+   },
+   "south": {
+    "to": 11453,
+    "key": 0
+   },
+   "west": {
+    "to": 11455,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11455,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway meets a junction and to the west it continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11454,
+    "key": 0
+   },
+   "west": {
+    "to": 11456,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11456,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway continues while to the west is a stairway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11455,
+    "key": 0
+   },
+   "west": {
+    "to": 11457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11457,
+  "name": "the bottom of a stairway",
+  "description": "This stairway is very hot and humid in a way that is very uncomfortable. \nThe steps themselves look as though they were melted from the rock instead\nof having been carved. A hallway is to the east and you can go up the steps.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11456,
+    "key": 0
+   },
+   "up": {
+    "to": 11458,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11458,
+  "name": "A hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very warm to the\ntouch. A stairway has been cut from the floor and leads down into darkness,\nwhile to the east the warm temperature seems to rise.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11459,
+    "key": 0
+   },
+   "down": {
+    "to": 11457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11459,
+  "name": "A hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very hot to the\ntouch. Fierce and shrill cries can be heard coming from a dark cave to the \nnorth, as does a thick stream of smoke, while to the west the hallway comes\nto an end.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11460,
+    "key": 0
+   },
+   "west": {
+    "to": 11458,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11460,
+  "name": "The Flaming Cave",
+  "description": "This large room before you is much, much hotter than the previous few rooms \nyou've had to endure. Flames spill forth from holes in the ground and you\nnotice in the corner of the cave a large pile of scorched bones.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 11459,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bones scorched",
+    "description": "Human, elven, dwarven... Even bones of giants rest in this large pile. One\nthing you can't help to think is the horror that they must have had to put\nput up with before they finally became the dragon's lunch.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 11461,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11462,
+    "key": 0
+   },
+   "west": {
+    "to": 11454,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11462,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11463,
+    "key": 0
+   },
+   "west": {
+    "to": 11461,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11463,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11464,
+    "key": 0
+   },
+   "west": {
+    "to": 11462,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11464,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway makes a turn while to the east it continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11465,
+    "key": 0
+   },
+   "west": {
+    "to": 11463,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11465,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the west and south meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 11466,
+    "key": 0
+   },
+   "west": {
+    "to": 11464,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11466,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north the hallway makes a turn while to the south it continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11465,
+    "key": 0
+   },
+   "south": {
+    "to": 11467,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11467,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north and south the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11466,
+    "key": 0
+   },
+   "south": {
+    "to": 11468,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11468,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north and south the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11467,
+    "key": 0
+   },
+   "south": {
+    "to": 11469,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11469,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the south you notice the hallway has stopped, but continues to the\nnorth. The floor here has some strange scratches on it.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11468,
+    "key": 0
+   },
+   "down": {
+    "to": 11470,
+    "keyword": "floor",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11470,
+  "name": "a Long, Dark Ladder",
+  "description": "This ladder looks as black as midnight, and twice as mysterious. It almost\nseems to shift into and out of reality, melting into the shadows at times\nmaking it increasingly difficult to climb. You notice it continues down into\nthe darkness and up towards an exit.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "up": {
+    "to": 11469,
+    "keyword": "floor",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "down": {
+    "to": 11471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11471,
+  "name": "a Long, Dark Ladder",
+  "description": "This ladder looks as black as midnight, and twice as mysterious. It almost\nseems to shift into and out of reality, melting into the shadows at times\nmaking it increasingly difficult to climb. You notice it continues down into\nthe darkness and up towards an exit.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "up": {
+    "to": 11470,
+    "key": 0
+   },
+   "down": {
+    "to": 11472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11472,
+  "name": "a dark tunnel",
+  "description": "The lack of torches or lanterns in this small tunnel merely impairs your\nvision, as your eyes soon adjust to the darkness. On the far wall there is a\nladder made of a strange material that leads up towards the rest of the \ntower. To the south you hear strange noises coming from a dark cave.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "consecrated"],
+  "exits": {
+   "south": {
+    "to": 11473,
+    "key": 0
+   },
+   "up": {
+    "to": 11471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11473,
+  "name": "The Dark Cave",
+  "description": "As with the tunnel leading into this cave, the darkness here is quite\noverwhelming. Seemingly the home of every shadow and shape available, the\ndarkness toys with your mind. You seem to float in and out of consciousness\nand lose sense of what is real and what isn't. It is very obvious that this\ncave is one of magical construct, and the creator must have been quite a\nmage.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11474,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11475,
+    "key": 0
+   },
+   "south": {
+    "to": 11424,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11475,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11474,
+    "key": 0
+   },
+   "west": {
+    "to": 11476,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11476,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11477,
+    "key": 0
+   },
+   "east": {
+    "to": 11475,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11477,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11478,
+    "key": 0
+   },
+   "south": {
+    "to": 11476,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11478,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11483,
+    "key": 0
+   },
+   "south": {
+    "to": 11477,
+    "key": 0
+   },
+   "west": {
+    "to": 11479,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11479,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north, west, and south are iron-bound doors, all with strange, \ndraconian symbols on them.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11480,
+    "keyword": "iron-bound door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 11478,
+    "key": 0
+   },
+   "south": {
+    "to": 11482,
+    "keyword": "iron-bound door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 11481,
+    "keyword": "iron-bound door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11480,
+  "name": "the Royal Quarters",
+  "description": "Ancient draconian paintings, framed in sculpted dwarven iron adorn the walls\nof this grand bedroom. A very large bed glowing of wealth and power sits in \nthe middle of the room, it's canopy long and glamorous. Jewels and rare gems\nrest atop a bedstand that is in the far corner of this room. A large, dark-\nelven rug, woven of the finest silk covers most of the floor. To the south\nis an iron-bound door.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11479,
+    "keyword": "iron-bound door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 11481,
+  "name": "The Guest Room",
+  "description": "This is the standard draconian guest room. One bed, one dresser, a decent\nsized mirror covers the east wall. Various semi-valuable paintings hang\nhere and there on the walls. The only strange thing is that this certain \nguest seems to be quite a mage, having spent hours of deep meditation and\nconcentration, he has opened a portal in the west wall. You wonder if it is\na temporary portal for while the mage stays here, or if he has taken up \nresidence in the Tower and will be here indefinately.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11479,
+    "keyword": "iron-bound door",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 3001,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11482,
+  "name": "The Guest Room",
+  "description": "This is the standard draconian guest room. One bed, one dresser, a decent\nsized mirror covers the east wall. Various semi-valuable paintings hang\nhere and there on the walls. The only strange thing is that this certain \nguest seems to be a dark and deadly assassin. Knives and daggers rest in\npools of dried blood and poison. You wonder if it was a good idea to come \nhere when you glance around the various instruments he uses in killing.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11479,
+    "keyword": "iron-bound door",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 11483,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11484,
+    "key": 0
+   },
+   "west": {
+    "to": 11478,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11484,
+  "name": "At a junction",
+  "description": "Two hallways connect here, making a three-way junction. The walls are made of\na strange, glass-like material that is cold to the touch and sends a chill \ndown your spine. To the north a hallway breaks away to the east and west \nhallways.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11494,
+    "key": 0
+   },
+   "east": {
+    "to": 11485,
+    "key": 0
+   },
+   "west": {
+    "to": 11483,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11485,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues while to the south is an\niron-bound door.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11487,
+    "key": 0
+   },
+   "south": {
+    "to": 11486,
+    "keyword": "iron-bound door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 11484,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11486,
+  "name": "The Guest Room",
+  "description": "This is the standard draconian guest room. One bed, one dresser, a decent\nsized mirror covers the east wall. Various semi-valuable paintings hang\nhere and there on the walls. The only strange thing is that this certain \nguest isn't what you'd expect to find in a place like this; a Ranger of the\nforests. Books of peace and the forests clutter the floor, as do many various\nplants from all around Thera. You wonder why such a man would be visiting \nthis tower.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 11485,
+    "keyword": "iron-bound door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11487,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east it looks like the hallway ends and to the west it \ncontinues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11488,
+    "key": 0
+   },
+   "west": {
+    "to": 11485,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11488,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. A heavy, black iron trapdoor sits tightly against the stone floor.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 11487,
+    "key": 0
+   },
+   "down": {
+    "to": 11489,
+    "keyword": "iron trapdoor",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11489,
+  "name": "the dark corridor",
+  "description": "Around the corner to the east comes a loud growl, almost shaking pieces of \nthe acid pitted walls to the floor. The smell of a nauseating sulfuric gas \nhangs heavy in the air. The floor, like the cold, dark walls around you is \npitted in many places as well. Above, you see a heavy, black iron trapdoor \nleading up into the rest of the Tower.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11490,
+    "key": 0
+   },
+   "up": {
+    "to": 11488,
+    "keyword": "iron trapdoor",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11490,
+  "name": "the dark corridor",
+  "description": "In a southern direction comes a loud growl, almost shaking pieces of the acid\npitted walls to the floor. The smell of a nauseating sulfuric gas hangs heavy\nin the air. The floor, like the cold, dark walls around you is pitted in many\nplaces as well. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11491,
+    "key": 0
+   },
+   "west": {
+    "to": 11489,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11491,
+  "name": "the dark corridor",
+  "description": "In a southern direction comes a loud growl, almost shaking pieces of the acid\npitted walls to the floor. The smell of a nauseating sulfuric gas hangs heavy\nin the air. The floor, like the cold, dark walls around you is pitted in many\nplaces as well.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11490,
+    "key": 0
+   },
+   "south": {
+    "to": 11492,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11492,
+  "name": "the dark corridor",
+  "description": "In a western direction comes a loud growl, almost shaking pieces of the acid\npitted walls to the floor. The smell of a nauseating sulfuric gas hangs heavy\nin the air. The floor, like the cold, dark walls around you is pitted in many\nplaces as well. The corridor opens up to the west of here, leading into a \nlarge cave of some sort.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11491,
+    "key": 0
+   },
+   "west": {
+    "to": 11493,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11493,
+  "name": "The Acid Pools",
+  "description": "The power of the fumes from the pools is so thick and nauseating that you \nalmost turn back. Acid pours from holes in the walls and fills the pools,\nwhich in turn flow into a small stream of acid that follows around the floor.\nThe walls of this large cave seem to have been protected somehow, because \nthey seem almost pristine in their dark nature.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11492,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11494,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north you notice a large and glamorous stairway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11495,
+    "key": 0
+   },
+   "south": {
+    "to": 11484,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11495,
+  "name": "the Large Stairway",
+  "description": "Marvelous jewels, gems and dragonscales adorn the bannister of an ivory carved\nrailing that follows the steps up to the next floor. The smell of a fine \nsmelling dinner wafts in from above, making your mouth tingle with a need to\ntaste.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11494,
+    "key": 0
+   },
+   "up": {
+    "to": 11496,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11496,
+  "name": "the Large Stairway",
+  "description": "Marvelous jewels, gems and dragonscales adorn the bannister of an ivory carved\nrailing that follows the steps down to the next floor. The smell of a fine \nsmelling dinner wafts in from around you, making your mouth tingle with a \nneed to taste. You also notice a long table, extended full length through \nthis large hall leading north a bit and extended west.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11505,
+    "key": 0
+   },
+   "west": {
+    "to": 11497,
+    "key": 0
+   },
+   "down": {
+    "to": 11495,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11497,
+  "name": "Around the Dining Table",
+  "description": "As you progress around this very large table, you notice many fine wines and\nfoods, some of which you sample, that originate from around the world. The\nDraconian King probably hopes this display of wealth will impress any of the\nvisiting guests. You notice all the chairs at this table have been removed,\ngiving you the impression that it is more like a buffet table, rather than a\nfancy dining room. To the northwest you notice the King's throne.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11496,
+    "key": 0
+   },
+   "west": {
+    "to": 11498,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11498,
+  "name": "Around the Dining Table",
+  "description": "As you progress around this very large table, you notice many fine wines and\nfoods, some of which you sample, that originate from around the world. The\nDraconian King probably hopes this display of wealth will impress any of the\nvisiting guests. You notice all the chairs at this table have been removed,\ngiving you the impressing that it is more like a buffet table, rather than a\nfancy dining room. To the north you notice the King's throne.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11497,
+    "key": 0
+   },
+   "west": {
+    "to": 11499,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11499,
+  "name": "Around the Dining Table",
+  "description": "As you progress around this very large table, you notice many fine wines and\nfoods, some of which you sample, that originate from around the world. The\nDraconian King probably hopes this display of wealth will impress any of the\nvisiting guests. You notice all the chairs at this table have been removed,\ngiving you the impressing that it is more like a buffet table, rather than a\nfancy dining room. To the northeast you see the King's throne.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11498,
+    "key": 0
+   },
+   "west": {
+    "to": 11500,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11500,
+  "name": "Around the Dining Table",
+  "description": "As you progress around this very large table, you notice many fine wines and\nfoods, some of which you sample, that originate from around the world. The\nDraconian King probably hopes this display of wealth will impress any of the\nvisiting guests. You notice all the chairs at this table have been removed,\ngiving you the impressing that it is more like a buffet table, rather than a\nfancy dining room. To the northeast you notice the King's throne.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11501,
+    "key": 0
+   },
+   "east": {
+    "to": 11499,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11501,
+  "name": "Around the Dining Table",
+  "description": "As you progress around this very large table, you notice many fine wines and\nfoods, some of which you sample, that originate from around the world. The\nDraconian King probably hopes this display of wealth will impress any of the\nvisiting guests. You notice all the chairs at this table have been removed,\ngiving you the impressing that it is more like a buffet table, rather than a\nfancy dining room. To the east you notice the King's throne.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11502,
+    "key": 0
+   },
+   "south": {
+    "to": 11500,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11502,
+  "name": "Around the Dining Table",
+  "description": "As you progress around this very large table, you notice many fine wines and\nfoods, some of which you sample, that originate from around the world. The\nDraconian King probably hopes this display of wealth will impress any of the\nvisiting guests. You notice all the chairs at this table have been removed,\ngiving you the impressing that it is more like a buffet table, rather than a\nfancy dining room. To the east you notice the King's throne.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11503,
+    "key": 0
+   },
+   "west": {
+    "to": 11501,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11503,
+  "name": "The Throne",
+  "description": "Great scales of ancient dragons adorned with jewels of the finest quality \nform the enormous throne before you. Cushioned with pillows so that the king\nis more comfortable, it radiates high quality. From this particular part of \nthe room, you can see why the king's negotiating skills are to be reckoned \nwith. The throne is raised a bit higher than the rest of the chairs, giving \nthe king a strategic look of great importance.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11506,
+    "key": 0
+   },
+   "east": {
+    "to": 11504,
+    "key": 0
+   },
+   "west": {
+    "to": 11502,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11504,
+  "name": "Around the Dining Table",
+  "description": "As you progress around this very large table, you notice many fine wines and\nfoods, some of which you sample, that originate from around the world. The\nDraconian King probably hopes this display of wealth will impress any of the\nvisiting guests. You notice all the chairs at this table have been removed,\ngiving you the impressing that it is more like a buffet table, rather than a\nfancy dining room. To the west you notice the King's throne.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11505,
+    "key": 0
+   },
+   "west": {
+    "to": 11503,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11505,
+  "name": "Around the Dining Table",
+  "description": "As you progress around this very large table, you notice many fine wines and\nfoods, some of which you sample, that originate from around the world. The\nDraconian King probably hopes this display of wealth will impress any of the\nvisiting guests. You notice all the chairs at this table have been removed,\ngiving you the impression that it is more like a buffet table, rather than a\nfancy dining room. To the west you notice the King's throne.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11496,
+    "key": 0
+   },
+   "west": {
+    "to": 11504,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11506,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the south you see what looks to be the back of a throne. To the\nnorth you notice a large stairway.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11507,
+    "key": 0
+   },
+   "south": {
+    "to": 11503,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11507,
+  "name": "the Large Stairway",
+  "description": "Just as the strange glass-like material are of the walls, so is it of the\nstairs that lead up, towards the very heights of the tower. A loud screech\npierces the air and sends a shiver down your spine. Following the long climb\nup, you notice a dragonscale railing disappearing above you with the stairs.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11506,
+    "key": 0
+   },
+   "up": {
+    "to": 11508,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11508,
+  "name": "the Stairs",
+  "description": "Just as the strange glass-like material are of the walls, so is it of the\nstairs that lead up, towards the very heights of the tower. A loud screech\npierces the air and sends a shiver down your spine. Following the long climb\nup, you notice a dragonscale railing disappearing above you with the stairs.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "up": {
+    "to": 11509,
+    "key": 0
+   },
+   "down": {
+    "to": 11507,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11509,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. A dragonscale railing comes up out of a hole in the floor formed by\nthe stairs that have been cut there. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11514,
+    "key": 0
+   },
+   "west": {
+    "to": 11510,
+    "key": 0
+   },
+   "down": {
+    "to": 11508,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11510,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11509,
+    "key": 0
+   },
+   "west": {
+    "to": 11511,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11511,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway continues while to the west the hallway seems\nto cloud with a strange gas.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11510,
+    "key": 0
+   },
+   "west": {
+    "to": 11512,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11512,
+  "name": "The cloudy hallway",
+  "description": "The hallway becomes increasingly difficult to breathe in as a thick, noxious\ngas floats in from the cave to the west. Your eyes burn as you stand here, \ncontemplating what to do next. The walls here glow with a strange, dark, \nethereal brilliance. To the east the clouds of gas clear up and to the west\nis a large cave.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11511,
+    "key": 0
+   },
+   "west": {
+    "to": 11513,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11513,
+  "name": "the Smoke-filled Cave",
+  "description": "Clouds of poisonous gas fill this enormous cave. Breathing in this cave is\nvery difficult, as your mind is plagued with pain and headaches. The cave \nitself was carved out of the same stone as the tower and the gas here seems\nto keep any scratches or disruptions in the wall from being permanent. To the\neast the clouds of smoke are a little less dense.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 11512,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11514,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11515,
+    "key": 0
+   },
+   "west": {
+    "to": 11509,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11515,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues while in the far corner you\nnotice a ladder which leads up.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11522,
+    "key": 0
+   },
+   "west": {
+    "to": 11514,
+    "key": 0
+   },
+   "up": {
+    "to": 11516,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11516,
+  "name": "the base of the High Tower",
+  "description": "Immediately you sense you are in a hall of great importance. Glowing rocks \nframe grand paintings of large dragons hang on the north and south walls, \nwhile to the west you see the base of this enormous tower extends. The room \nshakes a bit as you hear loud stomping and crashing coming from far above.\nYou notice there is a ladder leading down.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "west": {
+    "to": 11517,
+    "key": 0
+   },
+   "down": {
+    "to": 11515,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11517,
+  "name": "the base of the High Tower",
+  "description": "Immediately you sense you are in a hall of great importance. Glowing rocks \nframe grand paintings of large dragons hang on the north and south walls, \nwhile to the east you see the base of this enormous tower extends. The room \nshakes a bit as you hear loud stomping and crashing coming from far above.\nYou notice there is a ladder leading up.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "consecrated"],
+  "exits": {
+   "east": {
+    "to": 11516,
+    "key": 0
+   },
+   "up": {
+    "to": 11518,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11518,
+  "name": "the bone-filled hallway",
+  "description": "Bones, picked clean of the flesh, blood, and any other things that used to \ncover them. Stacked high and haphazardly, many fall and land near your feet.\nThe smell of the flesh and dried blood, unfortunately, was not removed. The\nsmell is repulsing and gives you a deep sense of doom to come. Whatever beast\ncould have made these... things it's dinner, is quite dangerous indeed. You\nalso notice a ladder leading down.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11519,
+    "key": 0
+   },
+   "down": {
+    "to": 11517,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11519,
+  "name": "the bone-filled hallway",
+  "description": "Bones, picked clean of the flesh, blood, and any other things that used to \ncover them. Stacked high and haphazardly, many fall and land near your feet.\nThe smell of the flesh and dried blood, unfortunately, was not removed. The\nsmell is repulsing and gives you a deep sense of doom to come. Whatever beast\ncould have made these... things it's dinner, is quite dangerous indeed. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11520,
+    "key": 0
+   },
+   "south": {
+    "to": 11518,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11520,
+  "name": "the bone-filled Chamber",
+  "description": "This chamber, like the hallway to the south has many bones, picked clean of \nthe flesh, blood, and any other things that used to cover them. Stacked high \nand haphazardly, many fall and land near your feet. The smell of the flesh and \ndried blood, unfortunately, was not removed. The smell is repulsing and gives \nyou a deep sense of doom to come. Whatever beast could have made these... \nthings it's dinner, is quite dangerous indeed. To the north there is a large,\nstrange looking gate.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11521,
+    "keyword": "strange gate",
+    "key": 11409,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "south": {
+    "to": 11519,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11521,
+  "name": "the Lair of Tiamat",
+  "description": "Dark storm clouds can be seen about here since the roof of this grand lair \nhas been removed. The lair of Tiamat is truely extraordinary. From this \nheight you can see all of the Shadow Grove below you, making you dizzy from \nit's strange randomness. Lightning crackles and strikes the side of the tower\nshaking it and knocking a few bones loose of a pile in the corner. The lair\nitself seems to have been flown up here, rather than built or carved from \nstone, since it's make up is truely magical in nature. The walls themselves\nvibrate with strange energy around you, filling your soul with a strange\nfeeling.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon"],
+  "exits": {
+   "south": {
+    "to": 11520,
+    "keyword": "strange gate",
+    "key": 11409,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 11522,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east and west the hallway continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11523,
+    "key": 0
+   },
+   "west": {
+    "to": 11515,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11523,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway turns while to the west it continues.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11524,
+    "key": 0
+   },
+   "west": {
+    "to": 11522,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11524,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the west and north meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11525,
+    "key": 0
+   },
+   "west": {
+    "to": 11523,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11525,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the east and south meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11526,
+    "key": 0
+   },
+   "south": {
+    "to": 11524,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11526,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west the hallway turns a bit and you see a ladder that leads\ndown. Looking down, you notice that it looks a bit longer than you'd prefer.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 11525,
+    "key": 0
+   },
+   "down": {
+    "to": 11527,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11527,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway continues and you see a ladder that leads\nup. Looking up, you notice that it looks a bit longer than you'd prefer.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11528,
+    "key": 0
+   },
+   "up": {
+    "to": 11526,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11528,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the east the hallway turns and to the west down the hallway you\nnotice a ladder leading up.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11529,
+    "key": 0
+   },
+   "west": {
+    "to": 11527,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11529,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the west and south meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 11530,
+    "key": 0
+   },
+   "west": {
+    "to": 11528,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11530,
+  "name": "A turn in the hallway",
+  "description": "Torches adorn the walls in ornate holders that sparkle with rare gems and\nstones. The hallways from the east and north meet here in a junction that\nlet's you go in both directions.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11529,
+    "key": 0
+   },
+   "east": {
+    "to": 11531,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11531,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west the hallway turns and to the east down the hallway you\nnotice a ladder leading up.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 11532,
+    "key": 0
+   },
+   "west": {
+    "to": 11530,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11532,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the west the hallway continues and you see a ladder that leads\nup. Looking up, you notice that it looks a bit longer than you'd prefer.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 11531,
+    "key": 0
+   },
+   "up": {
+    "to": 11533,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11533,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north the hallway continues and you see a ladder that leads\ndown. Looking down, you notice that it looks a bit longer than you'd prefer.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11534,
+    "key": 0
+   },
+   "down": {
+    "to": 11532,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11534,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north the hallway continues, while to the south you notice a\nladder leading down.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11535,
+    "key": 0
+   },
+   "south": {
+    "to": 11533,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11535,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north you see the roof has been torn from the hallway and a\ndark storm outside surrounds the tower.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11536,
+    "key": 0
+   },
+   "south": {
+    "to": 11534,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11536,
+  "name": "the hallway",
+  "description": "A low rumbling can be heard through this hallway from an unknown direction.\nThe walls are made of a strange glass-like material, yet very cold to the\ntouch. To the north you see the roof has been torn from the hallway, as well\nas a chamber a bit further north. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 11537,
+    "key": 0
+   },
+   "south": {
+    "to": 11535,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11537,
+  "name": "the torn hallway",
+  "description": "The wind picks up as you enter this loud and chaotic hallway. Dust and rain \nfly wildly through the air, burning your skin. It is difficult to see, but \nyou get the feeling that somehow a storm was brought here and made to stay,\nraging and tearing at this tower and you, it's only enemy. \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 11538,
+    "key": 0
+   },
+   "south": {
+    "to": 11536,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 11538,
+  "name": "the Lightning Chamber",
+  "description": "Without a roof, this chamber becomes a perfect home for a dragon. The fact \nthat a permanent storm has been transfered here, throwing lightning, rain and\nother articles crashing around the chamber another story. A flash of a bright\nlightning bathes the room in a blue light, almost making you forget the storm\nitself. The wind shakes the roofless tower violently, making you hope that \nthe magic that built it holds out.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 11537,
+    "key": 0
+   }
+  }
+ }
+]

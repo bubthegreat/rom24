@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Elven Stronghold",
+ "credits": "{20 51} Deomani The Elven Stronghold",
+ "file_name": "stronghold.are",
+ "index": 75,
+ "min_vnum": 4200,
+ "max_vnum": 4399
+}

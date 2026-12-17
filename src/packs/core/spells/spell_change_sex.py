@@ -1,11 +1,11 @@
-import random
+from __future__ import annotations
 
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, handler_game, handler_magic, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -21,19 +21,21 @@ from rom24 import state_checks
     msg_off="Your body feels familiar again.",
     msg_obj="",
 )
-def spell_change_sex(ctx):
+def spell_change_sex(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_change_sex: give the target a different sex for 2 x level hours. A save, or an
+    earlier change still running, stops it.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     if state_checks.is_affected(victim, sn):
         if victim == ch:
             ch.send("You've already been changed.\n")
         else:
-            handler_game.act(
-                "$N has already had $s(?) sex changed.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N has already had $s(?) sex changed.", ch, None, victim, merc.TO_CHAR)
         return
 
     if handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
@@ -46,11 +48,9 @@ def spell_change_sex(ctx):
     af.location = merc.APPLY_SEX
 
     while af.modifier == 0:
-        af.modifier = random.randint(0, 2) - victim.sex
+        af.modifier = game_utils.number_range(0, 2) - victim.sex
 
     af.bitvector = 0
-    victim.affect_add(af)
+    ctx.put_affect(victim, af)
     victim.send("You feel different.\n")
-    handler_game.act(
-        "$n doesn't look like $mself anymore...", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n doesn't look like $mself anymore...", victim, None, None, merc.TO_ROOM)

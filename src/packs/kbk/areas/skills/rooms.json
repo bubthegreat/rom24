@@ -1,0 +1,54 @@
+[
+ {
+  "vnum": 2900,
+  "name": "Inside a darkened plane",
+  "description": "You find yourself within a plane of darkness, penetrated only by small\npoints of light where strange shimmering gates can be found. Through the\nfloating gates you can make out the strange flickering shapes of the real\nworld beyond.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "safe", "no_recall", "no_gate", "no_summon", "no_magic"],
+  "heal_rate": -20,
+  "mana_rate": -20,
+  "exits": {
+   "east": {
+    "to": 2901,
+    "description": "Inside a darkened plane.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 873,
+    "description": "The Dark Road.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 1462,
+    "description": "A very dark room.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 27000,
+    "description": "The entrance to Purgatory.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2901,
+  "name": "Inside a darkened plane",
+  "description": "You find yourself within a plane of darkness, penetrated only by small\npoints of light where strange shimmering gates can be found. Through the\nfloating gates you can make out the strange flickering shapes of the real\nworld beyond.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "safe", "no_recall", "no_gate", "no_summon", "no_magic"],
+  "exits": {
+   "west": {
+    "to": 2900,
+    "description": "In a darkened plane.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 2920,
+  "name": "Death!",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob"]
+ }
+]

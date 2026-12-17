@@ -1,11 +1,7 @@
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
+from __future__ import annotations
+
+from rom24 import api, const, fight, game_utils, handler_game, instance, merc
+from rom24.flags import AffectFlag
 
 
 @api.spell(
@@ -21,29 +17,38 @@ from rom24 import instance
     msg_off="!Earthquake!",
     msg_obj="",
 )
-def spell_earthquake(ctx):
+def spell_earthquake(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_earthquake: level + 2d8 bash damage to every non-safe character in the room.
+    Flying characters take 0. People elsewhere in the area feel it."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    ch.send("The earth trembles beneath your feet! \n")
-    handler_game.act(
-        "$n makes the earth tremble and shiver.", ch, None, None, merc.TO_ROOM
-    )
+    ch.send("The earth trembles beneath your feet!\n")
+    handler_game.act("$n makes the earth tremble and shiver.", ch, None, None, merc.TO_ROOM)
 
-    for vch in instance.characters.values():
+    # Stock walks char_list, newest first (fight._char_list_ids). A kill
+    # below can extract characters (a dead owner's pet), so walk a copy of
+    # the ids and skip anyone an earlier iteration already removed.
+    for vch_id in fight._char_list_ids():
+        vch = instance.characters.get(vch_id)
+        if vch is None:
+            continue
         if not vch.in_room:
             continue
         if vch.in_room == ch.in_room:
             if vch != ch and not fight.is_safe_spell(ch, vch, True):
-                if state_checks.IS_AFFECTED(vch, merc.AFF_FLYING):
+                if vch.affected_by & AffectFlag.FLYING:
                     fight.damage(ch, vch, 0, sn, merc.DAM_BASH, True)
                 else:
                     fight.damage(
-                        ch, vch, level + game_utils.dice(2, 8), sn, merc.DAM_BASH, True
+                        ch,
+                        vch,
+                        ctx.roll_damage(vch, level, lambda: level + game_utils.dice(2, 8)),
+                        sn,
+                        merc.DAM_BASH,
+                        True,
                     )
             continue
 
-        if vch.in_room.area == ch.in_room.area:
+        if vch.in_room.area == ch.in_room.area:  # ty: ignore[missing-union-attribute] a caster in no room raises AttributeError here, as before: stock spell_earthquake (magic.c 2211) reads the NULL in_room's area
             vch.send("The earth trembles and shivers.\n")

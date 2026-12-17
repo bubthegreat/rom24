@@ -1,9 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, handler_game, handler_magic, merc, state_checks
+from rom24.flags import AffectFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,24 +22,25 @@ from rom24 import state_checks
     msg_off="You feel stronger.",
     msg_obj="",
 )
-def spell_weaken(ctx):
+def spell_weaken(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_weaken: -level / 5 strength on the target for level / 2 hours. A save, or being
+    weakened already, stops it.
+    """
     sn = ctx.sn
     level = ctx.level
-    ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if state_checks.is_affected(victim, sn) or handler_magic.saves_spell(
-        level, victim, merc.DAM_OTHER
-    ):
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    if state_checks.is_affected(victim, sn) or handler_magic.saves_spell(level, victim, merc.DAM_OTHER):
         return
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
     af.type = sn
     af.level = level
-    af.duration = level // 2
+    af.duration = game_utils.c_div(level, 2)
     af.location = merc.APPLY_STR
-    af.modifier = -1 * (level // 5)
-    af.bitvector = merc.AFF_WEAKEN
-    victim.affect_add(af)
+    af.modifier = -1 * game_utils.c_div(level, 5)
+    af.bitvector = AffectFlag.WEAKEN
+    ctx.put_affect(victim, af)
     victim.send("You feel your strength slip away.\n")
     handler_game.act("$n looks tired and weak.", victim, None, None, merc.TO_ROOM)

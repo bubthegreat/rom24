@@ -1,36 +1,29 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, mem_report, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import mem_report
-from rom24 import api
 
-
-def do_dump(ctx):
-    ch = ctx.ch
-    argument = ctx.arg
-    """Faithful minimal port of stock ROM's do_dump.
-
-    Stock do_dump writes a heavy debug report of data-structure usage to a file
-    named ``mem.dmp`` in the current working directory. We keep the same fixed
-    filename (safe: never an arbitrary/attacker-controlled path) and dump the
-    same summary counts do_memory reports, then confirm to the immortal.
-    """
-    lines = mem_report.memory_lines()
-    report = "\n".join(lines) + "\n"
-
-    try:
-        with open("mem.dmp", "w") as fp:
-            fp.write(report)
-    except OSError as exc:
-        # If the cwd is not writable, fall back to logging only so the command
-        # stays non-destructive and never raises at the immortal.
-        logger.warning("do_dump: could not write mem.dmp: %s", exc)
-
-    logger.info("do_dump memory report:\n%s", report)
-    ch.send("Dumped.\n")
+def do_dump(ctx: api.CommandCtx) -> None:
+    """Stock db.c do_dump (2790-2931): write mem.dmp (the data structure
+    counts), mob.dmp and obj.dmp (each index's live count, and its kills
+    or its resets) in the current directory, and say nothing. The file
+    names are fixed, as in stock."""
+    for filename, lines in (
+        ("mem.dmp", mem_report.dump_lines()),
+        ("mob.dmp", mem_report.mob_analysis()),
+        ("obj.dmp", mem_report.obj_analysis()),
+    ):
+        try:
+            with open(filename, "w") as fp:
+                fp.write("\n".join(lines) + "\n")
+        except OSError as exc:
+            # A cwd that is not writable: log it rather than raise at the
+            # immortal.
+            logger.warning("do_dump: could not write %s: %s", filename, exc)
 
 
 api.register("dump", do_dump, pos=merc.POS_DEAD, level=merc.ML, log=merc.LOG_ALWAYS, show=0)

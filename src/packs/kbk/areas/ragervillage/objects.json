@@ -1,0 +1,561 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5700,
+  "name": "massive pillar",
+  "short_descr": "a massive pillar",
+  "description": "A black iron pillar, engraved with runes, towers over the village here.",
+  "material": "iron",
+  "item_type": "trash",
+  "extra_flags": ["no_purge"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pillar",
+    "description": "THE RAGER VILLAGE CODE\n------------------------------------------------------------------------\n|1.  Any Villagers caught ganging will have to explain their actions to|\n|    their Leaders.                                                    |\n|      a. You may only use such tactics to defend the Village or when  |\n|         you are reclaiming our item of power.                        |\n|                                                                      |\n|2.  Magical items of any nature are strictly forbidden.  (Items of the|\n|    world that are flagged magical are fine to use unless they proc   |\n|    something magical.  If you are unsure about an item, ask one of   |\n|    your leaders.)                                                    |\n|                                                                      |\n|3.  You will respect the Village elders.                              |\n|                                                                      |\n|4.  You are brothers in war.  Inner conflicts will be dealt with      |\n|    accordingly.  Use your battlegrounds to settle scores and then    |\n|    leave it at that.                                                 |\n|                                                                      |\n|5.  And lastly, you are honorable members of the Village.  Loot only  |\n|    what you need from your enemies.                                  |\n------------------------------------------------------------------------\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 4,
+    "limit": 1,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 5701,
+  "name": "head magician bloody",
+  "short_descr": "the Bloody Head of a Magician",
+  "description": "The Bloody Head of a Magician lies here.",
+  "material": "bone",
+  "item_type": "treasure",
+  "extra_flags": ["no_purge", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5702,
+  "name": "throne skulls",
+  "short_descr": "the large skull-throne",
+  "description": "The large throne made from skulls is sitting here.",
+  "material": "bone",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "burn_proof", "fixed"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 8,
+  "cost": 20
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5703,
+  "name": "pit",
+  "short_descr": "the pit for donations",
+  "description": "A pit for sacrifices is in front of the altar.",
+  "material": "ebony",
+  "item_type": "container",
+  "extra_flags": ["no_purge"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "pit",
+    "description": "This is where you put money and items for other Rager."
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5704,
+  "name": "sword rager standard",
+  "short_descr": "a standard Rager sword",
+  "description": "A plain-looking sword of a Rager lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 4, 3, 0],
+  "level": 51,
+  "weight": 17,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5705,
+  "name": "axe rager standard",
+  "short_descr": "a standard Rager axe",
+  "description": "A plain-looking axe of a Rager lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 8, 4, 25, 0],
+  "level": 51,
+  "weight": 24,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5706,
+  "name": "mace rager standard",
+  "short_descr": "a standard Rager mace",
+  "description": "A plain-looking mace of a Rager lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 8, 4, 27, 0],
+  "level": 51,
+  "weight": 24,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5707,
+  "name": "dagger rager standard",
+  "short_descr": "a standard Rager dagger",
+  "description": "A plain-looking dagger of a Rager lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 8, 4, 11, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5708,
+  "name": "polearm rager standard",
+  "short_descr": "a standard Rager polearm",
+  "description": "A plain-looking polearm of a Rager lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 8, 4, 8, 32],
+  "level": 51,
+  "weight": 41,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5709,
+  "name": "staff rager standard",
+  "short_descr": "a standard Rager staff",
+  "description": "A plain-looking staff of a Rager lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 8, 4, 27, 0],
+  "level": 51,
+  "weight": 22,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5710,
+  "name": "whip rager standard",
+  "short_descr": "a standard Rager whip",
+  "description": "A plain-looking whip of a Rager lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 8, 4, 4, 0],
+  "level": 51,
+  "weight": 13,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5711,
+  "name": "spear rager standard",
+  "short_descr": "a standard Rager spear",
+  "description": "A plain-looking spear of a Rager lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 8, 4, 11, 32],
+  "level": 51,
+  "weight": 33,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5712,
+  "name": "flail standard rager",
+  "short_descr": "a standard Rager flail",
+  "description": "A plain-looking flail of a Rager lies here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 8, 4, 8, 0],
+  "level": 51,
+  "weight": 19,
+  "cost": 1,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5713,
+  "name": "rager battleaxe axe",
+  "short_descr": "a superior Rager battleaxe",
+  "description": "A Rager battleaxe of improved craftsmanship lies here.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["no_drop", "no_remove", "rot_death", "no_locate", "no_uncurse", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 6, 8, 1, 40],
+  "level": 51,
+  "weight": 28,
+  "cost": 1
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5714,
+  "name": "suit field plate",
+  "short_descr": "a suit of field plate",
+  "description": "A suit of field plate lies here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take", "body"],
+  "value": [87, 58, 87, 54, 0],
+  "level": 51,
+  "weight": 34,
+  "cost": 1
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5715,
+  "name": "sword broadsword",
+  "short_descr": "a massive broadsword named 'The Unrelenting Juggernaut'",
+  "description": "Arkayvorak's weapon is here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "bless", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 8, 47, 8],
+  "level": 51,
+  "weight": 16,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 5750,
+  "name": "pack explosives bag",
+  "short_descr": "small bag of explosives",
+  "description": "A small bag of explosives lie here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["hum", "no_remove", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "strap"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 0
+   },
+   {
+    "location": 2,
+    "modifier": -5,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5751,
+  "name": "vest resistant magic",
+  "short_descr": "magic resistant vest",
+  "description": "A magic-resistant vest lies here.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["hum", "no_remove", "rot_death", "no_locate", "burn_proof", "no_uncurse"],
+  "wear_flags": ["take", "strap"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 12,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5752,
+  "name": "massive wicked axe battleaxe battle vengeance",
+  "short_descr": "a massive wicked battle-axe named 'Vengeance'",
+  "description": "Fordus' leader weapon is here, return it.",
+  "material": "wood",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "no_drop", "no_purge", "no_locate", "fixed", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 9, 6, 42, 4104],
+  "level": 52,
+  "weight": 14,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 10,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 10,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "restrict": ["rager"]
+   }
+  },
+  "vnum": 5753,
+  "name": "venomous barbed javelin spear",
+  "short_descr": "a venomous barbed javelin",
+  "description": "A deadly, venomous javelin is here.",
+  "material": "energy",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "no_locate", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 9, 7, 50, 180],
+  "level": 60,
+  "weight": 17,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 29,
+    "modifier": 1,
+    "level": 60
+   },
+   {
+    "location": 19,
+    "modifier": 15,
+    "level": 60
+   },
+   {
+    "location": 31,
+    "modifier": 1,
+    "level": 60
+   }
+  ]
+ }
+]

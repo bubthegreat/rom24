@@ -1,7 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -17,12 +21,12 @@ from rom24 import merc
     msg_off="!Heal!",
     msg_obj="",
 )
-def spell_heal(ctx):
-    sn = ctx.sn
-    level = ctx.level
+def spell_heal(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_heal: heal the target 100 hp, up to max hp."""
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     victim.hit = min(victim.hit + 100, victim.max_hit)
     fight.update_pos(victim)
     victim.send("A warm feeling fills your body.\n")

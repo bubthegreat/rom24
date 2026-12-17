@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Skills 2",
+ "credits": "{CLOSE} Immorta Odd Stuff",
+ "file_name": "skills2.are",
+ "index": 85,
+ "min_vnum": 200,
+ "max_vnum": 299
+}

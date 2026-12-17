@@ -1,23 +1,21 @@
-import random
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, fight, game_utils, handler_ch, handler_game, instance, merc, update
+from rom24.flags import ExitFlag, RoomFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 logger = logging.getLogger(__name__)
 
-from rom24 import handler_game
-from rom24 import handler_room
-from rom24 import handler_ch
-from rom24 import state_checks
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import update
-from rom24 import instance
-from rom24 import api
 
-
-def do_flee(ctx):
+def do_flee(ctx: api.CommandCtx) -> None:
+    """Stock fight.c do_flee: try up to six random exits to run from a fight.
+    Costs 10 exp when the guild does not let the character slip away unseen."""
     ch = ctx.ch
-    argument = ctx.arg
     victim = ch.fighting
     if not victim:
         if ch.position == merc.POS_FIGHTING:
@@ -27,19 +25,14 @@ def do_flee(ctx):
 
     was_in = ch.in_room
     for attempt in range(6):
-        door = handler_room.number_door()
-        pexit = was_in.exit[door]
+        door = game_utils.number_door()  # stock fight.c 2823
+        pexit = was_in.exit[door]  # ty: ignore[missing-union-attribute] a fleer in no room raises AttributeError here, as before: stock do_flee (fight.c 2824) reads the NULL was_in's exits
         if (
             not pexit
             or not pexit.to_room
-            or pexit.exit_info.is_set(merc.EX_CLOSED)
-            or random.randint(0, ch.daze) != 0
-            or (
-                ch.is_npc()
-                and state_checks.IS_SET(
-                    instance.rooms[pexit.to_room].room_flags, merc.ROOM_NO_MOB
-                )
-            )
+            or pexit.exit_info & ExitFlag.CLOSED
+            or game_utils.number_range(0, ch.daze) != 0
+            or (ch.is_npc() and instance.rooms[pexit.to_room].room_flags & RoomFlag.NO_MOB)
         ):
             continue
 
@@ -47,15 +40,13 @@ def do_flee(ctx):
         now_in = ch.in_room
         if now_in == was_in:
             continue
-        ch.in_environment = was_in.instance_id
+        ch.environment = cast("Room", was_in).instance_id  # Room: was_in.exit above raised AttributeError for None
         handler_game.act("$n has fled!", ch, None, None, merc.TO_ROOM)
-        ch.in_environment = now_in.instance_id
+        ch.environment = now_in.instance_id  # ty: ignore[missing-union-attribute] now_in is None only when an entry or greet prog killed and extracted a fleeing mob in move_char; that raises AttributeError here, as before (backlog; stock has no progs and only stores the pointer, fight.c 2838)
 
         if not ch.is_npc():
             ch.send("You flee from combat!\n")
-            if ch.guild.name == "thief" and (
-                random.randint(1, 99) < 3 * (ch.level // 2)
-            ):
+            if ch.guild.flees_unseen(ch):  # ty: ignore[missing-union-attribute] only a Pc gets here, and a Pc has a guild once creation chose one (nanny CON_GET_NEW_CLASS; a pfile with none loads as a mage); None raises AttributeError, as before
                 ch.send("You snuck away safely.\n")
             else:
                 ch.send("You lost 10 exp.\n")

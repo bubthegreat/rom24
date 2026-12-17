@@ -1,16 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, mem_report, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import mem_report
 
-
-def do_memory(ctx):
+def do_memory(ctx: api.CommandCtx) -> None:
+    """Stock db.c do_memory: show a memory report, one line per count. The report text is the port's own."""
     ch = ctx.ch
-    argument = ctx.arg
     for line in mem_report.memory_lines():
         ch.send(line + "\n")
 

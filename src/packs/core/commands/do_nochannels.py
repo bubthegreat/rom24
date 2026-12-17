@@ -1,17 +1,16 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, handler_game, merc
+from rom24.flags import CommFlag, WizFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
-
 
 # RT nochannels command, for those spammers
-def do_nochannels(ctx):
+def do_nochannels(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_nochannels: toggle a character's ban from the channels. Not on equal or higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -25,28 +24,28 @@ def do_nochannels(ctx):
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.comm.is_set(merc.COMM_NOCHANNELS):
-        victim.comm = state_checks.REMOVE_BIT(victim.comm, merc.COMM_NOCHANNELS)
+    if victim.comm & CommFlag.NOCHANNELS:
+        victim.comm &= ~CommFlag.NOCHANNELS
         victim.send("The gods have restored your channel priviliges.\n")
         ch.send("NOCHANNELS removed.\n")
         handler_game.wiznet(
             "$N restores channels to %s" % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     else:
-        victim.comm = state_checks.SET_BIT(victim.comm, merc.COMM_NOCHANNELS)
+        victim.comm |= CommFlag.NOCHANNELS
         victim.send("The gods have revoked your channel priviliges.\n")
         ch.send("NOCHANNELS set.\n")
         handler_game.wiznet(
             "$N revokes %s's channels." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     return

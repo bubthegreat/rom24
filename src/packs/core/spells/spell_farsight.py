@@ -1,7 +1,7 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_magic
-from rom24 import merc
+from __future__ import annotations
+
+from rom24 import api, const, handler_magic, merc
+from rom24.flags import AffectFlag
 
 
 @api.spell(
@@ -17,13 +17,10 @@ from rom24 import merc
     msg_off="!Farsight!",
     msg_obj="",
 )
-def spell_farsight(ctx):
-    sn = ctx.sn
-    level = ctx.level
+def spell_farsight(ctx: api.SpellCtx) -> None:
+    """Stock magic2.c spell_farsight: scan from afar. The caster cannot be blind."""
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if ch.is_affected(merc.AFF_BLIND):
+    if ch.is_affected(AffectFlag.BLIND):
         ch.send("Maybe it would help if you could see?\n")
         return
 

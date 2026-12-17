@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "The Hobo Train Yard",
+ "credits": "{40 51} Merthai The Hobo Train Yard",
+ "file_name": "trainyard.are",
+ "index": 70,
+ "min_vnum": 17600,
+ "max_vnum": 17680
+}

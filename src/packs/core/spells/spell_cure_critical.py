@@ -1,8 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, merc
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -18,15 +21,16 @@ from rom24 import merc
     msg_off="!Cure Critical!",
     msg_obj="",
 )
-def spell_cure_critical(ctx):
-    sn = ctx.sn
+def spell_cure_critical(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_critical: heal 3d8 + level - 6 hit points, up to the target's maximum."""
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
     heal = game_utils.dice(3, 8) + level - 6
     victim.hit = min(victim.hit + heal, victim.max_hit)
     fight.update_pos(victim)
-    victim.send("You feel better! \n")
+    victim.send("You feel better!\n")
     if ch != victim:
         ch.send("Ok.\n")

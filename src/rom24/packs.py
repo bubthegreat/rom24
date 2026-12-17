@@ -1,154 +1,189 @@
-"""Content-pack discovery and load ordering.
+"""Content packs: which there are, which are on, and loading their code.
 
-A pack is a directory under ``settings.PACKS_DIR`` containing a ``pack.json``
-manifest. Packs contribute static game tables (races, classes, skills, ...) and
-declare the code directories that self-register commands/spells. This module
-finds packs and orders them so every pack loads after the packs it depends on.
+A pack is a directory under ``settings.PACKS_DIR`` (or under a folder of
+``settings.EXTRA_PACKS_DIRS``) with a ``pack.json`` manifest. It holds game
+tables (races, classes, skills, ...), code that registers commands, spells and
+the rest (rom24.registry), and areas.
 """
-import importlib.util
+
+from __future__ import annotations
+
+import graphlib
+import importlib
 import json
 import logging
 import os
 
-import jsonschema
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from rom24 import settings
+from rom24 import flags, registry, settings
 
 logger = logging.getLogger(__name__)
 
-# Schema for a pack.json manifest. Extra keys are allowed (forward-compatible).
-MANIFEST_SCHEMA = {
-    "type": "object",
-    "required": ["name", "version"],
-    "properties": {
-        "name": {"type": "string", "minLength": 1},
-        "version": {"type": "string", "minLength": 1},
-        "depends": {"type": "array", "items": {"type": "string"}},
-        "data_dir": {"type": "string"},
-        "code_dirs": {"type": "array", "items": {"type": "string"}},
-        "provides": {"type": "array", "items": {"type": "string"}},
-        "_comment": {"type": "string"},
-    },
-    "additionalProperties": True,
-}
+running: list[str] = []  # the packs that the game started with
+
+ORDER_FILES = {"commands": "command_order.json", "skills": "skill_order.json"}
 
 
-class Pack:
-    def __init__(self, name, path, version="0.0.0", depends=None, data_dir=".", code_dirs=None):
-        self.name = name
-        self.path = path
-        self.version = version
-        self.depends = list(depends or [])
-        self.data_dir = os.path.normpath(os.path.join(path, data_dir))
-        self.code_dirs = list(code_dirs or [])
+class Pack(BaseModel):
+    """A pack.json, and the folder it is in. Other keys are left alone."""
 
-    def __repr__(self):
-        return "Pack(%s @ %s)" % (self.name, self.path)
+    model_config = ConfigDict(strict=True, frozen=True)
 
+    name: str = Field(min_length=1)
+    version: str = Field(min_length=1)
+    path: str
+    depends: list[str] = []  # the names of the packs it loads after
+    data: str = Field(".", alias="data_dir")  # where its <table>.json files are
+    code_dirs: list[str] = []  # the folders of its code files
+    # The whole sets it replaces, so that nothing is left of the packs before
+    # it: a table's name ("race_table"); "areas", with their helps and socials;
+    # or "commands" or "skills", of which the names in its command_order.json
+    # or skill_order.json stay.
+    replaces: list[str] = []
 
-def _load_manifest(pack_dir):
-    manifest_path = os.path.join(pack_dir, "pack.json")
-    if not os.path.isfile(manifest_path):
-        return None
-    try:
-        with open(manifest_path, "r") as fp:
-            data = json.load(fp)
-    except (ValueError, OSError) as exc:
-        logger.error("Skipping pack '%s': bad manifest: %s", pack_dir, exc)
-        return None
-    try:
-        jsonschema.validate(data, MANIFEST_SCHEMA)
-    except jsonschema.ValidationError as exc:
-        field = "/".join(str(p) for p in exc.absolute_path) or "(root)"
-        logger.error(
-            "Skipping pack '%s': manifest invalid at %s: %s", manifest_path, field, exc.message
-        )
-        return None
-    name = data.get("name")
-    return Pack(
-        name=name,
-        path=pack_dir,
-        version=data.get("version", "0.0.0"),
-        depends=data.get("depends", []),
-        data_dir=data.get("data_dir", "."),
-        code_dirs=data.get("code_dirs", []),
-    )
+    @property
+    def data_dir(self) -> str:
+        """The pack's table folder: its data setting joined onto the pack's path."""
+        return os.path.normpath(os.path.join(self.path, self.data))
+
+    @property
+    def areas(self) -> str:
+        """Its folder of area folders."""
+        return settings.AREAS_DIR if self.name == "core" else os.path.join(self.path, "areas")
 
 
-def discover_packs(packs_root=None):
+def roots() -> list[str]:
+    """The folders that hold packs: PACKS_DIR, then EXTRA_PACKS_DIRS, each
+    once (a folder named twice, or by two spellings, would find each of its
+    packs twice)."""
+    found: dict[str, str] = {}
+    for folder in (settings.PACKS_DIR, *settings.EXTRA_PACKS_DIRS):
+        found.setdefault(os.path.realpath(folder), folder)
+    return list(found.values())
+
+
+def discover_packs(packs_root: str | None = None) -> list[Pack]:
+    """Every pack of a folder whose manifest is right; with none named, of
+    every folder of ``roots()``."""
     if packs_root is None:
-        packs_root = settings.PACKS_DIR
-    found = []
+        return [pack for root in roots() for pack in discover_packs(root)]
+    found: list[Pack] = []
     if not os.path.isdir(packs_root):
         logger.warning("Packs root does not exist: %s", packs_root)
         return found
     for name in sorted(os.listdir(packs_root)):
-        pack_dir = os.path.join(packs_root, name)
-        if not os.path.isdir(pack_dir):
+        path = os.path.join(packs_root, name, "pack.json")
+        if not os.path.isfile(path):
             continue
-        pack = _load_manifest(pack_dir)
-        if pack is not None:
-            found.append(pack)
+        try:
+            with open(path, encoding="utf-8") as fp:
+                found.append(Pack.model_validate({**json.load(fp), "path": os.path.dirname(path)}))
+        except ValidationError as exc:
+            told = "; ".join("%s: %s" % (".".join(map(str, e["loc"])), e["msg"]) for e in exc.errors())
+            logger.error("Skipping pack '%s': manifest invalid at %s", path, told)
+        except (ValueError, OSError, TypeError) as exc:
+            logger.error("Skipping pack '%s': bad manifest: %s", path, exc)
     return found
 
 
-def resolve_load_order(packs):
-    by_name = {p.name: p for p in packs}
-    ordered = []
-    done = set()
-    visiting = set()
-
-    def visit(pack, chain):
-        if pack.name in done:
-            return
-        if pack.name in visiting:
-            raise ValueError("Pack dependency cycle: %s" % " -> ".join(chain + [pack.name]))
-        visiting.add(pack.name)
-        for dep in pack.depends:
-            dep_pack = by_name.get(dep)
-            if dep_pack is None:
-                logger.warning("Pack '%s' depends on missing pack '%s'; ignoring.", pack.name, dep)
-                continue
-            visit(dep_pack, chain + [pack.name])
-        visiting.discard(pack.name)
-        done.add(pack.name)
-        ordered.append(pack)
-
-    for pack in sorted(packs, key=lambda p: p.name):
-        visit(pack, [])
-    return ordered
+def resolve_load_order(packs: list[Pack]) -> list[Pack]:
+    """Each pack after those it depends on, else by name. ValueError for one
+    that is not there, or for a circle."""
+    by_name = {pack.name: pack for pack in sorted(packs, key=lambda pack: pack.name)}
+    order = graphlib.TopologicalSorter({name: pack.depends for name, pack in by_name.items()}).static_order()
+    try:
+        return [by_name[name] for name in order]
+    except KeyError as exc:
+        needs = next(pack.name for pack in packs if exc.args[0] in pack.depends)
+        raise ValueError(
+            "pack %r needs pack %r, and there is none (or its pack.json is wrong)" % (needs, exc.args[0])
+        ) from None
 
 
-def _import_file(path, mod_name):
-    spec = importlib.util.spec_from_file_location(mod_name, path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def active() -> list[Pack]:
+    """The packs that are on (settings.PACKS) and what they depend on, in load
+    order. ValueError for a pack nobody has, or one that cannot replace what it
+    says it does."""
+    from rom24.database.tracker import tables
+
+    found: dict[str, Pack] = {}
+    for pack in discover_packs():
+        if pack.name in found:
+            raise ValueError("two packs have the name %r: %s and %s" % (pack.name, found[pack.name].path, pack.path))
+        found[pack.name] = pack
+    chosen: dict[str, Pack] = {}
+    todo = list(settings.PACKS)
+    for name in todo:
+        if name not in chosen and name in found:
+            chosen[name] = found[name]
+            todo += found[name].depends
+    for name in settings.PACKS:
+        if name not in found:
+            raise ValueError(
+                "PYROM_PACKS names the pack %r, and %s has none (or its pack.json is wrong)"
+                % (name, " or ".join(roots()))
+            )
+    files = {"areas": "areas", **ORDER_FILES, **{tok.name: tok.name + settings.DATA_EXTN for tok in tables}}
+    for pack in chosen.values():
+        for word in pack.replaces:
+            if word not in files:
+                raise ValueError("pack %r replaces %r, which is no set" % (pack.name, word))
+            folder = pack.path if word == "areas" else pack.data_dir
+            if not os.path.exists(os.path.join(folder, files[word])):
+                raise ValueError("pack %r replaces the %s, so it needs %s" % (pack.name, word, files[word]))
+    return resolve_load_order(list(chosen.values()))
 
 
-def load_pack_code(packs_root=None):
-    """Import each pack's declared code so it self-registers.
+def folder_files(directory: str, owner: str) -> list[tuple[str, str]]:
+    """Each .py file of a folder but _*.py: its path and its source name,
+    which starts with ``owner``."""
+    return [
+        (os.path.join(directory, name), "%s/%s" % (owner, name))
+        for name in sorted(os.listdir(directory))
+        if name.endswith(".py") and not name.startswith("_")
+    ]
 
-    A ``code_dirs`` entry that looks like an installed package (starts with
-    ``rom24.``) is left to the hotfix auto-loader (that is how the core pack's
-    commands/spells load). A plain entry is a filesystem subdirectory of the
-    pack; every non-dunder ``.py`` in it is imported by path, running the
-    ``register_command`` / ``register_spell`` side effects at import.
+
+def code_files(pack: Pack) -> list[tuple[str, str]]:
+    """Each code file of a pack, in load order."""
+    folders = [(os.path.join(pack.path, code_dir), "%s/%s" % (pack.name, code_dir)) for code_dir in pack.code_dirs]
+    return [file for folder, owner in folders if os.path.isdir(folder) for file in folder_files(folder, owner)]
+
+
+def load_code(files: list[tuple[str, str]]) -> None:
+    """Load code files, so that each registers what it has (rom24.registry).
+
+    A file that raises is skipped whole and reported once (wave-6 backlog
+    Robustness 2): a command that vanishes is never only a log line. The
+    rest still load. A flag clash (``flags.FlagError``) is not contained: the
+    game must not start with wrong flag bits, because it would save them.
     """
-    for pack in resolve_load_order(discover_packs(packs_root)):
-        for code_dir in pack.code_dirs:
-            if code_dir.startswith("rom24"):
-                continue  # installed package, handled by hotfix.init_monitoring
-            directory = os.path.join(pack.path, code_dir)
-            if not os.path.isdir(directory):
-                continue
-            for fname in sorted(os.listdir(directory)):
-                if not fname.endswith(".py") or fname.startswith("_"):
-                    continue
-                mod_name = "rom24_pack_%s_%s_%s" % (pack.name, code_dir, fname[:-3])
-                try:
-                    _import_file(os.path.join(directory, fname), mod_name)
-                except Exception:
-                    logger.exception(
-                        "Failed loading pack code %s/%s/%s", pack.name, code_dir, fname
-                    )
+    from rom24 import loading  # it imports hooks, and so the engine's circle
+
+    for path, source in files:
+        try:
+            registry.load(path, source)
+        except flags.FlagError:
+            raise
+        except Exception as exc:
+            loading.failed("load_pack_code", source, path, exc)
+
+
+def load_pack_code(packs_root: str | None = None) -> None:
+    """Load the code of each pack that is on (with ``packs_root``, of each pack
+    in that folder): the folders its ``code_dirs`` names."""
+    # The engine modules import each other in a circle. Entered here, they
+    # load in an order that works, before any pack file enters elsewhere. And
+    # lifecycle registers the engine's own listeners: first imported by a pack
+    # file, they would count as that file's.
+    importlib.import_module("rom24.handler_ch")
+    importlib.import_module("rom24.lifecycle")
+    from rom24 import loading
+
+    loading.start()
+    chosen = resolve_load_order(discover_packs(packs_root)) if packs_root else active()
+    if not packs_root:
+        running[:] = [pack.name for pack in chosen]
+    for pack in chosen:
+        load_code(code_files(pack))

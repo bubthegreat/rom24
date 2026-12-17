@@ -1,43 +1,55 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, game_utils, handler_room, instance, merc, shop_utils
+from rom24.flags import ActFlag, ExtraFlag, PlrFlag, RoomFlag
+from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 logger = logging.getLogger(__name__)
 
-from rom24 import game_utils
-from rom24 import shop_utils
-from rom24 import state_checks
-import collections
-from rom24 import merc
-from rom24 import handler_room
-from rom24 import interp
-from rom24 import api
-from rom24 import instance
 
-
-def do_list(ctx):
+def do_list(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_list: in a pet shop list the pets with their price (10 x level squared). In a
+    shop list its goods, with optional name filter.
+    """
     ch = ctx.ch
     argument = ctx.arg
-    if state_checks.IS_SET(ch.in_room.room_flags, merc.ROOM_PET_SHOP):
+    if ch.in_room.room_flags & RoomFlag.PET_SHOP:  # ty: ignore[missing-union-attribute] a character in no room raises AttributeError here, as before: stock do_list (act_obj.c 2746) reads the NULL in_room's room_flags
         # hack to make new thalos pets work
         pRoomIndexNext = None
-        if ch.in_room.vnum == 9621:
+        if (
+            cast("Room", ch.in_room).vnum == 9621
+        ):  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
             if 9706 in instance.room_templates:
                 pRoomIndexNext = handler_room.get_room_by_vnum(9706)
         else:
-            if ch.in_room.vnum + 1 in instance.room_templates:
-                pRoomIndexNext = handler_room.get_room_by_vnum(ch.in_room.vnum + 1)
+            if (
+                cast("Room", ch.in_room).vnum + 1 in instance.room_templates
+            ):  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
+                pRoomIndexNext = handler_room.get_room_by_vnum(
+                    cast("Room", ch.in_room).vnum + 1
+                )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
         if not pRoomIndexNext:
-            logger.warn("BUG: Do_list: bad pet shop at vnum %d.", ch.in_room.vnum)
+            logger.warning(
+                "BUG: Do_list: bad pet shop at vnum %d.", cast("Room", ch.in_room).vnum
+            )  # Room: the room_flags test above read ch.in_room, which raises AttributeError for None
             ch.send("You can't do that here.\n")
             return
         found = False
-        for pet in pRoomIndexNext.people[:]:
-            if pet.act.is_set(merc.ACT_PET):
+        for pet_id in pRoomIndexNext.people[:]:
+            pet = instance.characters[pet_id]
+            if pet.act & ActFlag.PET:
                 if not found:
                     found = True
                     ch.send("Pets for sale:\n")
                 ch.send(
-                    "[[%2d]] %8d - %s\n"
-                    % (pet.level, 10 * pet.level * pet.level, pet.short_descr)
+                    # Stock act_obj.c 2775-2776: the short description as typed.
+                    "[[%2d]] %8d - %s\n" % (pet.level, 10 * pet.level * pet.level, terminal.as_typed(pet.short_descr))
                 )
         if not found:
             ch.send("Sorry, we're out of pets right now.\n")
@@ -47,43 +59,44 @@ def do_list(ctx):
         if not keeper:
             return
         argument, arg = game_utils.read_word(argument)
-        items = collections.OrderedDict()
-        for item_id in keeper.inventory[:]:
-            item = instance.items[item_id]
+        # Stock act_obj.c do_list 2798-2836: walk the keeper's list. A
+        # visible, unworn object with a price that passes the is_name
+        # filter gets a line; unlimited stock shows "--", and otherwise the
+        # twins that follow it are counted into its line (obj moves on to
+        # the last twin, whose level the line shows; the price is the
+        # first's).
+        found = False
+        carrying = [i for i in keeper.inventory if i in instance.items]
+        index = 0
+        while index < len(carrying):
+            item = instance.items[carrying[index]]
+            index += 1
             cost = shop_utils.get_cost(keeper, item, True)
             if (
-                not item.equipped_to
-                and ch.can_see_item(item)
-                and cost > 0
-                and (not arg or arg in item.name.lower())
+                item.equipped_to
+                or not ch.can_see_item(item)
+                or cost <= 0
+                or (arg and not game_utils.is_name(arg, item.name))
             ):
-                if item.inventory:
-                    items[(item.vnum, item.short_descr)] = (item.vnum, -1)
-                else:
-                    k = (item.vnum, item.short_descr)
-                    if k not in items:
-                        items[k] = (item, 1)
-                    else:
-                        items[k][1] += 1
-        if not items:
-            ch.send("You can't buy anything here.\n")
-            return
-        ch.send("[[Lv Price Qty]] Item\n")
-        for k, p in items.items():
-            item, count = p
-            cost = shop_utils.get_cost(keeper, item, True)
-            ch.send(
-                "[[%2d %5d %2s ]] %s"
-                % (
-                    item.level,
-                    cost,
-                    ("--" if item.flags.shop_inventory else count),
-                    item.short_descr,
-                )
-            )
-            if ch.act.is_set(merc.PLR_OMNI):
+                continue
+            if not found:
+                found = True
+                ch.send("[[Lv Price Qty]] Item\n")
+            if item.extra_flags & ExtraFlag.INVENTORY:
+                count = "--"
+            else:
+                count = 1
+                while index < len(carrying) and shop_utils.is_twin(item, instance.items[carrying[index]]):
+                    item = instance.items[carrying[index]]
+                    index += 1
+                    count += 1
+            # Stock act_obj.c 2828-2829: the short description as typed.
+            ch.send("[[%2d %5d %2s ]] %s" % (item.level, cost, count, terminal.as_typed(item.short_descr)))
+            if not ch.is_npc() and ch.act & PlrFlag.OMNI:  # ACT_GAIN on a mob
                 ch.send("(%d)" % item.vnum)
             ch.send("\n")
+        if not found:
+            ch.send("You can't buy anything here.\n")
 
 
 api.register("list", do_list, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

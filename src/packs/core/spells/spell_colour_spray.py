@@ -1,9 +1,12 @@
-import random
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import handler_magic
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_magic, merc
+
+if TYPE_CHECKING:
+    from rom24.const import SpellFun
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,12 +22,15 @@ from rom24 import merc
     msg_off="!Colour Spray!",
     msg_obj="",
 )
-def spell_colour_spray(ctx):
+def spell_colour_spray(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_colour_spray: light damage from a table by level, rolled between half and double.
+    A save halves the damage. A failed save also blinds the target."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     dam_each = [
         0,
         0,
@@ -81,12 +87,16 @@ def spell_colour_spray(ctx):
 
     level = min(level, len(dam_each) - 1)
     level = max(0, level)
-    dam = random.randint(dam_each[level] // 2, dam_each[level] * 2)
+    dam = ctx.roll_damage(
+        victim, level, lambda: game_utils.number_range(game_utils.c_div(dam_each[level], 2), dam_each[level] * 2)
+    )
     if handler_magic.saves_spell(level, victim, merc.DAM_LIGHT):
-        dam //= 2
+        dam = game_utils.c_div(dam, 2)
     else:
-        const.skill_table["blindness"].spell_fun(
-            "blindness", level // 2, ch, victim, merc.TARGET_CHAR
+        cast(
+            "SpellFun", const.skill_table["blindness"].spell_fun
+        )(  # SpellFun: blindness is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+            "blindness", game_utils.c_div(level, 2), ch, victim, merc.TARGET_CHAR
         )
 
     fight.damage(ch, victim, dam, sn, merc.DAM_LIGHT, True)

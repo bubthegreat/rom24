@@ -1,0 +1,4307 @@
+[
+ {
+  "vnum": 15001,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Shienar\nto the south.  Each breath is a labor, taxing your strength as you move\nthrough the area.  Trees still grow here, corrupted and twisted by the\nShadow that lays heavily across this cursed land.  Decay and disease\nsurrounds you on all sides as you realize youa re far from the Light.  To\nthe north you can see what remains Malkeri, swallowed by The Blight, its\nSeven Towers broken by the hands of The Dark One.  \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15002,
+    "description": "The remains of the kingdom of Malkeri lie to the north.\n"
+   },
+   "east": {
+    "to": 16077,
+    "description": "The Blight Continues on to the east.\n"
+   },
+   "south": {
+    "to": 15113
+   },
+   "west": {
+    "to": 15006,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15002,
+  "name": "Entering the Blight",
+  "description": "The corrupted tress of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like\nfanciful daydreams compared to the evil that has seized this land.  Only\nfools and highly-trained Warders enter this far into the Blight, and even\nthe deadly skills of the Warders are sometimes not enough to keep them\nalive.  A little further to the north lie the Towers of Malkeri, surrounded\nby almost a hundred small lakes.  \n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15003,
+    "description": "The Seven towers lay a few miles ahead, rising like broken hills.\n"
+   },
+   "east": {
+    "to": 16078,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15001,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15007,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15003,
+  "name": "Near the Seven Towers",
+  "description": "You stand only a few miles from the Seven Towers of the once great\nMalkeri.  Lakes surround the entire area, their waters dark and cloudy, so\ndark they seem to swallow the light around them, seeming to reel and bubble\nmoving the shadowy water to small waves.  This far into the Blight live\ncreatures that could easily kill a dozen heavily armed Bordermen, creatures\ncreated by the Dark One to watch over his land.  \n",
+  "sector_type": 4,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "north": {
+    "to": 15004,
+    "description": "Directly to the north lay the Seven Towers, thier power broken.\n"
+   },
+   "east": {
+    "to": 16079,
+    "description": "The Blight continues on ot the east.\n"
+   },
+   "south": {
+    "to": 15002,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15008,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15004,
+  "name": "Among the Seven Towers",
+  "description": "You now ride along the bases of the Seven Towers, once the kingdom of\nMalkeri held back the tides of Shadowspan relentlessly seeking to crush the\nlands to the south.  It's power now broken the Towers are in ruins, lying on\ntop of the foothills leading to the Mountains of Dhoom, all but two are utterly\ndestroyed, the two standing towers are to the east and west.  The taint of the\nShadow is much heavier now, you feel the evil now living in Malkeri. All the\ntrees and plants in this area are only barely holding on, decay taking them as\nquickly as they grow.  Waves roll along the Hundred Lakes, and hope is far\naway.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15005,
+    "description": "Over the hills to the north the Blight stretches on.\n"
+   },
+   "east": {
+    "to": 15061,
+    "description": "To the east is a breach in one of the Seven Towers walls.\n"
+   },
+   "south": {
+    "to": 15003,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16012,
+    "description": "To the west is a breach in one of the Seven Towers' wall.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15005,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16083,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 16081,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15004,
+    "description": "The Seven broken towers now lay behind you to the south.\n"
+   },
+   "west": {
+    "to": 15010,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15006,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Shienar\nto the south, each breath is a labor, taxin your strength as you move through\nthe area.  Trees still grow here, corrupted and twisted by the Shadow that lays\nheavily across this cursed land.  Decay and disease surrounds you on all sides\nas you realize you are far from the Light.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15007,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15001,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15112,
+    "description": "The borderland kingdom of Shienar lies to the south.\n"
+   },
+   "west": {
+    "to": 15011,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15007,
+  "name": "Entering the Blight",
+  "description": "The corrupted trees of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has seized this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enought to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15008,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15002,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15006,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15012,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15008,
+  "name": "The Blight",
+  "description": "You are now miles into the Blight.  As you search the surrounding area you\nsee the vegetation in this area is almost solid black now.  Suddenly you notice\none of the trees is not only seeming to move, it _is_ moving - towards you!\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15009,
+    "description": "To the north black waters stir with movement.\n"
+   },
+   "east": {
+    "to": 15003,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15007,
+    "description": "The Blight continues to the south.\n"
+   },
+   "west": {
+    "to": 15013,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15009,
+  "name": "One of the Hundred Lakes",
+  "description": "Travelling here is increasingly difficult as your boots quickly become caked with the \nheavy muck along the shores of the festering waters of the lake. What kind of evil creatures\ncould call this place home is too much to bear. Movement stirs on all sides of you as\nsomething quickly vanishes in an oily slash into the disgusting waters of this lake.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 15010,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "south": {
+    "to": 15008,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15014,
+    "description": "The Blight continues on to the west.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "lake",
+    "description": "The lake is obviously full of poisoned waters, you wonder if it is wise to be\nswimming in it like this.  Along the shore your feet drag through the muck.\nYour feel your boot strike something hard...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 15010,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is Truly Bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16084,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15005,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15009,
+    "description": "To the south black waters stir with movement.\n"
+   },
+   "west": {
+    "to": 15015,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15011,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Shienar\nto the south, each breath is a labor, taxing your strength as you move through\nthe area.  Trees still grow here, corrupted and twisted by the Shadow that lays\nheavily across this cursed land.  Decay and disease surround you on all sides\nas you realize you are far from the Light.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15012,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15006,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15111,
+    "description": "The borderland kingdom of Shienar lies to the south.\n"
+   },
+   "west": {
+    "to": 15016,
+    "description": "As you look more closely to the west you see a small trail of smoke.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15012,
+  "name": "Entering the Blight",
+  "description": "The corrupted trees of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has siezed this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15013,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15007,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15011,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15017,
+    "description": "The blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15013,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Sayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15014,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15008,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15012,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15018,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15014,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15015,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15009,
+    "description": "To the east black waters stir with movement.\n"
+   },
+   "south": {
+    "to": 15013,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15019,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15015,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul..\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16085,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15010,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15014,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15020,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15016,
+  "name": "Edge of the Blight",
+  "description": "You have stumbled across a scouting party of Trollocs.  A small fire burns\nin the center of the camp.  They appear to be preparing to enjoy a Trolloc\ndelicacy, your stomach wrenches as you realize what they are devouring.  They\nturn about sensing an intrusion of thier meal...\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15017,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15011,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15110,
+    "description": "The borderland kingdom of Arafel lies to the south.\n"
+   },
+   "west": {
+    "to": 15021,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15017,
+  "name": "Entering the Blight",
+  "description": "The corrupted tress of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has seized this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15018,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15012,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15016,
+    "description": "As you look more closely to the south you see a small trail of smoke.\n"
+   },
+   "west": {
+    "to": 15022,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15018,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15019,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15013,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15017,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15023,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15019,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark Oneseeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15020,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15014,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15018,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15024,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15020,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16086,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15015,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15019,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15025,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15021,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Arafel to\nthe south, each breath is a labor, taxing your strength as you move through the\narea.  Trees still grow here, corrupted and twisted by the Shadow that lays\nheavily across this cursed land.  Decay and disease surround ou on all sides as\nyou realize you are far from the light.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15022,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15016,
+    "description": "As you look more closely to the east you see a small trail of smoke.\n"
+   },
+   "south": {
+    "to": 15109,
+    "description": "The borderland kingdom of Arafel lies to the south.\n"
+   },
+   "west": {
+    "to": 15026,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15022,
+  "name": "Entering the Blight",
+  "description": "The corrupted tress of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has seized this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15023,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15017,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15021,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15027,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15023,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are blackened now as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15024,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15018,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15022,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15028,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15024,
+  "name": "The Blight",
+  "description": "You are now miles into the Blight.  As you search the surrounding area you\nsee the vegetation in this area is almost solid black now.  Suddenly you notice\none of the trees is not only seeming to move, it _is_ moving - towards you!\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15025,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15019,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15023,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15029,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15025,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16087,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15020,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15024,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15030,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15026,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Arafel to\nthe south, each breath is a labor, taxing your strength as you move through the\narea.  Trees still grow here, corrupted and twisted by the Shadow that lays\nheavily across this cursed land.  Decay and disease surround you on all sides\nas you realize you are far from the Light.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15027,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15021,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15108,
+    "description": "The borderland kingdom of Arafel lies to the south.\n"
+   },
+   "west": {
+    "to": 15031,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15027,
+  "name": "Entering the Blight",
+  "description": "The corrupted trees of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has seized this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15028,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15022,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15026,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15032,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15028,
+  "name": "The Blight",
+  "description": "The Blight surounds you on all sides, trees shivering as if laughing at you\nas you enter this stretch of the Blight.  You don't have time to wonder what\nthe joke is before the first Trollocs appear from hiding, the animal like\nhumanoids descend upon you...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15029,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15023,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15027,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15033,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15029,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in eveything\nhere.  You wonder if the Dark One is truly bound far to the north  in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15030,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15024,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15028,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15034,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15030,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16088,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15025,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15029,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15035,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15031,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Kandor to\nthe south, each breath is a labor, taxing your strength as you move through the\narea.  Tress still grow here, corrupted and twisted by the Shadow that lays\nheavily across this cursed land.  Decay and disease surround you on all sides\nas you realize you are far from the Light.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15032,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15026,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15107,
+    "description": "The borderland kingdom of Kandor lies to the south.\n"
+   },
+   "west": {
+    "to": 15036,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15032,
+  "name": "Entering the Blight",
+  "description": "The corrupted trees of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has seized this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15033,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15027,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15031,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15037,
+    "description": "As you look more closely to the west you see a small trail of smoke.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15033,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15034,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15028,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15032,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15038,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15034,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15035,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15029,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15033,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15039,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15035,
+  "name": "The Blight",
+  "description": "A dark cloud blots out what little light reaches this stretch of land in\nthe far north of the Blight.  You survey the surrounding countryside as you\ndecide your next course of travel as the cloud moves closer to your location.\nThe sound of a thousand wings fill your ears as your realize in horror that the\ncloud is actually a huge flock of raven.  The Eyes of the Dark One descend upon\nyou to rend your flesh and spirit.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 16089,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15030,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15034,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15040,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15036,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Kandor to\nthe south, each breath is a labor, taxing your strength as you move through the\narea.  Trees still grow here, corrupted amd twisted bt the Shadow that lays\nheavily across this land.  Decay and disease surround you on all sides as you\nrealize you are far from the Light.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15037,
+    "description": "As you look more closely to the north you see a small trail of smoke.\n"
+   },
+   "east": {
+    "to": 15031,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15106,
+    "description": "The borderland kingdom of Kandor lies to the south.\n"
+   },
+   "west": {
+    "to": 15041,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15037,
+  "name": "Entering the Blight",
+  "description": "You have stumbled across a scouting party of Trollocs.  A small fire burns\nin the center of the camp.  They appear to be preparing to enjoy a Trolloc\ndelicacy, you stomach wrenches as you realize what they are devouring.  They\nturn about sensing an intrusion of thier meal...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15038,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15032,
+    "description": "The Blight contimues on to the east.\n"
+   },
+   "south": {
+    "to": 15036,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15042,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15038,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15039,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15033,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15037,
+    "description": "As you look more closely to the south you see a small trail of smoke.\n"
+   },
+   "west": {
+    "to": 15043,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15039,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15040,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15034,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15038,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15044,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15040,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16090,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15035,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15039,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15045,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15041,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Kandor to\nthe south, each breath is a labor, taxing your strength as you move through the\narea.  Trees still grow here twisted and corrupted by the Shadow that lays\nheavily across this cursed land.  Decay and disease surround you on all sides\nas you realize you are far from the Light.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15042,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15036,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15105,
+    "description": "The borderland kingdom of Kandor lies to the south.\n"
+   },
+   "west": {
+    "to": 15046,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15042,
+  "name": "Entering the Blight",
+  "description": "The corrupted trees of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has siezed this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15043,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15037,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15041,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15047,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15043,
+  "name": "The Blight",
+  "description": "You are now miles into the Blight.  As you search the surrounding area you\nsee the vegetation in this area is almost solid black now.  Suddenly you notice\none of the trees is not only seeming to move, it _is_ moving - towards you!\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15044,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15038,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15042,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15048,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15044,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15045,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15039,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15043,
+    "description": "The Blight continues on to the west.\n"
+   },
+   "west": {
+    "to": 15049,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15045,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16091,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15040,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15044,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15050,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15046,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Kandor to\nthe south, each breath is a labor, taxing your strength as you move through the\narea.  Trees still grow here twisted and corrupted by the Shadow that lays\nheavily across this cursed land.  Decay and disease surround you on all sides\nas you realize you are far from the Light.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15047,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15041,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15104,
+    "description": "The borderland kingdom of Saldaea lies to the south.\n"
+   },
+   "west": {
+    "to": 15051,
+    "description": "As you look more closely to the west you see a small trail of smoke.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15047,
+  "name": "Entering the Blight",
+  "description": "The corrupted trees of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has siezed this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15048,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15042,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15046,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15052,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15048,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15049,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15043,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15047,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15053,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15049,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15050,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15044,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15048,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15054,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15050,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16092,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15045,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15049,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15055,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15051,
+  "name": "Edge of the Blight",
+  "description": "You have stumbled across a scouting party of Trollocs.  A small fire burns\nin the center of the camp.  They appear to be preparing to enjoy a Trolloc\ndelicacy, your stomach wrenches as you realize what they are devouring.  They\nturn about sensing an intrusion of thier meal...\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15052,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15046,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15103,
+    "description": "The borderland kingdom of Saldaea lies to the south.\n"
+   },
+   "west": {
+    "to": 15056,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15052,
+  "name": "Entering the Blight",
+  "description": "The corrupted trees of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has siezed this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15053,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15047,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15051,
+    "description": "As you look moe closely to the south you see a small trail of smoke.\n"
+   },
+   "west": {
+    "to": 15057,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15053,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  A large stone outcrop overlooks this stretch of the Blight, when you\ncrawl to the top to get a better view, you notice large paw prints mark it's\nsurface.  Prints of Dark Hounds, you wonder who they are hunting...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15054,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15048,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15052,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15058,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15054,
+  "name": "The Blight",
+  "description": "You are now miles into the Blight.  As you search the surrounding area you\nsee the vegetation in this area is almost solid black now.  Suddenly you notice\none of the trees is not only seeming to move, it _is_ moving - towards you!\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15055,
+    "description": "The Blight contimues on to the north.\n"
+   },
+   "east": {
+    "to": 15049,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15053,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15059,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15055,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 16093,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15050,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15054,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15060,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15056,
+  "name": "Edge of the Blight",
+  "description": "The air here is much more humid than in the borderland kingdom of Kandor to\nthe south, each breath is a labor, taxing your strength as you move through the\narea.  Trees still grow here twisted and corrupted by the Shadow that lays\nheavily across this cursed land.  Decay and disease surround you on all sides\nas you realize you are far from the Light.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15057,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15051,
+    "description": "As you look more closely to the east you see a small trail of smoke.\n"
+   },
+   "south": {
+    "to": 15102,
+    "description": "The borderland kingdom of Saldaea lies to the south.\n"
+   },
+   "west": {
+    "to": 15100,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15057,
+  "name": "Entering the Blight",
+  "description": "The corrupted trees of the Blight sway in the wind, leaves and branches\nseeming to grab at you as you pass by them.  Your nightmares seem like fanciful\ndaydreams compared to the evil that has siezed this land.  Only fools and\nhighly trained Warders enter this far into the Blight, and even the Warders\ndeadly skills are sometimes not enough to keep them alive.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15058,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15052,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15056,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16099,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15058,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15059,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15053,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15057,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16098,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15059,
+  "name": "The Blight",
+  "description": "This far north into the Blight shadows scurry everywhere, creatures of the\nDark One seeking blood.  The trees are now blackened as if dead, but still sway\nand shiver as you pass.  Your stomach curls at the stench of evil in everything\nhere.  You wonder if the Dark One is truly bound far to the north in Shayol\nGhul...\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 15060,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15054,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15058,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16097,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15060,
+  "name": "The Blight",
+  "description": "This area of the Blight seems like all the others at first, death and\ndisease reigning everywhere.  Then you notice a small outcrop of rock that\nseems out of place.  Upon closer inspection you realize it is man made,\nappearantly the top of a tower, now buried deep in the earth.  What lost\nkingdom must this have belonged to?\n",
+  "sector_type": 4,
+  "mana_rate": 0,
+  "exits": {
+   "north": {
+    "to": 16094,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15055,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15059,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16096,
+    "description": "The Blight continues on to the west.\n"
+   },
+   "down": {
+    "to": 16063,
+    "description": "The air here seems shimmer as you gaze downward.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15061,
+  "name": "Into the Breach",
+  "description": "You have entered into a breach in the wall of one of the Seven Towers,\nTrolloc armies over ran this tower many years ago.  To the east lies a hallway\ndeeper into the tower.  The Blight is outside to the west.  You doubt the\nTrolloc armies, and any creatures here since left anything in the tower, except\nthe dead.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 15062,
+    "description": "A hallway lies to the east.\n"
+   },
+   "west": {
+    "to": 15004,
+    "description": "The Blight lies to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15062,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the main floor of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading up into the tower.  And, the hallway continues to the\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 15063,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15065,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 15061,
+    "description": "A breach in the tower wall is west from here.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15063,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe north you see a wide set of stable doors, to the south you see a set what\nremains of another set of doors.  The hallway continues to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15067,
+    "description": "The stables lie to the north.\n",
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 15064,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15068,
+    "description": "A large yard lies to the south.\n"
+   },
+   "west": {
+    "to": 15062,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15064,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the main floor of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading down into the tower.  And, the hallway continues to the\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 15066,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 15063,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15065,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15062,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 15072,
+    "description": "The stairs lead up to the second floor.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15066,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15064,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 15098,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15067,
+  "name": "The Stables",
+  "description": "Although you can tell this was a stables at one time from the stalls and\nthe rotted leather of old tack and harnesses, the smell here is not of horses,\nbut of death, and dust.  No one has used this room as a stables for a very long\ntime, all the stalls are empty, and whatever grain may have been stored here as\nfeed has long since rotted away.  The only exit from this room is to the south,\nback into the hallway.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 15063,
+    "description": "A hallway lies to the south.\n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 15068,
+  "name": "The Main Yard",
+  "description": "Here is where the soldiers of this tower would gather before going on a\npatrol, before the tower was swallowed by the blight.  It appears it is also\nwhere they made thier last stand against the Trolloc invaders.  The skeletons\nof humans and Trollocs alike litter the floor.  You notice with respect that\nthe Malkeri must have killed three Trollocs for every man that died after a\nquick survey of the skeletons.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15063,
+    "description": "A hallway lies to the north.\n"
+   },
+   "south": {
+    "to": 15069,
+    "description": "The smashed remains of a once stout door lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15069,
+  "name": "The Gatehouse",
+  "description": "You have entered the gatehouse of the tower, the soldiers must have fallen\nback to this room when they had been weakened by the Trolloc hordes that\ncrushed them in the room to the north.  You eye what was once an stout wooden\ndoor, reinforced with iron bars, smashed now into kindling.  To the east and\nwest are two small doors, probably guard rooms, while to the south you see a\nmassive iron portcullis, still intact, and rusted completely shut, it's opening\nmechanism either destroyed by the defenders of the tower, or possibly it's\nattackers...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15068,
+    "description": "A large yard lies to the north.\n"
+   },
+   "east": {
+    "to": 15071,
+    "description": "A small door lies to the east.\n",
+    "key": 15002,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 15070,
+    "description": "A small door leads to the west.\n",
+    "key": 15002,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 15070,
+  "name": "A Guard Room",
+  "description": "You have entered a guard room, this was once used to house the gate guards\nduring the night, keeping part of the guards at the gate, while others slept\nhere for quick reinforcements.  No one must have been in this room when the\ntower fell, and it is one of the least destroyed rooms in the building.  A few\nbeds and chests line the walls undisturbed.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 15069,
+    "description": "A small door lies to the east.\n",
+    "key": 15002,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 15071,
+  "name": "A Guard Room",
+  "description": "You have entered a guard room, this was once used to house the gate guards\nduring the night, keeping part of the guards at the gate, while others slept\nhere for quick reinforcements.  No one must have been in this room when the\ntower fell, and it is one of the least destroyed rooms in the building.  A few\nbeds and chests line the walls undisturbed.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 15069,
+    "description": "A small door lies to the west.\n",
+    "key": 15002,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 15072,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15073,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 15065,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15073,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the second floor of the tower.  Faded banners\nand black streaks of dried blood line the walls.  A set of stairs can be seen\noff to the south leading down into the tower.  And, the hallway continues to\nthe east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 15074,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15072,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15074,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe north is a wide archway leading into darkness, to the south is another\ndarkened room, and the hallway continues to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15077,
+    "description": "A darkened room lies to the north.\n"
+   },
+   "east": {
+    "to": 15075,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15079,
+    "description": "A darkened room lies to the south.\n"
+   },
+   "west": {
+    "to": 15073,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15075,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the second floor of the tower.  Faded banners\nand black streaks of dried blood line the walls.  A set of stairs can be seen\noff to the south leading up into the tower.  And, the hallway continues to the\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 15076,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 15074,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15076,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15075,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 15080,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15077,
+  "name": "The Kitchen",
+  "description": "This was kitchen for the people of this tower.  Splintered tables and\nbroken and dented pots and pans lay about the room.  Off to the south is a\nhallway, while a door to the east leads into another room of the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 15078,
+    "description": "A small door is here.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 15074,
+    "description": "A hallway lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15078,
+  "name": "The Larder",
+  "description": "This was the larder for the kitchen, you notice a human skeleton hanging\nfrom one of the meat hooks that once held fleshly staughtered beef when the\ntowers kitchens prepared food for it's inhabitants.  All the food has long\nsince gone rotten in the larder, leaving nothing for the rats and other\ninhabitants of this once proud tower.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 15077,
+    "description": "The towers kitchens lie to the west.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 15079,
+  "name": "Dining Hall",
+  "description": "This is where the soldiers and servants of the tower took thier meals. All\nthe tables and chairs in the room are broken and scattered about the room, you\nhave the feeling that the last meal in this room was it's usual patrons, eaten\nby the Trolloc armies that defeated the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15074,
+    "description": "A hallway lies to the north.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15080,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15081,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 15076,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15081,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the third floor of the tower.  Faded banners\nand black streaks of dried blood line the walls.  On the northern wall a door\nleads off into the tower.  A set of stairs can be seen off to the south leading\ndown into the tower.  And, the hallway continues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15087,
+    "description": "A door leads off into the tower.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 15080,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 15082,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15082,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe south a door leads off into the darkness, and the hallway continues to the\neast and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 15081,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15089,
+    "description": "A door stands in the southern wall.\n",
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 15083,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15083,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe north and south doorways lead off into the darkness, and the hallway\ncontinues to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15086,
+    "description": "A door leads off into the tower to the north.\n",
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 15082,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15088,
+    "description": "A door leads off into the tower to the south.\n",
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 15084,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15084,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the third floor of the tower.  Faded banners\nand black streaks of dried blood line the walls.  A set of stairs can be seen\noff to the south leading up into the tower.  And, the hallway continues to the\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 15083,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15085,
+    "description": "A set of stairs can be seen to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15085,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15084,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 15090,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15086,
+  "name": "The Barracks",
+  "description": "This is were the soldiers of the tower made thier home while in the service\nof the Tower's Lord.  The floor is covered with the rubble of old furnishings\nand the occasional skeleton.  Looking more closely at a section of the northern\nwall you notice a small patch of writing that reads \"Lies, lies - where is the\npower I was promised?\"\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 15083,
+    "description": "A hallway lies to the south.\n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 15087,
+  "name": "Servant's Quarters",
+  "description": "This room used to house the servants of the tower, now only a rat or two\nlives in thier places.  The room is bare except for rotting pallets bare of any\npadding, and the skeletons of the long dead servants themselves.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 15081,
+    "description": "A hallway lies to the south.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 15088,
+  "name": "Officer's Quarters",
+  "description": "This room is in amazingly good shape, appearantly these men were not in\nthier quarters when the final assault took place.  You can see that the room\nheld four men.  Bunks and lockers are in each corner of the room, disturbed,\nbut not destroyed.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15083,
+    "description": "A hallway lies to the north.\n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 15089,
+  "name": "Captain's Quarters",
+  "description": "This room has been almost destroyed.  Nothing remains that has not been\nbroken apart or totally destroyed.  The Trollocs seem to have been searching\nthis room, although for what, or if they found it is a mystery...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15082,
+    "description": "A hallway lies to the north.\n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 15090,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15091,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 15085,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15091,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the top floor of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading down into the tower.  And, the hallway continues to the\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 15092,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15090,
+    "description": "A set of stairs can be seen to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15092,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe north is a wide archway leading into darkness, to the south a large gilded\ndoor stands seemingly untouched by the towers fall, the hallway continues to\nthe east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15095,
+    "description": "An archway leads into another part of the tower.\n"
+   },
+   "east": {
+    "to": 15093,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 15096,
+    "description": "A large gilded door stands to the south.\n",
+    "key": 15014,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "west": {
+    "to": 15091,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15093,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the top floor of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading up yo the roof of the tower.  While the hallway continues\nback to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 15094,
+    "description": "A set of stairs can be seen to the south.\n"
+   },
+   "west": {
+    "to": 15092,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15094,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up onto\nthe battlements of the tower.  The walls are still streaked with blood, and the\noccasional Trolloc symbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15093,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 15097,
+    "description": "The battlements of the tower lie above you.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15095,
+  "name": "The Feast Hall",
+  "description": "This room was meant to hold victory celebrations and welcome important\nguests, used by the Lord of the tower and soldiers alike.  It now lies in ruins\nas much of the rest of the tower.  Banners of depicting great battles and\nfanciful creatures and places once lined it's walls, now it walls are lined\nwith dried blood and grey rags.  Once, this tower was one of the Seven Towers\nof Malkeri, now a ruin in the Blight.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 15092,
+    "description": "An archway leads into darkness to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15096,
+  "name": "The Lord's Quarters",
+  "description": "The Lord of the tower lived here, and in a fashion still does, the room is\nimmaculate, it's furnishings still intact, and banners as colorful as if newly\nwoven.  A large bed is made in the middle of the room.  The air seems to shiver\nwith life and anger at someone daring to enter this room.  The air becomes\nclearer, as does a shape forming beside the bed.  Malkerians were ever a\nstubborn lot.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 15092,
+    "description": "A great gilded door lies to the north.\n",
+    "key": 15014,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 15097,
+  "name": "The Battlements",
+  "description": "You stand atop one of the Seven Towers of the lost kingdom of Malkeri.\nOnce this tower overlooked farms and houses of the Malkerians, now it overlooks\nthe desolation of the Blight, the Land of the Shadow.  The battlements\nthemselves are blackened as if by huge gouts of fire, your heart sinks with\ndesperation and a sense of loss for the broken kingdom, and it's brave people.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "down": {
+    "to": 15094,
+    "description": "Below you stairs lead down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15098,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 15099,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 15066,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15099,
+  "name": "The Hallway",
+  "description": "You are now in a hallway in the basement of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading up into the tower.  To the north you see a door adorned\nwith two crossed swords, now covered in blood.  The hallway continues to the\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16004,
+    "description": "A door adorned with crossed swords, now fouled with blood is to the north.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 15098,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 16000,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15100,
+  "name": "By the Shore",
+  "description": "A grotesque and disturbing site meets you eyes here.  The Blight still\nsurrounds you all of it's death and decay strong in your mind.  But, what lies\nto the west is perhaps the most disturbing of all.  You are standing on the\nshore of the Dead Sea.  It's black and lifeless waters are perfectly still like\na huge mirror of pollished obsidian.  It's calm and lack of life chill you to\nthe bone, surely one step into those evil waters would mean your death.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16099,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15056,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15101,
+    "description": "The Borderland kingdom of Saldaea lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15101,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Saldaea.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15100,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15102,
+    "description": "The border continues to the east.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15102,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Saldaea.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15056,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15103,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15101,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15103,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Saldaea.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15051,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15104,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15102,
+    "description": "The border continues ot the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15104,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Saldaea.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15046,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15105,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15103,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15105,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Kandor.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15041,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15106,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15104,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15106,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Kandor.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15036,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15107,
+    "description": "The border continues ot the east.\n"
+   },
+   "west": {
+    "to": 15105,
+    "description": "The border continues ot the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15107,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Kandor.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15031,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15108,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15106,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15108,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Arafel.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15026,
+    "description": "The Blight strecthes northward.\n"
+   },
+   "east": {
+    "to": 15109,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15107,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15109,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Arafel.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15021,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15110,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15108,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15110,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Arafel.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15016,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15111,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15109,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15111,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Shienar.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15011,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15112,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15110,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15112,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Shienar.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15006,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15113,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15111,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15113,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Shienar.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet you every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 15001,
+    "description": "The Blight stretches northward.\n"
+   },
+   "east": {
+    "to": 15114,
+    "description": "The border continues to the east.\n"
+   },
+   "west": {
+    "to": 15112,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15114,
+  "name": "In the Borderlands",
+  "description": "You are just north of the borderland kingdom of Shienar.  It is one of the\nfour kingdom that hold back the Dark One's Shadowspawn from the rest of the\nworld.  They are a good people, but allow no one and nothing from the Blight to\npass into thier lands, patrols meet your every effort to move farther south,\nturning you back with suspicious eyes.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 16077,
+    "description": "The Blight stretches northward.\n"
+   },
+   "south": {
+    "to": 3500,
+    "key": 0
+   },
+   "west": {
+    "to": 15113,
+    "description": "The border continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 15115,
+  "name": "A Warded Glade",
+  "description": "You didn't even see this area from the south!  It is not a lucious garden,\nbut then again, there are actually some green plants here, as well as a spring\nflowing with appearantly untainted water.  You can now see the ancient looking\nwards suroounding the glade.  Perhaps they were laid buy Lews Therin himself\nor one of the Hundred Companions.  Whoever did it, you are just happy to be\nhere, safe from the horrors of the Blight.\n",
+  "sector_type": 2,
+  "room_flags": ["no_mob", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 16090,
+    "description": "The Blight stretches on to the south.\n",
+    "keyword": "circle",
+    "key": 15025,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 15806,
+  "name": "",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob"]
+ },
+ {
+  "vnum": 16000,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway in the basment of the tower.  You\nsee the remains of Trollocs and men lying about this ruined tower.  Many died\nhere trying to defend Malkeri, and many more died taking the tower.  To the\nsouth you see a sturdy set of doors leading off to another section of the\ntower,  while the hallway continues to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 15099,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16005,
+    "description": "A large sturdy door stands in the southern wall.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 16001,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16001,
+  "name": "The Hallway",
+  "description": "You are now in a hallway in the basement of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading down into the tower.  A small door is set in the northern\nwall, and, the hallway continues to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16003,
+    "description": "A small door is set in the northern wall.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 16000,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16002,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16002,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16001,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 16006,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16003,
+  "name": "Water Storage",
+  "description": "Here is where the water for the tower was stored, appearantly gathered fro\none of the Hundred Lakes.  The water in the tank is no fouled like the water in\nthe lakes themselves.  A door leads back into the hallway to  the south, while\nto the west you see a small duct, possibly leading back outside to one of the\nlakes.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16001,
+    "description": "A hallway lies to the south.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 15009,
+    "description": "A small duct leads into one of the Hundred Lakes.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16004,
+  "name": "The Training Room",
+  "description": "Long ago, the finest warriors in the borderlands practiced thier skills in\nthis room, shattered remnants of weapons, and a few skeletons are all that\nremains.  Through the blood and wreckage of this room, a slogan is painted all\nacross the northern wall, 'May peace favor your sword.'  A dream for these long\ndead warriors.  One that never came to be...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 15099,
+    "description": "The Hallway is south from here.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16005,
+  "name": "The Armoury",
+  "description": "Yoou have come across the towers armoury.  If you could repair what is left\nin this shattered room, you could equip a small army.  Unfourtunately, the\nTrolloc hordes that fell this mighty tower were very thorough in thier\ndestruction.  All that is left is twisted metal and splintered wood among the\nrotting leather.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16000,
+    "description": "A hallway lies to the north.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16006,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16007,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 16002,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16007,
+  "name": "The Hallway",
+  "description": "You are now in the dungeons of the tower.  There are now banners here to\nadorn the walls.  This was no a place of honor or celebration in the tower, and\ndried blood is the only decorations to be seen on it's walls.  A stout door\nisset into northern wall. To the south lies a set of stairs, while the hallway\ncontinues to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16009,
+    "description": "A stout door is set in the northern wall.\n",
+    "key": 15003,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 16008,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16006,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16008,
+  "name": "The Hallway",
+  "description": "You are now in the dungeons of the tower.  There are no banners here to\nadorn the walls.  This was no a place of honor or celebration in the tower, and\ndried blood is the only decorations to be seen on it's walls.  A barred door is\nset in the southern wall, the hallway continues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16011,
+    "description": "A stout door is set in the southern wall.\n",
+    "key": 15004,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 16007,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16009,
+  "name": "Guard Room",
+  "description": "The dungeon's guards once kept thier watch from this room.  There are no\nlonger prisonners to watch, or guards to watch them however, and this room\nholds nothing but wreckage and dust.  A small door is set in the eastern wall,\nwhile the hallway lies to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16010,
+    "description": "A small door lies to the east.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 16007,
+    "description": "A stout door is set in the southern wall.\n",
+    "key": 15003,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 16010,
+  "name": "Interogation Room",
+  "description": "This is were the prisonners of the tower were questioned.  Although you do\nnot see any implements of torture in this room, you feel certain the towers\nguards had many questions answered here.  A small door leads into the guard\nroom to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 16009,
+    "description": "A small door is set into the western wall.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16011,
+  "name": "The Cells",
+  "description": "Although no one resides here any longer, you feel a sense of despair.  As\nyou look around the area you notice that although the tower was taken, and that\nthis area was surely checked, that none of the cells stand open.  Two of the\ncells hold skeletons hanging from rotting ropes appearantly made from rotting\nbedding.  Surely the Shadowspawn that took the tower would have freed thier\nfellows.  Wouldn't they?\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16008,
+    "description": "A stout door is set in the northern wall.\n",
+    "key": 15004,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 16012,
+  "name": "Into the Breach",
+  "description": "You have entered into a breach in the wall of one of the Seven Towers,\nTrolloc armies over ran this tower many years ago.  To the west lies a hallway\ndeeper into the tower.  The Blight is outside to the east.  You doubt the\nTrolloc armies, and any creatures here since left anything in the tower, except\nthe dead.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 15004,
+    "description": "The Blight lies outside to the east.\n"
+   },
+   "west": {
+    "to": 16013,
+    "description": "A hallway lies to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16013,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the main floor of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading down into the tower.  And, the hallway continues to the\nwest.  To the east you see a great breach in the towers walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16012,
+    "description": "There is a breach in the tower's wall to the east.\n"
+   },
+   "south": {
+    "to": 16014,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 16015,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16014,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16013,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 16049,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16015,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe north you see a wide set of stable doors, to the south you see a set what\nremains of another set of doors.  The hallway continues to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16018,
+    "description": "The stables lie to the north.\n",
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 16013,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16019,
+    "description": "A large yard lies to the south.\n"
+   },
+   "west": {
+    "to": 16016,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16016,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the main floor of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading up into the tower.  And, the hallway continues to the\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16015,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16017,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16017,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16016,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 16023,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16018,
+  "name": "The Stables",
+  "description": "Although you can tell this was a stables at one time from the stalls and\nthe rotted leather of old tack and harnesses, the smell here is not of horses,\nbut of death, and dust.  No one has used this room as a stables for a very long\ntime, all the stalls are empty, and whatever grain may have been stored here as\nfeed has long since rotted away.  The only exit from this room is to the south,\nback into the hallway.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16015,
+    "description": "A hallway lies to the south.\n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16019,
+  "name": "The Main Yard",
+  "description": "Here is where the soldiers of this tower would gather before going on a\npatrol, before the tower was swallowed by the blight.  It appears it is also\nwhere they made thier last stand against the Trolloc invaders.  The skeletons\nof humans and Trollocs alike litter the floor.  You notice with respect that\nthe Malkeri must have killed three Trollocs for every man that died after a\nquick survey of the skeletons.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16015,
+    "description": "A hallway lies to the north.\n"
+   },
+   "south": {
+    "to": 16020,
+    "description": "A gatehouse can be seen to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16020,
+  "name": "The Gatehouse",
+  "description": "You have entered the gatehouse of the tower, the soldiers must have fallen\nback to this room when they had been weakened by the Trolloc hordes that hard\ncrushed them in the room to the north.  You eye what was once an stout wooden\ndoor, reinforced with iron bars, smashed now into kindling.  To the east and\nwest are two small doors, probably guard rooms, while to the south you see a\nmassive iron portcullis, still intact, and rusted completely shut, it's opening\nmechanism either destroyed by the defenders of the tower, or possibly it's\nattackers...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16019,
+    "description": "A large yard lies to the north.\n"
+   },
+   "east": {
+    "to": 16022,
+    "description": "A small door lies to the east.\n",
+    "key": 15005,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 16021,
+    "description": "A small door lies to the west.\n",
+    "key": 15005,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 16021,
+  "name": "A Guard Room",
+  "description": "You have entered a guard room, this was once used to house the gate guards\nduring the night, keeping part of the guards at the gate, while others slept\nhere for quick reinforcements.  No one must have been in this room when the\ntower fell, and it is one of the least destroyed rooms in the building.  A few\nbeds and chests line the walls undisturbed.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16020,
+    "description": "A small door lies to the east.\n",
+    "key": 15005,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 16022,
+  "name": "A Guard Room",
+  "description": "You have entered a guard room, this was once used to house the gate guards\nduring the night, keeping part of the guards at the gate, while others slept\nhere for quick reinforcements.  No one must have been in this room when the\ntower fell, and it is one of the least destroyed rooms in the building.  A few\nbeds and chests line the walls undisturbed.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 16020,
+    "description": "A small door lies to the west.\n",
+    "key": 15005,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 16023,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16024,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 16017,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16024,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the second floor of the tower.  Faded banners\nand black streaks of dried blood line the walls.  A set of stairs can be seen\noff to the south leading down into the tower.  And, the hallway continues to\nthe east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16025,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16023,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16025,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe north is a wide archway leading into darkness, to the south is another\ndarkened room, and the hallway continues to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16028,
+    "description": "A darkened room lies to the north.\n"
+   },
+   "east": {
+    "to": 16026,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16030,
+    "description": "A darkened room lies to the south.\n"
+   },
+   "west": {
+    "to": 16024,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16026,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the second floor of the tower.  Faded banners\nand black streaks of dried blood line the walls.  A set of stairs can be seen\noff to the south leading up into the tower.  And, the hallway continues to the\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16027,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 16025,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16027,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16026,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 16031,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16028,
+  "name": "The Kitchen",
+  "description": "This was kitchen for the people of this tower.  Splintered tables and\nbroken and dented pots and pans lay about the room.  Off to the south is a\nhallway, while a door to the east leads into another room of the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16029,
+    "description": "A small door lies to the east.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 16025,
+    "description": "A hallway lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16029,
+  "name": "The Larder",
+  "description": "This was the larder for the kitchen, you notice a human skeleton hanging\nfrom one of the meat hooks that once held fleshly staughtered beef when the\ntowers kitchens prepared food for it's inhabitants.  All the food has long\nsince gone rotten in the larder, leaving nothing for the rats and other\ninhabitants of this once proud tower.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 16028,
+    "description": "The tower's kitchen lies to the west.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16030,
+  "name": "Dining Hall",
+  "description": "This is where the soldiers and servants of the tower took thier meals. All\nthe tables and chairs in the room are broken and scattered about the room, you\nhave the feeling that the last meal in this room was it's usual patrons, eaten\nby the Trolloc armies that defeated the tower.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16025,
+    "description": "A hallway lies to the north.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16031,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16032,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 16027,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16032,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the third floor of the tower.  Faded banners\nand black streaks of dried blood line the walls.  On the northern wall a door\nleads off into the tower.  A set of stairs can be seen off to the south leading\ndown into the tower.  And, the hallway continues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16038,
+    "description": "A small door lies to the north.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 16031,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 16033,
+    "description": "The hallway continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16033,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe south a door leads off into the darkness, and the hallway continues to the\neast and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16032,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16040,
+    "description": "A small door lies to the south.\n",
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 16034,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16034,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe north and south doorways lead off into the darkness, and the hallway\ncontinues to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16037,
+    "description": "A large door stands in the northern wall.\n",
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 16033,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16039,
+    "description": "A door lies to the south.\n",
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 16035,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16035,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the third floor of the tower.  Faded banners\nand black streaks of dried blood line the walls.  A set of stairs can be seen\noff to the south leading up into the tower.  And, the hallway continues to the\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16034,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16036,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16036,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16035,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 16041,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16037,
+  "name": "The Barracks",
+  "description": "This is were the soldiers of the tower made thier home while in the service\nof the Tower's Lord.  The floor is covered with the rubble of old furnishings\nand the occasional skeleton.  Looking more closely at a section of the northern\nwall you notice a small patch of writing that reads \"I should have taken the\nDark One's offer, I could have power now instead of death.\"\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16034,
+    "description": "A large door lies to the south.\n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16038,
+  "name": "Servant's Quarters",
+  "description": "This room used to house the servants of the tower, now only a rat or two\nlives in thier places.  The room is bare except for rotting pallets bare of any\npadding, and the skeletons of the long dead servants themselves.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16032,
+    "description": "A small door lies to the south.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16039,
+  "name": "Officer's Quarters",
+  "description": "This room is in amazingly good shape, appearantly these men were not in\nthier quarters when the final assault took place.  You can see that the room\nheld four men.  Bunks and lockers are in each corner of the room, disturbed,\nbut not destroyed.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16034,
+    "description": "A door lies to the north.\n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16040,
+  "name": "Captain's Quarters",
+  "description": "This room has been almost destroyed.  Nothing remains that has not been\nbroken apart or totally destroyed.  The Trollocs seem to have been searching\nthis room, although for what, or if they found it is a mystery...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16033,
+    "description": "A small door lies to the north.\n",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 16041,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16042,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 16036,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16042,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the top floor of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading down into the tower.  And, the hallway continues to the\neast.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16043,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16041,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16043,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway on the main floor of the tower.\nYou see the remains of Trollocs and men lying about this ruined tower.  Many\ndied here trying to defend Malkeri, and many more died taking the tower.  To\nthe north is a wide archway leading into darkness, to the south a large gilded\ndoor stands seemingly untouched by the towers fall, the hallway continues to\nthe east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16046,
+    "description": "An archway leads into another part of the tower.\n"
+   },
+   "east": {
+    "to": 16044,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16047,
+    "description": "A large gilded door lies to the south.\n",
+    "key": 15013,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "west": {
+    "to": 16042,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16044,
+  "name": "The Hallway",
+  "description": "You are now in a hallway on the top floor of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading up yo the roof of the tower.  While the hallway continues\nback to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16045,
+    "description": "A set of stairs lies to the south.\n"
+   },
+   "west": {
+    "to": 16043,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16045,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up onto\nthe battlements of the tower.  The walls are still streaked with blood, and the\noccasional Trolloc symbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16044,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 16048,
+    "description": "A set of stairs leads up to the tower's battlements.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16046,
+  "name": "The Feast Hall",
+  "description": "This room was meant to hold victory celebrations and welcome important\nguests, used by the Lord of the tower and soldiers alike.  It now lies in ruins\nas much of the rest of the tower.  Banners of depicting great battles and\nfanciful creatures and places once lined it's walls, now it walls are lined\nwith dried blood and grey rags.  Once, this tower was one of the Seven Towers\nof Malkeri, now a ruin in the Blight.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16043,
+    "description": "A hallway lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16047,
+  "name": "The Lord's Quarters",
+  "description": "The Lord of the tower lived here, and in a fashion still does, the room is\nimmaculate, it's furnishings still intact, and banners as colorful as if newly\nwoven.  A large bed is made in the middle of the room.  The air seems to shiver\nwith life and anger at someone daring to enter this room.  The air becomes\nclearer, as does a shape forming beside the bed.  Malkerians were ever a\nstubborn lot.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 16043,
+    "description": "A large golden door is set in the northern wall.\n",
+    "key": 15013,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 16048,
+  "name": "The Battlements",
+  "description": "You stand atop one of the Seven Towers of the lost kingdom of Malkeri.\nOnce this tower overlooked farms and houses of the Malkerians, now it overlooks\nthe desolation of the Blight, the Land of the Shadow.  The battlements\nthemselves are blackened as if by huge gouts of fire, your heart sinks with\ndesperation and a sense of loss for the broken kingdom, and it's brave people.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"],
+  "exits": {
+   "down": {
+    "to": 16045,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16049,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16050,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 16014,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16050,
+  "name": "The Hallway",
+  "description": "You are now in a hallway in the basement of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading up into the tower.  To the north you see a door adorned\nwith two crossed swords, now covered in blood.  The hallway continues to the\nwest.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16055,
+    "description": "A set of doors adorned with crossed swords lies to the north.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 16049,
+    "description": "A Stairwell is south from here.\n"
+   },
+   "west": {
+    "to": 16051,
+    "description": "The hallway continues to west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16051,
+  "name": "The Hallway",
+  "description": "You are now in the center of the hallway in the basment of the tower.  You\nsee the remains of Trollocs and men lying about this ruined tower.  Many died\nhere trying to defend Malkeri, and many more died taking the tower.  To the\nsouth you see a sturdy set of doors leading off to another section of the\ntower,  while the hallway continues to the east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16050,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16056,
+    "description": "A stout door is set in the southern wall.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 16052,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16052,
+  "name": "The Hallway",
+  "description": "You are now in a hallway in the basement of the tower.  Faded banners and\nblack streaks of dried blood line the walls.  A set of stairs can be seen off\nto the south leading down into the tower.  A small door is set in the northern\nwall, and, the hallway continues to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16054,
+    "description": "A small door lies to the north.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 16051,
+    "description": "The hallway continues to the east.\n"
+   },
+   "south": {
+    "to": 16053,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16053,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads down into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16052,
+    "description": "A hallway lies to the north.\n"
+   },
+   "down": {
+    "to": 16057,
+    "description": "A set of stairs leads down into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16054,
+  "name": "Water Storage",
+  "description": "Here is where the water for the tower was stored, appearantly gathered fro\none of the Hundred Lakes.  The water in the tank is no fouled like the water in\nthe lakes themselves.  A door leads back into the hallway to  the south, while\nto the west you see a small duct, possibly leading back outside to one of the\nlakes.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16052,
+    "description": "A hallway lies to the south.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 15009,
+    "description": "A duct leads to on of the Hundred Lakes.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16055,
+  "name": "The Training Room",
+  "description": "Long ago, the finest warriors in the borderlands practiced thier skills in\nthis room, shattered remnants of weapons, and a few skeletons are all that\nremains.  Through the blood and wreckage of this room, a slogan is painted all\nacross the northern wall, 'May peace favor your sword.'  A dream for these long\ndead warriors.  One that never came to be...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16050,
+    "description": "A hallway lies to the south.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16056,
+  "name": "The Armoury",
+  "description": "Yoou have come across the towers armoury.  If you could repair what is left\nin this shattered room, you could equip a small army.  Unfourtunately, the\nTrolloc hordes that fell this mighty tower were very thorough in thier\ndestruction.  All that is left is twisted metal and splintered wood among the\nrotting leather.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16051,
+    "description": "A hallway lies to the north.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16057,
+  "name": "A Stairwell",
+  "description": "Now well into the tower the light has faltered, as you weave your way\nthrough the oppressive darkness of the tower.  Here a stairway leads up into\nthe tower.  The walls are still streaked with blood, and the occasional Trolloc\nsymbols written in the blood of the dead.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16058,
+    "description": "A hallway lies to the north.\n"
+   },
+   "up": {
+    "to": 16053,
+    "description": "A set of stairs leads up into the tower.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16058,
+  "name": "The Hallway",
+  "description": "You are now in the dungeons of the tower.  There are now banners here to\nadorn the walls.  This was no a place of honor or celebration in the tower, and\ndried blood is the only decorations to be seen on it's walls.  A stout door\nisset into northern wall. To the south lies a set of stairs, while the hallway\ncontinues to the east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16060,
+    "description": "A stout door is set in the northern wall.\n",
+    "key": 15006,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 16059,
+    "description": "The hallway continues to the west.\n"
+   },
+   "south": {
+    "to": 16057,
+    "description": "A set of stairs lies to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16059,
+  "name": "The Hallway",
+  "description": "You are now in the dungeons of the tower.  There are no banners here to\nadorn the walls.  This was no a place of honor or celebration in the tower, and\ndried blood is the only decorations to be seen on it's walls.  A barred door is\nset in the southern wall, the hallway continues to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 16062,
+    "description": "A stout door is set in the southern wall.\n",
+    "key": 15007,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 16058,
+    "description": "The hallway continues to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16060,
+  "name": "Guard Room",
+  "description": "The dungeon's guards once kept thier watch from this room.  There are no\nlonger prisonners to watch, or guards to watch them however, and this room\nholds nothing but wreckage and dust.  A small door is set in the eastern wall,\nwhile the hallway lies to the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 16061,
+    "description": "A door lies to the east.\n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 16058,
+    "description": "A hallway lies to the south.\n",
+    "key": 15006,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 16061,
+  "name": "Interogation Room",
+  "description": "This is were the prisonners of the tower were questioned.  Although you do\nnot see any implements of torture in this room, you feel certain the towers\nguards had many questions answered here.  A small door leads into the guard\nroom to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 16060,
+    "description": "A door lies to the west.\n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 16062,
+  "name": "The Cells",
+  "description": "Although no one resides here any longer, you feel a sense of despair.  As\nyou look around the area you notice that although the tower was taken, and that\nthis area was surely checked, that none of the cells stand open.  Two of the\ncells hold skeletons hanging from rotting ropes appearantly made from rotting\nbedding.  Surely the Shadowspawn that took the tower would have freed thier\nfellows.  Wouldn't they?\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 16059,
+    "description": "A stout door is set in the northern wall.\n",
+    "key": 15007,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 16063,
+  "name": "Into the Past",
+  "description": "You forge your way down into the tower, but this is not what you expected,\nthe air is shimmering, and you feel disoriented.  You are not in a room, it's\nmore like you are floating, existing, nothing more.  You feel your self\nslipping away, and know you must move from this area soon, or be lost forever.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 16064,
+    "description": "You cannot pierce the shimmering air.\n"
+   },
+   "east": {
+    "to": 16067,
+    "description": "You cannot pierce the shimmering air.\n"
+   },
+   "south": {
+    "to": 16065,
+    "description": "Yo5 cannot pierce the shimmering air.\n"
+   },
+   "west": {
+    "to": 16066,
+    "description": "You cannot pierce the shimmering air.\n"
+   },
+   "up": {
+    "to": 15060,
+    "description": "You sense a great evil above you.\n"
+   },
+   "down": {
+    "to": 16068,
+    "description": "Things seem clearer downward.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16064,
+  "name": "Foxes and Snakes",
+  "description": "Your mind is still foggy, but a memory of a childhood game struggles to the\nsurface.  Foxes and Snakes.  A childhood game more complex than, but not unlike\nhunting snipes, as you survey the scene you realize why.  You are suspeneded in\nmid-air by some unseen force, all around you pale humanoids observe you\ngrinning with canine maws.  They are too tall to be humans, and too thin.  You\nare glad that whatever force keeps you from moving on stops them from getting\nto you also.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 16063,
+    "description": "The air is still shimmering to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16065,
+  "name": "Foxes and Snakes",
+  "description": "Your mind is still foggy, but a memory of a childhood game struggles to the\nsurface.  Foxes and Snakes.  A childhood game more complex than, but not unlike\nhunting snipes, as you survey the scene you realize why.  You are suspeneded in\nmid-air by some unseen force, all around you scaled humanoids are observing\nyou.  They seem to have no bones as they sway like willows in the wind.  They\nseem to be in rapture at your presence, smiling absently.  You are glad that\nwhatever force keeps you from moving on stops them from getting to you also.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 16063,
+    "description": "The air is still shimmering to the north.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16066,
+  "name": "The Writing Room",
+  "description": "You have entered into a large comfortable room.  Still a bit disoriented,\nit takes you a moment to realize there is a man sitting at a desk by a warm\nlooking fireplace.  You feel quite strange.  The man is oblivious to you, and\nyou are unable to enter further into the room.  You have never seen the man\nbefore, but you sense he is a man great power.  The kind who contols other men\nand women fates with uncommon ease, sitting before a glowing screen, working\nsome strange plate before him.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 16063,
+    "description": "The air is still shimmering to the east.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16067,
+  "name": "A Strange Room",
+  "description": "You are awed by what you see before you, and a little confused.  Lighted\nboxes line a large room.  Lights of all colors blink on the boxes,  two men sit\nat a table on the far side of the room.  They do not notice you, and you cannot\nseem to get thier attention.  More importantly, as you look at some of the\nwindows in the room, you see great battles taking place, people you know\ntalking back in the town you come from, people living and dying, being reborn,\nand dying again.  And the men in the room don't even notice!  You feel a great\nneed to leave this place.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 16063,
+    "description": "The air still shimmers to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16068,
+  "name": "The Center",
+  "description": "You are in the center of a large yard.  Around the yard people dressed in\nstrange clothes move about.  Some of them look at you for a moment and move on,\nothers do not even notice you and move by the glass surrounding you without a\ncare.  Other beings are in the glass yard with you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 16073,
+    "description": "The Northern Yard\n"
+   },
+   "east": {
+    "to": 16071,
+    "description": "The Eastern Yard\n"
+   },
+   "south": {
+    "to": 16069,
+    "description": "The Southern Yard\n"
+   },
+   "west": {
+    "to": 16075,
+    "description": "The Western Yard\n"
+   },
+   "up": {
+    "to": 16063,
+    "description": "The air is shimmering directly above you.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16069,
+  "name": "The Southern Yard",
+  "description": "You are in the middle of the southern wall of this strange yard.  The wall\nappears to be made of glass, but when you test it's strength you find it harder\nthan steel.  The people outside sometimes look at you with a sense of wonder,\nsometimes disgust, and sometines not at all.  The other beings in the yard look\nas confused as you feel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 16068,
+    "description": "The center of the yard is to the north.\n"
+   },
+   "east": {
+    "to": 16070,
+    "description": "The southeast corner of the yard is to the east.\n"
+   },
+   "west": {
+    "to": 16076,
+    "description": "The southwest corner of the yard is to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16070,
+  "name": "The Southeast Corner",
+  "description": "You stand in the southeast corner of this strange yard.  The wall\nsurrounding the yard looks like glass, but when you test it's strength you find\nit to be harder than steel.  People milling around outside sometimes notice\nyou, sometimes not.  The other beings in the yard look as confused as you feel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 16071,
+    "description": "The eastern wall of the yard is to the north.\n"
+   },
+   "west": {
+    "to": 16069,
+    "description": "The southern wall of the yard is to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16071,
+  "name": "The Eastern Yard",
+  "description": "You are in the middle of the eastern wall of this strange yard.  The wall\nappears to be made of glass, but when you test it's strength you find it harder\nthan steel.  The people outside sometimes look at you with a sense of wonder,\nsometimes disgust, and sometines not at all.  The other beings in the yard look\nas confused as you feel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 16072,
+    "description": "The northeast corner of the yard is to the north.\n"
+   },
+   "south": {
+    "to": 16070,
+    "description": "The southeast corner of the yard is to the south.\n"
+   },
+   "west": {
+    "to": 16068,
+    "description": "The center of the yard is to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16072,
+  "name": "The Northeast Corner",
+  "description": "You stand in the northeast corner of this strange yard.  The wall\nsurrounding the yard looks like glass, but when you test it's strength you find\nit to be harder than steel.  People milling around outside sometimes notice\nyou, sometimes not.  The other beings in the yard look as confused as you feel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 16071,
+    "description": "The east wall of the yard is to the south.\n"
+   },
+   "west": {
+    "to": 16073,
+    "description": "The north wall of the yard is to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16073,
+  "name": "The Northern Yard",
+  "description": "You are in the middle of the northern wall of this strange yard.  The wall\nappears to be made of glass, but when you test it's strength you find it harder\nthan steel.  The people outside sometimes look at you with a sense of wonder,\nsometimes disgust, and sometines not at all.  The other beings in the yard look\nas confused as you feel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 16072,
+    "description": "The northeast corner of the yard is to the east.\n"
+   },
+   "south": {
+    "to": 16068,
+    "description": "The center of the yard is to the south.\n"
+   },
+   "west": {
+    "to": 16074,
+    "description": "The northwest corner of the yard is to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16074,
+  "name": "The Northwest Corner",
+  "description": "You stand in the northwest corner of this strange yard.  The wall\nsurrounding the yard looks like glass, but when you test it's strength you find\nit to be harder than steel.  People milling around outside sometimes notice\nyou, sometimes not.  The other beings in the yard look as confused as you feel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 16073,
+    "description": "The north wall of the yard is to the east.\n"
+   },
+   "south": {
+    "to": 16075,
+    "description": "The west wall of the yard is the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16075,
+  "name": "The Western Yard",
+  "description": "You are in the middle of the western wall of this strange yard.  The wall\nappears to be made of glass, but when you test it's strength you find it harder\nthan steel.  The people outside sometimes look at you with a sense of wonder,\nsometimes disgust, and sometines not at all.  The other beings in the yard look\nas confused as you feel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 16074,
+    "description": "The northwest corner of the yard is to the north.\n"
+   },
+   "east": {
+    "to": 16068,
+    "description": "The center of the yard is to the east.\n"
+   },
+   "south": {
+    "to": 16076,
+    "description": "The southwest corner of the yard is to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16076,
+  "name": "The Southwest Corner",
+  "description": "You stand in the southwest corner of this strange yard.  The wall\nsurrounding the yard looks like glass, but when you test it's strength you find\nit to be harder than steel.  People milling around outside sometimes notice\nyou, sometimes not.  The other beings in the yard look as confused as you feel.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 16075,
+    "description": "The west wall of the yard is to the north.\n"
+   },
+   "east": {
+    "to": 16069,
+    "description": "The south wall of the yard is to the east.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16077,
+  "name": "Near The Spine of the World",
+  "description": "You have travelled east all the way to the Spine of the World.  It's\nmountains loom above you to the east leaving you no further path to the east.\nLegend has it that the mighty Aiel live on the other side of the Dragonwall,\nand you think maybe it's best that you cannot continue in that direction.  You\nstill need to survive the Blight.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16078,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "south": {
+    "to": 15114,
+    "description": "The borderland kingdom of Shienar lies ot he south.\n"
+   },
+   "west": {
+    "to": 15001,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16078,
+  "name": "Near The Spine of the World",
+  "description": "You have travelled east all the way to the Spine of the World.  It's\nmountains loom above you to the east leaving you no further path to the east.\nLegend has it that the mighty Aiel live on the other side of the Dragonwall,\nand you think maybe it's best that you cannot continue in that direction.  You\nstill need to survive the Blight.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16079,
+    "description": "The Blight Continues on to the north.\n"
+   },
+   "south": {
+    "to": 16077,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15002,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16079,
+  "name": "Near The Spine of the World",
+  "description": "You have travelled east all the way to the Spine of the World.  It's\nmountains loom above you to the east leaving you no further path to the east.\nLegend has it that the mighty Aiel live on the other side of the Dragonwall,\nand you think maybe it's best that you cannot continue in that direction.  You\nstill need to survive the Blight.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16080,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "south": {
+    "to": 16078,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15003,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16080,
+  "name": "Near The Spine of the World",
+  "description": "You have travelled east all the way to the Spine of the World.  It's\nmountains loom above you to the east leaving you no further path to the east.\nLegend has it that the mighty Aiel live on the other side of the Dragonwall,\nand you think maybe it's best that you cannot continue in that direction.  You\nstill need to survive the Blight.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16081,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "south": {
+    "to": 16079,
+    "description": "The Blight continues on to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16081,
+  "name": "Near The Spine of the World",
+  "description": "You have travelled east all the way to the Spine of the World.  It's\nmountains loom above you to the east leaving you no further path to the east.\nLegend has it that the mighty Aiel live on the other side of the Dragonwall,\nand you think maybe it's best that you cannot continue in that direction.  You\nstill need to survive the Blight.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16082,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "south": {
+    "to": 16080,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 15005,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16082,
+  "name": "Tarwin's Gap",
+  "description": "You have reached the beginning of Tarwin's Gap.  The largest pass in the\nMountains of Dhoom.  Many great battles have taken place in this gap.\nTraditionally the Malkerians defended this gap.  Once that that kingdom fell\nthe duty fell to the borderland kingdom of Shienar.  You see more than a fist\nof Trollocs camped in the gap.  Going further to the north would be suicide.\nWith the Dragonwall to the east, and the Mountains of Dhoom to the north, you\nmust turn back.\n",
+  "sector_type": 5,
+  "exits": {
+   "south": {
+    "to": 16081,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16083,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16083,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16082,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15005,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16084,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16084,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16083,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15010,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16085,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16085,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16084,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15015,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16086,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16086,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16085,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15020,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16087,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16087,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16086,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15025,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16088,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16088,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16087,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15030,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16089,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16089,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16088,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15035,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16090,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16090,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 15115,
+    "description": "You just see mountains.\n",
+    "keyword": "circle",
+    "key": 15025,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "east": {
+    "to": 16089,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15040,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16091,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16091,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16090,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15045,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16092,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16092,
+  "name": "Near the Mountains of Dhoom",
+  "description": "You stand at the base of the Mountains of Dhoom.  If things are this bad\nhundreds of miles from Shayol Ghul, you shiver at what the Blasted Lands to the\nnorth of the range must be like, fully in the embrace of Ba'alzamon.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 11100
+   },
+   "east": {
+    "to": 16091,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15050,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16093,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16093,
+  "name": "Near the Mountains of Dhoom",
+  "description": "",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16092,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15055,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16094,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16094,
+  "name": "Near the Mountains of Dhoom",
+  "description": "You stand at the base of the Mountains of Dhoom.  If things are this bad\nhundreds of miles from Shayol Ghul, you shiver at what the Blasted Lands to\nthe north of the range must be like, fully in the embrace of Ba'alzamon. \nYou can see a small pass to the north into the range.  \n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16093,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15060,
+    "description": "The Blight continues on to the south.\n"
+   },
+   "west": {
+    "to": 16095,
+    "description": "The Blight continues on to the west.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16095,
+  "name": "The Moutains and the Sea",
+  "description": "A grotesque and disturbing site meets you eyes here.  The Blight continues\non to the south and east with all of it's death and decay strong in your mind.\nTo the north lay the Mountains of Dhoom, that few men have travelled north of,\nand even less have returned.  But, what lies to the west is perhaps the most\ndisturbing of all.  You are standing on the shore of the Dead Sea.  It's black\nand lifeless waters are perfectly still like a huge mirror of pollished\nobsidian.  It's calm and lack of life chill you to the bone, surely one step\ninto those evil waters would mean your death.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 16094,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 16096,
+    "description": "The Blight continues on to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16096,
+  "name": "By the Shore",
+  "description": "A grotesque and disturbing site meets you eyes here.  The Blight still\nsurrounds you all of it's death and decay strong in your mind.  But, what lies\nto the west is perhaps the most disturbing of all.  You are standing on the\nshore of the Dead Sea.  It's black and lifeless waters are perfectly still like\na huge mirror of pollished obsidian.  It's calm and lack of life chill you to\nthe bone, surely one step into those evil waters would mean your death.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16095,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15060,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 16097,
+    "description": "The Blight continues on to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16097,
+  "name": "By the Shore",
+  "description": "A grotesque and disturbing site meets you eyes here.  The Blight still\nsurrounds you all of it's death and decay strong in your mind.  But, what lies\nto the west is perhaps the most disturbing of all.  You are standing on the\nshore of the Dead Sea.  It's black and lifeless waters are perfectly still like\na huge mirror of pollished obsidian.  It's calm and lack of life chill you to\nthe bone, surely one step into those evil waters would mean your death.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16096,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15059,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 16098,
+    "description": "The Blight continues on to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16098,
+  "name": "By the Shore",
+  "description": "A grotesque and disturbing site meets you eyes here.  The Blight still\nsurrounds you all of it's death and decay strong in your mind.  But, what lies\nto the west is perhaps the most disturbing of all.  You are standing on the\nshore of the Dead Sea.  It's black and lifeless waters are perfectly still like\na huge mirror of pollished obsidian.  It's calm and lack of life chill you to\nthe bone, surely one step into those evil waters would mean your death.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16097,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15058,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 16099,
+    "description": "The Blight continues on to the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 16099,
+  "name": "By the Shore",
+  "description": "A grotesque and disturbing site meets you eyes here.  The Blight still\nsurrounds you all of it's death and decay strong in your mind.  But, what lies\nto the west is perhaps the most disturbing of all.  You are standing on the\nshore of the Dead Sea.  It's black and lifeless waters are perfectly still like\na huge mirror of pollished obsidian.  It's calm and lack of life chill you to\nthe bone, surely one step into those evil waters would mean your death.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 16098,
+    "description": "The Blight continues on to the north.\n"
+   },
+   "east": {
+    "to": 15057,
+    "description": "The Blight continues on to the east.\n"
+   },
+   "south": {
+    "to": 15100,
+    "description": "The Blight continues on to the south.\n"
+   }
+  }
+ }
+]

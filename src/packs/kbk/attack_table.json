@@ -1,0 +1,67 @@
+{
+    "40": {
+        "name": "light",
+        "noun": "blast of light",
+        "damage": 15
+    },
+    "41": {
+        "name": "nature",
+        "noun": "force of nature",
+        "damage": 11
+    },
+    "42": {
+        "name": "defilement",
+        "noun": "defilement",
+        "damage": 9
+    },
+    "43": {
+        "name": "mental",
+        "noun": "mental assault",
+        "damage": 12
+    },
+    "44": {
+        "name": "sound",
+        "noun": "sonic assault",
+        "damage": 19
+    },
+    "45": {
+        "name": "searing",
+        "noun": "searing light",
+        "damage": 15
+    },
+    "46": {
+        "name": "darkwrath",
+        "noun": "dark wrath",
+        "damage": 9
+    },
+    "47": {
+        "name": "rending",
+        "noun": "rending gale",
+        "damage": 16
+    },
+    "48": {
+        "name": "asphyxiation",
+        "noun": "asphyxiation",
+        "damage": 14
+    },
+    "49": {
+        "name": "infinite",
+        "noun": "infinite darkness",
+        "damage": 11
+    },
+    "50": {
+        "name": "chaotic",
+        "noun": "chaotic blast",
+        "damage": 11
+    },
+    "51": {
+        "name": "sflame",
+        "noun": "searing flame",
+        "damage": 11
+    },
+    "52": {
+        "name": "wrath",
+        "noun": "wrath",
+        "damage": 10
+    }
+}

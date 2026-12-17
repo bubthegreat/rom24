@@ -1,20 +1,34 @@
+from __future__ import annotations
+
 import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import (
+    api,
+    game_utils,
+    handler_game,
+    handler_item,
+    handler_room,
+    instance,
+    merc,
+    object_creator,
+    state_checks,
+)
+from rom24.flags import WizFlag
+from rom24.miniboa import terminal
+
+if TYPE_CHECKING:
+    from rom24.handler_npc import Npc
+    from rom24.handler_room import Room
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_item
-from rom24 import object_creator
-from rom24 import state_checks
-from rom24 import instance
-
 
 # command that is similar to load
-def do_clone(ctx):
+def do_clone(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_clone: make a copy of an object or mob in the room, with its contents. Refused
+    for things above your power.
+    """
     ch = ctx.ch
     argument = ctx.arg
     rest, arg = game_utils.read_word(argument)
@@ -49,21 +63,22 @@ def do_clone(ctx):
         clone = object_creator.create_item(instance.item_templates[obj.vnum], 0)
         object_creator.clone_item(obj, clone)
         if obj.in_living:
-            clone.put(ch)
+            ch.put(clone)
         else:
-            clone.put(ch.in_room)
+            cast("Room", ch.in_room).put(
+                clone
+            )  # Room: get_item_here above read ch.in_room's items, which raises AttributeError for None
         handler_item.recursive_clone(ch, obj, clone)
 
         handler_game.act("$n has created $p.", ch, clone, None, merc.TO_ROOM)
         handler_game.act("You clone $p.", ch, clone, None, merc.TO_CHAR)
-        handler_game.wiznet(
-            "$N clones $p.", ch, clone, merc.WIZ_LOAD, merc.WIZ_SECURE, ch.trust
-        )
+        handler_game.wiznet("$N clones $p.", ch, clone, WizFlag.LOAD, WizFlag.SECURE, ch.trust)
         return
     elif mob:
         if not state_checks.IS_NPC(mob):
             ch.send("You can only clone mobiles.\n")
             return
+        mob = cast("Npc", mob)  # Npc: the IS_NPC test above returned for a player (see Living.is_npc)
         if (
             (mob.level > 20 and not state_checks.IS_TRUSTED(ch, merc.L4))
             or (mob.level > 10 and not state_checks.IS_TRUSTED(ch, merc.L5))
@@ -82,19 +97,37 @@ def do_clone(ctx):
                 new_obj = object_creator.create_item(instance.item_templates[obj.vnum], 0)
                 object_creator.clone_item(obj, new_obj)
                 handler_item.recursive_clone(ch, obj, new_obj)
-                new_obj.put(clone)
-                new_obj.equips_to = obj.equips_to
-        clone.put(ch.in_room)
+                clone.put(new_obj)
+                # Stock: new_obj->wear_loc = obj->wear_loc (a raw copy of the
+                # slot, bypassing equip_char's own AC/affect side effects,
+                # which clone_mobile already copied onto the new mobile).
+                wear_loc = obj.equipped_to
+                if wear_loc:
+                    clone.equipped[wear_loc] = new_obj.instance_id
+        if ch.in_room is not None:
+            ch.in_room.put(clone)
+        else:
+            # Stock char_to_room(clone, ch->in_room) (act_wiz.c 2419) with
+            # the NULL room (handler.c 1380-1390): log it, then use the
+            # temple if it exists. Only a mob cloning itself gets here: any
+            # prefix of character or mobile, then self (get_char_room walks
+            # the NULL room for any other name).
+            logger.error("Char_to_room: NULL.")  # stock bug(), handler.c 1384
+            if merc.ROOM_VNUM_TEMPLE in instance.instances_by_room:
+                handler_room.get_room_by_vnum(merc.ROOM_VNUM_TEMPLE).put(clone)
         handler_game.act("$n has created $N.", ch, None, clone, merc.TO_ROOM)
         handler_game.act("You clone $N.", ch, None, clone, merc.TO_CHAR)
         handler_game.wiznet(
-            "$N clones %s." % clone.short_descr,
+            # Stock act_wiz.c 2423: the short description goes
+            # into the act format as typed.
+            "$N clones %s." % terminal.as_typed(clone.short_descr),
             ch,
             None,
-            merc.WIZ_LOAD,
-            merc.WIZ_SECURE,
+            WizFlag.LOAD,
+            WizFlag.SECURE,
             ch.trust,
         )
         return
+
 
 api.register("clone", do_clone, pos=merc.POS_DEAD, level=merc.L5, log=merc.LOG_ALWAYS, show=1)

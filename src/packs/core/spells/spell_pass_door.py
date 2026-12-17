@@ -1,8 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import merc
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, game_utils, handler_game, merc
+from rom24.flags import AffectFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -18,29 +22,29 @@ from rom24 import merc
     msg_off="You feel solid again.",
     msg_obj="",
 )
-def spell_pass_door(ctx):
+def spell_pass_door(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_pass_door: the target can walk through closed doors for about level / 4 hours.
+    Refused if already on.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if victim.is_affected(merc.AFF_PASS_DOOR):
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
+    if victim.is_affected(AffectFlag.PASS_DOOR):
         if victim == ch:
             ch.send("You are already out of phase.\n")
         else:
-            handler_game.act(
-                "$N is already shifted out of phase.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N is already shifted out of phase.", ch, None, victim, merc.TO_CHAR)
         return
 
     af = handler_game.AFFECT_DATA()
     af.where = merc.TO_AFFECTS
     af.type = sn
     af.level = level
-    af.duration = game_utils.number_fuzzy(level // 4)
+    af.duration = game_utils.number_fuzzy(game_utils.c_div(level, 4))
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.AFF_PASS_DOOR
-    victim.affect_add(af)
+    af.bitvector = AffectFlag.PASS_DOOR
+    ctx.put_affect(victim, af)
     handler_game.act("$n turns translucent.", victim, None, None, merc.TO_ROOM)
     victim.send("You turn translucent.\n")

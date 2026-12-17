@@ -19,13 +19,34 @@ Licensing is still in force, please see the docs for licensing information.
 ## Installation and Usage ##
 
 ```
-cd PyRom
-pip install -e .
-rom24
+cd rom24
+uv sync --all-extras
+mkdir -p ~/rom24-data/players ~/rom24-data/system ~/rom24-data/world
+export PYROM_PLAYER_DIR=~/rom24-data/players PYROM_SYSTEM_DIR=~/rom24-data/system PYROM_WORLD_DIR=~/rom24-data/world
+uv run rom24
 ```
-Normal python install via pip should get things started.
+This starts stock ROM 2.4 on port 1337. The three folders hold the game's
+players, its notes and bans, and its world's saved state. Give the game its
+own: the repo's `src/data/players` holds a few test characters, and the
+first character made in an empty player folder becomes the implementor. `uv` (https://docs.astral.sh/uv/)
+makes the environment and runs the game in it.
+
+## Build your own MUD ##
+
+Your game is a pack: a folder of areas, tables and code on top of stock.
+`tools/new_pack.py` makes one, and [docs/building-a-mud.md](docs/building-a-mud.md)
+shows the whole way, step by step.
 
 The more up-to-date home of the project that this was not forked from is [here](https://bitbucket.org/mudbytes/pyom).
+
+## Checks ##
+
+```
+make format                 # lay out every file as the check wants it
+make check                  # ruff (format, lint, imports, annotations, docstrings) and ty (types)
+uv run pre-commit install   # run it before each commit
+```
+CI runs it, and `make build` builds no image unless it passes. Every file under `src` and `tools` is strictly typed and has its docstrings; only tests are exempt. New code passes from its first commit.
 
 ## TO DO ##
 
@@ -34,7 +55,6 @@ The more up-to-date home of the project that this was not forked from is [here](
 * Add docker and compose for simple local build and testing
 * start adding some unit testing
 * Move to a more functional paradigm for as much as possible to improve iteration speed (less stateful class shenanigans is better imho)
-* Add docstrings to everything as I figure out what the hell it's doing
 * Make sure licensing and credits are all still there
 * Fix lots and lots of bugs
 * Investigate sqllite or another alternative instead of straight json files for performance and sanity
@@ -44,14 +64,16 @@ The more up-to-date home of the project that this was not forked from is [here](
 
 ## Contributing ##
 
+AI coding agents, and people too, start with [AGENTS.md](AGENTS.md). It says where a change goes (the engine or a pack) and how to prove that it works.
+
 For the love of god, someone please help - I'm doing this because it's fun, but it's more fun to do it together!  Just PR changes - I'm not going to be very picky as long as they're an improvement.
 
 Even if you just pull it and test it locally to open bugs, opening bugs is awesome and appreciated.  If you're interested in becoming an owner on the repo, send me an email at bubthegreat@gmail.com
 
-The typing is incredibly loose with lots of Any getting thrown around - as we add more typing, we'll find more bugs ahead of time.  We're using black for formatting to keep formatting consistent.
+The typing is incredibly loose with lots of Any getting thrown around - as we add more typing, we'll find more bugs ahead of time.  `ruff format` keeps the formatting consistent.
 
 If you're going to contribute, please use the pre-commit hooks.  It's got some things that will keep consistent formatting, clean up line endings, etc.
 ```
-pip install -r requirements.txt
-pre-commit install
+uv sync --all-extras
+uv run pre-commit install
 ```

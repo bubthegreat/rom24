@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Dark Forest",
+ "credits": "{50 51} Kraenes Dark Forest",
+ "file_name": "darkforest.are",
+ "index": 67,
+ "min_vnum": 11000,
+ "max_vnum": 11099
+}

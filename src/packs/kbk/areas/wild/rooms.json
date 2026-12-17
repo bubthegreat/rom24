@@ -1,0 +1,3008 @@
+[
+ {
+  "vnum": 26200,
+  "name": "The Entrance to Wild Wood",
+  "description": "You step from known to unknown. Before you is a vast dark forest. As you\npeer into it you see eyes starring back at you. Eerie sounds become louder\nand louder as you step closer. Who knows what will happen to any who enter. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26201,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 3527,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26201,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north. To the south, west and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26202,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26200,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26216,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26202,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and east. To the north and west are your only exits. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26203,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26201,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26203,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26213,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26204,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26202,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26218,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26204,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, west and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "south": {
+    "to": 26205,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26203,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26205,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and west. To the north and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26204,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26206,
+    "description": "You see a break in the forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26206,
+  "name": "A Small Path",
+  "description": "In every direction you see nothing but trees and various plants. The\nfaint path beneath your feet gives you some feeling of comfort, but not\nmuch. Screams and chattering echo around you. The plants move closer and\ncloser. There is no light here. It has been totally blocked out by the dark\ncanopy of foliage above you. You feel very unsafe here. Fallen trees and\ndense undergrowth have blocked your path to the north and east. To the south\nthe path opens wider into a clearing. To the west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "south": {
+    "to": 26207,
+    "description": "You see lots and lots of dying plants. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26205,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26207,
+  "name": "An Overgrown Dead Garden",
+  "description": "The stench of rotting vegetables engulfs the area. Vines crackle and snap\nwith each step you take. It appears that no one has tended this place in\nsome time. The uneasy calm breaks as a high pitched screech howls from the\nnorth. The dried up fountain in the center of the garden is covered in dust\nand dead leaves. Small gardening tools appear to be scattered around your\nfeet, most of them deteriorated and barely recognizable. To the east and\nwest you can see the outer boundries of the Wild Wood. To the north there\nlies a small path into the darkness. \n",
+  "sector_type": 2,
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26206,
+    "description": "You see a small path. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26208,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26214,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26209,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26204,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26213,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26209,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north and south. To the east and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26210,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26208,
+    "description": "You see more fores. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26210,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and east. To the north and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26211,
+    "description": "You see something, but not sure what. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26209,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26211,
+  "name": "Before a Thatched Hut",
+  "description": "You stand before a small hut. The first thing that draws your eye are the\nlarge spears sticking through most of the outer walls. Blood covers the\nentryway as does severed body parts. A slow but repetitious creaking sound\ncan be heard from inside the hut. You squint to try and look inside, but to\nno avail. Fallen trees and dense undergrowth have blocked your path to the\nnorth and west. To the south is Wild Wood. The entrance to the hut lies to\nthe east. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26212,
+    "description": "You see a dark room. \n",
+    "key": 0,
+    "flags": ["isdoor"]
+   },
+   "south": {
+    "to": 26210,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26212,
+  "name": "Inside the Bloody Hut",
+  "description": "You slip and slide across the blood-covered floor. As you regain your\nbalance, you almost trip over a dismembered corpse floating haphazardly\naround the room. The grim faces of the slain victims stare at you from every\ndirection, each telling you a different suffering bestowed upon them before\ndeath. A small child is impaled on the eastern wall with what appears to be\nthe bone from his father's leg. No two were tortured in the same way. Half\nof a woman hangs dangling from the ceiling and the other half, split yet\nagain, lies on each side of the table. The rope sings a chilling tune as it\nsways. This is a sickening sight indeed. To the west leads you back outside\ninto the forest. \n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 26211,
+    "description": "You see more forest. \n",
+    "key": 0,
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 26213,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26215,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26208,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26203,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26219,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26214,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east and west. To the north and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26221,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26208,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26215,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, west and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26222,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26213,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26223,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26216,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and west. To the north and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26217,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26201,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26217,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26220,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26218,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26216,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26218,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south. To the north, west and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26219,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26203,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26217,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26219,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26223,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26213,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26218,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26220,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26220,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26225,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26219,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26217,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26239,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26221,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, west and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26230,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26214,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26222,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26222,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26229,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26221,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26215,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26224,
+    "description": "You see a large clearing. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26223,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26224,
+    "description": "You see a large clearing. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26215,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26219,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26225,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26224,
+  "name": "A Large Clearing",
+  "description": "It doesn't seem possible that the forest doesn't grow here too. You stand\nin the middle of a large clearing. Numerous campfires have been made here.\nYou look up and see the open sky. Around the outskirts of the clearing the\nforest still beckons you. You can enter the Wild Wood from the north, south,\neast or west. \n",
+  "sector_type": 2,
+  "heal_rate": 125,
+  "mana_rate": 125,
+  "exits": {
+   "north": {
+    "to": 26228,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26222,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26223,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26226,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26225,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26226,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26223,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26220,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26238,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26226,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26227,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26224,
+    "description": "You see a large clearing. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26225,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26227,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26234,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26228,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26226,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26228,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26233,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26229,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26224,
+    "description": "You see a large clearing. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26227,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26229,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26232,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26230,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26222,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26228,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26230,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, west and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26231,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26221,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26229,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26231,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north. To the west and south is Wild Wood. To the east lies a thick\nbriar patch. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26310,
+    "description": "You see a weaving mass of briars. \n",
+    "keyword": "briars east",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 26230,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26232,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26232,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the west, east and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26231,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26229,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26233,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26233,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the west, east and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26232,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26228,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26234,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26234,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the west, east and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26233,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26227,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26235,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26235,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the west, east and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26234,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26236,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26241,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26236,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, west and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26235,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26237,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26242,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26237,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, west and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26236,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26238,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26243,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26238,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26237,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26225,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26239,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26244,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26239,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26238,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26220,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26240,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26240,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and east. To the north and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26239,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26246,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26241,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26265,
+    "key": 0
+   },
+   "east": {
+    "to": 26235,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26242,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26247,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26242,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26241,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26236,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26243,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26248,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26243,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26242,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26237,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26244,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26249,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26244,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26243,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26238,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26245,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26250,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26245,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, west and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26244,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26246,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26251,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26246,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26245,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26240,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26263,
+    "key": 0
+   },
+   "west": {
+    "to": 26252,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26247,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26253,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26241,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26248,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26255,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26248,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26247,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26242,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26249,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26256,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26249,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26248,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26243,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26250,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26250,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26249,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26244,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26251,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26251,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26250,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26245,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26252,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26252,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26251,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26246,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26262,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26260,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26253,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north and east. To the south and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "south": {
+    "to": 26247,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26254,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26254,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north and west. To the south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26253,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26255,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26255,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26254,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26247,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26256,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26267,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26256,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26255,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26248,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26257,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26257,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east and west. To the north and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26256,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26258,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26258,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. A large mound of earth lies to the west behind some boulders. To\nthe north and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26257,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26259,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26311,
+    "keyword": "stone door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 26259,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east and west. To the north and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 26258,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26260,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26260,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26259,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26252,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26261,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26261,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and west. To the north and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26260,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26262,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26262,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26252,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26263,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26261,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26263,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26246,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26264,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26271,
+    "description": "You see a darker more dangerous forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26262,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26264,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north and east. To the south and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "south": {
+    "to": 26270,
+    "description": "You see a darker more dangerous forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26263,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26265,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west and east. To the north and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26266,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26241,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26266,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north and east. To the south and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26268,
+    "key": 0
+   },
+   "south": {
+    "to": 26265,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26267,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is a piercing light breaking\nthrough the forest here. It warms the center of this area, giving everything\nthe blessings of hope. Fallen trees and dense undergrowth have blocked your\npath to the north and south. To the north and south is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "east": {
+    "to": 26255,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "up": {
+    "to": 26272,
+    "description": "You can see the sky. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26268,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and east. To the north is something a bit odd. To the west is Wild\nWood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "north": {
+    "to": 26269,
+    "description": "You see a circle of dead trees. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26266,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26269,
+  "name": "Surrounding a Black Cauldron",
+  "description": "Dead trees, scattered like toothpicks, line the forest floor around a\nrather large black iron cauldron. Beneath the cauldron is a magical fire of\nblack flame snapping and flickering as though it knows that you have come.\nHundreds of glowing eyes glare at you from just within the depths of the\ndarkness. Around your feet lie large pieces of flesh. Each piece depicts a\ndifferent set of runes that have been carved into them. A gurgling murmur\nfrom within the cauldron draws your attention back towards the center of the\narea. To the south you see the Wild Wood. \n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "heal_rate": 75,
+  "mana_rate": 75,
+  "exits": {
+   "south": {
+    "to": 26268,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26270,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, south and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26264,
+    "description": "You see lighter forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26273,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26271,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26271,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26263,
+    "description": "You see a lighter forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26270,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26278,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26279,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26272,
+  "name": "Above the Wild Wood",
+  "description": "You stand on top of the Wild Wood. You can see a city to the northeast,\njust beyond the forest. Occasional flashes of light and the clanging of\nmetal can barely be noticed from this distance. Might there be a battle in\nprogress within the walls? Below, the forest reaches to pull you back into\nits clutches. \n",
+  "sector_type": 9,
+  "room_flags": ["private"],
+  "heal_rate": 120,
+  "mana_rate": 120,
+  "exits": {
+   "down": {
+    "to": 26267,
+    "description": "You see more forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26273,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, south and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26270,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26274,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26278,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26274,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east. To the north, south and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26273,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26275,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26277,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26275,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east and south. To the north and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 26274,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26276,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26276,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south. To the north, east and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26277,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26275,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26282,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26277,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26278,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26274,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26276,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26281,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26278,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26271,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26273,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26277,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26280,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26279,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north. To the south, west and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "east": {
+    "to": 26271,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26280,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26287,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26280,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26279,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26278,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26281,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26286,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26281,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26280,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26277,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26282,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26285,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26282,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south. To the north, east and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26281,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26276,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26283,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26283,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26285,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26282,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26284,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26289,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26284,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe east and south. To the north and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26283,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26288,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26285,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26286,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26281,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26283,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26290,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26286,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26287,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26280,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26285,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26291,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26287,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north. To the south, west and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "east": {
+    "to": 26279,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26286,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26292,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26288,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south. To the north, east and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26289,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26284,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26294,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26289,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26290,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26283,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26288,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26295,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26290,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26291,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26285,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26289,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26296,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26291,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north. To the south, west and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "east": {
+    "to": 26286,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26290,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26297,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26292,
+  "name": "The Wild Wood",
+  "description": "",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26293,
+    "description": "You see a huge pile of bones. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26287,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26293,
+  "name": "On the Bone Pile",
+  "description": "In the center of this large open space is a huge pile of bones. Some\nbones are still whole, where others have been gnawed upon and splintered.\nVarious kinds of skulls lie within the pile. The stench of rotting flesh\nputs you on the edge of vomitting as you gag more than once. A half-eaten\ndead elf rolls down from the top of the pile towards you. His intestines get\ncaught in a dwarf's ribcage making him look like a rolling ball of yarn,\nwith his guts trailing after him. A deep sucking sound oozes from the corpse\nas it hits the ground at your feet. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "south": {
+    "to": 26292,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26294,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south. To the north, east and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26295,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26288,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26303,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26295,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26296,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26289,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26294,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26302,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26296,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26297,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26290,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26295,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26301,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26297,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26298,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26291,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26296,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26300,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26298,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north and east. To the south and west is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "south": {
+    "to": 26297,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26299,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26299,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe north. To the south, west and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "east": {
+    "to": 26298,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26300,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26304,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26300,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26299,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26297,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26301,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26301,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26300,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26296,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26302,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26302,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26301,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26295,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26303,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26307,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26303,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and west. To the north and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26302,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26294,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26304,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26216,
+    "description": "You see more forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26299,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26305,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26305,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe west. To the north, south and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26304,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26300,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26306,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26306,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. All directions lead you through the Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26305,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26301,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26307,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26308,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26307,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and west. To the north and east is Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "north": {
+    "to": 26306,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "east": {
+    "to": 26302,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26308,
+  "name": "The Wild Wood",
+  "description": "In every direction you see nothing but trees and various plants. You\ncan't tell from where you just came. Screams and chattering echo around you.\nThe plants move closer and closer. There is no light here. It has been\ntotally blocked out by the dark canopy of foliage above you. You feel very\nunsafe here. Fallen trees and dense undergrowth have blocked your path to\nthe south and west. A small shrine appears to be to the north. To the east\nis Wild Wood. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_recall"],
+  "heal_rate": 50,
+  "mana_rate": 50,
+  "exits": {
+   "east": {
+    "to": 26306,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26309,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26309,
+  "name": "A Desolate Shrine",
+  "description": "Eight weathered pillars encircle a center stone slab within this\npartially cleared meadow. On the slab, there is a large ivory statue of a\nkneeling woman, untouched by time, reaching for the sky with one arm, while\nher other hand appears to be shoved into the ground before her. Her\nexpressionless face seems more lifelike than any statue you have ever seen\nbefore. Two giant stone beasts crouch respectively on either side of the\naltar. Each stares attentively at the statue between them. Unlike the forest\nsurrounding you on all sides, this small humble shrine seems to be well\ntended and free of any evil taint. To the north you see the Wild Wood. \n",
+  "sector_type": 2,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 26308,
+    "description": "You see a dark forest. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26310,
+  "name": "Within the Briar Patch",
+  "description": "You attempt to stand within a jagged briar patch. Each step you take rips\nand tears at your clothing and body. Unlike most briars you've ever seen,\nthese seem to be stronger as though they're made of metal. A dead kobold\nhangs suspended from the ground not far to your left. Slowly the briars\nbegin to move around you, cutting through your skin. To the west you can\nmake out the forest. To the north is nothing but more briars. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_mob", "indoors", "private", "no_recall"],
+  "heal_rate": 30,
+  "mana_rate": 30,
+  "exits": {
+   "north": {
+    "to": 26312,
+    "description": "You see nothing but more briars. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26231,
+    "description": "You see the forest. \n",
+    "keyword": "briars west",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 26311,
+  "name": "Inside a Dark Cave",
+  "description": "Walls of clawed stone surround you on all sides. A large pool in the\ncenter of the room ripples as drops of water fall from the ceiling. A few\nhalf eaten bodies lie around the room aging like fine wine. To the east is\nWild Wood. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 26258,
+    "description": "You see more forest. \n",
+    "keyword": "stone door",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 26312,
+  "name": "Within the Briar Patch",
+  "description": "You attempt to stand within a jagged briar patch. Each step you take rips\nand tears at your clothing and body. Unlike most briars you've ever seen,\nthese seem to be stronger as though they're made of metal. A dead kobold\nhangs suspended from the ground not far to your left. Slowly the briars\nbegin to move around you, cutting through your skin. To the north is nothing\nbut more briars. To the east you see a small path leading out of the briar\npatch. \n",
+  "sector_type": 3,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall"],
+  "heal_rate": 30,
+  "mana_rate": 30,
+  "exits": {
+   "east": {
+    "to": 26313,
+    "description": "You see a small path. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26310,
+    "description": "You see nothing but more briars. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26313,
+  "name": "The Beginning of a Stream",
+  "description": "Near your feet, a small stream trickles from the rocks to the south. The\nstream flows north into a nice size wading pool. You can make out the faint\nsmell of something burning to the north, beyond what appears to be the walls\nof a city. To the east you can see a magnificent tree bursting through the\nforest almost reaching the heavens. To the west there is an opening into the\nbriar patch. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26316,
+    "key": 0
+   },
+   "east": {
+    "to": 26314,
+    "key": 0
+   },
+   "west": {
+    "to": 26312,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26314,
+  "name": "Before a Giant Oak Tree",
+  "description": "You attempt to stand within a jagged briar patch. Each step you take rips\nand tears at your clothing and body. Unlike most briars you've ever seen,\nthese seem to be stronger as though they're made of metal. A dead kobold\nhangs suspended from the ground not far to your left. Slowly the briars\nbegin to move around you, cutting through your skin. To the west you can\nmake out the forest. To the north is nothing but more briars. \n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 26315,
+    "description": "You see a very large oak tree. \n",
+    "keyword": "bark door",
+    "key": 26200,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 26313,
+    "description": "You see a small stream. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26315,
+  "name": "The Druid Sanctum",
+  "description": "You stand in a large opened area within the oak tree. Hundreds of tiny\nfairies fly away from you and up the shaft of the tree. To the center there\nseems to be some kind of chair made from the earth surrounding it. Vines,\nleaves, even the soil has been melded together to form this weird looking\nseat. The power emanating from here is incredible. \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 26314,
+    "description": "You see a large mass of bark. \n",
+    "keyword": "bark door",
+    "key": 26200,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 26316,
+  "name": "Next to a Wading Pool",
+  "description": "A clear pool of water reflects the light back up onto the bottom sides of\nthe surrounding trees. Small ripples form as a frog jumps from the edge into\nthe pool and disappears into the depths. A paranoid sparrow takes to flight\nas you draw near. To the south you can see the stream that feeds the pool.\nTo the north you can see the walls of a city. \n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 26317,
+    "description": "You see a path winding in the direction of a city. \n",
+    "key": 0
+   },
+   "south": {
+    "to": 26313,
+    "description": "You see the beginning of a stream. \n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 26317,
+  "name": "On the Path",
+  "description": "You stand on a path around the outskirts of the city walls. The massive\nwall stretches far to the east and west. You can't help but wonder what is\ngoing on on the other side of this obsticle blocking your sight into the\ncity beyond. A distinct burning odor catches your attention as you get\ncloser and closer. An odd smell, like that of a burning animal. To the east\nyou can see the southern entrance to the city. To the south you can see a\npool of water. \n",
+  "sector_type": 2,
+  "room_flags": ["no_recall"],
+  "exits": {
+   "south": {
+    "to": 26316,
+    "description": "You see a small stream. \n",
+    "key": 0
+   },
+   "west": {
+    "to": 26319,
+    "key": 26200,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
+   }
+  }
+ },
+ {
+  "vnum": 26318,
+  "name": "Outside the South Gate",
+  "description": "An eleborate archway carved entirely from stone bridges the walls\nsurrounding the city. Suspended before you are two extremely thick iron\ngates, through which you can glimpse into the city. There seem to be no\nguards attending the gate. A path follows the city walls to the west. The\ncity of Myth Drannor lies to the north. \n",
+  "sector_type": 1,
+  "room_flags": ["no_mob"]
+ },
+ {
+  "vnum": 26319,
+  "name": "Within the Spirit Realm",
+  "description": "",
+  "sector_type": 0,
+  "room_flags": ["no_mob", "indoors", "private", "no_recall", "consecrated"],
+  "exits": {
+   "east": {
+    "to": 26317,
+    "key": 26200,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass"]
+   }
+  }
+ }
+]

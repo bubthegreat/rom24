@@ -1,0 +1,202 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0,
+    "cabal": "empire"
+   }
+  },
+  "vnum": 8100,
+  "name": "healer shaman",
+  "short_descr": "the old shaman",
+  "long_descr": "An old shaman stands here healing the troops.\n",
+  "description": "You peer at thi withered old man.  His eyes are sunk back into his\nsockets.  His old pale skin showing out from under his many robes.  His hair\ngreesy and held back with a leather strap, but you can sense a magic about\nhim.  Perhaps it's nothing, but he doesn't seem like he's aged a day in his\nlife.  S \n",
+  "race": "unique",
+  "sex": 1,
+  "level": 60,
+  "alignment": -1000,
+  "act": ["npc", "sentinel", "stay_area", "healer"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts"],
+  "hitroll": 56,
+  "hit_dice": [80, 125, 1234],
+  "mana_dice": [300, 200, 1000],
+  "dam_dice": [5, 10, 5],
+  "dam_type": 28,
+  "armor": [0, 0, 0, 0],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0,
+    "cabal": "empire",
+    "progs": {
+     "greet": "greet_prog_outer_guardian",
+     "death": "death_prog_outer_guardian",
+     "attack": "attack_prog_outer_guardian",
+     "move": "move_prog_outer_guardian"
+    }
+   }
+  },
+  "vnum": 8101,
+  "name": "outer champion imperial",
+  "short_descr": "the Champion of Order",
+  "long_descr": "An Imperial champion of order guards the gates against invasion.\n",
+  "description": "The Emperor's hand picked minion. This giant beast was sworn to\nprotect the Emperor at all costs, even with his own life. His body\nis dressed in the finest armor the empire has to offer, and his\nblade infused with the magical energies of the elves.\n",
+  "race": "troll",
+  "sex": 1,
+  "level": 60,
+  "alignment": -1000,
+  "act": ["npc", "sentinel", "warrior", "nopurge", "no_track", "outer_guardian", "banker"],
+  "affected_by": ["detect_invis", "detect_hidden", "haste"],
+  "off_flags": ["bash", "berserk", "disarm", "kick", "dirt_kick"],
+  "imm_flags": ["summon", "charm"],
+  "res_flags": ["weapon", "poison", "disease"],
+  "vuln_flags": ["fire", "acid"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 80,
+  "hit_dice": [2, 500, 8000],
+  "mana_dice": [1, 1, 4999],
+  "dam_dice": [5, 5, 30],
+  "dam_type": 7,
+  "armor": [-700, -700, -700, -700],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 5,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0,
+    "cabal": "empire",
+    "progs": {
+     "greet": "greet_prog_centurion"
+    }
+   }
+  },
+  "vnum": 8102,
+  "name": "imperial centurion",
+  "short_descr": "an Imperial Centurion",
+  "long_descr": "A Centurion stands here, collecting tithe for the Empire.\n",
+  "description": "This Centurion of the Empire stands, blocking the road. He demands\npayment to pass as he collects tithe for the Empire.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 1,
+  "alignment": -1000,
+  "act": ["npc", "update_always"],
+  "off_flags": ["bash", "disarm", "dodge", "kick", "dirt_kick", "parry", "trip", "crush", "assist_vnum"],
+  "imm_flags": ["summon", "charm"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 3,
+  "hit_dice": [1, 1, 0],
+  "mana_dice": [1, 1, 0],
+  "dam_dice": [1, 1, 0],
+  "dam_type": 3,
+  "armor": [0, 0, 0, 0],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 75,
+    "attacks": 0,
+    "quest_credits": 3,
+    "cabal": "empire",
+    "progs": {
+     "greet": "greet_prog_inner_guardian",
+     "death": "death_prog_inner_guardian"
+    }
+   }
+  },
+  "vnum": 8103,
+  "name": "imperial taskmaster inner guardian",
+  "short_descr": "the Imperial Taskmaster",
+  "long_descr": "The Imperial Taskmaster looms here, barking out the Emperor's orders.\n",
+  "description": "A massive giant paces along the chamber, training the lesser oaths and citizens beneath\nhim in the art of warfare and of the imperial ways. He is the voice of the Emperor and\nthe last defense against any who comes to pry the codex from his unending vigil. Stout\nand skilled at battle, the sneer that cuts across his face almost seems to welcome any\nto try their hand at besting him, and stealing away his meaning in this life.\n",
+  "race": "fire",
+  "sex": 1,
+  "level": 60,
+  "alignment": -1000,
+  "act": ["npc", "sentinel", "stay_area", "warrior", "nopurge", "inner_guardian", "no_track"],
+  "off_flags": ["area_attack", "disarm", "trip", "attack_evil"],
+  "imm_flags": ["summon", "charm"],
+  "res_flags": ["weapon", "bash", "fire", "negative"],
+  "vuln_flags": ["cold", "lightning", "mental"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 20,
+  "hit_dice": [2, 500, 6000],
+  "mana_dice": [1, 1, 4999],
+  "dam_dice": [5, 5, 40],
+  "dam_type": 3,
+  "armor": [-900, -900, -900, -900],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 4,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 8120,
+  "name": "imperial robed shopkeeper",
+  "short_descr": "A robed mage",
+  "long_descr": "A robed mage is here, selling his strange artifacts.\n",
+  "description": "Busying himself within the vast library of the Fortress, this mage\nconsults the many volumes of potion brewing on the shelves creating many\nwonderful brews for the imperial army to use.  While not a perfect specimen\nas the Empire prefers, this mage was inducted to serve them as the head\nbrewmaster in exchange for the knowledge within the library.  \n",
+  "race": "human",
+  "sex": 2,
+  "level": 55,
+  "alignment": -1000,
+  "act": ["npc", "sentinel", "stay_area", "mage"],
+  "affected_by": ["detect_invis", "detect_hidden"],
+  "imm_flags": ["summon", "charm", "magic", "weapon", "bash", "pierce", "slash", "fire", "acid", "poison", "negative", "holy", "energy", "mental", "disease", "sound", "silver", "iron"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 45,
+  "hit_dice": [1, 1, 7500],
+  "mana_dice": [1, 1, 7500],
+  "dam_dice": [1, 1, 60],
+  "dam_type": 19,
+  "armor": [-500, -500, -500, -500],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ }
+]

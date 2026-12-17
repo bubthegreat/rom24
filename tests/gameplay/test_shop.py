@@ -5,8 +5,11 @@ buy_type always scored 0, plus a nonexistent ``item.sell_extract`` attribute,
 ``item.get()`` called with no arg, and a broken ``obj_to_keeper``). These lock
 the buy/sell/list loop in the Midgaard general store (room 3010, the grocer).
 """
-from helpers import make_pc, spawn_item, run
-from rom24 import merc
+
+from helpers import make_pc, run, spawn_item
+
+from rom24 import shop_utils
+from rom24.flags import ExtraFlag
 
 
 def test_list_shows_stock(booted_world):
@@ -28,12 +31,30 @@ def test_buy_adds_item_deducts_coin(booted_world):
     assert pc.gold * 100 + pc.silver < wealth0, "buy did not deduct any coin"
 
 
+def test_list_shows_unlimited_quantity_for_shop_inventory_items(booted_world):
+    """A shop-inventory item (stock's ITEM_INVENTORY) lists with an
+    unlimited '--' quantity. Checking ``item.inventory`` (contained
+    sub-items) instead of ``item.flags.inventory`` listed it with a
+    plain count instead."""
+    pc = make_pc(name="Browser2", room_vnum=3010)
+    keeper = shop_utils.find_keeper(pc)
+    assert keeper is not None, "no shopkeeper found in the grocer's room"
+    torch = spawn_item(3030, keeper)
+    torch.extra_flags |= ExtraFlag.INVENTORY
+
+    out = run(pc, "list")
+
+    lines = [line for line in out.splitlines() if "torch" in line.lower()]
+    assert lines, "list did not show the torch: %r" % out[:200]
+    assert "--" in lines[0], "shop-inventory torch was not listed as unlimited: %r" % lines[0]
+
+
 def test_sell_pays_coin_removes_item(booted_world):
     """'sell' pays the player and takes the item away (the fixed path)."""
     pc = make_pc(name="Vendor", room_vnum=3010)
     pc.gold = 0
     pc.silver = 0
-    lantern = spawn_item(3031, pc)        # a hooded brass lantern (worth > 0)
+    lantern = spawn_item(3031, pc)  # a hooded brass lantern (worth > 0)
     lid = lantern.instance_id
     out = run(pc, "sell lantern")
     assert "you sell" in out.lower(), "sell did not complete: %r" % out

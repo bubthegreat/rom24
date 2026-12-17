@@ -1,0 +1,2036 @@
+[
+ {
+  "vnum": 8400,
+  "name": "An expanse branching from the Dragon Sea",
+  "description": "A wide area of water branches southward from the Dragon Sea here.  Two\nmountains on either side of the expanse and a general decline in height have\ncreated rapids heading in the southern direction.  The white water furiously\nfizzes and boils around you, occasionally splashing up into the air.  The\ncliff walls towards the east and west are much too steep to climb, blocking\nany travel in those directions.  The uncontrollable force of the rapids\nforce you to head southward, where they appear to calm into a wide area of\nwater.  \n",
+  "sector_type": 6,
+  "room_flags": ["dark", "no_mob", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 8401,
+    "description": "In this direction, the rapids appear to calm and settle into a wide area\nof water.  \n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "d",
+    "description": "The rapids slosh and fizz violently, dragging you towards the south.  \n"
+   },
+   {
+    "keyword": "down",
+    "description": "The rapids slosh and fizz violently, dragging you towards the south.  \n"
+   },
+   {
+    "keyword": "u",
+    "description": "The sky is spread out above you.\n"
+   },
+   {
+    "keyword": "up",
+    "description": "The sky is spread out above you.\n"
+   },
+   {
+    "keyword": "w",
+    "description": "In this direction, the cliff face creates an unsurmountable wall.\n"
+   },
+   {
+    "keyword": "west",
+    "description": "In this direction, the cliff face creates an unsurmountable wall.\n"
+   },
+   {
+    "keyword": "e",
+    "description": "In this direction, the cliff face creates an unsurmountable wall.\n"
+   },
+   {
+    "keyword": "east",
+    "description": "In this direction, the cliff face creates an unsurmountable wall.\n"
+   },
+   {
+    "keyword": "n",
+    "description": "The immense force of the rapids prevent any travel back in this direction.  \n"
+   },
+   {
+    "keyword": "north",
+    "description": "The immense force of the rapids prevent any travel back in this direction.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8401,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Strangely enough,\nthis area of water has never been charted.  Protruding from the surface of\nthe shallow water here is a rotting wooden ship's mast and scanning below\nreveals a shipwreck.  Towards the north, rapids feed the ocean with such\nintensity that travel is impossible.  In every other direction, an ocean of\nwater awaits the daring.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8400,
+    "description": "Rapids pour into this ocean from the north with great ferocity, making\ntravel in this direction impossible.  \n",
+    "key": 0
+   },
+   "east": {
+    "to": 8402,
+    "key": 0
+   },
+   "south": {
+    "to": 8432,
+    "key": 0
+   },
+   "west": {
+    "to": 8403,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "u",
+    "description": "The sky is spread out above you.\n"
+   },
+   {
+    "keyword": "up",
+    "description": "The sky is spread out above you.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8402,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the north make traversing in that direction\nimpossible.  Towards the south and west, however, the waters of the Lost\nOcean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8431,
+    "key": 0
+   },
+   "south": {
+    "to": 8433,
+    "key": 0
+   },
+   "west": {
+    "to": 8401,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8403,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see towards the south\nand east.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the north and west make traversing in\nthose directions impossible.  Towards the south and east, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8401,
+    "key": 0
+   },
+   "south": {
+    "to": 8404,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8404,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the west make traversing in that\ndirection impossible.  Towards the north, south, and east, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8403,
+    "key": 0
+   },
+   "east": {
+    "to": 8432,
+    "key": 0
+   },
+   "south": {
+    "to": 8405,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8405,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the west make traversing in that\ndirection impossible.  Towards the north, south, and east, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8404,
+    "key": 0
+   },
+   "east": {
+    "to": 8444,
+    "key": 0
+   },
+   "south": {
+    "to": 8406,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8406,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the west make traversing in that\ndirection impossible.  Towards the north, south, and east, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8405,
+    "key": 0
+   },
+   "east": {
+    "to": 8445,
+    "key": 0
+   },
+   "south": {
+    "to": 8407,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8407,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the west make traversing in that\ndirection impossible.  Towards the north, south, and east, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  A slight\nshimmering object can be seen at the bottom of the ocean.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8406,
+    "key": 0
+   },
+   "east": {
+    "to": 8446,
+    "key": 0
+   },
+   "south": {
+    "to": 8408,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "object",
+    "description": "Upon closer inspection, you realize the shimmering the object is a chest.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8408,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the west make traversing in that direction\nimpossible.  Towards the north, south, and east, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8407,
+    "key": 0
+   },
+   "east": {
+    "to": 8447,
+    "key": 0
+   },
+   "south": {
+    "to": 8409,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8409,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the west make traversing in that direction\nimpossible.  Towards the north, south, and east, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8408,
+    "key": 0
+   },
+   "east": {
+    "to": 8448,
+    "key": 0
+   },
+   "south": {
+    "to": 8410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8410,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see towards the north\nand east.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the south and west make traversing in\nthose directions impossible.  Towards the north and east, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8409,
+    "key": 0
+   },
+   "east": {
+    "to": 8411,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8411,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the south make traversing in that direction\nimpossible.  Towards the north, east, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8448,
+    "key": 0
+   },
+   "east": {
+    "to": 8413,
+    "key": 0
+   },
+   "west": {
+    "to": 8410,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8412,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nTowards the inner isle, the brush seems to thicken considerably, blocking\npassage.  The beach continues towards the west, and the thick underbrush has\nspread towards the east, halting travel.  The ocean can be ventured to the\nsouth.  \n",
+  "sector_type": 2,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "south": {
+    "to": 8452,
+    "key": 0
+   },
+   "west": {
+    "to": 8458,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8413,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the south make traversing in that direction\nimpossible.  Towards the north, east, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8449,
+    "key": 0
+   },
+   "east": {
+    "to": 8414,
+    "key": 0
+   },
+   "west": {
+    "to": 8411,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8414,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the south make traversing in that direction\nimpossible.  Towards the north, east, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8450,
+    "key": 0
+   },
+   "east": {
+    "to": 8415,
+    "key": 0
+   },
+   "west": {
+    "to": 8413,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8415,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the south make traversing in that direction\nimpossible.  Towards the north, east, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8451,
+    "key": 0
+   },
+   "east": {
+    "to": 8416,
+    "key": 0
+   },
+   "west": {
+    "to": 8414,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8416,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the south make traversing in that\ndirection impossible.  Towards the north, east, and west, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8452,
+    "key": 0
+   },
+   "east": {
+    "to": 8417,
+    "key": 0
+   },
+   "west": {
+    "to": 8415,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8417,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the south make traversing in that\ndirection impossible.  Towards the north, east, and west, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8453,
+    "key": 0
+   },
+   "east": {
+    "to": 8418,
+    "key": 0
+   },
+   "west": {
+    "to": 8416,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8418,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the south make traversing in that direction\nimpossible.  Towards the north, east, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8443,
+    "key": 0
+   },
+   "east": {
+    "to": 8419,
+    "key": 0
+   },
+   "west": {
+    "to": 8417,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8419,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see towards the north\nand west.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the south and east make traversing in\nthose directions impossible.  Towards the north and west, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8420,
+    "key": 0
+   },
+   "west": {
+    "to": 8418,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8420,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the east make traversing in that direction\nimpossible.  Towards the north, south, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8421,
+    "key": 0
+   },
+   "south": {
+    "to": 8419,
+    "key": 0
+   },
+   "west": {
+    "to": 8443,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8421,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the east make traversing in that direction\nimpossible.  Towards the north, south, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8422,
+    "key": 0
+   },
+   "south": {
+    "to": 8420,
+    "key": 0
+   },
+   "west": {
+    "to": 8442,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8422,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the east make traversing in that direction\nimpossible.  Towards the north, south, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8423,
+    "key": 0
+   },
+   "south": {
+    "to": 8421,
+    "key": 0
+   },
+   "west": {
+    "to": 8441,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8423,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the east make traversing in that direction\nimpossible.  Towards the north, south, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8424,
+    "key": 0
+   },
+   "south": {
+    "to": 8422,
+    "key": 0
+   },
+   "west": {
+    "to": 8440,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8424,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the east make traversing in that direction\nimpossible.  Towards the north, south, and west, however, the waters of the\nLost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8425,
+    "key": 0
+   },
+   "south": {
+    "to": 8423,
+    "key": 0
+   },
+   "west": {
+    "to": 8439,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8425,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the east make traversing in that\ndirection impossible.  Towards the north, south, and west, however, the\nwaters of the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8426,
+    "key": 0
+   },
+   "south": {
+    "to": 8424,
+    "key": 0
+   },
+   "west": {
+    "to": 8438,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8426,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see towards the south\nand west.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the north and east make traversing in\nthat direction impossible.  Towards the south and west, however, the waters\nof the Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "south": {
+    "to": 8425,
+    "key": 0
+   },
+   "west": {
+    "to": 8427,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8427,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the north make traversing in that direction\nimpossible.  Towards the south and west, however, the waters of the Lost\nOcean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8426,
+    "key": 0
+   },
+   "south": {
+    "to": 8438,
+    "key": 0
+   },
+   "west": {
+    "to": 8428,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8428,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the north make traversing in that direction\nimpossible.  Towards the south and west, however, the waters of the Lost\nOcean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8427,
+    "key": 0
+   },
+   "south": {
+    "to": 8437,
+    "key": 0
+   },
+   "west": {
+    "to": 8429,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8429,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the north make traversing in that\ndirection impossible.  Towards the south and west, however, the waters of\nthe Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8428,
+    "key": 0
+   },
+   "south": {
+    "to": 8436,
+    "key": 0
+   },
+   "west": {
+    "to": 8430,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8430,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all directions.\nThe water is calm, gently rising and falling beneath you.  Fish from beneath\nthe surface occasionally spring out of the water and disappear as quickly as\nthey came, leaving behind nothing more than a small splash and a ripple of\nwater.  Jagged cliffs to the north make traversing in that direction\nimpossible.  Towards the south and west, however, the waters of the Lost\nOcean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8429,
+    "key": 0
+   },
+   "south": {
+    "to": 8435,
+    "key": 0
+   },
+   "west": {
+    "to": 8431,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8431,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in all\ndirections.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  Jagged cliffs to the north make traversing in that\ndirection impossible.  Towards the south and west, however, the waters of\nthe Lost Ocean continue as far as the eye can see.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8430,
+    "key": 0
+   },
+   "south": {
+    "to": 8434,
+    "key": 0
+   },
+   "west": {
+    "to": 8402,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8432,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in every\ndirection.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  In the distance to the southeast you can make out the\nshrubbery of an island.  The water continues in all directions.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8401,
+    "key": 0
+   },
+   "east": {
+    "to": 8433,
+    "key": 0
+   },
+   "south": {
+    "to": 8444,
+    "key": 0
+   },
+   "west": {
+    "to": 8404,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8433,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the south lies a tropical island, but a rock\noutcropping prevents you from landing in this location.  The water stretches\nnorth, east, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8402,
+    "key": 0
+   },
+   "east": {
+    "to": 8434,
+    "key": 0
+   },
+   "west": {
+    "to": 8432,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8434,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the south, a bay, surrounded on all sides by rock\noutcroppings, lies.  The water stretches north, east, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8431,
+    "key": 0
+   },
+   "east": {
+    "to": 8435,
+    "key": 0
+   },
+   "south": {
+    "to": 8454,
+    "key": 0
+   },
+   "west": {
+    "to": 8433,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8435,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the south lies a tropical island, but a rock\noutcropping prevents you from landing in this location.  The water stretches\nnorth, east, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8430,
+    "key": 0
+   },
+   "east": {
+    "to": 8436,
+    "key": 0
+   },
+   "west": {
+    "to": 8434,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8436,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the south lies a beach of a tropical island.  The\nwater stretches north, east, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8429,
+    "key": 0
+   },
+   "east": {
+    "to": 8437,
+    "key": 0
+   },
+   "south": {
+    "to": 8462,
+    "key": 0
+   },
+   "west": {
+    "to": 8435,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8437,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the south lies a beach of a tropical island.  The\nwater stretches north, east, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8428,
+    "key": 0
+   },
+   "east": {
+    "to": 8438,
+    "key": 0
+   },
+   "south": {
+    "to": 8455,
+    "key": 0
+   },
+   "west": {
+    "to": 8436,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8438,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in every\ndirection.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  A massive rock juts out of the water here, and a ship\nappears to have impaled itself upon it, sealing its fate.  In the distance\nto the southwest you can make out the shrubbery of an island.  The water\ncontinues in all directions.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8427,
+    "key": 0
+   },
+   "east": {
+    "to": 8425,
+    "key": 0
+   },
+   "south": {
+    "to": 8439,
+    "key": 0
+   },
+   "west": {
+    "to": 8437,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8439,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the west lies a tropical island, but a rock\noutcropping prevents you from being able to make landfall in this location. \nThe water stretches south, north, and east.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8438,
+    "key": 0
+   },
+   "east": {
+    "to": 8424,
+    "key": 0
+   },
+   "south": {
+    "to": 8440,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8440,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the west lies a beach of a tropical island.  The\nwater stretches south, north, and east.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8439,
+    "key": 0
+   },
+   "east": {
+    "to": 8423,
+    "key": 0
+   },
+   "south": {
+    "to": 8441,
+    "key": 0
+   },
+   "west": {
+    "to": 8456,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8441,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the west lies a tropical island, but a rock\noutcropping prevents you from landing in this location.  The water stretches\nsouth, north, and east.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8440,
+    "key": 0
+   },
+   "east": {
+    "to": 8422,
+    "key": 0
+   },
+   "south": {
+    "to": 8442,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8442,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the west lies a beach of a tropical island.  The\nwater stretches south, north, and east.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8441,
+    "key": 0
+   },
+   "east": {
+    "to": 8421,
+    "key": 0
+   },
+   "south": {
+    "to": 8443,
+    "key": 0
+   },
+   "west": {
+    "to": 8457,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8443,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in every\ndirection.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  In the distance to the northwest you can make out the\nshrubbery of an island.  The water continues in all directions.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8442,
+    "key": 0
+   },
+   "east": {
+    "to": 8420,
+    "key": 0
+   },
+   "south": {
+    "to": 8418,
+    "key": 0
+   },
+   "west": {
+    "to": 8453,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8444,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the east lies a beach of a tropical island.  The\nwater stretches north, south, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8432,
+    "key": 0
+   },
+   "east": {
+    "to": 8461,
+    "key": 0
+   },
+   "south": {
+    "to": 8445,
+    "key": 0
+   },
+   "west": {
+    "to": 8405,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8445,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the east lies a tropical island, but the thick\novergrowth prevents you from landing in this location.  The water stretches\nnorth, south, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8444,
+    "key": 0
+   },
+   "south": {
+    "to": 8446,
+    "key": 0
+   },
+   "west": {
+    "to": 8406,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8446,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the east lies a beach of a tropical island.  The\nwater stretches north, south, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8445,
+    "key": 0
+   },
+   "east": {
+    "to": 8460,
+    "key": 0
+   },
+   "south": {
+    "to": 8447,
+    "key": 0
+   },
+   "west": {
+    "to": 8407,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8447,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the east lies a tropical island, but the thick\novergrowth prevents you from landing in this location.  The water stretches\nnorth, south, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8446,
+    "key": 0
+   },
+   "south": {
+    "to": 8448,
+    "key": 0
+   },
+   "west": {
+    "to": 8408,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8448,
+  "name": "The Lost Ocean",
+  "description": "This area of water stretches out as far as you can see in every\ndirection.  The water is calm, gently rising and falling beneath you.  Fish\nfrom beneath the surface occasionally spring out of the water and disappear\nas quickly as they came, leaving behind nothing more than a small splash and\na ripple of water.  In the distance to the northeast you can make out the\nshrubbery of an island.  The water continues in all directions.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8447,
+    "key": 0
+   },
+   "east": {
+    "to": 8449,
+    "key": 0
+   },
+   "south": {
+    "to": 8411,
+    "key": 0
+   },
+   "west": {
+    "to": 8409,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8449,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the north lies a beach of a tropical island.  The\nwater stretches south, east, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8459,
+    "key": 0
+   },
+   "east": {
+    "to": 8450,
+    "key": 0
+   },
+   "south": {
+    "to": 8413,
+    "key": 0
+   },
+   "west": {
+    "to": 8448,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8450,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the north lies a tropical island, but a cliff face\nprevents you from landing in this location.  The water stretches south,\neast, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 8451,
+    "key": 0
+   },
+   "south": {
+    "to": 8414,
+    "key": 0
+   },
+   "west": {
+    "to": 8449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8451,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the north lies a beach of a tropical island.  The\nwater stretches south, east, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8458,
+    "key": 0
+   },
+   "east": {
+    "to": 8452,
+    "key": 0
+   },
+   "south": {
+    "to": 8415,
+    "key": 0
+   },
+   "west": {
+    "to": 8450,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8452,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the north lies a beach of a tropical island.  The\nwater stretches south, east, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8412,
+    "key": 0
+   },
+   "east": {
+    "to": 8453,
+    "key": 0
+   },
+   "south": {
+    "to": 8416,
+    "key": 0
+   },
+   "west": {
+    "to": 8451,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8453,
+  "name": "The Lost Ocean",
+  "description": "The water is calm, gently rising and falling beneath you.  Fish from\nbeneath the surface occasionally spring out of the water and disappear as\nquickly as they came, leaving behind nothing more than a small splash and a\nripple of water.  Towards the north lies a tropical island, but a cliff face\nprevents you from landing in this location.  The water stretches south,\neast, and west.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_mob", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 8443,
+    "key": 0
+   },
+   "south": {
+    "to": 8417,
+    "key": 0
+   },
+   "west": {
+    "to": 8452,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8454,
+  "name": "A bay enclosed by cliff walls",
+  "description": "Rocks enclose this bay smugly into the side of the tropical island. \nWater plummets from the top of some of the higher rocks, creating majestic\nwaterfalls.  High above you, palm trees and other tropical vegetation stand\nat the edge of the cliffs, gazing down over the bay and the ocean.  Towards\nthe north, the Lost Ocean can be returned to.  \n",
+  "sector_type": 6,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8434,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "object",
+    "description": "Upon closer inspection, you make out that the shimmering object is a chest.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8455,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nTowards the inner isle, the brush seems to thicken considerably, blocking\npassage.  The beach continues towards the west.  An outcropping of rocks\nblocks passage towards the east.  \n",
+  "sector_type": 2,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8437,
+    "key": 0
+   },
+   "west": {
+    "to": 8462,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8456,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nTowards the inner isle, the brush seems to thicken considerably, blocking\npassage.  Rock outcroppings block both the north and south directions,\nmaking this beach a dead end.  The ocean is back to the east.  \n",
+  "sector_type": 2,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8440,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8457,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nThe jungle is too thick to enter from any direction and rock outcroppings\nblock the beach towards the north and south.  The ocean is back east.  \n",
+  "sector_type": 2,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8442,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8458,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nTowards the inner isle, the brush seems to thicken considerably, blocking\npassage.  The beach continues towards the east, and a cliff rises into the\nair to the west, halting travel.  The ocean can be ventured to the south.  A\ncurious-looking plant stands here in the middle of the beach.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8412,
+    "key": 0
+   },
+   "south": {
+    "to": 8451,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plant",
+    "description": "This small plant's leaves glow softly.  You might be able to get one of\nthe leaves and examine it further.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8459,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nThe jungle is too thick to enter towards the north and rock outcroppings\nblock the beach towards the east and west, blocking travel in those\ndirections.  The ocean is to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "south": {
+    "to": 8449,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8460,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nRock outcroppings block the beach towards the north and south, blocking\ntravel in that direction.  The ocean is to the west, and you can enter the\njungle to the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8466,
+    "key": 0
+   },
+   "west": {
+    "to": 8446,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8461,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nRock outcroppings block the beach towards the south, blocking travel in that\ndirection.  The ocean is to the west.  You can enter the jungle towards the\neast.  \n",
+  "sector_type": 2,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8463,
+    "key": 0
+   },
+   "west": {
+    "to": 8444,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8462,
+  "name": "Upon a white sand beach",
+  "description": "The waves roll softly onto this white sand beach.  Crabs and other\ncreatures are free to roam about on the otherwise empty beach, and appear to\nhave taken the opportunity to do so.  Palm trees and other tropical\nvegetation grow on the beach undisturbed, and the sound of seagulls and\nflapping wings rings through the air in a routine fashion every few moments.\nTowards the inner isle, the brush seems to thicken considerably, blocking\npassage.  The beach continues towards the east, and the thick underbrush has\nspread towards the west, halting travel.  \n",
+  "sector_type": 2,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8436,
+    "key": 0
+   },
+   "east": {
+    "to": 8455,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8463,
+  "name": "The jungle",
+  "description": "The overgrowth is thick here, blocking passage in most directions. \nTowards the south you can move slightly further, but in the distance you see\nanother wall of brush.  The dirt is rough and covered in vines, leaves, and\ncountless bugs.  The sounds of jungle creatures fill the air around you\neverywhere you turn.  The distant cry of seagulls alert you that the beach\nis towards the west, while the jungles continues south.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "south": {
+    "to": 8464,
+    "key": 0
+   },
+   "west": {
+    "to": 8461,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8464,
+  "name": "The jungle",
+  "description": "The overgrowth is thick here, blocking passage in most directions.  The\njungle has completely overtaken this section of the island, and you can move\nno further in any direction except back north.  The dirt is rough and\ncovered in vines, leaves, and countless bugs.  The sounds of jungle\ncreatures fill the air around you everywhere you turn.  The only traversable\npath is towards the north.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8463,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8466,
+  "name": "The jungle",
+  "description": "The overgrowth is thick here, but pales in comparison to the rest of the\njungle.  It appears to have been purposely cleared to form a path of sorts. \nA soft tropical breeze passing through the trees and the sounds of bugs,\nbirds, and other unknown creatures echo through the tropical isle, giving\nthe surroundings a serene feel.  A makeshift path is slashed through the\njungle growth to the east, and the beach is to the west.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8467,
+    "key": 0
+   },
+   "west": {
+    "to": 8460,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8467,
+  "name": "The jungle",
+  "description": "The overgrowth is thick here, but pales in comparison to the rest of the\njungle.  It appears to have been purposely cleared to form a path of sorts. \nA soft tropical breeze passing through the trees and the sounds of bugs,\nbirds, and other unknown creatures echo through the tropical isle, giving\nthe surroundings a serene feel.  A makeshift path is slashed through the\njungle growth to the east and west and towards the south.  You can almost\nswear you hear whispering nearby.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8468,
+    "key": 0
+   },
+   "west": {
+    "to": 8466,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8468,
+  "name": "Deep within the jungle",
+  "description": "The overgrowth is thick here, but pales in comparison to the rest of the\njungle.  It appears to have been purposely cleared to form a path of sorts. \nA soft tropical breeze passing through the trees and the sounds of bugs,\nbirds, and other unknown creatures echo through the tropical isle, giving\nthe surroundings a serene feel.  A makeshift path is slashed through the\njungle growth to the east and towards the south.  In the distance to the\neast you can make out smoke through the trees.  \n",
+  "sector_type": 3,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8469,
+    "key": 0
+   },
+   "south": {
+    "to": 8467,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8469,
+  "name": "The southwest corner of a tribal village",
+  "description": "Small huts and tents fill this tiny village in the center of the jungle. \nThe people here feed and live off of the jungle, struggling to survive.  All\nchildren are trained to become warriors here, to hunt and defend the\nvillage.  A number of tribesmen nearby notice your presence and are quick to\ntake action to defend the village.  The jungle is towards the west.  A hut\nlies southward, while the rest of the village lies northward and eastward. \nYou notice a large stone tower towards the northeast.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8477,
+    "key": 0
+   },
+   "east": {
+    "to": 8471,
+    "key": 0
+   },
+   "south": {
+    "to": 8470,
+    "key": 0
+   },
+   "west": {
+    "to": 8468,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8470,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the west\nwall.  The rest of the village is to the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8469,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8471,
+  "name": "The southern end of the village",
+  "description": "Small huts and tents fill this tiny village in the center of the jungle. \nThe people here feed and live off of the jungle, struggling to survive.  All\nchildren are trained to become warriors here, to hunt and defend the\nvillage.  A number of tribesmen nearby notice your presence and are quick to\ntake action to defend the village.  A large hut, clearly of some importance,\nlies southward, while the rest of the village lies westward and eastward. \nYou notice a large stone tower towards the north.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8488,
+    "key": 0
+   },
+   "east": {
+    "to": 8472,
+    "key": 0
+   },
+   "south": {
+    "to": 8478,
+    "key": 0
+   },
+   "west": {
+    "to": 8469,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8472,
+  "name": "The southeastern corner of the tribal village",
+  "description": "Small huts and tents fill this tiny village in the center of the jungle. \nThe people here feed and live off of the jungle, struggling to survive.  All\nchildren are trained to become warriors here, to hunt and defend the\nvillage.  A number of tribesmen nearby notice your presence and are quick to\ntake action to defend the village.  Huts lie to the south and the east,\nwhile the rest of the village lies westward and eastward.  You notice a\nlarge stone tower to the northwest.  A small hole catches your attention.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8473,
+    "key": 0
+   },
+   "east": {
+    "to": 8479,
+    "key": 0
+   },
+   "south": {
+    "to": 8487,
+    "key": 0
+   },
+   "west": {
+    "to": 8471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8473,
+  "name": "The eastern end of the tribal village",
+  "description": "Small huts and tents fill this tiny village in the center of the jungle. \nThe people here feed and live off of the jungle, struggling to survive.  All\nchildren are trained to become warriors here, to hunt and defend the\nvillage.  A number of tribesmen nearby notice your presence and are quick to\ntake action to defend the village.  A hut lies to the east, while the rest\nof the village lies northward and southward.  You notice a large stone tower\nto the west, but cannot seem to enter it from here.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8474,
+    "key": 0
+   },
+   "east": {
+    "to": 8480,
+    "key": 0
+   },
+   "south": {
+    "to": 8472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8474,
+  "name": "The northeastern corner of the tribal village",
+  "description": "Small huts and tents fill this tiny village in the center of the jungle. \nThe people here feed and live off of the jungle, struggling to survive.  All\nchildren are trained to become warriors here, to hunt and defend the\nvillage.  A number of tribesmen nearby notice your presence and are quick to\ntake action to defend the village.  Huts lies to the north and east, while\nthe rest of the village lies south and west.  You notice a large stone tower\nto the southwest.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8482,
+    "key": 0
+   },
+   "east": {
+    "to": 8481,
+    "key": 0
+   },
+   "south": {
+    "to": 8473,
+    "key": 0
+   },
+   "west": {
+    "to": 8475,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8475,
+  "name": "The northern end of the tribal village",
+  "description": "Small huts and tents fill this tiny village in the center of the jungle.\nThe people here feed and live off of the jungle, struggling to survive.  All\nchildren are trained to become warriors here, to hunt and defend the\nvillage.  A number of tribesmen nearby notice your presence and are quick to\ntake action to defend the village.  A wooden hut in the village lies to the\nnorth, while the rest of the village lies east and west.  You notice a large\nstone tower to the south, but cannot seem to enter it from here.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8483,
+    "key": 0
+   },
+   "east": {
+    "to": 8474,
+    "key": 0
+   },
+   "west": {
+    "to": 8476,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8476,
+  "name": "The northwestern corner of the tribal village",
+  "description": "Small huts and tents fill this tiny village in the center of the jungle. \nThe people here feed and live off of the jungle, struggling to survive.  All\nchildren are trained to become warriors here, to hunt and defend the\nvillage.  A number of tribesmen nearby notice your presence and are quick to\ntake action to defend the village.  Huts lie to the north and west, while\nthe rest of the village lies south and east.  You notice a large stone tower\nto the southeast.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8484,
+    "key": 0
+   },
+   "east": {
+    "to": 8475,
+    "key": 0
+   },
+   "south": {
+    "to": 8477,
+    "key": 0
+   },
+   "west": {
+    "to": 8485,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8477,
+  "name": "The western end of the tribal village",
+  "description": "Small huts and tents fill this tiny village in the center of the jungle. \nThe people here feed and live off of the jungle, struggling to survive.  All\nchildren are trained to become warriors here, to hunt and defend the\nvillage.  A number of tribesmen nearby notice your presence and are quick to\ntake action to defend the village.  A hut lies to the west west, while the\nrest of the village lies north and south.  You notice a large stone tower to\nthe east, but cannot seem to enter it from here.  \n",
+  "sector_type": 1,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8476,
+    "key": 0
+   },
+   "south": {
+    "to": 8469,
+    "key": 0
+   },
+   "west": {
+    "to": 8486,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8478,
+  "name": "The tribe shaman hut",
+  "description": "This hut is decorated more than any other hut in the village.  Red cloth\nhangs from spots on the wall, written on in an unknown language.  A\nmakeshift bed of animal hides and fur has been pushed against the back wall\nand a wooden table has been laid down in the center of the room.  The floor\nis carpeted in lion hide, and the clay walls appear quite sturdy for such\nsimplistic make.  Three windows peer out into the jungle on each side of the\nroom save north, where the hut's door and the village are located.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8479,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the east\nwall.  The rest of the village is to the west.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "west": {
+    "to": 8472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8480,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nYou spy something glinting on top of the table.  Fur carpets cover certain\nspots on the ground, likely serving as beds, and a shelf is pushed up\nagainst the east wall, next to a small, open window which lets a refreshing\nbreeze into the room.  The rest of the village is to the west.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "west": {
+    "to": 8473,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "shelf",
+    "description": "This crudely fashioned shelf holds a number of materials within it. \nFirewood, tree bark, animal fur, and other objects await to be used by the\nshelf's owner.  Inspecting the shelf more closely, you realize there is a\nsecret compartment hidden behind a mass of animal hides.  \n"
+   },
+   {
+    "keyword": "table",
+    "description": "Examining the table further, you realize there is an odd key lying on it,\nglinting softly.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8481,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the east\nwall.  The rest of the village is to the west.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "west": {
+    "to": 8474,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8482,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the north\nwall.  The rest of the village is to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "south": {
+    "to": 8474,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8483,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the north\nwall.  The rest of the village is to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "south": {
+    "to": 8475,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8484,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the north\nwall.  The rest of the village is to the south.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "south": {
+    "to": 8476,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8485,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the north\nwall.  The rest of the village is to the east.  A scroll hangs on the\nwestern wall, text written upon it meticulously in a language you can\nunderstand.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8476,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "scroll",
+    "description": "The tarnished scroll, written meticulously, reads:\n \n     'The sun does not rise in the west, but sets in    \n     the north. Nature around us is not what we perceive \n     it to be, only what is shown to us. The Gods feed us,\n     nurture us, and provide us with what we need to survive. \n     Where else would we turn if it not for them? A quick\n     death would await, as opposed to the long, plentiful \n     lives we live currently. If we ignore the Gods and cast\n     them aside, we condemn ourselves to death and the fires of\n     eternity. Through devotion and worship, we shall flourish, \n     and one day become divine. Only when you can see this \n     reality lying before you will you hold the key to the future.'\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8486,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the west\nwall.  The rest of the village is to the east.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "east": {
+    "to": 8477,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8487,
+  "name": "Inside a hut",
+  "description": "This hut is poorly crafted of wood and straw.  The floor is comprised of\nhardened dirt and clay.  A makeshift table sits in the middle of the room\nwith a thin layer of animal hide sprawled out over to serve as a tablecloth.\nFur carpets cover certain spots on the ground, likely serving as beds.  A\nsmall, open window lets a refreshing breeze into the room from the east\nwall.  The rest of the village is to the north.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_gate"],
+  "exits": {
+   "north": {
+    "to": 8472,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8488,
+  "name": "Outside the Tower of Worship",
+  "description": "A massive black iron tower looms above you, thrusting high into the sky. \nA wall of impermeable stone surrounds the gloomy structure, preventing\nintrusion.  A seemingly endless staircase climbs up the tower to the north,\nblocked at five points by guards and massive stone gates.  The sky itself\nseems to darken around you in this place.  You can escape the eerie scene to\nthe south, where the village lies, or venture to the north, where the first\ncheckpoint lies.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8489,
+    "key": 0
+   },
+   "south": {
+    "to": 8471,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8489,
+  "name": "The First Circle",
+  "description": "A massive black iron tower looms over you, thrusting high into the sky. \nA wall of impermeable stone surrounds the gloomy structure, preventing\nintrusion.  A seemingly endless staircase climbs up the tower to the north,\nblocked at four more points by guards and massive stone gates.  The sky\nitself seems to darken around you in this place.  The entrance to the tower\nis towards the south.  The gate here looks more somewhat curious and\nneglected in terms of maintenance, but beyond it the tower staircase\nstretches to the Second Circle.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_gate", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 8490,
+    "keyword": "first",
+    "key": 8432,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 8488,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "gate",
+    "description": "This gate appears quite sturdy, too sturdy for any physical means of\nbreaking it down.  It is made of a hard, grey stone that is impermeable.  A\nsmall object glints in the keyhole near the center of the gate.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8490,
+  "name": "The Second Circle",
+  "description": "A massive black iron tower looms over you, thrusting high into the sky. \nA wall of impermeable stone surrounds the gloomy structure, preventing\nintrusion.  A seemingly endless staircase climbs up the tower to the north,\nblocked at three more points by guards and massive stone gates.  The sky\nitself seems to darken around you in this place.  The lower level of the\ntower is south and beyond the gate to the north the staircase stretches on\nto the Third Circle.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8491,
+    "keyword": "first",
+    "key": 8416,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 8489,
+    "key": 8432,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 8491,
+  "name": "The Third Circle",
+  "description": "A massive black iron tower looms over you, thrusting high into the sky. \nA wall of impermeable stone surrounds the gloomy structure, preventing\nintrusion.  A seemingly endless staircase climbs up the tower to the north,\nblocked at two more points by guards and massive stone gates.  The sky\nitself seems to darken around you in this place.  The lower levels of the\ntower are south and beyond the gate to the north the staircase stretches on\nto the Fourth Circle.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8492,
+    "keyword": "first",
+    "key": 8418,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 8490,
+    "key": 8416,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 8492,
+  "name": "The Fourth Circle",
+  "description": "A massive black iron tower looms over you, thrusting high into the sky. \nA wall of impermeable stone surrounds the gloomy structure, preventing\nintrusion.  A seemingly endless staircase climbs up the tower to the north,\nblocked at one more point by guards and a massive stone gate.  The sky\nitself seems to darken around you in this place.  The lower levels of the\ntower are south and beyond the gate to the north the staircase stretches on\nto the Fifth and final Circle.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8493,
+    "keyword": "first",
+    "key": 8421,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 8491,
+    "key": 8418,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 8493,
+  "name": "The Fifth Circle",
+  "description": "This the final circle of checkpoints climbing the side of the tower.  The\nsky here is pitch-black, illuminated only by your light and the glowing to\nthe north, where the staircase takes a final climb to the tower's peak.  The\nfinal gate stands before you.  The rest of the tower lies back to the south.\nIt is difficult to discern what lies atop the tower to the north from here. \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8494,
+    "keyword": "first",
+    "key": 8430,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "south": {
+    "to": 8492,
+    "key": 8421,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 8494,
+  "name": "Standing at a rift in time and space",
+  "description": "Night falls all around you.  Standing atop the tower, you realize that a\nglowing rift has been torn here leading to an unknown and indescribable\nplace.  The amount of energy flowing through here is immense, creating a\ngreat gust of wind that would knock all but the strongest straight off the\ntower and send them plummeting to certain death.  You can enter the rift,\nbut a choice like this should be taken with great caution, as one never\nknows what may await on the other side.  \n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 8493,
+    "key": 8430,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 8495,
+  "name": "The Realm of the Gods - Temperance",
+  "description": "You stand high above the ground.  Looking down, you can make out the\nshape of Thera itself, but are too far away to see anything specific.  The\nclouds engulf this area, and a certain peace settles in with the comfortable\nbreeze.  You are standing upon a transparent golden road leading high up\ninto the heavens.  White wisps of smoke wander aimlessly in every direction\nyou see.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "nowhere", "no_gate", "no_summon"],
+  "exits": {
+   "up": {
+    "to": 8496,
+    "key": 8453,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 8496,
+  "name": "The Realm of the Gods - Avarice",
+  "description": "Further along the road, the sky around darkens.  The light blue hue has\ntaken on a navy blue color, and the earth seems so far away you can barely\nmake it out.  The air echoes every sound around you, and the light of\nlightning flashes occasionally in the distance.  The scene would create a\nsense of paranoia and increased awareness even in the strongest of men.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 8497,
+    "key": 8454,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "down": {
+    "to": 8495,
+    "key": 8453,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 8497,
+  "name": "The Realm of the Gods - Justice",
+  "description": "Further along the road, the sky around darkens.  The light blue hue has\ntaken on a navy blue color, and the earth seems so far away you can barely\nmake it out.  The air echoes every sound around you, and the light of\nlightning flashes occasionally in the distance.  The scene would create a\nsense of paranoia and increased awareness even in the strongest of men.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 8498,
+    "key": 8455,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "down": {
+    "to": 8496,
+    "key": 8454,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ },
+ {
+  "vnum": 8498,
+  "name": "The Realm of the Gods - Wrath",
+  "description": "Further along the road, the sky around darkens.  The light blue hue has\ntaken on a navy blue color, and the earth seems so far away you can barely\nmake it out.  The air echoes every sound around you, and the light of\nlightning flashes occasionally in the distance.  The scene would create a\nsense of paranoia and increased awareness even in the strongest of men.  The\nsun shines brightly here.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 8499,
+    "key": 8456,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "down": {
+    "to": 8497,
+    "key": 8455,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sun",
+    "description": "In the middle of the darkness, a sun shines brightly.  Peering closer at\nit, you realize that this sun is actually nothing more than a stray mass of\nenergy.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 8499,
+  "name": "The Realm of the Gods - Creation",
+  "description": "You stand at the pinnacle of the heavens.  From here, you can no longer\nsee anything, just blackness all around.  This area is a massive runed\ncircle, gleaming in the darkness and creating a source of light.  At the\nopposite end of the circle, a massive throne of gold, encrusted with the\nmost precious gemstones, has been placed.  Other than the sounds you create,\nall is silent here.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "nowhere", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 3014,
+    "key": 8457,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   },
+   "down": {
+    "to": 8498,
+    "key": 8456,
+    "flags": ["isdoor", "closed", "locked", "pickproof", "nopass", "nobash"]
+   }
+  }
+ }
+]

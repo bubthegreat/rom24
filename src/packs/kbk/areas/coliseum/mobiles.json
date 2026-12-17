@@ -1,0 +1,75 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 26000,
+  "name": "healer gladiator retired",
+  "short_descr": "an old healer",
+  "long_descr": "An old, retired gladiator rests here, tending wounds.\n",
+  "description": "This man is old and wrinkled.  He wears a tattered gladiator\nuniform, but seems to be healing the wounded.\n",
+  "race": "human",
+  "sex": 1,
+  "level": 60,
+  "act": ["npc", "sentinel", "stay_area", "train", "practice", "healer"],
+  "imm_flags": ["summon", "charm", "magic", "weapon", "bash", "pierce", "slash", "fire", "cold", "lightning", "acid", "poison", "negative", "holy", "energy", "mental", "disease", "drowning", "light"],
+  "form": ["edible", "instant_decay", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 50,
+  "hit_dice": [15000, 2, 0],
+  "mana_dice": [15000, 2, 0],
+  "dam_dice": [50, 2, 10],
+  "dam_type": 7,
+  "armor": [-500, -500, -500, -500],
+  "start_pos": 5,
+  "default_pos": 5,
+  "wealth": 1,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 26001,
+  "name": "lion arenalion",
+  "short_descr": "the huge lion",
+  "long_descr": "A huge lion roars at you.\n",
+  "description": "This huge lion is awe-inspiring and bold.  Its teeth are\nrazor-sharp and covered in red blood.  It is very, very angry.\n",
+  "race": "unique",
+  "sex": 3,
+  "level": 55,
+  "alignment": -1999,
+  "act": ["npc", "aggressive", "stay_area"],
+  "off_flags": ["area_attack", "berserk", "disarm", "dodge", "dirt_kick", "tail", "trip", "crush", "assist_vnum"],
+  "imm_flags": ["summon"],
+  "res_flags": ["charm", "slash", "fire"],
+  "vuln_flags": ["holy", "mental"],
+  "form": ["edible", "poison", "animal", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "guts", "tail", "claws"],
+  "hitroll": 50,
+  "hit_dice": [1, 1, 4500],
+  "mana_dice": [0, 0, 1],
+  "dam_dice": [20, 2, 40],
+  "dam_type": 5,
+  "armor": [-250, -250, -250, -250],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 4,
+  "material": "none"
+ }
+]

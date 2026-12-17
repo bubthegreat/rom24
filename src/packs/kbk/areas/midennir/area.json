@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Miden'nir",
+ "credits": "{ 5 15} Copper  Miden'nir",
+ "file_name": "midennir.are",
+ "index": 17,
+ "min_vnum": 3500,
+ "max_vnum": 3599
+}

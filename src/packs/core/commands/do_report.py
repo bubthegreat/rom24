@@ -1,16 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, handler_game, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import api
-from rom24 import handler_game
 
-
-def do_report(ctx):
+def do_report(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_report: say your hp, mana, move and xp to the room."""
     ch = ctx.ch
-    argument = ctx.arg
     ch.send(
         "You say 'I have %d/%d hp %d/%d mana %d/%d mv %d xp.'\n"
         % (ch.hit, ch.max_hit, ch.mana, ch.max_mana, ch.move, ch.max_move, ch.exp)

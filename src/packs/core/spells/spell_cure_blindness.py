@@ -1,9 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, handler_magic, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,22 +21,21 @@ from rom24 import state_checks
     msg_off="!Cure Blindness!",
     msg_obj="",
 )
-def spell_cure_blindness(ctx):
-    sn = ctx.sn
+def spell_cure_blindness(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_cure_blindness: try to dispel blindness on the target. Fails if the target is not blind."""
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
-    if not state_checks.is_affected(victim, const.skill_table["blindness"]):
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_DEFENSIVE spell's target is a character (see SpellCtx.target)
+    if not state_checks.is_affected(victim, "blindness"):
         if victim == ch:
             ch.send("You aren't blind.\n")
         else:
-            handler_game.act(
-                "$N doesn't appear to be blinded.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$N doesn't appear to be blinded.", ch, None, victim, merc.TO_CHAR)
         return
 
-    if handler_magic.check_dispel(level, victim, const.skill_table["blindness"]):
+    if handler_magic.check_dispel(level, victim, "blindness"):
         victim.send("Your vision returns!\n")
         handler_game.act("$n is no longer blinded.", victim, None, None, merc.TO_ROOM)
     else:

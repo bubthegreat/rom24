@@ -1,0 +1,3173 @@
+[
+ {
+  "vnum": 14000,
+  "name": "iron longsword",
+  "short_descr": "an iron longsword",
+  "description": "an ordinary looking iron longsword lies here unused.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 8, 3, 0],
+  "level": 35,
+  "weight": 15,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "longsword iron",
+    "description": "A fine longsword has been crafted from a piece of iron.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14001,
+  "name": "iron spear",
+  "short_descr": "an iron spear",
+  "description": "an long shaft if iron lies here unused.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["spear", 6, 8, 11, 0],
+  "level": 35,
+  "weight": 19,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "iron spear",
+    "description": "A piece of iron has been forged into a spear.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 14002,
+  "name": "banner nightfall",
+  "short_descr": "a banner of Nightfall",
+  "description": "a banner bearing the symbol of an eclipsed sun is here.",
+  "material": "unknown",
+  "item_type": "light",
+  "extra_flags": ["glow", "hum", "evil", "no_drop", "anti_good"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "banner nightfall",
+    "description": "This standard bears the symbol of an eclipsed moon. It is the mark of \none of the greater demons of the Abyss and should not be taken lightly.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 14003,
+  "name": "indigo potion",
+  "short_descr": "an indigo-colored potion",
+  "description": "An indigo colored potion has been left here.",
+  "material": "magic",
+  "item_type": "potion",
+  "extra_flags": ["magic", "bless", "vis_death"],
+  "wear_flags": ["take"],
+  "value": [35, "frenzy", "remove curse", "resist heat", ""],
+  "level": 50,
+  "weight": 1,
+  "cost": 15000
+ },
+ {
+  "vnum": 14004,
+  "name": "collar enslavement",
+  "short_descr": "a collar of enslavement",
+  "description": "a collar bearing the runes of pain and suffering lies waiting for a victim.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "no_drop", "no_remove"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -5,
+    "level": 1
+   },
+   {
+    "location": 13,
+    "modifier": 1,
+    "level": 1
+   },
+   {
+    "location": 3,
+    "modifier": -5,
+    "level": 1
+   },
+   {
+    "location": 14,
+    "modifier": 1,
+    "level": 1
+   },
+   {
+    "location": 12,
+    "modifier": 1,
+    "level": 1
+   },
+   {
+    "location": 5,
+    "modifier": -5,
+    "level": 1
+   },
+   {
+    "location": 4,
+    "modifier": -5,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "collar enslavement",
+    "description": "Dark runes cover this steel collar. Pain and suffering are it's primary \nuse, and the powerful magics bestowed upon it are designed to keep the \nvictim alive for the maximum duration so as to allow the suffering to be \nprolonged. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14005,
+  "name": "demilich eye glow",
+  "short_descr": "the eternal glow of a demilich eye",
+  "description": "a dark red glow burns evilly on the floor.",
+  "material": "unknown",
+  "item_type": "light",
+  "extra_flags": ["glow", "dark", "evil", "no_drop", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 51,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -15,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "eye demilich",
+    "description": "You see some faint motion within it as some unspeakable force idles \ninside it, waiting to be released. The eye is all that remains of one of \nNel'Shadan's previous incarnations on the mortal planes. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14006,
+  "name": "black bone circlet",
+  "short_descr": "the circlet of Nel'Shadan",
+  "description": "a circlet of black bone lies rotting on the ground.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "no_drop", "anti_good", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [53, 53, 53, 53, 1],
+  "level": 51,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -14,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "black bone circlet",
+    "description": "A bit of a human skull has been sliced off from the demilich Nel'Shadan. \nEven in death it contains some of the immortal power of the ancient \nundead. Beware he who dares to control such power. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14007,
+  "name": "scimitar runed",
+  "short_descr": "a runed scimitar",
+  "description": "a steel scimitar woven with unholy runes lies here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic", "anti_good", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 9, 5, 1, 20],
+  "level": 48,
+  "weight": 17,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 48
+   },
+   {
+    "location": 18,
+    "modifier": 7,
+    "level": 48
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "scimitar runed",
+    "description": "A beautfully crafted scimitar has been engraved with the runes of Fear, \nHate, Death, Darkness and pain. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 14008,
+  "name": "band crystal",
+  "short_descr": "a band of dark crystal",
+  "description": "a shimmering band of some strange dark crystal lies here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [24, 24, 24, 24, 5],
+  "level": 40,
+  "weight": 15,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 14009,
+  "name": "ruby ring green",
+  "short_descr": "a ring of green ruby",
+  "description": "an exquisite ring made of green ruby lies here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["hum"],
+  "wear_flags": ["take", "finger"],
+  "value": [25, 25, 25, 25, 10],
+  "level": 45,
+  "weight": 4,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14010,
+  "name": "mace demon head",
+  "short_descr": "a mace made from the head of a screaming demon",
+  "description": "an impaled demon's head lies here screaming in anguish.",
+  "material": "bone",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "dark", "evil", "magic", "no_drop", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 7, 8, 52, 0],
+  "level": 51,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "demon head mace",
+    "description": "This mace has been forged by the most unholy means. A demon's head has \nbeen severed and by divine powers it lives on, screaming in anguish and \nloss as it is used as the basis of a demonic weapon. Only the most \nunholy and evil of heart can hope to control the power contained by it.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14011,
+  "name": "flesh tatters arm",
+  "short_descr": "some tattered bits of flesh",
+  "description": "A pile of bloody tattered flesh moves horribly on the floor.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_drop", "no_remove"],
+  "wear_flags": ["take", "arms"],
+  "value": [41, 41, 41, 41, 0],
+  "level": 45,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -6,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "flesh tatters arm",
+    "description": "These bits of ragged torn flesh seem to still be alive. The bloody \ntatters are woven together into what could be used as sleeves. \n"
+   },
+   {
+    "keyword": "flesh tatters arm",
+    "description": "Bits of torn ragged flesh twitch and spasm with a life of their own.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14012,
+  "name": "sapphire collar",
+  "short_descr": "a sapphire collar",
+  "description": "a wide collar of pure sapphire lies on the ground.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow"],
+  "wear_flags": ["take", "neck"],
+  "value": [31, 31, 31, 31, 0],
+  "level": 45,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14013,
+  "name": "pendant eternity",
+  "short_descr": "a pendant engraved with the word 'Eternity'",
+  "description": "a strange pendant rests on the ground.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "neck"],
+  "value": [40, 40, 40, 40, 1],
+  "level": 51,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 51
+   },
+   {
+    "location": 24,
+    "modifier": -2,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "pendant eternity",
+    "description": "T his beautiful ivory and gold pendant was carved in the temple of Asgard \nby the immortals of honor and duty. It has the word 'Eternity' engraved \non it to represent true honor and duty. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14014,
+  "name": "helm elysium",
+  "short_descr": "an elysium battle helm",
+  "description": "a great helm of pure white almost seems to float in front of you.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "head"],
+  "value": [53, 53, 53, 53, 10],
+  "level": 51,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14015,
+  "name": "plate armor elysium",
+  "short_descr": "a suit of elysium battle armor",
+  "description": "a suit of pure white armor lies here waiting for someone worthy.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [73, 73, 73, 73, 10],
+  "level": 51,
+  "weight": 30,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 51
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 60,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14016,
+  "name": "arm armguard elysium",
+  "short_descr": "a pair of elysium arm guards",
+  "description": "some pure white armguards lie here waiting for someone worthy.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "arms"],
+  "value": [53, 53, 53, 53, 6],
+  "level": 51,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14017,
+  "name": "leggings elysium",
+  "short_descr": "a pair of elysium leggings",
+  "description": "some pure white leggings lie here waiting for someone worthy.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "legs"],
+  "value": [46, 46, 46, 46, 10],
+  "level": 51,
+  "weight": 25,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 35,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14018,
+  "name": "bracelet gold dragon tears",
+  "short_descr": "a bracelet carved from gold dragon tears",
+  "description": "some frozen tears have been carved into a bracelet.",
+  "material": "energy",
+  "item_type": "armor",
+  "extra_flags": ["invis", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "wrist"],
+  "value": [36, 40, 36, 56, 5],
+  "level": 51,
+  "weight": 9,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bracelet tears",
+    "description": "Some gold dragon tears have been frozen and carved into a bracelet.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 14019,
+  "name": "sword forever",
+  "short_descr": "a bastard sword named 'Forever'",
+  "description": "a bastard sword of great power hums on the ground.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "anti_evil", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 10, 5, 20, 48],
+  "level": 52,
+  "weight": 22,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword forever",
+    "description": "After King Arthur's sword Excalibur was returned to the lake the gods \nforged a new blade of pure mithril. This blade was blessed 'Forever' in \nthe name of friendship, and given to the last paladin of the holy grail, \nSir Lancelot. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14020,
+  "name": "razor gloves",
+  "short_descr": "some razor-edged gloves",
+  "description": "a pair of gloves with razor sharp edges lie on the ground.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "hands"],
+  "value": [36, 36, 36, 36, 5],
+  "level": 45,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -2,
+    "level": 45
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14021,
+  "name": "black longsword blade souls",
+  "short_descr": "a longsword forged from the souls of heaven's outcasts",
+  "description": "a blade of pitch-black seems to shimmer with life.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "no_drop", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 8, 6, 30, 0],
+  "level": 52,
+  "weight": 15,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "longsword blade souls black",
+    "description": "The greater lords of the Abyss have gathered the souls of those who did \nnot quite make it to Heaven and have punished them for their goodness by \nenslaving them in the eternal darkness of this blade. The deathknight \nKaranth was given the blade as honor of his service to the dark, and it \nis he who has held the coldness of the trapped souls until now. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 14022,
+  "name": "plate armor outcast",
+  "short_descr": "platemail bearing the mark of an outcast knight",
+  "description": "a suit of tarnished armor with the symbol of a broken blade is here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["evil", "no_drop", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 1,
+  "weight": 30,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": -2,
+    "level": 1
+   },
+   {
+    "location": 3,
+    "modifier": -2,
+    "level": 1
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 1
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 1
+   },
+   {
+    "location": 13,
+    "modifier": -40,
+    "level": 1
+   },
+   {
+    "location": 19,
+    "modifier": -6,
+    "level": 1
+   },
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 1
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "plate armor outcast",
+    "description": "This battered armor has the symbol of a broken sword embossed on it. The \ndeathknight Karanth was given it as punishment for his oathbreaking when \nhe chose the path of corruption and evil in order to obtain immortality. \nHe was forced to wear it until he obtained the unholy sa'angreal for the \ndark gods. Only then would his binding service to the shadowlords of the \nabyss be broken and his life once more his own to pursue. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14023,
+  "name": "signet ring",
+  "short_descr": "a shadowlord's signet ring",
+  "description": "a burning ring of metal lies here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [33, 33, 33, 33, 5],
+  "level": 51,
+  "weight": 4,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -8,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 51
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14024,
+  "name": "emblem insignia",
+  "short_descr": "a shadowlord's insignia",
+  "description": "a dark emblem seems to exude an aura of darknesss.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [40, 40, 40, 40, 5],
+  "level": 51,
+  "weight": 12,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -9,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 15,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 14025,
+  "name": "shadow forsaken shift",
+  "short_descr": "a Forsaken shadow",
+  "description": "a shadow writhes and shifts about on the ground.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "magic", "no_drop", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "body"],
+  "value": [73, 73, 73, 73, 1],
+  "level": 51,
+  "weight": 30,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 24,
+    "modifier": -15,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -25,
+    "level": 51
+   },
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 51
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": 3,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shadow shift forsaken",
+    "description": "The shadow of some powerful immortal being has been left here to face \nthe light. It shifts and writhes about as it tries to hide in the darkness.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 14026,
+  "name": "scroll necronomican parchment",
+  "short_descr": "a page from the necronomican",
+  "description": "a piece of parchment lies here unobserved.",
+  "material": "unknown",
+  "item_type": "scroll",
+  "extra_flags": ["dark", "evil", "magic", "no_drop", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "hold"],
+  "value": [55, "earthquake", "fireball", "gas breath", ""],
+  "level": 51,
+  "weight": 9,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 51
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "scroll necronomican parchment",
+    "description": "A page of the undead necronomican has been torn out and lies waiting for \nsomeone to recite it. Only the darkest and most evil can hope to unleash \neven this small part of the undead book. Beware he who calls upon the dead.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 14027,
+  "name": "dracolich claw",
+  "short_descr": "an ancient dracolich claw",
+  "description": "The skeletal remains of some dragon claw lies here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "dark", "evil", "no_remove", "vis_death"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 8, 7, 5, 0],
+  "level": 52,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 52
+   },
+   {
+    "location": 14,
+    "modifier": -50,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dracolich claw",
+    "description": "The huge skeletal claw of a dead dragon has been severed. Part of it's \npowerful binding magics still remain and it hums sotfly with power. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14028,
+  "name": "dracolich spine coil",
+  "short_descr": "the spine of a dracolich",
+  "description": "a coil of some dragon's spine lies here thrumming softly.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_drop", "no_remove", "vis_death"],
+  "wear_flags": ["take", "about"],
+  "value": [55, 55, 55, 55, 10],
+  "level": 52,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 52
+   },
+   {
+    "location": 17,
+    "modifier": -20,
+    "level": 52
+   },
+   {
+    "location": 14,
+    "modifier": 1,
+    "level": 52
+   },
+   {
+    "location": 13,
+    "modifier": 60,
+    "level": 52
+   },
+   {
+    "location": 2,
+    "modifier": -4,
+    "level": 52
+   },
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dracolich spine",
+    "description": "This is the severed coil of a dracolich spine. Powerful binding magics \nstill remain within it making it hum softly with power. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14029,
+  "name": "dark shield night",
+  "short_descr": "the shield of eternal night",
+  "description": "a dark shield lies on the ground absorbing light.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["hum", "dark", "evil", "invis", "magic", "no_drop", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "shield"],
+  "value": [97, 97, 97, 97, 12],
+  "level": 45,
+  "weight": 36,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "vnum": 14030,
+  "name": "scroll paper",
+  "short_descr": "a blood stained piece of paper",
+  "description": "a piece of paper with bloody hand writing lies here.",
+  "material": "unknown",
+  "item_type": "scroll",
+  "wear_flags": ["take"],
+  "value": [0, "", "", "", ""],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "scroll paper",
+    "description": "Scratchy and staggered writing has been put down in someone's blood:\n\"...then i was taken..o..a keep of great evil where creatures \nof.....watched over the other prisoners as we were tortured in \nthe....those who finally maanged to die despite their collars where  \ntaken by great undead.\n\"I know not what happened to them, but i believe they were used for \nexperiments and as zombie...\n{there is a big mark of blood blotting out most of the page here}\n\"...finally i escaped...a paladin of great strength found me dying and \nusing the last of his divine rights he had me transported outside the \nkeep...now i am dying, unable to move myself any ...\"\nThe writing stops here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14031,
+  "name": "",
+  "short_descr": "",
+  "description": "a shredded corpse lies here in a pool of it's own blood.",
+  "material": "unknown",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge", "no_locate", "fixed"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "",
+    "description": "Someone seems to have been doing some disgusting experiments on this poor body.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14032,
+  "name": "",
+  "short_descr": "",
+  "description": "a mangled corpse lies slumped in a corner.",
+  "material": "unknown",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge", "no_locate", "fixed"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "",
+    "description": "Someone seems to have been doing some disgusting experiments on this poor body.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14033,
+  "name": "",
+  "short_descr": "",
+  "description": "a burnt body lies here stinking up the room.",
+  "material": "unknown",
+  "item_type": "npc_corpse",
+  "extra_flags": ["no_purge", "no_locate", "fixed"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "",
+    "description": "Someone seems to have been doing some disgusting experiments on this poor body.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14034,
+  "name": "symbol servitude locket",
+  "short_descr": "a symbol of servitude",
+  "description": "a strange locket with an unholy symbol lies here. ",
+  "material": "stone",
+  "item_type": "armor",
+  "extra_flags": ["glow", "evil", "magic", "no_drop", "no_remove"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 3],
+  "level": 20,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "symbol servitude locket",
+    "description": "This locket seems to be made of some type of strange material you have \nnever seen before. Just looking at it makes you feel weaker, as if \nsomeone was trying to seduce you from afar. Close inspection, however, \nyields no visible use for the locket. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 14035,
+  "name": "ring necromancy",
+  "short_descr": "a ring of necromancy",
+  "description": "a black ring lies here",
+  "material": "dragonscale",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "anti_good"],
+  "wear_flags": ["take", "finger"],
+  "value": [27, 35, 28, 23, 1],
+  "level": 45,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 45
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 45
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 14036,
+  "name": "bone collar",
+  "short_descr": "a bone collar",
+  "description": "some cracked bones lie here strung loosely together.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [31, 31, 31, 31, 0],
+  "level": 45,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -6,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "bone collar",
+    "description": "Some bones have been strung together to form a loose necklace.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14037,
+  "name": "fountain blood",
+  "short_descr": "a fountain of blood",
+  "description": "a stone fountain pours out blood in a steaming flow",
+  "material": "unknown",
+  "item_type": "fountain",
+  "extra_flags": ["hum", "dark", "evil", "no_purge", "fixed"],
+  "value": [0, 0, "water", 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "fountain",
+    "description": "Warm thick blood squirts in streams into this stone fountain. The flow \nis small but continual, and you shudder to think where the supply comes from.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14038,
+  "name": "key bone",
+  "short_descr": "a bone key",
+  "description": "a piece of bone has been carved into a key and left here.",
+  "material": "unknown",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14039,
+  "name": "well",
+  "short_descr": "a dried cracked well",
+  "description": "a dried, cracked stone well is here unused.",
+  "material": "unknown",
+  "item_type": "fountain",
+  "extra_flags": ["evil", "no_purge", "fixed"],
+  "value": [0, 0, "water", 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14040,
+  "name": "barrel",
+  "short_descr": "a bloody barrel",
+  "description": "a barrel dripping with blood is here.",
+  "material": "unknown",
+  "item_type": "container",
+  "extra_flags": ["evil", "no_drop", "fixed"],
+  "wear_flags": ["take"],
+  "value": [200, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "blood",
+    "description": "The blood seems to be quite recently poured on the barrel, and in very \nliberal amounts. \n"
+   },
+   {
+    "keyword": "barrel",
+    "description": "a barrel drenched in blood lies here.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14041,
+  "name": "arm",
+  "short_descr": "a torn off arm",
+  "description": "a torn off arm lies here.",
+  "material": "unknown",
+  "item_type": "pill",
+  "extra_flags": ["evil", "magic", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [20, "curse", "", "", ""],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14042,
+  "name": "head",
+  "short_descr": "a severd head of an elf",
+  "description": "a severed head of an elf is here.",
+  "material": "unknown",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14043,
+  "name": "leg",
+  "short_descr": "a shredded leg ",
+  "description": "a shredded leg lies here partly twitching.",
+  "material": "unknown",
+  "item_type": "pill",
+  "extra_flags": ["evil", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [20, "curse", "blindness", "", ""],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14044,
+  "name": "flesh",
+  "short_descr": "some bloody bits of flesh",
+  "description": "some bloody bits of flesh have been dropped here.",
+  "material": "unknown",
+  "item_type": "pill",
+  "extra_flags": ["evil", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [40, "harm", "", "", ""],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14045,
+  "name": "head",
+  "short_descr": "a cracked head oozing blood",
+  "description": "a cracked head oozing blood has been thrown away and lies here decaying.",
+  "material": "unknown",
+  "item_type": "trash",
+  "extra_flags": ["evil", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14048,
+  "name": "box",
+  "short_descr": "a large box",
+  "description": "a large box rests in a corner.",
+  "material": "unknown",
+  "item_type": "container",
+  "extra_flags": ["evil", "no_drop", "no_purge", "fixed"],
+  "wear_flags": ["take"],
+  "value": [200, 5, 0, 200, 100],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14049,
+  "name": "heart",
+  "short_descr": "a torn out heart",
+  "description": "a torn out heart of some victim lies here.",
+  "material": "unknown",
+  "item_type": "pill",
+  "extra_flags": ["evil", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [30, "faerie fire", "blindness", "", ""],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14050,
+  "name": "head",
+  "short_descr": "a severed head of a man",
+  "description": "a severed head of a man lies here.",
+  "material": "unknown",
+  "item_type": "trash",
+  "extra_flags": ["evil", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14051,
+  "name": "flesh",
+  "short_descr": "a bit of unidentifiable flesh",
+  "description": "some unidentifiable flesh lies here in a puddle of blood.",
+  "material": "unknown",
+  "item_type": "pill",
+  "extra_flags": ["evil", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [30, "demonfire", "", "", ""],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14052,
+  "name": "finger",
+  "short_descr": "a scorched finger",
+  "description": "a burnt finger lying here is all that remains of some person.",
+  "material": "unknown",
+  "item_type": "pill",
+  "extra_flags": ["evil", "no_drop"],
+  "wear_flags": ["take"],
+  "value": [10, "curse", "", "", ""],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 7
+   }
+  },
+  "vnum": 14053,
+  "name": "fishing line rod",
+  "short_descr": "a corroded fishing line",
+  "description": "a long corroded rod with a hook and sinker on it lies here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "no_drop", "anti_good", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 5, 7, 4, 0],
+  "level": 25,
+  "weight": 18,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 14054,
+  "name": "black cabinet",
+  "short_descr": "a dull black cabinet",
+  "description": "a dull black cabinet rests here.",
+  "material": "unknown",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "fixed"],
+  "value": [200, 5, 0, 200, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14055,
+  "name": "blue potion",
+  "short_descr": "a blue potion",
+  "description": "a blue potion sits here waiting to be quaffed.",
+  "material": "unknown",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, "pass door", "", "", ""],
+  "level": 40,
+  "weight": 9,
+  "cost": 10000
+ },
+ {
+  "vnum": 14056,
+  "name": "purple potion",
+  "short_descr": "a purple potion",
+  "description": "a purple potion sits here unused.",
+  "material": "unknown",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [51, "fly", "", "", ""],
+  "level": 40,
+  "weight": 9,
+  "cost": 15000
+ },
+ {
+  "vnum": 14057,
+  "name": "crate",
+  "short_descr": "a large crate",
+  "description": "A large crate rests in the corner.",
+  "material": "wood",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "fixed"],
+  "wear_flags": ["take"],
+  "value": [200, 5, 0, 200, 100],
+  "level": 1,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "vnum": 14058,
+  "name": "iron sturdy chest",
+  "short_descr": "a sturdy chest of iron",
+  "description": "A sturdy chest of iron rests against the wall.",
+  "material": "unknown",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "fixed"],
+  "value": [200, 5, 0, 200, 100],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14059,
+  "name": "machine pieces",
+  "short_descr": "pieces of a war machine",
+  "description": "pieces of some complex war machine have been packaged and left here.",
+  "material": "unknown",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 18000
+ },
+ {
+  "vnum": 14060,
+  "name": "Raw ingots material",
+  "short_descr": "a handful of ingots",
+  "description": "A mess of raw ingots await smelting to be forged.",
+  "material": "metal",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 9,
+  "cost": 7000
+ },
+ {
+  "vnum": 14061,
+  "name": "hammer chisel tools",
+  "short_descr": "a forge hammer and chisel",
+  "description": "A sturdy hammer and a fine chisel await an owner.",
+  "material": "unknown",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 50,
+  "weight": 9,
+  "cost": 5000
+ },
+ {
+  "vnum": 14062,
+  "name": "warhammer hammer",
+  "short_descr": "a dwarven warhammer",
+  "description": "a large mean looking warhammer has been left here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 6, 8, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 14063,
+  "name": "axe battleaxe",
+  "short_descr": "a dwaven battleaxe",
+  "description": "a sharp battleaxe of fine make has been left here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 5, 6, 1, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 8000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 14064,
+  "name": "steel leggings",
+  "short_descr": "some well-forged leggings",
+  "description": "some steel leggings have been dropped here.",
+  "material": "steel",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [13, 8, 13, 8, 8],
+  "level": 25,
+  "weight": 29,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 14065,
+  "name": "steel helm",
+  "short_descr": "a heavy helm",
+  "description": "a heavy looking steel helm has been dropped here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [12, 12, 12, 12, 8],
+  "level": 25,
+  "weight": 24,
+  "cost": 10000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 14066,
+  "name": "suit plate",
+  "short_descr": "a suit of dwarf-made plate",
+  "description": "some fine dwarven plate has been left here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [34, 34, 34, 34, 10],
+  "level": 35,
+  "weight": 30,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14067,
+  "name": "unmoving black cloak",
+  "short_descr": "an unmoving black cloak",
+  "description": "a black cloak lies untouched by the wind.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "about"],
+  "value": [32, 32, 32, 32, 12],
+  "level": 40,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14068,
+  "name": "demon plate black scales",
+  "short_descr": "overlapping demonplate",
+  "description": "some overlapping tough black scales lie here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [73, 73, 73, 73, 5],
+  "level": 51,
+  "weight": 30,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 51
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 14069,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "a key lies here.",
+  "material": "unknown",
+  "item_type": "key",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14070,
+  "name": "flesh",
+  "short_descr": "bits of decaying flesh",
+  "description": "some decaying flesh tiwtches on the ground.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["evil", "magic", "no_drop", "anti_good", "no_remove", "vis_death"],
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 30,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -1,
+    "level": 1
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 1
+   },
+   {
+    "location": 5,
+    "modifier": -1,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 14071,
+  "name": "boat",
+  "short_descr": "a rotted old boat",
+  "description": "a rotting boat has been left tied to the pier.",
+  "material": "unknown",
+  "item_type": "trash",
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14072,
+  "name": "desk",
+  "short_descr": "an old wooden desk",
+  "description": "an old wooden desk is here.",
+  "material": "unknown",
+  "item_type": "container",
+  "value": [100, 5, 0, 100, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14073,
+  "name": "scroll papers",
+  "short_descr": "an old worn scroll",
+  "description": "some papers with scrawled handwriting on them are here.",
+  "material": "unknown",
+  "item_type": "trash",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "paper writing scroll",
+    "description": "Scrawled, hurried handwriting tells a story of the village: ...  The\ndarkness came upon us from the eastern mountains.  Dark and evil it was,\ntotal in it's domination of our small valley.  Little could we do as it took\nfirst out homes then our lives.  One by one we fell as the darkness overcame\nus and enfolded us in it's grasp.....  I am one of the last to remain\nfighting, we are holed up in the town hall and are fighting as i write.  I\nhope that someone can someday read this and seek vengeance upon the lord\nthat resides somewhere in the mountains....  I believe that our valley is b\neing used to transport prisoners to some place in the mountains where they\nare usd for unspeakable experiments, although for what i do not know.  I\nmust...  The writing stops here as if the person was interupted.  \n"
+   }
+  ]
+ },
+ {
+  "vnum": 14074,
+  "name": "silver cross",
+  "short_descr": "a silver cross",
+  "description": "a silver cross has been left here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 8],
+  "level": 30,
+  "weight": 9,
+  "cost": 12000,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 14075,
+  "name": "iron cabinet",
+  "short_descr": "an iron cabinet",
+  "description": "an iron cabinet rests here.",
+  "material": "unknown",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "fixed"],
+  "value": [200, 5, 0, 200, 100],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14076,
+  "name": "black flask",
+  "short_descr": "a black flask",
+  "description": "a black flask of vile has been left here.",
+  "material": "unknown",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [33, "curse", "", "cause critical", ""],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 14077,
+  "name": "black flask",
+  "short_descr": "a black flask",
+  "description": "a black flask of vile has been left here.",
+  "material": "unknown",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [40, "cure critical", "cure critical", "cure critical", ""],
+  "level": 40,
+  "weight": 9,
+  "cost": 15000
+ },
+ {
+  "vnum": 14078,
+  "name": "barrel ale",
+  "short_descr": "a barrel of ale",
+  "description": "a large barrel of ale has just been tapped and left.",
+  "material": "unknown",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [200, 160, "ale", 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 50
+ },
+ {
+  "vnum": 14079,
+  "name": "inverted cross symbol dead",
+  "short_descr": "a symbol of the dead",
+  "description": "an inverted cross of obsidian is here burning the floor.",
+  "material": "unknown",
+  "item_type": "trash",
+  "extra_flags": ["dark", "evil", "invis", "no_drop", "no_remove", "vis_death"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 1,
+  "weight": 9,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "cross symbol dead",
+    "description": "This is an unholy symbol empowered to give it's wielder authority in the \nunderworlds realms. Unfortunately it has no value in the mortal realms. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 14080,
+  "name": "spiked gauntlets",
+  "short_descr": "a pair of spiked gauntlets",
+  "description": "some spiked gauntlets lie here unused.",
+  "material": "unknown",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [16, 16, 16, 16, 0],
+  "level": 30,
+  "weight": 18,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 14081,
+  "name": "fur cloak",
+  "short_descr": "a fur cloak",
+  "description": "a piece of warm fur has been shaped into a cloak and left here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "wear_flags": ["take", "neck"],
+  "value": [1, 1, 1, 1, 5],
+  "level": 10,
+  "weight": 12,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 14083,
+  "name": "warhammer hammer",
+  "short_descr": "a dwaven warhammer",
+  "description": "a large mean looking warhammer has been left here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["bless", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 6, 8, 0],
+  "level": 45,
+  "weight": 21,
+  "cost": 18000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 9
+   }
+  },
+  "vnum": 14084,
+  "name": "steel leggings",
+  "short_descr": "some well-forged leggings",
+  "description": "some steel leggings have been dropped here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [36, 36, 36, 36, 5],
+  "level": 45,
+  "weight": 25,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 45
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14085,
+  "name": "steel spiked helm",
+  "short_descr": "a steel spiked helm",
+  "description": "a steel helm with sharp spikes has been dropped here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [51, 51, 51, 51, 0],
+  "level": 50,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 14086,
+  "name": "suit plate",
+  "short_descr": "a suit of dwarf-made plate",
+  "description": "some fine dwarven plate has been left here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [34, 34, 34, 34, 5],
+  "level": 35,
+  "weight": 30,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14087,
+  "name": "green sash",
+  "short_descr": "a green sash",
+  "description": "a bit of long green cloth blows softly in the wind.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["magic", "bless", "anti_evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [40, 40, 40, 40, 14],
+  "level": 51,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14088,
+  "name": "longbow unicorn",
+  "short_descr": "a longbow strung with unicorn hair",
+  "description": "a beautiful longbow strung with unicorn hair is here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "magic", "anti_evil", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 6, 9, 19, 0],
+  "level": 51,
+  "weight": 18,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14089,
+  "name": "cavalier shield",
+  "short_descr": "a cavalier shield",
+  "description": "a fine shield with a dwarf knight's emblem is here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["hum", "anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [125, 125, 125, 125, 8],
+  "level": 51,
+  "weight": 36,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14090,
+  "name": "adamantite hammer",
+  "short_descr": "an mithril-laced adamantite hammer",
+  "description": "a fine hammer of adamantite laced with mithril is here.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 9, 5, 27, 0],
+  "level": 51,
+  "weight": 23,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 14091,
+  "name": "blue orb",
+  "short_descr": "a blue orb",
+  "description": "a brilliant orb of blue light floats before you.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "bless", "anti_evil"],
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 10],
+  "level": 50,
+  "weight": 9,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 50
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 40,
+    "level": 50
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 14092,
+  "name": "ring peacekeeper",
+  "short_descr": "a peacekeeper signet ring",
+  "description": "a ring with a dove carved into it lies here discarded.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "finger"],
+  "value": [33, 33, 33, 33, 5],
+  "level": 51,
+  "weight": 4,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 51
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14094,
+  "name": "crown thorns",
+  "short_descr": "a crown of thorns",
+  "description": "some blood stained thorns have been woven into a crown.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil", "magic", "no_drop", "anti_good", "anti_neutral", "no_remove"],
+  "wear_flags": ["take", "head"],
+  "value": [62, 62, 62, 62, 12],
+  "level": 55,
+  "weight": 24,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 55
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 55
+   },
+   {
+    "location": 13,
+    "modifier": 30,
+    "level": 55
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 55
+   },
+   {
+    "location": 5,
+    "modifier": -4,
+    "level": 55
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 14095,
+  "name": "acid dragonscale",
+  "short_descr": "acid-etched dragonscale",
+  "description": "some acid-etched dragonscales lie here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["evil", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [59, 59, 59, 59, 5],
+  "level": 46,
+  "weight": 30,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 46
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 46
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 46
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 5
+   }
+  },
+  "vnum": 14096,
+  "name": "ring service",
+  "short_descr": "a ring of service",
+  "description": "a ring thrums softly as if speaking to someone.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_remove"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 6],
+  "level": 1,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 1
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 14097,
+  "name": "arborian chainmail",
+  "short_descr": "arborian chainmail",
+  "description": "some fine chainmail lies here unused.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "body"],
+  "value": [45, 45, 45, 45, 15],
+  "level": 40,
+  "weight": 30,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 14098,
+  "name": "arborian gauntlets",
+  "short_descr": "arborian gauntlets",
+  "description": "some fine gauntlets lie here unused.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "hands"],
+  "value": [44, 44, 44, 44, 14],
+  "level": 50,
+  "weight": 18,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 6
+   }
+  },
+  "vnum": 14099,
+  "name": "arborian leggings",
+  "short_descr": "arborian leggings",
+  "description": "some fine leggings lie here unused.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [44, 44, 44, 44, 14],
+  "level": 50,
+  "weight": 25,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 50
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 50
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 4
+   }
+  },
+  "vnum": 14100,
+  "name": "wide copper bracelet",
+  "short_descr": "a wide copper bracelet",
+  "description": "a band of wide copper lies here.",
+  "material": "copper",
+  "item_type": "armor",
+  "wear_flags": ["take", "wrist"],
+  "value": [32, 24, 32, 21, 10],
+  "level": 45,
+  "weight": 15,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 45
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14101,
+  "name": "ragonin",
+  "short_descr": "a razor-sharp ragonin",
+  "description": "a razor-sharp double-edged sword lies here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 7, 7, 1, 0],
+  "level": 51,
+  "weight": 15,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14102,
+  "name": "whip fire",
+  "short_descr": "a fire-wreathed whip",
+  "description": "a flaming length of cord lies here.",
+  "material": "magic",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "hum", "dark", "evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 6, 8, 29, 0],
+  "level": 50,
+  "weight": 2,
+  "cost": 20000
+ },
+ {
+  "vnum": 14103,
+  "name": "claws demon",
+  "short_descr": "some demon claws",
+  "description": "some twisted claws lie severed on the ground.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "no_drop", "anti_good"],
+  "wear_flags": ["take", "feet"],
+  "value": [28, 28, 28, 28, 0],
+  "level": 40,
+  "weight": 21,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14104,
+  "name": "drow mask",
+  "short_descr": "a drow assassin's mask",
+  "description": "a mask of fine elven make lies here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [32, 32, 32, 32, 10],
+  "level": 40,
+  "weight": 24,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 40
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 40
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "drow mask",
+    "description": "a mask of drow make seems to almost absorb light and hide what lies behind it.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14105,
+  "name": "ice icecold dagger",
+  "short_descr": "an ice-cold dagger",
+  "description": "an dagger coated in ice lies here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 6, 8, 30, 0],
+  "level": 51,
+  "weight": 6,
+  "cost": 20000,
+  "extra_descr": [
+   {
+    "keyword": "ice icecold dagger",
+    "description": "The steel of this dagger seems to hum as it freezes the air around it.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14106,
+  "name": "drow wakizashi ",
+  "short_descr": "a drow master's wakizashi",
+  "description": "a thin black sword of drow make lies here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["glow", "dark", "evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [129, 129, 129, 129, 5],
+  "level": 52,
+  "weight": 36,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 52
+   },
+   {
+    "location": 17,
+    "modifier": -9,
+    "level": 52
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "drow wakizashi ",
+    "description": "This fine blade isn't much good as a weapon, but someone with good \nreflexes could easily use it to divert the blows of heavier weapons and \nat the same time sneak in their own strikes at their opponents \nunprotected sides. \n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1
+   }
+  },
+  "vnum": 14107,
+  "name": "ice dragon claw",
+  "short_descr": "an ice-encrusted claw",
+  "description": "a huge claw covered in ice has been left here.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["evil", "bless", "no_remove"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 10, 5, 0],
+  "level": 52,
+  "weight": 18,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3
+   }
+  },
+  "vnum": 14108,
+  "name": "black spiked collar",
+  "short_descr": "a black spiked collar",
+  "description": "a black collar with spikes around it's edges lies here.",
+  "material": "unknown",
+  "item_type": "armor",
+  "extra_flags": ["dark", "evil"],
+  "wear_flags": ["take", "neck"],
+  "value": [24, 24, 24, 24, 0],
+  "level": 40,
+  "weight": 12,
+  "cost": 20000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "vnum": 14109,
+  "name": "staff shephard",
+  "short_descr": "a shephard's staff",
+  "description": "a rotting old staff has been left here to decay.",
+  "material": "unknown",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "evil", "magic", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 7, 5, 27, 0],
+  "level": 40,
+  "weight": 18,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": -300,
+    "level": 40
+   },
+   {
+    "location": 14,
+    "modifier": -300,
+    "level": 40
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 40
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 40
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2
+   }
+  },
+  "vnum": 14110,
+  "name": "battleaxe cutter",
+  "short_descr": "a wicked battleaxe named, 'Devil Cutter'",
+  "description": "A jagged battleaxe is planted into the earth here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 6, 51, 1],
+  "level": 52,
+  "weight": 23,
+  "cost": 25000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 52
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 2,
+    "restrict": ["dwarf"]
+   }
+  },
+  "vnum": 14111,
+  "name": "carver axe runed",
+  "short_descr": "a rune covered axe, 'Grim Carver'",
+  "description": "A shining axe coated in runes lays on its side in the dust.",
+  "material": "mithril",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "bless", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 7, 6, 52, 16],
+  "level": 52,
+  "weight": 23,
+  "cost": 25000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 52
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 52
+   },
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 52
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 3,
+    "restrict": ["dwarf"]
+   }
+  },
+  "vnum": 14112,
+  "name": "platemail crimson",
+  "short_descr": "steel platemail adorned with crimson spikes",
+  "description": "A forgotten suit of platemail gathers dust here.",
+  "material": "steel",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [87, 58, 87, 54, 0],
+  "level": 51,
+  "weight": 34,
+  "cost": 30000,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -50,
+    "level": 51
+   },
+   {
+    "location": 19,
+    "modifier": 7,
+    "level": 51
+   },
+   {
+    "location": 2,
+    "modifier": -4,
+    "level": 51
+   }
+  ]
+ }
+]

@@ -5,14 +5,10 @@ world, the combat engine deals damage and resolves a death, and a player charact
 survives a save/load round-trip. It is intentionally one broad smoke test, not a
 coverage suite.
 """
-import os
-import random
-
-import pytest
 
 
 def _make_fighter(vnum, level=None):
-    from rom24 import instance, object_creator, merc
+    from rom24 import instance, merc, object_creator
 
     template = instance.npc_templates[vnum]
     mob = object_creator.create_mobile(template)
@@ -33,7 +29,7 @@ def test_world_booted(booted_world):
 
 def test_combat_deals_damage_and_kills(booted_world):
     """The combat engine lands hits, reduces HP, and resolves a death."""
-    from rom24 import instance, fight, merc
+    from rom24 import fight, instance, merc
 
     # Put two mobs in the School entrance room.
     room_id = instance.instances_by_room[merc.ROOM_VNUM_SCHOOL][0]

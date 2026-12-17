@@ -1,16 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, handler_game, merc
+from rom24.flags import CommFlag, WizFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
 
-
-def do_noshout(ctx):
+def do_noshout(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_noshout: toggle a player's ban from shouting. Not on mobs or an equal or higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -27,28 +26,28 @@ def do_noshout(ctx):
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.comm.is_set(merc.COMM_NOSHOUT):
-        victim.comm = state_checks.REMOVE_BIT(victim.comm, merc.COMM_NOSHOUT)
+    if victim.comm & CommFlag.NOSHOUT:
+        victim.comm &= ~CommFlag.NOSHOUT
         victim.send("You can shout again.\n")
         ch.send("NOSHOUT removed.\n")
         handler_game.wiznet(
             "$N restores shouts to %s." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     else:
-        victim.comm = state_checks.SET_BIT(victim.comm, merc.COMM_NOSHOUT)
+        victim.comm |= CommFlag.NOSHOUT
         victim.send("You can't shout!\n")
         ch.send("NOSHOUT set.\n")
         handler_game.wiznet(
             "$N revokes %s's shouts." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     return

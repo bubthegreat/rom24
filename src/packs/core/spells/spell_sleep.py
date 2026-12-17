@@ -1,9 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, handler_magic, merc, state_checks
+from rom24.flags import ActFlag, AffectFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -19,15 +22,18 @@ from rom24 import state_checks
     msg_off="You feel less tired.",
     msg_obj="",
 )
-def spell_sleep(ctx):
+def spell_sleep(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_sleep: put the target to sleep for 4 + level hours. Fails on undead mobs,
+    targets more than 2 levels above you, and a charm save at level - 4.
+    """
     sn = ctx.sn
     level = ctx.level
-    ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if (
-        victim.is_affected(merc.AFF_SLEEP)
-        or (victim.is_npc() and victim.act.is_set(merc.ACT_UNDEAD))
+        victim.is_affected(AffectFlag.SLEEP)
+        or (victim.is_npc() and victim.act & ActFlag.UNDEAD)
         or (level + 2) < victim.level
         or handler_magic.saves_spell(level - 4, victim, merc.DAM_CHARM)
     ):
@@ -39,8 +45,8 @@ def spell_sleep(ctx):
     af.duration = 4 + level
     af.location = merc.APPLY_NONE
     af.modifier = 0
-    af.bitvector = merc.AFF_SLEEP
-    victim.affect_join(af)
+    af.bitvector = AffectFlag.SLEEP
+    ctx.put_affect(victim, af, join=True)
 
     if state_checks.IS_AWAKE(victim):
         victim.send("You feel very sleepy ..... zzzzzz.\n")

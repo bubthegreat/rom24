@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Drow Enclaves",
+ "credits": "{30 51} Ceran   Drannor, Drow Enclaves",
+ "file_name": "enclave.are",
+ "index": 35,
+ "min_vnum": 18100,
+ "max_vnum": 18199
+}

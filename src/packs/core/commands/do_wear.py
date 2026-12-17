@@ -1,15 +1,14 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, instance, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import interp
-from rom24 import instance
-from rom24 import api
 
-
-def do_wear(ctx):
+def do_wear(ctx: api.CommandCtx) -> None:
+    """Stock act_obj.c do_wear: wear, wield or hold a carried item. 'wear all' tries every visible item not yet worn."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -18,16 +17,16 @@ def do_wear(ctx):
         return
     if arg == "all":
         for item_id in ch.items:
-            item = instance.items.get(item_id, None)
-            if ch.can_see_item(item):
-                ch.equip(item, False, verbose_all=True)
+            item = instance.items[item_id]
+            if not item.equipped_to and ch.can_see_item(item):
+                ch.wear_obj(item, False)  # stock act_obj.c do_wear 1693
         return
     else:
         item = ch.get_item_carry(arg, ch)
         if not item:
             ch.send("You do not have that item.\n")
             return
-        ch.equip(item, True, verbose=True, verbose_all=True)
+        ch.wear_obj(item, True)  # stock act_obj.c do_wear 1705
     return
 
 

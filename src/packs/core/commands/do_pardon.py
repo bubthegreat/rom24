@@ -1,14 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, merc
+from rom24.flags import PlrFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
 
-
-def do_pardon(ctx):
+def do_pardon(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_pardon: remove a player's killer or thief flag. Not on mobs."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg1 = game_utils.read_word(argument)
@@ -24,14 +25,14 @@ def do_pardon(ctx):
         ch.send("Not on NPC's.\n")
         return
     if arg2 == "killer":
-        if victim.act.is_set(merc.PLR_KILLER):
-            victim.act = victim.act.rem_bit(merc.PLR_KILLER)
+        if victim.act & PlrFlag.KILLER:
+            victim.act &= ~PlrFlag.KILLER
             ch.send("Killer flag removed.\n")
             victim.send("You are no longer a KILLER.\n")
         return
     if arg2 == "thief":
-        if victim.act.is_set(merc.PLR_THIEF):
-            victim.act = victim.act.rem_bit(merc.PLR_THIEF)
+        if victim.act & PlrFlag.THIEF:
+            victim.act &= ~PlrFlag.THIEF
             ch.send("Thief flag removed.\n")
             victim.send("You are no longer a THIEF.\n")
         return

@@ -1,0 +1,58 @@
+[
+ {
+  "vnum": 22500,
+  "name": "rust iron sword",
+  "short_descr": "a rusted iron sword",
+  "description": "A rust covered iron sword lies on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 7, 3, 0],
+  "level": 25,
+  "weight": 16,
+  "cost": 1000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -2,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 22501,
+  "name": "cloth tunic forest green",
+  "short_descr": "a forest green tunic",
+  "description": "A tunic of soft green cloth is on the ground.",
+  "material": "cloth",
+  "item_type": "armor",
+  "extra_flags": ["anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [11, 14, 11, 21, 5],
+  "level": 25,
+  "weight": 9,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 25
+   }
+  ]
+ }
+]

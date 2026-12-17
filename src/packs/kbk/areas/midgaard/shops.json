@@ -1,0 +1,170 @@
+[
+ {
+  "keeper": 3100,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 110,
+  "profit_sell": 90,
+  "open_hour": 6,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3150,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3160,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3350,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 24
+ },
+ {
+  "keeper": 3354,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3000,
+  "buy_type": [2, 3, 4, 10, 0],
+  "profit_buy": 105,
+  "profit_sell": 15,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3001,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 110,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3002,
+  "buy_type": [1, 8, 13, 15, 19],
+  "profit_buy": 150,
+  "profit_sell": 40,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3003,
+  "buy_type": [5, 6, 7, 0, 0],
+  "profit_buy": 120,
+  "profit_sell": 40,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3004,
+  "buy_type": [9, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 50,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3006,
+  "buy_type": [22, 0, 0, 0, 0],
+  "profit_buy": 120,
+  "profit_sell": 90,
+  "open_hour": 6,
+  "close_hour": 22
+ },
+ {
+  "keeper": 3008,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3009,
+  "buy_type": [8, 30, 32, 33, 0],
+  "profit_buy": 110,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3010,
+  "buy_type": [9, 0, 0, 0, 0],
+  "profit_buy": 110,
+  "profit_sell": 50,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3040,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 110,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3042,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3043,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 110,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3044,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 170,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3045,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 150,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3046,
+  "buy_type": [0, 0, 0, 0, 0],
+  "profit_buy": 100,
+  "profit_sell": 90,
+  "open_hour": 0,
+  "close_hour": 23
+ },
+ {
+  "keeper": 3070,
+  "buy_type": [10, 0, 0, 0, 0],
+  "profit_buy": 1000,
+  "profit_sell": 100,
+  "open_hour": 0,
+  "close_hour": 23
+ }
+]

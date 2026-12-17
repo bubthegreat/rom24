@@ -1,0 +1,370 @@
+[
+ {
+  "vnum": 8100,
+  "name": "The Fortress gates",
+  "description": "Nestled between two looming towers of ebon on each side, the teeth from a jagged iron\nporticullis can be seen above, the first line of defense to the entrace to the Imperial\nfortress. If the archers that have a clear shot from the towers on each side, and the\ngate is not enough, a stout figure paces back and forth menacingly before the entrance.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 8101
+   },
+   "south": {
+    "to": 8109
+   }
+  }
+ },
+ {
+  "vnum": 8101,
+  "name": "Courtyard of the Oath",
+  "description": "From beyond the narrow gates to the south, a sprawling courtyard opens up that offers a \nfantastic view of the imposing inner keep to the north. An obsidian tablet stands in the\nexact middle of the yard, raised upon a planter that is full of crimson flowers. Along\nthe planter's stone walls has been emblazoned the mighty bloodoath to remind every citizen\nthat passes of their loyalty to the mighty Empire. Watchtower entrances lie to the west\nand east, allowing the defenders of this fortress a commading view of would be raiders.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 8102
+   },
+   "south": {
+    "to": 8100
+   }
+  }
+ },
+ {
+  "vnum": 8102,
+  "name": "Inner fortress stairwell",
+  "description": "A wide elaborate stair leads upwards into the inner sanctuary of the fortress. Fine\nstairs of granite gleam in the torchlight as they winds towards the heart of this defensive\nmasterpiece. Along the walls beside the stairwell are arrow slits, allowing the residents\nof this fortress to fire a deadly barrage of arrows into the sides of any who should dare\nchallenge the might of this fortress, or of the fiercesome Empire itself.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 8101
+   },
+   "up": {
+    "to": 8108,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8103,
+  "name": "Within the Palace of Dominace",
+  "description": "You find yourself within the palace of dominance.  There is a large\nfountain in the center of the room.  Its stones carved into an iron fist,\nthe water spurting out of the top of the fist.  There are knights of the\nEmpire marching around, following procedures and gathering their training.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 8104
+   }
+  }
+ },
+ {
+  "vnum": 8104,
+  "name": "The Stairwell",
+  "description": "Your are standing at the base of an ornate stairwell.  Its spiral stairs\nleading upward into the heart of the castle.  All around you there are\nImperial knights rushing by you, trying to perform their tasks to the\nEmperor's satisfaction.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 8103
+   },
+   "up": {
+    "to": 8105
+   }
+  }
+ },
+ {
+  "vnum": 8105,
+  "name": "A Hallway",
+  "description": "You are walking in the hallway of the Palace.  The stone floors have a\nred carpet lining the center of the floor.  There are portraits of the great\nfigures of Thera along the side of the wall.  Hung in the biggest frame is\nthe picture of the Emperor, his giant staff in hand.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "west": {
+    "to": 8107
+   },
+   "down": {
+    "to": 8104
+   }
+  }
+ },
+ {
+  "vnum": 8106,
+  "name": "The Altar Room",
+  "description": "You find yourself in the altar room.  A pit for donations to the Empire\nand its Citizens stands in the center of the room.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 8120,
+    "key": 0
+   },
+   "south": {
+    "to": 8108,
+    "key": 0
+   },
+   "west": {
+    "to": 8123,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8107,
+  "name": "A Hallway",
+  "description": "You're walking in the hallway of the Palace.  The stone floors have a red\ncarpet lining the center of the floor.  There are portraits of the great\nfigures of Thera along the side of the wall.  Hung in the biggest frame is\nthe picture of the Emperor, his giant staff in hand.  \n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 8105
+   }
+  }
+ },
+ {
+  "vnum": 8108,
+  "name": "Chamber of the Codex",
+  "description": "Within this high domed ceiling rests the heart of the fortress. Murals run across the \nwalls and come to rest in a symbol of the codex under an onyx altar. Depicting the swords\nand spells that have defeated past, weaker villages the images spread across the room\nfilling it with a lust for blood and power. Bathed in the bright colors of the paints is\na monster of a citizen, guarding the codex and his life with a fanatic like zeal.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "law", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 8106,
+    "key": 0
+   },
+   "down": {
+    "to": 8102,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8109,
+  "name": "The Imperial Road",
+  "description": "Along the pathway towards the fortress in the north, the pavestones begin to show signs\nof wear. With the many booted feet that trample along them in and out of the fortress\nit is no surprise. The looming structure is due north, while the rest of the road lies south.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 8100
+   },
+   "south": {
+    "to": 8110
+   }
+  }
+ },
+ {
+  "vnum": 8110,
+  "name": "The Imperial Road",
+  "description": "The gleaming pavestones seem even more well maintained here, and the workers beside the\nroad seem to be the reason for it. Their eyes glare from the side of the road, ever fearful\nthat an imperial knight should come across and chastise and force them back into their\nbackbreaking labor. The twin ebon towers of the fortress now rise above in clear sight\nof the road, and along the top figures move about watching all that is below.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 8109
+   },
+   "south": {
+    "to": 8111
+   }
+  }
+ },
+ {
+  "vnum": 8111,
+  "name": "Before the Imperial Road",
+  "description": "The finely kept cobblestones continue to shine in the sun as carts slowly roll past to\nthe west. Knights with platemail brandishing the codex stroll about, keeping the peace\nand watching for any threats. From the west the grunts of hard labor and the cries of\nmerchants echo while toward the north the fortified walls of the fortress loom.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 8110
+   },
+   "south": {
+    "to": 8112
+   },
+   "west": {
+    "to": 8114,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8112,
+  "name": "Bridge before the Fortress",
+  "description": "A masterfully crafted bridge of dark oak cuts an arch over the powerful flow of the river\nbelow. Along the floorboards that make up the walkway has been engraved the symbol of the\nimperial codex, and as with the cobblestones along the road, they seem as if a foot has\nnever fallen upon them. The imposing fortress begins to rise in the distance towards the north.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 8111
+   },
+   "south": {
+    "to": 8113,
+    "description": "The beginning of the imperial road is towards the south.\n"
+   }
+  }
+ },
+ {
+  "vnum": 8113,
+  "name": "Before a grand bridge",
+  "description": "A fine cobblestone road with no signs of wear leads up to a gradually arching bridge to\nthe north. A gleaming piece of onyx has been planted deep in the ground along the road\njust east, with a bold warning carved into it. Gazing north jagged towers jut into the \nsky rising from a solid looking structure, perhaps even a fortress of some sort.\n",
+  "sector_type": 1,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 8112,
+    "description": "The great Imperial road continues north.\n"
+   },
+   "south": {
+    "to": 1869,
+    "description": "The smell of seawater drifts off of Tar Valons docks to the south.\n"
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "onyx",
+    "description": "Harken traveller, for you are about to enter the lands of Imperial Rule. Those who wish\nharm to our great society turn back now or face our wrath. Those who wish a new and better\nlife continue on, for within our walls, we shall sculpt this land together.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 8114,
+  "name": "Archway into the Imperial Market",
+  "description": "A gleaming archway of obsidian towers into the skies, creating a fantastic entrance into\nthe teeming marketplace of the Empire. The river thrashes at the banks towards the south\nas Centurions stand guard before it, to insure no unsavory characters venture from it and\nno citizens become lost in its violet current. The docks continue west, while the\nmarketplace itself announces itself amidst a gaggle of merchants shouting to the north.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob", "no_newbie"],
+  "exits": {
+   "north": {
+    "to": 8117,
+    "key": 0
+   },
+   "east": {
+    "to": 8111,
+    "key": 0
+   },
+   "west": {
+    "to": 8115,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8115,
+  "name": "Imperial Docks",
+  "description": "A solid slab of stone reaches out towards the south ending in rows of sturdy oak planks.\nA shallow bottomed boat rests at the end, bringing goods into the market and the fortress\nfrom lands unseen. An important supply line to the building empire, many guards bearing\nimperial crests roam about eyeing all that come near. A roaring marketplace rests north\nwhile the smell of water and the cursing of sailors echoes from the south.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 8114,
+    "key": 0
+   },
+   "south": {
+    "to": 8116,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8116,
+  "name": "Shallows of the river",
+  "description": "Stones jut up from the furious river, allowing a cautious soul to gain access across them\navoiding the main roads. Apparently man-made for the repair of ships on the nearby docks\nmany sailors run about scraping the hulls of small ships and guarding their vulnerable\ncargo. The scent of brewing ale wafts in from Tar Valon to the south, tempting you away.\n",
+  "sector_type": 7,
+  "room_flags": ["no_summon"],
+  "exits": {
+   "north": {
+    "to": 8115,
+    "key": 0
+   },
+   "south": {
+    "to": 1871,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8117,
+  "name": "The imperial marketplace",
+  "description": "The cobblestone road runs a web between a dizzying array of merchants and vendors that\nhave set up crude stalls to hawk their wares. Howls of the best prices and the finest\ncrafted weapons echo within the market. Imperial knights roam freely here, keeping a firm\ngrip on all the exchanges of gold and a tighter grip on the peace here.\n",
+  "sector_type": 1,
+  "room_flags": ["no_newbie"],
+  "exits": {
+   "north": {
+    "to": 8118,
+    "key": 0
+   },
+   "south": {
+    "to": 8114,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8118,
+  "name": "The Emperor's Chest",
+  "description": "Solid wood walls surround a dazzling array of fine armors and fizzing potions for the \nlocal citizen to purchase. The shopkeep eyes you warily, judging your worth to the mighty\nEmpire. Everything a recruit, or even a veteran of the Imperial army can be had here,\nfor the right price. If your soul was the price of admission, well, this should seem cheap.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 8117,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8119,
+  "name": "The imperial marketplace",
+  "description": "",
+  "sector_type": 1,
+  "room_flags": ["no_mob"]
+ },
+ {
+  "vnum": 8120,
+  "name": "Chamber of the Mind",
+  "description": "The plain obsidian walls thrum with power, as the greatest minds in the Fortress gather\nhere to focus their might towards the will of the Empire. Across from the warriors of \nthe struggle, those who congregate here are intent on proving that their minds are far\nsuperior to simple blades and brute strength, for within their minds, the power of the \nEmpire might truly rest. And any who oppose them, friend or foe, shall feel their wrath.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate"],
+  "mana_rate": 120,
+  "exits": {
+   "west": {
+    "to": 8106,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8121,
+  "name": "",
+  "description": "",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 8122,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8122,
+  "name": "",
+  "description": "",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 8121,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 8123,
+  "name": "Chamber of War",
+  "description": "The same exquisite design of the fortress can be seen within this chamber, the room where\nall Imperial plans are made and executed under the Emperor's eye. It is here the mighty\nwarriors of the Empire can rest themselves and prepare for the next battle that awaits\ntheir strong blades. Towards the east, the healer can be seen, to heal the wounds of battle.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate", "no_summon"],
+  "exits": {
+   "east": {
+    "to": 8106,
+    "key": 0
+   }
+  }
+ }
+]

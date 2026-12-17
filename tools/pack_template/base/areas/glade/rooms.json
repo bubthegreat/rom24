@@ -1,0 +1,33 @@
+[
+    {
+        "vnum": 60000,
+        "name": "A Quiet Glade",
+        "description": "Tall grass sways in a ring of old oaks. A path leads north toward the sound\nof water, and an arch of vines leads west to the temple.\n",
+        "sector_type": 3,
+        "exits": {
+            "north": {
+                "to": 60001,
+                "description": "You hear water to the north.\n"
+            },
+            "west": {
+                "to": 3001,
+                "description": "You see the temple through an arch of vines.\n"
+            }
+        }
+    },
+    {
+        "vnum": 60001,
+        "name": "Beside a Still Pool",
+        "description": "A clear pool lies still under the trees. Nothing moves on its surface.\n",
+        "sector_type": 3,
+        "room_flags": [
+            "no_mob"
+        ],
+        "exits": {
+            "south": {
+                "to": 60000,
+                "description": "The glade is back to the south.\n"
+            }
+        }
+    }
+]

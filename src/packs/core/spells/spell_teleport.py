@@ -1,10 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import handler_room
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, handler_game, handler_magic, handler_room, merc
+from rom24.flags import ImmFlag, RoomFlag
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -20,21 +22,19 @@ from rom24 import state_checks
     msg_off="!Teleport!",
     msg_obj="",
 )
-def spell_teleport(ctx):
-    sn = ctx.sn
+def spell_teleport(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_teleport: send the target to a random room. Fails in no-recall rooms, on a
+    fighting target (for players), or when another target saves.
+    """
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast("Living", ctx.target)  # Living: a TAR_CHAR_SELF spell's target is a character (see SpellCtx.target)
     if (
-        victim.in_room == None
-        or state_checks.IS_SET(victim.in_room.room_flags, merc.ROOM_NO_RECALL)
-        or (victim != ch and victim.imm_flags.is_set(merc.IMM_SUMMON))
+        victim.in_room is None
+        or victim.in_room.room_flags & RoomFlag.NO_RECALL
+        or (victim != ch and victim.imm_flags & ImmFlag.SUMMON)
         or (not ch.is_npc() and victim.fighting is not None)
-        or (
-            victim != ch
-            and (handler_magic.saves_spell(level - 5, victim, merc.DAM_OTHER))
-        )
+        or (victim != ch and (handler_magic.saves_spell(level - 5, victim, merc.DAM_OTHER)))
     ):
         ch.send("You failed.\n")
         return
@@ -42,12 +42,10 @@ def spell_teleport(ctx):
     random_room = handler_room.get_random_room(victim)
 
     if victim != ch:
-        victim.send("You have been teleported! \n")
+        victim.send("You have been teleported!\n")
 
-    handler_game.act("$n vanishes! ", victim, None, None, merc.TO_ROOM)
+    handler_game.act("$n vanishes!", victim, None, None, merc.TO_ROOM)
     victim.in_room.get(victim)
     random_room.put(victim)
-    handler_game.act(
-        "$n slowly fades into existence.", victim, None, None, merc.TO_ROOM
-    )
+    handler_game.act("$n slowly fades into existence.", victim, None, None, merc.TO_ROOM)
     victim.do_look("auto")

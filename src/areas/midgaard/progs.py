@@ -1,37 +1,14 @@
-"""Example area progs for Midgaard.
+"""Midgaard's bundled area progs.
 
-Bundled WITH the area (not the base game). Importing this file registers the
-handlers via the decorators. Progs receive a curated ``ctx`` handle.
+Owner ruling 2026-10-12 (parity wave 4, backlog item 4): the demo progs the
+port used to ship on the stock wizard (mob vnum 3000) are removed. Stock ROM
+2.4b6 gives that mob no speech, greet, give, death or random hooks, so the
+port should not invent any either.
+
+The prog system itself (rom24/prog_triggers.py) stays as an extension point:
+a real area pack can still register progs here with the on_speech,
+on_greet, on_give, on_death and on_random decorators. A mob with no
+registered random-tick handler draws no random number —
+``prog_triggers.fire_random`` returns before any draw when its vnum has no
+handler.
 """
-from rom24.prog_triggers import on_speech, on_greet, on_give, on_death, on_random
-
-
-@on_speech(mob=3000, keyword="hello")
-def wizard_greets(ctx):
-    """The wizard (vnum 3000) answers anyone who says 'hello' in the room."""
-    ctx.say("Greetings, traveller. The arcane arts are not for the faint of heart.")
-
-
-@on_greet(mob=3000)
-def wizard_notices(ctx):
-    """The wizard eyes each newcomer to the room."""
-    ctx.act("$n eyes you with arcane curiosity.")
-
-
-@on_give(mob=3000)
-def wizard_thanks(ctx):
-    """The wizard thanks the giver for an object."""
-    ctx.say("Ah, a gift! You have my thanks.")
-
-
-@on_death(mob=3000)
-def wizard_dies(ctx):
-    """The wizard's parting words."""
-    ctx.act("$n whispers, 'The magic... fades...' as $e falls.")
-
-
-@on_random(mob=3000)
-def wizard_mutters(ctx):
-    """Occasionally the wizard mutters to himself."""
-    if ctx.rand(1, 100) <= 5:
-        ctx.say("Mumble mumble... where did I put that spellbook...")

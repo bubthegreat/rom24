@@ -22,22 +22,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 """
+
+from __future__ import annotations
+
 __author__ = "quixadhal"
 
-import time
-import struct
-import hmac
-import hashlib
 import base64
-import random
-import json
+import hashlib
+import hmac
 import logging
-
-from typing import Optional
+import random
+import struct
+import time
+from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
 
-from rom24 import instance
+if TYPE_CHECKING:
+    pass
 
 
 class TwoFactorAuth:
@@ -68,7 +70,10 @@ class TwoFactorAuth:
     to the verify() method, which will return True or False.
     """
 
-    def __init__(self, s: str = "ABCDEFGHIJKLMNOP"):
+    _raw_secret: str
+    _secret: bytes
+
+    def __init__(self, s: str = "ABCDEFGHIJKLMNOP") -> None:
         """
         Initializes the class with a secret key, using an application-wide
         default if none is provided.
@@ -83,7 +88,7 @@ class TwoFactorAuth:
         self._raw_secret = s.upper().rjust(16, "A")[0:16]
         self._secret = base64.b32decode(self._raw_secret.encode())
 
-    def time_code(self, moment: float):
+    def time_code(self, moment: float) -> str:
         """
         Returns a string indicating the current valid token which will be
         generated, and which should be matched to authenticate the user.
@@ -93,7 +98,7 @@ class TwoFactorAuth:
         :return: A 6-digit authentication token
         :rtype: str
         """
-        moment = moment // 30
+        moment = int(moment // 30)
         time_bytes = struct.pack(">q", moment)
         hash_digest = hmac.HMAC(self._secret, time_bytes, hashlib.sha1).digest()
         offset = hash_digest[-1] & 0x0F
@@ -103,7 +108,7 @@ class TwoFactorAuth:
         code %= 1000000
         return "%06d" % code
 
-    def verify(self, token):
+    def verify(self, token: object) -> bool:
         """
         This method validates the token passed in against the currently generated
         token.  Because of clock skew between the user's device and the application
@@ -113,20 +118,24 @@ class TwoFactorAuth:
         This allows the user's clock to be up to 30 seconds offset from the server's clock
         with a reasonable expectation of success.
 
-        :param token: user-supplied token to be validated
+        :param token: user-supplied token to be validated (any value is
+            read as its str(); nanny passes the typed line, or None for none)
         :type token: str or int
         :return: True or False
         :rtype: bool
         """
         if isinstance(token, int):
             token = "%06d" % token
+        token = str(token).encode("utf-8")
         trials = [self.time_code(time.time() + offset) for offset in (-30, 0, 30)]
-        if token in trials:
-            return True
-        return False
+        # compare_digest takes the same time however much of the code is
+        # right; check every trial, so the match position leaks nothing
+        # either. Bytes, as compare_digest refuses non-ASCII str.
+        matches = [hmac.compare_digest(token, trial.encode()) for trial in trials]
+        return any(matches)
 
     @property
-    def secret(self):
+    def secret(self) -> str:
         """
         This property just provides a clean way to get the user's secret key in its
         base32 encoded format.  This should be used to present that key to the user
@@ -141,7 +150,7 @@ class TwoFactorAuth:
         return "-".join((token[0:4], token[4:8], token[8:12], token[12:16]))
 
     @secret.setter
-    def secret(self, s: str):
+    def secret(self, s: str) -> None:
         """
         Reset the class with a new secret key.
 
@@ -155,58 +164,17 @@ class TwoFactorAuth:
         self._raw_secret = s.upper().rjust(16, "A")[0:16]
         self._secret = base64.b32decode(self._raw_secret.encode())
 
-    def __repr__(self):
-        """
-        A printable format of the object's initial value, for use in saving and restoring.
-
-        :return: Secret key token, as set.
-        :rtype: str
-        """
-        return json.dumps(self, default=instance.to_json, indent=4, sort_keys=True)
-
-    def to_json(self, outer_encoder=None):
-        """
-        This method implements the serialization of a TwoFactorAuth() object
-        for the JSON module to use.
-
-        :param outer_encoder:
-        :type outer_encoder:
-        :return: JSON serialization
-        :rtype: str
-        """
-        if outer_encoder is None:
-            outer_encoder = json.JSONEncoder.default
-
-        cls_name = "__class__/" + __name__ + "." + self.__class__.__name__
-        return {cls_name: {"secret": outer_encoder(self._raw_secret)}}
-
-    @classmethod
-    def from_json(cls, data, outer_decoder=None):
-        """
-        This class method implements turning a JSON serialization of the data
-        from a TwoFactorAuth() class back into an actual TwoFactorAuth() object.
-
-        :param data:
-        :type data:
-        :param outer_decoder:
-        :type outer_decoder:
-        :return: TwoFactorAuth() object or unrecognized data
-        :rtype:
-        """
-        if outer_decoder is None:
-            outer_decoder = json.JSONDecoder.decode
-
-        cls_name = "__class__/" + __name__ + "." + cls.__name__
-        if cls_name in data:
-            return cls(s=outer_decoder(data[cls_name]["secret"]))
-        return data
+    @property
+    def key(self) -> str:
+        """The secret key as a pfile holds it."""
+        return self._raw_secret
 
 
 def random_base32_token(
     length: int = 16,
-    rng=random.SystemRandom(),
-    charset="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",
-):
+    rng: random.SystemRandom = random.SystemRandom(),
+    charset: str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",
+) -> str:
     """
     This method just provides a quick way to obtain a proper key to
     use for a 2-factor authentication secret key.

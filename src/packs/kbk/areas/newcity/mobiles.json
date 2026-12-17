@@ -1,0 +1,40 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 23600,
+  "name": "vuzlagguld elder necromancer illithid",
+  "short_descr": "Vuzlagguld the Elder Necromancer",
+  "long_descr": "The wraith-like form of a cloaked Illithid stands here, tentacles clutching an ancient manuscript.\n",
+  "description": "",
+  "race": "illithid",
+  "sex": 1,
+  "level": 51,
+  "alignment": -1000,
+  "act": ["npc", "sentinel", "stay_area", "nopurge", "no_track"],
+  "affected_by": ["detect_invis", "infrared", "flying"],
+  "off_flags": ["parry"],
+  "imm_flags": ["summon"],
+  "res_flags": ["mental"],
+  "vuln_flags": ["fire", "light"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hitroll": 51,
+  "hit_dice": [106, 18, 516],
+  "mana_dice": [51, 11, 95],
+  "dam_dice": [18, 2, 41],
+  "dam_type": 17,
+  "armor": [-270, -270, -270, -170],
+  "start_pos": 8,
+  "default_pos": 8,
+  "wealth": 10000,
+  "size": 2
+ }
+]

@@ -1,0 +1,411 @@
+[
+ {
+  "vnum": 7800,
+  "name": "chainmail elven chain mail",
+  "short_descr": "elven chainmail",
+  "description": "A shiny metallic shirt is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 27,
+  "cost": 1080
+ },
+ {
+  "vnum": 7801,
+  "name": "boots elven",
+  "short_descr": "elven boots",
+  "description": "Some soft boots are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [0, 1, 0, 0, 0],
+  "level": 7,
+  "weight": 18,
+  "cost": 390,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 5,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 7802,
+  "name": "longsword elven sword long",
+  "short_descr": "an elven longsword",
+  "description": "A shiny blade is on the floor.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 3, 3, 0],
+  "level": 7,
+  "weight": 13,
+  "cost": 670,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 7803,
+  "name": "cloak brown",
+  "short_descr": "a brown cloak",
+  "description": "A pile of brown cloth is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 1, 0, 0, 0],
+  "level": 7,
+  "weight": 10,
+  "cost": 900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 7804,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A shiny key is on the floor.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 7805,
+  "name": "key",
+  "short_descr": "a key",
+  "description": "A shiny key is on the floor.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 7806,
+  "name": "ring gold",
+  "short_descr": "a gold ring",
+  "description": "A shiny ring is on the floor.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 4,
+  "cost": 110,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 7807,
+  "name": "quarterstaff staff two-handed",
+  "short_descr": "a quarterstaff",
+  "description": "A quarterstaff is on the floor.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 4, 5, 7, 32],
+  "level": 21,
+  "weight": 26,
+  "cost": 670,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 7808,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "armor", "invisibility", "", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 200
+ },
+ {
+  "vnum": 7809,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "energy drain", "", "", ""],
+  "level": 8,
+  "weight": 8,
+  "cost": 580
+ },
+ {
+  "vnum": 7810,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "detect hidden", "detect magic", "", ""],
+  "level": 4,
+  "weight": 8,
+  "cost": 290
+ },
+ {
+  "vnum": 7811,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [50, "dispel magic", "dispel magic", "dispel magic", ""],
+  "level": 6,
+  "weight": 8,
+  "cost": 1380
+ },
+ {
+  "vnum": 7812,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "refresh", "protection evil", "", ""],
+  "level": 2,
+  "weight": 8,
+  "cost": 240
+ },
+ {
+  "vnum": 7813,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "sleep", "", "", ""],
+  "level": 1,
+  "weight": 8,
+  "cost": 250
+ },
+ {
+  "vnum": 7814,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "bless", "", "", ""],
+  "level": 1,
+  "weight": 8,
+  "cost": 220
+ },
+ {
+  "vnum": 7815,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "cure critical", "", "", ""],
+  "level": 5,
+  "weight": 8,
+  "cost": 330
+ },
+ {
+  "vnum": 7816,
+  "name": "potion",
+  "short_descr": "a potion",
+  "description": "A potion is on the floor.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [14, "", "", "", ""],
+  "level": 6,
+  "weight": 8,
+  "cost": 420
+ },
+ {
+  "vnum": 7817,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "cure critical", "", "", ""],
+  "level": 5,
+  "weight": 8,
+  "cost": 660
+ },
+ {
+  "vnum": 7818,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [16, "enchant armor", "", "", ""],
+  "level": 8,
+  "weight": 8,
+  "cost": 1090
+ },
+ {
+  "vnum": 7819,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "detect evil", "", "", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 400
+ },
+ {
+  "vnum": 7820,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "create water", "", "", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 400
+ },
+ {
+  "vnum": 7821,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "magic missile", "", "", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 400
+ },
+ {
+  "vnum": 7822,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "chill touch", "", "", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 400
+ },
+ {
+  "vnum": 7823,
+  "name": "scroll",
+  "short_descr": "a scroll",
+  "description": "A scroll is on the floor.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take"],
+  "value": [10, "heal", "", "", ""],
+  "level": 11,
+  "weight": 8,
+  "cost": 1360
+ },
+ {
+  "vnum": 7824,
+  "name": "rod light",
+  "short_descr": "the Rod of Neutrality",
+  "description": "A dull iron shaft is on the floor.",
+  "material": "mineral",
+  "item_type": "light",
+  "extra_flags": ["magic", "anti_good", "anti_evil"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 999, 0, 0],
+  "level": 20,
+  "weight": 8,
+  "cost": 1150,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 7825,
+  "name": "quarterstaff staff two-handed",
+  "short_descr": "a quarterstaff",
+  "description": "A quarterstaff is on the floor.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 3, 5, 7, 32],
+  "level": 14,
+  "weight": 26,
+  "cost": 310,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 14
+   }
+  ]
+ }
+]

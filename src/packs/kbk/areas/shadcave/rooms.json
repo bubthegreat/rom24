@@ -1,0 +1,118 @@
+[
+ {
+  "vnum": 3800,
+  "name": "Outside the Ancient Citadel",
+  "description": "As if clawing its way from the earth, enormous slivers of rusted iron\nrise from the ground in a dome like pattern around this ancient sanctuary. \nA path of scorched, scathing bones form entrance into the inner circle.  A\nbroad shouldered figure of immense size and strength, cloaked in black,\nguards the entrance.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_newbie", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 873,
+    "key": 0
+   },
+   "south": {
+    "to": 3801,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 3801,
+  "name": "Along the Ritual Path",
+  "description": "A wide path of burning bone and embers leads towards the inner sanctum of\nthe Ancients.  The edges of the path are blocked by adamantite statues, each\ncarved with its head bowed and griping the hand of a brethren, therefore\nblocking escape.  Ahead one can see the circular temple, where the Ancients\ngather.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 3800,
+    "key": 0
+   },
+   "south": {
+    "to": 3802,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 3802,
+  "name": "Within the Citadel of the Ancients",
+  "description": "This circular temple is enclosed by shards and slivers of rusted iron\nwhich claw upward from the earth and meet at a center ring high above.  In\nthe center of the citadel is a large urn, surrounded by a complex system of\nducts, which seem to contain blood.  Behind that is another hooded figure,\nwhich however disguised, appears to be a priest of some kind.  Along the\nsouthern edge of the citadel is a pit in which lies an altar.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_newbie", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 3801,
+    "key": 0
+   },
+   "down": {
+    "to": 3805
+   }
+  }
+ },
+ {
+  "vnum": 3803,
+  "name": "The Flickering Tunnel",
+  "description": "These tunnels are empty and dark.  Only the bravest of creatures would\ndare venture further, for to do so without the proper mindset would surely\ncause one much harm.  A very low chanting can be heard coming from the\nnorth.  \n",
+  "sector_type": 0,
+  "room_flags": ["indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "north": {
+    "to": 3804
+   },
+   "west": {
+    "to": 3807,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 3804,
+  "name": "Altar of the Damned",
+  "description": "The tunnel opens up in a small room filled with the sounds of demonic\nchants.  A huge altar to the Lord of the Ancients rests against the northern\nwall.  Small creatures scuttle about sliding in an out of the shadows. \nEvery now and then, a scream rings out from the distance, perhaps a\nsacrifice for the Dark One being carried out.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "south": {
+    "to": 3803
+   }
+  }
+ },
+ {
+  "vnum": 3805,
+  "name": "The Pit",
+  "description": "The earthen floor of this pit is nearly fifteen feet below the rest of\nthe citadel, and nearly twice that in diameter.  In the center is a simple\naltar made of obsidian, and its guardian.  Surrounding all of this are the\nmany bones of its intruders and anyone else the Ancients find to be\nsacrilegious to their cause.  \n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_newbie", "no_gate", "no_consecrate"],
+  "exits": {
+   "up": {
+    "to": 3802
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "obelisk",
+    "description": "BELOW ARE THE GUIDELINES FOR THE ANCIENT CABAL:\n-----------------------------------------------\n \n1) Should you use another character to place bounties so you can\ncollect them, you will find yourself homeless very soon.\n \n2) Do not gang (3 or more people) anyone unless they do have a \nbounty on their life.\n \n3) Killing among the cabal is frowned upon and the Leader may take\naction upon those who PK their cabal mates.\n \n4) Bounty-stealing is a good way to get the Ancient Immortals as\nwell as your cabal mates pissed off at you. If someone has a bounty\nhurt don't time your strike to steal their point.\n \n5) The Leader of Ancient shall always be the individual with the\nmost bounty kills.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 3806,
+  "name": "The Crimson Room",
+  "description": "Decorated entirely in crimson, from the walls, ceiling and floor,\nto the scant furniture placed asymeterically throughout, this room\nsends a shiver down your spine as you sense death is but a breath\naway.  Here and there, you can just barely discern old bloodstains\nagainst the blooded reds of the room.  Weapons of every conceivable\ntype, and some quite unimagineable, line the walls like trophies.\n",
+  "sector_type": 1,
+  "room_flags": ["no_mob", "indoors"]
+ },
+ {
+  "vnum": 3807,
+  "name": "A flickering chasm",
+  "description": "This large chasm is formed of a massive crack in the obsidian rock.  The\nonly light provided is from the sacred torch of the ancients.  Standing in\ndead silence behind the sacred torch is a still decomposing lich, which\nforever guards the item.  \n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "law", "no_gate", "no_summon", "no_consecrate"],
+  "exits": {
+   "east": {
+    "to": 3803,
+    "key": 0
+   }
+  }
+ }
+]

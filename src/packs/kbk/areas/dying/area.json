@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Dying Forest",
+ "credits": "{25 51} Ceran   Dying Forest",
+ "file_name": "dying.are",
+ "index": 28,
+ "min_vnum": 24300,
+ "max_vnum": 24399
+}

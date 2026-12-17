@@ -1,16 +1,14 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, fight, game_utils, handler_game, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import interp
-from rom24 import fight
-from rom24 import handler_game
-from rom24 import api
 
-
-def do_consider(ctx):
+def do_consider(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_consider: say how hard a victim in the room would be to kill, by level difference."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)

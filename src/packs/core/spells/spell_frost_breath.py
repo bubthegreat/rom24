@@ -1,13 +1,12 @@
-import random
+from __future__ import annotations
 
-from rom24 import api
-from rom24 import const
-from rom24 import effects
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, effects, fight, game_utils, handler_game, handler_magic, instance, merc
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
+    from rom24.living import Living
 
 
 @api.spell(
@@ -23,17 +22,18 @@ from rom24 import merc
     msg_off="!Frost Breath!",
     msg_obj="",
 )
-def spell_frost_breath(ctx):
+def spell_frost_breath(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_frost_breath: a cone of cold. Hits the target and everyone in the room who is not
+    an ally of the caster. A save cuts the damage. It can freeze potions in the room."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
+    handler_game.act("$n breathes out a freezing cone of frost!", ch, None, victim, merc.TO_NOTVICT)
     handler_game.act(
-        "$n breathes out a freezing cone of frost! ", ch, None, victim, merc.TO_NOTVICT
-    )
-    handler_game.act(
-        "$n breathes a freezing cone of frost over you! ",
+        "$n breathes a freezing cone of frost over you!",
         ch,
         None,
         victim,
@@ -42,13 +42,21 @@ def spell_frost_breath(ctx):
     handler_game.act("You breath out a cone of frost.", ch, None, None, merc.TO_CHAR)
 
     hpch = max(12, ch.hit)
-    hp_dam = random.randint(hpch // 11 + 1, hpch // 6)
-    dice_dam = game_utils.dice(level, 16)
 
-    dam = max(hp_dam + dice_dam // 10, dice_dam + hp_dam // 10)
-    effects.cold_effect(victim.in_room, level, dam // 2, merc.TARGET_ROOM)
+    def breath() -> int:
+        hp_dam = game_utils.number_range(game_utils.c_div(hpch, 11) + 1, game_utils.c_div(hpch, 6))
+        dice_dam = game_utils.dice(level, 16)
+        return max(hp_dam + game_utils.c_div(dice_dam, 10), dice_dam + game_utils.c_div(hp_dam, 10))
 
-    for vch in victim.in_room.people[:]:
+    dam = ctx.roll_damage(victim, level, breath)
+    effects.cold_effect(victim.in_room, level, game_utils.c_div(dam, 2), merc.TARGET_ROOM)  # ty: ignore[invalid-argument-type] a victim in no room: cold_effect raises AttributeError on the None room, as before: stock spell_frost_breath (magic.c 4567) passes the NULL in_room to cold_effect, which reads it
+
+    for vch_id in cast("Room", victim.in_room).people[
+        :
+    ]:  # Room: cold_effect above read victim.in_room's items, which raises AttributeError for None
+        vch = instance.characters.get(vch_id)
+        if vch is None:  # extracted by an earlier hit in this loop
+            continue
         if fight.is_safe_spell(ch, vch, True) or (
             vch.is_npc() and ch.is_npc() and (ch.fighting != vch or vch.fighting != ch)
         ):
@@ -56,15 +64,15 @@ def spell_frost_breath(ctx):
 
         if vch == victim:  # full damage */
             if handler_magic.saves_spell(level, vch, merc.DAM_COLD):
-                effects.cold_effect(vch, level // 2, dam // 4, merc.TARGET_CHAR)
-                fight.damage(ch, vch, dam // 2, sn, merc.DAM_COLD, True)
+                effects.cold_effect(vch, game_utils.c_div(level, 2), game_utils.c_div(dam, 4), merc.TARGET_CHAR)
+                fight.damage(ch, vch, game_utils.c_div(dam, 2), sn, merc.DAM_COLD, True)
             else:
                 effects.cold_effect(vch, level, dam, merc.TARGET_CHAR)
                 fight.damage(ch, vch, dam, sn, merc.DAM_COLD, True)
         else:
             if handler_magic.saves_spell(level - 2, vch, merc.DAM_COLD):
-                effects.cold_effect(vch, level // 4, dam // 8, merc.TARGET_CHAR)
-                fight.damage(ch, vch, dam // 4, sn, merc.DAM_COLD, True)
+                effects.cold_effect(vch, game_utils.c_div(level, 4), game_utils.c_div(dam, 8), merc.TARGET_CHAR)
+                fight.damage(ch, vch, game_utils.c_div(dam, 4), sn, merc.DAM_COLD, True)
             else:
-                effects.cold_effect(vch, level // 2, dam // 4, merc.TARGET_CHAR)
-                fight.damage(ch, vch, dam // 2, sn, merc.DAM_COLD, True)
+                effects.cold_effect(vch, game_utils.c_div(level, 2), game_utils.c_div(dam, 4), merc.TARGET_CHAR)
+                fight.damage(ch, vch, game_utils.c_div(dam, 2), sn, merc.DAM_COLD, True)

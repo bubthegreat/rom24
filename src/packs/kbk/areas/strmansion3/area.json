@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Strange Mansion",
+ "credits": "{50 51} Dioxide Strange Mansion",
+ "file_name": "strmansion3.are",
+ "index": 55,
+ "min_vnum": 10900,
+ "max_vnum": 10999
+}

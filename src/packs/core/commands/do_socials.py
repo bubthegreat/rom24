@@ -1,21 +1,25 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-
 
 # RT does socials
-def do_socials(ctx):
+def do_socials(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_socials: list every social name, six to a row."""
     ch = ctx.ch
-    argument = ctx.arg
-    for col, social in enumerate(merc.social_list):
+    # Stock act_info.c 594-603: `if (++col % 6 == 0)` ends the line after
+    # every sixth name, counting from one.
+    col = 0
+    for social in merc.social_list:
         ch.send("%-12s" % social.name)
+        col += 1
         if col % 6 == 0:
             ch.send("\n")
-    if len(merc.social_list) % 6 != 0:
+    if col % 6 != 0:
         ch.send("\n")
     return
 

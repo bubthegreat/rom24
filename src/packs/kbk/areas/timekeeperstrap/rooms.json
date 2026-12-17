@@ -1,0 +1,4258 @@
+[
+ {
+  "vnum": 31000,
+  "name": "The Edge Of The Collapsed Landslide",
+  "description": "A fresh scar of raw earth and shattered stone rakes down the mountainside\nhere, where a whole shoulder of the slope tore loose and slid not long ago.\nUprooted pines lie snapped and half-buried, their roots clawing at the grey\nsky, and loose scree still trickles now and then from above. But it is what\nthe slide uncovered that holds the eye: to the north, where the rubble has\npeeled back from the rock, a narrow cave mouth gapes, black, cold, and\nbreathing out a faint, still air that has not been stirred in a very long\ntime. The landslide runs on to the east, and a great fallen boulder blocks\nthe way west.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 31001,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31011,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31015,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31001,
+  "name": "A narrow cave entrance",
+  "description": "The landslide tore this gap open only recently, the stone at its edges is\nstill raw and unweathered, pale where the older rock around it is stained\ndark. The passage is barely wide enough for one person, and the daylight\nbehind you dies quickly against the cold, damp air ahead. Somewhere deeper\nyou can hear the slow, steady drip of water.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31002,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31000,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31002,
+  "name": "A narrow cave entrance",
+  "description": "The walls press close here, slick with a thin film of moisture that catches\nwhat little light reaches this deep. Your breath fogs in front of you. The\nfloor is loose scree, treacherous underfoot, and the passage bends sharply\njust ahead so that you cannot see what lies beyond it.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31003,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31001,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31003,
+  "name": "A side tunnel in the cave",
+  "description": "A narrower branch splits off from the main passage here. The ceiling drops\nlow enough that you must stoop, and the stone is scored with old grooves,\nwater, or something like it, wearing its slow way through over long years.\nThe air smells of wet mineral and cold.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31004,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31002,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31004,
+  "name": "A side tunnel in the cave",
+  "description": "The side tunnel widens just enough to stand upright. Pale roots have forced\ntheir way through cracks in the ceiling, hanging like thin white threads,\nand a scatter of small bones lies against one wall where some animal met its\nend. The darkness ahead is complete and undisturbed.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31005,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31003,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31005,
+  "name": "Entrance to a cavern",
+  "description": "The tunnel opens without warning into a larger space. You feel the air\nchange before you see it, the echoes of your footsteps stretching out and\naway. This is the threshold of a cavern, its far walls lost in shadow.\nPassages lead off in several directions, each one swallowed whole by the\ndark.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31008,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31006,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31004,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31007,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31006,
+  "name": "The small cavern",
+  "description": "This corner of the cavern is close and low, the ceiling studded with stubby\nformations that drip steadily onto the stone below. Centuries of that slow\ndripping have built pale humps of rock underfoot. The dripping is constant\nhere, almost a heartbeat, echoing off unseen walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31009,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31005,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31007,
+  "name": "The small cavern",
+  "description": "The cavern narrows here into an alcove of smooth, water-worn stone. A\nshallow pool has gathered in a dip in the floor, black and perfectly still,\nreflecting nothing at all. The walls glisten faintly where trapped minerals\ncatch the edge of your vision, then vanish when you look at them directly.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31010,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31005,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31008,
+  "name": "The small cavern",
+  "description": "The floor of the cavern rises here in a broad shelf of tumbled rock. Fallen\nslabs lean against one another overhead, propped in a balance you would\nrather not test. The passages that lead away from this spot branch in every\ndirection, the stone riddled with a dozen ways for the water to run.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31045,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31009,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31005,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31010,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31009,
+  "name": "The small cavern",
+  "description": "Here the cavern pinches inward, forcing you between two great fins of stone.\nThe rock is cold enough to ache against your palm. Beyond the gap the\nceiling opens out again, but the way through is tight, and the darkness past\nit gives no hint of what waits on the other side.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31044,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31006,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31008,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31010,
+  "name": "The smooth wall of the cavern",
+  "description": "The rough cavern stone ends abruptly here against a wall unlike the rest,\nsmooth, almost polished, curving away in a line far too regular to be\nnatural. Where the raw rock meets it the seam is seamless, the stone flowing\ninto the wall like rock poured in a mould and left to set. Something made\nthis.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31046,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31008,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31007,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31011,
+  "name": "The Edge Of The Collapsed Landslide",
+  "description": "Broken earth and shattered stone sprawl across the mountainside here, where\na whole shoulder of the slope has torn loose and slid. Uprooted saplings lie\nhalf buried in the rubble, their roots clawing at the sky. The scar is\nfresh, no moss, no weathering, and picking your way across the loose scree\nis slow work.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 31012,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31000,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31012,
+  "name": "The Edge Of The Collapsed Landslide",
+  "description": "The landslide narrows to a tongue of debris here, funneled between two\nstubborn outcrops the slide could not shift. Dust still sifts down now and\nthen from above, hissing softly against the rubble. A tumble of larger\nboulders blocks the way north, though the gaps between them look as if they\nmight be worked open.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 31013,
+    "description": "A tumble of larger boulders blocks the way north; the gaps look as if they\nmight be worked open.",
+    "keyword": "rocks pile boulders",
+    "key": 0,
+    "flags": ["isdoor", "closed", "nonobvious"]
+   },
+   "west": {
+    "to": 31011,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31013,
+  "name": "The Edge Of The Collapsed Landslide",
+  "description": "The landslide's western arm ends here against a shoulder of the mountain.\nThe way east follows a thin animal trail; to the south, half-buried in the\ntumbled scree, a great pile of loose rocks has slid down to cover what might\nonce have been a passage. A draught of cold, still air leaks faintly from\nsomewhere behind them.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 31014,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31012,
+    "description": "A pile of loose rocks buries a low passage to the south; the gaps look as\nthough they might be worked open.",
+    "keyword": "rocks pile boulders",
+    "key": 0,
+    "flags": ["isdoor", "closed", "nonobvious"]
+   }
+  }
+ },
+ {
+  "vnum": 31014,
+  "name": "A small animal trail on the mountain",
+  "description": "A thread of a trail winds along the mountainside here, worn into the slope\nby generations of deer and goat. It is barely a boot wide, and the drop to\nyour left falls away into scrub and scree. Wind combs steadily across the\nopen rock, carrying the thin, cold smell of snow from the peaks above.\n",
+  "sector_type": 5,
+  "exits": {
+   "south": {
+    "to": 31016,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31013,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31015,
+  "name": "A Large Boulder",
+  "description": "As you follow the western edge of the landslide you come to a gigantic\nboulder that has clearly fallen. It's massive girth extends into the forest\nline to the south, leaving no obvious path to continue this direction.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 31000,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "den burrow hole",
+    "description": "A dark gap opens under one edge of the boulder where the earth has washed\naway, just wide enough for a fox or a badger. A faint whiff of musk drifts\nout of it, but whatever denned here is long gone, and the burrow is cold and\nempty."
+   },
+   {
+    "keyword": "claw marks scratches",
+    "description": "Low on the boulder's southern face, half hidden under a beard of moss, is a\ncluster of old claw marks gouged into the rock, some animal's, by the\nspacing, though a large one. They are weathered smooth and long abandoned."
+   },
+   {
+    "keyword": "boulder rock",
+    "description": "Up close the boulder is the size of a small house, streaked with lichen and\nscarred pale where it struck the slope on its long way down. It is far too\nvast and too deeply settled to move. There is no path around it to the\nsouth, only forest, and stone, and the long walk back the way you came."
+   }
+  ]
+ },
+ {
+  "vnum": 31016,
+  "name": "A small animal trail on the mountain",
+  "description": "The trail switches back on itself here, hugging a bulge of grey stone. Tufts\nof hardy grass and pale mountain flowers cling to every crack that will hold\na little soil. From this height the land below spreads out in folds of\nforest and field, hazed blue with distance.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 31014,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31017,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31017,
+  "name": "A small animal trail on the mountain",
+  "description": "Here the trail levels out across a broad shelf of rock, an easier stretch\nafter the climb. Old droppings and a few tufts of snagged fur show that the\nanimals still use this path. A lone, wind-bent pine stands sentinel at the\nshelf's edge, its needles whispering in the constant breeze.\n",
+  "sector_type": 5,
+  "exits": {
+   "north": {
+    "to": 31016,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31018,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31018,
+  "name": "A small animal trail on the mountain",
+  "description": "The trail begins its long descent here, dropping down off the bare mountain\nrock toward the greener slopes below. Loose gravel skitters out from under\neach step and bounds away down the incline. Below and to the east you can\nmake out where the open stone gives way to grass and the first scattered\ntrees.\n",
+  "sector_type": 5,
+  "exits": {
+   "west": {
+    "to": 31017,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 31019,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31019,
+  "name": "A small animal trail on the hillside",
+  "description": "The bare mountain is behind you now, and the trail runs across a grassy\nhillside soft with turf. Wildflowers nod in the wind, and the buzz of\ninsects replaces the empty silence of the heights. The path is easier here,\nworn broad and comfortable where the animals have lingered to graze.\n",
+  "sector_type": 4,
+  "exits": {
+   "east": {
+    "to": 31020,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 31018,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31020,
+  "name": "A small animal trail on the hillside",
+  "description": "The hillside rolls gently away on every side, a sea of waving grass broken\nhere and there by grey knuckles of stone. The trail dips through a shallow\nhollow where the turf is greener and damper underfoot. A hawk turns slow\ncircles high overhead, riding the warm air rising off the slope.\n",
+  "sector_type": 4,
+  "exits": {
+   "east": {
+    "to": 31021,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31019,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31021,
+  "name": "A small animal trail on the hillside",
+  "description": "The trail crosses the flank of the hill here, following the contour of the\nland. Below, the grass thickens and darkens toward a distant treeline;\nabove, it thins back toward the naked rock of the mountain. The wind is\ngentler down here, and warm enough now to smell the green of growing things.\n",
+  "sector_type": 4,
+  "exits": {
+   "east": {
+    "to": 31022,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31020,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31022,
+  "name": "A small animal trail on the hillside",
+  "description": "The slope eases toward level ground here, and the trail begins to lose\nitself among the thickening grass. Clumps of gorse and bramble mark the way\nwhere the animals have pushed through. Ahead to the east the land opens flat\nand wide, and you can just make out the edge of a broad grassy field.\n",
+  "sector_type": 4,
+  "exits": {
+   "south": {
+    "to": 31023,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31021,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31023,
+  "name": "A small animal trail on the hillside",
+  "description": "This is where the hillside finally surrenders to the flatland, the last\ngentle roll of turf before the ground levels out entirely. The animal trail\nfans out and fades, its work done, scattering into a dozen faint tracks\nthrough the grass. To the east the wildflower field begins, wide and bright\nunder the open sky.\n",
+  "sector_type": 4,
+  "exits": {
+   "north": {
+    "to": 31022,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31024,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31024,
+  "name": "Edge of a Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31027,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31025,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31053,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31023,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sky stars constellations moon night",
+    "description": "By day the sky here is a vast, clean blue, stitched to the grey mountains\nalong its northern rim. But it is at night that this high field truly opens:\nwith no town for a hundred miles to dim them, the stars come out in their\nthousands, wheeling in slow and ancient patterns. You could learn to read\nthe seasons in them, the hunter, the loom, the great slow turning of the\nmoon, if only you had someone to teach you. Someone, clearly, once tried."
+   }
+  ]
+ },
+ {
+  "vnum": 31025,
+  "name": "Edge of a Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31026,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31032,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31054,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31024,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31026,
+  "name": "A Small Pond In The Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 6,
+  "exits": {
+   "north": {
+    "to": 31030,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31028,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31025,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31027,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 31060,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "stars reflection water sky",
+    "description": "When the sky is dark and the pond lies still, the whole field of stars comes\nmirrored on the black water, so perfectly doubled that for a dizzy moment\nyou cannot tell which way is up. It is easy to imagine a person sitting at\nthis pond's edge for hours, charting the heavens in the water at their feet."
+   }
+  ]
+ },
+ {
+  "vnum": 31027,
+  "name": "Edge of a Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31031,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31026,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31024,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31028,
+  "name": "A Small Dock At The Edge Of The Pond",
+  "description": "Here on the east side of the pond there is a small wodden dock that still\nseems capable of supporting you. There is an old swinging chair large enough\nfor two that is half broken hear the grass at the beginning of the dock, but\nit is plainly old and unrepaired long enough that it has not been functional\nin quite some time. Looking out over the pond you can see insects flitting\nabout as the grass waves gently in the breeze. The only ripples you see on\nthe pond are from the waterbugs skimming the surface, and the occasionally\nstronger breeze gently pusing along.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31029,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31033,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31032,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31026,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "dock wooden",
+    "description": "This small wooden dock is built on posts that have been dug into the pond\nfloor at intervals every few feet. The wood is worn with age, splitting in\nsome areas, but still serviceable enough to walk on without too much featr\nof falling through. You can see murkey water below the boards of the dock\nbetween the gaps."
+   },
+   {
+    "keyword": "chair swing swinging",
+    "description": "This once well-built swinging chair is now almost falling apart with wear\nfrom the elements. On the chair back the initials 'E' and 'M' are carved in\nscrolled lettering that is beginning to crack. The supports on one side have\nfallen, and the grass has taken over the area the swing once sat on. The\nchain that hangs the chair is oddly untouched by the elements like the dock\nand the chair itself, gleaming on it's own. The links in the chain seem too\nsmall to support two people, and you can see no visible welds in the linkage\nof the almost delicate chain."
+   }
+  ]
+ },
+ {
+  "vnum": 31029,
+  "name": "End of A Small Animal Trail",
+  "description": "As you come to the end of the animal trail, the ancient forest is thinning,\nbut only because the brush and scrubs don't get enough sunlight to survive.\nThe mature forest area is full of thick tree trunks and plain dirt paths,\nwhere the animal trails seem to split and merge. Because the brush is\nclearer you can see plainly where the ancient road continues to lead this\nway.As you come upon the edge of this ancient forest, you see a beautiful\nwildflower filled field to the south and est. The forest is more of the same\nto the east, leading back to the animal trails you just came from.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 31040,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31028,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31030,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31030,
+  "name": "Edge of a Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 31029,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31026,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31031,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31031,
+  "name": "Edge of a Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 31030,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31027,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31032,
+  "name": "Edge of a Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31028,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31034,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31055,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31025,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31033,
+  "name": "In Front of a Hermits House",
+  "description": "This small cottage looks to be made of boulders from the mountain nearby,\nlight gray and ireregularly shpaed, but somehow cemented together perfectly\nat each seam. It looks as if the rocks just melted together where they were\ntouching. The cottage leans slightly to the left as you look on it, with a\nsmall broken window on the right side, and the left side of the cottage has\nan old wooden door that looks sturdy, but aged with time. The handle is\nsmooth from use, but worn from the weather. The ceiling of this cottage\nlooks to be made of grass and dirt, with short green grasses covering the\nentirety. The chimney towards the back has fallen over, with some of the\nstones still on the roof, and others on the ground nearby.\n",
+  "sector_type": 2,
+  "exits": {
+   "east": {
+    "to": 31035,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31034,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31028,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "hole peephole lock",
+    "description": "Putting your eye to the lock-hole, you can see clear through into the\ncottage beyond. A young woman moves about a warm little kitchen, humming to\nherself as she stirs a pot over the fire, wholly unaware that anyone is\nwatching. The bright silvery rivets around the hole frame the scene like a\npicture, worked from that same untarnished metal you keep finding wherever\nthis strange little life has left its mark."
+   },
+   {
+    "keyword": "door handle",
+    "description": "The door of this cottage looks like normal wood at first, but as you look\ncloser you see rivets of a starange silvery metal in the hinges. The handle\nis made of wood, as are the panels of the door, but they are fit together\nsnugly and oiled well enough that they do not seem to have been weathered\nlike some of the other areas of the cottage. You notice that the handle has\na place for a lock, but instead of having one there is just a hole through\nthe door where it should have been."
+   },
+   {
+    "keyword": "window pane",
+    "description": "The window is made with a few pieces of wood acting as framing for the\nsmooth glass windows. One of the window panes in the four paned window has\nhad a large hole knocked through it, though some of the glass pieces still\nremain in that quadrant. Each window pane quadrant is about the size of\nsomeone's head, allowing plenty of light to enter from the west."
+   },
+   {
+    "keyword": "boulders rocks",
+    "description": "The boulders making up the walls of this cottage are oddly rough in their\ngeneral shape for how smoothly they are fit together with one another. Where\ntwo boulders touch together it almost looks as if they melted to fit snugly\nwith one another, but the rest is a normal rough hewn boulder that looks to\nhave been unearthed directly from the mountain."
+   }
+  ]
+ },
+ {
+  "vnum": 31034,
+  "name": "Edge of a Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31033,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31032,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31035,
+  "name": "Inside a Chronomancers House",
+  "description": "The inside of the cottage is small but warm, and plainly loved. A cook-fire\ncrackles low in a hearth of the same melted-looking stone as the walls\noutside, and something savoury simmers in a pot hung above it. Bundled herbs\nsway drying from the rafters, a well-worn table stands beneath the window,\nand two mismatched chairs are drawn up close together beside the fire.\nWhoever lives here has built a quiet, ordinary happiness within these walls,\nthough a curious draft, and a faint metallic tang, drift in from the yard\nout back.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31036,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31033,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31036,
+  "name": "Bedroom of a Hermits House",
+  "description": "A small, spare bedroom, barely wide enough for the narrow bed pushed against\nthe far wall. The blankets are neatly made, though a soft grey fur of dust\nhas settled over everything. A single wooden chair waits beside the bed, and\na shuttered window lets in thin blades of pale light. Two people clearly\nonce shared a quiet life within these walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31037,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31035,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31037,
+  "name": "Behind a Hermits House",
+  "description": "The cottage backs onto a scrap of tended yard long gone wild, hemmed in by\nthe dark edge of the forest. A rickety lean-to sags against the rear wall,\nand the remains of a vegetable garden have bolted and gone to seed. In the\ncentre of the yard stands the round stone lip of an old well, its bucket\nrope frayed to threads and its depths lost in shadow.\n",
+  "sector_type": 3,
+  "exits": {
+   "south": {
+    "to": 31036,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 31038,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "well stone bucket",
+    "description": "The old well is ringed in the same melted-looking mountain stone as the\ncottage. Peering over the lip you find no water at all, only darkness, and\nfar below, the faint dull glint of coins caught in the mud, small wishes\ndropped by travellers who passed this lonely way."
+   }
+  ]
+ },
+ {
+  "vnum": 31038,
+  "name": "Down the Well",
+  "description": "You climb down the slick stones of the well shaft into damp, close dark. But\ninstead of water, the shaft opens partway down onto a dry side passage, cut\non purpose, its walls too square to be any accident of nature. Cold air\nbreathes out of it, carrying a faint metallic tang. Whoever sank this well\nwas hiding far more than water at the bottom of it.\n",
+  "sector_type": 6,
+  "exits": {
+   "south": {
+    "to": 31039,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 31037,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "mud coins silt",
+    "description": "The mud of the shaft floor is studded with old coins, greened and blackened\nby the years. Most are copper and long past worthless, but here and there a\nworn silver piece catches what little light falls from the world above."
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "entry": "rprog_entry_secret_switch"
+    }
+   }
+  },
+  "vnum": 31039,
+  "name": "The Secret Workshop",
+  "description": "This hidden chamber is a chronomancer's workshop, and a troubled one.\nStrange devices crowd every surface, half-built armatures of brass and\nsilver, glass tubes clouded with old residue, and a great ring of graduated\nmetal that turns very slowly of its own accord and by all rights should not.\nLoose notes drift ankle-deep across the floor. The walls are bare, seamless\nstone, save one, which does not sit flush; a seam runs down it where the\nstone was cut and set back. This was where a desperate man did his last,\nworst work.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 31038,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "east": {
+    "to": 31052,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bench workbench drawer tools",
+    "description": "A long workbench runs down one side of the room, its top lost under tools,\nmetal filings, and half-built parts. A shallow drawer sits beneath it,\nswollen in its runners and stuck partway open."
+   },
+   {
+    "keyword": "wall walls recess stone triangular rock switch",
+    "description": "Most of the workshop's walls are featureless, seamless stone. One is not:\nrun your hands across it and you find a single block worked into too clean a\ntriangle to be natural, each edge straight, each face flat, its rim faintly\nscratched where fingers have pressed it many times. It gives a little under\nyour palm, and set into the stone behind it is a shallow, hidden recess."
+   }
+  ]
+ },
+ {
+  "vnum": 31040,
+  "name": "A Small Animal Trail",
+  "description": "As you pass through the thick branches that seem to be overgrown, you are\nable to still follow the thin animnal trail as it continues along the\nancient roadbase. Occasionally you spot an errant cobblestone or moss\ncovered road marker. The trees are ancient, like the mountain that you spot\npeeking between the branches occasionally as you look towards the sky. Light\nfilters down through the branches making this forest light up with a verdant\nglow.\n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 31041,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31029,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31041,
+  "name": "A Small Animal Trail",
+  "description": "As you pass through the thick branches that seem to be overgrown, you are\nable to still follow the thin animnal trail as it continues along the\nancient roadbase. Occasionally you spot an errant cobblestone or moss\ncovered road marker. The trees are ancient, like the mountain that you spot\npeeking between the branches occasionally as you look towards the sky. Light\nfilters down through the branches making this forest light up with a verdant\nglow.\n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 31042,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31040,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31042,
+  "name": "End Of The Road",
+  "description": "The road abruptly ends here at a broken stone wall that has fallen into\ndisrepair just like the approaching road. A few of the walls stones have\ncome looe from the mortar holding it together, showing the original lumber\nbeneath used to support it. To the west there is a small meadow of red sandy\ndirt with sparse vegtetation. The meadow goes a ways to the west, and to the\nnorth. To the south the forest is tick enough that it doesn't seem\nreasonable to pass, and to the north the looming mountains tower over\neverything, including the clouds.\n",
+  "sector_type": 11,
+  "exits": {
+   "north": {
+    "to": 0,
+    "description": "You see the looming piedmont in the distance.",
+    "key": 0
+   },
+   "east": {
+    "to": 31062,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 0,
+    "description": "The forest swallows up the south side of the road.",
+    "key": 0
+   },
+   "west": {
+    "to": 31041,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "down": {
+    "to": 0,
+    "description": "The stone here is broken and uneven, some of the cobblestones cracked in odd\nplaces.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31043,
+  "name": "The Poorly Maintained Road",
+  "description": "As you continue down this road the maintenance becomes poorer and poorer\nuntil it's obvious that no one has come this way in years. The cobblestone\nstill is visible here and there, but overall it almost looks like a dirt\nroad at this point. You can see the road continues a bit further to the west\nof you, but ends at the treeline a bit further. To the north you can see the\ntowering heights of mountainst hat no one has survived passing over. Their\nsnowy peaks loom in the distance, far above the matters below. The air is\ncrisp, almost stale, despite being so far from civilizationt hat there is no\nevidence of people existing at all in any polace you look.\n",
+  "sector_type": 11,
+  "exits": {
+   "north": {
+    "to": 0,
+    "description": "You see the looming piedmont in the distance.",
+    "key": 0
+   },
+   "east": {
+    "to": 0,
+    "description": "You can see the last portion of road that's been maintained a few hundred\nfeet this way.",
+    "key": 0
+   },
+   "south": {
+    "to": 22045,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31067,
+    "description": "You see the end of the maintained road, and some rough road beyond.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 0,
+    "description": "The cobblestones below your feet are covered in mud and dirt that is\nreddish-orange clay on top of the dark gray cobblestone.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "mountain mountains",
+    "description": "The mountains loom distant, but somehow pressing down onto the hills with\ntheir presence."
+   },
+   {
+    "keyword": "stone cobblestone",
+    "description": "The stones here once were part of a well built cobblestone road, now in\nruins. You see mud from rain and floods carrying dirt across the road and\nnever being removed."
+   },
+   {
+    "keyword": "sign post",
+    "description": "WARNING: Roads are unmaintained beyond this point. Caution should be taken\nfor landslides and wild animals."
+   }
+  ]
+ },
+ {
+  "vnum": 31044,
+  "name": "The Caverns End",
+  "description": "The cavern comes to a dead stop here against a wall of that same unnaturally\nsmooth stone. For all that it looks like a dead end, the air moves, a slow\ndraft slides out from somewhere along the seams, cool and faintly stale.\nThere is a way onward from here, though its start is well hidden in the\nseams.\n",
+  "sector_type": 5,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 31009,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31045,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31045,
+  "name": "The smooth wall of the cavern",
+  "description": "The smooth, poured-looking stone dominates this stretch of the cavern\nentirely, the rough natural rock reduced to a few stubborn patches. Running\nyour hand along the wall you can feel the faintest seams, regular as\nbrickwork, though no mortar shows anywhere. The passage bends here to follow\nthe long curve of the strange construction.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 31044,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31008,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "west": {
+    "to": 31046,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31046,
+  "name": "The sharp corner of the cavern",
+  "description": "The smooth wall turns a hard, deliberate corner here, sharper than any water\never carved. A gap yawns downward at the angle of the turn, a throat of\nshadow dropping away beneath your feet. The metallic smell is stronger in\nthis spot, and beneath it, very faint, a low hum you feel in your teeth more\nthan hear.\n",
+  "sector_type": 5,
+  "exits": {
+   "east": {
+    "to": 31045,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31010,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "down": {
+    "to": 31047,
+    "description": "A seamless plug of silver metal seals the throat of shadow dropping away\nbelow.",
+    "keyword": "passage plug metal",
+    "key": 0,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31047,
+  "name": "A smooth Metal Tunnel",
+  "description": "There is no pretending this is a cave any longer. The walls, floor, and\ncurved ceiling are all a single seamless surface of dull silver metal, cool\nand faintly warm at the same time. Your footsteps ring softly and come back\nwrong, somehow flattened. The tunnel runs straight and level, lit by no lamp\nyou can find and yet lit all the same.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31048,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "up": {
+    "to": 31046,
+    "description": "A seamless plug of silver metal seals the way up into the natural cavern.",
+    "keyword": "passage plug metal",
+    "key": 0,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31048,
+  "name": "A smooth Metal Tunnel",
+  "description": "The metal tunnel continues, unbroken and identical, so that you could almost\nbelieve you had not moved at all. Faint lines are etched into the walls at\nregular intervals, markings, perhaps, or measurements, in a script of dots\nand arcs you do not recognize. The soft, toothless hum never once falters.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31049,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31047,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31049,
+  "name": "A smooth Metal Tunnel",
+  "description": "The tunnel widens slightly here as it nears its end. The etched markings on\nthe walls grow denser, crowding together into bands of intricate symbols\nthat seem almost to shift and crawl when you are not looking straight at\nthem. Ahead, the passage is sealed off by a great disc of metal set flush\ninto the wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31050,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   },
+   "south": {
+    "to": 31048,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  }
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "entry": "rprog_entry_noon_door"
+    }
+   }
+  },
+  "vnum": 31050,
+  "name": "The Odd Metal Door",
+  "description": "The tunnel ends at a single vast disc of silver metal, taller than three men\nand set flush into the wall without hinge or handle. Its face is graven with\nconcentric rings of symbols that crawl slowly around their circles, and a\nband of them near the centre tracks the sun outside as surely as any\nsundial. For most of the day the disc stands shut fast and cold, but the\nmarkings promise it was built to open, once and briefly, when the sun climbs\nhighest.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31051,
+    "description": "A vast disc of silver metal seals the way north, graven with slow-turning\nrings.",
+    "keyword": "door metal disc",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 31049,
+    "description": "You see nothing special here.\n",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "markings rings symbols band disc door",
+    "description": "The rings graven across the disc turn at their own slow speeds, but one\nnarrow band near the centre keeps pace with nothing in this buried place. It\ntracks the sun of the world far above. As that band climbs toward its noon\nmark the disc grows faintly warm; only when the sun stands exactly at its\nhighest, the markings promise, will the great door draw back, and only then,\nand only briefly."
+   }
+  ]
+ },
+ {
+  "vnum": 31051,
+  "name": "The Waiting Room",
+  "description": "Beyond the great door lies a small, perfectly round chamber of the same\nseamless metal. There is nothing here, no furniture, no marking, save a\nsmooth archway to the north and the sealed disc behind you to the south. The\nair is warm and utterly still. This is not a destination but a threshold,\nand what lies north may not be the same twice.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31068,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31050,
+    "description": "The vast silver blast door leads south, back down the metal tunnel.",
+    "keyword": "door metal disc",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "archway north threshold",
+    "description": "The smooth archway to the north leads only a step, into the threshold\nbeyond, and what lies past it depends entirely on the hour you cross, for\nthe lab opens on a different age of itself with the turning of the day.\nWhatever you find in there, this room and the door south will always bring\nyou back to your own time."
+   }
+  ]
+ },
+ {
+  "vnum": 31052,
+  "name": "The End of Time",
+  "description": "Time speeds up as you move, accelerating until there is a blur of white\nstreaming past you faster than you can comprehend. Suddenly everything\nstops, and there is only black. There is nothing here. You are not exactly\nfloating, it is simply that there is nothing left to float in, nothing to\nmark motion or stillness, no up, no down, no now. There is just... nothing.\nAnd somewhere out in that nothing, unhurried, someone has been expecting\nyou.\n",
+  "sector_type": 0,
+  "room_flags": ["no_recall", "nowhere", "no_gate", "no_consecrate", "no_magic", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 31039,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31053,
+  "name": "In A Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31024,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31054,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31054,
+  "name": "In A Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance. To the south you\nsee an opening in the tree line that has a path into the woods.\n\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31025,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31055,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31056,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31053,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31055,
+  "name": "In A Grassy Field",
+  "description": "This field is full of short grasses and small wildflowers. The air is crisp\nand clear, but a bit chilly because of the elevation. The sky is dominated\nby the mountains to the north, even as close as you are to them. Not too far\nto the west, you can see the forest ends at the base of the mountainside.\nYou can also see some recent landslides from this distance.\n",
+  "sector_type": 2,
+  "exits": {
+   "north": {
+    "to": 31032,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31054,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31056,
+  "name": "A Small Path Through The Woods",
+  "description": "A footpath winds in beneath the eaves of the forest, soft with fallen\nneedles and dappled with shifting light. The trees close overhead into a\ngreen-gold roof, and the noise of the open field falls away behind you into\na deep woodland hush. The path leads on southward, toward a stillness that\nfeels almost expectant.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 31054,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31057,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31057,
+  "name": "A Small Path Through The Woods",
+  "description": "The forest presses close on both sides here, old and thick-trunked, the\nundergrowth heavy with fern and moss. The path narrows to a single worn line\nof bare earth. Somewhere ahead the ordinary sounds of the wood, birdsong,\nthe tick of insects, thin out and grow strangely hushed, until the wood\nahead falls nearly silent.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 31056,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31058,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31058,
+  "name": "An Ancient Apple Tree",
+  "description": "Beneath the leaves of this ancient apple tree you see hundreds of apples in\nvarious stages of rotting. It's obvious that no one has tended this tree in\nsome time. Nearby you see the stump of a rotten apple tree that has rotted\nand fallen over. Yet something here is wrong. The air beneath the boughs\nhangs strangely thick, and the light lags a beat behind the swaying of the\nleaves, reaching you a heartbeat too late. Look long enough and you could\nswear the fallen, rotted stump and this living tree are somehow the same\ntree, caught at two different ends of its life at once.\n",
+  "sector_type": 3,
+  "exits": {
+   "east": {
+    "to": 31059,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31057,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31059,
+  "name": "The Rotting Apple Tree",
+  "description": "This apple tree stump is surrounded by branches of a once great tree, now\nlaid low. It's branches would have been at least a hundred feet high. Now\nthe branches are strewn about this glade, some so rotten that they've been\novercome with moss and fungus. You see something odd and faded etched into\nthe base of the trunk. The air around the fallen trunk shivers faintly, like\nheat over summer stone, though the glade is cold. For just a moment, at the\nedge of your vision, the rotted wood stands whole and green again, and then\nit is gone, and only the ruin remains. Whatever happened here, the years\nhave not entirely closed over it.\n",
+  "sector_type": 3,
+  "exits": {
+   "west": {
+    "to": 31058,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "odd etching",
+    "description": "Though it's very faded, you can make out the shape of a heart with the\ninitials M and E carved in the middle. The E has been worn smooth.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 31060,
+  "name": "In The Pond",
+  "description": "The pond is still and clear, small minnows and insects swimming through\nbeing busy with their errands. The silt at the bottom of the pond is drab\nand brown, undisturbed aside from your presence. Above you can see the\nsurface of the pond just above you. There are various sticks and branches in\nthe mud, and you notice something glinting in the silt.\n",
+  "sector_type": 12,
+  "exits": {
+   "east": {
+    "to": 31061,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "up": {
+    "to": 31026,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "silt mud glinting box",
+    "description": "This silver box is half buried in the silt, but you can make out the letter\nE embellished on the lid. Upon closer inspection you can make out the\ninscription \"Elia\", though when you open it the box is in fact empty."
+   }
+  ]
+ },
+ {
+  "vnum": 31061,
+  "name": "Under The Dock",
+  "description": "As you squeeze underneath the dock you find yourself cramped and unable to\nmove well. The mud here is thick and visibility is low. Above you can see\nthe boards of the dock rippling above the smooth surface of the pond as\nlight peeks its way through the boards, but you cannot see much else in the\nmurky water.\n",
+  "sector_type": 12,
+  "room_flags": ["dark", "solitary"],
+  "exits": {
+   "west": {
+    "to": 31060,
+    "description": "You can see the end of the dock past the debris and mud.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31062,
+  "name": "The Crumbling Road",
+  "description": "The road is little more than a suggestion now, a scatter of cracked stones\nlosing their long fight with the forest floor. Ahead to the west the trees\nbegin to thin, and you can sense open ground beyond, the true end of the\nroad, where whatever this way once led has crumbled away into ruin.\n",
+  "sector_type": 11,
+  "exits": {
+   "east": {
+    "to": 31063,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31042,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31063,
+  "name": "The Overgrown Road",
+  "description": "The old road runs on beneath a heavy canopy, a green tunnel dim even at\nmidday. Roots have buckled the paving into low waves, and pale mushrooms\ngrow in the damp seams between the stones. The air is cool and still, and\nsmells of leaf-mould and slow decay.\n",
+  "sector_type": 11,
+  "exits": {
+   "north": {
+    "to": 31064,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31062,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31064,
+  "name": "The Overgrown Road",
+  "description": "Here the forest has all but reclaimed the road. Saplings stand in the middle\nof what was once the way, and only the odd cobblestone breaking the leaf\nlitter proves a road ran through at all. You push through low branches,\nfollowing the faint straight line the trees have never quite managed to\nerase.\n",
+  "sector_type": 11,
+  "exits": {
+   "east": {
+    "to": 31065,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31063,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31065,
+  "name": "A Bend In The Old Road",
+  "description": "The road bends sharply here around a shoulder of rock, the reason for the\nturn long since forgotten. Moss furs the stones a deep, soft green and\nmuffles your steps. It is very quiet, no birds, no wind to speak of, only\nthe occasional distant crack of a branch settling somewhere back among the\ntrees.\n",
+  "sector_type": 11,
+  "exits": {
+   "south": {
+    "to": 31066,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31064,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31066,
+  "name": "The Rough Road",
+  "description": "The old road climbs a low rise here, its stones heaved and tilted by frost\nand root. Brambles reach in from either side to snag at your legs. A fallen\nroad marker lies half-swallowed in the grass, its carved lettering worn far\ntoo smooth to read. The mountains loom grey and silent beyond the trees.\n",
+  "sector_type": 11,
+  "exits": {
+   "north": {
+    "to": 31065,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31067,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31067,
+  "name": "The Rough Road",
+  "description": "The last of the maintained cobblestone gives out here, and the road turns\nrough and broken underfoot. Weeds push up thick between the surviving\nstones, and deep ruts run where the rains have carried the surface away.\nBehind you to the east the road still remembers being cared for; ahead to\nthe west, it plainly does not.\n",
+  "sector_type": 11,
+  "exits": {
+   "east": {
+    "to": 31043,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31066,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "packs": {
+   "kbk": {
+    "progs": {
+     "entry": "rprog_entry_threshold_route"
+    }
+   }
+  },
+  "vnum": 31068,
+  "name": "The Threshold",
+  "description": "As you step in from the waiting room the entrance seals shut behind you. The\nchamber is a smooth metal tube, bare but for a stone ledge along either side\nand a small silver sundial on a pedestal at its centre. There is no sun\nhere, and no window that shows one, yet the sundial casts a hard black\nshadow all the same, and the shadow creeps as you watch. It keeps not the\nhour of this buried place but the hour of the world far above; and wherever\nit points, you slowly come to understand, is where the archway to the north\nwill open, a different age of Midian's lab for every slice of the day. The\nway south leads back to the waiting room, and to your own time, whenever you\nhave need of it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31070,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31051,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sundial shadow gnomon",
+    "description": "The sundial is a spare thing of pale silver: a single triangular gnomon on a\ngraded ring. Its shadow marks the true hour of the world above, and around\nthe ring seven ages are named in a close, careful hand: the wheeling stars\nnear dawn, the falling sand, the swinging pendulum, the raging fire, the\ncrawling lightning, the looping hour, and last of all the fraying age of\nprophecy. Cross north and the archway opens on whichever age the shadow has\nchosen; come south again and you return here, to now."
+   }
+  ]
+ },
+ {
+  "vnum": 31069,
+  "name": "The Star-Vault",
+  "description": "You step out of the featureless threshold into a vaulted chamber of dark,\npolished stone, and the ceiling above is not a ceiling at all but a perfect\nnight sky, thousands of stars burning cold and clear, wheeling in slow\nsilence. This was Midian's first observatory, built when he was young and\ncertain the heavens held the secret of time itself. Star-charts, long\nabandoned, curl on every wall, and a spiral of worn brass steps climbs north\ninto the turning dark. Behind you, the way south leads back to the\nthreshold, and from there out to the waiting room and your own time.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31076,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31068,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31070,
+  "name": "The Hall of Running Glasses",
+  "description": "A calm, ordered chamber opens around you, its walls lined with hourglasses\nof every size, from thimble-small to taller than a man, each one turned and\nrunning, their sand whispering down in a hundred soft streams. The floor is\nswept clean, the brass fittings polished, everything kept with the plain\npride of a man still sure of his work. A doorway north leads deeper into the\nwing, where Midian first learned to move not himself but objects through\ntheir years. To the south a sealed arch stands, its threshold dark and cold.\nBehind you, the way south leads back to the threshold, and from there out to\nthe waiting room and your own time.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31110,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31068,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31071,
+  "name": "The Ticking Antechamber",
+  "description": "The air in this vaulted antechamber moves in slow, measured sweeps, in time\nwith the beat of some vast pendulum you cannot see. Brass rails and\nhalf-dismantled consoles line the walls, and everywhere the steady tick of\nhidden escapements presses against your ears. An archway to the north\nbreathes out the smell of oil and hot metal; to the south, a sealed door\nstands shut, its key not yet cut. Midian has been at work here, bending the\nflow of hours around him the way a smith bends a bar of iron. Behind you,\nthe way south leads back to the threshold, and from there out to the waiting\nroom and your own time.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31130,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31068,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31072,
+  "name": "The Bellows Threshold",
+  "description": "The sanctum stands as a threshold between the quiet outer lab and the fierce\nheat to the north. Here the instruments are older and cruder, great copper\nvessels, banks of bellows gone to verdigris, iron cradles built to hold fire\nthe way a lamp holds a flame. Elia's silver box grows faintly warm against\nyou. Through the northern doorway the air ripples and glows, and a dry\nfurnace-wind breathes out to meet you. To the south the floor gives onto\nbare, unfinished stone. Behind you, the way south leads back to the\nthreshold, and from there out to the waiting room and your own time.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31150,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31068,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31073,
+  "name": "The Copper-Veined Floor",
+  "description": "The brass steps give way to a floor of black slate veined with raw copper,\nand the air here bites clean and sharp with the smell of ozone. This was the\nsecond of Midian's workshops, the one he raised after the stars failed him,\nwhen he stopped watching time and set out to measure it. Racks of glass\ncapacitors line the walls, most cracked and lightless, a scattered few still\nticking with a faint blue charge. Overhead, dead relays hang in ordered rows\nlike a congregation of little iron saints. Somewhere in the dark a spark\nleaps, cracks, and dies. A low doorway leads north into the engine proper;\nthe way south is a blank, unfinished threshold. Behind you, the way south\nleads back to the threshold, and from there out to the waiting room and your\nown time.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31170,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31068,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31074,
+  "name": "The Doubling Chamber",
+  "description": "A round chamber of black glass, and everything in it happens twice. Your\nfootfall on the threshold arrives, pauses, and arrives again a breath later,\nan echo that comes from ahead of you instead of behind. The walls are hung\nwith clocks that all read the same instant and never move past it. Cold air\npours down from the north, where a passage opens onto a corridor that seems,\nfrom here, to be several corridors laid one atop another. To the south a\nsealed arch stands dark and disused, its way not yet opened. Behind you, the\nway south leads back to the threshold, and from there out to the waiting\nroom and your own time.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31190,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31068,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31075,
+  "name": "The Unraveling Antechamber",
+  "description": "You stand at the threshold of the last wing Midian ever built, and it is\nalready leaving. The walls here do not so much end as thin, their far\ncorners gone soft and grey, unravelling into a fog that eats the edges of\nthings. Charts of hours-yet-to-come paper the near wall, but where they run\nout of certainty the ink simply stops and the paper with it. A cold draught\nthat has no source pulls always northward, toward the deeper rooms. To the\nsouth a sealed way stands closed, its door not yet opened. Behind you, the\nway south leads back to the threshold, and from there out to the waiting\nroom and your own time.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31210,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31068,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31076,
+  "name": "The Celestial Axis - First Rung",
+  "description": "The steps open onto a great central shaft that rises through the very heart\nof this place, its walls set with rings of slowly turning brass. Directly\noverhead hangs the moon, here only a thin new crescent, barely a nail-paring\nof light. Passages branch away east and west into the lower firmament, but\nthe true way is upward, if you can read which turning the sky will allow.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31086,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31079,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31069,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31077,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31077,
+  "name": "The Lower Firmament",
+  "description": "A curving gallery of the lower firmament, its painted stars flickering on\nhidden wires. The moon set into the ceiling here is a fat waxing gibbous,\nthough you could swear it read differently a moment ago. East lies the\nbright central shaft; the rest of the way wanders off among false and\nshifting constellations.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31085,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31076,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31078,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31078,
+  "name": "The Lower Firmament",
+  "description": "A low side-cell off the great shaft, its ceiling a sparse scatter of dim,\nunfamiliar stars. The moon here shows as a waning sliver, thin and\nguttering, and something about the whole arrangement feels subtly wrong, a\nsky copied down by someone who was, in the end, only guessing. The path\nthrough leads only deeper into the firmament.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31083,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31077,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31079,
+  "name": "The Wandering Stars",
+  "description": "Here the fixed stars give way to the wanderers, the planets, five bright\npoints that keep no honest place in the sky. The chamber wheels slowly\naround you, and the moon overhead is dark and new, offering no light and no\nguidance at all. It would be an easy thing to lose the true way entirely\namong these rooms.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31087,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31080,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31076,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31080,
+  "name": "The Wandering Stars",
+  "description": "Deeper among the wandering stars, the walls themselves seem uncertain, the\npainted planets sliding along their wires into ever-changing figures. The\nmoon is still dark and blind here. Every direction looks like progress, and\nnone of it is.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31081,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31079,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31081,
+  "name": "The Middle Firmament",
+  "description": "A cell where the middle firmament runs up against the wandering stars, and\nthe two skies blur confusingly together. The moon is full here, or nearly\nso, until you notice its edge is subtly, deliberately wrong. Everything in\nthis room is very nearly right, which is worse than being wrong.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31093,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31082,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31080,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31087,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31082,
+  "name": "The Middle Firmament",
+  "description": "The far eastern edge of the middle firmament, a dim cul-de-sac of a room\nwhere the painted stars thin to almost nothing. A new moon gives no light at\nall. The only way onward climbs north, into the colder heights of the upper\nfirmament.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31094,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31081,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31083,
+  "name": "The Middle Firmament",
+  "description": "The firmament tightens here into a knot of intersecting galleries. The moon\nshows waning gibbous, and the star-patterns almost, but not quite, match the\ncharts you half-remember from below. Passages lead away in every direction,\neach as plausible as the last.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31089,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31085,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31078,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31084,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31084,
+  "name": "The Middle Firmament",
+  "description": "A quiet cell of the middle firmament, its ceiling crowded with stars set\njust slightly out of true. A first-quarter moon hangs here, half light and\nhalf shadow. The false sky presses close and close, and the galleries lead\non north and east into more of the same.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31088,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31083,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31085,
+  "name": "The Middle Firmament",
+  "description": "A broad terrace of the middle firmament, opening east toward the brighter\nlight of the central shaft. A waxing crescent moon rides low along the\nceiling. The stars are thicker and truer this near the Axis, but still, the\ncharts warn, not to be trusted entirely.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31090,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31086,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31077,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31083,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31086,
+  "name": "The Celestial Axis - Second Rung",
+  "description": "Higher on the central shaft, the turning brass rings are denser here and the\nair hums faintly with their motion. The moon overhead has swollen to a\nhalf-disc, cut cleanly down the middle between light and dark. The firmament\nspreads east and west, crowded with false and flickering stars, but the\nshaft climbs on toward a brighter sky above.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31091,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31087,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31076,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31085,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31087,
+  "name": "The Middle Firmament",
+  "description": "The firmament here abuts the central shaft to the west, its false stars\npaling in the shaft's clean light. A last-quarter moon hangs overhead, its\nlit half turned the wrong way round, a small lie in the sky, for the careful\nto catch.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31092,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31081,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31079,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31086,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31088,
+  "name": "The Upper Firmament",
+  "description": "High in the false heavens now, the upper firmament is colder and clearer,\nits stars burning hard and bright as chips of ice. A waning crescent moon\nhangs thin overhead. To the north, a stair climbs toward the lit consoles of\nthe control gallery.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31101,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31089,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31084,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31089,
+  "name": "The Upper Firmament",
+  "description": "The upper firmament arches overhead here in a dome of hard, brilliant stars.\nA first-quarter moon stands precise and cold at its centre. The gallery's\nwarmer light spills faintly down from the north, promising an end to the\nclimb.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31100,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31090,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31083,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31088,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31090,
+  "name": "The Upper Firmament",
+  "description": "Near the very top of the false heavens, this cell opens east onto the bright\ncentral shaft. A waxing gibbous moon hangs overhead, very nearly full. You\nare close to the true way now, and the sky here is the closest of all to\nhonest, close enough to tempt you into trusting it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31099,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31091,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31085,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31089,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31091,
+  "name": "The Celestial Axis - Third Rung",
+  "description": "Near the top of the shaft now, you can see the whole mechanism of the place,\nconcentric brass orbits nested one inside another, each carrying its painted\nworld in a slow, endless circle. The moon above has grown to a fat gibbous\ncurve, flooding the shaft with pale light. The upper firmament branches away\nto either side; the way up is very close.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31098,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31092,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31086,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31090,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31092,
+  "name": "The Upper Firmament",
+  "description": "The upper firmament presses against the Axis to the west here. A waning\ngibbous moon rides the ceiling. Above, to the north, the underside of the\ncontrol gallery is just visible through gaps in the false sky, its\ninstruments glinting.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31097,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31093,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31087,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31091,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31093,
+  "name": "The Upper Firmament",
+  "description": "A high, cold cell of the upper firmament, its stars fierce and near. The\nmoon shows first quarter, its terminator razor-sharp against the dark.\nStairs and galleries lead away in every direction, most of them wrong, all\nof them inviting.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31096,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31094,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31081,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31092,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31094,
+  "name": "The Upper Firmament",
+  "description": "The northeastern height of the upper firmament, where the false sky finally\nfrays away toward real instruments. A full moon blazes overhead, whole and\ntrue at last. North lies the control gallery; east, through a low arch, the\ngreat dome of the Grand Orrery turns slowly in the dark.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31095,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31105,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31082,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31093,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31095,
+  "name": "The Control Gallery - East Terminus",
+  "description": "The eastern end of the gallery, where the instruments give way to a second\ngreat sealed blast door in the north wall, the twin of the one at the far\nwest end, and just as shut. This one, the notes scrawled beside it insist,\nis the way OUT, for a day when there is something to come out from. A short\nstair leads down and east toward a domed side chamber where a larger machine\nwaits in the dark.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31108,
+    "description": "The eastern blast door in the north wall, closed now but no longer locked.",
+    "keyword": "door blast",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 31104,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31094,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31096,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31096,
+  "name": "The Control Gallery",
+  "description": "The consoles here are given over to a single great mechanism: a jointed\narmature of silver and brass, folded against the north wall and clearly\nbuilt to reach out and forward, through the glass beyond, into the chamber\nsealed on the far side. Whatever it was made to grasp, it grasps nothing\nnow, its fingers curled and still above the dead controls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31095,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31093,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31097,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31097,
+  "name": "The Control Gallery",
+  "description": "This part of the gallery looks out over the whole central shaft, the\nmoon-tracking rings turning far below. A brass speaking-tube and a bank of\nlong levers suggest this is where the most delicate work was directed. A\nwindow set into the north wall gives onto darkness, and, faintly, the gleam\nof something kept safe beyond the glass.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31096,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31092,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31098,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "window glass north",
+    "description": "Through the tall window in the north wall you look into a sealed white\nchamber beyond the reach of the sealed doors. At its centre, under a dome of\nflawless glass, a single mote of starlight hangs perfectly still upon a\npedestal. The jointed armature folded against this side of the glass is\nplainly built to reach in and lift it, but the levers that would drive it\nhang dead, and no hand has worked them in a very long time."
+   }
+  ]
+ },
+ {
+  "vnum": 31098,
+  "name": "The Celestial Axis - Summit",
+  "description": "The central shaft opens out at its summit into a broad gallery beneath the\nfull moon, which hangs directly overhead, whole and blinding-bright. From\nhere the entire observatory is laid out below you like a working model of\nthe heavens. The Control Gallery runs east and west, its consoles waiting\nunder the light, and beyond it, to the north, the sealed silver doors of the\nexperiment chamber gleam.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31097,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31091,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31099,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31099,
+  "name": "The Control Gallery",
+  "description": "More instruments crowd this length of the gallery, a long table of nested\nrings, a rack of graduated rods, an orrery-drum wound with fine bright\nchain. Chalk diagrams of the moon's phases march across a slate board on the\nwall, half erased and rewritten. Everything here is meticulous, hopeful, and\nlong, long abandoned.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31098,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31090,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31100,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31100,
+  "name": "The Control Gallery",
+  "description": "Consoles crowd this stretch of the gallery, their faces a clutter of dials,\ncranks, and little glass windows behind which painted stars slide on wires.\nA tall astrolabe of tarnished brass stands bolted to the floor, its arms\nstill set to some reading taken lifetimes ago. The full moon burns down\nthrough the open vault overhead, silvering every surface.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31099,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31089,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31101,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31101,
+  "name": "The Control Gallery - West Terminus",
+  "description": "The western end of a long gallery of instruments curved beneath the open\nnight. Banks of brass consoles line the wall, their dials frozen\nmid-reading, their ledgers open to columns of star-positions in Midian's\nneat early hand. Set into the north wall is a great sealed blast door, a\nmirror-smooth disc of silver metal without seam or handle, save a single\nkeyhole set oddly at its centre, and cold to the touch. A dead-end passage\nruns west into confusion.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31106,
+    "description": "A great blast door of mirror-smooth silver seals the north wall, a single\nkeyhole set oddly at its heart.",
+    "keyword": "door blast",
+    "key": 31014,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 31100,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31088,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31102,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31102,
+  "name": "The Lost Constellations",
+  "description": "A narrow gallery of forgotten star-figures, their names lost, their shapes\nhalf scratched out and clumsily redrawn. The moon here is dark and offers no\nhelp at all. The passage narrows westward into a deeper, colder dark.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31101,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31103,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31103,
+  "name": "The Lost Constellations",
+  "description": "The end of the lost constellations: a cramped, freezing dead-end where the\npainted stars simply stop, mid-pattern, where the painter set down the brush\none day and never returned. There is nothing here but the dark, and the long\nwalk back.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31102,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31104,
+  "name": "The Orrery Antechamber",
+  "description": "A short landing between the control gallery and the great domed chamber to\nthe south. The walls here are painted with a map of the whole sky, gone dim\nand flaking with age, its inked lines still precise enough to navigate by.\nBelow, through a broad archway, you can see the vast turning shape of the\nGrand Orrery wheeling slowly in the dark.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31105,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31095,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31105,
+  "name": "The Grand Orrery",
+  "description": "A domed chamber given over entirely to a single colossal machine: the Grand\nOrrery, a nested cage of silver orbits large enough to walk within, each\nring bearing a painted world that drifts in slow, perfect order. At its\nheart, where the sun-globe should sit, there is instead a control station of\ndials and cranked wheels. This is where the whole observatory was aimed and\nread, and where, the notes say, the first true measurement of bent time was\ntaken. The moon painted on the dome above stands full and exact.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31104,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31094,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31106,
+  "name": "The West Airlock",
+  "description": "A narrow chamber of seamless silver metal, sealed at its western end by the\nmirror-smooth blast door that opens, when it opens at all, onto the control\ngallery beyond. In this early, unbroken age of the observatory it stays\nlocked, though a keyhole at its centre suggests it was never truly meant to\nstay that way. To the east, a second doorway leads deeper into the\nexperiment chamber itself.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31107,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31101,
+    "description": "The mirror-smooth blast door back to the control gallery, a keyhole at its\nheart.",
+    "keyword": "door blast",
+    "key": 31014,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31107,
+  "name": "The Stellar Experiment Chamber",
+  "description": "This is the heart of it: a domed white chamber where Midian first proved\nthat time could be bent. Everything here is pristine, untouched, the air\nitself faintly humming. Rails of silver arc across the ceiling, and in the\ncentre, on a slender pedestal beneath a dome of flawless glass, a single\nmote of light drifts and turns, a fragment of starlight held perfectly,\nimpossibly still. Great windows in the south wall look back into the control\ngallery, and jointed armatures reach down from above, built to work upon the\npedestal without any hand ever entering this sterile room.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31108,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31106,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "pedestal glass dome mote starlight",
+    "description": "Beneath the glass, the mote of fixed starlight hangs at the centre of the\npedestal, no larger than a seed and brighter than a lamp. It does not fall.\nIt does not drift. It simply holds, exactly where it was set, while\neverything else in the world grows older around it. The armatures overhead\nare angled to lift the dome and take it, but the controls for that are back\nin the gallery, on the far side of the glass."
+   }
+  ]
+ },
+ {
+  "vnum": 31108,
+  "name": "The East Airlock",
+  "description": "The eastern twin of the entry airlock: a slim chamber of silver metal ending\nin a sealed blast door, the marked way OUT of the experiment chamber. Like\nits twin it is shut fast in this unbroken age, its silver face without seam\nor handle. A doorway west leads back into the pristine heart of the lab.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31095,
+    "description": "The eastern blast door, the marked way out onto the control gallery.",
+    "keyword": "door blast",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 31107,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31110,
+  "name": "The Hall of Falling Sand",
+  "description": "A long hall runs north, its high ceiling lost in shadow, both side walls\nfitted with shelves of running hourglasses. The sound of falling sand is\neverywhere, a dry, endless hush, like rain that never quite lands.\nEverything here is orderly and whole: no dust, no ruin, only the steady\nupkeep of a careful mind. Smaller chambers open to the east and west, and\nthe hall continues north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31111,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31112,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31070,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31120,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31112,
+  "name": "The Sand-Clock Alcove",
+  "description": "A snug alcove, its every surface crowded with sand-clocks, squat,\nwide-mouthed glasses meant for measuring small and precise spans. One great\nhourglass stands apart on a velvet-draped table, its sand heaped motionless\nin the upper bulb. Something small and quick skitters among the shelves,\nthere and gone, flickering as it runs. A passage leads back west.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31110,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31120,
+  "name": "The Broken Clepsydra",
+  "description": "A quiet side-room given over to a single great water-clock, a clepsydra of\nbronze basins and thin copper pipes, taller than you are. Its water has long\nsince stilled, and a faint green patina has crept across the lower metal,\nthe first and only disorder you have found in all this wing. A folded letter\nlies on the rim of the lowest basin, its wax seal already broken. The only\nway out is east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31110,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31111,
+  "name": "The Gallery of Hourglasses",
+  "description": "The hall widens into a formal gallery, hourglasses set out on plinths down\nits centre like treasures in a museum. Small brass plaques name each one and\nthe span it was made to keep. Here Midian's early triumphs stand on display\nwith an open, boyish pride, the first glasses he tuned not merely to measure\ntime, but to lean against it. Ways open east and west, and the gallery runs\non to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31113,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31114,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31110,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31121,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31114,
+  "name": "The Weathering Room",
+  "description": "A workroom built around a strange cradle of glass and brass, an apparatus\nfor aging and unaging small objects, its twin funnels of sand poised to pour\nyears into or out of whatever is set between them. Test pieces line a shelf:\nan iron nail rusted to lace, a green twig, an apple whole and rotten at\nonce. A ledger lies open on the bench in Midian's careful hand. The door is\nwest.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31111,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "apparatus cradle funnels",
+    "description": "Set an object in the cradle, Midian's notes explain, and turn the funnels:\nsand pours down to age it, or pours up to give its years back. The mechanism\nis delicate and beautifully kept, every joint oiled, every glass clean."
+   }
+  ]
+ },
+ {
+  "vnum": 31121,
+  "name": "The Reversed Garden",
+  "description": "A curious indoor garden, its beds filled not with soil but with fine white\nsand. From the sand rise plants caught mid-change, a sapling shrinking back\ntoward its seed, a flower folding into bud, a staff of dark wood softening\nagain into a green sprout. The air is warm and still and smells of turned\nearth. A second letter rests on a low stone bench, weighted with a small\npebble. The way out lies east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31111,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31113,
+  "name": "The Hall of Slow Hours",
+  "description": "The gallery narrows again into a solemn hall where the light itself moves\nthickly, catching in the falling sand like honey. Every hourglass here runs\nat its own wrong pace, some racing, some barely trickling, a few hanging\nalmost frozen at the waist. A passage opens east, and the hall climbs on\ntoward the north, where a low, steady humming can be felt more than heard.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31115,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31122,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31111,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31122,
+  "name": "The Sundial Court",
+  "description": "A round court lit by a pale false sun that tracks slowly across a painted\nsky. At its centre a great sundial throws a knife of shadow that creeps\nvisibly as you watch, far faster than any true day. Here Midian calibrated\nhis instruments against the turning of the heavens, coaxing them to agree. A\npassage leads north into a hush of glass cases, and the way back lies west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31124,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31113,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31124,
+  "name": "The Reliquary of Hours",
+  "description": "A hushed reliquary where Midian kept his failures and his firsts alike, each\nsealed in its own case of clean glass: a rose that will not wilt, a candle\nthat burns without shortening, a dead bird returned to the shape of the egg.\nSmall labels in his hand record the day each was lifted out of time's reach.\nA single passage leads south.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31122,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31115,
+  "name": "The Humming Engine Room",
+  "description": "The source of the humming stands here: a broad, low engine of glass drums\nand sand-filled coils, the beating heart of Midian's craft for turning an\nobject back against its own years. A cradle at its centre holds a single key\nof bright, unblemished silver, gleaming bright as new metal. Beside it lies\nits discarded twin, the same key before its ruin was undone, brown and\ncrumbling to lace. A sentinel guards the engine. A passage leads north; the\nway back is south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31116,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31113,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "key corroded twin ruined",
+    "description": "The ruined twin has rusted almost to nothing, its wards eaten away, its bow\ncrumbling at the lightest touch. It is what the bright key in the cradle\nwould be, had Midian not run it backward through the drums until its years\nfell off it."
+   }
+  ]
+ },
+ {
+  "vnum": 31116,
+  "name": "The Control Gallery - West Terminus",
+  "description": "The western end of a long gallery of consoles, their dials and levers still\nbright and true. This is where Midian governed the whole wing, every\nhourglass, every engine, answerable to the switches beneath his hand. Set\ninto the north wall is a heavy vault door of pale silver, seamless but for a\nsingle keyhole at its heart. The gallery runs east, and a passage returns\nsouth toward the engine.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31117,
+    "description": "A vault door of pale silver seals the north wall, a single keyhole set at\nits heart.",
+    "keyword": "door vault silver",
+    "key": 31015,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 31119,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31115,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31119,
+  "name": "The Control Gallery - East Terminus",
+  "description": "The eastern end of the console gallery, its ledgers stacked and squared, its\ninstruments dark and waiting. A second door of pale silver is set into the\nnorth wall, its keyhole the exact match of the first, the far side, surely,\nof whatever lies sealed beyond. The gallery runs west toward the master\ncontrols.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31118,
+    "description": "A silver vault door seals the north wall, its keyhole matching the door to\nthe west.",
+    "keyword": "door vault silver",
+    "key": 31015,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 31116,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31117,
+  "name": "The Experiment Chamber - Antechamber",
+  "description": "Beyond the vault door the air turns cold and utterly silent. Not a single\ngrain of sand moves here. This is the experiment chamber proper, where\nMidian tested his craft on objects he dared not risk out in the open wing.\nShrouded shapes stand under dust-cloths, and a low table bears the tools of\nprecise, careful work. A way leads east, deeper in; the vault door lies\nsouth behind you.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31123,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31116,
+    "description": "A vault door of pale silver seals the way south, a single keyhole at its\nheart.",
+    "keyword": "door vault silver",
+    "key": 31015,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31123,
+  "name": "The Loom of Falling Sand",
+  "description": "A narrow inner room dominated by a device like a loom strung not with thread\nbut with thin ribbons of falling sand, each stream running upward as often\nas down. Half-finished trials hang in its frame, objects held between one\nage and another, neither growing nor decaying while the loom keeps them.\nWays lead east and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31118,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31117,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31118,
+  "name": "The Experiment Chamber - The Still Hour",
+  "description": "The innermost room of the chamber, and the stillest place you have ever\nstood. Here time does not merely run slow. It does not run at all. On a\nslender pillar at the room's centre, beneath a bell of clear glass, rests a\nsingle grain of sand, held a finger's breadth above the pillar's top: not\nfalling, not drifting, not ever going to fall. A silver door leads south,\nout of the chamber; the loom-room lies west.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31119,
+    "description": "A silver vault door leads south out of the chamber, a keyhole at its heart.",
+    "keyword": "door vault silver",
+    "key": 31015,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 31123,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "grain sand bell pillar",
+    "description": "Look as long as you like: the grain does not fall. It hangs in the still air\nwith the very next instant taken away from it, the one instant in which it\nwould have dropped. This, plainly, is a piece of the work Midian built this\nwhole wing to reach."
+   }
+  ]
+ },
+ {
+  "vnum": 31130,
+  "name": "The Ticking Threshold",
+  "description": "You stand at the mouth of the workshop proper, where a hundred clocks tick\nslightly out of step with one another. The sound builds and scatters, builds\nand scatters, so that no two moments here feel quite the same length.\nCabinets of tools stand open along the walls, their drawers labelled in a\ncramped, hurried hand. Time itself seems thicker here, dragging at your\nheels as you move north into the deeper rooms.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31144,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31071,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31144,
+  "name": "The Pendulum Colonnade",
+  "description": "A long colonnade stretches before you, each pillar hung with a swinging\npendulum of a different length. They sweep in a slow, staggered rhythm,\nbrass bobs catching the lamplight as they pass, and the floor beneath them\nis scored with pale arcs where their tips have brushed the stone for years.\nSomeone has tuned them with obsessive care; the pattern they trace is\nalmost, but not quite, a song. The workshop opens wider to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31131,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31130,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31131,
+  "name": "The Control Gallery",
+  "description": "This is the heart of the workshop, a gallery of instrument consoles ranked\naround a central floor. Escapement wheels turn behind glass, governors spin\nlazily on their spindles, and a great master pendulum sweeps overhead,\nticking out the beat that all the lesser machines struggle to match.\nChalkboards crowd the walls, covered edge to edge with equations that circle\nback on themselves. An alcove opens to the east, and a colder passage runs\nnorth toward the sealed experiment chamber.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31133,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31132,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31144,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31132,
+  "name": "Toller's Vigil",
+  "description": "A cramped alcove has been made into a traveller's camp, more lived-in than\nthe rest of the workshop. A cot, a cold kettle, and a folding desk of\ntimekeeper's instruments speak of someone who has kept watch here a long\nwhile. Charts of Midian's leaps through the hours are pinned above the desk,\nmarked and dated in a different, steadier hand, the patient work of a man\ntracking a friend across the years, always arriving just after he has gone.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31131,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31133,
+  "name": "The Chamber Approach",
+  "description": "The rooms narrow here into a cold stone landing before the experiment\nchamber. The cheerful clutter of the workshop gives way to something more\ndeliberate: the walls are lined with lead, and a heavy geared door stands to\nthe west, its face worked into the shape of a clock with no hands. A second\ndoor to the east hangs ajar, the way out once the work within is done. The\nticking is quieter here, as if the room is holding its breath.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31139,
+    "description": "A closed geared door leads east, the marked way out of the chamber.",
+    "keyword": "door geared",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 31131,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31134,
+    "description": "A heavy geared door bars the way west, its keyhole cut in the shape of a\nswinging pendulum.",
+    "keyword": "door geared pendulum",
+    "key": 31021,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31134,
+  "name": "The Experiment Chamber - West Bay",
+  "description": "You step into the experiment chamber, a broad vaulted hall built around a\nsingle purpose. Pendulums of every size hang from the ceiling, some frozen\nmid-swing in a way that makes your stomach turn, others sweeping far too\nslow or far too fast for their length. Midian has been altering the flow of\ntime in this very air, and the proof of it hangs all around you, stopped and\nstarted at his whim. The chamber curves away to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31135,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31133,
+    "description": "A heavy geared door bars the way east, its keyhole cut in the shape of a\nswinging pendulum.",
+    "keyword": "door geared pendulum",
+    "key": 31021,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31135,
+  "name": "The Experiment Chamber - Workbenches",
+  "description": "The chamber floor is given over to workbenches here, each one a graveyard of\nhalf-finished mechanisms. Escapement wheels lie in trays sorted by size, and\na row of governors spin at speeds that do not match the effort turning them.\nA construct has clearly been assembled and dismantled on this bench a dozen\ntimes. The hall continues east and drops back south toward the entrance.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31136,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31134,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31136,
+  "name": "The Experiment Chamber - Crossing",
+  "description": "A wide crossing where three ways meet beneath a canopy of hanging weights,\neach one strung on a chain long enough to graze the floor. To the north a\nlow geared door is set into the wall, its keyhole cut in the unmistakable\nshape of a gear tooth. The rest of the chamber opens west and east, and the\nslow tick of the master mechanism reaches even here.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31140,
+    "description": "A low geared door blocks the way north, its keyhole cut in the shape of a\ngear tooth.",
+    "keyword": "door geared gear",
+    "key": 31022,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 31137,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31135,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31137,
+  "name": "The Experiment Chamber - Regulator Cases",
+  "description": "The chamber turns here past a bank of tall regulator cases, their pendulums\nswinging behind cracked glass. One case has been shattered outright, its\nworks spilled across the floor in a slick of oil and broken jewels. A narrow\ndoorway to the east leads into what looks like a scrap room; the chamber\nproper runs on to the south and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31145,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31138,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31136,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31138,
+  "name": "The Experiment Chamber - East Bay",
+  "description": "This eastern bay of the chamber has been swept almost clean, the benches\npushed back against the walls to make room for a single great frame of\nbrass, empty now, where a machine once stood before it was carried away.\nFaint scorch marks fan across the floor beneath it. A doorway leads north\nback into the chamber, and the exit hall lies to the west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31137,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31139,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31139,
+  "name": "The Chamber Exit Hall",
+  "description": "A short hall of lead-lined stone, plainly the way out of the experiment\nchamber. The door at its western end stands closed but unlocked, opening\nback toward the workshop and the long road out. Someone has scratched a\nsingle line into the wall beside it, over and over, as if counting days: how\nmany, you cannot tell.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31138,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31133,
+    "description": "A closed geared door leads west, back toward the workshop.",
+    "keyword": "door geared",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 31140,
+  "name": "The Escapement Row",
+  "description": "Past the geared door the chamber narrows into a workshop row lined with\nescapements, the tiny hearts of clocks, laid out in careful ranks. Each one\nticks at its own pace, and the massed sound is like rain on a tin roof. At\nthe north end a second door waits, its keyhole cut in the shape of an\nescapement's forked pallet. Whoever built this passage meant it to be walked\nin order.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31141,
+    "description": "A geared door bars the way north, its keyhole cut in the shape of a forked\nescapement pallet.",
+    "keyword": "door geared escapement",
+    "key": 31023,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 31136,
+    "description": "A low geared door blocks the way south, its keyhole cut in the shape of a\ngear tooth.",
+    "keyword": "door geared gear",
+    "key": 31022,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31141,
+  "name": "The Weight Well",
+  "description": "The floor drops away here into a deep well, and down its throat hang the\ndriving weights of some enormous clock, chains vanishing into the dark\nbelow. A railed walkway crosses the gap. On the far side a heavy door is set\nwith a keyhole shaped like a slotted weight, and the whole room hums faintly\nwith the tension of all that iron waiting to fall.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31142,
+    "description": "A heavy door bars the way north, its keyhole cut in the shape of a slotted\ndriving weight.",
+    "keyword": "door heavy weight",
+    "key": 31024,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 31140,
+    "description": "A geared door bars the way south, its keyhole cut in the shape of a forked\nescapement pallet.",
+    "keyword": "door geared escapement",
+    "key": 31023,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31142,
+  "name": "The Assembly Bench",
+  "description": "This is where the work comes together. A long assembly bench dominates the\nroom, and upon it, at last, stands a clock built whole from the scattered\npieces of the workshop: pendulum, gear, escapement, and weight married into\none ticking machine. Beyond it a final door stands sealed, its keyhole no\nordinary slot but the exact silhouette of the finished clock itself. Only\nthe assembled work will open it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31143,
+    "description": "A sealed door bars the way north, its keyhole cut in the exact silhouette of\na finished clock.",
+    "keyword": "door sealed clock",
+    "key": 31025,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 31141,
+    "description": "A heavy door bars the way south, its keyhole cut in the shape of a slotted\ndriving weight.",
+    "keyword": "door heavy weight",
+    "key": 31024,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31143,
+  "name": "The Escapement Heart Vault",
+  "description": "A small round vault, quiet as a tomb after the endless ticking of the\nworkshop. In its center, cradled on a stand of black velvet, rests a single\nexquisite component, an escapement heart, machined finer than anything else\nin these rooms. This is what all the rest was built to protect: a piece of\nMidian's final work, shaped and sized to be set into a small silver box. The\nair around it is utterly still.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31142,
+    "description": "A sealed door leads south, its keyhole cut in the exact silhouette of a\nfinished clock.",
+    "keyword": "door sealed clock",
+    "key": 31025,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31145,
+  "name": "The Automaton Scrapyard",
+  "description": "A cramped side room heaped with the ruined bodies of clockwork automatons,\narms and gears and dented brass skulls tangled together in the corners. Some\nstill twitch, a wheel turning here, a jaw clicking there, animated by\nmechanisms that have not yet wound down. Whatever Midian and his patient\nguest have been building, they have paid for it in a great many broken\nservants.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31137,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31150,
+  "name": "The Ashen Threshold",
+  "description": "You cross into the first of Midian's fire-halls, and the temperature climbs\nat once. Soot lies thick on every surface, and the walls are streaked black\nwhere old flames licked too high. Buckled sheets of metal, once panelling,\nhang half peeled from the stone. A fine grey ash drifts down from somewhere\nabove and settles on your shoulders like snow that has forgotten how to be\ncold. The sanctum lies behind you to the south; the hall runs on, hotter, to\nthe north, and a soot-black stair climbs away above.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31151,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31072,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "up": {
+    "to": 31163,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31151,
+  "name": "The Cinderway Corridor",
+  "description": "The corridor is paved with dull cinders that crunch and glow faintly\nunderfoot, never quite going out. Elemental conduits run along the ceiling,\nthick glass pipes that should carry captured fire but now stand cracked and\ndark. Heat radiates from a doorway to the east, where a deeper red light\npulses. The way north climbs toward a stutter of broken light, and the\ncorridor falls back southward toward the threshold.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31152,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31153,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31150,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31152,
+  "name": "The Stutter Room",
+  "description": "Something is wrong with time in this room, and you feel it in your teeth. A\nloose panel by the wall falls, strikes the floor, and leaps back to its\nplace, over and over, caught in a groove three seconds long. A guttering\nflame on a wall-sconce burns down, gutters out, and stands whole again. This\nis the first room where Midian's meddling tore the weave of other hours, and\nyou are watching an old wound that will not close. Passages lead south and\nnorth.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31155,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31151,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31153,
+  "name": "Furnace Row",
+  "description": "A row of squat iron furnaces lines both walls, their mouths gaping and their\ngrates choked with slag. One still burns, roaring without fuel, and the\nfloor before it has warped into slow ripples of cooled metal. The heat here\nis a physical weight; each breath scours your throat. A construct labours\namong the furnaces, tending fires that no longer need tending. The corridor\nlies west, and a fiercer glare bleeds through an opening to the east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31154,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31151,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31154,
+  "name": "The Great Crucible",
+  "description": "This is the beating heart of the fire-wing: a single vast crucible sunk into\nthe floor, wide as a millpond and brimming with molten light. The air above\nit shivers, and the walls are glazed to glass by centuries of heat. This is\nwhere Midian forged the tools of his ambition, and, the scorch-marks\nsuggest, where more than one of them turned on him. Something vast and\nburning uncoils above the crucible's surface, watching you with eyes like\nwhite coals. The only way out is back to the west.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31153,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31155,
+  "name": "The Elemental Conduit Junction",
+  "description": "Four thick conduits of fire-glass meet here in a rusted iron collar,\nsplitting the wing's stolen heat toward its many engines. Two of the pipes\nstill glow a sullen orange; the others are dark and frost-rimed, drawing\ncold instead of fire. Valves and stopcocks crust the junction, most seized\nsolid. Ways open south, north, and east, each breathing a different\ntemperature at you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31156,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31157,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31152,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31156,
+  "name": "The Control Gallery",
+  "description": "A long gallery of instrument consoles curves along one wall, their faces a\nruin of cracked gauges, melted dials, and blistered brass. This is where\nMidian read the temperature of the ages and fed his fires accordingly. Half\nthe readouts still twitch, needles swinging between impossible extremes. A\npale figure of standing flame drifts among the consoles, murmuring numbers\nto itself in a voice like settling coals. Ways lead south, north, and east.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31158,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31164,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31155,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31157,
+  "name": "The Heat-sink Vault",
+  "description": "The heat drains out of you the moment you enter. This vault was built to\nbleed off the wing's excess fire, and something in its balance has broken:\nhere the air runs backward and cold, and your breath hangs in a fog that\ndrifts the wrong way, toward your mouth. Frost feathers climb the walls in\npatterns that undraw themselves if you watch too long. A bank of heat-sink\nrods stands racked against the far wall. The junction lies back to the west.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31155,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31158,
+  "name": "The Chamber Approach",
+  "description": "The gallery ends at a scorched antechamber, and the way forward is barred. A\nheavy blast door of dull metal fills the eastern wall, its surface scarred\nby fire from the far side, a single keyhole set at its heart like a closed\neye. Warning-glyphs, half melted, ring the frame. Whatever Midian kept\nbeyond this door, he meant to keep it from himself as much as from anyone.\nThe gallery lies back to the south.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31159,
+    "description": "A heavy blast door of dull metal bars the way east, scarred by fire, a\nkeyhole at its heart.",
+    "keyword": "door blast",
+    "key": 31029,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 31156,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31159,
+  "name": "The Forge Floor",
+  "description": "Beyond the blast door lies the experiment chamber proper, and the heat\nreturns tenfold. The floor is a single sheet of forge-iron, scored with\nchannels once meant to run with liquid fire. Anvils and quenching troughs\nstand abandoned, and half-finished work lies where it was dropped, brackets\nand rings of that strange silvery metal, warped now by the very heat that\nshaped them. The sealed door lies west; the chamber opens further east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31160,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31158,
+    "description": "A heavy blast door of dull metal seals the way west, a keyhole set at its\nheart.",
+    "keyword": "door blast",
+    "key": 31029,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31160,
+  "name": "The Timewell",
+  "description": "At the centre of the chamber a well of white fire sinks into the floor, and\nthe air above it does not behave. A dropped cinder falls upward. Sparks\ntrace their own paths in reverse, gathering back into the flame. Here,\nhottest of all, Midian bent time and heat together, and here the damage runs\ndeepest, you can feel a second, wrong \"now\" pressing against your own. Ways\nopen west, east, and north, each shimmering with risen heat.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31165,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31161,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31159,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31161,
+  "name": "The Inner Hearth",
+  "description": "This innermost cell was Midian's private hearth, and it is oddly still. A\nlow stone pedestal stands at its centre, ringed by cold braziers, and upon\nthe pedestal rests a single point of light that draws the eye and will not\nlet it go. The walls here are unmarked by soot; the fire in this room left\nneither smoke nor warmth. A vent-door of slatted metal leads east; the\ntimewell lies back to the west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31162,
+    "description": "A slatted vent-door of dull metal stands closed across the eastern way.",
+    "keyword": "door vent",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 31160,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31162,
+  "name": "The Cooling Vent",
+  "description": "You step out into a long venting-shaft where the wing exhales its spent\nheat. The air moves at last, a dry wind sighing away down the passage, and\nafter the inner hearth it feels almost cool. Grilles in the floor glow\nfaintly far below. The vent-door lies back to the west; a soot-black stair\ndescends to the south.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31163,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31161,
+    "description": "A slatted vent-door of dull metal stands closed across the western way.",
+    "keyword": "door vent",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 31163,
+  "name": "The Ashfall Return Stair",
+  "description": "A narrow stair spirals down through drifting ash, closing the loop back\ntoward the threshold. Grey flakes settle endlessly out of the dark above,\ndeep enough here to muffle your steps. The vent-shaft lies back to the\nnorth, and below, a faint familiar light marks the ashen threshold where you\nbegan. The stair descends.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31162,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "down": {
+    "to": 31150,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31164,
+  "name": "The Instrument Annex",
+  "description": "A side annex crammed with redundant instruments branches off the gallery.\nRolls of scorched schematics lie heaped in the corners, and a wall of\nsecondary gauges records temperatures no living thing could survive. A\nsingle console here still holds power, its cracked plate flickering with the\nlast of a message its maker never finished. The gallery lies back to the\nwest.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31156,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31165,
+  "name": "The Flicker Alcove",
+  "description": "A cramped alcove opens off the timewell, and within it a single instant\nrepeats without end. A gout of flame erupts from a ruptured conduit, freezes\nat its fullest reach, and is gone, then erupts again, identical, tireless.\nYou could count your heartbeats by it. Whoever stood here to observe the\neffect left a handprint scorched into the wall, fingers spread, as if to\npush the moment away. The timewell lies back to the south.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31160,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31170,
+  "name": "The Copper Threshold",
+  "description": "Beyond the sanctum the walls turn to riveted copper plate, green with age\nand scored by old burns where the charge has jumped the seams. A steady,\nuneasy hum lives in the metal, felt in the teeth more than heard. Bundled\ncables sag from the ceiling in loops, some of them still live. Now and again\none twitches and throws a white spark across the passage. The way runs north\ninto the heart of the engine; a low arch opens east onto a flooded bay.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31181,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31184,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31073,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31184,
+  "name": "The Charged Cistern",
+  "description": "This low bay was meant to hold Midian's spare cells, but a broken conduit\nhas flooded it ankle-deep with black water, and the water is not safe. A\ndropped cable trails into it and the whole surface crawls with a thin,\nrestless skin of current, hissing and spitting where it laps the walls. Dead\ncapacitors bob in the shallows like drowned lanterns. There is nothing to\ngain here but a jolt; the only way out is back west.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31170,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31181,
+  "name": "The Ozone Corridor",
+  "description": "The corridor narrows and the hum climbs to a needling whine. Spark-gaps have\nbeen set into the walls at even intervals, paired brass knobs, a hair apart,\nand every few seconds a blue thread of light snaps between one pair and\nvanishes, leaving the air thick with ozone and the ghost of thunder. The\nfloor is painted with a single straight guide-line, worn but exact, drawn to\nkeep a careful walker clear of the arcs. It runs on north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31171,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31170,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31171,
+  "name": "The Chamber of Iron Frames",
+  "description": "Here the engine shows its plan. A round chamber opens out, and set into its\nthree inner walls are three great gate-frames of iron and glass, each\nstamped deep with a word: AND to the east, OR to the west, and north, above\na sealed and cradled door, the mark of the whole. A reading-stand stands at\nthe centre, and on it a brittle primer card waits for anyone who would work\nthe gates. The northern door is dead and dark, a copper cradle empty at its\nheart, and it will not so much as shiver until something is seated there.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31176,
+    "description": "A sealed relay door bars the way north, a copper cradle empty at its heart.",
+    "keyword": "door relay",
+    "key": 31037,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 31172,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31181,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31174,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31172,
+  "name": "The Twin-Lever Cell",
+  "description": "This narrow cell is the AND gate laid bare: two heavy feed-levers on the\nsouth wall and, above them, a single lamp that Midian built to light only\nwhen both levers are thrown together. The lamp is dark now, its glass\nstarred with a crack, and one lever hangs snapped from its slot. Burn-marks\nfan across the iron where the logic once ran hot. A service-hatch leads\nnorth, deeper into the gate-works.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31173,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31171,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31173,
+  "name": "The Arcing Iron Cage",
+  "description": "A cramped iron cage of a room, ringed floor to ceiling with spark-terminals\nthat were meant to hold a test-charge safely penned. The penning has failed.\nCurrent crawls the bars in slow blue veins, and the air is a solid wall of\nozone and heat. On a scorched shelf, behind the worst of the arcing, a\nsingle live bit-token still sits in its clip, the last one the AND gate left\ncharged. The only door is back south.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31172,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31174,
+  "name": "The Guttering Lamp Room",
+  "description": "The OR gate is a wider, calmer room, its logic gentler: a lamp above two\nlevers that Midian set to light if either one is thrown. Of the three\ngate-stations it is the least ruined, and its lamp still gives a weak,\nguttering glow, enough to throw long shadows. Cable-runs branch away in two\ndirections: north, into a vault of stacked relays, and west, toward the low,\nsour hum of the inverter.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31175,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31171,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31182,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31175,
+  "name": "The Relay Bank Vault",
+  "description": "Wall upon wall of relays fill this deep vault, tens of thousands of iron\nswitches stacked in perfect, silent ranks, Midian's memory, his adder, his\npride, all of it dark and still now. A charged capacitor cell rests in a\ncopper cradle near the door, one of the last still holding its current;\nbeside it, in a dead relay's open jaw, lies a cold bit-token stamped with a\nring. The ranks stretch away into silence. There is no exit but the way you\ncame, south.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31174,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31182,
+  "name": "The Chattering Relay Cell",
+  "description": "The inverter cell is a mean, cramped space that stinks of hot iron and\nfailure. The NOT gate is simplest of all: one feed in, its opposite out, and\nMidian built a relay-golem here to test it, over and over, forever. The\ngolem still runs, though the test broke long ago; its contacts chatter and\nsnap in the dark, flipping ones to zeros and back at nothing. A grated stair\ndrops south into a sump where the dead cells were dumped.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31174,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31183,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31183,
+  "name": "The Corroded Sump",
+  "description": "At the bottom of the grated stair is the sump, a pit where every burned-out\ncell and fused relay of the engine was thrown to rot. They lie in drifts,\nblackened and split, leaking a faint corrosive sludge that eats the light.\nHere and there a dying capacitor still finds the strength for one last\nspark, a small blue flinch in the dark. It is a graveyard for Midian's\nprecision, and it holds nothing living. The stair leads back north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31182,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31176,
+  "name": "The Control Gallery, West Bank",
+  "description": "Past the relay door the engine opens into its control gallery, a long room\nwalled in slate panels studded with dials, plug-boards, and the cranked\nwheels by which the whole machine was once conducted. Most of the gauges are\ndead; a few needles still tremble, reading currents that have nowhere left\nto go. A tall blast door of dull grey metal seals the north wall, a socket\nat its centre shaped for a key this gallery was built to make. The gallery\nruns on east.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31178,
+    "description": "A tall blast door of dull grey metal seals the way north, a key-socket at\nits centre.",
+    "keyword": "door blast",
+    "key": 31040,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 31177,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31171,
+    "description": "A sealed relay door bars the way south, a copper cradle at its heart.",
+    "keyword": "door relay",
+    "key": 31037,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31177,
+  "name": "The Control Gallery, East Bank",
+  "description": "The east end of the gallery is given wholly to the Adder Console, a broad\nslate desk of numbered keys, seat-slots, and a small casting-tray, the\nmachine that turns an answer into a key. A schematic is pinned open beside\nit, and in the tray, still faintly glowing, lies a freshly cast circuit key:\nthe engine has already run its sum and cast the answer, waiting only to be\ntaken. A second blast door, the marked way back from the chamber, seals the\nnorth wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31180,
+    "description": "A blast door of dull grey metal seals the way north, marked as the chamber's\nreturn.",
+    "keyword": "door blast",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 31176,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31178,
+  "name": "The West Airlock",
+  "description": "A slim chamber of seamless grey metal, sealed at its southern end by the\nblast door that opens, when its key is turned, back onto the control\ngallery. This is the marked way IN. The walls are scorched where charge has\nforced the seams, and a low current still sighs through the plating. To the\neast, an inner doorway leads into the experiment chamber itself.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31179,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31176,
+    "description": "The grey blast door back to the control gallery, a key-socket at its centre.",
+    "keyword": "door blast",
+    "key": 31040,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31179,
+  "name": "The Galvanic Experiment Chamber",
+  "description": "This is the heart of it: a vaulted chamber where Midian first caught a\nmoment of raw power and made it hold still. It is the most broken room in\nthe wing. The walls are black with old fire, cables hang torn and spitting,\nand great arcs of loose lightning crawl the ironwork and crack against the\nfloor without pause. At the centre, on a slender pedestal beneath a torn\nglass hood, hangs a single bolt of lightning frozen mid-strike, silent and\nwhite-hot. A doorway west is the way in; another east is the marked way out;\nand a low arch leads north to an instrument annex.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31185,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31180,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31178,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31185,
+  "name": "The Instrument Annex",
+  "description": "A cramped annex off the chamber, packed with the fine instruments Midian\nused to read his one great moment: galvanometers, spark-chronometers, and\nrack on rack of scorched brass dials, all of them now stopped or shivering\nuselessly. A workbench along one wall is strewn with half-built cells and\nthe burnt stubs of his notes, abandoned mid-word. Loose charge licks along\nthe ceiling. The only way out is back south into the chamber.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31179,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "body toller corpse timekeeper",
+    "description": "Toller lies where he fell, slumped over his own workbench, and there is no\ndoubt that he is dead. The charge he built ran through him and out again,\nand it has left him whole but utterly still, one burned hand still closed\naround a half-made cell. He gave himself to the work knowingly, an outside\nhand, a life freely paid, to make possible the one cut Midian could never\nmake from within. His last notes lie scattered under his open fingers."
+   }
+  ]
+ },
+ {
+  "vnum": 31180,
+  "name": "The East Airlock",
+  "description": "The eastern twin of the entry airlock: a slim chamber of grey metal ending\nin a sealed blast door, the marked way OUT of the experiment chamber. This\ndoor needs no key from within. It opens outward, onto the far bank of the\ncontrol gallery. Loose current crawls the plating and the smell of ozone is\nthick enough to taste. A doorway west leads back into the crackling heart of\nthe lab.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31177,
+    "description": "The grey blast door, the marked way out onto the control gallery.",
+    "keyword": "door blast",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 31179,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31190,
+  "name": "Threshold of the Broken Hour",
+  "description": "The corridor beyond the sanctum cannot decide how long it is. You take a\nstep and the far wall is nearer; you take another and it has drawn back\nagain, so that walking here feels like wading against a tide made of\ndistance. Faint scorch-marks fan across the ceiling, the record of some\nexperiment that got loose. The air tastes of hot brass and stopped time. The\nway runs on to the north; the sanctum lies south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31191,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31074,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31191,
+  "name": "The Mirror Hall",
+  "description": "A long panelled hall lined floor to ceiling with mirrors, and every mirror\nis empty. They hold the hall, the cold lamplight, the dust, but not you,\nnever you, though you stand full in front of them. The hall runs straight\nnorth and back south, and there is something wrong with how ordinary it\nlooks, some detail your eye keeps sliding off. You are almost certain you\nhave not been here before.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31192,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31190,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31192,
+  "name": "The Mirror Hall",
+  "description": "A long panelled hall lined floor to ceiling with mirrors, and every mirror\nis empty. It is the same hall, the same dust, the same cold lamps, the same\nwrong ordinariness, and you are almost certain you have not been here\nbefore, though the certainty is beginning to feel rehearsed. The way runs\nnorth and back south as it did. But here, in the eastern wall, one mirror\nhangs a finger's width proud of the others, and behind its silvered edge\nshows a thin dark seam of somewhere else.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31193,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31194,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31191,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31193,
+  "name": "The Mirror Hall",
+  "description": "A long panelled hall lined floor to ceiling with mirrors, and every mirror\nis empty. It is the same hall. It is exactly, insistently the same hall, and\nthe dust lies undisturbed even where your own feet should have crossed it a\nmoment ago. You are almost certain you have not been here before. The\ncertainty is a lie and some cold animal part of you knows it: north from\nhere does not go onward. North from here goes back to where you started, and\nwill keep going back forever, unless you have already found the seam and\nleft.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31191,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31192,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31194,
+  "name": "A Seam in the Repetition",
+  "description": "You step sideways out of the hall and into the gap behind it, a narrow wedge\nof space that the loop forgot to smooth away. Here the mirrors are seen from\nthe back, plain grey board and cheap nails, and the endless corridor is\nrevealed for the cheap and cruel trick it is. The air stops tasting of\nbrass. To the west lies the seam you came through; to the north, at last, a\nway that goes somewhere new, a spill of instrument-light from a gallery\nbeyond.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31195,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31192,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31195,
+  "name": "The Control Gallery, West End",
+  "description": "The west end of a long gallery given over to the study of paradox. Consoles\nof black glass and brass march along the walls, each crowned with a ring of\nmirrors angled to face another mirror, so that every reading is reflected\ninto itself and never resolves. The needles on the dials tremble but never\nfall. A dead mirror on the western wall shows a version of this gallery in\nwhich someone is still standing; the way east runs on down the gallery, and\nthe seam lies south.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31196,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31194,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31197,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31196,
+  "name": "The Control Gallery, East End",
+  "description": "The gallery's eastern end, where the consoles give up their pretence of\norder. Ribbons of printed figures have vomited out across the floor, all of\nthem repeating, and a bank of mirrors overhead has cracked into a hundred\nwedges that each hold a different second of the room. A heavy cold breathes\ndown from the north, off the sealed threshold of the experiment chamber. The\ngallery runs back west; a way climbs north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31198,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31195,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31197,
+  "name": "The Gallery's Reflection",
+  "description": "This narrow room should not exist. It is the west end of the gallery again,\nthe same consoles, the same trembling dials, but reflected, every letter on\nevery ledger reversed, and it dead-ends where the true gallery would carry\non. It is the room the dead mirror was showing, and you have walked into the\nglass. The only way out is back east, into the world that reads the right\nway round.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31195,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31198,
+  "name": "The Sealed Threshold",
+  "description": "A short, cold antechamber at the mouth of the experiment chamber. The\nchamber itself lies behind a great blast door set in the eastern wall, a\ndisc of dull metal, seamless but for a keyhole, standing today a hand's\nwidth ajar on its dead hinges. Through the gap comes a sound like a held\nbreath that is never let out. To the north a passage circles away, the long\nway round; the gallery lies south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31204,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31199,
+    "description": "A great blast door of dull metal fills the eastern wall, standing a hand's\nwidth ajar.",
+    "keyword": "door blast",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 31196,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31199,
+  "name": "Experiment Chamber, West Entry",
+  "description": "You pass through the blast door into the experiment chamber, and the\nheld-breath sound closes over you. This is the antechamber of the lab\nproper, its far corners lost in a haze where the air itself runs the same\nshort loop of stillness over and over. Broken apparatus lies where it fell\nand has gone on lying, unrusting, unmoved. The blast door is west; the loop\ndeepens to the east, toward a light that flickers at exactly the same\ninterval, always.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31200,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31198,
+    "description": "A great blast door of dull metal stands ajar in the western wall.",
+    "keyword": "door blast",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "skeleton toller bones body",
+    "description": "Slumped against the broken apparatus is a skeleton gone to clean bone, one\nhand fallen open in its lap. It is Toller, you know him by the scorched\ntimekeeper's coat still hung on the bones, and by the watch cupped in the\ncurl of his fingers, ticking yet. He chased his oldest friend across every\nage of this place and died still chasing, and Midian never once turned and\nknew his face. Whatever he carried out of the lightning, he carried it this\nfar, and here at the last he stopped."
+   }
+  ]
+ },
+ {
+  "vnum": 31200,
+  "name": "The Laboratory That Will Not End",
+  "description": "The heart of the loop, and the worst room you have entered in this place. It\nis a modest laboratory, a bench, a stool overturned, a lamp, but it is\nhappening on a ring, a single half-second of catastrophe played without\npause. The lamp falls and is upright. A beaker shatters and is whole. And at\nthe centre of it Corin dies, and does not die, and dies again, forever, his\ngrief always fresh. A locked mirror-door seals the southern wall, its\nkeyhole cut in the exact shape of an ending. The way back is west; a mirror\nof this room lies north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31201,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31202,
+    "description": "A tall mirror-door of black glass seals the southern wall, its keyhole cut\nin the shape of an ending.",
+    "keyword": "door mirror",
+    "key": 31046,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "west": {
+    "to": 31199,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31201,
+  "name": "A Mirror of the Laboratory",
+  "description": "The same laboratory again, reflected and reversed, and here the loop has\nbeen allowed to rot. The bench is on the wrong side, the fallen lamp lies\nwhere no lamp fell, and the catastrophe at the centre plays out with no one\nin it to suffer, an empty space that dies, over and over, where Corin should\nbe. Something tall and out of time keeps watch over the emptiness. The true\nlaboratory lies south; a passage leads east, back toward the way out.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31203,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31200,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31202,
+  "name": "The Vault of the Unending Moment",
+  "description": "Beyond the mirror-door the loop finally, mercifully stops. This is a small\nvaulted cell of still, dead air, and after the endless repetition outside\nits silence rings like a struck bell. On a low plinth at its centre, cradled\nin a setting of silver wire, rests the thing Midian made here at the height\nof his madness, a single moment sealed so that it can never end. The only\nway out is north, back through the ending in the door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31200,
+    "description": "A tall mirror-door of black glass seals the northern wall, its keyhole cut\nin the shape of an ending.",
+    "keyword": "door mirror",
+    "key": 31046,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31203,
+  "name": "The Way Out",
+  "description": "A curved egress passage skirting the edge of the loop, where the repetition\nthins to a faint shudder underfoot. Set in the eastern wall is a plain iron\ndoor, unsealed, that opens onto the long circling passage back toward the\ngallery. The mirrored laboratory lies west; the door out is east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31204,
+    "description": "A plain iron door stands in the eastern wall, unsealed.",
+    "keyword": "door iron",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 31201,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31204,
+  "name": "The Long Way Back",
+  "description": "A bare circling passage that carries you the long way round the outside of\nthe chamber, away from the loop and its grief. The shudder of repetition\nfalls behind you with every step, until the air is merely cold, and merely\nstill. A plain iron door lies west, back into the chamber's edge; south the\npassage returns you to the sealed threshold and the gallery beyond.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31198,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31203,
+    "description": "A plain iron door stands in the western wall, unsealed.",
+    "keyword": "door iron",
+    "key": 0,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 31210,
+  "name": "The Fraying Threshold",
+  "description": "The corridor beyond the sanctum is coming undone. Long seams of nothing run\nfloor to ceiling, and through them you glimpse not another room but a grey\nabsence, a place where the world has been quietly rubbed away. What remains\nstill holds the shape of a hall of prophecy, shelves of sealed almanacs, a\nfloor inlaid with the wheeling of stars, but half of it hangs suspended over\nerasure, held up by habit alone. The way north is whole enough to walk.\nBehind you, south, the sanctum still faintly glows.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31211,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31075,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31211,
+  "name": "The Corridor of False Clocks",
+  "description": "Machines line both walls of this long room, and every one of them is a clock\nthat tells no hour. Instead their faces show weather that has not come,\nfaces you have not met, doors you have not yet opened. Most have frayed to\nsilence, their glass gone milky and their needles still, but a few tick out\ntheir small prophecies yet, to an empty room that no longer listens. A\nbranching passage opens north into a wider dark; smaller doors stand east\nand west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31212,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31213,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31221,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31213,
+  "name": "The Chair Where He Watched",
+  "description": "A single high-backed chair sits alone at the centre of this small chamber,\nturned to face a wall of dead screens. This is where he sat, you understand\nat once, for hours, for years, watching every road the future could take.\nThe floor around the chair is worn pale by the same two feet returning and\nreturning. On a stand at its arm lies a folded page. Everything here is\ngrief worn smooth, and the walls have begun to dissolve at their upper\nedges, as though even this memory is being let go.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31211,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31221,
+  "name": "The Ward of Erased Days",
+  "description": "This narrow ward was meant to store the days he had already spent\npredicting, each sealed away in its own drawer. Now most of the drawers open\nonto nothing at all, not empty, but absent, the wood and its contents unmade\ntogether. A few survive, and from one juts the corner of a letter in a hand\nyou have come to know. The room ends where the erasure begins, a soft grey\nwall that is not a wall, and that you feel, strongly, you must not touch.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31211,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31212,
+  "name": "The Branching Orrery",
+  "description": "The ceiling of this round room holds a vast orrery, but its spheres are not\nworlds, they are outcomes. From a single fixed point at its heart, arms of\nbrass branch and branch again, and at the tip of each hangs a small pane of\nglass showing a moment that might yet be. Three of these panes have fallen\nloose and rest now on the central plinth, close enough to lift: one lit with\nfire, one dark with water, and one perfectly, terribly still. Branches lead\neast and west into the possibilities; the way on lies north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31214,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "east": {
+    "to": 31222,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31211,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31223,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31222,
+  "name": "The Branch That Burns",
+  "description": "You follow one arm of the orrery into a room drenched in false firelight.\nThe prediction painted across its walls is vivid and moving: a cottage\nalight, a woman's shape at the window, and Midian's own figure frozen at the\nthreshold a heartbeat too late. It has the awful sharpness of a thing the\nmachine wanted him to believe. But the longer you look the more it flickers,\nlike a lie repeated too often, and the dissolving edges of the room show\nplainly through the flames.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 31212,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31223,
+  "name": "The Branch That Drowns",
+  "description": "This arm of the orrery ends in a cold and streaming dark. The future here\nruns with water: a river risen in the night, a pale hand slipping beneath\nthe surface, Midian's boat always one stroke short. It is convincing in the\nway a nightmare is convincing, all weight and no truth, and it too begins to\ncome apart at the seams, the painted flood thinning to grey where the room\nitself is being unmade around it.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31212,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31214,
+  "name": "The Cathedral of Brass",
+  "description": "The largest of the prediction engines fills this room, a cathedral of brass\nand frozen glass that once turned every scrap of the present into a hundred\nfutures. It is dying now. Whole banks of it have frayed to nothing, and what\nremains grinds on with a slow, arthritic patience, printing the same answer\nover and over onto a spool of paper that dissolves as fast as it is written.\nA seer's lens rests forgotten on the reading-desk. North, the control\ngallery waits.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31215,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31212,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31215,
+  "name": "The Control Gallery, East Console",
+  "description": "The eastern half of a long gallery of consoles, where Midian once steered\nthe great engine's gaze. The instruments here are the last he built and the\nmost unravelled, their casings gone translucent, their readings bleeding\naway at the corners. A dead archway north gapes where the experiment chamber\nlets out, its threshold rimmed with the same grey nothing that is eating\nthis whole wing. The gallery runs on west; the puzzle rooms lie south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31220,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31214,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31216,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31216,
+  "name": "The Control Gallery, West Console",
+  "description": "The western consoles are quieter, and colder. Here a single great door seals\nthe north wall, a disc of dull, frayed metal with a keyhole at its heart,\nthe last barrier between the gallery and the chamber where Midian meant to\nend himself. The lock is a strange one: its wards are cut not to a shape but\nto a certainty, and only the one true future, carried in hand, will turn it.\nThe gallery opens east.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 31217,
+    "description": "The last blast door, dull and half-unmade, seals the way north; its keyhole\nis cut to fit a single fixed outcome.",
+    "keyword": "door blast",
+    "key": 31050,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "east": {
+    "to": 31215,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31217,
+  "name": "The Dissolving Antechamber",
+  "description": "You cross into the experiment chamber, and the world grows thin. This first\nroom is more absence than substance, the floor holds underfoot but you\ncannot say what it is made of, and the walls are only a suggestion of walls,\nreceding into grey wherever you look at them straight. This is where Midian\nworked to remove himself from time, and the work has spread: the room is\nbeing erased along with its maker. The way back south is sealed behind you;\nthe chamber goes on east.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31224,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "south": {
+    "to": 31216,
+    "description": "The sealed blast door south, cut to a single certainty, stands closed behind\nyou.",
+    "keyword": "door blast",
+    "key": 31050,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 31224,
+  "name": "The Half-Erased Laboratory",
+  "description": "A laboratory, or the ghost of one. Benches and apparatus stand in careful\nrows along the room's eastern side; on its western side there is simply\nnothing, a clean grey emptiness where the same benches must once have stood\nbefore they were unmade. The boundary between the two runs down the middle\nof the floor like a tideline, and the instruments closest to it are frayed\nto lace. East and west the room continues, into being and out of it.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31218,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31217,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31218,
+  "name": "The Glass Floor",
+  "description": "The floor of this wide room is one great lens of glass, and beneath it, dim\nand slow, futures still turn. You can see them moving down there like fish\nunder ice, a table, a chair, a door swinging shut on an empty room, the\noutcome he chose, rehearsed again and again beneath your feet. The air is\nbitterly cold and thin, and the ceiling has frayed away entirely, opening on\na grey that is neither sky nor dark. The chamber runs east and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31219,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31224,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31219,
+  "name": "The Fixed Point",
+  "description": "At the heart of the chamber, everything stops. Here the fraying has drawn\nback into a perfect, held stillness, this one point spared the unmaking that\nclaims all the rest. A low plinth stands at the centre, and on it, catching\nwhat little light remains, lies the last of Midian's work, a small, certain\nthing. The room is silent in the particular way of a held breath. A frayed\narchway leads east; the way you came lies west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 31220,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31218,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 31220,
+  "name": "The Unmaking Threshold",
+  "description": "The chamber's eastern edge, where it gives out entirely. Beyond this point\nthere is no room at all, only the grey, and the threshold itself is going,\nyou can feel it thinning under you even as you stand. A stair of vanishing\nstone folds back south toward the gallery, the only way that still holds.\nWhatever Midian meant to become, he meant to become it here, at the exact\nplace where the world runs out.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 31215,
+    "description": "You see nothing special here.",
+    "key": 0
+   },
+   "west": {
+    "to": 31219,
+    "description": "You see nothing special here.",
+    "key": 0
+   }
+  }
+ }
+]

@@ -17,7 +17,7 @@ COPY ./pyproject.toml /pyrom/pyproject.toml
 COPY ./README.md /pyrom/README.md
 COPY ./src /pyrom/src
 
-# Editable install: pulls runtime deps (jsonschema, psutil) and installs the
+# Editable install: pulls runtime deps (pyproject.toml) and installs the
 # rom24 package in place, so settings.py resolves INSTALLED_DIR=/pyrom and finds
 # /pyrom/src/{packs,areas,data}. (A non-editable wheel would drop the data.)
 RUN uv pip install --system -e .
@@ -26,6 +26,11 @@ RUN uv pip install --system -e .
 RUN mkdir -p /pyrom-persistent/players \
     /pyrom-persistent/world \
     /pyrom-persistent/system
+
+# The packs that are on: the game this image plays. Stock ROM is "core";
+# `--build-arg PACKS=kbk` makes the KBK image.
+ARG PACKS=core
+ENV PYROM_PACKS=${PACKS}
 
 # Telnet port.
 EXPOSE 1337

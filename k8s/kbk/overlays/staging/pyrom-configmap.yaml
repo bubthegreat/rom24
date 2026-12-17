@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pyrom-config
+data:
+  PYROM_LOG_LEVEL: "INFO"
+  PYROM_ENV: "kbk-staging"

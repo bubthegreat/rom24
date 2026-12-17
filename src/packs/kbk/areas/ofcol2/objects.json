@@ -1,0 +1,1507 @@
+[
+ {
+  "vnum": 600,
+  "name": "axe hand",
+  "short_descr": "a hand axe",
+  "description": "A hand axe is on the floor here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 1, 8, 25, 0],
+  "level": 4,
+  "weight": 18,
+  "cost": 420,
+  "extra_descr": [
+   {
+    "keyword": "handaxe hand axe",
+    "description": "You see a finely made axe. Iron, with a nice wooden shaft, this axe can\nwithstand years of use. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 601,
+  "name": "meat cleaver",
+  "short_descr": "a meat cleaver",
+  "description": "A sharp meat cleaver is just lying on the floor here!",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 5, 25, 0],
+  "level": 8,
+  "weight": 5,
+  "cost": 530,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 8
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "meat cleaver",
+    "description": "This meat cleaver is made of good steel. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 602,
+  "name": "side meat beef",
+  "short_descr": "a side of beef",
+  "description": "A side of beef is here on the floor.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 50
+ },
+ {
+  "vnum": 603,
+  "name": "side meat pork",
+  "short_descr": "a side of pork",
+  "description": "A side of pork is here on the floor.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 42
+ },
+ {
+  "vnum": 604,
+  "name": "side meat horse",
+  "short_descr": "a side of horse",
+  "description": "A side of horse is here on the floor.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 21
+ },
+ {
+  "vnum": 605,
+  "name": "meat chicken",
+  "short_descr": "a defeathered chicken",
+  "description": "A defeathered chicken is here on the floor.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 10
+ },
+ {
+  "vnum": 606,
+  "name": "emerald ring",
+  "short_descr": "an emerald ring",
+  "description": "An emerald ring is on the floor, gathering dust.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 1000
+ },
+ {
+  "vnum": 607,
+  "name": "glass trinket",
+  "short_descr": "a glass trinket",
+  "description": "A glass trinket is on the floor, gathering dust.",
+  "material": "mineral",
+  "item_type": "gem",
+  "wear_flags": ["take", "hold"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 150,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 608,
+  "name": "golden necklace",
+  "short_descr": "a golden necklace",
+  "description": "A golden necklace is on the floor, gathering dust.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 10,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": -1,
+    "level": 0
+   }
+  ]
+ },
+ {
+  "vnum": 609,
+  "name": "cabbage",
+  "short_descr": "a head of cabbage",
+  "description": "Some fresh cabbage is here, get it while it lasts!",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 2
+ },
+ {
+  "vnum": 610,
+  "name": "lettuce",
+  "short_descr": "a head of lettuce",
+  "description": "Some fresh lettuce is here, get it while it lasts!",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 2
+ },
+ {
+  "vnum": 611,
+  "name": "milk bottle",
+  "short_descr": "a bottle of milk",
+  "description": "A glass bottle of milk is on a shelf here, fresh from the cow.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [20, 20, "milk", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 3
+ },
+ {
+  "vnum": 612,
+  "name": "apple",
+  "short_descr": "an apple",
+  "description": "An apple is on the ground.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 1
+ },
+ {
+  "vnum": 613,
+  "name": "corn",
+  "short_descr": "an ear of corn",
+  "description": "An ear of corn is on the ground.",
+  "material": "mineral",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 3
+ },
+ {
+  "vnum": 614,
+  "name": "hay pile",
+  "short_descr": "a pile of hay",
+  "description": "There is a big pile of hay here.",
+  "material": "mineral",
+  "item_type": "trash",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 615,
+  "name": "pitchfork fork",
+  "short_descr": "a pitchfork",
+  "description": "A pitchfork is on the floor.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 3, 3, 2, 0],
+  "level": 7,
+  "weight": 17,
+  "cost": 122
+ },
+ {
+  "vnum": 616,
+  "name": "vest",
+  "short_descr": "a leather vest",
+  "description": "A leather vest is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 27,
+  "cost": 270
+ },
+ {
+  "vnum": 617,
+  "name": "sleeves",
+  "short_descr": "some leather sleeves",
+  "description": "Some leather sleeves are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 21,
+  "cost": 136
+ },
+ {
+  "vnum": 618,
+  "name": "leggings",
+  "short_descr": "some leather leggings",
+  "description": "Some leather leggings are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 22,
+  "cost": 136
+ },
+ {
+  "vnum": 619,
+  "name": "boots",
+  "short_descr": "some leather boots",
+  "description": "Some leather boots are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "feet"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 18,
+  "cost": 136
+ },
+ {
+  "vnum": 620,
+  "name": "signet ring",
+  "short_descr": "an Ofcol signet ring",
+  "description": "A shiny ring of gold is in the dirt.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 10,
+  "weight": 4,
+  "cost": 730,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 10
+   },
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 10
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 621,
+  "name": "plate brass",
+  "short_descr": "brass plate",
+  "description": "A pile of brass plates is against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "body"],
+  "value": [5, 10, 6, 6, 0],
+  "level": 16,
+  "weight": 27,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 622,
+  "name": "helm brass",
+  "short_descr": "a brass helm",
+  "description": "A brass helm is against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [4, 7, 4, 4, 0],
+  "level": 16,
+  "weight": 21,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 623,
+  "name": "leggings brass",
+  "short_descr": "brass leggings",
+  "description": "A pile of brass plates is against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "legs"],
+  "value": [3, 6, 4, 4, 0],
+  "level": 16,
+  "weight": 22,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 624,
+  "name": "boots brass",
+  "short_descr": "brass boots",
+  "description": "Some brass boots are against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "feet"],
+  "value": [3, 6, 4, 4, 0],
+  "level": 16,
+  "weight": 18,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 625,
+  "name": "gauntlets brass",
+  "short_descr": "brass gauntlets",
+  "description": "Some brass gauntlets are against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hands"],
+  "value": [3, 6, 4, 4, 0],
+  "level": 16,
+  "weight": 16,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 626,
+  "name": "sleeves brass",
+  "short_descr": "brass sleeves",
+  "description": "A pile of brass plates is against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "arms"],
+  "value": [4, 7, 4, 4, 0],
+  "level": 16,
+  "weight": 21,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 627,
+  "name": "shield brass",
+  "short_descr": "a brass shield",
+  "description": "A big plate of brass is against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "shield"],
+  "value": [9, 17, 11, 11, 0],
+  "level": 16,
+  "weight": 32,
+  "cost": 1850,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 628,
+  "name": "girth brass",
+  "short_descr": "a brass girth",
+  "description": "A brass girth is against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "waist"],
+  "value": [3, 5, 3, 3, 0],
+  "level": 16,
+  "weight": 10,
+  "cost": 1280,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 16
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 16
+   }
+  ]
+ },
+ {
+  "vnum": 629,
+  "name": "bracer brass",
+  "short_descr": "a brass bracer",
+  "description": "A brass bracer is against the wall here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [1, 3, 1, 2, 0],
+  "level": 12,
+  "weight": 13,
+  "cost": 1040,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 12
+   },
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 12
+   }
+  ]
+ },
+ {
+  "vnum": 630,
+  "name": "claymore sword",
+  "short_descr": "a claymore",
+  "description": "A VERY big sword is against the wall here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 4, 21, 32],
+  "level": 19,
+  "weight": 20,
+  "cost": 3100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 19
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 19
+   }
+  ]
+ },
+ {
+  "vnum": 631,
+  "name": "plate silver",
+  "short_descr": "silver plate",
+  "description": "A pile of silver plating and chain is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [14, 24, 15, 16, 0],
+  "level": 25,
+  "weight": 27,
+  "cost": 5000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 632,
+  "name": "helm silver",
+  "short_descr": "a silver helm",
+  "description": "A shiny helm is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 5,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 633,
+  "name": "leggings silver",
+  "short_descr": "silver leggings",
+  "description": "Some shiny leggings are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 22,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 5,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 634,
+  "name": "boots silver",
+  "short_descr": "silver boots",
+  "description": "Some shiny boots are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "feet"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 18,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 5,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 635,
+  "name": "gauntlets silver",
+  "short_descr": "silver gauntlets",
+  "description": "Some shiny gauntlets are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "hands"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 16,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 5,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 636,
+  "name": "sleeves silver",
+  "short_descr": "silver sleeves",
+  "description": "Some shiny sleeves are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 5,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 637,
+  "name": "shield silver",
+  "short_descr": "the silver shield",
+  "description": "A shiny shield is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [24, 42, 27, 28, 0],
+  "level": 25,
+  "weight": 32,
+  "cost": 4200,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 5,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 638,
+  "name": "girth silver",
+  "short_descr": "the silver girth",
+  "description": "A shiny girth is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [7, 13, 8, 9, 0],
+  "level": 25,
+  "weight": 10,
+  "cost": 2400,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 12,
+    "modifier": 5,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 639,
+  "name": "plate platinum",
+  "short_descr": "platinum plate",
+  "description": "A pile of silvery metal is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [20, 35, 22, 24, 0],
+  "level": 30,
+  "weight": 27,
+  "cost": 9200,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 640,
+  "name": "helmet platinum",
+  "short_descr": "the platinum helmet",
+  "description": "A silvery helmet is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [14, 25, 16, 17, 0],
+  "level": 30,
+  "weight": 21,
+  "cost": 6300,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 641,
+  "name": "leggings platinum",
+  "short_descr": "platinum leggings",
+  "description": "Some silvery leggings are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [12, 22, 14, 15, 0],
+  "level": 30,
+  "weight": 22,
+  "cost": 6300,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 642,
+  "name": "boots platinum",
+  "short_descr": "platinum boots",
+  "description": "Some silvery boots are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "feet"],
+  "value": [14, 25, 16, 17, 0],
+  "level": 32,
+  "weight": 18,
+  "cost": 4100,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 25,
+    "level": 32
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "vnum": 643,
+  "name": "gauntlets platinum",
+  "short_descr": "platinum gauntlets",
+  "description": "A pair of silvery gauntlets are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "hands"],
+  "value": [13, 24, 15, 16, 0],
+  "level": 31,
+  "weight": 16,
+  "cost": 4300,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 31
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 31
+   }
+  ]
+ },
+ {
+  "vnum": 644,
+  "name": "sleeves platinum",
+  "short_descr": "platinum sleeves",
+  "description": "A pair of silvery sleeves are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [14, 25, 16, 17, 0],
+  "level": 30,
+  "weight": 21,
+  "cost": 6300,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 645,
+  "name": "shield spiked platinum",
+  "short_descr": "the platinum spiked shield",
+  "description": "A jagged, silvery shield is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [36, 64, 41, 43, 0],
+  "level": 31,
+  "weight": 32,
+  "cost": 6000,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 31
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 31
+   }
+  ]
+ },
+ {
+  "vnum": 646,
+  "name": "girth platinum",
+  "short_descr": "the platinum girth",
+  "description": "A silvery girth is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [11, 20, 13, 14, 0],
+  "level": 31,
+  "weight": 10,
+  "cost": 4000,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 31
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 31
+   }
+  ]
+ },
+ {
+  "vnum": 647,
+  "name": "avenger holy sword",
+  "short_descr": "holy Avenger",
+  "description": "A glowing silvery sword is hovering here, ready to possess an owner.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 6, 1, 0],
+  "level": 32,
+  "weight": 13,
+  "cost": 5700,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 32
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "vnum": 648,
+  "name": "whiskey shot",
+  "short_descr": "a shot of whiskey",
+  "description": "A shot of whiskey is on the table.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [2, 2, "whisky", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 12
+ },
+ {
+  "vnum": 649,
+  "name": "ale quart",
+  "short_descr": "a quart of ale",
+  "description": "A quart of ale is on the table.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [32, 32, "ale", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 10
+ },
+ {
+  "vnum": 650,
+  "name": "port brew quart",
+  "short_descr": "a quart of port brew",
+  "description": "A quart of port brew is on the table.",
+  "material": "mineral",
+  "item_type": "drink",
+  "wear_flags": ["take"],
+  "value": [32, 32, "dark ale", 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 18
+ },
+ {
+  "vnum": 651,
+  "name": "key citadel",
+  "short_descr": "the citadel key",
+  "description": "A key is on the floor.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 652,
+  "name": "symbol holy",
+  "short_descr": "the Holy Symbol of Bahamut",
+  "description": "A very shiny symbol is on the floor.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 17,
+  "weight": 10,
+  "cost": 3700,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 17
+   },
+   {
+    "location": 12,
+    "modifier": 10,
+    "level": 17
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 653,
+  "name": "ranseur polearm",
+  "short_descr": "a ranseur",
+  "description": "A heavy polearm is against the wall here, ready to inflict damage.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 4, 6, 34, 32],
+  "level": 24,
+  "weight": 32,
+  "cost": 1460,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -1,
+    "level": 24
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 654,
+  "name": "torso dragonscale golden",
+  "short_descr": "a golden dragonscale torso",
+  "description": "A golden dragonscale torso is on the floor!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "body"],
+  "value": [12, 22, 14, 15, 0],
+  "level": 24,
+  "weight": 27,
+  "cost": 6200,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 24
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 24
+   }
+  ]
+ },
+ {
+  "vnum": 655,
+  "name": "dragonhelm golden",
+  "short_descr": "a golden dragonhelm",
+  "description": "A golden dragonhelm is on the floor!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "head"],
+  "value": [7, 12, 8, 8, 0],
+  "level": 21,
+  "weight": 21,
+  "cost": 2800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 21
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 656,
+  "name": "leggings golden",
+  "short_descr": "golden dragonscale leggings",
+  "description": "Some golden dragonscale leggings are on the floor!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "legs"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 21,
+  "weight": 22,
+  "cost": 2800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 21
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 657,
+  "name": "boots golden",
+  "short_descr": "golden dragonscale boots",
+  "description": "Some golden dragonscale boots are on the floor!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "feet"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 21,
+  "weight": 18,
+  "cost": 2800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 21
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 658,
+  "name": "gauntlets golden",
+  "short_descr": "golden dragonscale gauntlets",
+  "description": "Some golden dragonscale gauntlets are on the floor!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "hands"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 21,
+  "weight": 16,
+  "cost": 2800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 21
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 659,
+  "name": "sleeves golden",
+  "short_descr": "golden dragonscale sleeves",
+  "description": "Some golden dragonscale sleeves are on the floor!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "arms"],
+  "value": [7, 12, 8, 8, 0],
+  "level": 21,
+  "weight": 21,
+  "cost": 2800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 21
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 660,
+  "name": "shield golden",
+  "short_descr": "a golden dragonscale shield",
+  "description": "A golden dragonscale shield is on the floor!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "shield"],
+  "value": [16, 29, 19, 20, 0],
+  "level": 21,
+  "weight": 32,
+  "cost": 3700,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 21
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 661,
+  "name": "girth golden",
+  "short_descr": "a golden dragonscale girth",
+  "description": "A golden dragonscale girth is on the floor!",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "waist"],
+  "value": [5, 9, 6, 6, 0],
+  "level": 21,
+  "weight": 10,
+  "cost": 2800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 21
+   },
+   {
+    "location": 17,
+    "modifier": -3,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 662,
+  "name": "claw golden",
+  "short_descr": "the golden claw",
+  "description": "A small golden claw is on the floor",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 2, 10, 5, 0],
+  "level": 21,
+  "weight": 16,
+  "cost": 2600,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 21
+   }
+  ]
+ },
+ {
+  "vnum": 663,
+  "name": "orb dragonorb",
+  "short_descr": "the Gold Dragon Orb",
+  "description": "A very large pearl-like sphere is in the center of this room.",
+  "material": "mineral",
+  "item_type": "staff",
+  "extra_flags": ["magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "hold"],
+  "value": [14, 4, 4, "heal", 0],
+  "level": 17,
+  "weight": 8,
+  "cost": 9000,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 17
+   },
+   {
+    "location": 3,
+    "modifier": 1,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 664,
+  "name": "robe golden",
+  "short_descr": "a golden robe",
+  "description": "A golden robe is on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "about"],
+  "value": [4, 8, 5, 5, 0],
+  "level": 17,
+  "weight": 21,
+  "cost": 3800,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 17
+   }
+  ]
+ },
+ {
+  "vnum": 665,
+  "name": "house key",
+  "short_descr": "a house key",
+  "description": "A house key is on the floor.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 666,
+  "name": "broom",
+  "short_descr": "a broom",
+  "description": "A broom is against the wall here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 2, 3, 13, 0],
+  "level": 1,
+  "weight": 16,
+  "cost": 760,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": -3,
+    "level": 1
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 1
+   }
+  ]
+ },
+ {
+  "vnum": 667,
+  "name": "chest",
+  "short_descr": "a chest",
+  "description": "A chest is on the floor here.",
+  "material": "mineral",
+  "item_type": "container",
+  "wear_flags": ["take"],
+  "value": [100, 0, 0, 10, 100],
+  "level": 0,
+  "weight": 8,
+  "cost": 100
+ },
+ {
+  "vnum": 668,
+  "name": "claw golden",
+  "short_descr": "the Golden Claw",
+  "description": "A huge golden claw is on the floor",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 6, 5, 5, 0],
+  "level": 39,
+  "weight": 16,
+  "cost": 7200,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 39
+   }
+  ]
+ },
+ {
+  "vnum": 669,
+  "name": "claw golden",
+  "short_descr": "the golden claw",
+  "description": "A large golden claw is on the floor",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_evil"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 3, 8, 5, 0],
+  "level": 28,
+  "weight": 16,
+  "cost": 4100,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 28
+   }
+  ]
+ }
+]

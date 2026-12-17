@@ -1,0 +1,2387 @@
+[
+ {
+  "vnum": 2300,
+  "name": "gloves combat",
+  "short_descr": "a pair of minotaur combat gloves",
+  "description": "A pair of metal plated gloves lie here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 16,
+  "cost": 2600,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 25
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 25
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gloves combat",
+    "description": "These gloves are plated with metal plates that provide strength and \nprotection.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2301,
+  "name": "spiked armor garde",
+  "short_descr": "a suit of spiked garde armor",
+  "description": "A pile of spiked chainmail lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [10, 19, 12, 12, 0],
+  "level": 22,
+  "weight": 27,
+  "cost": 4200,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 22
+   },
+   {
+    "location": 17,
+    "modifier": -10,
+    "level": 22
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 2302,
+  "name": "greaves black minotaur",
+  "short_descr": "a pair of black minotaur greaves",
+  "description": "Some black metal greaves lie here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [12, 22, 14, 15, 0],
+  "level": 30,
+  "weight": 22,
+  "cost": 2600,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 2303,
+  "name": "vambraces black",
+  "short_descr": "a pair of black minotaur vambraces",
+  "description": "Some black metal vambraces lie here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [14, 25, 16, 17, 0],
+  "level": 30,
+  "weight": 21,
+  "cost": 2600,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 30
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 2304,
+  "name": "rod weaponry",
+  "short_descr": "the rod of weaponry",
+  "description": "A shiny metal rod lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 12, 6, 0],
+  "level": 28,
+  "weight": 18,
+  "cost": 4700,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 28
+   },
+   {
+    "location": 18,
+    "modifier": 8,
+    "level": 28
+   }
+  ]
+ },
+ {
+  "vnum": 2305,
+  "name": "cloak pitch black",
+  "short_descr": "a pitch black cloak",
+  "description": "A pile of black cloth lies here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "about"],
+  "value": [150, 0, 0, 30, 90],
+  "level": 20,
+  "weight": 21,
+  "cost": 860,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cloak pitch black",
+    "description": "It appears to have pockets inside it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2306,
+  "name": "neckguard neck guard black plate",
+  "short_descr": "a black plate neckguard",
+  "description": "A black plate collar rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "neck"],
+  "value": [11, 19, 12, 13, 0],
+  "level": 30,
+  "weight": 10,
+  "cost": 3400,
+  "affects": [
+   {
+    "location": 4,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 2307,
+  "name": "spiked gauntlets",
+  "short_descr": "a pair of spiked gauntlets",
+  "description": "A pair of spiked gauntlets lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "hands"],
+  "value": [5, 10, 6, 6, 0],
+  "level": 20,
+  "weight": 16,
+  "cost": 1570,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 20
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 20
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "spiked gauntlets",
+    "description": "They look pretty damaging.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2308,
+  "name": "shield shadow",
+  "short_descr": "the shadow shield",
+  "description": "A shadowy shield rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "shield"],
+  "value": [28, 49, 31, 33, 0],
+  "level": 27,
+  "weight": 32,
+  "cost": 4900,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 27
+   },
+   {
+    "location": 17,
+    "modifier": -15,
+    "level": 27
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 27
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shield shadow",
+    "description": "You look into the depths of the shield and shiver at the evil it contains.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2309,
+  "name": "nightbringer short sword shortsword",
+  "short_descr": "a shortsword named \"Nightbringer\"",
+  "description": "A very evil looking shortsword lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["dark", "magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 13, 46, 4],
+  "level": 45,
+  "weight": 13,
+  "cost": 3500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 45
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 45
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "nightbringer short sword shortsword",
+    "description": "The runes \"NiGHtBrINgeR\" are scrawled along the blade.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2310,
+  "name": "visor helm golden",
+  "short_descr": "a golden helm and visor",
+  "description": "A helm and visor made of pure gold rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "head"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 3000,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 3,
+    "level": 20
+   },
+   {
+    "location": 4,
+    "modifier": 3,
+    "level": 20
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 2311,
+  "name": "breast plate gilded gold",
+  "short_descr": "a gilded gold breast plate",
+  "description": "A large golden breast plate lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless", "anti_evil", "anti_neutral"],
+  "wear_flags": ["take", "body"],
+  "value": [23, 40, 25, 27, 0],
+  "level": 32,
+  "weight": 27,
+  "cost": 6700,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 32
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 32
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 32
+   },
+   {
+    "location": 4,
+    "modifier": 1,
+    "level": 32
+   }
+  ]
+ },
+ {
+  "vnum": 2312,
+  "name": "cape white billowing silk",
+  "short_descr": "a billowing white cape ",
+  "description": "A pile of white silk lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "neck"],
+  "value": [1, 2, 1, 1, 0],
+  "level": 10,
+  "weight": 10,
+  "cost": 760,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 10
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 10
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 2313,
+  "name": "shield huge tower",
+  "short_descr": "a huge tower shield",
+  "description": "A huge shield lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "shield"],
+  "value": [34, 60, 38, 41, 0],
+  "level": 30,
+  "weight": 32,
+  "cost": 4100,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -5,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "shield huge tower",
+    "description": "A pure white shield with a gold cross emblazoned across it.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 8,
+    "restrict": ["paladin"]
+   }
+  },
+  "vnum": 2314,
+  "name": "dawnbringer mace huge two-handed",
+  "short_descr": "a huge mace named \"Dawnbringer\"",
+  "description": "A huge mace lies here. It radiates an aura of power.",
+  "material": "stone",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic", "anti_evil", "anti_neutral", "no_disarm"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 6, 10, 52, 32],
+  "level": 28,
+  "weight": 34,
+  "cost": 3200,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 28
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 28
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 28
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 28
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dawnbringer mace huge",
+    "description": "The runes \"DAwNbRIngER\" are scrawled along the handle.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2315,
+  "name": "spectacles wire rimmed",
+  "short_descr": "a pair of wire rimmed spectacles",
+  "description": "A small pair of wire rimmed spectacles rests here.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 15,
+  "weight": 21,
+  "cost": 2600,
+  "affects": [
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 15
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 15
+   },
+   {
+    "location": 20,
+    "modifier": -3,
+    "level": 15
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "spectacles wire rimmed",
+    "description": "They'll make you look smart.\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 2316,
+  "name": "ring banded",
+  "short_descr": "a banded ring",
+  "description": "A small ring made of gold and silver bands lies here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 4,
+  "cost": 1520,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 45,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 30
+   },
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring banded",
+    "description": "The ring has entwined bands of gold and silver.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2317,
+  "name": "globe minor",
+  "short_descr": "a minor globe of invulnerability",
+  "description": "A small globe rests here. It shimmers and radiates power.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "about"],
+  "value": [11, 20, 13, 14, 0],
+  "level": 27,
+  "weight": 21,
+  "cost": 3200,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 27
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 27
+   },
+   {
+    "location": 24,
+    "modifier": -5,
+    "level": 27
+   },
+   {
+    "location": 19,
+    "modifier": -3,
+    "level": 27
+   },
+   {
+    "location": 18,
+    "modifier": -3,
+    "level": 27
+   },
+   {
+    "location": 17,
+    "modifier": -50,
+    "level": 27
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "globe minor",
+    "description": "Shimmering colors move inside the globe.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2318,
+  "name": "staff gnarled magius",
+  "short_descr": "a gnarled magius staff",
+  "description": "A gnarled staff lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 5, 14, 19, 32],
+  "level": 27,
+  "weight": 26,
+  "cost": 2900,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 27
+   },
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 27
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 27
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 27
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "staff gnarled magius",
+    "description": "It appears to be simply a gnarled old limb. It feels powerful though.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2319,
+  "name": "girdle pouches many",
+  "short_descr": "a girdle of many pouches",
+  "description": "A girdle lies here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["burn_proof"],
+  "wear_flags": ["take", "waist"],
+  "value": [500, 0, 0, 10, 25],
+  "level": 0,
+  "weight": 10,
+  "cost": 1000,
+  "extra_descr": [
+   {
+    "keyword": "girdle pouches many",
+    "description": "It appears to be full of tiny pockets.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2320,
+  "name": "robe heavy woolen",
+  "short_descr": "a heavy woolen robe",
+  "description": "A heavy pile of wool lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "about"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 1950,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 25
+   },
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 25
+   }
+  ]
+ },
+ {
+  "vnum": 2321,
+  "name": "brooch life ivory",
+  "short_descr": "a brooch of life",
+  "description": "A small ivory brooch lies here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["glow", "magic", "bless"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 10,
+  "cost": 1520,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 45,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   },
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 30
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 2322,
+  "name": "manual arts healing book",
+  "short_descr": "a manual of healing arts",
+  "description": "A small book lies here.",
+  "material": "mineral",
+  "item_type": "scroll",
+  "wear_flags": ["take", "hold"],
+  "value": [30, "cure critical", "imbue regeneration", "heal", ""],
+  "level": 0,
+  "weight": 8,
+  "cost": 800,
+  "extra_descr": [
+   {
+    "keyword": "manual arts healing book",
+    "description": "It appears to be a book of anatomy and medicine.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2323,
+  "name": "mace huge mithril",
+  "short_descr": "a huge mithril mace",
+  "description": "A huge mace made of mithril metal lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 12, 8, 0],
+  "level": 26,
+  "weight": 18,
+  "cost": 1960,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 26
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 26
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 20
+   }
+  },
+  "vnum": 2324,
+  "name": "symbol holy golden",
+  "short_descr": "a golden holy symbol",
+  "description": "A small holy symbol on a golden chain lies here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "neck"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 10,
+  "cost": 110,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": 35,
+    "level": 5
+   },
+   {
+    "location": 20,
+    "modifier": -4,
+    "level": 5
+   },
+   {
+    "location": 3,
+    "modifier": 2,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 2325,
+  "name": "ring marble thick",
+  "short_descr": "a thick marble ring",
+  "description": "A thick ring made of marble",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 8,
+  "weight": 4,
+  "cost": 470,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 8
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 8
+   },
+   {
+    "location": 14,
+    "modifier": 50,
+    "level": 8
+   },
+   {
+    "location": 5,
+    "modifier": 1,
+    "level": 8
+   }
+  ]
+ },
+ {
+  "vnum": 2326,
+  "name": "bracelet thick marble",
+  "short_descr": "a thick marble bracelet",
+  "description": "A thick bracelet made of marble lies here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wrist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 5,
+  "weight": 13,
+  "cost": 550,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 2,
+    "level": 5
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 5
+   },
+   {
+    "location": 13,
+    "modifier": 10,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 2327,
+  "name": "boots striding",
+  "short_descr": "boots of striding",
+  "description": "A lithe pair of leather boots have been left here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "feet"],
+  "value": [12, 22, 14, 15, 0],
+  "level": 30,
+  "weight": 18,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 45,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 30
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "boots striding",
+    "description": "They look comfortable to walk in.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2328,
+  "name": "cloak icy white",
+  "short_descr": "an icy white cloak",
+  "description": "A cold pile of white cloth lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "about"],
+  "value": [42, 74, 48, 50, 0],
+  "level": 51,
+  "weight": 21,
+  "cost": 2000,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 25,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 25,
+    "level": 51
+   },
+   {
+    "location": 20,
+    "modifier": -3,
+    "level": 51
+   },
+   {
+    "location": 0,
+    "modifier": -1,
+    "level": 51,
+    "where": 3,
+    "bitvector": 256
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "cloak icy white",
+    "description": "Smoke rises from it almost like it's made of dry ice.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2329,
+  "name": "staff ice",
+  "short_descr": "an ice staff",
+  "description": "A staff made of ice rests here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 5, 12, 30, 34],
+  "level": 28,
+  "weight": 26,
+  "cost": 1470,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 28
+   },
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 28
+   },
+   {
+    "location": 12,
+    "modifier": 20,
+    "level": 28
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "staff ice",
+    "description": "The runes \"FrIgID\" are inscribed in the icy staff.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2330,
+  "name": "ring carved wooden",
+  "short_descr": "a carved wooden ring",
+  "description": "A wooden ring is on the floor.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 7,
+  "weight": 4,
+  "cost": 460,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 7
+   },
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 7
+   },
+   {
+    "location": 13,
+    "modifier": 5,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 2331,
+  "name": "horn life",
+  "short_descr": "the horn of life",
+  "description": "A severed minotaur horn lies here.",
+  "material": "mineral",
+  "item_type": "wand",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [30, 8, 8, "imbue regeneration", 0],
+  "level": 1,
+  "weight": 8,
+  "cost": 930,
+  "extra_descr": [
+   {
+    "keyword": "horn life",
+    "description": "The horn is capped at both ends with gold. Unreadable runes are scrawled on it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2332,
+  "name": "belt life",
+  "short_descr": "the belt of life",
+  "description": "A strange belt lies here.",
+  "material": "mineral",
+  "item_type": "clothing",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "waist"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 30,
+  "weight": 10,
+  "cost": 7600,
+  "affects": [
+   {
+    "location": 5,
+    "modifier": 4,
+    "level": 30
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 2333,
+  "name": "stone blood red",
+  "short_descr": "a blood red stone",
+  "description": "A blood red stone lies here collecting dust.",
+  "material": "mineral",
+  "item_type": "warp_stone",
+  "extra_flags": ["hum", "magic", "no_locate"],
+  "wear_flags": ["take", "hold"],
+  "value": [3, 0, 0, 0, 0],
+  "level": 20,
+  "weight": 8,
+  "cost": 580,
+  "affects": [
+   {
+    "location": 13,
+    "modifier": 40,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "stone blood red",
+    "description": "The stone pulses with your own heart beat.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2334,
+  "name": "crossbow huge",
+  "short_descr": "a huge crossbow",
+  "description": "A huge crossbow rests here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 5, 12, 11, 40],
+  "level": 27,
+  "weight": 24,
+  "cost": 4300,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 27
+   },
+   {
+    "location": 18,
+    "modifier": 9,
+    "level": 27
+   }
+  ]
+ },
+ {
+  "vnum": 2335,
+  "name": "pack leather small",
+  "short_descr": "a small leather pack",
+  "description": "A small leather pack rests here.",
+  "material": "mineral",
+  "item_type": "container",
+  "extra_flags": ["magic", "burn_proof"],
+  "wear_flags": ["take", "about"],
+  "value": [200, 0, 0, 20, 80],
+  "level": 0,
+  "weight": 21,
+  "cost": 500,
+  "extra_descr": [
+   {
+    "keyword": "pack leather small",
+    "description": "It looks pretty big on the inside.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2336,
+  "name": "hood black leather",
+  "short_descr": "a black leather hood",
+  "description": "A hood made of black leather rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [1, 2, 1, 1, 0],
+  "level": 10,
+  "weight": 21,
+  "cost": 730,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": 2,
+    "level": 10
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 10
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 10
+   }
+  ]
+ },
+ {
+  "vnum": 2337,
+  "name": "sleeves black leather",
+  "short_descr": "a pair of black leather sleeves",
+  "description": "Some leather sleeves lie here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 1450,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 20
+   },
+   {
+    "location": 13,
+    "modifier": 20,
+    "level": 20
+   },
+   {
+    "location": 2,
+    "modifier": 1,
+    "level": 20
+   }
+  ]
+ },
+ {
+  "vnum": 2338,
+  "name": "pants black leather",
+  "short_descr": "a pair of black leather pants",
+  "description": "Some leather pants lie here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "legs"],
+  "value": [5, 10, 6, 6, 0],
+  "level": 20,
+  "weight": 22,
+  "cost": 1450,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 20
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 20
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "pants black leather",
+    "description": "They look sneaky.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2339,
+  "name": "sword wicked short shortsword",
+  "short_descr": "a wicked shortsword",
+  "description": "A wicked looking shortsword lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 4, 14, 11, 12],
+  "level": 26,
+  "weight": 13,
+  "cost": 2300,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 5,
+    "level": 26
+   },
+   {
+    "location": 18,
+    "modifier": 5,
+    "level": 26
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "sword wicked short shortsword",
+    "description": "It looks just perfect for backstabbing.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2340,
+  "name": "globe major",
+  "short_descr": "a major globe of invulnerability",
+  "description": "A large globe rests here, pulsing uneasily.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "magic"],
+  "wear_flags": ["take", "about"],
+  "value": [15, 27, 17, 18, 0],
+  "level": 31,
+  "weight": 21,
+  "cost": 4100,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -10,
+    "level": 31
+   },
+   {
+    "location": 13,
+    "modifier": 50,
+    "level": 31
+   },
+   {
+    "location": 12,
+    "modifier": 50,
+    "level": 31
+   },
+   {
+    "location": 17,
+    "modifier": -100,
+    "level": 31
+   },
+   {
+    "location": 19,
+    "modifier": -10,
+    "level": 31
+   },
+   {
+    "location": 18,
+    "modifier": -10,
+    "level": 31
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "globe major",
+    "description": "Shimmering colors move inside the globe.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2341,
+  "name": "chain chainmail black suit",
+  "short_descr": "a suit of black minotaur chainmail",
+  "description": "A huge pile of black chainmail rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "body"],
+  "value": [20, 35, 22, 24, 0],
+  "level": 30,
+  "weight": 27,
+  "cost": 7000,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 5,
+    "modifier": 3,
+    "level": 30
+   },
+   {
+    "location": 19,
+    "modifier": 6,
+    "level": 30
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 30
+   }
+  ]
+ },
+ {
+  "vnum": 2342,
+  "name": "buckler spiked",
+  "short_descr": "a spiked buckler",
+  "description": "A small spiked buckler rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "shield"],
+  "value": [47, 82, 52, 55, 0],
+  "level": 35,
+  "weight": 32,
+  "cost": 6600,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 2343,
+  "name": "ring studded",
+  "short_descr": "a studded ring",
+  "description": "A small studded ring lies here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 13,
+  "weight": 4,
+  "cost": 1020,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 13
+   },
+   {
+    "location": 17,
+    "modifier": -5,
+    "level": 13
+   },
+   {
+    "location": 13,
+    "modifier": 15,
+    "level": 13
+   }
+  ]
+ },
+ {
+  "vnum": 2344,
+  "name": "helm horned",
+  "short_descr": "a horned minotaur helm",
+  "description": "A small horned helm rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [20, 35, 22, 23, 0],
+  "level": 35,
+  "weight": 21,
+  "cost": 3400,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 4,
+    "level": 35
+   },
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 1,
+    "modifier": 1,
+    "level": 35
+   },
+   {
+    "location": 3,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 4,
+    "modifier": -2,
+    "level": 35
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 35
+   }
+  ]
+ },
+ {
+  "vnum": 2345,
+  "name": "axe great",
+  "short_descr": "mahn-Tor's Great Axe",
+  "description": "An extremely huge axe is resting here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["hum", "magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 4, 14, 21, 8],
+  "level": 31,
+  "weight": 18,
+  "cost": 3400,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 31
+   },
+   {
+    "location": 18,
+    "modifier": 6,
+    "level": 31
+   },
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 31
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "axe great",
+    "description": "The runes \"DeAtH\" are scrawled along the blade.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2346,
+  "name": "plate ethereal suit",
+  "short_descr": "a suit of ethereal plate",
+  "description": "A suit of shimmering plate rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_good"],
+  "wear_flags": ["take", "body"],
+  "value": [16, 28, 18, 19, 0],
+  "level": 27,
+  "weight": 27,
+  "cost": 5500,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -2,
+    "level": 27
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "plate ethereal suit",
+    "description": "You can almost see through it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2347,
+  "name": "helm ethereal",
+  "short_descr": "an ethereal helm",
+  "description": "A shimmering helm rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["glow", "anti_good"],
+  "wear_flags": ["take", "head"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 2200,
+  "extra_descr": [
+   {
+    "keyword": "helm ethereal",
+    "description": "You can almost see through it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2348,
+  "name": "blade ethereal",
+  "short_descr": "an ethereal blade",
+  "description": "A shimmering blade lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["glow", "anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 2, 12, 3, 0],
+  "level": 25,
+  "weight": 16,
+  "cost": 3200,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 25
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 25
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "blade ethereal",
+    "description": "You can almost see through it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2349,
+  "name": "branch willow",
+  "short_descr": "a willow branch",
+  "description": "A small willow branch lies here.",
+  "material": "mineral",
+  "item_type": "wand",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [20, 5, 5, "heat metal", 0],
+  "level": 13,
+  "weight": 8,
+  "cost": 2600
+ },
+ {
+  "vnum": 2350,
+  "name": "key keep",
+  "short_descr": "the keep key",
+  "description": "A small key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2351,
+  "name": "key red",
+  "short_descr": "a red key",
+  "description": "A small red key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2352,
+  "name": "key black",
+  "short_descr": "a black key",
+  "description": "A small black key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2353,
+  "name": "key white",
+  "short_descr": "a white key",
+  "description": "A small white key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2354,
+  "name": "key brown",
+  "short_descr": "a brown key",
+  "description": "A small brown key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2355,
+  "name": "key yellow",
+  "short_descr": "a yellow key",
+  "description": "A small yellow key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2356,
+  "name": "key maroon",
+  "short_descr": "a maroon key",
+  "description": "A small maroon key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2357,
+  "name": "key green",
+  "short_descr": "a green key",
+  "description": "A small green key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2358,
+  "name": "key grey",
+  "short_descr": "a grey key",
+  "description": "A small grey key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0
+ },
+ {
+  "vnum": 2359,
+  "name": "key runed",
+  "short_descr": "a runed key",
+  "description": "A small runed key lies here.",
+  "material": "mineral",
+  "item_type": "key",
+  "wear_flags": ["take"],
+  "value": [2, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 8,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "key runed",
+    "description": "The key looks like it was made for royalty.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2360,
+  "name": "boots fur lined",
+  "short_descr": "a pair of fur lined boots",
+  "description": "A pair of boots are on the floor.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "feet"],
+  "value": [0, 1, 0, 0, 0],
+  "level": 7,
+  "weight": 18,
+  "cost": 470,
+  "affects": [
+   {
+    "location": 14,
+    "modifier": 10,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 2361,
+  "name": "pelt yeti white",
+  "short_descr": "the white pelt of a yeti",
+  "description": "A white pelt lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "extra_flags": ["vis_death"],
+  "wear_flags": ["take", "about"],
+  "value": [3, 6, 4, 4, 0],
+  "level": 15,
+  "weight": 21,
+  "cost": 1080
+ },
+ {
+  "vnum": 2362,
+  "name": "sword kopesh",
+  "short_descr": "a kopesh sword",
+  "description": "A sword with a curved blade lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 5, 3, 3, 0],
+  "level": 17,
+  "weight": 13,
+  "cost": 1310,
+  "extra_descr": [
+   {
+    "keyword": "sword kopesh",
+    "description": "The sword looks like it would be grasped so that the blade extended along the\nforearm of the wielder.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2363,
+  "name": "vambraces steel",
+  "short_descr": "a pair of steel vambraces",
+  "description": "A gleaming pair of vambraces lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [3, 6, 4, 4, 0],
+  "level": 15,
+  "weight": 21,
+  "cost": 1050
+ },
+ {
+  "vnum": 2364,
+  "name": "greaves steel",
+  "short_descr": "a pair of steel greaves",
+  "description": "A gleaming pair of greaves lie here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [3, 5, 3, 3, 0],
+  "level": 15,
+  "weight": 22,
+  "cost": 1050
+ },
+ {
+  "vnum": 2365,
+  "name": "axe battle battleaxe",
+  "short_descr": "a battle axe",
+  "description": "A dangerous looking battle axe rests here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 4, 4, 3, 0],
+  "level": 17,
+  "weight": 18,
+  "cost": 1310
+ },
+ {
+  "vnum": 2366,
+  "name": "plate steel breast",
+  "short_descr": "a steel breast plate",
+  "description": "A breast plate of thick steel rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [5, 8, 5, 6, 0],
+  "level": 15,
+  "weight": 27,
+  "cost": 2100
+ },
+ {
+  "vnum": 2367,
+  "name": "helm steel",
+  "short_descr": "a steel helm",
+  "description": "A steel helm has been left here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [3, 6, 4, 4, 0],
+  "level": 15,
+  "weight": 21,
+  "cost": 1050
+ },
+ {
+  "vnum": 2368,
+  "name": "halberd huge two-handed",
+  "short_descr": "a huge halberd",
+  "description": "A huge halberd has been left here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 2, 10, 21, 32],
+  "level": 18,
+  "weight": 32,
+  "cost": 690,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 18
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 18
+   }
+  ]
+ },
+ {
+  "vnum": 2369,
+  "name": "visor blue steel helm",
+  "short_descr": "a blue steel helm and visor",
+  "description": "A helm and visor of blue steel rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 1950
+ },
+ {
+  "vnum": 2370,
+  "name": "greaves blue steel",
+  "short_descr": "a pair of blue steel greaves",
+  "description": "Some greaves made of blue steel rest here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 22,
+  "cost": 1950
+ },
+ {
+  "vnum": 2371,
+  "name": "vambraces blue steel",
+  "short_descr": "a pair of blue steel vambraces",
+  "description": "Some vambraces made of blue steel rest here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 1950
+ },
+ {
+  "vnum": 2372,
+  "name": "sword two two-handed",
+  "short_descr": "a two-handed sword",
+  "description": "A large sword lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 6, 3, 3, 32],
+  "level": 22,
+  "weight": 20,
+  "cost": 2500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 22
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 2373,
+  "name": "visor helm steel red",
+  "short_descr": "a red steel helm and visor",
+  "description": "A helm and visor made of red steel rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 1450
+ },
+ {
+  "vnum": 2374,
+  "name": "greaves red steel",
+  "short_descr": "a pair of red steel greaves",
+  "description": "Some greaves made of red steel rest here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [5, 10, 6, 6, 0],
+  "level": 20,
+  "weight": 22,
+  "cost": 1450
+ },
+ {
+  "vnum": 2375,
+  "name": "vambraces red steel",
+  "short_descr": "a pair of red steel vambraces",
+  "description": "Some vambraces made of red steel rest here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 1450
+ },
+ {
+  "vnum": 2376,
+  "name": "glaive",
+  "short_descr": "a minotaur glaive",
+  "description": "A very large glaive rests here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 5, 4, 3, 32],
+  "level": 22,
+  "weight": 32,
+  "cost": 830,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 22
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 22
+   }
+  ]
+ },
+ {
+  "vnum": 2377,
+  "name": "visor helm crimson steel",
+  "short_descr": "a crimson steel helm and visor",
+  "description": "A helm and visor made of crimson steel rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "head"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 1950
+ },
+ {
+  "vnum": 2378,
+  "name": "greaves crimson steel",
+  "short_descr": "a pair of crimson steel greaves",
+  "description": "Some greaves made of crimson steel rest here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "legs"],
+  "value": [8, 15, 10, 10, 0],
+  "level": 25,
+  "weight": 22,
+  "cost": 1950
+ },
+ {
+  "vnum": 2379,
+  "name": "vambraces crimson steel",
+  "short_descr": "a pair of crimson steel vambraces",
+  "description": "Some vambraces made of crimson steel rest here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "arms"],
+  "value": [10, 17, 11, 12, 0],
+  "level": 25,
+  "weight": 21,
+  "cost": 1950
+ },
+ {
+  "vnum": 2380,
+  "name": "star morning morningstar",
+  "short_descr": "a huge morningstar",
+  "description": "A huge morningstar rests here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 7, 3, 7, 0],
+  "level": 29,
+  "weight": 18,
+  "cost": 2300,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 29
+   },
+   {
+    "location": 18,
+    "modifier": 2,
+    "level": 29
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "star morning morningstar",
+    "description": "It looks damaging.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2381,
+  "name": "spiked brass knuckles",
+  "short_descr": "some huge spiked brass knuckles",
+  "description": "A set of spiked brass knuckles lies here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["exotic", 4, 4, 17, 0],
+  "level": 17,
+  "weight": 16,
+  "cost": 1970,
+  "extra_descr": [
+   {
+    "keyword": "spiked brass knuckles",
+    "description": "A band held in the hand that has spikes on the front side.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2382,
+  "name": "ring key multi colored multi-colored",
+  "short_descr": "a multi-colored key ring",
+  "description": "A ring of multi-colored keys rests here.",
+  "material": "mineral",
+  "item_type": "container",
+  "wear_flags": ["take", "neck"],
+  "value": [10, 0, 0, 2, 100],
+  "level": 0,
+  "weight": 10,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "ring key multi colored multi-colored",
+    "description": "It has several keys of different colors on it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 2383,
+  "name": "maul huge wooden",
+  "short_descr": "a huge wooden maul",
+  "description": "A huge wooden maul rests here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 5, 5, 6, 0],
+  "level": 28,
+  "weight": 18,
+  "cost": 1700
+ },
+ {
+  "vnum": 2384,
+  "name": "potion misty",
+  "short_descr": "a misty potion",
+  "description": "A small misty potion rests here.",
+  "material": "mineral",
+  "item_type": "potion",
+  "extra_flags": ["glow", "magic", "inventory"],
+  "wear_flags": ["take"],
+  "value": [20, "heal", "", "", ""],
+  "level": 11,
+  "weight": 8,
+  "cost": 800
+ },
+ {
+  "vnum": 2385,
+  "name": "pouch belt",
+  "short_descr": "a belt pouch",
+  "description": "A belt pouch lies here.",
+  "material": "mineral",
+  "item_type": "container",
+  "wear_flags": ["take", "waist"],
+  "value": [15, 0, 0, 2, 100],
+  "level": 0,
+  "weight": 10,
+  "cost": 20
+ },
+ {
+  "vnum": 2386,
+  "name": "spear ogre",
+  "short_descr": "an ogre spear",
+  "description": "A crude spear rests here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 2, 10, 34, 32],
+  "level": 17,
+  "weight": 26,
+  "cost": 320
+ },
+ {
+  "vnum": 2387,
+  "name": "club ogre war",
+  "short_descr": "an ogre war club",
+  "description": "A large, crude club rests here.",
+  "material": "mineral",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 4, 4, 7, 0],
+  "level": 17,
+  "weight": 18,
+  "cost": 880
+ },
+ {
+  "vnum": 2388,
+  "name": "cloak bear skin bearskin",
+  "short_descr": "a bearskin cloak",
+  "description": "A rough bearskin rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [6, 11, 7, 7, 0],
+  "level": 20,
+  "weight": 21,
+  "cost": 1450
+ },
+ {
+  "vnum": 2389,
+  "name": "ear ring earring feathered",
+  "short_descr": "a pair of feathered earrings",
+  "description": "Some feathered earrings rest here.",
+  "material": "mineral",
+  "item_type": "jewelry",
+  "extra_flags": ["glow", "magic"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 21,
+  "cost": 500
+ },
+ {
+  "vnum": 2390,
+  "name": "gauntlets ogre power",
+  "short_descr": "gauntlets of ogre power",
+  "description": "Some heavy gauntlets lie here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["glow", "hum", "dark", "evil", "bless"],
+  "wear_flags": ["take", "hands"],
+  "value": [10, 8, 11, 5, 0],
+  "level": 23,
+  "weight": 19,
+  "cost": 5800,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 3,
+    "level": 23
+   },
+   {
+    "location": 19,
+    "modifier": 3,
+    "level": 23
+   },
+   {
+    "location": 13,
+    "modifier": -30,
+    "level": 23
+   },
+   {
+    "location": 24,
+    "modifier": -3,
+    "level": 23
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "gauntlets ogre power",
+    "description": "They look very \"handy\".\n"
+   }
+  ]
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 10
+   }
+  },
+  "vnum": 2391,
+  "name": "corpse mace",
+  "short_descr": "a battered corpse of an elf",
+  "description": "A festering corpse rests here, rotting away.",
+  "material": "flesh",
+  "item_type": "weapon",
+  "extra_flags": ["anti_good"],
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 7, 8, 37, 32],
+  "level": 51,
+  "weight": 22,
+  "cost": 500,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 8,
+    "level": 51
+   },
+   {
+    "location": 18,
+    "modifier": 4,
+    "level": 51
+   },
+   {
+    "location": 12,
+    "modifier": 30,
+    "level": 51
+   }
+  ]
+ },
+ {
+  "vnum": 2392,
+  "name": "cape thick fur",
+  "short_descr": "a thick fur cape",
+  "description": "A thick pile of fur lies here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "neck"],
+  "value": [2, 4, 3, 3, 0],
+  "level": 15,
+  "weight": 10,
+  "cost": 1050
+ },
+ {
+  "vnum": 2393,
+  "name": "tunic fur lined",
+  "short_descr": "a fur lined tunic",
+  "description": "A fur lined tunic rests here.",
+  "material": "mineral",
+  "item_type": "armor",
+  "wear_flags": ["take", "body"],
+  "value": [5, 8, 5, 6, 0],
+  "level": 15,
+  "weight": 27,
+  "cost": 2100
+ }
+]

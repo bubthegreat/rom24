@@ -1,0 +1,134 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29400,
+  "name": "ogre",
+  "short_descr": "a swamp ogre",
+  "long_descr": "A large swamp ogre wades towards you through the murky water.\n",
+  "description": "This thing is big and stupid. All it really understands is hunger, and you \nlook like a viable meal.\n",
+  "race": "unique",
+  "sex": 3,
+  "level": 20,
+  "act": ["npc", "aggressive", "stay_area", "warrior"],
+  "off_flags": ["bash", "berserk", "disarm"],
+  "hit_dice": [3, 10, 360],
+  "mana_dice": [1, 1, 100],
+  "dam_dice": [4, 4, 6],
+  "dam_type": 10,
+  "armor": [-50, -40, -60, 70],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 3,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29401,
+  "name": "lizardman lizard man",
+  "short_descr": "a lizardman",
+  "long_descr": "A tall green lizardman hisses at you with a long pointed tongue.\n",
+  "description": "",
+  "race": "human",
+  "sex": 3,
+  "level": 20,
+  "alignment": -500,
+  "act": ["npc", "aggressive", "stay_area", "warrior"],
+  "off_flags": ["bash", "berserk", "dodge"],
+  "imm_flags": ["summon", "charm"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hit_dice": [4, 10, 360],
+  "mana_dice": [1, 1, 100],
+  "dam_dice": [2, 8, 6],
+  "dam_type": 5,
+  "armor": [-20, -30, -40, 40],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29402,
+  "name": "water snake",
+  "short_descr": "a water snake",
+  "long_descr": "A large slick snake slithers across the muddy ground.\n",
+  "description": "",
+  "race": "snake",
+  "sex": 0,
+  "level": 15,
+  "act": ["npc", "aggressive", "stay_area", "warrior"],
+  "res_flags": ["poison"],
+  "vuln_flags": ["cold"],
+  "form": ["edible", "animal", "reptile", "snake", "cold_blood"],
+  "parts": ["head", "heart", "brains", "guts", "eye", "long_tongue", "tail", "fangs", "scales"],
+  "hit_dice": [3, 9, 300],
+  "mana_dice": [1, 1, 100],
+  "dam_dice": [2, 6, 3],
+  "dam_type": 10,
+  "armor": [-40, -30, -40, 70],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 3,
+  "material": "none"
+ },
+ {
+  "packs": {
+   "kbk": {
+    "specs": [],
+    "enhanced_percent": 100,
+    "regen": 0,
+    "damage_percent": 100,
+    "attacks": 0,
+    "quest_credits": 0
+   }
+  },
+  "vnum": 29403,
+  "name": "giant leech",
+  "short_descr": "a giant leech",
+  "long_descr": "A massive leech floats across the muddy waters and attaches itself to you!\n",
+  "description": "",
+  "race": "human",
+  "sex": 3,
+  "level": 14,
+  "act": ["npc", "aggressive", "stay_area", "warrior"],
+  "form": ["edible", "sentient", "biped", "mammal"],
+  "parts": ["head", "arms", "legs", "heart", "brains", "guts", "hands", "feet", "fingers", "ear", "eye"],
+  "hit_dice": [2, 10, 150],
+  "mana_dice": [1, 1, 100],
+  "dam_dice": [1, 12, 3],
+  "dam_type": 12,
+  "armor": [-10, -10, -10, 80],
+  "start_pos": 8,
+  "default_pos": 8,
+  "size": 2,
+  "material": "none"
+ }
+]

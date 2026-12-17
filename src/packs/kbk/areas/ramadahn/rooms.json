@@ -1,0 +1,3022 @@
+[
+ {
+  "vnum": 28500,
+  "name": "Across the drawbridge",
+  "description": "You are walking across a strong wooden bridge. Below you is a swampy moat\ncovered in a layer of green alge. Straight ahead of you lies the gates to\nthe mighty city of Ramadahn.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28501
+   },
+   "south": {
+    "to": 28701
+   }
+  }
+ },
+ {
+  "vnum": 28501,
+  "name": "Before the gates of the kingdom",
+  "description": "You are standing before the great iron gates of Ramadahn. Walls of stone\ntower in front of you with several lookout towers spaced evenly along the\ntop of the wall. Two guards stand posted here at all times. They serve as\nsilent watchmen to the kindom. Through the iron gates you can see the city\nstreets.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28502,
+    "description": "The large iron gates of the castle.\n",
+    "keyword": "gate iron n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 28500
+   }
+  }
+ },
+ {
+  "vnum": 28502,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the north you can see the\nMarket Square. Back to the south are the castle gates.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28503
+   },
+   "south": {
+    "to": 28501,
+    "description": "The large iron gates of the castle.\n",
+    "keyword": "gate iron s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28503,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the north you can see the\nMarket Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28504
+   },
+   "south": {
+    "to": 28502
+   }
+  }
+ },
+ {
+  "vnum": 28504,
+  "name": "The Market Square",
+  "description": "You are standing in the middle of the market square. There are people\nscurrying all around with goods in thier hands. Carts line the edges, filled\nwith food and different things. The vendors scream thier different sales\npitches insessantly. The city streets lead off in all directions. Far off to\nthe north lies the castle.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28525
+   },
+   "east": {
+    "to": 28518
+   },
+   "south": {
+    "to": 28503
+   },
+   "west": {
+    "to": 28505
+   }
+  }
+ },
+ {
+  "vnum": 28505,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the south you can see the\nguards headquarters, and to the north lies the magistrates office. To the\neast you can see the Market Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28508,
+    "keyword": "door n",
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 28504
+   },
+   "south": {
+    "to": 28506,
+    "keyword": "wooden door s",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28511
+   }
+  }
+ },
+ {
+  "vnum": 28506,
+  "name": "The guards headquarters",
+  "description": "This is a sort of barracks where the guards take there breaks. A large\nwooden table is in the center of the room where the guards eat there meals.\nAgainst the back wall there are piles of weapons and armor that the guards\nhave taken off while they eat and relax. To the south there is a wooden door\nwith the name \"Captain Henry\" carved crudely into it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28505,
+    "keyword": "wooden door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 28507,
+    "keyword": "wooden door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28507,
+  "name": "The Captain's room",
+  "description": "You are standing in a dank room with scatered papers lying here and\nthere. The wall is pasted with wanted posters for the outlaws of the land.\nThere is a old wooden desk near the back of the room, where the captain\nspends the majority of his day.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28506,
+    "keyword": "door wooden n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28508,
+  "name": "The Magistrate's abode",
+  "description": "This building is quite lavish compared to the rest of the buildings on\nThe city streets The floor is covered in fine rugs and there is nice\nfurnature placed neatly throught the room. You can hear ranting and raving\nfrom the floor above you. There is a small staircase near the back of the\nroom, and a small door at the west wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28505,
+    "keyword": "door s",
+    "flags": ["isdoor"]
+   },
+   "west": {
+    "to": 28509,
+    "keyword": "door small w",
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 28510
+   }
+  }
+ },
+ {
+  "vnum": 28509,
+  "name": "The maids quarters",
+  "description": "This is quite a desolate room. There is merely a cot in the corner and a\nsmall dresser against the wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28508,
+    "keyword": "door small e",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28510,
+  "name": "The Magistrates bedroom",
+  "description": "Another beautiful room furnished from floor to cieling. A king size bed\nis in the middle of the room, covered with pillows and red velvet blankets.\nThere is a chair and desk on the south side of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "down": {
+    "to": 28508
+   }
+  }
+ },
+ {
+  "vnum": 28511,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the east you can see the\nMarket Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28505
+   },
+   "west": {
+    "to": 28512
+   }
+  }
+ },
+ {
+  "vnum": 28512,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the north and south are\nhouses. To the east you can see the Market Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28514
+   },
+   "east": {
+    "to": 28511
+   },
+   "south": {
+    "to": 28513
+   },
+   "west": {
+    "to": 28515
+   }
+  }
+ },
+ {
+  "vnum": 28513,
+  "name": "A small home",
+  "description": "This is quite a humble dwelling place. Most likely whoever lives here has\ncome with hopes of becomming a merchant. It is quit dimly lit with a single\ncandle as the only light source.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28512
+   }
+  }
+ },
+ {
+  "vnum": 28514,
+  "name": "A small home",
+  "description": "This is quite a humble dwelling place. Most likely whoever lives here has\ncome with hopes of becomming a merchant. It is quit dimly lit with a single\ncandle as the only light source.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28512
+   }
+  }
+ },
+ {
+  "vnum": 28515,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the north you hear the\nsounds of music and laughter. There is a wooden sign hanging from the wall\nof the building.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28516,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28512
+   },
+   "west": {
+    "to": 28517
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign wooden",
+    "description": "This sign says \"Iron Fist tavern\"\n"
+   }
+  ]
+ },
+ {
+  "vnum": 28516,
+  "name": "Iron Fist tavern",
+  "description": "Just being in this place makes you feel more happy. Tables are scattered\naround and people are laughing and drinking together. This room has quite a\nhigh ceiling, and the woodwork is very beautiful. A few fellows are dancing\nin the corner as they play a lively tune. Before you know it the burly man\nat the bar screams at you. The bartender screams. \"Arh! What can I do for\nye! A bottle of my finest brews will drown yer woes!\"\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28515,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28517,
+  "name": "End of the road",
+  "description": "You have reached the end of this street. The massive walls of the kingdom\nstand before you. You realize this is the type of place where vandals hang\nout, so you decide it would be best if you turned back and headed down the\nstreet again.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28515
+   }
+  }
+ },
+ {
+  "vnum": 28518,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. North of here lies the butcher,\nand to the south is an apocathary. To the west you can see the Market\nSquare.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28519
+   },
+   "east": {
+    "to": 28521
+   },
+   "south": {
+    "to": 28520
+   },
+   "west": {
+    "to": 28504
+   }
+  }
+ },
+ {
+  "vnum": 28519,
+  "name": "The Butcher",
+  "description": "The stench in this room is quite pungent. Ribcages and other body parts\nline the walls hung on iron hooks. You wonder how anyone could work in such\nan atmosphere.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28518
+   }
+  }
+ },
+ {
+  "vnum": 28520,
+  "name": "The Apothecary",
+  "description": "This room is a little bit misty. The walls are lined with shelves, that\nhold potions and vials of a all different colors, shapes, and sizes. Now and\nthen you hear an explosion near you.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28518
+   }
+  }
+ },
+ {
+  "vnum": 28521,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the west you can see the\nMarket Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28522
+   },
+   "west": {
+    "to": 28518
+   }
+  }
+ },
+ {
+  "vnum": 28522,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. North of here is the cobbler.\nTo the west you can see the Market Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28523
+   },
+   "east": {
+    "to": 28524
+   },
+   "west": {
+    "to": 28521
+   }
+  }
+ },
+ {
+  "vnum": 28523,
+  "name": "The Cobbler",
+  "description": "This is a very simple building. There is a wooden counter across the\nfront of the room where you came in. On the other side there is a man\nworking at his bench. On the back wall there is a shelf with several shoes\non it. On the wall right next to you there is a plaque.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28522
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plaque",
+    "description": "Most valuable customer. Deomanix, The great boot in the sky.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 28524,
+  "name": "End of the road",
+  "description": "You have reached the end of this street. The massive walls of the kingdom\nstand before you. You realize this is the type of place where vandals hang\nout, so you decide it would be best if you turned back and headed down the\nstreet again.\n",
+  "sector_type": 1,
+  "exits": {
+   "west": {
+    "to": 28522
+   }
+  }
+ },
+ {
+  "vnum": 28525,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the south you can see the\nMarket Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28526
+   },
+   "south": {
+    "to": 28504
+   }
+  }
+ },
+ {
+  "vnum": 28526,
+  "name": "The city streets",
+  "description": "You are standing on a dirt road that travels througout the kingdom of\nRamadahn. It smells a little bit on this street. This is where many of the\nserfs come to sell thier agriculteral goods. To the south you can see the\nMarket Square.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28527
+   },
+   "south": {
+    "to": 28525
+   }
+  }
+ },
+ {
+  "vnum": 28527,
+  "name": "The common square",
+  "description": "This square is not like the busy Market Square. This square is quite\npeaceful, it has benches here and there, and a giant fountain in the middle.\nTo the east and west lies Merchants row. South of here the Market Square can\nbeen seen. To the North lies the road to the castle.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28553
+   },
+   "east": {
+    "to": 28541
+   },
+   "south": {
+    "to": 28526
+   },
+   "west": {
+    "to": 28528
+   }
+  }
+ },
+ {
+  "vnum": 28528,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice. To the north and south are merchant's homes.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28529
+   },
+   "east": {
+    "to": 28527
+   },
+   "south": {
+    "to": 28530
+   },
+   "west": {
+    "to": 28531
+   }
+  }
+ },
+ {
+  "vnum": 28529,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28528
+   }
+  }
+ },
+ {
+  "vnum": 28530,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28528
+   }
+  }
+ },
+ {
+  "vnum": 28531,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28528
+   },
+   "west": {
+    "to": 28532
+   }
+  }
+ },
+ {
+  "vnum": 28532,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice. To the north and south are merchant's homes.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28534
+   },
+   "east": {
+    "to": 28531
+   },
+   "south": {
+    "to": 28533
+   },
+   "west": {
+    "to": 28535
+   }
+  }
+ },
+ {
+  "vnum": 28533,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28532
+   }
+  }
+ },
+ {
+  "vnum": 28534,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28532
+   }
+  }
+ },
+ {
+  "vnum": 28535,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28532
+   },
+   "west": {
+    "to": 28536
+   }
+  }
+ },
+ {
+  "vnum": 28536,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice. To the north and south are merchant's homes.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28538
+   },
+   "east": {
+    "to": 28535
+   },
+   "south": {
+    "to": 28537
+   },
+   "west": {
+    "to": 28539
+   }
+  }
+ },
+ {
+  "vnum": 28537,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28536
+   }
+  }
+ },
+ {
+  "vnum": 28538,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28536
+   }
+  }
+ },
+ {
+  "vnum": 28539,
+  "name": "End of the road",
+  "description": "You have reached the end of this street. There seems to be somthing a\nlittle different at the north wall. The massive walls of the kingdom stand\nbefore you. You realize this is the type of place where vandals hang out, so\nyou decide it would be best if you turned back and headed down the street\nagain.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28540,
+    "keyword": "n wall hidden",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28536
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "n wall hidden entrance",
+    "description": "You can see the slight outline of what seems to be a hidden entrance.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 28540,
+  "name": "A hidden room",
+  "description": "This very dark room, is illuminated by one candle in the center. Shadows\ndance across the wall. As you look around yourself you notice somthing\nreflecting the light near the back corner. Now and then you hear the sound\nof someone breathing.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28539,
+    "keyword": "wall hidden s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28541,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice. To the north and south are merchant's homes.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28542
+   },
+   "east": {
+    "to": 28544
+   },
+   "south": {
+    "to": 28543
+   },
+   "west": {
+    "to": 28527
+   }
+  }
+ },
+ {
+  "vnum": 28542,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28541
+   }
+  }
+ },
+ {
+  "vnum": 28543,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28541
+   }
+  }
+ },
+ {
+  "vnum": 28544,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28545
+   },
+   "west": {
+    "to": 28541
+   }
+  }
+ },
+ {
+  "vnum": 28545,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice. To the north and south are merchant's homes.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28546
+   },
+   "east": {
+    "to": 28548
+   },
+   "south": {
+    "to": 28547
+   },
+   "west": {
+    "to": 28544
+   }
+  }
+ },
+ {
+  "vnum": 28546,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28545
+   }
+  }
+ },
+ {
+  "vnum": 28547,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28545
+   }
+  }
+ },
+ {
+  "vnum": 28548,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28549
+   },
+   "west": {
+    "to": 28545
+   }
+  }
+ },
+ {
+  "vnum": 28549,
+  "name": "Merchant's row",
+  "description": "These streets are quite a step up from the streets south of here. This is\nwhere the merchants call home. The streets here are much cleaner, and it\nactually smells quite nice. To the north and south are merchant's homes.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28550
+   },
+   "east": {
+    "to": 28552
+   },
+   "south": {
+    "to": 28551
+   },
+   "west": {
+    "to": 28548
+   }
+  }
+ },
+ {
+  "vnum": 28550,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28549
+   }
+  }
+ },
+ {
+  "vnum": 28551,
+  "name": "A merchant's home",
+  "description": "A very spacious and elegant home. The walls are covered in beautiful\ntapestrys. The room is very well furnished, and is quite neat. There are\nseveral lampstands that light the room, and incense burns on a table in the\ncenter of the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28549
+   }
+  }
+ },
+ {
+  "vnum": 28552,
+  "name": "End of the road",
+  "description": "You have reached the end of this street. There seems to be somthing a\nlittle different at the north wall. The massive walls of the kingdom stand\nbefore you. You realize this is the type of place where vandals hang out, so\nyou decide it would be best if you turned back and headed down the street\nagain.\n",
+  "sector_type": 1,
+  "exits": {
+   "west": {
+    "to": 28549
+   }
+  }
+ },
+ {
+  "vnum": 28553,
+  "name": "A road to the castle",
+  "description": "This is a very well kept road. The sides of the road are lined with small\nstones. And there has been flowers planted on either side. The sweat aroma\nof the flowers seems to make you feel peaceful.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28554
+   },
+   "south": {
+    "to": 28527
+   }
+  }
+ },
+ {
+  "vnum": 28554,
+  "name": "A road to the castle",
+  "description": "This is a very well kept road. The sides of the road are lined with small\nstones. And there has been flowers planted on either side. The sweat aroma\nof the flowers seems to make you feel peaceful.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28555
+   },
+   "south": {
+    "to": 28553
+   }
+  }
+ },
+ {
+  "vnum": 28555,
+  "name": "A road to the castle",
+  "description": "This is a very well kept road. The sides of the road are lined with small\nstones. And there has been flowers planted on either side. The sweat aroma\nof the flowers seems to make you feel peaceful.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28556
+   },
+   "south": {
+    "to": 28554
+   }
+  }
+ },
+ {
+  "vnum": 28556,
+  "name": "A road near the castle",
+  "description": "This is a very well kept road. The sides of the road are lined with small\nstones. And there has been flowers planted on either side. The sweat aroma\nof the flowers seems to make you feel peaceful. To the north you see the\ncastle rising high above the trees.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28557
+   },
+   "south": {
+    "to": 28555
+   }
+  }
+ },
+ {
+  "vnum": 28557,
+  "name": "Before the castle gates",
+  "description": "You are standing before the largest and most beautiful structure in the\nland. The castle of Ramadahn. The grey stone rises high above you, and you\nfeel a bit dizzy as you look toward the top most spires. Directly in front\nof you lies the large iron gates.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28558,
+    "keyword": "large iron n gates gate",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 28556
+   }
+  }
+ },
+ {
+  "vnum": 28558,
+  "name": "Inside the castle gates",
+  "description": "You are standing in the entrance to the castle. Behind you lies the first\ngates, and before you lies the secondary gate. To the east and west lie\nguard rooms.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28561,
+    "keyword": "secondary gate n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28560
+   },
+   "south": {
+    "to": 28557,
+    "keyword": "s gate",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28559
+   }
+  }
+ },
+ {
+  "vnum": 28559,
+  "name": "A guard room",
+  "description": "This is a simple stone room. The guards may choose to interview people\nhere before letting them into the castle. It also holds extra weapons.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28558
+   }
+  }
+ },
+ {
+  "vnum": 28560,
+  "name": "A guard room",
+  "description": "This is a simple stone room. The guards may choose to interview people\nhere before letting them into the castle. It also holds extra weapons.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 28558
+   }
+  }
+ },
+ {
+  "vnum": 28561,
+  "name": "The Courtyard",
+  "description": "This is a most beautiful sight. This very large courtyard contains\nbeautiful trees, flowers, and a pond. There are stone benches here and\nthere, with people sitting and talking on them. In the pond you notice there\nare many colerful fish swimming throughout it. The courtyard continues in\nall directions.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28568
+   },
+   "east": {
+    "to": 28570
+   },
+   "south": {
+    "to": 28558,
+    "keyword": "s gate",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28566
+   }
+  }
+ },
+ {
+  "vnum": 28566,
+  "name": "The Courtyard",
+  "description": "This is a most beautiful sight. This very large courtyard contains\nbeautiful trees, flowers, and a pond. There are stone benches here and\nthere, with people sitting and talking on them. In the pond you notice there\nare many colerful fish swimming throughout it. The courtyard continues in\nall directions.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28567
+   },
+   "east": {
+    "to": 28561
+   },
+   "west": {
+    "to": 28571
+   }
+  }
+ },
+ {
+  "vnum": 28567,
+  "name": "The Courtyard",
+  "description": "This is a most beautiful sight. This very large courtyard contains\nbeautiful trees, flowers, and a pond. There are stone benches here and\nthere, with people sitting and talking on them. In the pond you notice there\nare many colerful fish swimming throughout it. The courtyard continues in\nall directions.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28575
+   },
+   "east": {
+    "to": 28568
+   },
+   "south": {
+    "to": 28566
+   },
+   "west": {
+    "to": 28572
+   }
+  }
+ },
+ {
+  "vnum": 28568,
+  "name": "The Courtyard",
+  "description": "This is a most beautiful sight. This very large courtyard contains\nbeautiful trees, flowers, and a pond. There are stone benches here and\nthere, with people sitting and talking on them. In the pond you notice there\nare many colerful fish swimming throughout it. The courtyard continues in\nall directions.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28576
+   },
+   "east": {
+    "to": 28569
+   },
+   "south": {
+    "to": 28561
+   },
+   "west": {
+    "to": 28567
+   }
+  }
+ },
+ {
+  "vnum": 28569,
+  "name": "The Courtyard",
+  "description": "This is a most beautiful sight. This very large courtyard contains\nbeautiful trees, flowers, and a pond. There are stone benches here and\nthere, with people sitting and talking on them. In the pond you notice there\nare many colerful fish swimming throughout it. The courtyard continues in\nall directions.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28577
+   },
+   "east": {
+    "to": 28579
+   },
+   "south": {
+    "to": 28570
+   },
+   "west": {
+    "to": 28568
+   }
+  }
+ },
+ {
+  "vnum": 28570,
+  "name": "The Courtyard",
+  "description": "This is a most beautiful sight. This very large courtyard contains\nbeautiful trees, flowers, and a pond. There are stone benches here and\nthere, with people sitting and talking on them. In the pond you notice there\nare many colerful fish swimming throughout it. The courtyard continues in\nall directions.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28569
+   },
+   "east": {
+    "to": 28580
+   },
+   "west": {
+    "to": 28561
+   }
+  }
+ },
+ {
+  "vnum": 28571,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28572
+   },
+   "east": {
+    "to": 28566
+   }
+  }
+ },
+ {
+  "vnum": 28572,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you. To the west there\nis a large wooden door.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28573
+   },
+   "east": {
+    "to": 28567
+   },
+   "south": {
+    "to": 28571
+   },
+   "west": {
+    "to": 28581,
+    "keyword": "large wooden w",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28573,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28574
+   },
+   "south": {
+    "to": 28572
+   }
+  }
+ },
+ {
+  "vnum": 28574,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28575
+   },
+   "west": {
+    "to": 28573
+   }
+  }
+ },
+ {
+  "vnum": 28575,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28576
+   },
+   "south": {
+    "to": 28567
+   },
+   "west": {
+    "to": 28574
+   }
+  }
+ },
+ {
+  "vnum": 28576,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. There a iron\nbound door to north.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28631,
+    "keyword": "iron bound n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28577
+   },
+   "south": {
+    "to": 28568
+   },
+   "west": {
+    "to": 28575
+   }
+  }
+ },
+ {
+  "vnum": 28577,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you.\n",
+  "sector_type": 1,
+  "exits": {
+   "east": {
+    "to": 28630
+   },
+   "south": {
+    "to": 28569
+   },
+   "west": {
+    "to": 28576
+   }
+  }
+ },
+ {
+  "vnum": 28579,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you. There are some\ndouble doors to the east.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28630
+   },
+   "east": {
+    "to": 28653,
+    "keyword": "double e door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 28580
+   },
+   "west": {
+    "to": 28569
+   }
+  }
+ },
+ {
+  "vnum": 28580,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you.\n",
+  "sector_type": 1,
+  "exits": {
+   "north": {
+    "to": 28579
+   },
+   "west": {
+    "to": 28570
+   }
+  }
+ },
+ {
+  "vnum": 28581,
+  "name": "Entrance to the west wing",
+  "description": "You are standing just inside the west wing of the castle. The hall seems\nto go on farther than you can see. There a suits of armor lined against the\nwalls, each baring the code of Ramadahn. A long wed carpets stretches down\nthe length of the hallway.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28572,
+    "keyword": "wooden e",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28582
+   }
+  }
+ },
+ {
+  "vnum": 28582,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway. There are wooden doors to the north and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28583,
+    "keyword": "n wooden",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28581
+   },
+   "south": {
+    "to": 28584,
+    "keyword": "wooden s",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28585
+   }
+  }
+ },
+ {
+  "vnum": 28583,
+  "name": "A guest's room",
+  "description": "You are in the middle of a very plain room. There is a bed and a dresser.\nThere seems to be just enough for a short stay. The door back to the hall\nlies to the south.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28582,
+    "keyword": "s door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28584,
+  "name": "A guest's room",
+  "description": "You are in the middle of a very plain room. There is a bed and a dresser.\nThere seems to be just enough for a short stay. The door back to the hall\nlies north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28582,
+    "keyword": "n wooden",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28585,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway. The hall continues to the east and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28582
+   },
+   "west": {
+    "to": 28586
+   }
+  }
+ },
+ {
+  "vnum": 28586,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway. The hall continues to the east and west.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28585
+   },
+   "west": {
+    "to": 28587
+   }
+  }
+ },
+ {
+  "vnum": 28587,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway. The hall continues to the east and west. There is a\ndarker hallway to the south.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28586
+   },
+   "south": {
+    "to": 28588
+   },
+   "west": {
+    "to": 28623
+   }
+  }
+ },
+ {
+  "vnum": 28588,
+  "name": "A candle-lit hallway",
+  "description": "This is quite an eerie hallway. It is very long, and the only thing\nilluminating the way is several candles mounted on the walls. As you walk\ndown the hallyway the shadows dance here and there, causing you to see\nthings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28587
+   },
+   "south": {
+    "to": 28589
+   }
+  }
+ },
+ {
+  "vnum": 28589,
+  "name": "A candle-lit hallway",
+  "description": "This is quite an eerie hallway. It is very long, and the only thing\nilluminating the way is several candles mounted on the walls. As you walk\ndown the hallyway the shadows dance here and there, causing you to see\nthings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28588
+   },
+   "south": {
+    "to": 28590
+   }
+  }
+ },
+ {
+  "vnum": 28590,
+  "name": "A candle-lit hallway",
+  "description": "This is quite an eerie hallway. It is very long, and the only thing\nilluminating the way is several candles mounted on the walls. As you walk\ndown the hallyway the shadows dance here and there, causing you to see\nthings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28589
+   },
+   "south": {
+    "to": 28591
+   }
+  }
+ },
+ {
+  "vnum": 28591,
+  "name": "A candle-lit hallway",
+  "description": "This is quite an eerie hallway. It is very long, and the only thing\nilluminating the way is several candles mounted on the walls. As you walk\ndown the hallyway the shadows dance here and there, causing you to see\nthings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28590
+   },
+   "south": {
+    "to": 28592
+   }
+  }
+ },
+ {
+  "vnum": 28592,
+  "name": "A candle-lit hallway",
+  "description": "This is quite an eerie hallway. It is very long, and the only thing\nilluminating the way is several candles mounted on the walls. As you walk\ndown the hallyway the shadows dance here and there, causing you to see\nthings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28591
+   },
+   "south": {
+    "to": 28593
+   }
+  }
+ },
+ {
+  "vnum": 28593,
+  "name": "A candle-lit hallway",
+  "description": "This is quite an eerie hallway. It is very long, and the only thing\nilluminating the way is several candles mounted on the walls. As you walk\ndown the hallyway the shadows dance here and there, causing you to see\nthings. Directly to the south there is an iron bound door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28592
+   },
+   "south": {
+    "to": 28594,
+    "keyword": "iron bound door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28594,
+  "name": "Top of the spiral stairway",
+  "description": "You are on stairs made of the same grey stone as the rest of the castle.\nCandles light the path downward. You can hear moanings of anguish and\ndespair as you head down. The door back to the hallway is to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28593,
+    "keyword": "iron bound door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 28595
+   }
+  }
+ },
+ {
+  "vnum": 28595,
+  "name": "On a spiral stairway",
+  "description": "You are on stairs made of the same grey stone as the rest of the castle.\nCandles light the path downward. You can hear moanings of anguish and\ndespair as you head down.\n",
+  "sector_type": 0,
+  "exits": {
+   "up": {
+    "to": 28594
+   },
+   "down": {
+    "to": 28596
+   }
+  }
+ },
+ {
+  "vnum": 28596,
+  "name": "On a sprial stairway",
+  "description": "You are on stairs made of the same grey stone as the rest of the castle.\nCandles light the path downward. You can hear moanings of anguish and\ndespair as you head down.\n",
+  "sector_type": 0,
+  "exits": {
+   "up": {
+    "to": 28595
+   },
+   "down": {
+    "to": 28597
+   }
+  }
+ },
+ {
+  "vnum": 28597,
+  "name": "On a spiral stairway",
+  "description": "You are on stairs made of the same grey stone as the rest of the castle.\nCandles light the path downward. You can hear moanings of anguish and\ndespair as you head down.\n",
+  "sector_type": 0,
+  "exits": {
+   "up": {
+    "to": 28596
+   },
+   "down": {
+    "to": 28598
+   }
+  }
+ },
+ {
+  "vnum": 28598,
+  "name": "Bottom of the sprial stairway",
+  "description": "You have reached the bottom of the spiral stairway. In front of you is\nanother iron bound doorway. The cries of anguish are much louder here. The\nstairway leads back up to the hall.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28599,
+    "keyword": "iron bound door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 28597
+   }
+  }
+ },
+ {
+  "vnum": 28599,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\nnorth. However you are not quite sure if you want to continue.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28600
+   },
+   "south": {
+    "to": 28598,
+    "keyword": "iron s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28600,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\nnorth. However you are not quite sure if you want to continue. Imediatly to\nyour left lies a wooden door with a piece of paper nailed to it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28602
+   },
+   "south": {
+    "to": 28599
+   },
+   "west": {
+    "to": 28601,
+    "keyword": "wooden door w",
+    "flags": ["isdoor", "closed"]
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "paper piece",
+    "description": "DO NOT DISTURB!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 28601,
+  "name": "The dungeon keeper's room",
+  "description": "This room is covered in dirt and dust. There is only one desk in the room\nwith a mean looking fellow sitting at it. There is a key hook with several\nkeys on it on the wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28600,
+    "keyword": "door e",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28602,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\nnorth. However you are not quite sure if you want to continue.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28603
+   },
+   "south": {
+    "to": 28600
+   }
+  }
+ },
+ {
+  "vnum": 28603,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\nnorth. However you are not quite sure if you want to continue. There are\ncells to the east and to the west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28606
+   },
+   "east": {
+    "to": 28605
+   },
+   "south": {
+    "to": 28602
+   },
+   "west": {
+    "to": 28604
+   }
+  }
+ },
+ {
+  "vnum": 28604,
+  "name": "A cell",
+  "description": "You are standing in a dark cell. A cot is the only piece of furnature in\nthis room.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28603
+   }
+  }
+ },
+ {
+  "vnum": 28605,
+  "name": "A cell",
+  "description": "You are standing in a dark cell. A cot is the only piece of furnature in\nthis room.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 28603
+   }
+  }
+ },
+ {
+  "vnum": 28606,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\nnorth. However you are not quite sure if you want to continue.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28607
+   },
+   "south": {
+    "to": 28603
+   }
+  }
+ },
+ {
+  "vnum": 28607,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\nnorth. However you are not quite sure if you want to continue. There are\ncells to the east and to the west.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28610
+   },
+   "east": {
+    "to": 28609
+   },
+   "south": {
+    "to": 28606
+   },
+   "west": {
+    "to": 28608
+   }
+  }
+ },
+ {
+  "vnum": 28608,
+  "name": "A cell",
+  "description": "You are standing in a dark cell. A cot is the only piece of furnature in\nthis room.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28607
+   }
+  }
+ },
+ {
+  "vnum": 28609,
+  "name": "A cell",
+  "description": "You are standing in a dark cell. A cot is the only piece of furnature in\nthis room.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 28607
+   }
+  }
+ },
+ {
+  "vnum": 28610,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\nnorth. However you are not quite sure if you want to continue.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28611
+   },
+   "south": {
+    "to": 28607
+   }
+  }
+ },
+ {
+  "vnum": 28611,
+  "name": "A turn in the hallway",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\neast. However you are not quite sure if you want to continue.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28612
+   },
+   "south": {
+    "to": 28610
+   }
+  }
+ },
+ {
+  "vnum": 28612,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\neast. However you are not quite sure if you want to continue. There is a\nstrange door to the north. There are marks on the floor here that look as\nsomething was dragged through the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28613,
+    "keyword": "strange door n",
+    "key": 28501,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "east": {
+    "to": 28614
+   },
+   "west": {
+    "to": 28611
+   }
+  }
+ },
+ {
+  "vnum": 28613,
+  "name": "A putrid room",
+  "description": "You are standing before a pile of corpses at least 15 feet tall. This\nmust be where they dump the dead of ramadahn. However you have no idea why\nthey would be down here. You see somthing glinting in the pile, but should\nyou reach in there?\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28612,
+    "keyword": "strange door s",
+    "key": 28501,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 28614,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\neast. However you are not quite sure if you want to continue. There are\nmarks on the floor here that look as something was dragged through the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28615
+   },
+   "west": {
+    "to": 28612
+   }
+  }
+ },
+ {
+  "vnum": 28615,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\neast. However you are not quite sure if you want to continue. There are\ncells to the north and south. There are marks on the floor here that look as\nsomething was dragged through the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28616
+   },
+   "east": {
+    "to": 28618
+   },
+   "south": {
+    "to": 28617
+   },
+   "west": {
+    "to": 28614
+   }
+  }
+ },
+ {
+  "vnum": 28616,
+  "name": "A cell",
+  "description": "You are standing in a dark cell. A cot is the only piece of furnature in\nthis room.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28615
+   }
+  }
+ },
+ {
+  "vnum": 28617,
+  "name": "A cell",
+  "description": "You are standing in a dark cell. A cot is the only piece of furnature in\nthis room.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28615
+   }
+  }
+ },
+ {
+  "vnum": 28618,
+  "name": "In the dungeon",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\neast. However you are not quite sure if you want to continue. There are\nmarks on the floor here that look as something was dragged through the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28619
+   },
+   "west": {
+    "to": 28615
+   }
+  }
+ },
+ {
+  "vnum": 28619,
+  "name": "A turn in the hall",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon continues to the\neast. However you are not quite sure if you want to continue. The hall turns\nsouth here. There are marks on the floor here that look as something was\ndragged through the room.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28620
+   },
+   "west": {
+    "to": 28618
+   }
+  }
+ },
+ {
+  "vnum": 28620,
+  "name": "End of the hall",
+  "description": "This is a dank pit of hell if you have ever seen one. The smell of human\nexcretion permiates the air. The hall through the dungeon ends here. The\nmarks on the floor seem to end here,however there seems to be something\noutlined in dust on the floor.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28619
+   },
+   "down": {
+    "to": 28621,
+    "keyword": "d trap door",
+    "key": 28501,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 28621,
+  "name": "Through the trap door",
+  "description": "You have just crawled through a small trap door. To the north here there\nis a pitch black door. The marks on the floor seem to continue through the\ndoor.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28622,
+    "keyword": "pitch black n door",
+    "key": 28501,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   },
+   "up": {
+    "to": 28620,
+    "keyword": "u door trap",
+    "key": 28501,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 28622,
+  "name": "A bloody room",
+  "description": "You have entered the room of a necromancer. You can tell by the organs\nand body parts strewn everywhere. There is a large medical table in the\ncenter of the room, and there are necromantic symbols everywhere. Whoevere\nhas been working in this room was working on something big!\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28621,
+    "keyword": "door s",
+    "key": 28501,
+    "flags": ["isdoor", "closed", "locked", "pickproof"]
+   }
+  }
+ },
+ {
+  "vnum": 28623,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28587
+   },
+   "west": {
+    "to": 28624
+   }
+  }
+ },
+ {
+  "vnum": 28624,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28623
+   },
+   "west": {
+    "to": 28625
+   }
+  }
+ },
+ {
+  "vnum": 28625,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28624
+   },
+   "west": {
+    "to": 28626
+   }
+  }
+ },
+ {
+  "vnum": 28626,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway. There are ornate double doors to the north. There is\na golden plaque on the wall next to the door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28627,
+    "keyword": "ornate double n door",
+    "flags": ["isdoor"]
+   },
+   "east": {
+    "to": 28625
+   },
+   "west": {
+    "to": 28628
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "plaque golden",
+    "description": "The War Room.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 28627,
+  "name": "The War Room",
+  "description": "You are standing in the castle's war room. This is where the King and his\nknights, contemplate what they will do in a situation of war. There is a\ngiant round table in the middle of the room, with the emblem of Ramadahn\ninlaid into it. There are great tapestrys hung from the walls, and a giant\nrug on the floor.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28626,
+    "keyword": "s door",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 28628,
+  "name": "The western wing",
+  "description": "You are standing in an extremely long hall. The hall seems to go on\nfarther than you can see. There a suits of armor lined against the walls,\neach baring the code of Ramadahn. A long wed carpets stretches down the\nlength of the hallway.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28626
+   },
+   "west": {
+    "to": 28629
+   }
+  }
+ },
+ {
+  "vnum": 28629,
+  "name": "The bottom of a staircase",
+  "description": "You are standing at the bottom of a large staircase. It is a quite plain\nstone structure, and seems to lead upward to one of the castles spires.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28628
+   },
+   "up": {
+    "to": 28654
+   }
+  }
+ },
+ {
+  "vnum": 28630,
+  "name": "A covered archway",
+  "description": "You are standing undearneath the archway that surrounds the courtyard. It\nis a high stone archway with beautiful chaneliers hanging down. You can see\nseveral wooden doors underneath the archway ahead of you.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28579
+   },
+   "west": {
+    "to": 28577
+   }
+  }
+ },
+ {
+  "vnum": 28631,
+  "name": "Entrance to the Royal wing",
+  "description": "You are standing in the entrance to the royal wing of the castle. This\nwing of the castle where the king of Ramadahn dwells. The hall stretches to\nthe north and there is a golden rug running down as far as you can see.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28632
+   },
+   "south": {
+    "to": 28576,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28632,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28633
+   },
+   "south": {
+    "to": 28631
+   }
+  }
+ },
+ {
+  "vnum": 28633,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28634
+   },
+   "south": {
+    "to": 28632
+   }
+  }
+ },
+ {
+  "vnum": 28634,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28635
+   },
+   "south": {
+    "to": 28633
+   }
+  }
+ },
+ {
+  "vnum": 28635,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble. There is a\nkitchen to the east.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28638
+   },
+   "east": {
+    "to": 28636
+   },
+   "south": {
+    "to": 28634
+   }
+  }
+ },
+ {
+  "vnum": 28636,
+  "name": "The Kitchen",
+  "description": "You have just entered a very large kitchen. There are cooks and servants\nrunning around everywhere making sure the kings food is satifactory. You are\nstanding in the servants area where they prepare the food on plates. Farther\nback is where the cooks are working.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28637
+   },
+   "west": {
+    "to": 28635
+   }
+  }
+ },
+ {
+  "vnum": 28637,
+  "name": "The Kitchen",
+  "description": "You have just entered a very large kitchen. There are cooks and servants\nrunning around everywhere making sure the kings food is satifactory. In this\nsection you see the cooks running back and forth sturring the soups, and\nmaking sure the meat doesnt burn.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 28636
+   }
+  }
+ },
+ {
+  "vnum": 28638,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28639
+   },
+   "south": {
+    "to": 28635
+   }
+  }
+ },
+ {
+  "vnum": 28639,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28640
+   },
+   "south": {
+    "to": 28638
+   }
+  }
+ },
+ {
+  "vnum": 28640,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble. There is a\nsmall hallway to the west here.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28645
+   },
+   "south": {
+    "to": 28639
+   },
+   "west": {
+    "to": 28641
+   }
+  }
+ },
+ {
+  "vnum": 28641,
+  "name": "A small hallway",
+  "description": "This small hallway is where some of the kings servants gather. To the\nnorth there is a door with the symbol of a jester. To the west there is door\nwith a sign that says \"Concubine's\". Lastly to the south there is a door\nwith a wizards hat carved in it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28642,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28640
+   },
+   "south": {
+    "to": 28644,
+    "keyword": "s door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28643,
+    "keyword": "w door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28642,
+  "name": "The Jester's room",
+  "description": "This is the royal jester's quarters. Gags and things the jester uses to\nmake the kind laugh a laying all over the place. The only piece of furnature\nin the room are a chair and a large wooden chest.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28641,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28643,
+  "name": "The room of concubines",
+  "description": "As you step in this room your nose is assaulted by perfume. Pillows cover\nthe floor and there is an abundance of silk in this room. This is where the\nwomen wait for the king to beckon them. You have a hard time leaving this\nroom.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28641,
+    "keyword": "door e",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28644,
+  "name": "The Magician's quarters",
+  "description": "This room is scattered with wand's of every shape and size. This is where\nthe magician prepares illusions to ammuse the king. Its a shame none of\nthese wands really work. There is a single chair in the middle of the room\nwhere the magician usually sits.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28641,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28645,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28646
+   },
+   "south": {
+    "to": 28640
+   }
+  }
+ },
+ {
+  "vnum": 28646,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28647
+   },
+   "south": {
+    "to": 28645
+   }
+  }
+ },
+ {
+  "vnum": 28647,
+  "name": "The Royal wing",
+  "description": "This hall stretches off to the north. The cieling in this hall is\nrounded, and is covered with stensiled designs. You are standing on a golden\nrug that continues throughout the halls. There are royal guards patroling\nthese halls so you decide you had better not cause any trouble.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28648
+   },
+   "south": {
+    "to": 28646
+   }
+  }
+ },
+ {
+  "vnum": 28648,
+  "name": "Before the Throne room",
+  "description": "You are standing before two large golden doors. Beyond these doors are\nthe kings throne and bed chambers. It is considered a punishable act to\nenter the chambers without being invited. Your not so sure that you have\nbeen invited.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28649,
+    "keyword": "large golden door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 28647
+   }
+  }
+ },
+ {
+  "vnum": 28649,
+  "name": "The Throne room",
+  "description": "You are standing in a spectacular room. There whole room seems to be\nguilded with gold. And there are large windows on either side of the room.\nDirectly to the north lies the kings throne. It is inlaid with gems of every\nkind imaginable, and has a soft red cushion. Behind the throne there is a\nwell guarded door.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28650,
+    "keyword": "n door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 28648,
+    "keyword": "s door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28650,
+  "name": "Bottom of the staircase",
+  "description": "You are standing at the bottom of the northern spire's staircase. Up\nthese stairs is where the king's quarters lie. It may be a good idea to go\nback the way you came.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28649,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   },
+   "up": {
+    "to": 28651
+   }
+  }
+ },
+ {
+  "vnum": 28651,
+  "name": "A door before the King's quarters",
+  "description": "You are standing before the door to the king's quarters. It is a heavy\nwooden door guilded with gold. The staircase leads back down. Perhaps it\nwould be the best idea to go back down before you disturb the king.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28652,
+    "keyword": "heavy s door guilded",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 28650
+   }
+  }
+ },
+ {
+  "vnum": 28652,
+  "name": "The King's Quarters",
+  "description": "You are standing in the bedroom of the king himself. This is the most\nlavish room you have ever seen. Precious jewels and metals are common place,\nand his bed is a masterpiece of carved wood. The kings dresser is on the\nwest wall. Out the window on the south wall you can get a view of the whole\nkingdown, it is breathtaking.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28651,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28653,
+  "name": "Entrance to the Eastern wing",
+  "description": "This is the entrance to the eastern wing, or more commonly called the\nnoble wing. This is the area provided for the visiting nobles from other\nkingdoms. There is a red carpet running the lenght of the hall, and there\nare fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28658
+   },
+   "west": {
+    "to": 28579,
+    "keyword": "door w",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28654,
+  "name": "On the staircase",
+  "description": "As you climb the stairs to the top of the spire you start to feel tingley\nall over. You can also hear a soft humming.\n",
+  "sector_type": 0,
+  "exits": {
+   "up": {
+    "to": 28655
+   },
+   "down": {
+    "to": 28629
+   }
+  }
+ },
+ {
+  "vnum": 28655,
+  "name": "Top of the Western spire",
+  "description": "At the top of this staircase there is a strong door made of a pearly\nmaterial. The door itself seems to hum softly.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 28656,
+    "keyword": "door pearl w",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 28654
+   }
+  }
+ },
+ {
+  "vnum": 28656,
+  "name": "Room of the great sorcerer",
+  "description": "You have entered the room of the great socerer of Ramadahn. It is said\nthat this man is the reason for the many victories in battle. The room seems\nto overflow with enchantments. There is a rocking chair neer the one window\nin the spire. Also there is a bookcase against the northern wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28657,
+    "keyword": "bookcase n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28655,
+    "keyword": "door e",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 28657,
+  "name": "The hidden room",
+  "description": "As you enter this room you no longer wonder why not many people have seen\nthe sorcerer. This room has served as his hidden sanctuary from those who\nwould disturb his meditation.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28656,
+    "keyword": "bookcase s",
+    "flags": ["isdoor"]
+   }
+  }
+ },
+ {
+  "vnum": 28658,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28659
+   },
+   "west": {
+    "to": 28653
+   }
+  }
+ },
+ {
+  "vnum": 28659,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls. There are\ndoors to the north and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28660,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28662
+   },
+   "south": {
+    "to": 28661,
+    "keyword": "s door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28658
+   }
+  }
+ },
+ {
+  "vnum": 28660,
+  "name": "A noble's room",
+  "description": "You are standing in a very nice room. It is not very large, but is clean\nand has all nessisary acomidations. This is where the nobles from visiting\nlands make thier stay.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28659,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28661,
+  "name": "A noble's room",
+  "description": "You are standing in a very nice room. It is not very large, but is clean\nand has all nessisary acomidations. This is where the nobles from visiting\nlands make thier stay.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28659,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28662,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls. There are\ndoors to the north and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28663,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28665
+   },
+   "south": {
+    "to": 28664,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28659
+   }
+  }
+ },
+ {
+  "vnum": 28663,
+  "name": "A noble's room",
+  "description": "You are standing in a very nice room. It is not very large, but is clean\nand has all nessisary acomidations. This is where the nobles from visiting\nlands make thier stay.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28662,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28664,
+  "name": "A noble's room",
+  "description": "You are standing in a very nice room. It is not very large, but is clean\nand has all nessisary acomidations. This is where the nobles from visiting\nlands make thier stay.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28662,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28665,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28666
+   },
+   "west": {
+    "to": 28662
+   }
+  }
+ },
+ {
+  "vnum": 28666,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28667
+   },
+   "west": {
+    "to": 28665
+   }
+  }
+ },
+ {
+  "vnum": 28667,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls. There is a\ndoor to the north that is a bit larger than the others.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28668,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28669
+   },
+   "west": {
+    "to": 28666
+   }
+  }
+ },
+ {
+  "vnum": 28668,
+  "name": "A noble's room",
+  "description": "This room is much nicer than the other rooms. There is a large bed and\ndresser in the corner, and the floor is covered in a large fur rug.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28667,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28669,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28670
+   },
+   "west": {
+    "to": 28667
+   }
+  }
+ },
+ {
+  "vnum": 28670,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28671
+   },
+   "west": {
+    "to": 28669
+   }
+  }
+ },
+ {
+  "vnum": 28671,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls. There are\ndoors to the north and south.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28672,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28674
+   },
+   "south": {
+    "to": 28673,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 28670
+   }
+  }
+ },
+ {
+  "vnum": 28672,
+  "name": "A noble's room",
+  "description": "You are standing in a very nice room. It is not very large, but is clean\nand has all nessisary acomidations. This is where the nobles from visiting\nlands make thier stay.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28671,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28673,
+  "name": "A noble's room",
+  "description": "You are standing in a very nice room. It is not very large, but is clean\nand has all nessisary acomidations. This is where the nobles from visiting\nlands make thier stay.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28671,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28674,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28675
+   },
+   "west": {
+    "to": 28671
+   }
+  }
+ },
+ {
+  "vnum": 28675,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls. There is a\nlarge hall to the north.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28676
+   },
+   "east": {
+    "to": 28680
+   },
+   "west": {
+    "to": 28674
+   }
+  }
+ },
+ {
+  "vnum": 28676,
+  "name": "The great hall of Ramadahn",
+  "description": "You are standing in a giant hall. It has a high cieling with wooden\nsupports. There are windows on the east and west sides that look into the\ncourtyard's. Long tables line the room, and the the King's throne is near\nthe north end.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28677
+   },
+   "east": {
+    "to": 28679
+   },
+   "south": {
+    "to": 28675
+   }
+  }
+ },
+ {
+  "vnum": 28677,
+  "name": "The great hall of Ramadahn",
+  "description": "You are standing in a giant hall. It has a high cieling with wooden\nsupports. There are windows on the east and west sides that look into the\ncourtyard's. Long tables line the room, and the the King's throne is near\nthe north end.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28678
+   },
+   "south": {
+    "to": 28676
+   }
+  }
+ },
+ {
+  "vnum": 28678,
+  "name": "The great hall of Ramadahn",
+  "description": "You are standing in a giant hall. It has a high cieling with wooden\nsupports. There are windows on the east and west sides that look into the\ncourtyard's. Long tables line the room, and the the King's throne is near\nthe north end.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28679
+   },
+   "west": {
+    "to": 28677
+   }
+  }
+ },
+ {
+  "vnum": 28679,
+  "name": "The great hall of Ramadahn",
+  "description": "You are standing in a giant hall. It has a high cieling with wooden\nsupports. There are windows on the east and west sides that look into the\ncourtyard's. Long tables line the room, and the the King's throne is near\nthe north end.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28678
+   },
+   "west": {
+    "to": 28676
+   }
+  }
+ },
+ {
+  "vnum": 28680,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28681
+   },
+   "west": {
+    "to": 28675
+   }
+  }
+ },
+ {
+  "vnum": 28681,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28682
+   },
+   "west": {
+    "to": 28680
+   }
+  }
+ },
+ {
+  "vnum": 28682,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28683
+   },
+   "west": {
+    "to": 28681
+   }
+  }
+ },
+ {
+  "vnum": 28683,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28684
+   },
+   "west": {
+    "to": 28682
+   }
+  }
+ },
+ {
+  "vnum": 28684,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28685
+   },
+   "west": {
+    "to": 28683
+   }
+  }
+ },
+ {
+  "vnum": 28685,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls. To the north\nis the Captain of the Royal Guard's room. To the south are the Royal Guard's\nbarracks.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28686,
+    "keyword": "door n",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 28692
+   },
+   "south": {
+    "to": 28687
+   },
+   "west": {
+    "to": 28684
+   }
+  }
+ },
+ {
+  "vnum": 28686,
+  "name": "The Captain's room",
+  "description": "You are standing in a very neat and well kept office. There is a\nbookshelf at the back wall. A desk in the middle of the room. There are also\nseveral suits of armor against the west wall.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28685,
+    "keyword": "door s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28687,
+  "name": "The Barracks",
+  "description": "This is where the Royal guard's sleep. The room smells of body oder, and\nsweat. The room is filled with bunk beds. There are chests neatly at the\nfoot of each bed, where the guards keep thier personal belongings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28685
+   },
+   "south": {
+    "to": 28688
+   }
+  }
+ },
+ {
+  "vnum": 28688,
+  "name": "The Barracks",
+  "description": "This is where the Royal guard's sleep. The room smells of body oder, and\nsweat. The room is filled with bunk beds. There are chests neatly at the\nfoot of each bed, where the guards keep thier personal belongings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28687
+   },
+   "south": {
+    "to": 28689
+   }
+  }
+ },
+ {
+  "vnum": 28689,
+  "name": "The Barracks",
+  "description": "This is where the Royal guard's sleep. The room smells of body oder, and\nsweat. The room is filled with bunk beds. There are chests neatly at the\nfoot of each bed, where the guards keep thier personal belongings.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28688
+   },
+   "south": {
+    "to": 28690
+   }
+  }
+ },
+ {
+  "vnum": 28690,
+  "name": "The Barracks",
+  "description": "This is where the Royal guard's sleep. The room smells of body oder, and\nsweat. The room is filled with bunk beds. There are chests neatly at the\nfoot of each bed, where the guards keep thier personal belongings. There is\na book case against the south wall here, with scrap marks near it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28689
+   },
+   "south": {
+    "to": 28691,
+    "keyword": "bookcase s",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28691,
+  "name": "The secret room",
+  "description": "Well, before you is a small room with rounded gambling tables. I guess\neven the guards need to have thier fun. The walls are covered in paintings\nof naked women dancing about. There are several guards that seem very\nworried you have found them out.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28690,
+    "keyword": "n bookcase",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 28692,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28693
+   },
+   "west": {
+    "to": 28685
+   }
+  }
+ },
+ {
+  "vnum": 28693,
+  "name": "The eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28694
+   },
+   "west": {
+    "to": 28692
+   }
+  }
+ },
+ {
+  "vnum": 28694,
+  "name": "End of the eastern wing",
+  "description": "You are standing in the eastern wing. This is the area provided for the\nvisiting nobles from other kingdoms. There is a red carpet running the\nlenght of the hall, and there are fine paintings on the walls. To the north\nis a steel door that has several jewels inlaid in it.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28695
+   },
+   "west": {
+    "to": 28693
+   }
+  }
+ },
+ {
+  "vnum": 28695,
+  "name": "A narrow hallway",
+  "description": "You are not quite sure what this hallway is for at first. Judging the\npink tapestrys on the wall, and the pink carpet going down the hall. You\nrealize this is the way to the Princess of Ramadahn's chamber.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28696
+   },
+   "south": {
+    "to": 28694
+   }
+  }
+ },
+ {
+  "vnum": 28696,
+  "name": "A narrow hallway",
+  "description": "You are not quite sure what this hallway is for at first. Judging the\npink tapestrys on the wall, and the pink carpet going down the hall. You\nrealize this is the way to the Princess of Ramadahn's chamber.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28697
+   },
+   "south": {
+    "to": 28695
+   }
+  }
+ },
+ {
+  "vnum": 28697,
+  "name": "A narrow hallway",
+  "description": "You are not quite sure what this hallway is for at first. Judging the\npink tapestrys on the wall, and the pink carpet going down the hall. You\nrealize this is the way to the Princess of Ramadahn's chamber.\n",
+  "sector_type": 0,
+  "exits": {
+   "north": {
+    "to": 28698
+   },
+   "south": {
+    "to": 28696
+   }
+  }
+ },
+ {
+  "vnum": 28698,
+  "name": "Bottom of the staircase",
+  "description": "You are standing at the end of the narrow hallway. A spiral staircase\nstands in front of you, that lead up into the easternmost spire. As you\nstart up the stairs sweet perfume wafts into your nostrils.\n",
+  "sector_type": 0,
+  "exits": {
+   "south": {
+    "to": 28697
+   },
+   "up": {
+    "to": 28702
+   }
+  }
+ },
+ {
+  "vnum": 28700,
+  "name": "The Princess's chamber",
+  "description": "This room is extremely feminine. Pink is the dominant color in this\nchamber. There is a large bed with pillows stacked upon it. There is also a\nlarge dresser with a mirror. There is an inumberable amount of perfumes and\nother feminine things stacked upon the dresser.\n",
+  "sector_type": 0,
+  "exits": {
+   "east": {
+    "to": 28702,
+    "keyword": "door e",
+    "key": 28504,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 28701,
+  "name": "Before a mighty kingdom",
+  "description": "You are standing before a massive structure. There is a gigantic stone\nwall in front of you. You can see a large castle rising above the walls,\nwith giant spires scraping the sky. Directly in front of you lies a\ndrawbridge to the castle gates.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 28500
+   },
+   "south": {
+    "to": 28703
+   }
+  }
+ },
+ {
+  "vnum": 28702,
+  "name": "Door before the Princess's room",
+  "description": "You are standing at the top of the staircase. Directly in front of you is\na beautiful wooden door with the emblem of Ramadahn carved into it. You can\nhear somone humming to herself on the other side of the door.\n",
+  "sector_type": 0,
+  "exits": {
+   "west": {
+    "to": 28700,
+    "keyword": "w wooden door",
+    "key": 28504,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "down": {
+    "to": 28698
+   }
+  }
+ },
+ {
+  "vnum": 28703,
+  "name": "Trail before a mighty kingdom",
+  "description": "You are standing on a trail northeast of Tar Valon. A loud, mighty kingdom\ncan be seen in the north.\n",
+  "sector_type": 3,
+  "exits": {
+   "north": {
+    "to": 28701
+   },
+   "west": {
+    "to": 1914,
+    "key": 0
+   }
+  }
+ }
+]

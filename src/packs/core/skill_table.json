@@ -1,952 +1,952 @@
 {
-    "mace": [
-        "mace",
-        {
+    "mace": {
+        "name": "mace",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 2,
             "thief": 3,
             "mage": 5,
             "warrior": 3
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Mace!",
-        ""
-    ],
-    "axe": [
-        "axe",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Mace!",
+        "msg_obj": ""
+    },
+    "axe": {
+        "name": "axe",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 6,
             "thief": 5,
             "mage": 6,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Axe!",
-        ""
-    ],
-    "trip": [
-        "trip",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Axe!",
+        "msg_obj": ""
+    },
+    "trip": {
+        "name": "trip",
+        "skill_level": {
             "cleric": 53,
             "thief": 1,
             "mage": 53,
             "warrior": 15
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 4,
             "mage": 0,
             "warrior": 8
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        24,
-        "trip",
-        "!Trip!",
-        ""
-    ],
-    "backstab": [
-        "backstab",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 24,
+        "noun_damage": "trip",
+        "msg_off": "!Trip!",
+        "msg_obj": ""
+    },
+    "backstab": {
+        "name": "backstab",
+        "skill_level": {
             "cleric": 53,
             "thief": 1,
             "mage": 53,
             "warrior": 53
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 5,
             "mage": 0,
             "warrior": 0
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        24,
-        "backstab",
-        "!Backstab!",
-        ""
-    ],
-    "envenom": [
-        "envenom",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 24,
+        "noun_damage": "backstab",
+        "msg_off": "!Backstab!",
+        "msg_obj": ""
+    },
+    "envenom": {
+        "name": "envenom",
+        "skill_level": {
             "cleric": 53,
             "thief": 10,
             "mage": 53,
             "warrior": 53
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 4,
             "mage": 0,
             "warrior": 0
         },
-        null,
-        0,
-        5,
-        null,
-        0,
-        0,
-        36,
-        "",
-        "!Envenom!",
-        ""
-    ],
-    "steal": [
-        "steal",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 5,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 36,
+        "noun_damage": "",
+        "msg_off": "!Envenom!",
+        "msg_obj": ""
+    },
+    "steal": {
+        "name": "steal",
+        "skill_level": {
             "cleric": 53,
             "thief": 5,
             "mage": 53,
             "warrior": 53
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 4,
             "mage": 0,
             "warrior": 0
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        24,
-        "",
-        "!Steal!",
-        ""
-    ],
-    "fast healing": [
-        "fast healing",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 24,
+        "noun_damage": "",
+        "msg_off": "!Steal!",
+        "msg_obj": ""
+    },
+    "fast healing": {
+        "name": "fast healing",
+        "skill_level": {
             "cleric": 9,
             "thief": 16,
             "mage": 15,
             "warrior": 6
         },
-        {
+        "rating": {
             "cleric": 5,
             "thief": 6,
             "mage": 8,
             "warrior": 4
         },
-        null,
-        0,
-        4,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Fast Healing!",
-        ""
-    ],
-    "wands": [
-        "wands",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 4,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Fast Healing!",
+        "msg_obj": ""
+    },
+    "wands": {
+        "name": "wands",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 3,
             "thief": 5,
             "mage": 2,
             "warrior": 8
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        12,
-        "",
-        "!Wands!",
-        ""
-    ],
-    "dodge": [
-        "dodge",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 12,
+        "noun_damage": "",
+        "msg_off": "!Wands!",
+        "msg_obj": ""
+    },
+    "dodge": {
+        "name": "dodge",
+        "skill_level": {
             "cleric": 22,
             "thief": 1,
             "mage": 20,
             "warrior": 13
         },
-        {
+        "rating": {
             "cleric": 8,
             "thief": 4,
             "mage": 8,
             "warrior": 6
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Dodge!",
-        ""
-    ],
-    "peek": [
-        "peek",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Dodge!",
+        "msg_obj": ""
+    },
+    "peek": {
+        "name": "peek",
+        "skill_level": {
             "cleric": 21,
             "thief": 1,
             "mage": 8,
             "warrior": 14
         },
-        {
+        "rating": {
             "cleric": 7,
             "thief": 3,
             "mage": 5,
             "warrior": 6
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Peek!",
-        ""
-    ],
-    "polearm": [
-        "polearm",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Peek!",
+        "msg_obj": ""
+    },
+    "polearm": {
+        "name": "polearm",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 6,
             "thief": 6,
             "mage": 6,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Polearm!",
-        ""
-    ],
-    "recall": [
-        "recall",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Polearm!",
+        "msg_obj": ""
+    },
+    "recall": {
+        "name": "recall",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 2,
             "thief": 2,
             "mage": 2,
             "warrior": 2
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        12,
-        "",
-        "!Recall!",
-        ""
-    ],
-    "dagger": [
-        "dagger",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 12,
+        "noun_damage": "",
+        "msg_off": "!Recall!",
+        "msg_obj": ""
+    },
+    "dagger": {
+        "name": "dagger",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 3,
             "thief": 2,
             "mage": 2,
             "warrior": 2
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Dagger!",
-        ""
-    ],
-    "haggle": [
-        "haggle",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Dagger!",
+        "msg_obj": ""
+    },
+    "haggle": {
+        "name": "haggle",
+        "skill_level": {
             "cleric": 18,
             "thief": 1,
             "mage": 7,
             "warrior": 14
         },
-        {
+        "rating": {
             "cleric": 8,
             "thief": 3,
             "mage": 5,
             "warrior": 6
         },
-        null,
-        0,
-        5,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Haggle!",
-        ""
-    ],
-    "lore": [
-        "lore",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 5,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Haggle!",
+        "msg_obj": ""
+    },
+    "lore": {
+        "name": "lore",
+        "skill_level": {
             "cleric": 10,
             "thief": 6,
             "mage": 10,
             "warrior": 20
         },
-        {
+        "rating": {
             "cleric": 6,
             "thief": 4,
             "mage": 6,
             "warrior": 8
         },
-        null,
-        0,
-        5,
-        null,
-        0,
-        0,
-        36,
-        "",
-        "!Lore!",
-        ""
-    ],
-    "third attack": [
-        "third attack",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 5,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 36,
+        "noun_damage": "",
+        "msg_off": "!Lore!",
+        "msg_obj": ""
+    },
+    "third attack": {
+        "name": "third attack",
+        "skill_level": {
             "cleric": 53,
             "thief": 24,
             "mage": 53,
             "warrior": 12
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 10,
             "mage": 0,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Third Attack!",
-        ""
-    ],
-    "reserved": [
-        "reserved",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Third Attack!",
+        "msg_obj": ""
+    },
+    "reserved": {
+        "name": "reserved",
+        "skill_level": {
             "cleric": 99,
             "thief": 99,
             "mage": 99,
             "warrior": 99
         },
-        {
+        "rating": {
             "cleric": 99,
             "thief": 99,
             "mage": 99,
             "warrior": 99
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "",
-        ""
-    ],
-    "dirt kicking": [
-        "dirt kicking",
-        {
+        "spell_fun": "NULL",
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "",
+        "msg_obj": ""
+    },
+    "dirt kicking": {
+        "name": "dirt kicking",
+        "skill_level": {
             "cleric": 53,
             "thief": 3,
             "mage": 53,
             "warrior": 3
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 4,
             "mage": 0,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        24,
-        "kicked dirt",
-        "You rub the dirt out of your eyes.",
-        ""
-    ],
-    "kick": [
-        "kick",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 24,
+        "noun_damage": "kicked dirt",
+        "msg_off": "You rub the dirt out of your eyes.",
+        "msg_obj": ""
+    },
+    "kick": {
+        "name": "kick",
+        "skill_level": {
             "cleric": 12,
             "thief": 14,
             "mage": 53,
             "warrior": 8
         },
-        {
+        "rating": {
             "cleric": 4,
             "thief": 6,
             "mage": 0,
             "warrior": 3
         },
-        null,
-        1,
-        7,
-        null,
-        0,
-        0,
-        12,
-        "kick",
-        "!Kick!",
-        ""
-    ],
-    "hand to hand": [
-        "hand to hand",
-        {
+        "spell_fun": null,
+        "target": 1,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 12,
+        "noun_damage": "kick",
+        "msg_off": "!Kick!",
+        "msg_obj": ""
+    },
+    "hand to hand": {
+        "name": "hand to hand",
+        "skill_level": {
             "cleric": 10,
             "thief": 15,
             "mage": 25,
             "warrior": 6
         },
-        {
+        "rating": {
             "cleric": 5,
             "thief": 6,
             "mage": 8,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Hand to Hand!",
-        ""
-    ],
-    "rescue": [
-        "rescue",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Hand to Hand!",
+        "msg_obj": ""
+    },
+    "rescue": {
+        "name": "rescue",
+        "skill_level": {
             "cleric": 53,
             "thief": 53,
             "mage": 53,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 0,
             "mage": 0,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        12,
-        "",
-        "!Rescue!",
-        ""
-    ],
-    "second attack": [
-        "second attack",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 12,
+        "noun_damage": "",
+        "msg_off": "!Rescue!",
+        "msg_obj": ""
+    },
+    "second attack": {
+        "name": "second attack",
+        "skill_level": {
             "cleric": 24,
             "thief": 12,
             "mage": 30,
             "warrior": 5
         },
-        {
+        "rating": {
             "cleric": 8,
             "thief": 5,
             "mage": 10,
             "warrior": 3
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Second Attack!",
-        ""
-    ],
-    "parry": [
-        "parry",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Second Attack!",
+        "msg_obj": ""
+    },
+    "parry": {
+        "name": "parry",
+        "skill_level": {
             "cleric": 20,
             "thief": 13,
             "mage": 22,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 8,
             "thief": 6,
             "mage": 8,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Parry!",
-        ""
-    ],
-    "shield block": [
-        "shield block",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Parry!",
+        "msg_obj": ""
+    },
+    "shield block": {
+        "name": "shield block",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 4,
             "thief": 6,
             "mage": 6,
             "warrior": 2
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Shield!",
-        ""
-    ],
-    "spear": [
-        "spear",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Shield!",
+        "msg_obj": ""
+    },
+    "spear": {
+        "name": "spear",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 4,
             "thief": 4,
             "mage": 4,
             "warrior": 3
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Spear!",
-        ""
-    ],
-    "disarm": [
-        "disarm",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Spear!",
+        "msg_obj": ""
+    },
+    "disarm": {
+        "name": "disarm",
+        "skill_level": {
             "cleric": 53,
             "thief": 12,
             "mage": 53,
             "warrior": 11
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 6,
             "mage": 0,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        24,
-        "",
-        "!Disarm!",
-        ""
-    ],
-    "sword": [
-        "sword",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 24,
+        "noun_damage": "",
+        "msg_off": "!Disarm!",
+        "msg_obj": ""
+    },
+    "sword": {
+        "name": "sword",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 6,
             "thief": 3,
             "mage": 5,
             "warrior": 2
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!sword!",
-        ""
-    ],
-    "pick lock": [
-        "pick lock",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!sword!",
+        "msg_obj": ""
+    },
+    "pick lock": {
+        "name": "pick lock",
+        "skill_level": {
             "cleric": 25,
             "thief": 7,
             "mage": 25,
             "warrior": 25
         },
-        {
+        "rating": {
             "cleric": 8,
             "thief": 4,
             "mage": 8,
             "warrior": 8
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        12,
-        "",
-        "!Pick!",
-        ""
-    ],
-    "meditation": [
-        "meditation",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 12,
+        "noun_damage": "",
+        "msg_off": "!Pick!",
+        "msg_obj": ""
+    },
+    "meditation": {
+        "name": "meditation",
+        "skill_level": {
             "cleric": 6,
             "thief": 15,
             "mage": 6,
             "warrior": 15
         },
-        {
+        "rating": {
             "cleric": 5,
             "thief": 8,
             "mage": 5,
             "warrior": 8
         },
-        null,
-        0,
-        4,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "Meditation",
-        ""
-    ],
-    "whip": [
-        "whip",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 4,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "Meditation",
+        "msg_obj": ""
+    },
+    "whip": {
+        "name": "whip",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 5,
             "thief": 5,
             "mage": 6,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Whip!",
-        ""
-    ],
-    "flail": [
-        "flail",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Whip!",
+        "msg_obj": ""
+    },
+    "flail": {
+        "name": "flail",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 3,
             "thief": 6,
             "mage": 6,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Flail!",
-        ""
-    ],
-    "scrolls": [
-        "scrolls",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Flail!",
+        "msg_obj": ""
+    },
+    "scrolls": {
+        "name": "scrolls",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 3,
             "thief": 5,
             "mage": 2,
             "warrior": 8
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        24,
-        "",
-        "!Scrolls!",
-        ""
-    ],
-    "enhanced damage": [
-        "enhanced damage",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 24,
+        "noun_damage": "",
+        "msg_off": "!Scrolls!",
+        "msg_obj": ""
+    },
+    "enhanced damage": {
+        "name": "enhanced damage",
+        "skill_level": {
             "cleric": 30,
             "thief": 25,
             "mage": 45,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 9,
             "thief": 5,
             "mage": 10,
             "warrior": 3
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        0,
-        "",
-        "!Enhanced Damage!",
-        ""
-    ],
-    "berserk": [
-        "berserk",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 0,
+        "noun_damage": "",
+        "msg_off": "!Enhanced Damage!",
+        "msg_obj": ""
+    },
+    "berserk": {
+        "name": "berserk",
+        "skill_level": {
             "cleric": 53,
             "thief": 53,
             "mage": 53,
             "warrior": 18
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 0,
             "mage": 0,
             "warrior": 5
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        24,
-        "",
-        "You feel your pulse slow down.",
-        ""
-    ],
-    "staves": [
-        "staves",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 24,
+        "noun_damage": "",
+        "msg_off": "You feel your pulse slow down.",
+        "msg_obj": ""
+    },
+    "staves": {
+        "name": "staves",
+        "skill_level": {
             "cleric": 1,
             "thief": 1,
             "mage": 1,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 3,
             "thief": 5,
             "mage": 2,
             "warrior": 8
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        12,
-        "",
-        "!Staves!",
-        ""
-    ],
-    "sneak": [
-        "sneak",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 12,
+        "noun_damage": "",
+        "msg_off": "!Staves!",
+        "msg_obj": ""
+    },
+    "sneak": {
+        "name": "sneak",
+        "skill_level": {
             "cleric": 53,
             "thief": 4,
             "mage": 53,
             "warrior": 10
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 4,
             "mage": 0,
             "warrior": 6
         },
-        null,
-        0,
-        8,
-        null,
-        0,
-        0,
-        12,
-        "",
-        "You no longer feel stealthy.",
-        ""
-    ],
-    "bash": [
-        "bash",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 8,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 12,
+        "noun_damage": "",
+        "msg_off": "You no longer feel stealthy.",
+        "msg_obj": ""
+    },
+    "bash": {
+        "name": "bash",
+        "skill_level": {
             "cleric": 53,
             "thief": 53,
             "mage": 53,
             "warrior": 1
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 0,
             "mage": 0,
             "warrior": 4
         },
-        null,
-        0,
-        7,
-        null,
-        0,
-        0,
-        24,
-        "bash",
-        "!Bash!",
-        ""
-    ],
-    "hide": [
-        "hide",
-        {
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 7,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 24,
+        "noun_damage": "bash",
+        "msg_off": "!Bash!",
+        "msg_obj": ""
+    },
+    "hide": {
+        "name": "hide",
+        "skill_level": {
             "cleric": 53,
             "thief": 1,
             "mage": 53,
             "warrior": 12
         },
-        {
+        "rating": {
             "cleric": 0,
             "thief": 4,
             "mage": 0,
             "warrior": 6
         },
-        null,
-        0,
-        5,
-        null,
-        0,
-        0,
-        12,
-        "",
-        "!Hide!",
-        ""
-    ]
+        "spell_fun": null,
+        "target": 0,
+        "minimum_position": 5,
+        "pgsn": null,
+        "slot": 0,
+        "min_mana": 0,
+        "beats": 12,
+        "noun_damage": "",
+        "msg_off": "!Hide!",
+        "msg_obj": ""
+    }
 }

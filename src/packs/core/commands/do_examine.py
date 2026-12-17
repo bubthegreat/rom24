@@ -1,17 +1,19 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import api
 
-
-def do_examine(ctx):
+def do_examine(ctx: api.CommandCtx) -> None:
+    """Stock act_info.c do_examine: look at something, then add detail: a jukebox's song list, a coin
+    pile's count, or a container's contents.
+    """
     ch = ctx.ch
     argument = ctx.arg
-    argument, arg = game_utils.read_word(argument)
+    _rest, arg = game_utils.read_word(argument)
     if not arg:
         ch.send("Examine what?\n")
         return
@@ -46,7 +48,9 @@ def do_examine(ctx):
             or obj.item_type == merc.ITEM_CORPSE_NPC
             or obj.item_type == merc.ITEM_CORPSE_PC
         ):
-            ch.do_look("in %s" % arg)
+            # Stock act_info.c 1304: "in %s" with the whole argument, quotes
+            # and all, not just its first word.
+            ch.do_look("in %s" % argument)
 
 
 api.register("examine", do_examine, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

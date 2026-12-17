@@ -1,11 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_game, handler_magic, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.living import Living
 
 
 @api.spell(
@@ -21,12 +21,16 @@ from rom24 import state_checks
     msg_off="!Dispel Evil!",
     msg_obj="",
 )
-def spell_dispel_evil(ctx):
+def spell_dispel_evil(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_dispel_evil: holy damage to an evil target (save halves). Good targets are
+    protected and neutral ones unaffected. An evil player caster hits himself.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if not ch.is_npc() and ch.is_evil():
         victim = ch
 
@@ -35,15 +39,15 @@ def spell_dispel_evil(ctx):
         return
 
     if state_checks.IS_NEUTRAL(victim):
-        handler_game.act(
-            "$N does not seem to be affected.", ch, None, victim, merc.TO_CHAR
-        )
+        handler_game.act("$N does not seem to be affected.", ch, None, victim, merc.TO_CHAR)
         return
 
     if victim.hit > (ch.level * 4):
-        dam = game_utils.dice(level, 4)
+        dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(level, 4))
     else:
-        dam = max(victim.hit, game_utils.dice(level, 4))
+        # Stock magic.c 1973: UMAX(victim->hit, dice(level,4)) is a macro,
+        # so dice rolls again when its first roll is the larger.
+        dam = ctx.roll_damage(victim, level, lambda: game_utils.c_umax(victim.hit, lambda: game_utils.dice(level, 4)))
     if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
     fight.damage(ch, victim, dam, sn, merc.DAM_HOLY, True)

@@ -1,12 +1,11 @@
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
-from rom24 import instance
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_game, handler_magic, instance, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.handler_room import Room
 
 
 @api.spell(
@@ -22,12 +21,12 @@ from rom24 import instance
     msg_off="!Call Lightning!",
     msg_obj="",
 )
-def spell_call_lightning(ctx):
+def spell_call_lightning(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_call_lightning: outdoors in rainy weather only. Hits every enemy in the room
+    for level/2 d8 lightning damage (a save halves it). Awake outdoor characters in the area see the flashes."""
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
     if not state_checks.IS_OUTSIDE(ch):
         ch.send("You must be out of doors.\n")
         return
@@ -36,24 +35,29 @@ def spell_call_lightning(ctx):
         ch.send("You need bad weather.\n")
         return
 
-    dam = game_utils.dice(level // 2, 8)
+    dam = game_utils.dice(game_utils.c_div(level, 2), 8)
 
-    ch.send("Mota's lightning strikes your foes! \n")
-    handler_game.act(
-        "$n calls Mota's lightning to strike $s foes! ", ch, None, None, merc.TO_ROOM
-    )
+    ch.send("Mota's lightning strikes your foes!\n")
+    handler_game.act("$n calls Mota's lightning to strike $s foes!", ch, None, None, merc.TO_ROOM)
 
-    for vch in instance.characters.values():
-        if vch.in_room == None:
+    # Stock walks char_list (newest first) and saves vch_next before
+    # damage(), so a kill does not break the walk: walk a copy of the ids
+    # and skip anyone already extracted.
+    for vch_id in fight._char_list_ids():
+        vch = instance.characters.get(vch_id)
+        if vch is None:
+            continue
+        if vch.in_room is None:
             continue
         if vch.in_room == ch.in_room:
             if vch is not ch and (not vch.is_npc() if ch.is_npc() else vch.is_npc()):
+                struck = ctx.roll_damage(vch, level, lambda: dam)  # one roll for all; a pack may change each
                 fight.damage(
                     ch,
                     vch,
-                    dam // 2
+                    game_utils.c_div(struck, 2)
                     if handler_magic.saves_spell(level, vch, merc.DAM_LIGHTNING)
-                    else dam,
+                    else struck,
                     sn,
                     merc.DAM_LIGHTNING,
                     True,
@@ -61,7 +65,10 @@ def spell_call_lightning(ctx):
             continue
 
         if (
-            vch.in_room.area == ch.in_room.area
+            vch.in_room.area
+            == cast(
+                "Room", ch.in_room
+            ).area  # Room: IS_OUTSIDE(ch) above read ch.in_room, which raises AttributeError for None
             and state_checks.IS_OUTSIDE(vch)
             and vch.is_awake()
         ):

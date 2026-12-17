@@ -1,0 +1,148 @@
+[
+ {
+  "packs": {
+   "kbk": {
+    "cabal": 7,
+    "limit": 1,
+    "progs": {
+     "give": "give_prog_cabal_item"
+    }
+   }
+  },
+  "vnum": 8800,
+  "name": "bounty hunter contracts",
+  "short_descr": "the Bounty Contracts",
+  "description": "The Contracts of the Bounty Hunters lies here.",
+  "material": "paper",
+  "item_type": "treasure",
+  "extra_flags": ["no_purge", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 60,
+  "weight": 3,
+  "cost": 20000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "limit": 1,
+    "progs": {
+     "fight": "fight_prog_cure_critical"
+    }
+   }
+  },
+  "vnum": 8801,
+  "name": "pit",
+  "short_descr": "the donation pit",
+  "description": "A deep granite donation pit has been laid in the northwest corner of the room.",
+  "material": "stone",
+  "item_type": "container",
+  "extra_flags": ["no_locate", "burn_proof"],
+  "value": [10000, 0, 0, 1000, 100],
+  "level": 51,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 8802,
+  "name": "potion healing bubbling liquid warm",
+  "short_descr": "a potion filled with a warm bubbling liquid",
+  "description": "A potion filled with a warm bubbling liquid lies here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["magic", "rot_death", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [40, "heal", "", "", ""],
+  "level": 51,
+  "weight": 2,
+  "cost": 1000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 8803,
+  "name": "potion flight",
+  "short_descr": "a potion of flight",
+  "description": "A potion of flight has been left here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["magic", "rot_death", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [40, "fly", "", "", ""],
+  "level": 51,
+  "weight": 2,
+  "cost": 1000
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 8804,
+  "name": "bottle translucent liquid pass door",
+  "short_descr": "a bottle of translucent liquid",
+  "description": "A bottle of translucent liquid has been left here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["magic", "rot_death", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [40, "pass door", "", "", ""],
+  "level": 51,
+  "weight": 2,
+  "cost": 1000
+ },
+ {
+  "vnum": 8805,
+  "name": "altar steel",
+  "short_descr": "a steel altar",
+  "description": "A steel altar has been placed here to protect the Bounty Hunter Contracts.",
+  "material": "steel",
+  "item_type": "container",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [100, 15, 0, 30, 0],
+  "level": 60,
+  "weight": 10,
+  "cost": 0
+ },
+ {
+  "vnum": 8806,
+  "name": "tables chairs table chair meeting area",
+  "short_descr": "the Bounty Guild meeting area",
+  "description": "Meeting tables and chairs line the east and west sides of the dome.",
+  "material": "wood",
+  "item_type": "furniture",
+  "extra_flags": ["no_purge", "no_locate"],
+  "value": [15, 9000, 288, 4, 4],
+  "level": 60,
+  "weight": 6,
+  "cost": 0
+ },
+ {
+  "packs": {
+   "kbk": {
+    "restrict": ["bounty"]
+   }
+  },
+  "vnum": 8807,
+  "name": "elixir heavy stone skin",
+  "short_descr": "an elixir filled with a dense, stone-like liquid",
+  "description": "A heavy elixir has been left here.",
+  "material": "liquid",
+  "item_type": "potion",
+  "extra_flags": ["magic", "rot_death", "no_locate"],
+  "wear_flags": ["take"],
+  "value": [7, "stone skin", "", "", ""],
+  "level": 51,
+  "weight": 2,
+  "cost": 7500
+ }
+]

@@ -1,14 +1,16 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, merc
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
 
 # RT to replace the 3 stat commands
-def do_stat(ctx):
+def do_stat(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_stat: show the stats of a room, object or mob. Without a keyword it tries
+    object, mob, room."""
     ch = ctx.ch
     argument = ctx.arg
     string, arg = game_utils.read_word(argument)

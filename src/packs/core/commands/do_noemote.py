@@ -1,16 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, handler_game, merc
+from rom24.flags import CommFlag, WizFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
 
-
-def do_noemote(ctx):
+def do_noemote(ctx: api.CommandCtx) -> None:
+    """Stock act_wiz.c do_noemote: toggle a character's ban from emotes. It cannot hit an equal or higher trust."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -24,28 +23,28 @@ def do_noemote(ctx):
     if victim.trust >= ch.trust:
         ch.send("You failed.\n")
         return
-    if victim.comm.is_set(merc.COMM_NOEMOTE):
-        victim.comm = state_checks.REMOVE_BIT(victim.comm, merc.COMM_NOEMOTE)
+    if victim.comm & CommFlag.NOEMOTE:
+        victim.comm &= ~CommFlag.NOEMOTE
         victim.send("You can emote again.\n")
         ch.send("NOEMOTE removed.\n")
         handler_game.wiznet(
             "$N restores emotes to %s." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     else:
-        victim.comm = state_checks.SET_BIT(victim.comm, merc.COMM_NOEMOTE)
+        victim.comm |= CommFlag.NOEMOTE
         victim.send("You can't emote!\n")
         ch.send("NOEMOTE set.\n")
         handler_game.wiznet(
             "$N revokes %s's emotes." % victim.name,
             ch,
             None,
-            merc.WIZ_PENALTIES,
-            merc.WIZ_SECURE,
+            WizFlag.PENALTIES,
+            WizFlag.SECURE,
             0,
         )
     return

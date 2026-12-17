@@ -1,11 +1,12 @@
-from rom24 import api
-from rom24 import const
-from rom24 import fight
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import handler_magic
-from rom24 import merc
-from rom24 import state_checks
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from rom24 import api, const, fight, game_utils, handler_game, handler_magic, merc, state_checks
+
+if TYPE_CHECKING:
+    from rom24.const import SpellFun
+    from rom24.living import Living
 
 
 @api.spell(
@@ -21,45 +22,51 @@ from rom24 import state_checks
     msg_off="!Ray of Truth!",
     msg_obj="",
 )
-def spell_ray_of_truth(ctx):
+def spell_ray_of_truth(ctx: api.SpellCtx) -> None:
+    """Stock magic.c spell_ray_of_truth: holy damage of level d10 (save halves), scaled by how evil the
+    target is, then casts blindness. Good targets are unharmed. An evil caster hits himself.
+    """
     sn = ctx.sn
     level = ctx.level
     ch = ctx.ch
-    victim = ctx.target
-    target = ctx.target_type
+    victim = cast(
+        "Living", ctx.target
+    )  # Living: a TAR_CHAR_OFFENSIVE spell's target is a character (see SpellCtx.target)
     if ch.is_evil():
         victim = ch
-        ch.send("The energy explodes inside you! \n")
+        ch.send("The energy explodes inside you!\n")
     if victim != ch:
         handler_game.act(
-            "$n raises $s hand, and a blinding ray of light shoots forth! ",
+            "$n raises $s hand, and a blinding ray of light shoots forth!",
             ch,
             None,
             None,
             merc.TO_ROOM,
         )
-        ch.send("You raise your hand and a blinding ray of light shoots forth! \n")
+        ch.send("You raise your hand and a blinding ray of light shoots forth!\n")
 
     if state_checks.IS_GOOD(victim):
-        handler_game.act(
-            "$n seems unharmed by the light.", victim, None, victim, merc.TO_ROOM
-        )
+        handler_game.act("$n seems unharmed by the light.", victim, None, victim, merc.TO_ROOM)
         victim.send("The light seems powerless to affect you.\n")
         return
 
-    dam = game_utils.dice(level, 10)
+    dam = ctx.roll_damage(victim, level, lambda: game_utils.dice(level, 10))
     if handler_magic.saves_spell(level, victim, merc.DAM_HOLY):
-        dam = dam // 2
+        dam = game_utils.c_div(dam, 2)
 
     align = victim.alignment
     align -= 350
 
     if align < -1000:
-        align = -1000 + (align + 1000) // 3
+        # align + 1000 is negative here (align < -1000); c_div truncates
+        # toward zero like stock's `/` instead of floor `//`.
+        align = -1000 + game_utils.c_div(align + 1000, 3)
 
-    dam = (dam * align * align) // 1000000
+    dam = game_utils.c_div(dam * align * align, 1000000)
 
     fight.damage(ch, victim, dam, sn, merc.DAM_HOLY, True)
-    const.skill_table["blindness"].spell_fun(
-        "blindness", 3 * level // 4, ch, victim, merc.TARGET_CHAR
+    cast(
+        "SpellFun", const.skill_table["blindness"].spell_fun
+    )(  # SpellFun: blindness is a core spell, so its spell_fun is its shim (never None or SPELL_FUN_NULL)
+        "blindness", game_utils.c_div(3 * level, 4), ch, victim, merc.TARGET_CHAR
     )

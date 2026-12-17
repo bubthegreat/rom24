@@ -1,0 +1,681 @@
+[
+ {
+  "vnum": 4000,
+  "name": "ring yellow green",
+  "short_descr": "a yellow and green ring",
+  "description": "A ring, with yellow and green ornamentation. It looks very old.",
+  "material": "copper",
+  "item_type": "treasure",
+  "wear_flags": ["take", "finger"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0,
+  "affects": [
+   {
+    "location": 1,
+    "modifier": -2,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "ring",
+    "description": "It feels heavy.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4001,
+  "name": "",
+  "short_descr": "a corpse",
+  "description": "A halfway decayed corpse of a cartographer.",
+  "material": "flesh",
+  "item_type": "npc_corpse",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [0, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "",
+    "description": "Ew.  This must have been the mapper that was lost in Moria.  His rotted hand\nstill clutches a partially digested map...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4002,
+  "name": "coins",
+  "short_descr": "some coins",
+  "description": "A small pile of coins.",
+  "material": "silver",
+  "item_type": "money",
+  "wear_flags": ["take"],
+  "value": [200, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 9,
+  "cost": 0
+ },
+ {
+  "vnum": 4003,
+  "name": "dagger rusty",
+  "short_descr": "a rusty dagger",
+  "description": "A worn and rusty dagger is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 1, 5, 2, 0],
+  "level": 0,
+  "weight": 6,
+  "cost": 165,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -1,
+    "level": 0
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dagger",
+    "description": "It's old and rusted, but it still has a good edge.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4004,
+  "name": "bullwhip whip",
+  "short_descr": "a bullwhip",
+  "description": "A coiled length of leather is here...looks like a nasty whip!",
+  "material": "leather",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["whip", 1, 7, 4, 0],
+  "level": 3,
+  "weight": 7,
+  "cost": 240,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 3
+   }
+  ]
+ },
+ {
+  "vnum": 4005,
+  "name": "club tree huge",
+  "short_descr": "a huge club",
+  "description": "An uprooted tree leans against the wall.",
+  "material": "wood",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 9, 8, 32],
+  "level": 14,
+  "weight": 22,
+  "cost": 780,
+  "affects": [
+   {
+    "location": 18,
+    "modifier": -2,
+    "level": 14
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "club tree",
+    "description": "This is the biggest club you have ever seen!  The giant didn't even bother to\ntrim the roots off the end.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4006,
+  "name": "furs smelly",
+  "short_descr": "some smelly furs",
+  "description": "A heap of smelly furs sit here.",
+  "material": "none",
+  "item_type": "armor",
+  "wear_flags": ["take", "about"],
+  "value": [1, 1, 1, 1, 3],
+  "level": 8,
+  "weight": 24,
+  "cost": 510,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 8
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "furs",
+    "description": "They're heavy and smelly and would probably slow you down...but they do look\nlike good armor.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4050,
+  "name": "potion purple",
+  "short_descr": "a purple potion",
+  "description": "A purple potion is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "wear_flags": ["take", "hold"],
+  "value": [13, "cure blindness", "", "", ""],
+  "level": 11,
+  "weight": 7,
+  "cost": 720,
+  "extra_descr": [
+   {
+    "keyword": "potion purple",
+    "description": "It looks rather strange!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4051,
+  "name": "helmet metal",
+  "short_descr": "a metal helmet",
+  "description": "A metal helmet is here.",
+  "material": "iron",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "head"],
+  "value": [0, 0, 0, 0, 1],
+  "level": 5,
+  "weight": 26,
+  "cost": 650,
+  "affects": [
+   {
+    "location": 20,
+    "modifier": -1,
+    "level": 5
+   }
+  ]
+ },
+ {
+  "vnum": 4052,
+  "name": "mushroom",
+  "short_descr": "a mushroom",
+  "description": "A small mushroom is here.",
+  "material": "food",
+  "item_type": "food",
+  "wear_flags": ["take"],
+  "value": [2, 2, 0, 1, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "mushroom",
+    "description": "Let's put it this way - I wouldn't eat it !\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4053,
+  "name": "dirk",
+  "short_descr": "a thieves dirk",
+  "description": "A beautifully crafted dirk is lying here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 5, 2, 0],
+  "level": 8,
+  "weight": 6,
+  "cost": 590,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 8
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 8
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dirk",
+    "description": "It's a medium sized, beautifully crafted dirk made from grey alloy.\nIts blade is double-edged and very thin ... this looks like a good\nthieves weapon.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4054,
+  "name": "axe war",
+  "short_descr": "a war axe",
+  "description": "A razor-sharp war axe rests on the ground.",
+  "material": "steel",
+  "item_type": "weapon",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "wield"],
+  "value": ["axe", 3, 4, 25, 0],
+  "level": 12,
+  "weight": 24,
+  "cost": 930,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 12
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "axe",
+    "description": "It has an edge sharp enough to cut a passing thought. A good find, this.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4055,
+  "name": "sword broad",
+  "short_descr": "a broad sword",
+  "description": "A well-polished broadsword sits here.",
+  "material": "steel",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 1, 10, 25, 0],
+  "level": 6,
+  "weight": 17,
+  "cost": 550,
+  "extra_descr": [
+   {
+    "keyword": "sword",
+    "description": "It's much heavier than a long sword, but not as well balanced.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4056,
+  "name": "flail two two-headed",
+  "short_descr": "a two-headed flail",
+  "description": "A flail with two heavy, spiked heads is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["flail", 1, 7, 27, 0],
+  "level": 3,
+  "weight": 19,
+  "cost": 290,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": 1,
+    "level": 3
+   },
+   {
+    "location": 19,
+    "modifier": 2,
+    "level": 3
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "flail",
+    "description": "It's a stout wooden rod with two spiked balls attached, each weighing over 2\npounds.  It's a little worn for wear, but looks most painful.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4057,
+  "name": "mace heavy",
+  "short_descr": "a heavy iron mace",
+  "description": "A large iron mace with a wicked head rests on the ground.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 4, 7, 0],
+  "level": 6,
+  "weight": 23,
+  "cost": 390,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 6
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "mace",
+    "description": "A metal shaft mounted with an iron head, shaped into armor-shattering form.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4058,
+  "name": "falchion sword",
+  "short_descr": "a falchion",
+  "description": "A curved sword with a heavy tip sits here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 2, 4, 25, 0],
+  "level": 5,
+  "weight": 16,
+  "cost": 490,
+  "extra_descr": [
+   {
+    "keyword": "falchion",
+    "description": "It's curved like a scimitar, only with no recurved blade and a tip designed\nfor piercing as well as slashing.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4059,
+  "name": "voulge polearm",
+  "short_descr": "a voulge",
+  "description": "A long polearm with a curved blade is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["polearm", 2, 6, 3, 32],
+  "level": 10,
+  "weight": 39,
+  "cost": 520,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -1,
+    "level": 10
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "voulge",
+    "description": "It looks a lot like a staff with a pruning knife tied to the end, but it's\nquite effective.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4100,
+  "name": "blade black demon",
+  "short_descr": "the black demon blade",
+  "description": "An evil black demon blade is here.",
+  "material": "adamantite",
+  "item_type": "weapon",
+  "extra_flags": ["magic", "anti_good", "anti_neutral"],
+  "wear_flags": ["take", "wield"],
+  "value": ["sword", 3, 4, 21, 36],
+  "level": 11,
+  "weight": 27,
+  "cost": 940,
+  "extra_descr": [
+   {
+    "keyword": "blade",
+    "description": "You'll become as evil as the weapon, if you use it!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4101,
+  "name": "gloves",
+  "short_descr": "swordsman's gloves",
+  "description": "Some gloves are here.  They look like the right equipment for fighting.",
+  "material": "leather",
+  "item_type": "armor",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hands"],
+  "value": [0, 1, 0, 0, 1],
+  "level": 7,
+  "weight": 10,
+  "cost": 730,
+  "affects": [
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 7
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   }
+  ]
+ },
+ {
+  "vnum": 4102,
+  "name": "scroll ysafg",
+  "short_descr": "a scroll which reads \"ysafg\"",
+  "description": "A scroll which reads \"ysafg\", it looks very fragile and quite old.",
+  "material": "none",
+  "item_type": "scroll",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [10, "identify", "", "", ""],
+  "level": 7,
+  "weight": 9,
+  "cost": 840,
+  "extra_descr": [
+   {
+    "keyword": "scroll",
+    "description": "It looks informative.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4103,
+  "name": "slime mold",
+  "short_descr": "a green slime mold",
+  "description": "A green slime mold is here. It smells REAL bad.",
+  "material": "food",
+  "item_type": "food",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [24, 24, 0, 0, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "slime mold",
+    "description": "It wasn't meant to be food, - Certainly not for humans.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4104,
+  "name": "slime mold",
+  "short_descr": "a green slime mold",
+  "description": "A green slime mold is here. It smells REAL bad.",
+  "material": "food",
+  "item_type": "food",
+  "extra_flags": ["rot_death"],
+  "wear_flags": ["take"],
+  "value": [24, 24, 0, 1, 0],
+  "level": 0,
+  "weight": 4,
+  "cost": 0,
+  "extra_descr": [
+   {
+    "keyword": "slime mold",
+    "description": "It wasn't meant to be food, - Certainly not for humans.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4105,
+  "name": "staff iron iron-shod",
+  "short_descr": "an iron-shod staff",
+  "description": "A long staff capped with iron leans against a wall.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["staff", 2, 5, 7, 32],
+  "level": 10,
+  "weight": 32,
+  "cost": 630,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -2,
+    "level": 10
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "staff",
+    "description": "It's a superb weapon for warrior or mage.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4150,
+  "name": "black potion",
+  "short_descr": "a black potion",
+  "description": "A thick black potion is here.",
+  "material": "glass",
+  "item_type": "potion",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [9, "cure critical", "", "", ""],
+  "level": 5,
+  "weight": 7,
+  "cost": 320,
+  "extra_descr": [
+   {
+    "keyword": "potion black",
+    "description": "It looks healthy.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4151,
+  "name": "staff oak",
+  "short_descr": "a heavy oak staff",
+  "description": "A ancient heavy oak staff is here.",
+  "material": "wood",
+  "item_type": "staff",
+  "extra_flags": ["magic"],
+  "wear_flags": ["take", "hold"],
+  "value": [15, 4, 2, "harm", 0],
+  "level": 13,
+  "weight": 6,
+  "cost": 5400,
+  "affects": [
+   {
+    "location": 12,
+    "modifier": -20,
+    "level": 13
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "runes",
+    "description": "The runes says : Funthark.\n"
+   },
+   {
+    "keyword": "staff oak",
+    "description": "You see it has some sort of runes on it.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4152,
+  "name": "dagger light silver",
+  "short_descr": "a light silver dagger",
+  "description": "A light silver dagger is here.",
+  "material": "silver",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["dagger", 2, 4, 2, 0],
+  "level": 7,
+  "weight": 6,
+  "cost": 660,
+  "affects": [
+   {
+    "location": 17,
+    "modifier": -1,
+    "level": 7
+   },
+   {
+    "location": 18,
+    "modifier": 1,
+    "level": 7
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "dagger light silver",
+    "description": "It looks like an excellent weapon for thieves.\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4153,
+  "name": "star morning morningstar",
+  "short_descr": "a morning star",
+  "description": "A heavy, spiked morning star is here.",
+  "material": "iron",
+  "item_type": "weapon",
+  "wear_flags": ["take", "wield"],
+  "value": ["mace", 2, 6, 27, 0],
+  "level": 9,
+  "weight": 23,
+  "cost": 270,
+  "affects": [
+   {
+    "location": 2,
+    "modifier": -1,
+    "level": 9
+   },
+   {
+    "location": 19,
+    "modifier": 1,
+    "level": 9
+   }
+  ],
+  "extra_descr": [
+   {
+    "keyword": "star morning",
+    "description": "It's a huge length of wood studded with iron spikes and bands. You wouldn't\nwant to meet this in a dark alley...\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4154,
+  "name": "map moria second",
+  "short_descr": "a map of the second level of Moria",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 100,
+  "extra_descr": [
+   {
+    "keyword": "map moria second",
+    "description": ".\n    * * * MORIA - Map 2 * * *\n     = = =============== = =\n\nMaze--Maze\n |     |    (Map 1)\n |    Maze--Tunnel*\n |\nMaze--Maze--Maze--Maze\n              |\n     Large--Large\n     Cave   Cave\n      |       |\n     Large--Large--Tunnel--End of\n     Cave    Cave    |     Tunnel\n                   *Hole\n                  (Map 3)\n"
+   }
+  ]
+ },
+ {
+  "vnum": 4155,
+  "name": "map moria third",
+  "short_descr": "a map of the third level of Moria",
+  "description": "A rolled up map is here.",
+  "material": "paper",
+  "item_type": "map",
+  "wear_flags": ["take"],
+  "value": [1, 0, 0, 0, 0],
+  "level": 0,
+  "weight": 3,
+  "cost": 200,
+  "extra_descr": [
+   {
+    "keyword": "map moria third",
+    "description": ".\n                                                   (Map 1*)\n                             Long                     |\n        Tunnel----Tunnel----Tunnel--Tunnel--Tunnel--Tunnel\n          |                   |\n          |                  Gold--Gold\n          |                  Cave  Cave\n          |                   |      |\n          |                  Gold--Gold---Passage\n          |                  Cave  Cave      |\n          |                   |           Passage--Tunnel--Tunnel--Tunnel\n          |          Dark*---Gold            |\n          |         Passage  Cave            |     Secret\n          |                               Passage  Chamber\n          |                      Hole        |       |\n          |                        |      Passage  Secret\n        Large   Large   Large    Small       |     Chamber--Cave--Cave\n        Tunnel--Tunnel--Tunnel--Passage      |                |      |\n          |                        |      Passage-----------Cave--Cave\n          |                       Long\n          |                      Tunnel\n         Wet    Small  Small       |\n        Tunnel--Maze---Maze   Inscription\n          |       |      |         |\n         Wet    Small--Small-----Small\n        Tunnel  Maze   Maze      Maze\n          |       |                |\n          |      Wet    Wet      End of\n        Water    Maze---Maze-----Tunnel\n          |       |      |\n        Water---Water  End of\n                       Maze*\n                      (Map 2)\n"
+   }
+  ]
+ }
+]

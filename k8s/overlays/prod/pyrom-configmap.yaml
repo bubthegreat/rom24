@@ -5,4 +5,5 @@ metadata:
 data:
   # Use WARNING logging in production for performance
   PYROM_LOG_LEVEL: "WARNING"
+  PYROM_ENV: "prod"
 

@@ -1,0 +1,675 @@
+"""KBK's get, take, drop, give, sacrifice, junk, value and steal (KBK act_obj.c).
+
+Each takes the place of stock's command of the same name (put is stock's, with
+KBK's refusal in hooks/commands.py). Each keeps the
+refusals (hooks.refused) that stock's makes, at the same place: ghosts.py and
+limits.py answer them.
+
+Coins: KBK has only gold, and its money object holds the gold in value[0].
+The engine's money holds silver in value[0] and gold in value[1]
+(object_creator.create_money). These commands keep the engine's money, so no
+coin is lost; what KBK says of coins (only gold) they say as KBK does.
+
+Left out, as never reached in KBK:
+- KBK's spirits (pcdata->death_status == HAS_DIED): KBK sets it nowhere.
+- An object's drop prog and a mob's bribe prog: no area of KBK has one.
+  Drop and give fire the object's "drop" and "give" progs, and the mob's
+  give prog.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import TYPE_CHECKING, cast
+
+from rom24 import (
+    api,
+    const,
+    fight,
+    game_utils,
+    handler_game,
+    hooks,
+    instance,
+    merc,
+    object_creator,
+    prog_triggers,
+    shop_utils,
+    state_checks,
+)
+from rom24.flags import AffectFlag, ContainerFlag, ExtraFlag, PlrFlag, WearFlag, WizFlag
+
+if TYPE_CHECKING:
+    from rom24.handler_item import Items
+    from rom24.handler_room import Room
+    from rom24.living import Living
+
+logger = logging.getLogger(__name__)
+
+# KBK's flags (flags/flags.py names them; the same name and bit again change nothing).
+MALEDICTED = api.flag(api.ExtraFlag, "maledicted", 1 << 31)
+LEADER = api.flag(api.WeaponFlag, "leader", 1 << 12)
+INNER_GUARDIAN = api.flag(api.ActFlag, "inner_guardian", 1 << 3)
+
+
+# --- KBK's helpers ---------------------------------------------------------------------
+
+
+def _is_all_form(word: str) -> bool:
+    """`all` or `all.<x>`: KBK's `!str_cmp(arg, "all") || !str_prefix("all.", arg)`."""
+    return word == "all" or word.startswith("all.")
+
+
+def _sneaking(ch: Living) -> bool:
+    return bool(ch.is_affected(AffectFlag.SNEAK))
+
+
+def _held(item: Items) -> object:
+    return item.packs["kbk"]
+
+
+def _is_leader_weapon(item: Items) -> bool:
+    return item.item_type == merc.ITEM_WEAPON and bool(cast("int", item.value[4]) & LEADER)
+
+
+def _can_loot(ch: Living, item: Items) -> bool:
+    """KBK act_obj.c 64-95 can_loot: a try at a player's corpse is logged
+    and adds 5 to one's pause (the adrenaline). Anyone may loot it but a
+    charmed mob, and a newbie who does not own it."""
+    state = api.pack_module("kbk/lib/state.py")
+    if item.item_type == merc.ITEM_CORPSE_PC and (not ch.is_npc() or ch.is_affected(AffectFlag.CHARM)):
+        master = instance.characters.get(ch.master) if ch.master else None
+        who = (master.name if master is not None else "Unknown mob") if ch.is_npc() else ch.name
+        logger.info("%s looting %s.", who, item.short_descr)
+        state.char(ch).pause += 5
+    if item.item_type != merc.ITEM_CORPSE_PC:
+        return True
+    if ch.is_npc() and ch.is_affected(AffectFlag.CHARM):
+        return False
+    if not item.owner:
+        return True
+    if state.original_name(ch).lower() == item.owner.lower():
+        return True
+    if not ch.is_npc() and state.char(ch).newbie:
+        ch.send("You can't loot other players as a newbie.\n")
+        return False
+    return True
+
+
+def _is_owner(ch: Living, corpse: Items) -> bool:
+    """KBK act_obj.c 4203 is_owner. KBK's cloak form keeps the original name;
+    a name does not change here, so both are ch.name."""
+    return ch.name.lower() == (corpse.owner or "").lower()
+
+
+# --- get and take ------------------------------------------------------------------------
+
+
+def get_obj(ch: Living, item: Items, container: Items | None) -> None:
+    """KBK act_obj.c 116-224 get_obj. KBK's cant_carry (3312) is always FALSE,
+    so the burn that do_get asks of it never comes."""
+    state = api.pack_module("kbk/lib/state.py")
+    if not item.wear_flags & WearFlag.TAKE:
+        ch.send("You can't take that.\n")
+        return
+    if item.item_type == merc.ITEM_CORPSE_PC and not state_checks.IS_IMMORTAL(ch):
+        ch.send("You can't take that.\n")
+        return
+    if (item.owner or "").lower() != ch.name.lower() and _is_leader_weapon(item) and not state_checks.IS_IMMORTAL(ch):
+        handler_game.act(
+            "As $p comes into contact with $n's hands, it zaps $m and $e drops it.", ch, item, None, merc.TO_ROOM
+        )
+        handler_game.act(
+            "As $p comes into contact with your hands, it zaps you and you drop it.", ch, item, None, merc.TO_CHAR
+        )
+        return
+    if ch.carry_number + item.get_number() > ch.can_carry_n():
+        handler_game.act("$d: you can't carry that many items.", ch, None, item.name, merc.TO_CHAR)
+        return
+    in_obj = item.in_item
+    if (in_obj is None or in_obj._environment != ch.instance_id) and (
+        state_checks.get_carry_weight(ch) + item.get_weight() > ch.can_carry_w()
+    ):
+        handler_game.act("$d: you can't carry that much weight.", ch, None, item.name, merc.TO_CHAR)
+        return
+    if not _can_loot(ch, item):
+        handler_game.act("Corpse looting is not permitted.", ch, None, None, merc.TO_CHAR)
+        return
+    if hooks.refused(ch, "take", item):  # as stock's get_item (handler_item.py)
+        return
+    if item.in_room:
+        for gch in state.people(item.in_room):
+            if gch.on == item.instance_id:
+                handler_game.act("$N appears to be using $p.", ch, item, gch, merc.TO_CHAR)
+                return
+    if container is not None:
+        if (
+            container.vnum == merc.OBJ_VNUM_CORPSE_PC
+            and container.extra_flags & MALEDICTED
+            and (ch.is_npc() or api.pack_module("kbk/lib/state.py").char(ch).ghost_timer == 0)
+        ):
+            kbk_fight = api.pack_module("kbk/lib/fight.py")
+            kbk_fight.damage_newer(
+                ch,
+                ch,
+                50,
+                merc.TYPE_UNDEFINED,
+                merc.DAM_POISON,
+                True,
+                kbk_fight.HIT_UNBLOCKABLE,
+                kbk_fight.HIT_NOADD,
+                kbk_fight.HIT_NOMULT,
+                "The poisonous corpse",
+                kbk_fight.PLURAL,
+                kbk_fight.DAM_NOT_POSSESSIVE,
+                None,
+                False,
+            )
+        if (
+            container.vnum == merc.OBJ_VNUM_PIT
+            and not container.wear_flags & WearFlag.TAKE
+            and not item.extra_flags & ExtraFlag.HAD_TIMER
+        ):
+            item.timer = 0
+        handler_game.act("You get $p from $P.", ch, item, container, merc.TO_CHAR)
+        if not _sneaking(ch):
+            handler_game.act("$n gets $p from $P.", ch, item, container, merc.TO_ROOM)
+        item.extra_flags &= ~ExtraFlag.HAD_TIMER
+        container.get(item)
+    else:
+        handler_game.act("You get $p.", ch, item, None, merc.TO_CHAR)
+        if not _sneaking(ch):
+            handler_game.act("$n gets $p.", ch, item, None, merc.TO_ROOM)
+        cast("Room", item.in_room).get(item)  # Room: it lies in one
+    if item.item_type == merc.ITEM_MONEY:
+        silver, gold = cast("int", item.value[0]), cast("int", item.value[1])  # the engine's money
+        ch.silver += silver
+        ch.gold += gold
+        if ch.act & PlrFlag.AUTOSPLIT:
+            members = sum(
+                1 for gch in state.people(ch.in_room) if not gch.is_affected(AffectFlag.CHARM) and gch.is_same_group(ch)
+            )
+            if members > 1 and (silver > 1 or gold):
+                ch.do_split("%d %d" % (silver, gold))
+        ch.get(item)
+        item.extract()
+    else:
+        ch.put(item)
+        prog_triggers.fire_object("get", item, ch)
+
+
+@api.command("get", pos=merc.POS_RESTING, override=True)
+def do_get(ctx: api.CommandCtx) -> None:
+    """KBK act_obj.c 226-423."""
+    ch = ctx.ch
+    arg1, arg2 = ctx.word(), ctx.word()
+    if arg2 == "from":
+        arg2 = ctx.word()
+    if not arg1:
+        ch.send("Get what?\n")
+        return
+    # KBK 243-250: a hovering spirit (death_status HAS_DIED) is not here.
+    room = cast("Room", ch.in_room)
+    if not arg2:
+        if not _is_all_form(arg1):
+            item = ch.get_item_list(arg1, room.items)
+            if item is None:
+                handler_game.act("I see no $T here.", ch, None, arg1, merc.TO_CHAR)
+                return
+            get_obj(ch, item, None)
+            return
+        found = False
+        for number in room.items[:]:
+            item = instance.items[number]
+            if (len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)) and ch.can_see_item(item):
+                found = True
+                get_obj(ch, item, None)
+                if ch.in_room is None:
+                    return
+        if not found:
+            if len(arg1) == 3:
+                ch.send("I see nothing here.\n")
+            else:
+                handler_game.act("I see no $T here.", ch, None, arg1[4:], merc.TO_CHAR)
+        return
+    if _is_all_form(arg2):
+        ch.send("You can't do that.\n")
+        return
+    container = ch.get_item_here(arg2)
+    if container is None:
+        handler_game.act("I see no $T here.", ch, None, arg2, merc.TO_CHAR)
+        return
+    is_pc_corpse = container.item_type == merc.ITEM_CORPSE_PC
+    if is_pc_corpse:
+        if not _can_loot(ch, container):
+            ch.send("You can't do that.\n")
+            return
+    elif container.item_type not in (merc.ITEM_CONTAINER, merc.ITEM_CORPSE_NPC):
+        ch.send("That's not a container.\n")
+        return
+    if cast("int", container.value[1]) & ContainerFlag.CLOSED:  # a container or a corpse: value[1] is its flags
+        handler_game.act("The $d is closed.", ch, None, container.name, merc.TO_CHAR)
+        return
+    looter = is_pc_corpse and not state_checks.IS_IMMORTAL(ch) and not _is_owner(ch, container)
+    if not _is_all_form(arg1):
+        # KBK 362: !str_infix(".", arg1), a "." in the word.
+        if looter and "." in arg1:
+            ch.send("What exactly is it you want to get?\n")
+            return
+        item = ch.get_item_list(arg1, container.inventory)
+        if item is None:
+            handler_game.act("I see nothing like that in the $T.", ch, None, arg2, merc.TO_CHAR)
+            return
+        get_obj(ch, item, container)
+        return
+    if looter:
+        ch.send("Why not try one object at a time?\n")
+        return
+    found = False
+    for number in container.inventory[:]:
+        item = instance.items[number]
+        if (len(arg1) == 3 or game_utils.is_name(arg1[4:], item.name)) and ch.can_see_item(item):
+            found = True
+            get_obj(ch, item, container)
+    if not found:
+        if len(arg1) == 3:
+            handler_game.act("I see nothing in the $T.", ch, None, arg2, merc.TO_CHAR)
+        else:
+            handler_game.act("I see nothing like that in the $T.", ch, None, arg2, merc.TO_CHAR)
+
+
+api.register("take", do_get, pos=merc.POS_RESTING, override=True)
+
+
+# --- drop --------------------------------------------------------------------------------
+
+
+def _dropped(ch: Living, item: Items) -> None:
+    """KBK act_obj.c 662-679, the same for one and for all."""
+    ch.get(item)
+    cast("Room", ch.in_room).put(item)
+    if not _sneaking(ch):
+        handler_game.act("$n drops $p.", ch, item, None, merc.TO_ROOM)
+    handler_game.act("You drop $p.", ch, item, None, merc.TO_CHAR)
+    if prog_triggers.fire_object("drop", item, ch):  # KBK's IPROG_DROP
+        return
+    if item.extra_flags & ExtraFlag.MELT_DROP:
+        handler_game.act("$p dissolves into smoke.", ch, item, None, merc.TO_ROOM)
+        handler_game.act("$p dissolves into smoke.", ch, item, None, merc.TO_CHAR)
+        item.extract()
+
+
+@api.command("drop", pos=merc.POS_RESTING, override=True)
+def do_drop(ctx: api.CommandCtx) -> None:
+    """KBK act_obj.c 572-720. Coins are only gold."""
+    world = api.pack_module("kbk/lib/sys_world.py")
+    ch = ctx.ch
+    arg = ctx.word()
+    if not arg:
+        ch.send("Drop what?\n")
+        return
+    room = cast("Room", ch.in_room)
+    if game_utils.is_number(arg):
+        amount = game_utils.atoi(arg)
+        arg = ctx.word()
+        if amount <= 0 or arg != "gold":
+            ch.send("Sorry, you can't do that.\n")
+            return
+        if hooks.refused(ch, "drop coins", None):
+            return
+        if ch.gold < amount:
+            ch.send("You don't have that much gold.\n")
+            return
+        ch.gold -= amount
+        gold, silver = amount, 0
+        for number in room.items[:]:
+            item = instance.items[number]
+            if item.vnum == merc.OBJ_VNUM_GOLD_ONE:
+                gold += 1
+                item.extract()
+            elif item.vnum in (merc.OBJ_VNUM_GOLD_SOME, merc.OBJ_VNUM_COINS):
+                # the engine's money: gold in value[1], and a pile of both
+                # keeps its silver
+                gold += cast("int", item.value[1])
+                silver += cast("int", item.value[0]) if item.vnum == merc.OBJ_VNUM_COINS else 0
+                item.extract()
+        room.put(object_creator.create_money(gold, silver))
+        if not _sneaking(ch):
+            handler_game.act("$n drops some gold.", ch, None, None, merc.TO_ROOM)
+        else:
+            world.imm_in_room("IMM: $n drops some gold.", ch)
+        ch.send("OK.\n")
+        return
+    if not _is_all_form(arg):
+        item = ch.get_item_carry(arg, ch)
+        if item is None:
+            ch.send("You do not have that item.\n")
+            return
+        if not ch.can_drop_item(item):
+            ch.send("You can't let go of it.\n")
+            return
+        if hooks.refused(ch, "drop", item):  # a cabal item (hooks/commands.py)
+            return
+        _dropped(ch, item)
+        return
+    found = False
+    for number in ch.inventory[:]:
+        item = instance.items[number]
+        if (
+            (len(arg) == 3 or game_utils.is_name(arg[4:], item.name))
+            and ch.can_see_item(item)
+            and not item.equipped_to
+            and ch.can_drop_item(item)
+        ):
+            found = True
+            if hooks.refused(ch, "drop", item):
+                return  # KBK 687: it ends there
+            _dropped(ch, item)
+    if not found:
+        if len(arg) == 3:
+            handler_game.act("You are not carrying anything.", ch, None, arg, merc.TO_CHAR)
+        else:
+            handler_game.act("You are not carrying any $T.", ch, None, arg[4:], merc.TO_CHAR)
+
+
+# --- give --------------------------------------------------------------------------------
+
+
+@api.command("give", pos=merc.POS_RESTING, override=True)
+def do_give(ctx: api.CommandCtx) -> None:
+    """KBK act_obj.c 722-869: a thing is given as in stock (one with a give
+    prog gives itself, or not); coins are only gold, no mob changes them, and
+    a thousand by one of the bounty cabal goes in its log."""
+    ch = ctx.ch
+    if not game_utils.is_number(game_utils.read_word(ctx.arg)[1]):
+        api.pack_module("core/commands/do_give.py").do_give(ctx)
+        return
+    arg1, arg2 = ctx.word(), ctx.word()
+    if not arg2:
+        ch.send("Give what to whom?\n")
+        return
+    amount = game_utils.atoi(arg1)
+    if amount <= 0 or arg2 not in ("coins", "coin", "gold"):
+        ch.send("Sorry, you can't do that.\n")
+        return
+    arg2 = ctx.word()
+    if not arg2:
+        ch.send("Give what to whom?\n")
+        return
+    victim = ch.get_char_room(arg2)
+    if victim is None:
+        ch.send("They aren't here.\n")
+        return
+    if ch.gold < amount:
+        ch.send("You haven't got that much.\n")
+        return
+    if hooks.refused(ch, "give coins", victim):
+        return
+    ch.gold -= amount
+    victim.gold += amount
+    handler_game.act("$n gives you %d gold." % amount, ch, None, victim, merc.TO_VICT)
+    handler_game.act("$n gives $N some coins.", ch, None, victim, merc.TO_NOTVICT)
+    handler_game.act("You give $N %d gold." % amount, ch, None, victim, merc.TO_CHAR)
+    if amount > 999 and api.pack_module("kbk/lib/cabals_helpers.py").of(ch) == "bounty":
+        true_name = api.pack_module("kbk/lib/state.py").original_name(victim)
+        api.pack_module("kbk/hooks/cabals_bounty.py").bounty_log(
+            "%s gives %d gold to %s." % (ch.name, amount, true_name)
+        )
+
+
+# --- sacrifice and junk ------------------------------------------------------------------
+
+
+@api.command("sacrifice", pos=merc.POS_RESTING, override=True)
+def do_sacrifice(ctx: api.CommandCtx) -> None:
+    """KBK act_obj.c 2074-2164. The gods give nothing back."""
+    state = api.pack_module("kbk/lib/state.py")
+    cabals = api.pack_module("kbk/lib/cabals_helpers.py")
+    ch = ctx.ch
+    arg = ctx.word()
+    # KBK 2083-2090: a hovering spirit (death_status HAS_DIED) is not here.
+    if not arg or arg.lower() == ch.name.lower():
+        handler_game.act("$n offers $mself to the gods, who graciously decline.", ch, None, None, merc.TO_ROOM)
+        ch.send("The gods appreciate your offer and may accept it later.\n")
+        return
+    item = ch.get_item_list(arg, cast("Room", ch.in_room).items)
+    if item is None:
+        ch.send("You can't find it.\n")
+        return
+    if item.item_type == merc.ITEM_CORPSE_PC:
+        ch.send("The gods wouldn't like that.\n")
+        return
+    if item.owner and _is_leader_weapon(item):
+        ch.send("That is not yours to sacrifice.\n")
+        return
+    if not item.wear_flags & WearFlag.TAKE or item.wear_flags & WearFlag.NO_SAC:
+        handler_game.act("$p is not an acceptable sacrifice.", ch, item, None, merc.TO_CHAR)
+        return
+    for gch in state.people(item.in_room):
+        if gch.on == item.instance_id:
+            handler_game.act("$N appears to be using $p.", ch, item, gch, merc.TO_CHAR)
+            return
+    if hooks.refused(ch, "sacrifice", item):
+        return
+    if cabals.is_cabal_item(item):
+        handler_game.act("A bolt from the heavens comes down and smites $n!", ch, item, None, merc.TO_ROOM)
+        handler_game.act("A bolt from the heavens comes down and smites you!", ch, item, None, merc.TO_CHAR)
+        api.pack_module("kbk/lib/fight.py").raw_kill(ch, ch)
+        return
+    if item.item_type == merc.ITEM_CORPSE_NPC:
+        room = cast("Room", item.in_room)
+        for number in item.inventory[:]:
+            content = instance.items[number]
+            item.get(content)
+            room.put(content)
+    handler_game.act("You sacrifice $p to the gods.", ch, item, None, merc.TO_CHAR)
+    handler_game.act("$n sacrifices $p to the gods.", ch, item, None, merc.TO_ROOM)
+    if prog_triggers.fire_object("sacrifice", item, ch) or item.in_room is None:
+        return
+    handler_game.wiznet("$N sends up $p as a burnt offering.", ch, item, WizFlag.SACCING, 0, 0)
+    item.in_room.get(item)
+    item.extract()
+
+
+api.register("junk", do_sacrifice, pos=merc.POS_RESTING, show=0, override=True)
+
+
+# --- value -------------------------------------------------------------------------------
+
+
+@api.command("value", pos=merc.POS_RESTING, override=True)
+def do_value(ctx: api.CommandCtx) -> None:
+    """KBK act_obj.c 2954-3003: the price in gold."""
+    ch = ctx.ch
+    arg = ctx.word()
+    if not arg:
+        ch.send("Value what?\n")
+        return
+    keeper = shop_utils.find_keeper(ch)
+    if keeper is None:
+        return
+    item = ch.get_item_carry(arg, ch)
+    if item is None:
+        handler_game.act("$n tells you 'You don't have that item'.", keeper, None, ch, merc.TO_VICT)
+        ch.reply = keeper
+        return
+    if not keeper.can_see_item(item):
+        handler_game.act("$n doesn't see what you are offering.", keeper, None, ch, merc.TO_VICT)
+        return
+    if not ch.can_drop_item(item):
+        ch.send("You can't let go of it.\n")
+        return
+    cost = shop_utils.get_cost(keeper, item, False)
+    if cost <= 0:
+        handler_game.act("$n looks uninterested in $p.", keeper, item, ch, merc.TO_VICT)
+        return
+    handler_game.act(
+        "$n tells you 'I'll give you %d gold coins for $p.'" % game_utils.c_div(cost, 100),
+        keeper,
+        item,
+        ch,
+        merc.TO_VICT,
+    )
+    ch.reply = keeper
+
+
+# --- steal -------------------------------------------------------------------------------
+
+
+def _check_eagle_eyes(ch: Living, victim: Living) -> None:
+    """KBK extra.c 3867-3897."""
+    state = api.pack_module("kbk/lib/state.py")
+    for gch in state.people(ch.in_room):
+        if gch is ch or gch is victim or not gch.can_see(ch):
+            continue
+        chance = gch.get_skill("eagle eyes")
+        if chance == 0:
+            continue
+        if game_utils.number_percent() < chance:
+            gch.send(
+                "You notice %s slipping into %s's inventory.\n"
+                % (state_checks.PERS(ch, gch), state_checks.PERS(victim, gch))
+            )
+            state.improve(gch, "eagle eyes", True, 1)
+
+
+def _strip_sneak(ch: Living) -> None:
+    ch.affect_strip("sneak")
+    ch.affected_by &= ~AffectFlag.SNEAK
+
+
+def _intercepted(ch: Living, victim: Living, item: Items) -> bool:
+    """KBK act_obj.c 4382-4425: one who intercepts may snatch it."""
+    state = api.pack_module("kbk/lib/state.py")
+    for one in state.people(ch.in_room):
+        if not (
+            not one.is_npc()
+            and one.get_skill("intercept") > 1
+            and state_checks.IS_AWAKE(one)
+            and (not victim.can_see(one) or not state_checks.IS_AWAKE(victim))
+            and one.is_affected("intercept")
+            and not fight.is_safe(victim, one)
+            and not fight.is_safe(ch, one)
+            and one is not ch
+            and one is not victim
+        ):
+            continue
+        if one.carry_number + item.get_number() > one.can_carry_n():
+            continue
+        if one.carry_weight + item.get_weight() > one.can_carry_w():
+            continue
+        if not ch.can_drop_item(item) or not one.can_see_item(item):
+            continue
+        if one.get_skill("intercept") - 25 > game_utils.number_percent():
+            handler_game.act(
+                "As you attempt to carefully pry away $p, $n deftly snatches it from your hands!\n",
+                one,
+                item,
+                ch,
+                merc.TO_VICT,
+            )
+            handler_game.act(
+                "As $N attempts to steal $p, you deftly snatches it from $S hands!\n", one, item, ch, merc.TO_CHAR
+            )
+            victim.get(item)
+            one.put(item)
+            state.improve(one, "intercept", True, 5)
+            # KBK 4414: skill_lookup("shadow manuevers") finds no skill (-1),
+            # and get_skill(-1) is the level-based 5/2 of the level.
+            if one.get_skill(-1) < game_utils.number_percent():
+                _strip_sneak(ch)
+                # KBK's check_improve of sn -1 improves nothing.
+            state_checks.WAIT_STATE(ch, merc.PULSE_VIOLENCE)
+            return True
+    return False
+
+
+@api.command("steal", pos=merc.POS_STANDING, override=True)
+def do_steal(ctx: api.CommandCtx) -> None:
+    """KBK act_obj.c 4229-4430."""
+    extra = api.pack_module("kbk/lib/extra_helpers.py")
+    state = api.pack_module("kbk/lib/state.py")
+    ch = ctx.ch
+    if ch.get_skill("steal") == 0 or ch.level < state.skill_level(ch, "steal"):
+        ch.send("Huh?\n")
+        return
+    arg1, arg2 = ctx.word(), ctx.word()
+    if not arg1 or not arg2:
+        ch.send("Steal what from whom?\n")
+        return
+    victim = ch.get_char_room(arg2)
+    if victim is None:
+        ch.send("They aren't here.\n")
+        return
+    if victim is ch:
+        ch.send("That's pointless.\n")
+        return
+    if fight.is_safe(ch, victim):
+        return
+    if victim.fighting is not None:
+        ch.send("Can't steal while that person is fighting.\n")  # KBK 4262 goes on after it
+    if victim.is_npc() and victim.act & INNER_GUARDIAN:
+        ch.send("You can't do that.\n")
+        return
+    if state_checks.IS_IMMORTAL(victim) or (not victim.is_npc() and ch.trust < victim.trust):
+        ch.send("You cannot steal from them.\n")
+        return
+    _check_eagle_eyes(ch, victim)
+    state_checks.WAIT_STATE(ch, const.skill_table["steal"].beats)
+    chance = ch.get_skill("steal")
+    percent = game_utils.number_percent() + 25 + (victim.level - ch.level) * 2
+    if state_checks.IS_AWAKE(victim):
+        chance += (ch.stat(merc.STAT_DEX) - victim.stat(merc.STAT_DEX)) * 3
+    else:
+        chance += 50
+    if percent > chance:
+        ch.send("Oops.\n")
+        _strip_sneak(ch)
+        state.improve(ch, "steal", False, 3)
+        handler_game.act("$n tried to steal from you.\n", ch, None, victim, merc.TO_VICT)
+        handler_game.act("$n tried to steal from $N.\n", ch, None, victim, merc.TO_NOTVICT)
+        name = state_checks.PERS(ch, victim)
+        buf = (
+            "%s is a lousy thief!" % name,
+            "%s couldn't rob %s way out of a paper bag!" % (name, "her" if ch.sex == 2 else "his"),
+            "%s tried to rob me!" % name,
+            "Keep your hands out of there, %s!" % name,
+        )[game_utils.number_range(0, 3)]
+        if state_checks.IS_AWAKE(victim):
+            extra.myell(victim, buf)
+        if not ch.is_npc():
+            if victim.is_npc() and state_checks.IS_AWAKE(victim):
+                fight.multi_hit(victim, ch, merc.TYPE_UNDEFINED)
+            else:
+                handler_game.wiznet("$N tried to steal from %s." % victim.name, ch, None, WizFlag.FLAGS, 0, 0)
+        return
+    if arg1 in ("coin", "coins", "gold"):
+        gold = game_utils.c_div(victim.gold * game_utils.number_range(1, ch.level), 60)
+        if gold <= 0:
+            ch.send("You couldn't get any coins.\n")
+            return
+        ch.gold += gold
+        victim.gold -= gold
+        ch.send("Bingo!  You got %d gold coins.\n" % gold)
+        state.improve(ch, "steal", True, 3)
+        return
+    item = victim.get_item_carry(arg1, ch)
+    if item is None:
+        ch.send("You can't find it.\n")
+        return
+    if not ch.can_drop_item(item) or item.extra_flags & ExtraFlag.INVENTORY:
+        ch.send("You can't pry it away.\n")
+        return
+    if ch.carry_number + item.get_number() > ch.can_carry_n():
+        ch.send("You have your hands full.\n")
+        return
+    if ch.carry_weight + item.get_weight() > ch.can_carry_w():
+        ch.send("You can't carry that much weight.\n")
+        return
+    if hooks.refused(ch, "take", item):  # as stock's do_steal
+        return
+    if _intercepted(ch, victim, item):
+        return
+    victim.get(item)
+    ch.put(item)
+    state.improve(ch, "steal", True, 3)
+    ch.send("Got it!\n")

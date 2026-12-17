@@ -1,0 +1,5090 @@
+[
+ {
+  "vnum": 14000,
+  "name": "At the base of a mountain",
+  "description": "You stand at the base of a rocky mountain.  Harsh wind buffets you as it\nsweeps in from above and a howling of some terrible force echoes from\nsomewhere on the other side.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14001,
+    "key": 0
+   },
+   "down": {
+    "to": 14172,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14001,
+  "name": "On a rocky mountain",
+  "description": "The rocks here are jagged and sharp, threatening you as if seeking your\nblood.  As you ascend the outcrop, the winds become stronger, almost blasing\nyou off your feet.  Thunder clouds roll perpetually overhead, looming with\ndark secrets.  You can climb higher up onto the mountain, or descend back\ndown the path.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14002,
+    "key": 0
+   },
+   "down": {
+    "to": 14000,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14002,
+  "name": "On a rocky mountain",
+  "description": "The rocks here are jagged and sharp, threatining at you as if seeking\nyour blood.  As you ascend the outcrop, the winds become stronger, almost\nblasting you off your feet.  Thunder clouds perpetually roll overhead,\nlooming with dark secrets.  You can climb higher up onto the mountain, or\ndescend back down the path.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14003,
+    "key": 0
+   },
+   "down": {
+    "to": 14001,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14003,
+  "name": "On a ledge on a high mountain",
+  "description": "You find yourself at the top of a mountain upon a wide ledge\noverlooking a blighted wasteland. Darkness cloaks most of the land,\nobscuring your view of it, but what you see is enough to make you\nshiver in fear.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14004,
+    "key": 0
+   },
+   "down": {
+    "to": 14002,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14004,
+  "name": "On a ledge on a high mountain",
+  "description": "You walk along a wide ledge overlooking a blighted wasteland. Darkness \ncloaks most of the land, obsuring your view of it, but what you see is \nenough make you shiver in fear.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14005,
+    "key": 0
+   },
+   "west": {
+    "to": 14003,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14005,
+  "name": "On a ledge on a high mountain",
+  "description": "You find yourself at the top of a mountain upon on a wide ledge\noverlooking a blighted wasteland.  Darkness cloaks most of the land,\nobsuring your view of it, but what you see is enough make you shiver in\nfear.  A ledge heads west around the mountain or you can descend it on a\npath going down.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 14004,
+    "key": 0
+   },
+   "down": {
+    "to": 14007,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14007,
+  "name": "On a rocky mountain",
+  "description": "You find yourself halfway up a steep rock mountain.  Chill winds blow\nharshly against you and a thick evil mist hangs in the air.  Below you and\nto the east a small valley can be seen, while above you the mountain leads\nup.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14005,
+    "key": 0
+   },
+   "down": {
+    "to": 14008,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14008,
+  "name": "At the base of a mountain",
+  "description": "You are at the base of a mountain inside a small enclosed valley.  Mist\nhangs heavily in the air, blocking out much of the light and making the\nentire region seem as if it is in perpetual night.  To the east you can just\nmake out what look like buildings, although no lights are on.  The only\nother way out if a mountain path up.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14013,
+    "key": 0
+   },
+   "up": {
+    "to": 14007,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14013,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for\na long, long time.  To the east you make out the vague shapes of buildings\nhidden in the mists that hang over the valley.  West of you only mountains\ncan be seen.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14014,
+    "key": 0
+   },
+   "west": {
+    "to": 14008,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14014,
+  "name": "Outside a desolate town in a misty valley",
+  "description": "You reach the outskirts of a seemingly dead town. Literally dead.\nA signpost has fallen over at the side of the road but little else can \nbe seen of the town through the heavy mist that hangs in the air.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14015,
+    "key": 0
+   },
+   "west": {
+    "to": 14013,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "A broken, weathered signpost reads:\n\nWelcome to Haven, all races welcome except orcs and orckin.\nPlease enjoy your stay!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14015,
+  "name": "On a town road covered by mist",
+  "description": "You walk through a seemingly dead town. The darkness here is like some\npermanant feature, like the strange mists that hand over the entire \nvalley. Somewhere nearby you think you hear a faint scraping of what\nsounds like feet.  The road continues east and west and a small \nbuilding of some sort lies to the north.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14016,
+    "key": 0
+   },
+   "east": {
+    "to": 14017,
+    "key": 0
+   },
+   "west": {
+    "to": 14014,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14016,
+  "name": "In a collapsed building",
+  "description": "This small structure has long since ceased to be habitable. Broken \nfurniture and shattered glass still lie hazardously on the floor, \nuncleaned by whoever used to live here. Strangely enough there is no \nsign of animals, no nests or feces or food remains...\nThe only way out is to the south again.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 14015,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14017,
+  "name": "At an accursed common square in a misty town.",
+  "description": "You have arrived at a wide open space littered with dozens of crosses\nupon which withered, desicated corpses hang crucified in some horrific\nritual.  Around you the mists seem thicker and more sentient, as if growing\nwith a lif e of it's own.  To the the north the town road leads out of the\nsquare, while the main road passes through east and west.  A building to the\nsouth appears to be some old administration service.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14026,
+    "key": 0
+   },
+   "east": {
+    "to": 14018,
+    "key": 0
+   },
+   "south": {
+    "to": 14049,
+    "key": 0
+   },
+   "west": {
+    "to": 14015,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "well",
+    "description": "The well is badly cracked and all dried up. There doesn't seem to be \nmuch demand for water around here anyway. \n"
+   }
+  ]
+ },
+ {
+  "vnum": 14018,
+  "name": "On a town road covered by mist",
+  "description": "You walk through a seemingly dead town. The darkness here is like some\npermanant feature, like the strange mists that hang over the entire\nvalley.  Somewhere nearby you think you hear a faint scraping of what\nsounds like feet.  The road continues east and west and a small building\nof some sort lies to the south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 14020,
+    "key": 0
+   },
+   "south": {
+    "to": 14019,
+    "key": 0
+   },
+   "west": {
+    "to": 14017,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14019,
+  "name": "In a burnt out house",
+  "description": "This house has been gutted by a fire long ago. Nothing but charred \nremains are here and it won't be long before even those have been \ncarrried away by the wind and rain. The exit leads north back to the road.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14018,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14020,
+  "name": "On a town road covered by mist",
+  "description": "You walk through a seemingly dead town.  The darkness here is like some\npermenant feature, like the strange mists that hang over the entire valley. \nSomewhere nearby you think you hear the faint scraping of what sounds like\nfeet.  The road continues east and west and a small building of some sort\nlies north.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14021,
+    "key": 0
+   },
+   "east": {
+    "to": 14022,
+    "key": 0
+   },
+   "west": {
+    "to": 14018,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14021,
+  "name": "In a blocked up room",
+  "description": "This room looks like a big fight occured in it. Chairs and beds lie near \nthe doors as if they had been used to block the entrances. Whoever it \nhad been obviously lost because the state of the building, and the town, \ndo not indicate the living occupants had any success.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 14020,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14022,
+  "name": "On a town road covered by mist",
+  "description": "You walk through a seemingly dead town.  The darkness here is like some\npermenant feature, like the strange mists that hang over the entire valley. \nSomewhere nearby you think you hear the faint scraping of what sounds like\nfeet.  The road continues east and west and buildings of some sort lie north\nand south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14023,
+    "key": 0
+   },
+   "east": {
+    "to": 14025,
+    "key": 0
+   },
+   "south": {
+    "to": 14024,
+    "key": 0
+   },
+   "west": {
+    "to": 14020,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14023,
+  "name": "In a blocked up room",
+  "description": "This room looks like a big fight occured in it.  Chairs and beds lie near\nthe doors as if they had been used to block the entrances.  Whoever it had\nbeen obviously lost because the state of the building, and the town, do not\nindicate the living occupants had any success.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "south": {
+    "to": 14022,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14024,
+  "name": "In a blocked up room",
+  "description": "This room looks like a big fight occured in it.  Chairs and beds lie near\nthe doors as if they had been used to block the entrances.  Whoever it had\nbeen obviously lost because the state of the building, and the town, do not\nindicate the living occupants had any success.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall", "consecrated"],
+  "exits": {
+   "north": {
+    "to": 14022,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14025,
+  "name": "On a town road covered by mist",
+  "description": "You walk through a seemingly dead town.  The darkness here is like some\npermenant feature, like the strange mists that hang over the entire valley. \nSomewhere nearby you think you hear the faint scraping of what sounds like\nfeet.  The road continues east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 14054,
+    "key": 0
+   },
+   "west": {
+    "to": 14022,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14026,
+  "name": "On a town road covered by mist",
+  "description": "You walk through a seemingly dead town. The darkness here is like some \npermenant feature, like the strange mists that hang over the entire \nvalley. Somewhere nearby you think you hear the faint scraping of what \nsounds like feet. The road continues north and south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14027,
+    "key": 0
+   },
+   "south": {
+    "to": 14017,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14027,
+  "name": "On a town road covered by mist",
+  "description": "You walk through a seemingly dead town.  The darkness here is like some\npermenant feature, like the strange mists that hang over the entire valley. \nSomewhere nearby you think you hear the faint scraping of what sounds like\nfeet.  The road continues north and south and to the east you see a badly\nkept building.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14029,
+    "key": 0
+   },
+   "east": {
+    "to": 14028,
+    "key": 0
+   },
+   "south": {
+    "to": 14026,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14028,
+  "name": "Inside a badly kept building",
+  "description": "To say this building was badly kept is really a bit euphemistic.  The \nentire room has collapsed in and the floor is buckled and broken. You \ndoubt anyone has lived here for a very long time.\nThe only way out is back west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 14027,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14029,
+  "name": "On a town road covered by mist",
+  "description": "You walk through a seemingly dead town.  The darkness here is like some\npermenant feature, like the strange mists that hang over the entire valley. \nSomewhere nearby you think you hear the faint scraping of what sounds like\nfeet.  The road leads out of the town to the north or into it south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14030,
+    "key": 0
+   },
+   "south": {
+    "to": 14027,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14030,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for \na long, long time. Mist hangs heavily in the air blocking out much of \nthe light and making it seem like perpetual night covers the valley.\nTo the south you can make out the vague outlines of some buildings, \nwhile to the east and west the road branches off into the mists.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14031,
+    "key": 0
+   },
+   "south": {
+    "to": 14029,
+    "key": 0
+   },
+   "west": {
+    "to": 14088,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14031,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for \na long, long time. Mist hangs heavily in the air blocking out much of \nthe light and making it seem like perpetual night covers the valley.\nTo the east and west the road wanders off into the mists.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14032,
+    "key": 0
+   },
+   "west": {
+    "to": 14030,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14032,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for \na long, long time. Mist hangs heavily in the air blocking out much of \nthe light and making it seem like perpetual night covers the valley.\nTo the north and west the road wanders off into the mists.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14033,
+    "key": 0
+   },
+   "west": {
+    "to": 14031,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14033,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for\na long, long time.  Mist hangs heavily in the air blocking out much of the\nlight and making it seem like perpetual night covers the valley.  To the\nnorth you hear the faint sounds of water bubbling.  South of you the road\ncontinues into the mists.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14036,
+    "key": 0
+   },
+   "south": {
+    "to": 14032,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14034,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid. What you thought was \nwater gurgling softly from a distance was in fact some black acid \nboiling and bubbling in a huge lake. The only way from this place is back west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 14035,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14035,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid. What you thought was \nwater gurgling softly from a distance was in fact some black acid \nboiling and bubbling in a huge lake. You can go east or west along the \nlakes banks.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14034,
+    "key": 0
+   },
+   "west": {
+    "to": 14036,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14036,
+  "name": "At the edge of a black lake",
+  "description": "You find yourself standing before a lake of boiling, bubbling black acid.\nWhat you thought was water gurgling softly from a distance was in fact some\nblack acid boiling and bubbling in a huge lake.  To the north lies a pier\nover the lake while the banks of the lake head east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14038,
+    "key": 0
+   },
+   "east": {
+    "to": 14035,
+    "key": 0
+   },
+   "south": {
+    "to": 14033,
+    "key": 0
+   },
+   "west": {
+    "to": 14037,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14037,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid.  What you thought was\nwater gurgling softly from a distance was in fact some black acid boiling\nand bubbling in a huge lake.  The banks of the lake continue east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14036,
+    "key": 0
+   },
+   "west": {
+    "to": 14041,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14038,
+  "name": "On a pier over a black lake",
+  "description": "Somehow this wooden pier has been magically maintained from the corrosive\nacids that make up the lake it overhangs.  Boiling black acid spits up at\nyou from below and you can imagine what falling into it would do...  The\npier continues east and south.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14039,
+    "key": 0
+   },
+   "south": {
+    "to": 14036,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14039,
+  "name": "On a pier over a black lake",
+  "description": "Somehow this wooden pier has been magically maintained from the corrosive\nacids that make up the lake it overhangs.  Boiling black acid spits up at\nyou from below and you can imagine what falling into it would do...  The\npier continues east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14040,
+    "key": 0
+   },
+   "west": {
+    "to": 14038,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14040,
+  "name": "On a pier over a black lake",
+  "description": "Somehow this wooden pier has been magically maintained from the corrosive\nacids that make up the lake it overhangs.  Boiling black acid spits up at\nyou from below and you can imagine what falling into it would do...  The\npier continues east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14087,
+    "key": 0
+   },
+   "west": {
+    "to": 14039,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14041,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid.  What you thought was\nwater gurgling softly from a distance was in fact some black acid boiling\nand bubbling in a huge lake.  Some large heavy rocks block the way north\naround the lake and the banks head back to the east.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14042,
+    "keyword": "rocks secret",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 14037,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14042,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid.  What you thought was\nwater gurgling softly from a distance was in fact some black acid boiling\nand bubbling in a huge lake.  Some large heavy rocks block the way south\naround the lake while the way west lies unhindered.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 14041,
+    "keyword": "rocks secret",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 14043,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14043,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid.  What you thought was\nwater gurgling softly from a distance was in fact some black acid boiling\nand bubbling in a huge lake.  The banks continue east and west.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14042,
+    "key": 0
+   },
+   "west": {
+    "to": 14044,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14044,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid.  What you thought was\nwater gurgling softly from a distance was in fact some black acid boiling\nand bubbling in a huge lake.  The banks continue north and east around the\nlake.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14045,
+    "key": 0
+   },
+   "east": {
+    "to": 14043,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14045,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid.  What you thought was\nwater gurgling softly from a distance was in fact some black acid boiling\nand bubbling in a huge lake.  The banks continue north and south around the\nlake.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14046,
+    "key": 0
+   },
+   "south": {
+    "to": 14044,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14046,
+  "name": "On the banks of a black lake",
+  "description": "You stand on the edges of a lake of bubbling acid.  What you thought was\nwater gurgling softly from a distance was in fact some black acid boiling\nand bubbling in a huge lake.  You hear the sounds of something huge to the\neast, while the banks continue back to the south.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14047,
+    "key": 0
+   },
+   "south": {
+    "to": 14045,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14047,
+  "name": "The black dragon's wading pool",
+  "description": "You've wandered into the relaxation room of an ancient black dragon. \nAcid etched bones and rocks are about all you can make out from the sizzling\nacid that spits through the air.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 14046,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14048,
+  "name": "A burnt out reception room",
+  "description": "This looks like it was once the recepetion room for the town hall. Now \nit's just a burnt out husk with no roof and no floor to really speak of.\nThe only exit is back east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 14049,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14049,
+  "name": "Inside a collapsed hallway",
+  "description": "You stand inside what was once the foyer to a townhall. Now nothing but \nrain and wind frequent the place. A burnt room lies west or you can go \nnorth to the main road or south into this old building.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14017,
+    "key": 0
+   },
+   "south": {
+    "to": 14051,
+    "key": 0
+   },
+   "west": {
+    "to": 14048,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14050,
+  "name": "In a collapsed room",
+  "description": "The walls and cieling seem to have caved in on this room. You seriously \ndoubt it was like this when first built. The remains of a meal are on \nthe ground, the first and only  signs of life in the village you have \nseen so far.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 14051,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14051,
+  "name": "In a gutted hallway",
+  "description": "The hall of this old townhall leaves a lot to be desired in the way of\nupkeep. Burnt wooden frames and corroded steel make of most of it.  The\nrest is just dirty walls and leaking roofs.  To the west is a small side\nroom while the hall itself continues north and east.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14049,
+    "key": 0
+   },
+   "east": {
+    "to": 14052,
+    "key": 0
+   },
+   "west": {
+    "to": 14050,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14052,
+  "name": "In a gutted hallway",
+  "description": "The hall of this old townhall leaves a lot to be desired in the way of\nupkeep. Burnt wooden frames and corroded steel make up most of it. The\nrest is just dirty walls and leaking roofs.  The hall continues west\nand east.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 14053,
+    "key": 0
+   },
+   "west": {
+    "to": 14051,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14053,
+  "name": "In a gutted hallway",
+  "description": "The hall of this old townhall leaves a lot to be desired in the way of\nupkeep.  Burnt wooden frames and corroded steel make up most of it. The\nrest is just dirty walls and leaking roofs. A door is in the south wall\nwhile the hall itself continues east and west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 14068
+   },
+   "south": {
+    "to": 14071,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 14052,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14054,
+  "name": "Outside a desolate town in a misty valley",
+  "description": "You reach the outskirts of a seemingly dead town.  Literally dead.  A\nsignpost has fallen over at the side of the road but little else can be seen\nof the town through the heavy mist that hangs in the air.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14055,
+    "key": 0
+   },
+   "west": {
+    "to": 14025,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "sign",
+    "description": "A broken, weathered signpost reads:\n\nWelcome to Haven, all races welcome except orcs and orckin.\nPlease enjoy your stay!\n"
+   }
+  ]
+ },
+ {
+  "vnum": 14055,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for\na long, long time.  To the west you make out the vague shapes of buildings\nhidden in the mists that hang over the valley.  The road continues south and\nwest.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 14056,
+    "key": 0
+   },
+   "west": {
+    "to": 14054,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14056,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for\na long, long time.  To the north and west you make out the vague shapes of\nbuildings hidden in the mists that hang over the valley.  East of you only\nmountains can be seen, rising high into the mists.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14055,
+    "key": 0
+   },
+   "east": {
+    "to": 14057,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14057,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for\na long, long time.  Around you mountains rise up into the msits.  The road\ncontinues easterly into the mountains or west towards what look like the\nshapes of buildings.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14058,
+    "key": 0
+   },
+   "west": {
+    "to": 14056,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14058,
+  "name": "At the base of a mountain",
+  "description": "You find yourself at the base of a mountain that disappears into the low\nhanging mists.  An old unused road leads west away from it or a rocky path\nascends upwards into the darkness.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 14057,
+    "key": 0
+   },
+   "up": {
+    "to": 14059,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14059,
+  "name": "On a mist enshrouded mountain",
+  "description": "Mist covers the path like a thick blanket, preventing you from seeing\nmore than a few feet.  Chill winds sweep over you as you climb higher and\nhigher.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14060,
+    "key": 0
+   },
+   "down": {
+    "to": 14058,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14060,
+  "name": "On a mist enshrouded mountain",
+  "description": "Mist covers the path like a thick blanket, preventing you from seeing\nmore than a few feet.  Chill winds sweep over you as you climb higher and\nhigher.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14061,
+    "key": 0
+   },
+   "down": {
+    "to": 14059,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14061,
+  "name": "On a mist enshrouded ledge",
+  "description": "You find yourself standing upon a narrow, hazardous ledge high in the\nair.  Mist swirls all around you, making it difficult to see where to stand.\nPerhaps it is best you can't see the long drop down though.  A heavy rock\nhas been placed on the path leading upwards for some reason.  The ledge\nheads east while a path on the mountain face goes and down.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14065,
+    "key": 0
+   },
+   "up": {
+    "to": 14062,
+    "keyword": "rock secret",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 14060,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14062,
+  "name": "On a mist enshrouded mountain",
+  "description": "Mist covers the path like a thick blanket, preventing you from seeing\nmore than a few feet.  A soft blanket of snowy has accumulated along the\nridge and chill winds sweep over you as you climb higher and higher.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14063,
+    "key": 0
+   },
+   "down": {
+    "to": 14061,
+    "keyword": "rock secret",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14063,
+  "name": "On a snowy mist enshrouded mountain",
+  "description": "Mist covers the path like a thick blanket, preventing you from seeing\nmore than a few feet.  The snow is thicker here and ice hangs from the rocks\nas the cold air condenses even the moisture in your breathe.  A chill winds\nsweeps over you as you climb higher and higher.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14064,
+    "key": 0
+   },
+   "down": {
+    "to": 14062,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14064,
+  "name": "On a snowy mist enshrouded mountain",
+  "description": "At the point in the mountains the clouds hang low around you, forming a\nveil of mist and dew.  The snow is thick here and ice hangs from the rocks\nas the cold air condenses even the moisture in your breathe.  A chill winds\nsweeps over you as you climb higher and higher.\n",
+  "sector_type": 5,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "up": {
+    "to": 14074,
+    "key": 0
+   },
+   "down": {
+    "to": 14063,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14065,
+  "name": "On a mist enshrouded ledge",
+  "description": "You find yourself standing upon a narrow, hazardous ledge high in the\nair.  Mist swirls all around you, making it difficult to see where to stand.\nPerhaps it is best you can't see the long drop down though.  A heavy rock\nhas been placed on the path leading upwards for some reason.  The ledge\nheads west while a path on the mountain face goes and down.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 14061,
+    "key": 0
+   },
+   "down": {
+    "to": 14066,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14066,
+  "name": "On a mist enshrouded mountain",
+  "description": "Mist covers the path like a thick blanket, preventing you from seeing\nmore than a few feet.  Chill winds sweep over you as you climb.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14065,
+    "key": 0
+   },
+   "down": {
+    "to": 14067,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14067,
+  "name": "On a mist enshrouded mountain",
+  "description": "Mist covers the path like a thick blanket, preventing you from seeing\nmore than a few feet.  Chill winds sweep over you as you climb higher and\nhigher.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "up": {
+    "to": 14066,
+    "key": 0
+   },
+   "down": {
+    "to": 14173,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14068,
+  "name": "In a gutted hallway",
+  "description": "The hall of this townhall leaves a lot to be desired in the way of\nupkeep.  Burnt wooden frames and corroded steel make up the most of it.\nThe rest is just dirty walls and leaking roofs.  You see doors to both\nthe south and east, while the hallway leads back west.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "east": {
+    "to": 14070,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 14072,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 14053,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14070,
+  "name": "The mayor's office",
+  "description": "This was once the town mayor's office. Now it's just a cumbling room \nfilled with mist and dust.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "west": {
+    "to": 14068,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14071,
+  "name": "A collapsed workroom",
+  "description": "This must have been some mages workroom prior to the events that \ndestroyed this town. Now it's just a ruined room with more glass than \nmost. The room continues east or a door leads out north to the hallway.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14053,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 14072,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14072,
+  "name": "A collapsed workroom",
+  "description": "This must have been some mages workroom prior to the events that \ndestroyed this town. Now it's just a ruined room with more glass than \nmost. The room continues west or a door leads out north to the hallway.\n",
+  "sector_type": 1,
+  "room_flags": ["dark", "no_recall"],
+  "exits": {
+   "north": {
+    "to": 14068,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 14071,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14073,
+  "name": "A clearing in a the dark rocky pathway",
+  "description": "A small clearing in the mountains is here. Nothing but darkness seems to \nlive here. The only visible exit is back north.\n",
+  "sector_type": 2,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14174,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14074,
+  "name": "On a snowy mist enshrouded mountain",
+  "description": "At the point in the mountains the clouds hang low around you, forming a\nveil of mist and dew.  The snow is thick here and ice hangs from the rocks\nas the cold air condenses even the moisture in your breathe.  A chill winds\nsweeps over you as you climb higher and higher.  A narrow, hazardous ledge\nleads west around the mountain or the path heads down.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 14075,
+    "key": 0
+   },
+   "down": {
+    "to": 14064,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14075,
+  "name": "On an ice-covered ledge",
+  "description": "Ice has formed hard slippery layers on the floor of this narrow ledge. \nThe way is dangerous and cold with only a plummet to the cold rocks far\nbelow as any visible incentive.  The ledge continues south and east around\nthe mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14074,
+    "key": 0
+   },
+   "south": {
+    "to": 14076,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14076,
+  "name": "On an ice-covered ledge",
+  "description": "Ice has formed hard slippery layers on the floor of this narrow ledge. \nThe way is dangerous and cold with only a plummet to the cold rocks far\nbelow as any visible incentive.  To the west the ledge opens up to a\nsnowbound part of the mountainside.  The ledge itself goes north.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14075,
+    "key": 0
+   },
+   "west": {
+    "to": 14077,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14077,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the freezing \nmountainside. All around you is white snow and  shattered ice. In the \ndistance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14076,
+    "description": "The snowy ground narrows onto a ledge.",
+    "key": 0
+   },
+   "east": {
+    "to": 14085,
+    "key": 0
+   },
+   "south": {
+    "to": 14082,
+    "key": 0
+   },
+   "west": {
+    "to": 14078,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14078,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the freezing \nmountainside. All around you is white snow and shattered ice. In the \ndistance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14081,
+    "key": 0
+   },
+   "east": {
+    "to": 14084,
+    "key": 0
+   },
+   "south": {
+    "to": 14077,
+    "key": 0
+   },
+   "west": {
+    "to": 14079,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14079,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the freezing \nmountainside. All around you is white snow and shattered ice. In the \ndistance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14078,
+    "key": 0
+   },
+   "east": {
+    "to": 14080,
+    "key": 0
+   },
+   "south": {
+    "to": 14083,
+    "key": 0
+   },
+   "west": {
+    "to": 14077,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14080,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the freezing \nmountainside. All around you is white snow and shattered ice. In the \ndistance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14083,
+    "key": 0
+   },
+   "east": {
+    "to": 14081,
+    "key": 0
+   },
+   "south": {
+    "to": 14079,
+    "key": 0
+   },
+   "west": {
+    "to": 14082,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14081,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the freezing\nmountainside.  All around you is white snow and shattered ice.  In the\ndistance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14086,
+    "description": "A large clearing of snow.",
+    "key": 0
+   },
+   "east": {
+    "to": 14078,
+    "key": 0
+   },
+   "south": {
+    "to": 14082,
+    "key": 0
+   },
+   "west": {
+    "to": 14080,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14082,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the freezing \nmountainside. All around you is white snow and shattered ice. In the \ndistance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14080,
+    "key": 0
+   },
+   "east": {
+    "to": 14085,
+    "key": 0
+   },
+   "south": {
+    "to": 14077,
+    "key": 0
+   },
+   "west": {
+    "to": 14081,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14083,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the freezing \nmountainside. All around you is white snow and shattered ice. In the \ndistance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14079,
+    "key": 0
+   },
+   "east": {
+    "to": 14084,
+    "key": 0
+   },
+   "south": {
+    "to": 14080,
+    "key": 0
+   },
+   "west": {
+    "to": 14085,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14084,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the \nfreezing mountainside. All around you is white snow and shattered ice. \nIn the distance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14085,
+    "key": 0
+   },
+   "east": {
+    "to": 14078,
+    "key": 0
+   },
+   "south": {
+    "to": 14081,
+    "key": 0
+   },
+   "west": {
+    "to": 14083,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14085,
+  "name": "An snowbound mountainside",
+  "description": "You find yourself trudging knee-deep in snow as you navigate the \nfreezing mountainside. All around you is white snow and shattered ice. \nIn the distance you hear something's roar echo through the mountain.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14083,
+    "key": 0
+   },
+   "east": {
+    "to": 14082,
+    "key": 0
+   },
+   "south": {
+    "to": 14077,
+    "key": 0
+   },
+   "west": {
+    "to": 14084,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14086,
+  "name": "The lair of the white dragon",
+  "description": "You stand in a large iced-over clearing of rocks.  Snow lies thickly over\neverything, covering up most, but not all, of the bones that lie scattered\naround.  Something huge lives here, something huge and very cold.\n",
+  "sector_type": 5,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 14081,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14087,
+  "name": "At the end of a pier over the black lake",
+  "description": "You stand at the end of the pier but mist hangs heavily over the lake\nblocking most of the view.  It is from here that Charon the boatkeeper takes\nsome the lost souls to hell and you had best not interfere with any of the\nghostly avatars he sends to conduct his work here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 14040,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14088,
+  "name": "On an unused road in a misty valley",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for \na long, long time. Mist hangs heavily in the air blocking out much of \nthe light and making it seem like perpetual night covers the valley.\nThe roadway leads east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14030,
+    "key": 0
+   },
+   "west": {
+    "to": 14089,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14089,
+  "name": "At a gate in the misty road",
+  "description": "You walk along a dirty old road that looks as if it hasn't been used for\na long, long time.  Mist hangs heavily in the air blocking out much of the\nlight and making it seem like perpetual night covers the valley.  Finally\nyou stumble into a broken, rusty gate that hangs loosely in the wind.  On\nthe other side the mist hangs even more heavily and all you can see is a\ndark open area with large moving shapes within it.  The road itself leads\nback east while the clearing opens out to the west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob"],
+  "exits": {
+   "east": {
+    "to": 14088,
+    "key": 0
+   },
+   "west": {
+    "to": 14095,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14090,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14099,
+    "key": 0
+   },
+   "east": {
+    "to": 14091,
+    "key": 0
+   },
+   "south": {
+    "to": 14093,
+    "key": 0
+   },
+   "west": {
+    "to": 14092,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14091,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14279,
+    "key": 0
+   },
+   "east": {
+    "to": 14094,
+    "key": 0
+   },
+   "south": {
+    "to": 14092,
+    "key": 0
+   },
+   "west": {
+    "to": 14090,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14092,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14280,
+    "key": 0
+   },
+   "east": {
+    "to": 14090,
+    "key": 0
+   },
+   "south": {
+    "to": 14095,
+    "key": 0
+   },
+   "west": {
+    "to": 14091,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14093,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14096,
+    "key": 0
+   },
+   "east": {
+    "to": 14094,
+    "key": 0
+   },
+   "south": {
+    "to": 14090,
+    "key": 0
+   },
+   "west": {
+    "to": 14095,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14094,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14097,
+    "key": 0
+   },
+   "east": {
+    "to": 14091,
+    "key": 0
+   },
+   "south": {
+    "to": 14095,
+    "key": 0
+   },
+   "west": {
+    "to": 14093,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14095,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14092,
+    "key": 0
+   },
+   "east": {
+    "to": 14089,
+    "key": 0
+   },
+   "south": {
+    "to": 14098,
+    "key": 0
+   },
+   "west": {
+    "to": 14094,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14096,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14093,
+    "key": 0
+   },
+   "east": {
+    "to": 14097,
+    "key": 0
+   },
+   "south": {
+    "to": 14099,
+    "key": 0
+   },
+   "west": {
+    "to": 14098,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14097,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14094,
+    "key": 0
+   },
+   "east": {
+    "to": 14279,
+    "key": 0
+   },
+   "south": {
+    "to": 14098,
+    "key": 0
+   },
+   "west": {
+    "to": 14096,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14098,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14096,
+    "key": 0
+   },
+   "east": {
+    "to": 14095,
+    "key": 0
+   },
+   "south": {
+    "to": 14280,
+    "key": 0
+   },
+   "west": {
+    "to": 14097,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14099,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14279,
+    "key": 0
+   },
+   "east": {
+    "to": 14096,
+    "key": 0
+   },
+   "south": {
+    "to": 14090,
+    "key": 0
+   },
+   "west": {
+    "to": 14281,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14101,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14102,
+    "key": 0
+   },
+   "up": {
+    "to": 341,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14102,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14101,
+    "key": 0
+   },
+   "south": {
+    "to": 14103,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14103,
+  "name": "A pitch-black tunnel",
+  "description": "Your light flickers and dies, only to flare again. Somehow even the \nshadows themselves seem to be getting darker.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14102,
+    "key": 0
+   },
+   "east": {
+    "to": 14104,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14104,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14105,
+    "key": 0
+   },
+   "west": {
+    "to": 14103,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14105,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14104,
+    "key": 0
+   },
+   "east": {
+    "to": 14106,
+    "key": 0
+   },
+   "south": {
+    "to": 14108,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14106,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14107,
+    "key": 0
+   },
+   "west": {
+    "to": 14105,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14107,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14109,
+    "key": 0
+   },
+   "west": {
+    "to": 14106,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14108,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14105,
+    "key": 0
+   },
+   "south": {
+    "to": 14111,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14109,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14107,
+    "key": 0
+   },
+   "east": {
+    "to": 14110,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14110,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14113,
+    "key": 0
+   },
+   "west": {
+    "to": 14109,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14111,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14108,
+    "key": 0
+   },
+   "east": {
+    "to": 14112,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14112,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14115,
+    "key": 0
+   },
+   "west": {
+    "to": 14111,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14113,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14110,
+    "key": 0
+   },
+   "east": {
+    "to": 14114,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14114,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\nThe tunnel has hit a dead end here and the only way back is west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "west": {
+    "to": 14113,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14115,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14112,
+    "key": 0
+   },
+   "south": {
+    "to": 14119,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14116,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14117,
+    "key": 0
+   },
+   "south": {
+    "to": 14122,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14117,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14123,
+    "key": 0
+   },
+   "west": {
+    "to": 14116,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14118,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14119,
+    "key": 0
+   },
+   "south": {
+    "to": 14127,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14119,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14115,
+    "key": 0
+   },
+   "east": {
+    "to": 14120,
+    "key": 0
+   },
+   "south": {
+    "to": 14128,
+    "key": 0
+   },
+   "west": {
+    "to": 14118,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14120,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14121,
+    "key": 0
+   },
+   "west": {
+    "to": 14119,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14121,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14129,
+    "key": 0
+   },
+   "west": {
+    "to": 14120,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14122,
+  "name": "A small underground pool",
+  "description": "You stumble out into a broad open cavern.  Some of your light shines on a\npool of water that lies here stagnant and uninviting.  On closer inspection\nyou realise that the water isn't actually water but thinned out blood that's\nseeped from the ceiling and walls to form a sticky wet puddle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14116,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14123,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14117,
+    "key": 0
+   },
+   "south": {
+    "to": 14130,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14124,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14125,
+    "key": 0
+   },
+   "south": {
+    "to": 14133,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14125,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14134,
+    "key": 0
+   },
+   "west": {
+    "to": 14124,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14126,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14127,
+    "key": 0
+   },
+   "south": {
+    "to": 14135,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14127,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14118,
+    "key": 0
+   },
+   "west": {
+    "to": 14126,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14128,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14119,
+    "key": 0
+   },
+   "south": {
+    "to": 14137,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14129,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14121,
+    "key": 0
+   },
+   "south": {
+    "to": 14138,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14130,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14123,
+    "key": 0
+   },
+   "east": {
+    "to": 14131,
+    "key": 0
+   },
+   "south": {
+    "to": 14140,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14131,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14132,
+    "key": 0
+   },
+   "west": {
+    "to": 14130,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14132,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14142,
+    "key": 0
+   },
+   "west": {
+    "to": 14131,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14133,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14124,
+    "key": 0
+   },
+   "east": {
+    "to": 14134,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14134,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14125,
+    "key": 0
+   },
+   "east": {
+    "to": 14135,
+    "key": 0
+   },
+   "south": {
+    "to": 14143,
+    "key": 0
+   },
+   "west": {
+    "to": 14133,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14135,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14126,
+    "key": 0
+   },
+   "west": {
+    "to": 14134,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14136,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\nThe tunnel ends here and the only way out is back east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14137,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14137,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14128,
+    "key": 0
+   },
+   "west": {
+    "to": 14136,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14138,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14129,
+    "key": 0
+   },
+   "east": {
+    "to": 14139,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14139,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14140,
+    "key": 0
+   },
+   "south": {
+    "to": 14144,
+    "key": 0
+   },
+   "west": {
+    "to": 14138,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14140,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14130,
+    "key": 0
+   },
+   "west": {
+    "to": 14139,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14141,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14142,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14142,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14132,
+    "key": 0
+   },
+   "west": {
+    "to": 14141,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14143,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14134,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14144,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14139,
+    "key": 0
+   },
+   "south": {
+    "to": 14148,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14145,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14146,
+    "key": 0
+   },
+   "south": {
+    "to": 14151,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14146,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14152,
+    "key": 0
+   },
+   "west": {
+    "to": 14145,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14147,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14148,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14148,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\nThe tunnels branch off in all directions from here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14144,
+    "key": 0
+   },
+   "east": {
+    "to": 14149,
+    "key": 0
+   },
+   "south": {
+    "to": 14153,
+    "key": 0
+   },
+   "west": {
+    "to": 14147,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14149,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14150,
+    "key": 0
+   },
+   "west": {
+    "to": 14148,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14150,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14151,
+    "key": 0
+   },
+   "south": {
+    "to": 14154,
+    "key": 0
+   },
+   "west": {
+    "to": 14149,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14151,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14145,
+    "key": 0
+   },
+   "east": {
+    "to": 14152,
+    "key": 0
+   },
+   "west": {
+    "to": 14150,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14152,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14146,
+    "key": 0
+   },
+   "west": {
+    "to": 14151,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14153,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14148,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14154,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14150,
+    "key": 0
+   },
+   "south": {
+    "to": 14159,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14155,
+  "name": "In a dimly lit tunnel",
+  "description": "Dull yellow lamps provide light in the tunnel. Around you dwarves scurry \npast in hurried perperation for some coming battle. To the north and \nsouth are small rooms and the tunnel heads east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 14276,
+    "key": 0
+   },
+   "east": {
+    "to": 14156,
+    "key": 0
+   },
+   "south": {
+    "to": 14277,
+    "key": 0
+   },
+   "west": {
+    "to": 14274,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14156,
+  "name": "A dimly lit tunnel",
+  "description": "The tunnel here has been lit by some weak lamps. To the west you can \nhear the sounds of people working in a hurry. East of you a part of the \ntunnel seems to have been collapsed in order to cover up this part of \nthe tunnel.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 14157,
+    "keyword": "secret collapse rocks",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 14155,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14157,
+  "name": "A pitch-black tunnel",
+  "description": "You have come to a dead-end in the tunnels. The west wall seems to have \nbeen collapsed and buried as if on purpose. It doesn't seem all that \nsolidly bloacked though. Other than that nothing but darkness surrounds you.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14158,
+    "key": 0
+   },
+   "west": {
+    "to": 14156,
+    "keyword": "secret collapse rocks",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14158,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14159,
+    "key": 0
+   },
+   "west": {
+    "to": 14157,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14159,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14154,
+    "key": 0
+   },
+   "east": {
+    "to": 14160,
+    "key": 0
+   },
+   "west": {
+    "to": 14158,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14160,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14161,
+    "key": 0
+   },
+   "west": {
+    "to": 14159,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14161,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14162,
+    "key": 0
+   },
+   "west": {
+    "to": 14160,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14162,
+  "name": "A pitch-black tunnel",
+  "description": "Shadows flicker about you in the haze of your light and receeding echoes \nhaunt your steps. The darkness encloses you in a cold embrace and only \nthe sounds of your own breathing are here to keep you company...or is \nthat a scraping sound you hear in the distance...\nA faint breeze is coming from the south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "south": {
+    "to": 14163,
+    "key": 0
+   },
+   "west": {
+    "to": 14161,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14163,
+  "name": "In a darkened tunnel",
+  "description": "The tunnel here is very dark and quiet. To the north the darkness is \ncomplete with the tunnel disappearing into it. South of you some light \ncan be seen coming from a hole in the roof.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14162,
+    "key": 0
+   },
+   "south": {
+    "to": 14164,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14164,
+  "name": "Beneath a hole",
+  "description": "You stand beneath a hole in the ground.  North of you some darkened\ntunnels stretch out into northingness, while up above the sky is shadowy and\novercast.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14163,
+    "key": 0
+   },
+   "up": {
+    "to": 14165,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14165,
+  "name": "Outside a dark cave",
+  "description": "You stand at the end of a rocky pathway through high shadowy mountains. \nA dark cave leads into the ground here, but light doesn't seem to penetrate\nmore than a few metres.  From the east a howl of great anguish and loss\nrides in on the chill winds.  The path leads east into the mountain range or\nyou can go down into the cave.\n",
+  "sector_type": 4,
+  "room_flags": ["dark", "no_mob"],
+  "exits": {
+   "east": {
+    "to": 14166,
+    "key": 0
+   },
+   "down": {
+    "to": 14164,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14166,
+  "name": "A dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened. Dark clouds and \nthick mists overhang the entire area, making it hard to see what is to come.\nThe passage continues east and west.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14167,
+    "key": 0
+   },
+   "west": {
+    "to": 14165,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14167,
+  "name": "A dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened. Dark clouds and \nthick mists overhang the entire area, making it hard to see what is to come.\nThe passage leads north and west.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14168,
+    "key": 0
+   },
+   "west": {
+    "to": 14166,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14168,
+  "name": "A dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened. Dark clouds and \nthick mists overhang the entire area, making it hard to see what is to come.\nThe passage continues north and south.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14169,
+    "key": 0
+   },
+   "south": {
+    "to": 14167,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14169,
+  "name": "A dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened. Dark clouds and \nthick mists overhang the entire area, making it hard to see what is to come.\nThe passage continues east and south.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14170,
+    "key": 0
+   },
+   "south": {
+    "to": 14168,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14170,
+  "name": "A dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened. Dark clouds and \nthick mists overhang the entire area, making it hard to see what is to come.\nThe passage continues north and west.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14171,
+    "key": 0
+   },
+   "west": {
+    "to": 14169,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14171,
+  "name": "A dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened. Dark clouds and \nthick mists overhang the entire area, making it hard to see what is to come.\nThe passage continues east and south.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14172,
+    "key": 0
+   },
+   "south": {
+    "to": 14170,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14172,
+  "name": "At the base of a mountain in a dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened. Dark clouds and \nthick mists overhang the entire area, making it hard to see what is to come.\nThe passage heads west or you can go up into the moutains.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "west": {
+    "to": 14171,
+    "key": 0
+   },
+   "up": {
+    "to": 14000,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14173,
+  "name": "At the base of a mist enshrouded mountain",
+  "description": "You stumble down into the base of a tall mountain enshrouded in dark\nmists.  Howling winds sweep down upon you, chilling you to the soul.  To the\neast a darkened pathway leads through the mountains while a rough trail\nheads up into the moutains.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14174,
+    "key": 0
+   },
+   "up": {
+    "to": 14067,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14174,
+  "name": "A dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened.  On the ground\nsmall pools of dark liquid have accumulated and congealed.  At a second\nglance you realise it is blood and that the drops are quite recent; it\nalmost seems as if someone has been dragged through here.  A soft moaning\nsound comes from the south while the passage continues east to even darker\nregions or west towards a large mountain.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "east": {
+    "to": 14175,
+    "key": 0
+   },
+   "south": {
+    "to": 14073,
+    "key": 0
+   },
+   "west": {
+    "to": 14173,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14175,
+  "name": "A bend in the dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened.  On the ground\nsmall pools of dark liquid have accumulated and congealed.  At a second\nglance you realise it is blood and that the drops are quite recent; it\nalmost seems as if someone has been dragged through here.  Some statues of\nhuge demonic beings have been erected here.  Life size busts of many greater\ndemons such as Orcus and Demogorgon line the pathway.  The passage bends\naround the moutains here and heads south to some large structure or west to\na large mountain.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 14176,
+    "key": 0
+   },
+   "west": {
+    "to": 14174,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14176,
+  "name": "A dark rocky pathway",
+  "description": "The path through the mountains is subdued and darkened.  On the ground\nsmall pools of dark liquid have accumulated and congealed.  At a second\nglance you realise it is blood and that the drops are quite recent; it\nalmost seems as if someone has been dragged through here.  To the south you\ncan see a small structure of some sort in the rocks.  Statues of evil beings\nboth well known to you and unrecognisable line the path.  The passage\ncontinues north and south.\n",
+  "sector_type": 4,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14175,
+    "key": 0
+   },
+   "south": {
+    "to": 14177,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14177,
+  "name": "Before the bone gates",
+  "description": "The pathway through the mountains ends here at a huge set of gates made\nof bone.  A pair of huge arching spines constitute the frame of the gate\nwhile blackened and charred plates of over-lapping demon bone cascade down\nto fill in the gate's body.  It is beyond comprehension what could sort of\ncreature could have had such bones.  The path leads north into the\nmountains, while trough the gateway you can hear faint sounds of demonic\nlaughter....\n",
+  "sector_type": 4,
+  "room_flags": ["dark", "no_mob"],
+  "exits": {
+   "north": {
+    "to": 14176,
+    "key": 0
+   },
+   "south": {
+    "to": 14178,
+    "keyword": "gate bonegate",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14178,
+  "name": "Entrance to the courtyards",
+  "description": "You stand at the entrance to a long courtyard.  Strangely enough no\nlights are provided, the only ones being your own.  A great gate of bone\nlies to the north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14177,
+    "keyword": "gate bonegate",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 14180,
+    "key": 0
+   }
+  },
+  "extra_descr": [
+   {
+    "keyword": "bone gate",
+    "description": "A pair of huge arching spines constitute the frame of the gate while \nblackened and charred plates of  over-lapping demon bone cascade down to \nfill in the gate's body \n"
+   }
+  ]
+ },
+ {
+  "vnum": 14179,
+  "name": "Northwest corner of a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14180,
+    "key": 0
+   },
+   "south": {
+    "to": 14182,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14180,
+  "name": "Northern end of courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that \nshatters the shadows that prey on your sanity. Demonic screams resound \nall around you. The courtyard seem more like the entrance to hell than a \ncastle.\nTo the north you see a massive gate, all other directions lead further \ninto the courts.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14178,
+    "key": 0
+   },
+   "east": {
+    "to": 14181,
+    "key": 0
+   },
+   "south": {
+    "to": 14183,
+    "key": 0
+   },
+   "west": {
+    "to": 14179,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14181,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that \nshatters the shadows that prey on your sanity. Demonic screams resound  \nall around you. The courtyard seem more like the entrance to hell than a \ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 14184,
+    "key": 0
+   },
+   "west": {
+    "to": 14180,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14182,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14179,
+    "key": 0
+   },
+   "east": {
+    "to": 14183,
+    "key": 0
+   },
+   "south": {
+    "to": 14186,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14183,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14180,
+    "key": 0
+   },
+   "east": {
+    "to": 14184,
+    "key": 0
+   },
+   "south": {
+    "to": 14187,
+    "key": 0
+   },
+   "west": {
+    "to": 14182,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14184,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that \nshatters the shadows that prey on your sanity. Demonic screams resound \nall around you. The courtyard seem more like the entrance to hell than a \ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14181,
+    "key": 0
+   },
+   "south": {
+    "to": 14188,
+    "key": 0
+   },
+   "west": {
+    "to": 14183,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14185,
+  "name": "Below a staircase",
+  "description": "Darkness encroaches all around you and it is only your own light that \nshatters the shadows that prey on your sanity. Demonic screams resound \nall around you.\nA set of stairs is here leading up onto some kind of outside battlement.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14186,
+    "key": 0
+   },
+   "up": {
+    "to": 14207,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14186,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14182,
+    "key": 0
+   },
+   "east": {
+    "to": 14187,
+    "key": 0
+   },
+   "south": {
+    "to": 14190,
+    "key": 0
+   },
+   "west": {
+    "to": 14185,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14187,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14183,
+    "key": 0
+   },
+   "east": {
+    "to": 14188,
+    "key": 0
+   },
+   "south": {
+    "to": 14191,
+    "key": 0
+   },
+   "west": {
+    "to": 14186,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14188,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14184,
+    "key": 0
+   },
+   "east": {
+    "to": 14189,
+    "key": 0
+   },
+   "south": {
+    "to": 14192,
+    "key": 0
+   },
+   "west": {
+    "to": 14187,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14189,
+  "name": "Below a staircase",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  A set of stairs is here leading up onto some kind of outside\nbattlement.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14188,
+    "key": 0
+   },
+   "up": {
+    "to": 14208,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14190,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14186,
+    "key": 0
+   },
+   "east": {
+    "to": 14191,
+    "key": 0
+   },
+   "south": {
+    "to": 14193,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14191,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14187,
+    "key": 0
+   },
+   "east": {
+    "to": 14192,
+    "key": 0
+   },
+   "south": {
+    "to": 14194,
+    "key": 0
+   },
+   "west": {
+    "to": 14190,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14192,
+  "name": "In a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14188,
+    "key": 0
+   },
+   "south": {
+    "to": 14195,
+    "key": 0
+   },
+   "west": {
+    "to": 14191,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14193,
+  "name": "Southwestern corner of a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14190,
+    "key": 0
+   },
+   "east": {
+    "to": 14194,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14194,
+  "name": "Southern end of a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.  To the south you see an alcove containing a set of stairs leading\nup.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14191,
+    "key": 0
+   },
+   "east": {
+    "to": 14195,
+    "key": 0
+   },
+   "south": {
+    "to": 14196,
+    "key": 0
+   },
+   "west": {
+    "to": 14193,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14195,
+  "name": "Southeastern corner of a courtyard",
+  "description": "Darkness encroaches all around you and it is only your own light that\nshatters the shadows that prey on your sanity.  Demonic screams resound all\naround you.  The courtyard seem more like the entrance to hell than a\ncastle.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14192,
+    "key": 0
+   },
+   "west": {
+    "to": 14194,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14196,
+  "name": "Below a staircase",
+  "description": "Darkness encroaches all around you and it is only your own light that \nshatters the shadows that prey on your sanity. Demonic screams resound \nall around you. A stair case ascends into the keep, although the screams \nof agony that you can hear do not sound very inviting.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14194,
+    "key": 0
+   },
+   "up": {
+    "to": 14220,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14197,
+  "name": "Top of the northwest battlement tower",
+  "description": "You stand on a tower that has been upraised to help maintain watch over \nthe surrounding mountains. The darkness that seems to perpetuate itself \nin everything arund here doesn't allow much to be seen though. It makes \nyou wonder what sort of dark creature could possibly be fit for such guard duty.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "down": {
+    "to": 14269,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14198,
+  "name": "On the northern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14199,
+    "key": 0
+   },
+   "west": {
+    "to": 14269,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14199,
+  "name": "On the northern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14200,
+    "key": 0
+   },
+   "west": {
+    "to": 14198,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14200,
+  "name": "On the northern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_gate"],
+  "exits": {
+   "east": {
+    "to": 14201,
+    "key": 0
+   },
+   "west": {
+    "to": 14199,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14201,
+  "name": "On the northeastern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_gate"],
+  "exits": {
+   "south": {
+    "to": 14204,
+    "key": 0
+   },
+   "west": {
+    "to": 14200,
+    "key": 0
+   },
+   "up": {
+    "to": 14202,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14202,
+  "name": "Top of the northeast battlement tower",
+  "description": "You stand on a tower that has been upraised to help maintain watch over \nthe surrounding mountains. The darkness that seems to perpetuate itself \nin everything arund here doesn't allow much to be seen though. It makes \nyou wonder what sort of dark creature could possibly be fit for such guard duty.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_gate"],
+  "exits": {
+   "down": {
+    "to": 14201,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14203,
+  "name": "On the western battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 14269,
+    "key": 0
+   },
+   "south": {
+    "to": 14205,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14204,
+  "name": "On the eastern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 14201,
+    "key": 0
+   },
+   "south": {
+    "to": 14206,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14205,
+  "name": "On the western battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 14203,
+    "key": 0
+   },
+   "south": {
+    "to": 14207,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14206,
+  "name": "On the eastern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 14204,
+    "key": 0
+   },
+   "south": {
+    "to": 14208,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14207,
+  "name": "On the western battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_gate"],
+  "exits": {
+   "north": {
+    "to": 14205,
+    "key": 0
+   },
+   "south": {
+    "to": 14209,
+    "key": 0
+   },
+   "down": {
+    "to": 14185,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14208,
+  "name": "On the eastern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14206,
+    "key": 0
+   },
+   "south": {
+    "to": 14210,
+    "key": 0
+   },
+   "down": {
+    "to": 14189,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14209,
+  "name": "On the western battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14207,
+    "key": 0
+   },
+   "south": {
+    "to": 14211,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14210,
+  "name": "On the eastern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14208,
+    "key": 0
+   },
+   "south": {
+    "to": 14212,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14211,
+  "name": "On the western battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14209,
+    "key": 0
+   },
+   "south": {
+    "to": 14213,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14212,
+  "name": "On the eastern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14210,
+    "key": 0
+   },
+   "south": {
+    "to": 14217,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14213,
+  "name": "On the southwestern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14211,
+    "key": 0
+   },
+   "east": {
+    "to": 14214,
+    "key": 0
+   },
+   "up": {
+    "to": 14218,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14214,
+  "name": "On the southern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14215,
+    "key": 0
+   },
+   "west": {
+    "to": 14213,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14215,
+  "name": "On the southern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14216,
+    "key": 0
+   },
+   "west": {
+    "to": 14214,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14216,
+  "name": "On the southern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14217,
+    "key": 0
+   },
+   "west": {
+    "to": 14215,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14217,
+  "name": "On the southeastern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14212,
+    "key": 0
+   },
+   "west": {
+    "to": 14216,
+    "key": 0
+   },
+   "up": {
+    "to": 14219,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14218,
+  "name": "Top of the southwest battlement tower",
+  "description": "You stand on a tower that has been upraised to help maintain watch over \nthe surrounding mountains. The darkness that seems to perpetuate itself \nin everything arund here doesn't allow much to be seen though. It makes \nyou wonder what sort of dark creature could possibly be fit for such guard duty.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "down": {
+    "to": 14213,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14219,
+  "name": "Top of the southeast battlement tower",
+  "description": "You stand on a tower that has been upraised to help maintain watch over \nthe surrounding mountains. The darkness that seems to perpetuate itself \nin everything arund here doesn't allow much to be seen though. It makes \nyou wonder what sort of dark creature could possibly be fit for such guard duty.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "down": {
+    "to": 14217,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14220,
+  "name": "Top of a stairwell",
+  "description": "You are at the top of a staircase leading down. From all around you the \nsounds of pain and suffering can be heard, but it is from the northern \ndoorway that it is most prevailent...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14223,
+    "keyword": "black skull door",
+    "flags": ["isdoor", "closed"]
+   },
+   "down": {
+    "to": 14196,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14221,
+  "name": "A small alcove in the torture chambers",
+  "description": "A large rack used to rip the limbs off living victims has been placed in \nthis corner. Blood is pooled on the table and a pair of torn-off arms \nlie discarded on the ground.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14222,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14222,
+  "name": "The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that \nthe acquisition of corpses to raise is more than just a butchers job, \nit's an art form here. To the west is a small alcove.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14227,
+    "key": 0
+   },
+   "east": {
+    "to": 14223,
+    "key": 0
+   },
+   "west": {
+    "to": 14221,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14223,
+  "name": "In The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that \nthe acquisition of corpses to raise is more than just a butchers job, \nit's an art form here.\nA black door with a skull carved into it leads south out of this room of \ndepravity.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14228,
+    "key": 0
+   },
+   "east": {
+    "to": 14224,
+    "key": 0
+   },
+   "south": {
+    "to": 14220,
+    "keyword": "black skull door",
+    "flags": ["isdoor", "closed"]
+   },
+   "west": {
+    "to": 14222,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14224,
+  "name": "The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that \nthe acquisition of corpses to raise is more than just a butchers job, \nit's an art form here. To the east is a small alcove.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14229,
+    "key": 0
+   },
+   "east": {
+    "to": 14225,
+    "key": 0
+   },
+   "west": {
+    "to": 14223,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14225,
+  "name": "A small alcove in the torture chambers",
+  "description": "A set of huge sharp steel spikes stand upright in the floor. Blood and \nshredded bits of flesh coat them all in liberal amounts, making you \nrealise they are in frequent use.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14224,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14226,
+  "name": "A small alcove in the torture chambers",
+  "description": "Chains rimmed with razor sharp edges hang from the ceiling and extend to \nthe floor. The ripped up bodies of recently tortured victims dangle in \nbloody chunks.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14227,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14227,
+  "name": "The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that \nthe acquisition of corpses to raise is more than just a butchers job, \nit's an art form here. To the west is a small alcove.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14232,
+    "key": 0
+   },
+   "east": {
+    "to": 14228,
+    "key": 0
+   },
+   "south": {
+    "to": 14222,
+    "key": 0
+   },
+   "west": {
+    "to": 14226,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14228,
+  "name": "The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that \nthe acquisition of corpses to raise is more than just a butchers job, \nit's an art form here.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14233,
+    "key": 0
+   },
+   "east": {
+    "to": 14229,
+    "key": 0
+   },
+   "south": {
+    "to": 14223,
+    "key": 0
+   },
+   "west": {
+    "to": 14227,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14229,
+  "name": "The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that \nthe acquisition of corpses to raise is more than just a butchers job, \nit's an art form here. To the east is a small alcove.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14234,
+    "key": 0
+   },
+   "east": {
+    "to": 14230,
+    "key": 0
+   },
+   "south": {
+    "to": 14224,
+    "key": 0
+   },
+   "west": {
+    "to": 14228,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14230,
+  "name": "A small alcove in the torture chambers",
+  "description": "Some wierd complex device made to inflict mortal pain and suffering is \nhere. Although liberal amounts of blood drip from it there is nobody \ncurrently in it.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14229,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14231,
+  "name": "A small alcove in the torture chambers",
+  "description": "A pit full of glowing orange coals lies in the centre of this alcove. \nThe smell of roasted flesh and burnt meat permeates the room.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14232,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14232,
+  "name": "The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that \nthe acquisition of corpses to raise is more than just a butchers job, \nit's an art form here.\nTo the west is a small alcove while a black door with a skull carved \ninto it lies north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14236,
+    "keyword": "black skull door",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 14233,
+    "key": 0
+   },
+   "south": {
+    "to": 14227,
+    "key": 0
+   },
+   "west": {
+    "to": 14231,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14233,
+  "name": "The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that the acquisition of corpses to raise is more than just a butchers job, it's an art form here.\nAn alcove lies in the north wall.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14237,
+    "key": 0
+   },
+   "east": {
+    "to": 14234,
+    "key": 0
+   },
+   "south": {
+    "to": 14228,
+    "key": 0
+   },
+   "west": {
+    "to": 14232,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14234,
+  "name": "The torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell. It seems that \nthe acquisition of corpses to raise is more than just a butchers job, \nit's an art form here.\nTo the east is a small alcove while a black door with a skull caraved in \nit lies north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14238,
+    "keyword": "black skull door",
+    "flags": ["isdoor", "closed"]
+   },
+   "east": {
+    "to": 14235,
+    "key": 0
+   },
+   "south": {
+    "to": 14229,
+    "key": 0
+   },
+   "west": {
+    "to": 14233,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14235,
+  "name": "A small alcove in the torture chambers",
+  "description": "A hole in the roof lets a dozen purple tentacles descend into the room, \nflailing about wildly as they seek out living flesh to devour. As they \ntouch a dead body you watch in horror as acid spits and sizzles the dead \nmeat.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14234,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14236,
+  "name": "A blood soaked workroom",
+  "description": "Blood literally soaks this room. The walls, the floor, even the cieling \nare drenched in thick dripping red. Some horribly mutilated body parts \nlie discarded on the ground like some grotesque toys.\nMetal tools of various shapes and sizes line the walls ready for use on \nsome poor victim. Many of them still have bits of flesh attached to them.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 14232,
+    "keyword": "black skull door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14237,
+  "name": "The end of the torture chambers",
+  "description": "Devices of torture fill this room: devices ranging from simple \nthumb-screws to huge complex spiked mechanisms of some unknown purpose. \nSmall demons run about frantically operating them all, bringing pain and \nsuffering to the poor souls enslaved in this minor hell.\nA black door in the north wall poses your only obstacle in forging \nfurther past these chambers.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14239,
+    "keyword": "black skull door",
+    "key": 14038,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 14233,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14238,
+  "name": "In a corpse filled room",
+  "description": "This room looks like the garbage room: bodies lies mangled and discarded \nlike broken toys and large boxes filled with hacked limbs line the wall. \nYou think that some of the bodies, and maybe even some of the limbs, are \nnot quite as dead as they should be...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 14234,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14239,
+  "name": "Under a staircase",
+  "description": "You are at the bottom of a winding staircsae leading up into god knows \nwhat. To the south you can hear the screams of great pain and suffering.\nA black door is in the southern wall.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 14237,
+    "keyword": "black door",
+    "key": 14038,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "up": {
+    "to": 14240
+   }
+  }
+ },
+ {
+  "vnum": 14240,
+  "name": "At the top of a staircase",
+  "description": "You are at the top of a winding staircase going down.  Black marble\nfloors and walls surround you in dark opulance.  Along the walls carved\nstatues of some demonic beings stare back at you.  It looks like someone has\nput a lot of time and resources into making this place appear rich and\nelegant.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 14242,
+    "key": 0
+   },
+   "down": {
+    "to": 14239
+   }
+  }
+ },
+ {
+  "vnum": 14241,
+  "name": "At a corner in the corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads east and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14242,
+    "key": 0
+   },
+   "south": {
+    "to": 14245,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14242,
+  "name": "In a corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  A side passage leads north to some stairs going down.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14240,
+    "key": 0
+   },
+   "east": {
+    "to": 14243,
+    "key": 0
+   },
+   "west": {
+    "to": 14241,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14243,
+  "name": "At a corner in the corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nalls carved statues of some demonic beings stare back at you.  It looks like\nsomeone has placed a lot of resources into making this place appear rich and\nelegant.  The corridor heads south and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "south": {
+    "to": 14248,
+    "key": 0
+   },
+   "west": {
+    "to": 14242,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14244,
+  "name": "In a bare room",
+  "description": "This room is bare. Nothing but black marble floors and walls.\nA door leads back east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14245,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14245,
+  "name": "In a corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads north and south.  There are doors in\nthe east and west walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14241,
+    "key": 0
+   },
+   "east": {
+    "to": 14246,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 14250,
+    "key": 0
+   },
+   "west": {
+    "to": 14244,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14246,
+  "name": "In a desecrated room",
+  "description": "Some kind of unholy shrine has been erected here. A dark altar of \nebonite dominates the room and various unholy symbols are carved into a \nlarge pentagram on the floor. A door leads back west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14245,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14247,
+  "name": "In a dark room",
+  "description": "The darkness in here is total, as if someone was trying to avoid the light.\nA door leads back east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14248,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14248,
+  "name": "In a corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads north and south.  There are doors in\nthe east and west walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14243,
+    "key": 0
+   },
+   "east": {
+    "to": 14249,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 14251,
+    "key": 0
+   },
+   "west": {
+    "to": 14247,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14249,
+  "name": "In a bare room",
+  "description": "This room is bare. Nothing but black marble floor and walls.\nA door leads back west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14248,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14250,
+  "name": "In a corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14245,
+    "key": 0
+   },
+   "south": {
+    "to": 14253,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14251,
+  "name": "In a corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads north and south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14248,
+    "key": 0
+   },
+   "south": {
+    "to": 14256,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14252,
+  "name": "In a burnt out room",
+  "description": "The furnishing of this room has been badly charred and scorched. Even \nthe marble shows signs of cracking under some sort of intense heating.\nA door leads back east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14253,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14253,
+  "name": "In a corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads north and south.  There are doors in\nthe east and west walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14250,
+    "key": 0
+   },
+   "east": {
+    "to": 14254,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 14258,
+    "key": 0
+   },
+   "west": {
+    "to": 14252,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14254,
+  "name": "In a bare room",
+  "description": "This room is bare. Nothing but black marble floor and walls.\nA door leads back west\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14253,
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14255,
+  "name": "In a well well furnished room",
+  "description": "Beautiful furnishings have been placed here for some occupant. Much of \nit contains iron and and adamantite, but you see no mithril, which is \nstrange since mithril is far more prefered for rich furnishings.\nA door leads back east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14256,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14256,
+  "name": "In a corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads north and south.  There are doors in\nthe east and west walls.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14251,
+    "key": 0
+   },
+   "east": {
+    "to": 14257,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 14260,
+    "key": 0
+   },
+   "west": {
+    "to": 14255,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14257,
+  "name": "In a bare room",
+  "description": "Racks of weapons and armor line the walls. A pile of dead hacked bodies \nlie strewn about the room, as if used for weapons practice.\nA door leads back west\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14256,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14258,
+  "name": "At a corner in the corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads north and east.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14253,
+    "key": 0
+   },
+   "east": {
+    "to": 14259,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14259,
+  "name": "In a corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads east and west while a side passage\nleads south to some stairs going up.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14260,
+    "key": 0
+   },
+   "south": {
+    "to": 14261,
+    "key": 0
+   },
+   "west": {
+    "to": 14258,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14260,
+  "name": "At a corner in the corridor",
+  "description": "Black marble floors and walls surround you in dark opulance.  Along the\nwalls carved statues of some demonic beings stare back at you.  It looks\nlike someone has placed a lot of resources into making this place appear\nrich and elegant.  The corridor heads north and west.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14256,
+    "key": 0
+   },
+   "west": {
+    "to": 14259,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14261,
+  "name": "Below a staircase",
+  "description": "You stand at the base of some winding stairs leading up while black\nmarble floors and walls surround you in dark opulance.  Along the walls\ncarved statues of some demonic beings stare back at you.  It looks like\nsomeone has placed a lot of rescources into making this place appear rich\nand elegant.  The only way out if north into a corridor of black marble, or\nup the staircase.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14259,
+    "key": 0
+   },
+   "up": {
+    "to": 14262,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14262,
+  "name": "On a small landing",
+  "description": "Grotesque carnage greets you on this platform: twitching bodies lie \nhazzardly strewn about, many of them unrecognizable as anything you have \never seen before. Something or someone has slaughtered them. On closer \ninspection you realise they are more of the dark creatures of the keep, \nand someone has been killing them, someone very powerful.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14263,
+    "key": 0
+   },
+   "down": {
+    "to": 14261,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14263,
+  "name": "On a small landing",
+  "description": "The landing is littered with the corpses of unidentifiable creatures. \nSomeone has been bust clearing a path through here for some reason. \nAbove you a staircase winds up onto the keeps roof, while to the north \nsomething evil seems to be brooding.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "north": {
+    "to": 14267,
+    "description": "Something dark extinguishes all light you try to shine north.",
+    "key": 0
+   },
+   "south": {
+    "to": 14262,
+    "key": 0
+   },
+   "up": {
+    "to": 14264,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14264,
+  "name": "Out on the roof",
+  "description": "You are outside on the roof!\nWith a gasp of relief you breathe in fresh air and smell the crisp cold. \nBut before you can get too relieved a loud hiss erupts to the east of \nyou further along the roof.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall", "consecrated", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14265,
+    "key": 0
+   },
+   "down": {
+    "to": 14263,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14265,
+  "name": "A broad open platform",
+  "description": "This broad platform out on the roof has been built to accomodate the \nowner's horse. Or at least what passes as his horse.....\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14264,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14267,
+  "name": "Antechamber to the shadowlord's room",
+  "description": "This darkened room reminds you of a crypt.  Nothing stirs, not even the\nwind, and even cries of agony and despair seem muted and far off.  Statues\nof the many of the greater demons and devils of the Abyss' 666 layers have\nbeen erected here: Orcus, Demogorgon, Pazuzus, Asmodeus, Bael, Molok and\nothers stare back at you with such intensity you feel yourself cringing.  A\nlanding lies south and to the east a door blocks the way but not the\nprescence of something unspeakable.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14268,
+    "keyword": "door",
+    "key": 14096,
+    "flags": ["isdoor", "closed", "locked"]
+   },
+   "south": {
+    "to": 14263,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14268,
+  "name": "Inside the shadowlord's room",
+  "description": "This room has been built to accomodate the supervisor of the project \nbeing conducted here.\nIt is probably not a good idea to interrupt him, he is a busy devil after all...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors", "no_recall", "consecrated", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "west": {
+    "to": 14267,
+    "keyword": "door",
+    "key": 14096,
+    "flags": ["isdoor", "closed", "locked"]
+   }
+  }
+ },
+ {
+  "vnum": 14269,
+  "name": "On the northwestern battlements",
+  "description": "You are walking on a thick stone battlement that surrounds the outer \nwall of the keep. The perpetual night blocks the surrounding mountains, \nmaking you wonder what sort of creature could possible stand watch in \nsuch darkness. A clicking, scraping sound can be heard approaching you...\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_consecrate", "no_alarm", "bit_24"],
+  "exits": {
+   "east": {
+    "to": 14198,
+    "key": 0
+   },
+   "south": {
+    "to": 14203,
+    "key": 0
+   },
+   "up": {
+    "to": 14197,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14270,
+  "name": "A blocked passage way",
+  "description": "This end of the tunnel has been carefully blocked off by debris and rocks.\nHowever, careful inspection shows that there are some parts of the cave\nblock that appear moveable in the western part of the tunnel. Back to the\neast you hear the sounds of busy activity.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 14272,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14271,
+  "name": "In a dimly lit room",
+  "description": "Dull yellow lamps provide light to this room where dwarves hurry about \nin the frantic preperation for some coming battle. The only way out is \nto the south back to the tunnel.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "south": {
+    "to": 14272,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14272,
+  "name": "In a dimly lit tunnel",
+  "description": "Dull yellow lamps provide light in the tunnel. Around you dwarves scurry \npast in hurried perperation for some coming battle. To the north and \nsouth are small rooms and to the west the tunnel seems to end.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 14271,
+    "key": 0
+   },
+   "east": {
+    "to": 14274,
+    "key": 0
+   },
+   "south": {
+    "to": 14278,
+    "key": 0
+   },
+   "west": {
+    "to": 14270,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14273,
+  "name": "In a dimly lit room",
+  "description": "The dim yellow lighting reveals barrels of ale and old food scraps. This \nis obviously used to provide nourishment to the busy dwarves as they \nrush about preparing for some fight. A door leads east, while to the \nsouth the tunnel awaits.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "east": {
+    "to": 14275,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 14274,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14274,
+  "name": "In a dimly lit tunnel",
+  "description": "Dull yellow lamps provide light in the tunnel. Around you dwarves scurry \npast in hurried perperation for some coming battle. To the north is a \nside corridor, while the tunnel continues east and west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 14273,
+    "key": 0
+   },
+   "east": {
+    "to": 14155,
+    "key": 0
+   },
+   "west": {
+    "to": 14272,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14275,
+  "name": "The captains room",
+  "description": "The captain of the dwarves appears to have set up a make-shift \nheadquarters here. Maps showing battle plans and carefully prepared \nitinerarys are strewn all about. Seems like he's not much into neatness \neven if he does like to be meticulous. The door leads back west.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "west": {
+    "to": 14273,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14276,
+  "name": "A store room",
+  "description": "Large crates and boxes of unidentifiable materials and machinery are \nhere. Dwarves scurry about trying to make it all come together. The only \nway out is back south.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "south": {
+    "to": 14155,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14277,
+  "name": "A store room",
+  "description": "Large crates and boxes of unidentifiable materials and machinery are \nhere. Dwarves scurry about trying to make it all come together. The only \nway out is back north.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14155,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14278,
+  "name": "At a small campfire in the tunnels",
+  "description": "A small campfire has been lit here, smoking out the room but providing\nlight and warmth.  Cooked meat and mugs of ale have been discarded after\nwhat looks like a filling meal.  Around you the equipment of some\nadventurers has been piled against the walls, much of it of fine make but of\nlittle practical use to any not learned in the item's ways.  The only\nvisible exit is back north to the tunnels.\n",
+  "sector_type": 0,
+  "room_flags": ["indoors"],
+  "exits": {
+   "north": {
+    "to": 14272,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14279,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14091,
+    "key": 0
+   },
+   "east": {
+    "to": 14280,
+    "key": 0
+   },
+   "south": {
+    "to": 14097,
+    "key": 0
+   },
+   "west": {
+    "to": 14099,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14280,
+  "name": "Lost in a misty field",
+  "description": "These fields span an incredible area. They must've been once used for \nthe town crops and animals, but now they are blighted and rocky. The \nmist embraces you with a cold chill as if trying to absorb you into the \neternal devestation of the land. All around you shapes move decadently \nin the shadows.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14099,
+    "key": 0
+   },
+   "east": {
+    "to": 14092,
+    "key": 0
+   },
+   "south": {
+    "to": 14098,
+    "key": 0
+   },
+   "west": {
+    "to": 14279,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14281,
+  "name": "Outside a small farmhouse",
+  "description": "You find youself in front of a run-down farmhouse. Most of the structure \nhas collapsed in on itself but enough remains to provide a skeleton of a \nbuilding. A creaky door to the south still hangs loosely from rusty \nhinges and leads into the structure. To the east only thick mists hiding \na large open area can be seen.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "no_mob"],
+  "exits": {
+   "east": {
+    "to": 14099,
+    "key": 0
+   },
+   "south": {
+    "to": 14282,
+    "description": "The doorway is hidden in shadows.",
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   }
+  }
+ },
+ {
+  "vnum": 14282,
+  "name": "In a small farmhouse",
+  "description": "This room in the farmhouse is filled with fallen timber and rusted \nmetal. A rusty door swings loosely on the north wall and a gap in the \nwall leads west. To the south there appears to be some kind of backyard.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "north": {
+    "to": 14281,
+    "keyword": "door",
+    "flags": ["isdoor", "closed"]
+   },
+   "south": {
+    "to": 14283,
+    "key": 0
+   },
+   "west": {
+    "to": 14284,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14283,
+  "name": "In a backyard of a farmhouse",
+  "description": "This looks like it was used to hold dogs of some sort. probably sheep \ndog for helping to keep track of the farm animals. Right now it looks \nmore like a rats home.\n",
+  "sector_type": 0,
+  "room_flags": ["dark"],
+  "exits": {
+   "north": {
+    "to": 14282,
+    "key": 0
+   }
+  }
+ },
+ {
+  "vnum": 14284,
+  "name": "In the shephard's room",
+  "description": "This appears to be the room of the town shephard. Not much here \nnow..it's long since been abandoned..maybe.\nThe large gap in the east wall is the only way back out.\n",
+  "sector_type": 0,
+  "room_flags": ["dark", "indoors"],
+  "exits": {
+   "east": {
+    "to": 14282,
+    "key": 0
+   }
+  }
+ }
+]

@@ -1,25 +1,26 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, channels, game_utils, handler_game, hooks, merc, state_checks
+from rom24.flags import CommFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import api
-from rom24 import merc
-from rom24 import interp
-from rom24 import game_utils
-from rom24 import handler_game
-from rom24 import state_checks
 
-
-def do_tell(ctx):
+def do_tell(ctx: api.CommandCtx) -> None:
+    """Stock act_comm.c do_tell: send a private message to a player anywhere or a mob in the room. If the
+    target has no link the tell is kept. Refused when you have notell, quiet or deaf.
+    """
     ch = ctx.ch
     argument = ctx.arg
-    if ch.comm.is_set(merc.COMM_NOTELL) or ch.comm.is_set(merc.COMM_DEAF):
+    if ch.comm & CommFlag.NOTELL or ch.comm & CommFlag.DEAF:
         ch.send("Your message didn't get through.\n")
         return
-    if ch.comm.is_set(merc.COMM_QUIET):
+    if ch.comm & CommFlag.QUIET:
         ch.send("You must turn off quiet mode first.\n")
         return
-    if ch.comm.is_set(merc.COMM_DEAF):
+    if ch.comm & CommFlag.DEAF:
         ch.send("You must turn off deaf mode first.\n")
         return
     argument, arg = game_utils.read_word(argument)
@@ -35,6 +36,8 @@ def do_tell(ctx):
         ch.send("They aren't here.\n")
         return
     if victim.desc is None and not victim.is_npc():
+        if not channels.keep_tell(ch, victim, argument):
+            return
         handler_game.act(
             "$N seems to have misplaced $S link...try again later.",
             ch,
@@ -42,28 +45,25 @@ def do_tell(ctx):
             victim,
             merc.TO_CHAR,
         )
-        buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), argument)
-        victim.buffer.append(buf)
-        return
-
-    if not (
-        ch.is_immortal() and ch.level > merc.LEVEL_IMMORTAL
-    ) and not state_checks.IS_AWAKE(victim):
-        handler_game.act("$E can't hear you.", ch, 0, victim, merc.TO_CHAR)
         return
 
     if (
-        victim.comm.is_set(merc.COMM_QUIET)
-        or state_checks.IS_SET(victim.comm, merc.COMM_DEAF)
-    ) and not state_checks.IS_IMMORTAL(ch):
-        handler_game.act("$E is not receiving tells.", ch, 0, victim, merc.TO_CHAR)
+        not (ch.is_immortal() and ch.level > merc.LEVEL_IMMORTAL) and not state_checks.IS_AWAKE(victim)
+    ) or not hooks.hears(ch, victim, "tell"):
+        handler_game.act("$E can't hear you.", ch, None, victim, merc.TO_CHAR)  # stock act_comm.c 865 passes 0 (NULL)
         return
 
-    if victim.comm.is_set(merc.COMM_AFK):
+    if (victim.comm & CommFlag.QUIET or victim.comm & CommFlag.DEAF) and not state_checks.IS_IMMORTAL(ch):
+        handler_game.act(
+            "$E is not receiving tells.", ch, None, victim, merc.TO_CHAR
+        )  # stock act_comm.c 872 passes 0 (NULL)
+        return
+
+    if victim.comm & CommFlag.AFK:
         if victim.is_npc():
-            handler_game.act(
-                "$E is AFK, and not receiving tells.", ch, None, victim, merc.TO_CHAR
-            )
+            handler_game.act("$E is AFK, and not receiving tells.", ch, None, victim, merc.TO_CHAR)
+            return
+        if not channels.keep_tell(ch, victim, argument):
             return
         handler_game.act(
             "$E is AFK, but your tell will go through when $E returns.",
@@ -72,15 +72,8 @@ def do_tell(ctx):
             victim,
             merc.TO_CHAR,
         )
-        buf = "%s tells you '%s'\n" % (state_checks.PERS(ch, victim), argument)
-        victim.buffer.append(buf)
         return
-    handler_game.act("You tell $N '$t'", ch, argument, victim, merc.TO_CHAR)
-    handler_game.act(
-        "$n tells you '$t'", ch, argument, victim, merc.TO_VICT, merc.POS_DEAD
-    )
-    victim.reply = ch
-    return
+    channels.tell(ch, victim, argument, "tell")
 
 
 api.register("tell", do_tell, pos=merc.POS_RESTING, level=0, log=merc.LOG_NORMAL, show=1)

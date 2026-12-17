@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Ramadahn",
+ "credits": "{ All } Deomani Ramadahn",
+ "file_name": "ramadahn.are",
+ "index": 73,
+ "min_vnum": 28500,
+ "max_vnum": 28750
+}

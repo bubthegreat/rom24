@@ -1,0 +1,15 @@
+{
+ "packs": {
+  "kbk": {
+   "builders": "None",
+   "security": 9,
+   "explore": false
+  }
+ },
+ "name": "Sylvan Cabal",
+ "credits": "{CABAL} Ormthra Sylvan Temple",
+ "file_name": "sylvan.are",
+ "index": 82,
+ "min_vnum": 8900,
+ "max_vnum": 8999
+}

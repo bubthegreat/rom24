@@ -1,16 +1,15 @@
+from __future__ import annotations
+
 import logging
+
+from rom24 import api, game_utils, handler_game, hooks, merc, state_checks
+from rom24.flags import AffectFlag
 
 logger = logging.getLogger(__name__)
 
-from rom24 import game_utils
-from rom24 import merc
-from rom24 import interp
-from rom24 import handler_game
-from rom24 import state_checks
-from rom24 import api
 
-
-def do_wake(ctx):
+def do_wake(ctx: api.CommandCtx) -> None:
+    """Stock act_move.c do_wake: with no argument, stand up. With a name, wake a sleeping character in the room."""
     ch = ctx.ch
     argument = ctx.arg
     argument, arg = game_utils.read_word(argument)
@@ -28,8 +27,10 @@ def do_wake(ctx):
     if state_checks.IS_AWAKE(victim):
         handler_game.act("$N is already awake.", ch, None, victim, merc.TO_CHAR)
         return
-    if victim.is_affected(merc.AFF_SLEEP):
+    if victim.is_affected(AffectFlag.SLEEP):
         handler_game.act("You can't wake $M!", ch, None, victim, merc.TO_CHAR)
+        return
+    if hooks.refused(ch, "wake", victim):
         return
     handler_game.act("$n wakes you.", ch, None, victim, merc.TO_VICT, merc.POS_SLEEPING)
     victim.do_stand("")
