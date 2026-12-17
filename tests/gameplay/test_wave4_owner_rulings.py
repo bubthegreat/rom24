@@ -40,7 +40,7 @@ def test_damage_lines_have_no_number_by_default(booted_world, discord):
     pc = make_pc(name="Damnum", room_vnum=ROOM)
     guard = spawn_mob(CITYGUARD, _room(ROOM))
     try:
-        fight.dam_message(pc, guard, 10, fight.TYPE_HIT, False)
+        fight.dam_message(pc, guard, 10, merc.TYPE_HIT, False)
         assert pc.captured[-1] == "You hit the cityguard.\n"
         assert discord.drain() == []
     finally:
@@ -54,7 +54,7 @@ def test_damage_lines_show_a_number_when_the_toggle_is_on(booted_world, discord,
     pc = make_pc(name="Damnumon", room_vnum=ROOM)
     guard = spawn_mob(CITYGUARD, _room(ROOM))
     try:
-        fight.dam_message(pc, guard, 10, fight.TYPE_HIT, False)
+        fight.dam_message(pc, guard, 10, merc.TYPE_HIT, False)
         assert pc.captured[-1] == "You hit the cityguard. (10)\n"
         assert discord.drain() == []
     finally:

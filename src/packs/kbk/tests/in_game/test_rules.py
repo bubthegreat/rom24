@@ -92,7 +92,7 @@ def test_damage_takes_the_cut(players):
     mob.armor = [-750] * 4
     mob.position = merc.POS_SLEEPING  # dex adds no armor to one asleep
     mob.stat = lambda stat: 16  # constitution 16 lets all of it through (con_multiplier)
-    fight.damage(ch, mob, 30, fight.TYPE_HIT, merc.DAM_SLASH, False)
+    fight.damage(ch, mob, 30, merc.TYPE_HIT, merc.DAM_SLASH, False)
     # 30 less a tenth is 27; KBK's dam_mod of 100 then takes 27 * 100 / 100.01.
     assert mob.hit == 5000 - 26
     mob.extract(True)

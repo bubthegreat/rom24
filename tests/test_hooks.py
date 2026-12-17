@@ -220,11 +220,11 @@ def test_a_pack_changes_what_armor_takes_and_whether_a_blow_lands(pack):
     ch = make_pc(name="Hookcut", level=50)
     mob = spawn_mob(CITYGUARD, ch.in_room)
     mob.hit = mob.max_hit = 5000
-    fight.damage(ch, mob, 40, fight.TYPE_HIT, merc.DAM_SLASH, False)
+    fight.damage(ch, mob, 40, merc.TYPE_HIT, merc.DAM_SLASH, False)
     assert mob.hit == 5000 - 20  # stock's own cut takes 40 to 37 after the pack's
     pack("a/two.py", _answer("swing_missed", "ch, victim, dt, dam_type, skill", "return True"))
     for _ in range(20):
-        fight.one_hit(ch, mob, fight.TYPE_UNDEFINED)
+        fight.one_hit(ch, mob, merc.TYPE_UNDEFINED)
     assert mob.hit == 5000 - 20
     ch.extract(True)
     mob.extract(True)
