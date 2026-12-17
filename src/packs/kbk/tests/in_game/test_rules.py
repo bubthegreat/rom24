@@ -5,7 +5,7 @@ import sys
 import pytest
 from helpers import run, spawn_item, spawn_mob
 
-from rom24 import fight, hooks, merc
+from rom24 import api, fight, hooks, merc
 
 CITYGUARD, SWORD = 3060, 3022
 
@@ -94,6 +94,30 @@ def test_damage_takes_the_cut(players):
     fight.damage(ch, mob, 30, merc.TYPE_HIT, merc.DAM_SLASH, False)
     # 30 less a tenth is 27; KBK's dam_mod of 100 then takes 27 * 100 / 100.01.
     assert mob.hit == 5000 - 26
+    mob.extract(True)
+
+
+def test_the_weakest_blow_hurts(players, monkeypatch):
+    """Not KBK's: each of its cuts drops a fraction, and a blow of 1 to 3 came
+    to nothing. A level 1 thief's dagger could not kill a level 1 mob, whose
+    blows did nothing too. What the victim is immune to still does nothing."""
+    from rom24.flags import ImmFlag
+
+    lib = api.pack_module("kbk/lib/fight.py")
+    monkeypatch.setattr(lib, "defended", lambda *blow: False)
+    ch = players("Ruleweak", level=1)
+    mob = spawn_mob(CITYGUARD, ch.in_room)
+    for giver, taker in ((ch, mob), (mob, ch)):
+        taker.hit = taker.max_hit = 1000
+        for meant in (1, 2, 3):
+            before = taker.hit
+            fight.damage(giver, taker, meant, merc.TYPE_HIT, merc.DAM_SLASH, False)
+            assert before - taker.hit == max(1, meant - 2), meant
+    before = mob.hit
+    fight.damage(ch, mob, 0, merc.TYPE_HIT, merc.DAM_SLASH, False)
+    mob.imm_flags |= ImmFlag.WEAPON
+    fight.damage(ch, mob, 3, merc.TYPE_HIT, merc.DAM_SLASH, False)
+    assert mob.hit == before
     mob.extract(True)
 
 

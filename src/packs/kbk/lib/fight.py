@@ -203,8 +203,11 @@ def damage_newer(
     deals it, and a kill counts for its owner; ``keep_invisible``: the
     attacker stays hidden."""
     state = _state()
+    # Not KBK's: a blow that was to hurt does 1 at least. Each cut drops a
+    # fraction, and at the low levels (no one had them in KBK) nothing was left.
+    least = int(dam > 0 and is_blow(dt))
     dam = con_multiplier(victim.stat(merc.STAT_CON), dam)
-    dam = api.hooks.armor_cut(victim, dam, dam_type)  # KBK's: hooks/armor.py
+    dam = max(least, api.hooks.armor_cut(victim, dam, dam_type))  # KBK's: hooks/armor.py
 
     owner = None
     if by_affect:
@@ -258,7 +261,7 @@ def damage_newer(
         damage(victim, ch, victim.level * game_utils.number_range(6, 8), "static charge", merc.DAM_LIGHTNING, True)
     dam = reduced(dam)
     # soul channel: KBK counts its levels from 0 to 0, so it changes nothing.
-    dam = lessened(ch, victim, dam, dam_type)
+    dam = max(least, lessened(ch, victim, dam, dam_type))
     if check_ward_diminution(victim, ch, dam, dam_type, dt):
         dam = 1
     if not keep_invisible:

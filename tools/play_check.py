@@ -580,9 +580,51 @@ def create_kbk(p: Player, name: str, password: str, race: str, klass: str, align
     p.answer(cabal or "none", r"Which hometown will you begin in\?")
     p.answer("midgaard", PROMPT_RE.pattern, timeout=30)
     p.settle()
-    if "Within the Light of Birth" not in p.reply:
-        raise p.fail("a new character did not start in the newbie temple")
+    if "Entrance to Mud School" not in p.reply:
+        raise p.fail("a new character did not start in the mud school")
     return cabal
+
+
+# The arena under KBK's mud school, from its north wall, each square once,
+# and the creatures that walk in it (the beast may kill a new character).
+ARENA = "south,west,west,south,south,east,south,west,east,east,east,north,east,north,west,north,east,north,west"
+ARENA_PREY = ("snail", "lizard", "rabbit", "fox")  # the last two run when hurt
+
+
+def kill_in_the_arena(p: Player) -> str:
+    """From the mud school's entrance into its arena, and kill the first
+    creature met there. Gives what the player saw of the fight."""
+    p.cmd("open south")
+    p.cmd("south", expect=r"North Wall of Arena")
+    for step in ("look", *ARENA.split(",")):
+        p.cmd(step)
+        prey = next((name for name in ARENA_PREY if re.search(r"\b%s\b" % name, p.reply, re.I)), None)
+        if prey is None:
+            continue
+        p.cmd("kill " + prey)
+        if "They aren't here" in p.reply:
+            continue
+        p.wait_for(r"is DEAD!|has fled!", 300, what="the end of the fight with the %s" % prey)
+        p.settle(1.0)
+        if "is DEAD!" in p.reply:
+            return p.reply
+    raise p.fail("no creature in the arena")
+
+
+def climb_from_the_arena(p: Player) -> None:
+    """Up to the safe room over the arena, and up to the temple."""
+    p.cmd("up", expect=r"A Safe Room")
+    p.cmd("up", expect=r"The Temple Of Mota")
+
+
+def almost_level(server: Server, name: str, level: int, gold: int) -> None:
+    """Between two logins: give a saved player the experience that its next
+    kill turns into ``level``, and gold. Each level it then gains is the
+    game's doing."""
+    (path,) = [found for found in (server.work / "players").rglob("player.json") if found.parent.name == name]
+    held = json.loads(path.read_text(encoding="utf-8"))
+    held.update(exp=1000 * level - 1, gold=gold)
+    path.write_text(json.dumps(held), encoding="utf-8")
 
 
 def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
@@ -592,11 +634,11 @@ def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
     b: Player | None = None
     try:
         cabal = create_kbk(a, "Zorbo", "secret1", "human", "anti-paladin", None)
-        a.cmd("look", expect=r"Within the Light of Birth")
-        a.cmd("score", expect=r"Zorbo the .*Level    : 51 .*Class    : anti-paladin")
-        a.cmd("worth", expect=r"You have 5000 gold")
+        a.cmd("look", expect=r"Entrance to Mud School")
+        a.cmd("score", expect=r"Zorbo the .*Level    : 1 .*Class    : anti-paladin")
+        a.cmd("worth", expect=r"1000 experience \(1000 exp to level\)")
         a.cmd("inventory", expect=r"You are carrying:")
-        a.cmd("equipment", expect=r"You are using:")
+        a.cmd("equipment", expect=r"<wielded>\s+a sub issue sword")
         a.cmd("affects", expect=r"You are not affected by anything|You are affected by")
         a.cmd("skills", expect=r"lunge")
         a.cmd("spells", expect=r"iceball")
@@ -608,6 +650,7 @@ def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
         b = Player(server, "Quiggle", verbose)
         create_kbk(b, "Quiggle", "secret2", "dwarf", "warrior", "n", join=False)  # a rager may not group with a caster
         a.cmd("who", expect=r"Zorbo.*Quiggle|Quiggle.*Zorbo")
+        a.cmd("who group", expect=r"Players found: 2")
         a.cmd("say hello Quiggle", expect=r"You say 'hello Quiggle'")
         b.wait_for(r"Zorbo says 'hello Quiggle'", what="a say heard by the other player")
         b.cmd("tell zorbo hello there", expect=r"You tell Zorbo 'hello there'")
@@ -621,10 +664,45 @@ def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
         a.cmd("gtell onward", expect=r"You tell the group 'onward'|onward")
         b.wait_for(r"onward", what="a group tell heard")
 
-        # The guild and the trainer, with Quiggle in tow.
-        a.cmd("south", expect=r"The Room of Passage")
+        # The school's trainer, with Quiggle in tow, and the first kill.
+        a.cmd("north", expect=r"A Room in Mud School")
         b.wait_for(r"You follow Zorbo\.", what="Quiggle following")
-        a.cmd("east", expect=r"Practice Room")
+        a.cmd("west", expect=r"Furey's Training Room")
+        a.cmd("train", expect=r"You have 3 training sessions")
+        a.cmd("train hp", expect=r"Your durability increases!")
+        a.cmd("practice", expect=r"You have 5 practice sessions left")
+        a.cmd("practice sword", expect=r"You practice sword|You are now learned at sword")
+        b.cmd("follow self", expect=r"You stop following Zorbo|You no longer follow")
+        b.cmd("recall", expect=r"By the Temple Altar")
+        b.cmd("save", expect=r"Saving")
+        b.send("quit")
+        b.wait_for(r"Alas, all good things|Farewell|quit", what="Quiggle's quit")
+        b.close()
+        b = None
+        walk(a, "east:A Room in Mud School,south:Entrance to Mud School")
+        kill_in_the_arena(a)
+        if not re.search(r"You receive [1-9]\d* experience points", a.reply):
+            raise a.fail("the first kill gave no experience")
+        climb_from_the_arena(a)
+        for _ in range(60):  # a fight keeps one in the game for a while (KBK act_comm.c do_quit: pause)
+            a.send("quit")
+            a.wait_for(r"Alas, all good things|Your adrenaline is gushing", what="the quit in the temple")
+            if "Alas" in a.reply:
+                break
+            a.settle(5.0)
+        a.close()
+
+        # One more kill pays for fifty levels: each gives what a level gives.
+        almost_level(server, "Zorbo", 51, 5000)
+        a = log_in(server, "Zorbo", "secret1", "Zorbo-51", verbose)
+        a.cmd("up", expect=r"Entrance to Mud School")
+        kill_in_the_arena(a)
+        gains = re.findall(r"You gain (\d+) hit points?, (\d+) mana, (\d+) move, and (\d+) practices?\.", a.reply)
+        if len(gains) != 50 or not all(int(hit) > 0 for hit, *_rest in gains):
+            raise a.fail("%d of 50 levels gave hit points" % len(gains))
+        climb_from_the_arena(a)
+        a.cmd("score", expect=r"Level    : 51 ")
+        a.cmd("up", expect=r"Entrance to Mud School")  # whose weaponsmith trains those of any level
         a.cmd("practice", expect=r"You have \d+ practice sessions left")
         for skill in ("lunge", "iceball"):
             for _ in range(10):
@@ -634,22 +712,13 @@ def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
                 )
                 if re.search(r"You are now learned|You are already learned", a.reply):
                     break
-        walk(a, "west:The Room of Passage,west:Training Room")
         a.cmd("train", expect=r"You have \d+ training sessions")
         a.cmd("train hp", expect=r"Your durability increases!")
-        b.cmd("follow self", expect=r"You stop following Zorbo|You no longer follow")
-        b.cmd("recall", expect=r"By the Temple Altar")  # a newbie without a cabal may recall (KBK act_move.c do_recall)
-        b.cmd("save", expect=r"Saving")
-        b.send("quit")
-        b.wait_for(r"Alas, all good things|Farewell|quit", what="Quiggle's quit")
-        b.close()
-        b = None
 
         # Into Midgaard: a shop that sells and does not buy (KBK act_obj.c do_sell).
         walk(
             a,
-            "east:The Room of Passage,south:Passing into the Mortal Realm,south:By the Temple Altar,"
-            "south:The Temple Of Mota,south:The Temple Square,south:Market Square,east:The Main Street,"
+            "down:The Temple Of Mota,south:The Temple Square,south:Market Square,east:The Main Street,"
             "north:The General Store",
         )
         a.cmd("list", expect=r"a torch")

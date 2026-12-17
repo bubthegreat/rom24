@@ -277,7 +277,7 @@
  {
   "keyword": "RECALL /",
   "level": 0,
-  "text": "Syntax: recall\n\t/\n\nRECALL prays to the Immortals for miraculous transportation from where you are\nback to the your hometown.  '/' is a synonym for RECALL. Only characters in their\nnewbie hours may use Recall freely.\n\nRECALL costs half of your movement points.\n\nRECALL doesn't work in certain god-forsaken rooms.  Characters afflicted by a\ncurse may not recall at all.\n\nSee also: 'WORD OF RECALL' 'CURSE'\n"
+  "text": "Syntax: recall\n\t/\n\nRECALL prays to the Immortals for miraculous transportation from where you are\nback to the your hometown.  '/' is a synonym for RECALL. Only characters of level\n10 and under, and those in their newbie hours, may use Recall freely.\n\nRECALL costs half of your movement points.\n\nRECALL doesn't work in certain god-forsaken rooms.  Characters afflicted by a\ncurse may not recall at all.\n\nSee also: 'WORD OF RECALL' 'CURSE'\n"
  },
  {
   "keyword": "SPLIT",
