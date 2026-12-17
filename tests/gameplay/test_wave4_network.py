@@ -727,13 +727,14 @@ def test_a_reply_flood_to_a_client_that_never_reads_stops_at_the_output_hold(net
 
 def test_a_reply_flood_costs_time_in_line_with_its_size(net, discord, monkeypatch):
     """With the hold raised out of the way, 1 MB of requests to a client
-    that never reads is read, and its 1 MB of replies queued, within 2 s.
+    that never reads is read, and its 1 MB of replies queued, within 8 s.
     Each reply used to be added to send_buffer on its own, copying the
     whole buffer each time, so the cost grew with the square of the flood
-    (1 MB: 22 s). Replies are now added once per read."""
+    (1 MB: 22 s). Replies are now added once per read. It takes 0.4 s, or
+    2.4 s when coverage traces each call (Python 3.12, as in CI)."""
     monkeypatch.setattr(telnet, "OUTPUT_HOLD", 8 * 1024 * 1024, raising=False)
     d, data = _flood_a_full_socket(net)
-    with _deadline(2.0):
+    with _deadline(8.0):
         while d.bytes_received < len(data):
             net.server.timeout = 0.01
             net.server.poll()
