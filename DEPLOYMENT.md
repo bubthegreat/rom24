@@ -170,6 +170,20 @@ Environment-specific settings are managed via ConfigMaps:
 - **PYROM_DOC_DIR** and **PYROM_AREA_DIR** (wave 5, optional): the server's docs folder and its legacy area folder. Unset, they stay `src/data/docs` and `src/area`, as before. The server creates each one at start when it is missing. Set them only when the server must not write under `src` (for example, a read-only checkout). Most installs leave them unset.
   <!-- Source: src/rom24/settings.py, DOC_DIR and AREA_DIR (os.environ.get with the old defaults). -->
 
+## Two games, two images
+
+One Dockerfile makes both images. `make build` builds them from the same source; the build argument `PACKS` says which packs are on.
+
+| Game | Image | Manifests | ArgoCD applications | Gateway ports |
+|---|---|---|---|---|
+| Stock ROM 2.4 | `bubthegreat/pyrom` | `k8s/overlays/{dev,prod}` | `pyrom-dev`, `pyrom-prod` (`argocd/` here) | 1338, 1337 |
+| KBK | `bubthegreat/pyrom-kbk` | `k8s/kbk/overlays/{dev,staging,prod}` | `kbk-dev`, `kbk-staging`, `kbk-prod` (`argocd/kbk-applicationset.yaml` in the kbk repo) | 8987, 8988, 8989 |
+
+- The tag of the KBK image is in `k8s/kbk/base/kustomization.yaml`. The image updater does not watch it: change it there to roll KBK out.
+- The image updater rolls `pyrom-dev` and `pyrom-prod` together, a few minutes after a higher `0.0.x` tag of `bubthegreat/pyrom` is pushed. When the player files must be converted, do that before the push.
+- The C server's volumes (`kbk-player-pvc`, `kbk-sys-pvc`, `kbk-data-pvc`) are still in the `kbk-*` namespaces. Nothing mounts them. This engine does not read the C server's player files. To go back to the C server, put the kbk repo's `repoURL`, `targetRevision` and `path` back in its ApplicationSet.
+- A new volume holds a `lost+found` folder, so the players folder is never empty there, and the first character does not become the implementor (section 9 of the upgrade notes below). Put an implementor's files on the volume by hand.
+
 ## Player files: convert them before you start this build
 
 Builds from 12 December 2026 on keep player files in a new form (`"format": 2`). They do not read the old form. A boot with old files in the players folder stops at once and changes nothing: `Boot failed: <folder> holds <n> characters in the old form. ...`.

@@ -10,11 +10,20 @@ format:
 	uv run ruff check . --select I --fix
 	uv run ruff format .
 
+# One image for each game: stock ROM, and KBK. VERSION is the tag the
+# overlays in k8s/ name; ArgoCD's image updater rolls pyrom-dev and pyrom-prod
+# as soon as a higher pyrom tag is pushed.
+VERSION ?= 0.0.1-alpha4
+
 build: check
-	docker build -t bubthegreat/pyrom:latest .
+	docker build --build-arg PACKS=core -t bubthegreat/pyrom:$(VERSION) -t bubthegreat/pyrom:latest .
+	docker build --build-arg PACKS=kbk -t bubthegreat/pyrom-kbk:$(VERSION) -t bubthegreat/pyrom-kbk:latest .
 
 push: build
+	docker push bubthegreat/pyrom:$(VERSION)
 	docker push bubthegreat/pyrom:latest
+	docker push bubthegreat/pyrom-kbk:$(VERSION)
+	docker push bubthegreat/pyrom-kbk:latest
 
 deploy: push
 	kubectl config use-context homelab-k3s

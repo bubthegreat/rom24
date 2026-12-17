@@ -1,0 +1,42 @@
+# Prod's volumes are encrypted.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pyrom-player-pvc
+spec:
+  storageClassName: longhorn-encrypted
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pyrom-world-pvc
+spec:
+  storageClassName: longhorn-encrypted
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pyrom-system-pvc
+spec:
+  storageClassName: longhorn-encrypted
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kbk-player-pvc
+spec:
+  storageClassName: longhorn-encrypted
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kbk-sys-pvc
+spec:
+  storageClassName: longhorn-encrypted
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kbk-data-pvc
+spec:
+  storageClassName: longhorn-encrypted

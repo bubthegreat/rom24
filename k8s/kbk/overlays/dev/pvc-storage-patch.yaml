@@ -1,0 +1,21 @@
+# Kept when their claim is deleted.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pyrom-player-pvc
+spec:
+  storageClassName: longhorn-retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pyrom-world-pvc
+spec:
+  storageClassName: longhorn-retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pyrom-system-pvc
+spec:
+  storageClassName: longhorn-retain

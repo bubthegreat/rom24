@@ -27,6 +27,11 @@ RUN mkdir -p /pyrom-persistent/players \
     /pyrom-persistent/world \
     /pyrom-persistent/system
 
+# The packs that are on: the game this image plays. Stock ROM is "core";
+# `--build-arg PACKS=kbk` makes the KBK image.
+ARG PACKS=core
+ENV PYROM_PACKS=${PACKS}
+
 # Telnet port.
 EXPOSE 1337
 

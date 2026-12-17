@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: kbk-prod
+
+resources:
+  - namespace.yaml
+  - ../../base
+
+commonLabels:
+  environment: prod
+
+patches:
+  - path: pyrom-configmap.yaml
+  - path: pvc-storage-patch.yaml

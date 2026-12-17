@@ -15,5 +15,5 @@ patchesStrategicMerge:
 
 images:
   - name: bubthegreat/pyrom
-    newTag: 0.0.1-alpha3
+    newTag: 0.0.1-alpha4
 
