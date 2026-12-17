@@ -437,6 +437,7 @@ def group_gain(ch: Living, victim: Living) -> None:
     the member's), by alignment, by ethos, and an unholy weapon that is not
     its own. The experience is exp_for_kill's (hooks/experience.py)."""
     update_lib = api.pack_module("kbk/lib/sys_update.py")
+    reach = cast("int", api.pack_module("kbk/lib/sys_handler.py").GROUP_RANGE)
     if victim is ch or ch.in_room is None:
         return
     room = ch.in_room
@@ -452,10 +453,10 @@ def group_gain(ch: Living, victim: Living) -> None:
         gch = instance.characters.get(gch_id)
         if gch is None or not gch.is_same_group(ch) or gch.is_npc():
             continue
-        if gch.level - lch.level > 8:
+        if gch.level - lch.level > reach:
             gch.send("You are too high for this group.\n")
             continue
-        if gch.level - lch.level < -8:
+        if gch.level - lch.level < -reach:
             gch.send("You are too low for this group.\n")
             continue
         xp = hooks.exp_for_kill(cast("Pc", gch), victim, group_levels, members)

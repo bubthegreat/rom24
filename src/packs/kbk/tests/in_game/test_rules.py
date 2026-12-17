@@ -62,19 +62,13 @@ def test_rings_count_once(booted_world):
     assert [hooks.armor_times(slot) for slot in ("left_finger", "right_finger", "body", "main_hand")] == [1, 1, 3, 0]
 
 
-def test_what_a_level_costs(booted_world):
-    experience = pack_module("experience")
-    assert experience.per_level("dwarf", "necromancer", 1) == 1850
-    assert experience.per_level("human", "warrior", 51) == 7500
-    assert experience.per_level("elf", "paladin", 10) == int(2400 + 9 * 2400 * 0.08)
-    assert experience.per_level("giant", "mage", 1) == 1500  # neither is KBK's: no more
-
-
-def test_the_experience_of_each_level(players):
-    experience = pack_module("experience")
+def test_a_level_costs_what_it_costs_in_stock(players):
+    """Owner's order, 2026-12-17. KBK's price (skills.c exp_per_level: 1500,
+    the race's and the class's, 8% more a level, times the level) was never
+    paid: everyone began at 51. It asks some 6000 kills of one's own level."""
     ch = players("Rulelevel", race="dwarf", guild="necromancer", level=10)
-    assert hooks.exp_for_level(ch, 1) == 0
-    assert hooks.exp_for_level(ch, 11) == experience.per_level("dwarf", "necromancer", 10) * 10
+    assert [hooks.exp_for_level(ch, level) for level in (1, 2, 11, 51)] == [1000, 2000, 11000, 51000]
+    assert hooks.lowest_exp(ch) == 1000
     ch.exp = hooks.exp_for_level(ch, 11) - 1
     assert "(1 exp to level)" in run(ch, "worth")
 
@@ -134,10 +128,11 @@ def test_a_weapon_that_cannot_be_disarmed_stays(players):
     assert ch.slots.main_hand is sword
 
 
-def test_experience_has_no_floor(players):
+def test_experience_has_stocks_floor(players):
+    """Stock update.c gain_exp: never under the start of level 1."""
     from rom24 import update
 
     ch = players("Rulefloor", level=10)
     ch.exp = 100
     update.gain_exp(ch, -1000)
-    assert ch.exp == -900
+    assert ch.exp == 1000

@@ -344,6 +344,25 @@ def can_pk(ch: Living, victim: Living | None) -> bool:
     return not state.is_newbie(victim) and not state.is_newbie(ch)
 
 
+GROUP_RANGE = 8  # KBK fight.c group_gain 4397-4409: further from the leader, no share of a kill
+
+
+def group_bar(ch: Living, victim: Living) -> str:
+    """Why ``ch`` may not take ``victim`` into its group; "" when it may.
+    KBK act_comm.c do_group 2266-2289: good and evil do not group, nor a
+    Rager and a caster."""
+    if victim.is_good() and ch.is_evil():
+        return "That person is too pure to group with you.\n"
+    if victim.is_evil() and ch.is_good():
+        return "That person is too evil to group with you.\n"
+    cabals = registry.module_of("kbk/lib/cabals_helpers.py")
+    if (cabals.of(ch) == "rager" and getattr(victim.guild, "ctype", None) == "caster") or (
+        cabals.of(victim) == "rager" and getattr(ch.guild, "ctype", None) == "caster"
+    ):
+        return "Ragers and mages are incompatible as groupmates.\n"
+    return ""
+
+
 def attack_lookup(word: str) -> int:
     """KBK handler.c attack_lookup 217-228: the first attack whose name
     ``word`` starts; 0 for none."""

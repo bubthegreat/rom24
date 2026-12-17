@@ -479,6 +479,14 @@ def test_a_fix_changes_a_help(tool):
     assert [row.text for row in tool.with_help_fixes(helps, [fix])] == ["Hi.\nPython.\nBye.\n", "Hi."]
 
 
+def test_a_fix_may_give_a_help_new_keywords(tool):
+    helps = [area_files.HelpRow(keyword="NEW", level=0, text="Hi.\n")]
+    (row,) = tool.with_help_fixes(
+        helps, [{"keyword": "NEW", "keywords": "NEW INFO", "was": "Hi", "now": "Ho", "why": "-"}]
+    )
+    assert (row.keyword, row.text) == ("NEW INFO", "Ho.\n")
+
+
 @pytest.mark.parametrize("change", [{"keyword": "Y"}, {"was": "Gone."}])
 def test_a_help_fix_whose_source_changed_stops_the_converter(tool, change):
     """No such help, or its text is not what the fix was made for."""
@@ -491,10 +499,10 @@ def test_the_pack_has_the_help_each_fix_says(tool):
     """A re-run of the converter gives the same helps.json."""
     helps = area_files.load(str(PACK / "areas" / "_global" / "helps.json"), area_files.HelpRow)
     fixes = tool.read_fixes()["helps"]
-    assert [fix["keyword"] for fix in fixes] == ["GREETING", "MOTD"]
     for fix in fixes:
         assert fix["why"]
-        assert sum(fix["now"] in row.text for row in helps if row.keyword == fix["keyword"]) == 1
+        keyword = fix.get("keywords", fix["keyword"])
+        assert sum(fix["now"] in row.text for row in helps if row.keyword == keyword) == 1
 
 
 def test_an_older_aff_is_a_bitmask(tool):

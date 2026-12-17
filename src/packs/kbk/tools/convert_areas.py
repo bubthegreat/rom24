@@ -848,14 +848,18 @@ def with_login_screen(helps: list[HelpRow], screen: str | None) -> list[HelpRow]
 
 def with_help_fixes(helps: list[HelpRow], fixes: list[dict[str, Any]]) -> list[HelpRow]:
     """Change the texts that the fixes name: ``now`` takes the place of
-    ``was``, a piece of KBK's own text. A fix must fit one help, once."""
+    ``was``, a piece of KBK's own text. A fix must fit one help, once. Its
+    ``keywords``, if given, are the help's new ones (for the fixes after it
+    too)."""
     helps = list(helps)
     for fix in fixes:
         found = [at for at, row in enumerate(helps) if row.keyword == fix["keyword"]]
         if len(found) != 1 or helps[found[0]].text.count(fix["was"]) != 1:
             raise KbkError("help %s: %r is not there once, as the fix says" % (fix["keyword"], fix["was"]))
         row = helps[found[0]]
-        helps[found[0]] = row.model_copy(update={"text": row.text.replace(fix["was"], fix["now"])})
+        helps[found[0]] = row.model_copy(
+            update={"keyword": fix.get("keywords", row.keyword), "text": row.text.replace(fix["was"], fix["now"])}
+        )
     return helps
 
 

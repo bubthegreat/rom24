@@ -125,11 +125,11 @@ def test_a_new_necromancer(new_player):
         type_in(line)
     ch = d.character
     assert (
-        ch.guild.name == "necromancer" and ch.level == 51 and ch.in_room.vnum == 3058
-    )  # KBK's start (hooks/creation.py)
+        ch.guild.name == "necromancer" and ch.level == 1 and ch.in_room.vnum == merc.ROOM_VNUM_SCHOOL
+    )  # stock's start (hooks/creation.py)
     assert ch.alignment == -1000
     assert {"chill touch", "animate dead", "vampiric touch"} <= set(ch.learned)
-    assert ch.title.strip() == "the Hero of the Undead"
+    assert ch.title.strip() == "the %s" % ch.guild.titles[1][0]
     for spell, level in (
         ("chill touch", 3),
         ("plague", 25),
