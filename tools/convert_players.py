@@ -249,9 +249,9 @@ def convert_pet(old: Old, repair: bool, path: str) -> player_files.PetFile:
 # each load.
 _PLAYER_UNUSED = set(
     "_environment _equipped _equipped_to _equips_to _fighting _saved_room_vnum area available_light buffer captured "
-    "carry_number carry_weight confirm_delete dam_type daze failed_attempts form gen_data group imm_flags is_area "
-    "is_item is_living is_room leader logon master material on parts pet prefix reply res_flags size timer valid "
-    "vuln_flags wait was_in_room weight zone zone_template".split()
+    "carry_number carry_weight confirm_delete dam_type daze failed_attempts form gen_data group imm_flags "
+    "in_environment is_area is_item is_living is_room leader logon master material on parts pet prefix reply "
+    "res_flags size timer valid vuln_flags wait was_in_room weight zone zone_template".split()
 )
 _PLAYER_USED = {*_SAME_NAME} | set(
     "instance_id id auth _race _clan _guild _trust _title _room_vnum alias group_known affected slots pet_save "

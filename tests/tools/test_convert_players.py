@@ -194,6 +194,11 @@ def test_an_objects_sets_of_names_become_its_three_flag_values():
 # --- a character --------------------------------------------------------------
 
 
+def test_the_field_an_old_flee_left_is_dropped():
+    """Until 2cc99998, do_flee wrote a room's id to ch.in_environment, which nothing read."""
+    assert _player(in_environment=714610) == _player()
+
+
 def test_a_field_nobody_knows_stops_the_character():
     with pytest.raises(CannotConvert, match="unknown fields: kills"):
         _player(kills=3)
