@@ -370,14 +370,14 @@ def create_stock(p: Player, name: str, password: str) -> None:
     p.settle()
 
 
-COMPASS = {"north": "south", "east": "west", "south": "north", "west": "east"}
+COMPASS = {"north": "south", "east": "west", "south": "north", "west": "east", "up": "down", "down": "up"}
 NO_WANDER = {"no_mob", "private", "imp_only", "nowhere"}
 
 
 def streets(rooms: list[dict[str, Any]]) -> dict[int, dict[str, int]]:
     """The ways a wandering mob may take between ``rooms`` (an area's
-    rooms.json): north, east, south and west, with no door, to a room a mob
-    may enter, and with an open way back."""
+    rooms.json): with no door, to a room a mob may enter, and with an open
+    way back."""
     walkable = {room["vnum"]: room for room in rooms if not NO_WANDER & set(room.get("room_flags") or ())}
 
     def way(vnum: int, direction: str) -> int | None:
@@ -416,19 +416,26 @@ def tour(ways: dict[int, dict[str, int]], start: int) -> list[tuple[str, int]]:
 ENFORCER = re.compile(r"Enforcer")
 
 
+def enforcer_ways(rooms: list[dict[str, Any]]) -> dict[int, dict[str, int]]:
+    """Midgaard's streets, and the temple (3001) he resets in, with its altar
+    (3054). No mob may walk into the temple, so he can only leave it; and once
+    at the altar, whose one way out is the temple, he is there for good."""
+    ways = streets(rooms)
+    ways[3001] = {"north": 3054, "south": 3005}
+    ways[3054] = {"south": 3001}
+    ways.setdefault(3005, {})["north"] = 3001
+    return ways
+
+
 def hunt_the_enforcer(a: Player, deadline: float, start: int) -> int:
-    """Find KBK's Enforcer and open the fight with an iceball. He resets in
-    the Temple of Mota (3001), where no mob may walk in, and wanders the
-    city once he leaves; so walk Midgaard's streets from ``start``, where
-    the player is, until he is in sight. The iceball hits all in the room,
-    him too, and he fights back. Gives back the room they meet in. One of
-    the rooms is dark (3129), and the player has no light by now."""
+    """Find KBK's Enforcer and open the fight with an iceball. He wanders,
+    so walk his ways from ``start``, where the player is, until he is in
+    sight. The iceball hits all in the room, him too, and he fights back.
+    Gives back the room they meet in. One of the rooms is dark (3129), and
+    the player has no light by now."""
     rooms = json.loads((ROOT / "src/packs/kbk/areas/midgaard/rooms.json").read_text(encoding="utf-8"))
     names = {room["vnum"]: room["name"] for room in rooms}
-    ways = streets(rooms)
-    ways[3001] = {"south": 3005}  # the temple: the tour starts here, and he may still be in it
-    ways.setdefault(3005, {})["north"] = 3001
-    steps = tour(ways, start)
+    steps = tour(enforcer_ways(rooms), start)
     a.cmd("look", expect=re.escape(names[start]) + "|It is pitch black")
     while time.monotonic() < deadline:
         for direction, vnum in [("", start), *steps]:
@@ -746,8 +753,11 @@ def play_kbk(server: Server, idle_ticks: int, verbose: bool) -> None:
         a.fight("lunge beggar")
         if not re.search(r"You get \d+ gold coins? from the corpse of the beggar", a.reply):
             raise a.fail("autogold took no gold from the corpse (too heavy a purse?)")
-        a.cmd("look in corpse", expect=r"The corpse of the beggar holds:")
-        a.cmd("get all corpse", expect=r"I see nothing in the corpse|You get")
+        a.cmd("look in corpse", expect=r"The corpse of the beggar holds:|You do not see that here")
+        if "The corpse of the beggar holds:" in a.reply:
+            a.cmd("get all corpse", expect=r"I see nothing in the corpse|You get|I see no corpse here")
+        elif "savagely devours a corpse" not in a.text:  # the fidos of Poor Alley eat what they find
+            raise a.fail("the beggar's corpse is gone, and no fido ate it")
         a.cmd("affects", expect=r"You are (not )?affected")
         a.cmd("rest", expect=r"You (sit down and )?rest")
         a.cmd("sleep", expect=r"You go to sleep")

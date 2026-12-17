@@ -45,7 +45,6 @@ import argparse
 import json
 import math
 import os
-import random
 import subprocess
 import sys
 import tempfile
@@ -165,7 +164,6 @@ class Grounds:
         setattr(db, "area_update", lambda: None)
         # One seed, one set of fights: the boot's own rolls (the weather) too.
         setattr(db, "init_mm", lambda: stock_rng.srandom(seed))
-        random.seed(seed)
         merc.current_time = NOON
         db.boot_db()
         db.reset_area(next(area for area in instance.areas.values() if area.min_vnum == HUB))
